@@ -27,3 +27,7 @@ the independence and general applicability of each of these products.
 contracts or architectural commitments. The authoritative product model will
 be developed separately, once the current enhancements to SCL and its
 metamodel have been completed.
+
+## Licence
+
+Apache 2.0, see [LICENSE](LICENSE).
