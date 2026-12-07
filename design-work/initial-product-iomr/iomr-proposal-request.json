@@ -152,7 +152,7 @@
         "id": "intent-autonomous-understanding",
         "type": "Intent",
         "name": "Develop understanding autonomously",
-        "description": "Originate and refine subordinate cognitive intents in line with Abigail's governing product intent, and make warranted cognitive progress through pertinent enquiries without compulsory human review of each cognitive intent or inference.",
+        "description": "Originate and refine subordinate cognitive intents in line with Abigail's governing product intent, independently assess their contextual pertinence and make warranted cognitive progress through pertinent enquiries without compulsory human review of each cognitive intent or inference.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -160,7 +160,8 @@
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
             "abigail-vision:README.md#Vision",
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
           ]
         }
       }
@@ -582,16 +583,17 @@
         "id": "outcome-provisional-cognitive-progress",
         "type": "Outcome",
         "name": "Provisional cognitive progress",
-        "description": "Abigail independently originates pertinent cognitive intents within its governing purpose and produces useful provisional inferences or enquiries; the individual or authorised participant can inspect their grounds, ownership and evolution without approving each cognitive change.",
+        "description": "Abigail independently originates pertinent cognitive intents within its governing purpose and produces useful provisional inferences or enquiries; the individual or authorised participant can inspect their grounds, ownership and evolution without approving each cognitive change. Abigail can explain its independent assessment of what deserves attention and select or defer enquiries within available cognitive capacity.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
           ],
-          "measure": "Given authorised documents containing an unaddressed gap or dissonance, during a reflection cycle Abigail originates an appropriate subordinate cognitive intent without a specific human instruction, explains its contribution to the product purpose and records a pertinent enquiry or provisional interpretation. Distinguish its own intent from represented human or organisational intentions; revise or retire it as evidence warrants; inspect the chronology. No new access or external action permission follows.",
+          "measure": "Given authorised documents containing an unaddressed gap or dissonance, during a reflection cycle Abigail originates an appropriate subordinate cognitive intent without a specific human instruction, explains its contribution to the product purpose and records a pertinent enquiry or provisional interpretation. Distinguish its own intent from represented human or organisational intentions; revise or retire it as evidence warrants; inspect the chronology. No new access or external action permission follows. Given competing enquiries, explain why one is pertinent to present understanding and why another is deferred; reconsider the assessment when relevant evidence or context changes without erasing the deferred purpose.",
           "measurement": "judgement",
           "evaluation": "human-judgement",
           "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
@@ -613,14 +615,15 @@
         "id": "model-reflect-on-evidence",
         "type": "Model",
         "name": "Reflect on available evidence",
-        "description": "Abigail identifies a relevant gap, ambiguity or dissonance, originates or refines its own cognitive intent within the governing purpose, evaluates the associated question against the authorised evidence interface, and records provisional interpretations, uncertainty or enquiries. It revises or retires the cognitive intent where warranted, preserving its grounds and history.",
+        "description": "Abigail identifies a relevant gap, ambiguity or dissonance, originates or refines its own cognitive intent within the governing purpose, evaluates the associated question against the authorised evidence interface, and records provisional interpretations, uncertainty or enquiries. It revises or retires the cognitive intent where warranted, preserving its grounds and history. It independently assesses the contextual pertinence of competing enquiries, directs or defers attention within available capacity, and revisits that assessment when relevant context changes.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
           ]
         },
         "interaction": [
@@ -902,13 +905,14 @@
         "id": "intent-reciprocal-understanding",
         "type": "Intent",
         "name": "Develop understanding reciprocally",
-        "description": "Help the individual or organisation develop their own understanding through evidence-grounded reflection and mutual clarification, while preserving independent judgement and the distinction between Abigail's understanding and their own.",
+        "description": "Help the individual or organisation develop their own understanding through evidence-grounded reflection, mutual clarification and dialogue about what is pertinent to understanding, while preserving independent judgement and the distinction between Abigail's understanding and their own.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
           "evidence": [
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
           ]
         }
       }
@@ -928,15 +932,16 @@
         "id": "outcome-reciprocal-reflection",
         "type": "Outcome",
         "name": "Mutual clarification and reflective understanding",
-        "description": "A participant can explore connections, tensions and gaps surfaced by Abigail, reflect on their own understanding, and contribute clarification or disagreement that Abigail can incorporate without forcing agreement.",
+        "description": "A participant can explore connections, tensions and gaps surfaced by Abigail, reflect on their own understanding, and contribute clarification or disagreement that Abigail can incorporate without forcing agreement. The participant and Abigail can explore differing assessments of what deserves cognitive attention.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
           "evidence": [
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
           ],
-          "measure": "Given a synthetic cross-document fixture with a plausible interpretation and conflicting evidence, the participant can inspect its grounds, answer or decline a pertinent question, correct or challenge Abigail's interpretation, and see the resulting qualified understanding. Assess the opportunity and quality of reflection separately from any participant-reported learning; do not infer self-understanding from assent.",
+          "measure": "Given a synthetic cross-document fixture with a plausible interpretation and conflicting evidence, the participant can inspect its grounds, answer or decline a pertinent question, correct or challenge Abigail's interpretation, and see the resulting qualified understanding. Assess the opportunity and quality of reflection separately from any participant-reported learning; do not infer self-understanding from assent. Given differing views of pertinence, each perspective and its grounds can be explored; identify a reasoned shared or revised assessment or an unresolved difference without requiring agreement.",
           "measurement": "judgement",
           "evaluation": "human-judgement",
           "businessConsequence": "Enable reciprocal development of understanding rather than one-way information retrieval."
@@ -958,13 +963,14 @@
         "id": "model-reflect-together",
         "type": "Model",
         "name": "Reflect and clarify together",
-        "description": "A participant explores an interpretation or connection surfaced by Abigail. Abigail exposes its grounds and uncertainty and offers a pertinent question. The participant may reflect, clarify, disagree or decline. Abigail revises or qualifies its own interpretation where warranted, or retains unresolved disagreement and distinct attribution.",
+        "description": "A participant explores an interpretation or connection surfaced by Abigail. Abigail exposes its grounds and uncertainty and offers a pertinent question. The participant may reflect, clarify, disagree or decline. Abigail revises or qualifies its own interpretation where warranted, or retains unresolved disagreement and distinct attribution. The participant and Abigail may discuss what deserves cognitive attention, exchange reasons and revise their own assessments of pertinence or retain their difference.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
           "evidence": [
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
           ]
         },
         "interaction": [
@@ -1082,6 +1088,64 @@
         "from": "requirement-cognitive-purpose-coherence",
         "to": "model-reflect-on-evidence",
         "rationale": "The constraint governs autonomous cognitive intent formation and its evolution in line with the product purpose."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-independent-pertinence",
+        "type": "Requirement",
+        "name": "Independently assess cognitive pertinence",
+        "description": "Abigail SHALL independently assess the contextual pertinence of its candidate cognitive enquiries to understanding and its governing purpose, preserving grounds and uncertainty. It shall distinguish pertinence from available capacity and support revisable selection or deferral without losing the intent.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from Graham's 7 December 2026 clarification that cognitive attention is governed by pertinence, assessed independently by Abigail and explored in dialogue with the individual; formal representation and evaluation remain for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models"
+          ],
+          "category": "governance",
+          "acceptance": "Given multiple potential enquiries in the authorised fixture, independently identify why one warrants attention and another may be deferred; demonstrate a changed assessment when relevant evidence or context changes, with inspectable grounds. Deferral due to limited capacity does not mark the purpose irrelevant. No fixed task priority score or continuous execution is required."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-independent-pertinence",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Constrains this interaction to establish and reconsider cognitive attention according to contextual pertinence."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-dialogic-pertinence",
+        "type": "Requirement",
+        "name": "Explore pertinence through dialogue",
+        "description": "Abigail SHALL enable the individual or authorised organisational participant to introduce, challenge and discuss assessments of cognitive pertinence, preserving respective perspectives, grounds and uncertainty, and supporting revised or shared assessments or explicit disagreement without compulsory consensus or human approval of each cognitive intent.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from Graham's 7 December 2026 clarification that cognitive attention is governed by pertinence, assessed independently by Abigail and explored in dialogue with the individual; formal representation and evaluation remain for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models"
+          ],
+          "category": "governance",
+          "acceptance": "Given an independently assessed pertinent enquiry and a participant who proposes a different focus, exchange intelligible reasons, permit either assessment to be revised and distinguish a shared conclusion from unresolved disagreement. A participant may decline discussion. Preserve existing access and action authority; do not equate the person's preference or Abigail's confidence with proof of pertinence."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-dialogic-pertinence",
+        "to": "model-reflect-together",
+        "rationale": "Constrains this interaction to establish and reconsider cognitive attention according to contextual pertinence."
       }
     }
   ]
