@@ -152,14 +152,15 @@
         "id": "intent-autonomous-understanding",
         "type": "Intent",
         "name": "Develop understanding autonomously",
-        "description": "Make warranted cognitive progress and identify pertinent enquiries without compulsory human review of each inference.",
+        "description": "Originate and refine subordinate cognitive intents in line with Abigail's governing product intent, and make warranted cognitive progress through pertinent enquiries without compulsory human review of each cognitive intent or inference.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "inference": "Derived from Graham's explicit 7 December 2026 decision that Abigail may autonomously generate its own subordinate cognitive intents in line with the overarching product intent; exact representation remains for review.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent"
           ]
         }
       }
@@ -386,7 +387,7 @@
         "id": "requirement-intention-ownership",
         "type": "Requirement",
         "name": "Preserve intention ownership",
-        "description": "Abigail SHALL represent purposes with their stated or inferred holders and context, preserving relationships and uncertainty without treating independent purposes as a single shared intention.",
+        "description": "Abigail SHALL distinguish intentions held by the individual or organisation, intentions attributed to others and cognitive intents originated by Abigail, preserving their ownership, context, relationships and uncertainty without manufacturing a shared intention.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -395,7 +396,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "acceptance": "Given different authors and a shared subordinate purpose, retain each holder and distinguish refinement, contribution and conflict. Unknown ownership remains unknown; no duplicate purpose solely for navigation.",
+          "acceptance": "Given different authors, an apparently shared subordinate purpose and an independently originated Abigail cognitive intent, retain the respective holders and distinguish refinement, contribution and conflict. Unknown ownership remains unknown; do not duplicate purpose solely for navigation or represent an inferred human intent as Abigail's own.",
           "category": "governance"
         }
       }
@@ -581,7 +582,7 @@
         "id": "outcome-provisional-cognitive-progress",
         "type": "Outcome",
         "name": "Provisional cognitive progress",
-        "description": "Useful provisional inferences or enquiries arise from available evidence without mandatory review of each cognitive change.",
+        "description": "Abigail independently originates pertinent cognitive intents within its governing purpose and produces useful provisional inferences or enquiries; the individual or authorised participant can inspect their grounds, ownership and evolution without approving each cognitive change.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -590,7 +591,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "measure": "Given incomplete evidence, Abigail records a distinguishable provisional inference or relevant enquiry, with reasons and uncertainty; no external action follows from the inference alone.",
+          "measure": "Given authorised documents containing an unaddressed gap or dissonance, during a reflection cycle Abigail originates an appropriate subordinate cognitive intent without a specific human instruction, explains its contribution to the product purpose and records a pertinent enquiry or provisional interpretation. Distinguish its own intent from represented human or organisational intentions; revise or retire it as evidence warrants; inspect the chronology. No new access or external action permission follows.",
           "measurement": "judgement",
           "evaluation": "human-judgement",
           "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
@@ -612,7 +613,7 @@
         "id": "model-reflect-on-evidence",
         "type": "Model",
         "name": "Reflect on available evidence",
-        "description": "Abigail evaluates a cognitive question against the authorised evidence interface, then records a provisional inference, unresolved uncertainty or pertinent enquiry.",
+        "description": "Abigail identifies a relevant gap, ambiguity or dissonance, originates or refines its own cognitive intent within the governing purpose, evaluates the associated question against the authorised evidence interface, and records provisional interpretations, uncertainty or enquiries. It revises or retires the cognitive intent where warranted, preserving its grounds and history.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -660,7 +661,7 @@
         "id": "requirement-autonomous-cognition",
         "type": "Requirement",
         "name": "Cognitive progress without review ceremony",
-        "description": "Abigail SHALL permit evidence-grounded provisional cognitive changes without compulsory human approval of each inference, while preserving their epistemic status and provenance.",
+        "description": "Abigail SHALL permit autonomous generation and refinement of its own subordinate cognitive intents and evidence-grounded provisional cognitive changes without compulsory human approval of each, retaining grounds, ownership, epistemic status and provenance.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -669,7 +670,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "acceptance": "Given a question with partial evidence, record a provisional interpretation or relevant enquiry without an approval step. A later contradictory source can revise it; no inference is silently promoted to fact.",
+          "acceptance": "Given the fixture with an unresolved gap and no human instruction to address that particular gap, during an available reflection cycle originate a pertinent cognitive intent and develop a provisional interpretation or enquiry without an approval step. Later contradictory evidence can revise the interpretation and cognitive purpose; preserve earlier meaning and provenance rather than promote inference to fact.",
           "category": "governance"
         }
       }
@@ -689,7 +690,7 @@
         "id": "requirement-inference-not-authority",
         "type": "Requirement",
         "name": "Inference does not confer action authority",
-        "description": "Abigail SHALL distinguish represented or inferred intent from an instruction or permission to perform an external action.",
+        "description": "Abigail SHALL distinguish represented or inferred intentions, and its own autonomously originated cognitive intentions, from an instruction or permission to perform an external action or obtain additional access.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -698,7 +699,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "acceptance": "Given a document or inferred purpose suggesting an action, represent the purpose without executing that action or granting authority. Explicit external action authorisation is outside the first slice.",
+          "acceptance": "Given a document suggesting an action and a cognitive gap that could be addressed by a restricted resource, represent the intentions and any access limitations without executing the action, bypassing access or granting authority. Cognitive intent creation cannot rewrite the governing product intent. Explicit external action authorisation is outside the first slice.",
           "category": "governance"
         }
       }
@@ -1052,6 +1053,35 @@
         "from": "requirement-reciprocal-correction",
         "to": "model-reflect-together",
         "rationale": "Constrains reciprocal learning to preserve attribution, evidence, uncertainty and independent judgement."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-cognitive-purpose-coherence",
+        "type": "Requirement",
+        "name": "Cognitive intent coherence with product purpose",
+        "description": "Abigail SHALL make the relationship between its autonomously originated subordinate cognitive intents and its governing product purpose intelligible and inspectable, and support refinement, revision and retirement with retained grounds and chronology. Cognitive instance evolution shall not modify the separately governed product IOMR or enlarge access or action authority.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from Graham's explicit 7 December 2026 decision that Abigail may autonomously generate its own subordinate cognitive intents in line with the overarching product intent; exact representation remains for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models"
+          ],
+          "category": "governance",
+          "acceptance": "Given relevant and unrelated potential enquiries, represent an appropriate cognitive intent with its grounds and an intelligible relationship to the governing product purpose; reject or flag an incoherent candidate rather than pursue it as authorised. When the gap is resolved or a new finding changes its relevance, revise or retire the intent and recover its previous state and grounds. Product IOMR and authority remain unchanged. Demonstrate in an available reflection cycle without a particular human instruction, not a requirement for continuous operation."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-purpose-coherence",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The constraint governs autonomous cognitive intent formation and its evolution in line with the product purpose."
       }
     }
   ]
