@@ -41,14 +41,15 @@
         "id": "intent-differentiate-meaning",
         "type": "Intent",
         "name": "Discover and differentiate meaning",
-        "description": "Distinguish entities, assertions, relationships, contextual meaning, grounds and uncertainty.",
+        "description": "Distinguish entities, assertions, relationships, contextual meaning, grounds and uncertainty. Identify conceptual contributions and dependencies that help explain or evaluate a reasoning journey within the evolving network of understanding.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Owner direction"
           ]
         }
       }
@@ -265,16 +266,17 @@
         "id": "outcome-inspectable-understanding",
         "type": "Outcome",
         "name": "Inspectable cross-document understanding",
-        "description": "The individual being understood or an authorised participant of the organisation being understood can discover and inspect Abigail's evidence-grounded account of meaning and intentions across authorised documents, including dissonance and uncertainty.",
+        "description": "The individual being understood or an authorised participant of the organisation being understood can discover and inspect Abigail's evidence-grounded account of meaning and intentions across authorised documents, including dissonance and uncertainty. The participant can distinguish premises, grounds, warrants, qualifications and conclusions and see where interpretations diverge or remain uncertain.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
           ],
-          "measure": "Given synthetic documents with shared subject, ambiguity, distinct speakers and conflicting purposes, an authorised participant can locate and inspect the account in an intelligible form, trace substantive claims to source locations, distinguish attribution from grounds, identify ownership of represented intentions, and inspect unresolved conflict.",
+          "measure": "Given synthetic documents with shared subject, ambiguity, distinct speakers and conflicting purposes, an authorised participant can locate and inspect the account in an intelligible form, trace substantive claims to source locations, distinguish attribution from grounds, identify ownership of represented intentions, and inspect unresolved conflict. Show one disagreement about a warrant from shared premises and another about the governing premise. Where the participant's basis remains unknown, distinguish a reconstructed possibility from an attributed view.",
           "measurement": "judgement",
           "evaluation": "human-judgement",
           "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
@@ -428,16 +430,17 @@
         "id": "requirement-explicit-dissonance",
         "type": "Requirement",
         "name": "Preserve explicit dissonance",
-        "description": "Abigail SHALL expose conflicting claims and intentions with their relevant context and grounds, without manufacturing agreement or assuming which is true.",
+        "description": "Abigail SHALL expose conflicting claims and intentions with their relevant context and grounds, without manufacturing agreement or assuming which is true. Abigail SHALL distinguish disputes about premises or values, meaning, grounds, warrants, applicability, conclusions or intentions. Record the locus as uncertain when evidence is insufficient and retain distinct attribution, including for any reconstructed premise.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
           ],
-          "acceptance": "Given two incompatible assertions and different levels of grounds, retain both and explain the dissonance; unresolved conflict is inspectable and is not silently collapsed into a consensus.",
+          "acceptance": "Given two incompatible assertions and different levels of grounds, retain both and explain the dissonance; unresolved conflict is inspectable and is not silently collapsed into a consensus. Given one participant who shares the premise but contests the warrant and another who contests the premise, identify the difference and preserve conditional or competing understandings. In an ambiguous case record uncertainty and keep a reconstructed premise distinct from a participant's statement or adoption.",
           "category": "governance"
         }
       }
@@ -542,17 +545,18 @@
         "id": "requirement-revisable-understanding",
         "type": "Requirement",
         "name": "Revise understanding with evidence",
-        "description": "Abigail SHALL update relevant understanding when evidence warrants change, retain identity where meaning persists and preserve earlier interpretations, grounds and uncertainty. Preserve earlier semantic interpretations of the same evidence and make current applicable understanding explicit, retaining meaningful contextual alternatives and unresolved dissonance.",
+        "description": "Abigail SHALL update relevant understanding when evidence warrants change, retain identity where meaning persists and preserve earlier interpretations, grounds and uncertainty. Preserve earlier semantic interpretations of the same evidence and make current applicable understanding explicit, retaining meaningful contextual alternatives and unresolved dissonance. Abigail SHALL preserve the identity, references to underlying entities, assertions and relationships, grounds, uncertainty and dependencies of persistent CUVs across contextual uses. A change in contextual value, selection or presentation leaves the underlying contribution intact. Track a change in conceptual meaning explicitly in recorded history.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Evolving semantic understanding"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Evolving semantic understanding",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
           ],
-          "acceptance": "Given a correction and an unrelated assertion, revise or qualify the affected interpretation, preserve unrelated meaning, show why it changed and distinguish unresolved conflicting evidence. Given an initial inferred relationship and later information that changes its interpretation, preserve the original source and earlier interpretation with grounds, expose the applicable revised view and any unresolved alternative, and leave unrelated meaning intact. A later interpretation is not automatically authoritative.",
+          "acceptance": "Given a correction and an unrelated assertion, revise or qualify the affected interpretation, preserve unrelated meaning, show why it changed and distinguish unresolved conflicting evidence. Given an initial inferred relationship and later information that changes its interpretation, preserve the original source and earlier interpretation with grounds, expose the applicable revised view and any unresolved alternative, and leave unrelated meaning intact. A later interpretation is not automatically authoritative. Reuse one grounded CUV in two authorised contexts and derive a second contribution that depends on it. Preserve shared meaning and uncertainty across both views. Show a newly grounded relationship over unchanged source evidence that qualifies a prior inference, and inspect both recorded interpretations. A repeat with unchanged grounds supplies no additional information.",
           "category": "governance"
         }
       }
@@ -636,15 +640,16 @@
         "id": "model-reflect-on-evidence",
         "type": "Model",
         "name": "Reflect on available evidence",
-        "description": "Abigail identifies a relevant gap, ambiguity or dissonance, originates or refines its own cognitive intent within the governing purpose, evaluates the associated question against the authorised evidence interface, and records provisional interpretations, uncertainty or enquiries. It revises or retires the cognitive intent where warranted, preserving its grounds and history. It independently assesses the contextual pertinence of competing enquiries, directs or defers attention within available capacity, and revisits that assessment when relevant context changes.",
+        "description": "Abigail identifies a relevant gap, ambiguity or dissonance, originates or refines its own cognitive intent within the governing purpose, evaluates the associated question against the authorised evidence interface, and records provisional interpretations, uncertainty or enquiries. It revises or retires the cognitive intent where warranted, preserving its grounds and history. It independently assesses the contextual pertinence of competing enquiries, directs or defers attention within available capacity, and revisits that assessment when relevant context changes. Abigail derives persistent Conceptual Units of Value (CUVs) from entities, assertions and relationships, traces their grounds and dependencies, and distinguishes conceptual meaning from value to an enquiry. It examines premise, meaning, evidence, warrant, applicability and intent as possible loci of dissonance, retaining explicit uncertainty.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
             "abigail-vision:README.md#Vision",
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Learning sequence"
           ]
         },
         "interaction": [
@@ -971,17 +976,18 @@
         "id": "outcome-reciprocal-reflection",
         "type": "Outcome",
         "name": "Mutual clarification and reflective understanding",
-        "description": "A participant can explore connections, tensions and gaps surfaced by Abigail, reflect on their own understanding, and contribute clarification or disagreement that Abigail can incorporate without forcing agreement. The participant and Abigail can explore differing assessments of what deserves cognitive attention. Either participant may initiate a question; Abigail independently initiates only very highly pertinent human-directed enquiries.",
+        "description": "A participant can explore connections, tensions and gaps surfaced by Abigail, reflect on their own understanding, and contribute clarification or disagreement that Abigail can incorporate without forcing agreement. The participant and Abigail can explore differing assessments of what deserves cognitive attention. Either participant may initiate a question; Abigail independently initiates only very highly pertinent human-directed enquiries. A participant can build on their existing understanding, connect evidence to an argument, and evaluate or challenge the argument independently.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
+          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
           ],
-          "measure": "Given a synthetic cross-document fixture with a plausible interpretation and conflicting evidence, the participant can inspect its grounds, answer or decline a pertinent question, correct or challenge Abigail's interpretation, and see the resulting qualified understanding. Assess the opportunity and quality of reflection separately from any participant-reported learning; do not infer self-understanding from assent. Given differing views of pertinence, each perspective and its grounds can be explored; identify a reasoned shared or revised assessment or an unresolved difference without requiring agreement. Demonstrate a focused Abigail-originated question assessed to clear the very high pertinence threshold and a lower-pertinence enquiry deferred or investigated internally without asking the person.",
+          "measure": "Given a synthetic cross-document fixture with a plausible interpretation and conflicting evidence, the participant can inspect its grounds, answer or decline a pertinent question, correct or challenge Abigail's interpretation, and see the resulting qualified understanding. Assess the opportunity and quality of reflection separately from any participant-reported learning; do not infer self-understanding from assent. Given differing views of pertinence, each perspective and its grounds can be explored; identify a reasoned shared or revised assessment or an unresolved difference without requiring agreement. Demonstrate a focused Abigail-originated question assessed to clear the very high pertinence threshold and a lower-pertinence enquiry deferred or investigated internally without asking the person. With two participants who have different known prerequisites, compare useful contextual views of the same conceptual contribution. Show adaptation after a mistaken assumption is corrected, preserve decisive qualifications, and allow independent evaluation or decline.",
           "measurement": "judgement",
           "evaluation": "human-judgement",
           "businessConsequence": "Enable reciprocal development of understanding rather than one-way information retrieval."
@@ -1004,15 +1010,16 @@
         "id": "model-reflect-together",
         "type": "Model",
         "name": "Reflect and clarify together",
-        "description": "A participant explores an interpretation or connection surfaced by Abigail. Abigail exposes its grounds and uncertainty and may independently initiate a focused human-directed question only when assessed to have very high contextual pertinence. The participant may reflect, clarify, disagree or decline. Abigail revises or qualifies its own interpretation where warranted, or retains unresolved disagreement and distinct attribution. The participant and Abigail may discuss what deserves cognitive attention, exchange reasons and revise their own assessments of pertinence or retain their difference. Either party can initiate dialogue; Abigail may defer internal enquiries rather than interrupt the person.",
+        "description": "A participant explores an interpretation or connection surfaced by Abigail. Abigail exposes its grounds and uncertainty and may independently initiate a focused human-directed question only when assessed to have very high contextual pertinence. The participant may reflect, clarify, disagree or decline. Abigail revises or qualifies its own interpretation where warranted, or retains unresolved disagreement and distinct attribution. The participant and Abigail may discuss what deserves cognitive attention, exchange reasons and revise their own assessments of pertinence or retain their difference. Either party can initiate dialogue; Abigail may defer internal enquiries rather than interrupt the person. Abigail selects and sequences conceptual contributions using evidence of what the participant understands. It treats a role-based expectation as tentative, updates it on authorised clarification, and distinguishes structural dependencies from the order chosen for the conversation.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
+          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Learning sequence"
           ]
         },
         "interaction": [
@@ -1056,17 +1063,18 @@
         "id": "requirement-reflective-contribution",
         "type": "Requirement",
         "name": "Support reflective understanding",
-        "description": "Abigail SHALL surface relevant connections, uncertainties and dissonance with intelligible grounds and offer pertinent opportunities for reflection or clarification without requiring assent or continued engagement. Independently initiated human-directed questions must meet the high-pertinence constraint.",
+        "description": "Abigail SHALL surface relevant connections, uncertainties and dissonance with intelligible grounds and offer pertinent opportunities for reflection or clarification without requiring assent or continued engagement. Independently initiated human-directed questions must meet the high-pertinence constraint. Abigail SHALL select and sequence conceptual contributions using an evidence-grounded, revisable account of what the participant understands. Treat role-based expectations as tentative and preserve the grounds, dependencies and consequential qualifications needed for independent judgement.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
+          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
           ],
           "category": "governance",
-          "acceptance": "Given the fixture with tension between two stated purposes, present the connection and grounds with uncertainty and offer a reflective question if it meets the very high pertinence threshold. A participant can explore, disagree or decline without losing access to understanding. Judge the relevance and evidential grounding of the interaction, not agreement or engagement."
+          "acceptance": "Given the fixture with tension between two stated purposes, present the connection and grounds with uncertainty and offer a reflective question if it meets the very high pertinence threshold. A participant can explore, disagree or decline without losing access to understanding. Judge the relevance and evidential grounding of the interaction, not agreement or engagement. Given two participants with different known prerequisites, correct a mistaken role-based expectation through authorised dialogue and adapt the communication sequence. Demonstrate restraint for material already understood or premature, preserve consequential uncertainty, and give each participant the opportunity to reason independently, disagree or decline."
         }
       }
     },
@@ -1328,7 +1336,7 @@
       "question": {
         "ID": "OQ-005",
         "Question": "What qualifies a newly derived distinction or relationship as new information, and when should revised interpretations coexist?",
-        "Context": "The fixture needs one agreed example of newly grounded relational information, one unchanged case and an unresolved alternative, with inspectable prior interpretations. Supplier representation remains open.",
+        "Context": "The fixture needs one agreed example of newly grounded relational information, one unchanged case and an unresolved alternative, with inspectable prior interpretations. Supplier representation remains open. Evaluate what the result-code relationship adds over unchanged source bytes, and distinguish new derived meaning from a repeat or a changed presentation. Keep the criterion independent of CUV retention or supplier storage.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1336,7 +1344,7 @@
         "Owner": "Graham",
         "Blocks": "requirement-revisable-understanding, requirement-autonomous-cognition, requirement-cognitive-chronology",
         "Resolution": "unresolved",
-        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Scope and fixture blockers"
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Learning sequence"
       }
     },
     {
@@ -1613,6 +1621,56 @@
         "Blocks": "None",
         "Resolution": "unresolved",
         "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Organisational attribution and consequential dissonance"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-cuv-fixture-20261207",
+        "path": "design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md",
+        "ref": "be142250b3af39b8f29b37f98fdd81d85cc68111"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-revisable-understanding",
+        "to": "model-reflect-together",
+        "rationale": "Contextual use in dialogue preserves the conceptual contribution while clarification can change a recorded interpretation.",
+        "id": "requirement-revisable-understanding-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-009",
+        "Question": "Which conceptual contributions warrant an independently identifiable CUV, and when does identity persist through a change in meaning?",
+        "Context": "The fixture tests one shared conceptual contribution across views. General retention, derivation and identity continuity still need evidence, including how a CUV relates to underlying assertions and warrants and when a revision warrants a separate identity.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Owner direction"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-010",
+        "Question": "How should the cognitive model represent competing or unknown accounts of where a reasoning journey diverges?",
+        "Context": "The fixture uses explicit premise, warrant and unknown cases. Investigate how to represent alternative reconstructed premises, qualifiers and adoption across contexts with traceable uncertainty and without attributing unresolved possibilities as a participant's belief.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#SCL and supplier modelling"
       }
     }
   ],

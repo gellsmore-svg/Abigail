@@ -13,18 +13,17 @@ empty until model integration.
 | Proposal | [proposal-028ef4af4248ea7e0ab80439](../../.scl/proposals/proposal-028ef4af4248ea7e0ab80439.json) |
 | State | `proposed`, awaiting human review |
 | Current model revision | `368fe1d43b961799cad531c0979fbfdb01bcd9eb28ecb40865365ad3c71e8357` |
-| Proposal revision | `b103af031f1291c202fc2e99f96e0304269dc580049be4ff6bf6448456762da2` |
-| Preview candidate revision | `ee0622e3e2cf742c1213b185850bbcb284b4095e006c4c2a67eb560e1143eb6b` |
+| Proposal revision | `edd2ac51500051473bd1d6494d220479afd658a1a51265c28f907aae9af3d14b` |
+| Preview candidate revision | `170006890a696063ed70110963dd1d3cc22177974643e5547d9d739e10f0390c` |
 
 The candidate revision is for the service's default preview reviewer. The
 actual reviewer identity is part of the integrated provenance.
 
-The proposal contains 37 records, 72 relationships, three source declarations
-and eight open questions. The initial review added three links for autonomous
+The proposal contains 37 records, 73 relationships, four source declarations
+and ten open questions. The initial review added three links for autonomous
 reflection. The PR review added 22 links that reuse existing requirements
 across interactions. Three requirements were clarified, covering contextual
-access, attribution and Abigail-initiated enquiries. Each declared source
-matches its Git revision, including the new source for the review direction.
+access, attribution and Abigail-initiated enquiries. Each declared source matches its Git revision.
 [Review direction](REVIEW-DIRECTION.md)
 
 ## Traceability and semantic review
@@ -74,6 +73,26 @@ This trace covers the initial cross-document fixture. Dynamic ontology,
 taxonomy and ever-present perspectives remain later realisations of the
 wider product vision.
 
+## Conceptual contributions and reasoning
+
+The issue #2 follow-up amended eight existing records and added one trace link
+to carry conceptual identity and revision into reciprocal reflection. The
+overarching intent and all eight refinement links were rechecked. The changes
+preserve persistent conceptual meaning across views, make the locus of a
+reasoning disagreement explicit, and let Abigail sequence a discussion from
+the participant's observed understanding. These are candidate product
+behaviours. The design uses existing SCL epistemic distinctions and leaves the
+runtime representation open.
+
+The synthetic delivery and verification fixture covers shared premises with a
+disputed warrant, a disputed decision premise, and uncertainty about what is
+disputed. It also covers two uses of a persistent conceptual unit, a corrected
+role-based assumption, a newly grounded relation over unchanged evidence,
+earlier interpretation, enquiry restraint, and pre-cognition access denial.
+The independent rubric lists expected observations and failure signals. The
+executed checks in this tranche were proposal validation and trace checks.
+[Fixture and evaluation rubric](CUV-REASONING-FIXTURE.md)
+
 ## Open questions
 
 Four questions have stable requirement IDs in the current `Blocks` field.
@@ -90,9 +109,11 @@ is tracked in [SCL #78](https://github.com/gellsmore-svg/SCL/issues/78).
 The first fixture can use on-demand reflection, a local authorised evidence
 interface and an independent rubric while `OQ-003`, `OQ-006` and `OQ-007`
 remain open. `OQ-008` records the separate Ellensúly investigation for
-consequential dissonance, grounded balancing risks and explicit gaps. These
-four questions are open with no first-fixture blockers. Full wording and
-evidence are in the service proposal.
+consequential dissonance, grounded balancing risks and explicit gaps. These questions are open with no first-fixture blockers. `OQ-009` asks which CUVs warrant
+persistence and when identity continues through change. `OQ-010` asks how to
+represent uncertain or competing accounts of the locus of disagreement. Both
+remain open while the fixture tests bounded cases. Full wording and evidence
+are in the service proposal.
 
 ## SCL limitations
 
@@ -121,10 +142,8 @@ remain unverified. The first tranche uses local intent coverage.
 1. Review the revised access, attribution and enquiry criteria with Graham
    and settle the four first-fixture acceptance questions. Record genuine
    model approval and integrate through SCL.
-2. Define the authorised synthetic fixture and independent evaluation rubric.
-   Include a denied source that would otherwise affect cognition, a grounded
-   revision of unchanged evidence, both question-restraint cases and a
-   participant who declines or disagrees.
+2. Review the fixture and independent rubric with Graham. Agree the base
+   and expected control cases before using them to evaluate behaviour.
 3. Revisit wider realisations and the Tirzah, Mahalath and Ellensúly boundaries
    when evidence establishes concrete integration needs and compatible model
    identities can be verified.
