@@ -446,16 +446,17 @@
         "id": "outcome-understanding-evolves",
         "type": "Outcome",
         "name": "Revisable and recoverable understanding",
-        "description": "New evidence revises or qualifies relevant understanding while preserving the earlier interpretation and unresolved conflicts.",
+        "description": "New evidence revises or qualifies relevant understanding while preserving the earlier interpretation and unresolved conflicts. Newly grounded relational information may change the interpretation of existing evidence without changing the source.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Evolving semantic understanding"
           ],
-          "measure": "Given a later document changing relevant evidence, inspect the revised account and the earlier recorded understanding; unrelated changes do not replace other meaning.",
+          "measure": "Given a later document changing relevant evidence, inspect the revised account and the earlier recorded understanding; unrelated changes do not replace other meaning. Show an initial relationship interpretation and later revised interpretation of the same source, with earlier understanding and grounds still inspectable.",
           "measurement": "judgement",
           "evaluation": "human-judgement",
           "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
@@ -525,16 +526,17 @@
         "id": "requirement-revisable-understanding",
         "type": "Requirement",
         "name": "Revise understanding with evidence",
-        "description": "Abigail SHALL update relevant understanding when evidence warrants change, retain identity where meaning persists and preserve earlier interpretations, grounds and uncertainty.",
+        "description": "Abigail SHALL update relevant understanding when evidence warrants change, retain identity where meaning persists and preserve earlier interpretations, grounds and uncertainty. Preserve earlier semantic interpretations of the same evidence and make current applicable understanding explicit, retaining meaningful contextual alternatives and unresolved dissonance.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Evolving semantic understanding"
           ],
-          "acceptance": "Given a correction and an unrelated assertion, revise or qualify the affected interpretation, preserve unrelated meaning, show why it changed and distinguish unresolved conflicting evidence.",
+          "acceptance": "Given a correction and an unrelated assertion, revise or qualify the affected interpretation, preserve unrelated meaning, show why it changed and distinguish unresolved conflicting evidence. Given an initial inferred relationship and later information that changes its interpretation, preserve the original source and earlier interpretation with grounds, expose the applicable revised view and any unresolved alternative, and leave unrelated meaning intact. A later interpretation is not automatically authoritative.",
           "category": "governance"
         }
       }
@@ -664,16 +666,17 @@
         "id": "requirement-autonomous-cognition",
         "type": "Requirement",
         "name": "Cognitive progress without review ceremony",
-        "description": "Abigail SHALL permit autonomous generation and refinement of its own subordinate cognitive intents and evidence-grounded provisional cognitive changes without compulsory human approval of each, retaining grounds, ownership, epistemic status and provenance.",
+        "description": "Abigail SHALL permit autonomous generation and refinement of its own subordinate cognitive intents and evidence-grounded provisional cognitive changes without compulsory human approval of each, retaining grounds, ownership, epistemic status and provenance. Distinguish newly observed information from newly derived relational information, identifying what grounds a changed understanding.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
           ],
-          "acceptance": "Given the fixture with an unresolved gap and no human instruction to address that particular gap, during an available reflection cycle originate a pertinent cognitive intent and develop a provisional interpretation or enquiry without an approval step. Later contradictory evidence can revise the interpretation and cognitive purpose; preserve earlier meaning and provenance rather than promote inference to fact.",
+          "acceptance": "Given the fixture with an unresolved gap and no human instruction to address that particular gap, during an available reflection cycle originate a pertinent cognitive intent and develop a provisional interpretation or enquiry without an approval step. Later contradictory evidence can revise the interpretation and cognitive purpose; preserve earlier meaning and provenance rather than promote inference to fact. Given unchanged source documents and a newly grounded distinction or relationship, identify the new derived information supporting revision; repeated processing with no informational change is not evidence of progress.",
           "category": "governance"
         }
       }
@@ -932,16 +935,17 @@
         "id": "outcome-reciprocal-reflection",
         "type": "Outcome",
         "name": "Mutual clarification and reflective understanding",
-        "description": "A participant can explore connections, tensions and gaps surfaced by Abigail, reflect on their own understanding, and contribute clarification or disagreement that Abigail can incorporate without forcing agreement. The participant and Abigail can explore differing assessments of what deserves cognitive attention.",
+        "description": "A participant can explore connections, tensions and gaps surfaced by Abigail, reflect on their own understanding, and contribute clarification or disagreement that Abigail can incorporate without forcing agreement. The participant and Abigail can explore differing assessments of what deserves cognitive attention. Either participant may initiate a question; Abigail independently initiates only very highly pertinent human-directed enquiries.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
           ],
-          "measure": "Given a synthetic cross-document fixture with a plausible interpretation and conflicting evidence, the participant can inspect its grounds, answer or decline a pertinent question, correct or challenge Abigail's interpretation, and see the resulting qualified understanding. Assess the opportunity and quality of reflection separately from any participant-reported learning; do not infer self-understanding from assent. Given differing views of pertinence, each perspective and its grounds can be explored; identify a reasoned shared or revised assessment or an unresolved difference without requiring agreement.",
+          "measure": "Given a synthetic cross-document fixture with a plausible interpretation and conflicting evidence, the participant can inspect its grounds, answer or decline a pertinent question, correct or challenge Abigail's interpretation, and see the resulting qualified understanding. Assess the opportunity and quality of reflection separately from any participant-reported learning; do not infer self-understanding from assent. Given differing views of pertinence, each perspective and its grounds can be explored; identify a reasoned shared or revised assessment or an unresolved difference without requiring agreement. Demonstrate a focused Abigail-originated question assessed to clear the very high pertinence threshold and a lower-pertinence enquiry deferred or investigated internally without asking the person.",
           "measurement": "judgement",
           "evaluation": "human-judgement",
           "businessConsequence": "Enable reciprocal development of understanding rather than one-way information retrieval."
@@ -963,14 +967,15 @@
         "id": "model-reflect-together",
         "type": "Model",
         "name": "Reflect and clarify together",
-        "description": "A participant explores an interpretation or connection surfaced by Abigail. Abigail exposes its grounds and uncertainty and offers a pertinent question. The participant may reflect, clarify, disagree or decline. Abigail revises or qualifies its own interpretation where warranted, or retains unresolved disagreement and distinct attribution. The participant and Abigail may discuss what deserves cognitive attention, exchange reasons and revise their own assessments of pertinence or retain their difference.",
+        "description": "A participant explores an interpretation or connection surfaced by Abigail. Abigail exposes its grounds and uncertainty and may independently initiate a focused human-directed question only when assessed to have very high contextual pertinence. The participant may reflect, clarify, disagree or decline. Abigail revises or qualifies its own interpretation where warranted, or retains unresolved disagreement and distinct attribution. The participant and Abigail may discuss what deserves cognitive attention, exchange reasons and revise their own assessments of pertinence or retain their difference. Either party can initiate dialogue; Abigail may defer internal enquiries rather than interrupt the person.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
           ]
         },
         "interaction": [
@@ -1011,16 +1016,17 @@
         "id": "requirement-reflective-contribution",
         "type": "Requirement",
         "name": "Support reflective understanding",
-        "description": "Abigail SHALL surface relevant connections, uncertainties and dissonance with intelligible grounds and offer pertinent opportunities for reflection or clarification without requiring assent or continued engagement.",
+        "description": "Abigail SHALL surface relevant connections, uncertainties and dissonance with intelligible grounds and offer pertinent opportunities for reflection or clarification without requiring assent or continued engagement. Independently initiated human-directed questions must meet the high-pertinence constraint.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
           "evidence": [
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
           ],
           "category": "governance",
-          "acceptance": "Given the fixture with tension between two stated purposes, present the connection and grounds with uncertainty and offer a relevant reflective question. A participant can explore, disagree or decline without losing access to understanding. Judge the relevance and evidential grounding of the interaction, not agreement or engagement."
+          "acceptance": "Given the fixture with tension between two stated purposes, present the connection and grounds with uncertainty and offer a reflective question if it meets the very high pertinence threshold. A participant can explore, disagree or decline without losing access to understanding. Judge the relevance and evidential grounding of the interaction, not agreement or engagement."
         }
       }
     },
@@ -1146,6 +1152,34 @@
         "from": "requirement-dialogic-pertinence",
         "to": "model-reflect-together",
         "rationale": "Constrains this interaction to establish and reconsider cognitive attention according to contextual pertinence."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-high-pertinence-human-enquiry",
+        "type": "Requirement",
+        "name": "Initiate only very highly pertinent human enquiries",
+        "description": "Abigail SHALL be capable of independently initiating questions to the individual or authorised organisational participant in a two-way interaction, but only when its assessment establishes very high contextual pertinence. Distinguish internal enquiry from the use of human attention; preserve reasons, defer or resolve lesser enquiries internally, and respect the person's capacity and ability to decline.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from the owner's explicit requirement on 7 December 2026 that Abigail can ask questions but only when it considers them very highly pertinent; implementation and threshold calibration remain open.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
+          ],
+          "category": "governance",
+          "acceptance": "Given a fixture with competing enquiries, ask a focused consequential question for which the participant can meaningfully contribute only when the reasoned assessment clears the very high contextual pertinence threshold. Demonstrate that less pertinent or duplicative enquiries do not generate human-directed questions; they may be deferred or explored internally. Preserve reasons and allow decline without repeated prompting. Distinguish routine clarification necessary to complete a user-requested interaction from unsolicited cognitive enquiry; no numerical threshold or continuous operation is prescribed."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-high-pertinence-human-enquiry",
+        "to": "model-reflect-together",
+        "rationale": "Constrain reciprocal question initiation to protect human attention while supporting meaningful cognitive development."
       }
     }
   ]
