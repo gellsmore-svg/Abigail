@@ -832,16 +832,17 @@
         "id": "requirement-context-boundary",
         "type": "Requirement",
         "name": "Preserve information boundaries",
-        "description": "Abigail SHALL enable authorised participants to locate and retrieve relevant understanding in an intelligible form while applying the relevant access and authority boundaries to original sources and derived understanding before retrieval or disclosure.",
+        "description": "Abigail SHALL enable authorised participants to locate and retrieve relevant understanding in an intelligible form. It SHALL enforce applicable access and authority boundaries before selecting or using source and derived information for understanding, including question generation, inference and revision, and before retrieving or disclosing results.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Cross-cutting constraints"
           ],
-          "acceptance": "Given a private source and a shared source, authorised participants can locate and inspect permitted relevant understanding with its grounds and uncertainty; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query.",
+          "acceptance": "Given a private source and a shared source, authorised participants can locate and inspect permitted relevant understanding with its grounds and uncertainty; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query. In a negative control, supply denied evidence that would otherwise alter a cognitive question, inference or revision. Verify it is excluded from the evidence available to the interaction and does not ground any question, inference or revised interpretation in the authorised context. Verify that an equivalent authorised contribution can inform a revision and that any explanation of limits respects the same disclosure boundary.",
           "category": "governance"
         }
       }
@@ -862,16 +863,17 @@
         "id": "requirement-distinct-contexts",
         "type": "Requirement",
         "name": "Distinguish individual and organisational contexts",
-        "description": "Abigail SHALL distinguish individual understanding, represented third-party intentions and organisational understanding; no implicit transfer of ownership or authority occurs through shared evidence.",
+        "description": "Abigail SHALL distinguish individual understanding, represented third-party intentions and organisational understanding. Ground organisational attribution in attributable evidence and declared authority, and preserve unresolved attribution explicitly. Assess formal permissions to access information or act separately from attribution. Shared evidence does not transfer ownership or authority.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Organisational attribution and consequential dissonance"
           ],
-          "acceptance": "Given the same subject in individual and organisational fixtures, keep contexts and attribution distinguishable and do not treat an individual's assertion as an organisational decision without grounds.",
+          "acceptance": "Given the same subject in individual and organisational fixtures, preserve distinct contexts and attribution. Given conflicting participant accounts, identify the attributable statements and any declared organisational basis. Leave organisational attribution unresolved when that basis is missing or contested. Do not infer informal political authority or personal motives, or grant access or action permission based on attribution.",
           "category": "governance"
         }
       }
@@ -1203,16 +1205,17 @@
         "id": "requirement-high-pertinence-human-enquiry",
         "type": "Requirement",
         "name": "Initiate only very highly pertinent human enquiries",
-        "description": "Abigail SHALL be capable of independently initiating questions to the individual or authorised organisational participant in a two-way interaction, but only when its assessment establishes very high contextual pertinence. Distinguish internal enquiry from the use of human attention; preserve reasons, defer or resolve lesser enquiries internally, and respect the person's capacity and ability to decline.",
+        "description": "Abigail SHALL be capable of independently initiating a focused question to the individual or authorised organisational participant only when two reasoned assessments warrant it. Resolving the question must have very high contextual pertinence to understanding. Asking this participant now must also be warranted by what they can contribute in light of available authorised evidence and other ways to resolve it, their timing and capacity, and any prior decline. Preserve the reasons for both assessments and respect decline.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Derived from the owner's explicit requirement on 7 December 2026 that Abigail can ask questions but only when it considers them very highly pertinent; implementation and threshold calibration remain open.",
           "evidence": [
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Pertinence of a question and of asking it now"
           ],
           "category": "governance",
-          "acceptance": "Given a fixture with competing enquiries, ask a focused consequential question for which the participant can meaningfully contribute only when the reasoned assessment clears the very high contextual pertinence threshold. Demonstrate that less pertinent or duplicative enquiries do not generate human-directed questions; they may be deferred or explored internally. Preserve reasons and allow decline without repeated prompting. Distinguish routine clarification necessary to complete a user-requested interaction from unsolicited cognitive enquiry; no numerical threshold or continuous operation is prescribed."
+          "acceptance": "Demonstrate a focused question whose resolution materially advances understanding and for which this participant can make a meaningful contribution at a suitable time that authorised evidence or less intrusive enquiry cannot reasonably supply. Demonstrate two restraint cases. First, withhold an easy-to-ask question whose answer would add too little to understanding. Second, keep a highly pertinent internal enquiry from becoming a human-directed question when authorised evidence suffices or asking this person now would disregard capacity, timing or a prior decline. Record the reasons for selection, deferral or internal exploration and allow the participant to decline without repeated prompting. Distinguish necessary clarification in a requested interaction from unsolicited cognitive enquiry. Judge both assessments qualitatively."
         }
       }
     },
@@ -1261,15 +1264,15 @@
       "question": {
         "ID": "OQ-001",
         "Question": "What evidence establishes that an intent belongs to an organisation when participants or roles disagree?",
-        "Context": "The model distinguishes expressed individual intentions, attributed third-party intentions and organisational intentions. Criteria for speaking on behalf of the organisation remain open.",
+        "Context": "The fixture needs an evidence-grounded rule for distinguishing declared organisational attribution from expressed individual views, including unresolved cases. Formal access and action permissions are separate. Informal influence and motives are outside scope.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "High",
         "Owner": "Graham",
-        "Blocks": "Acceptance criteria for organisational attribution and disagreement",
+        "Blocks": "requirement-distinct-contexts, requirement-intention-ownership",
         "Resolution": "unresolved",
-        "Evidence": "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Questions for owner review"
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Organisational attribution and consequential dissonance"
       }
     },
     {
@@ -1277,15 +1280,15 @@
       "question": {
         "ID": "OQ-002",
         "Question": "How should access limits propagate through derived claims, cross-source relationships and explanations of missing context?",
-        "Context": "The first fixture includes a denied source. Decide when a participant may be told that an answer is scope-limited and what can be said when the existence or linkage of restricted material is itself sensitive.",
+        "Context": "The fixture includes a denied source. Set the permitted explanation of limits when source existence or linkage is sensitive, and verify exclusion before question generation, inference and revision as well as at retrieval.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "High",
         "Owner": "Graham",
-        "Blocks": "Access-boundary negative controls and wording of permitted limitations",
+        "Blocks": "requirement-context-boundary, requirement-inference-not-authority",
         "Resolution": "unresolved",
-        "Evidence": "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding"
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Cross-cutting constraints"
       }
     },
     {
@@ -1293,15 +1296,15 @@
       "question": {
         "ID": "OQ-003",
         "Question": "When does an on-demand reflection cycle begin, stop or resume, and how is available attention allocated?",
-        "Context": "Abigail originates pertinent cognitive intents and may defer them within capacity. Reflection invocation, resumption and the treatment of deferred enquiries are open.",
+        "Context": "Use an on-demand reflection cycle with an explicit capacity limit and deliberate deferral for the first fixture. Longer-term invocation, resumption and capacity allocation remain open.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "Medium",
         "Owner": "Graham",
-        "Blocks": "Design of reflection invocation and capacity cases",
+        "Blocks": "None",
         "Resolution": "unresolved",
-        "Evidence": "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Scope and fixture blockers"
       }
     },
     {
@@ -1309,15 +1312,15 @@
       "question": {
         "ID": "OQ-004",
         "Question": "What qualitative evidence distinguishes very highly pertinent Abigail-initiated questions from enquiries to defer and routine task clarification?",
-        "Context": "Owner direction sets a high threshold and allows decline. The fixture needs positive, restraint and decline cases and a way to judge them without presupposing a numeric threshold.",
+        "Context": "Agree qualitative criteria for both the value of resolving an enquiry and the case for asking this participant now. The fixture needs positive, low-value restraint and high-value but unwarranted-to-ask restraint cases.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "High",
         "Owner": "Graham",
-        "Blocks": "Review criteria for initiating human-directed enquiry",
+        "Blocks": "requirement-high-pertinence-human-enquiry, requirement-reflective-contribution",
         "Resolution": "unresolved",
-        "Evidence": "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry"
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Pertinence of a question and of asking it now"
       }
     },
     {
@@ -1325,15 +1328,15 @@
       "question": {
         "ID": "OQ-005",
         "Question": "What qualifies a newly derived distinction or relationship as new information, and when should revised interpretations coexist?",
-        "Context": "A changed relation may be grounded in existing evidence. Establish the criteria for a warranted revision, an unresolved alternative and repeated processing without informational change.",
+        "Context": "The fixture needs one agreed example of newly grounded relational information, one unchanged case and an unresolved alternative, with inspectable prior interpretations. Supplier representation remains open.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "High",
         "Owner": "Graham",
-        "Blocks": "Evaluation of relational change and history across reflection",
+        "Blocks": "requirement-revisable-understanding, requirement-autonomous-cognition, requirement-cognitive-chronology",
         "Resolution": "unresolved",
-        "Evidence": "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Evolving semantic understanding"
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Scope and fixture blockers"
       }
     },
     {
@@ -1341,15 +1344,15 @@
       "question": {
         "ID": "OQ-006",
         "Question": "What evidence, semantic discrimination and evolving-interpretation responsibilities belong to Abigail, Tirzah and Mahalath?",
-        "Context": "Supplier boundaries and actual compatible model identities require evidence. The initial local fixture can exercise the product purpose before integration contracts are agreed.",
+        "Context": "Use a local authorised evidence interface for the first fixture. Investigate Tirzah's memory primitives and coexisting mapping views and Mahalath's semantic discrimination separately from Abigail's retrieval strategy, interpretation and pertinence. Verify actual supplier identities before any federation.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "Medium",
         "Owner": "Graham",
-        "Blocks": "Supplier integration and any future federated contribution links",
+        "Blocks": "None",
         "Resolution": "unresolved",
-        "Evidence": "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Federation"
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Scope and fixture blockers"
       }
     },
     {
@@ -1357,15 +1360,259 @@
       "question": {
         "ID": "OQ-007",
         "Question": "How will the first fixture distinguish a sound opportunity for reflection from participant-reported learning, and what evidence justifies a later realisation?",
-        "Context": "The participant owns the judgement of their learning. Use observed interaction and independent criteria for quality, with participant-reported change as separate evidence.",
+        "Context": "Use an independent rubric for the quality of reflective opportunity in the first fixture and keep participant-reported learning separate. The evidence needed to choose a broader realisation remains open.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "Medium",
         "Owner": "Graham",
-        "Blocks": "Human judgement rubric and prioritisation of further realisations",
+        "Blocks": "None",
         "Resolution": "unresolved",
-        "Evidence": "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding"
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Scope and fixture blockers"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-review-20261207",
+        "path": "design-work/initial-product-iomr/REVIEW-DIRECTION.md",
+        "ref": "263aab6a3a6b602804f6779d5aa028beb1d2d73d"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-establish-understanding",
+        "rationale": "Initial understanding must select only authorised evidence before drawing its first conclusions.",
+        "id": "requirement-context-boundary-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-revisit-understanding",
+        "rationale": "Reconsideration applies the same source and derived access limits before revising earlier interpretation.",
+        "id": "requirement-context-boundary-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Internal questions and inferences must use evidence available to the authorised cognitive context.",
+        "id": "requirement-context-boundary-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-reflect-together",
+        "rationale": "Reciprocal reflection applies access limits to grounding and disclosure before exchanging interpretations.",
+        "id": "requirement-context-boundary-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-establish-understanding",
+        "rationale": "Initial differentiation of meaning must retain the authority and context of each represented claim.",
+        "id": "requirement-distinct-contexts-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-revisit-understanding",
+        "rationale": "Revision keeps attribution anchored to the applicable individual or organisational context.",
+        "id": "requirement-distinct-contexts-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Autonomous reflection maintains distinct represented contexts and grounds organisational attribution explicitly.",
+        "id": "requirement-distinct-contexts-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-reflect-together",
+        "rationale": "The discussion keeps the participant's expressed perspective distinct from attributable organisational understanding.",
+        "id": "requirement-distinct-contexts-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-revisit-understanding",
+        "rationale": "Changes in interpretation must preserve the grounds for the earlier and the revised understanding.",
+        "id": "requirement-evidence-grounding-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Provisional cognitive enquiries and inferences require inspectable grounds and uncertainty.",
+        "id": "requirement-evidence-grounding-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-reflect-together",
+        "rationale": "A clarification must retain its attribution and evidential role when it changes an interpretation.",
+        "id": "requirement-evidence-grounding-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-query-authorised-understanding",
+        "rationale": "Queries presenting available conclusions identify their permitted grounds and uncertainty.",
+        "id": "requirement-evidence-grounding-specifies-model-query-authorised-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-revisit-understanding",
+        "rationale": "Reconsideration must retain contradictions that remain unresolved after new evidence arrives.",
+        "id": "requirement-explicit-dissonance-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Autonomous enquiries must retain consequential conflict and meaningful competing interpretations.",
+        "id": "requirement-explicit-dissonance-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-reflect-together",
+        "rationale": "A disagreement emerging from discussion remains visible with its grounds and respective perspectives.",
+        "id": "requirement-explicit-dissonance-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-query-authorised-understanding",
+        "rationale": "Authorised retrieval must preserve relevant unresolved dissonance within applicable access limits.",
+        "id": "requirement-explicit-dissonance-specifies-model-query-authorised-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-establish-understanding",
+        "rationale": "The first interpretation and its origin form the beginning of the recoverable cognitive record.",
+        "id": "requirement-cognitive-chronology-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Autonomous changes to enquiries and interpretations must retain their grounds and sequence.",
+        "id": "requirement-cognitive-chronology-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-reflect-together",
+        "rationale": "A recorded change prompted by dialogue must retain the prior interpretation and the clarifying input.",
+        "id": "requirement-cognitive-chronology-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-establish-understanding",
+        "rationale": "Instructions represented in initial evidence do not confer authority to act on their content.",
+        "id": "requirement-inference-not-authority-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-revisit-understanding",
+        "rationale": "A new source or revised interpretation does not by itself authorise access or action.",
+        "id": "requirement-inference-not-authority-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-reflect-together",
+        "rationale": "The understanding exchanged in dialogue cannot by itself authorise external action or additional access.",
+        "id": "requirement-inference-not-authority-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-008",
+        "Question": "When does materially consequential dissonance warrant an authorised candidate-risk handoff to Ellensúly?",
+        "Context": "Investigate a future boundary for grounded contextual exposures, applicable balancing risks and explicit incomplete-understanding gaps. Distinguish absence of understanding and investigative cost from evidence of a genuine balancing relation. Disagreement or a cognitive intent alone does not authorise publication or action.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Organisational attribution and consequential dissonance"
       }
     }
   ],

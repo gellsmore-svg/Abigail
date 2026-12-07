@@ -13,18 +13,19 @@ empty until model integration.
 | Proposal | [proposal-028ef4af4248ea7e0ab80439](../../.scl/proposals/proposal-028ef4af4248ea7e0ab80439.json) |
 | State | `proposed`, awaiting human review |
 | Current model revision | `368fe1d43b961799cad531c0979fbfdb01bcd9eb28ecb40865365ad3c71e8357` |
-| Proposal revision | `5a8538364b33967a997d4ff25a93e8922a1c934a9805337cc7abeb6361f5943e` |
-| Preview candidate revision | `82ecf8170c50d764a7c3447ccb19cf11d7b973ba9ce91f7c7b837bbca8b4b53f` |
+| Proposal revision | `b103af031f1291c202fc2e99f96e0304269dc580049be4ff6bf6448456762da2` |
+| Preview candidate revision | `ee0622e3e2cf742c1213b185850bbcb284b4095e006c4c2a67eb560e1143eb6b` |
 
 The candidate revision is for the service's default preview reviewer. The
 actual reviewer identity is part of the integrated provenance.
 
-The proposal contains 37 records, 50 relationships, two source declarations
-and seven open questions. Both source references identify Git commits whose
-file bytes match the local evidence. The original source aliases, paths and
-82 citations across eight distinct anchors were preserved. Three trace links
-make the existing revision and intent-ownership requirements explicit during
-autonomous reflection and connect that interaction to evolving understanding.
+The proposal contains 37 records, 72 relationships, three source declarations
+and eight open questions. The initial review added three links for autonomous
+reflection. The PR review added 22 links that reuse existing requirements
+across interactions. Three requirements were clarified, covering contextual
+access, attribution and Abigail-initiated enquiries. Each declared source
+matches its Git revision, including the new source for the review direction.
+[Review direction](REVIEW-DIRECTION.md)
 
 ## Traceability and semantic review
 
@@ -55,16 +56,43 @@ original basis and its evidence in provenance. [Design basis](design-basis.md)
 
 The fixture criteria distinguish the participant's expressed perspective
 from Abigail's interpretation, reflective opportunity from participant-reported
-learning, and cognitive intent from permissions. The authorised fixture leaves
-the memory representation, reflection scheduling and supplier contracts open.
+learning, and attribution from formal permissions. Organisational attribution
+requires attributable evidence and a declared basis. Where that basis is
+missing or contested the attribution remains unresolved.
+
+The cross-cutting links apply access, evidence grounding, explicit dissonance
+and contextual attribution across all five interactions. Chronology and
+authority constraints also apply where an interaction changes cognitive state.
+The acceptance criteria now check exclusion of denied sources during evidence
+selection, question generation, inference and revision as well as retrieval.
+The question criteria include a positive case and two distinct restraint cases.
+One asks whether the answer would materially advance understanding. The other
+asks whether this participant should be asked now, even if resolving the
+enquiry is highly pertinent.
+
+This trace covers the initial cross-document fixture. Dynamic ontology,
+taxonomy and ever-present perspectives remain later realisations of the
+wider product vision.
 
 ## Open questions
 
-`OQ-001`–`OQ-007` are proposed for the canonical question register. They
-cover organisational attribution, access through derived understanding,
-reflection timing and capacity, the very high pertinence threshold, what
-qualifies as new derived information, supplier responsibilities and assessment
-of reflection. Full wording and evidence are in the service proposal.
+Four questions have stable requirement IDs in the current `Blocks` field.
+The pinned SCL candidate stores these as text. Framework readiness reporting
+is tracked in [SCL #78](https://github.com/gellsmore-svg/SCL/issues/78).
+
+| Question | First-fixture acceptance decision |
+| --- | --- |
+| `OQ-001` | Evidence for organisational attribution and unresolved claims |
+| `OQ-002` | Access before derivation and permitted explanations of limits |
+| `OQ-004` | Qualitative criteria for both pertinence assessments |
+| `OQ-005` | Warranted relational change, earlier interpretation and unresolved alternatives |
+
+The first fixture can use on-demand reflection, a local authorised evidence
+interface and an independent rubric while `OQ-003`, `OQ-006` and `OQ-007`
+remain open. `OQ-008` records the separate Ellensúly investigation for
+consequential dissonance, grounded balancing risks and explicit gaps. These
+four questions are open with no first-fixture blockers. Full wording and
+evidence are in the service proposal.
 
 ## SCL limitations
 
@@ -90,12 +118,13 @@ remain unverified. The first tranche uses local intent coverage.
 
 ## Next steps
 
-1. Review the root wording, eight refinements and three added trace links with
-   Graham. Resolve the open questions that affect first-fixture acceptance,
-   then record genuine model approval and integrate through SCL.
+1. Review the revised access, attribution and enquiry criteria with Graham
+   and settle the four first-fixture acceptance questions. Record genuine
+   model approval and integrate through SCL.
 2. Define the authorised synthetic fixture and independent evaluation rubric.
-   Include conflicting claims, revised interpretation of unchanged evidence,
-   an access-denial case, appropriate question initiation and restraint, and
-   a participant who declines or disagrees.
-3. Revisit supplier boundaries once the fixture establishes a concrete
-   integration need and compatible identities can be verified.
+   Include a denied source that would otherwise affect cognition, a grounded
+   revision of unchanged evidence, both question-restraint cases and a
+   participant who declines or disagrees.
+3. Revisit wider realisations and the Tirzah, Mahalath and Ellensúly boundaries
+   when evidence establishes concrete integration needs and compatible model
+   identities can be verified.
