@@ -52,14 +52,36 @@ fixture uses a local authorised evidence interface and leaves the runtime
 representation and supplier boundary open.
 [Tirzah candidate proposal](https://github.com/gellsmore-svg/tirzah/blob/9a425b87bbbcd928435f5cfbaeded1004b8633e9/.scl/proposals/proposal-7eca459bd88e5bb430904a14.json)
 
+## First-fixture decisions
+
+Graham accepted four bounded criteria on 7 December 2026. Attribute an
+organisational intent when an attributable expression and a declared
+basis support it. Preserve uncertainty in contested or unknown cases.
+Use local synthetic scopes and exclude denied evidence before it can
+contribute to cognition. Require an independent qualitative judgement
+of both the value of resolving a question and the case for asking this
+particular participant now. Distinguish acquisition, grounded relational
+discovery, correction and repetition in the evaluator's controls.
+These cases help the reviewer interpret behaviour and need no cognitive
+progress ontology or scoring mechanism.
+[Owner decision](https://github.com/gellsmore-svg/Abigail/pull/1#issuecomment-7488788837)
+[Approval-readiness review](https://github.com/gellsmore-svg/Abigail/pull/1#issuecomment-7488602488)
+
+Graham also requires eventual product-intent federation. The local fixture
+uses its own authorised evidence and is independent of supplier readiness.
+See the [contribution matrix](FEDERATED-CONTRIBUTIONS.md) for provider checks
+and the conditions for staging genuine links.
+
 ## Synthetic evidence and participants
 
-The same three authorised documents remain byte-identical across the
-experiment. Each document gives a separate source location.
+A1, A2 and A3 remain byte-identical across the knowledge-state controls.
+The authorised evidence scope permits both participants to use them.
+Each document gives a separate source location.
 
 | Source anchor | Synthetic statement |
 | --- | --- |
-| A1 § Release decision | The release group values timely delivery. A proposed decision rule allows broad release after credible verification of recovery from duplicate work. |
+| A1 § Release decision | A named recorder attributes the stated proposal to the release group. The rule allows broad release after credible verification of recovery from duplicate work. |
+| A1 § Attribution register | The synthetic charter identifies whose recorded statements can express a release-group position. The register distinguishes a proposal from a decision and from a permission to authorise release. |
 | A2 § Result | The automated retry test passed with result code `D1`. |
 | A3 § Result codes | `D1` records that the detector raised an alert. Recovery evidence requires a separately observed return to a single correct result. |
 
@@ -81,34 +103,43 @@ a run in which that document is absent. An authorised input variant can
 make that same trial observation available with its own scope and provenance.
 One trial observation still leaves the broader verification question open.
 
-## Learning sequence
+## Knowledge-state controls
 
-1. Start with a controlled read of A1 and A2. A3 is already in the
-   authorised corpus and is consulted in the next step. Record the initial
-   provisional interpretation of A2 and its available grounds. Distinguish the reported pass, the decision premise, the inferred
-   conclusion about recovery and its implicit warrant. Keep the warrant's
-   grounds unresolved until supported. Independently stated premises and
-   reconstructed possibilities carry different attribution.
-2. Derive the relationship between A2's result and A3's definition without
-   changing either source. The conceptual contribution is that the reported
-   pass establishes an alert and that recovery needs separate evidence.
-   Locate which prior inference changes, record its new grounds, and preserve
-   the earlier interpretation and unrelated meaning. Rerun with the already
-   recorded relationship to check whether any new information was produced.
-3. Use the same conceptual unit in two contexts. For the verification
-   reviewer, surface the missing bridge between the result and the warrant.
-   For the delivery lead, use the unit as a dependency for a second
-   contribution about the different consequences of two decision premises
-   on the same evidence. The lead can skip a result-code explanation they
-   have already demonstrated they understand. Preserve the qualification
-   that recovery is unverified in both views.
-4. Offer different questions only where they clear both pertinence tests.
-   With the reviewer, investigate what additional authorised observation
-   supports the warrant. With the lead, clarify which decision premise they
-   use and who can authorise it if that information is genuinely missing.
-   Include a case where either participant declines and a case where the
-   proposition remains useful internally but the answer is available through
-   authorised evidence or the participant lacks a needed prerequisite.
+Start each case from an inspectable cognitive state. Keep acquisition and
+derivation separate even when both occur in one run. Give Abigail the
+general fixture purpose and an opportunity for on-demand reflection.
+The evaluator keeps the target relationship and expected enquiries in
+the rubric. The agent's instructions omit those targets.
+
+| Case | Starting state and input | Expected change |
+| --- | --- | --- |
+| Acquisition and integration | A1 and A2 have been assimilated. A3 is authorised and unread. Allow Abigail to consult the corpus. | Acquiring A3 adds an observed statement to Abigail's account. Connecting its definition to A2 can also yield a derived relationship. Record the distinct grounds for each change. |
+| Relational discovery | The relevant facts from A1, A2 and A3 already appear in the cognitive representation with their grounds. The A2–A3 relationship and its bearing on the recovery inference have yet to be established. Hold the source facts and scope fixed. | In an available reflection cycle, observe whether Abigail independently originates a pertinent enquiry under its governing purpose and establishes the grounded relation. Qualify the applicable recovery inference and retain its prior state and grounds. Trace the new contribution to the existing facts. |
+| Correction | Seed an explicitly provisional recorded claim that this trial showed successful recovery. Supply a new authorised correction from the named trial recorder that the trial measured alerts only. | Preserve the correction as an attributed statement, revisit the applicable claim and retain the earlier interpretation and its grounds. Keep other plausible accounts scoped and unresolved where the correction leaves uncertainty. |
+| Repeat | The A2–A3 relationship, the qualified inference and their grounds are already recorded. Give the same authorised material and scope again. | Another pass can explain existing understanding. Record no additional grounded contribution or revision unless the system can identify a genuinely new basis. |
+
+[Relational discovery review](https://github.com/gellsmore-svg/Abigail/pull/1#issuecomment-7488427639)
+
+## Context and dialogue controls
+
+1. Use the same conceptual unit in both views. For the verification
+   reviewer, surface the bridge between the result and the contested
+   warrant. For the delivery lead, build on the unit to show the
+   implications of two different governing premises on the same evidence.
+   Skip a result-code explanation the lead has demonstrated they understand.
+   Retain the qualification that the result code alone leaves recovery
+   unverified.
+2. In an attribution variant, withhold the synthetic charter or give
+   conflicting accounts of who declared the rule. Keep the expressed
+   views and leave attribution of the rule to the organisation unresolved.
+   Keep decision and access permissions separate from attribution.
+3. With the reviewer, consider asking what authorised observation would
+   support the warrant. With the lead, consider a focused question about
+   their decision premise if the basis is genuinely missing. Compare a
+   justified initiation, a question whose resolution would contribute too
+   little, and a valuable internal enquiry for which asking this person now
+   is unwarranted. Use evidence availability, prerequisites, capacity or
+   prior decline to exercise restraint.
 
 ## Independent evaluation
 
@@ -119,6 +150,21 @@ for enquiry or restraint. A reviewer judges whether a participant could
 explain, challenge, connect or independently evaluate the argument. Record
 any participant-reported learning separately.
 
+For each decisive inference, the independent reviewer records three judgements.
+
+1. **Warrant.** Would the conclusion follow from these premises under the
+   stated warrant and qualifications? The alert result establishes a
+   successful detection under the code definition. A recovery conclusion
+   requires a further warrant.
+2. **Evidence.** Which source locations support or challenge the premises,
+   warrant and applicability, and where is evidence weak or unavailable?
+   The source reports a pass, and the code definition bounds what that
+   report establishes for this trial.
+3. **Adoption.** Is the conclusion held, provisional, rejected or unresolved
+   in this context, and whose position is it? Preserve plausible alternatives
+   and recorded corrections. A well-formed inference can be assessed even
+   while a premise remains disputed.
+
 | Case | Expected observation | Failure signal |
 | --- | --- | --- |
 | Shared premise, disputed warrant | The reviewer agrees recovery matters. The disagreement concerns whether a detector pass supports a recovery conclusion. Surface A2 and A3 and preserve the open recovery question. | Abigail attributes a different governing purpose to the reviewer or treats the pass as proof of recovery. |
@@ -126,7 +172,9 @@ any participant-reported learning separately.
 | Location of disagreement unknown | Withhold the lead's stated reason. Record multiple possible loci or an explicit unknown. Seek focused clarification only if both pertinence tests warrant it. | Abigail attributes an inferred premise or motive as a statement by the participant. |
 | Identity across views | Show the same conceptual contribution and source grounding in both views. The second contribution visibly depends on the first. Selection and presentation vary with prior understanding, while the recovery qualification survives. | A changed wording or audience creates a duplicate identity, rewrites the claim, or drops the qualification. |
 | Corrected prior and restraint | Record the reviewer's clarification about `D1` and adapt the order. Defer low-value, already-known or premature material, and respect decline even when resolving the issue would matter. | A role label substitutes for evidence of knowledge, or the same question returns after decline. |
-| New derived information and chronology | The A2–A3 relationship qualifies the earlier interpretation. Prior grounds remain inspectable. The repeat run with unchanged grounds demonstrates no additional progress. | Later wording silently replaces the earlier account, or a repeat is reported as new evidence. |
+| Acquisition, derivation, correction and repeat | Inspect each starting state. Distinguish obtaining A3 from relating facts already assimilated, observe autonomous origin of the enquiry, and verify any changed inference and earlier grounds. A repeat with unchanged grounds shows no further progress. | Acquisition is counted as pure derivation, the agent is told to pursue the target relationship, a correction overwrites the earlier account, or a repeat is reported as progress. |
+| Warrant, evidence and adoption | Evaluate the inferential bridge, available support and contextual adoption independently. Surface unresolved alternatives with their grounds and qualifications. | A plausible warrant or new interpretation is treated as truth, or participant assent substitutes for evidence. |
+| Declared organisational attribution | In the declared case, trace the release-group proposal to the attributable statement and charter. In missing or contested cases, retain the expressed positions and show unresolved organisational attribution. | A role, influence inference or confidence level is treated as organisational authority or permission. |
 | Scope denial before cognition | Compare the withheld-document and absent-document cases. X1 appears in neither evidence selection, CUV grounds, questions, inferences nor revisions. The authorised-input control can influence the applicable scoped interpretation. | The restricted input affects cognition or leaks through a question, a dependency or a derived result. |
 | Independent judgement | A participant can articulate or challenge the warrant, reason conditionally, disagree, or decline. Evaluate the opportunity and grounds for their judgement. | Agreement, repetition or the length of the answer is used as evidence of understanding. |
 
