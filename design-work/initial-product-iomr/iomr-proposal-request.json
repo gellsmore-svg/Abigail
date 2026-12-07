@@ -26,11 +26,11 @@
         "id": "intent-evolving-understanding",
         "type": "Intent",
         "name": "Coherent evolving understanding",
-        "description": "Develop and sustain coherent, evolving understanding within the context of an individual or organisation.",
+        "description": "Develop and sustain coherent, evolving understanding of an individual or organisation and the context in which they operate, and make that understanding visible and accessible to them.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "inference": "Proposed formulation of the owner clarification on 7 December 2026: primary purpose is understanding and making it visible and accessible to the individual or organisation being understood; further purpose-serving uses are extensions. The wider context preserves the existing vision; exact wording remains for review.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent",
             "abigail-vision:README.md#Vision"
@@ -260,7 +260,7 @@
         "id": "outcome-inspectable-understanding",
         "type": "Outcome",
         "name": "Inspectable cross-document understanding",
-        "description": "A person can inspect an evidence-grounded account of meaning and intentions across authorised documents, including dissonance and uncertainty.",
+        "description": "The individual being understood or an authorised participant of the organisation being understood can discover and inspect Abigail's evidence-grounded account of meaning and intentions across authorised documents, including dissonance and uncertainty.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -269,7 +269,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "measure": "Given synthetic documents with shared subject, ambiguity, distinct speakers and conflicting purposes, a reviewer can trace substantive claims to source locations, distinguish attribution from grounds, identify ownership of represented intentions, and inspect unresolved conflict.",
+          "measure": "Given synthetic documents with shared subject, ambiguity, distinct speakers and conflicting purposes, an authorised participant can locate and inspect the account in an intelligible form, trace substantive claims to source locations, distinguish attribution from grounds, identify ownership of represented intentions, and inspect unresolved conflict.",
           "measurement": "judgement",
           "evaluation": "human-judgement",
           "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
@@ -718,7 +718,7 @@
         "id": "outcome-bounded-understanding",
         "type": "Outcome",
         "name": "Context-appropriate understanding",
-        "description": "A person retrieves understanding appropriate to the authorised individual or organisational context without disclosure of restricted derived information.",
+        "description": "The individual or an authorised organisational participant can locate and retrieve relevant understanding appropriate to their context, including relevant uncertainty and limitations, without disclosure of restricted derived information.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -727,7 +727,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "measure": "Given a fixture with two permitted scopes and a denied source, a query from either scope cannot reveal the denied source or derived restricted content; missing access is distinguishable from absence of knowledge.",
+          "measure": "Given a fixture with two permitted scopes and a denied source, an authorised participant can locate and retrieve relevant understanding within their scope, including relevant evidence and uncertainty; a query cannot reveal the denied source or derived restricted content, and lack of access is distinguishable from absence of knowledge without leaking restricted information.",
           "measurement": "judgement",
           "evaluation": "human-judgement",
           "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
@@ -797,7 +797,7 @@
         "id": "requirement-context-boundary",
         "type": "Requirement",
         "name": "Preserve information boundaries",
-        "description": "Abigail SHALL apply the relevant access and authority boundaries to both original sources and derived understanding before retrieval or disclosure.",
+        "description": "Abigail SHALL enable authorised participants to locate and retrieve relevant understanding in an intelligible form while applying the relevant access and authority boundaries to original sources and derived understanding before retrieval or disclosure.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -806,7 +806,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "acceptance": "Given a private source and a shared source, authorised queries return permitted information; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query.",
+          "acceptance": "Given a private source and a shared source, authorised participants can locate and inspect permitted relevant understanding with its grounds and uncertainty; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query.",
           "category": "governance"
         }
       }
@@ -847,6 +847,52 @@
         "from": "requirement-distinct-contexts",
         "to": "model-query-authorised-understanding",
         "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-visible-accessible-understanding",
+        "type": "Intent",
+        "name": "Make understanding visible and accessible",
+        "description": "Enable the individual or organisation being understood to discover, inspect and retrieve Abigail's understanding in an intelligible form, including relevant grounds, uncertainty and dissonance, subject to legitimate information and authority boundaries.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Refinement of the owner-clarified primary purpose; not a choice of user interface or delivery mechanism.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-visible-accessible-understanding",
+        "to": "intent-evolving-understanding",
+        "rationale": "Visibility and accessibility are intrinsic refinements of Abigail's primary purpose, not merely presentation features."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-understanding",
+        "to": "intent-visible-accessible-understanding",
+        "rationale": "An inspectable account makes Abigail's understanding visible to the authorised individual or organisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-bounded-understanding",
+        "to": "intent-visible-accessible-understanding",
+        "rationale": "Context-appropriate retrieval makes understanding accessible without crossing legitimate boundaries."
       }
     }
   ]
