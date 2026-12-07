@@ -1,0 +1,5 @@
+# Abigail — active agent task
+
+**Start implementation now.** Owner-approved first cognitive realisation is tracked in [issue #4](https://github.com/gellsmore-svg/Abigail/issues/4), PR #1. The active implementation base is `origin/design/initial-product-iomr`, not this default branch. Fetch it and read its root `AGENTS.md` and `BUILD-NEXT.md` and the fixture. If the harness begins on main, base work on the active branch (or a new linked branch from it); preserve local changes, never reset or force-push. Do not stop at model approval or produce another modelling-only report.
+
+The first deliverable is executable local cognitive code, independent tests and observed behavioural evidence. Owner authorisation is recorded in PR #1 comment 7489584950. Formal SCL approval receipt and #90 are separate from isolated development; never bypass canonical governance. Commit/push working increments or provide precise evidence of a real blocker. Issue #4 is the current task; older modelling-only prompts are historical.
