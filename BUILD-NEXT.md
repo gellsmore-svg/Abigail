@@ -1,3 +1,10 @@
+# CURRENT NEXT TRANCHE — 7 December 2026, 22:00 UK
+OWNER SEQUENCING: substantive cognitive implementation waits for Tirzah's initial consumer contract, not for its final storage architecture. This supersedes the earlier instruction to build an independent temporary memory engine now. Track Tirzah #90 / PR #88 and Abigail #4. Do not duplicate Tirzah with a substitute persistence implementation. 
+Until consumer contract is available: review first-fixture requirements vs actual Tirzah public contract as it emerges; identify smallest needed primitives and send specific gaps upstream. Prepare independent evaluator, synthetic fixture inputs, explicit interface/acceptance checks and read-only validation of current model on reviewed SCL (main 89a44c2 includes claimed_basis fix). Prepare genuine approved-model integration path; #90 attestation is not permission to fabricate. No broad runtime build or new supplier dependency now.
+Once Tirzah provides a documented tested consumer contract and exact pin (offline JSON actual engine, evidence/revision/mapping/scoped access, restart), verify against fixture, record dependency and begin bounded cognitive implementation directly against that interface. If unmet, record gap and defer affected implementation rather than inventing competing store. Separate structural from model-driven tests, preserve CUV/rational dissonance/dual pertinence controls and independent evaluator. Federation #3 remains separate; no guessed supplier IDs. Report real readiness and evidence; keep owner updated on actual blockers. Earlier independent-prototype directions below are superseded for persistence and sequencing.
+
+---
+
 # BUILD NEXT — first executable cognitive realisation
 Status: ACTIVE BUILD AUTHORISATION — 7 December 2026.
 Owner approval: PR #1 comment 7489584950; accepted exact proposal-028ef4af4248ea7e0ab80439 revision ad31ac0e9404780cfdf71b945b6ca68faf2559781e360636be404e242d7371ec (reviewed head 5b8986c). Issues #2 and #3. The old CLI-MODELLING-PROMPT.md is historical for this tranche.
