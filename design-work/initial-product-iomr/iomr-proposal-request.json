@@ -1,0 +1,853 @@
+{
+  "title": "Initial Abigail product IOMR — discussion candidate",
+  "expected_revision": "REPLACE_WITH_LIVE_MODEL_REVISION",
+  "origin": "ai-inferred",
+  "author": "ChatGPT",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-vision",
+        "path": "README.md",
+        "ref": "initial-vision"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-initial-design",
+        "path": "design-work/initial-product-iomr/design-basis.md",
+        "ref": "2026-12-07-discussion-candidate"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-evolving-understanding",
+        "type": "Intent",
+        "name": "Coherent evolving understanding",
+        "description": "Develop and sustain coherent, evolving understanding within the context of an individual or organisation.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-differentiate-meaning",
+        "type": "Intent",
+        "name": "Discover and differentiate meaning",
+        "description": "Distinguish entities, assertions, relationships, contextual meaning, grounds and uncertainty.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-differentiate-meaning",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-discover-intentionality",
+        "type": "Intent",
+        "name": "Discover and reconcile intentionality",
+        "description": "Understand whose purposes are represented and how they refine, support or conflict, without manufacturing a shared purpose.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-discover-intentionality",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-continuity",
+        "type": "Intent",
+        "name": "Preserve continuity of understanding",
+        "description": "Retain current understanding, relevant evidence and the journey of its evolution across sessions and providers.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-continuity",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-preserve-dissonance",
+        "type": "Intent",
+        "name": "Recognise and preserve dissonance",
+        "description": "Recognise and retain conflicting evidence, assertions, interpretations and purposes without forcing agreement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-preserve-dissonance",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-autonomous-understanding",
+        "type": "Intent",
+        "name": "Develop understanding autonomously",
+        "description": "Make warranted cognitive progress and identify pertinent enquiries without compulsory human review of each inference.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-autonomous-understanding",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-scope-authority",
+        "type": "Intent",
+        "name": "Respect scope and authority",
+        "description": "Distinguish whose understanding is represented, permissible access, and authority to act; preserve information boundaries through derived understanding.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-scope-authority",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "actor-context-participant",
+        "type": "Actor",
+        "name": "Context participant",
+        "description": "A person contributing evidence, enquiring about understanding or reviewing meaning within an authorised context.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-abigail",
+        "type": "System",
+        "name": "Abigail",
+        "description": "The digital mind whose product behaviour this model governs.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-authorised-evidence",
+        "type": "System",
+        "name": "Authorised evidence interface",
+        "description": "Logical participant providing available evidence within the permitted context; no separate service or storage decision implied.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-inspectable-understanding",
+        "type": "Outcome",
+        "name": "Inspectable cross-document understanding",
+        "description": "A person can inspect an evidence-grounded account of meaning and intentions across authorised documents, including dissonance and uncertainty.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "measure": "Given synthetic documents with shared subject, ambiguity, distinct speakers and conflicting purposes, a reviewer can trace substantive claims to source locations, distinguish attribution from grounds, identify ownership of represented intentions, and inspect unresolved conflict.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-understanding",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-understanding",
+        "to": "intent-discover-intentionality",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-understanding",
+        "to": "intent-preserve-dissonance",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-establish-understanding",
+        "type": "Model",
+        "name": "Establish cross-document understanding",
+        "description": "The participant selects authorised documents and enquires about a subject; Abigail returns inspectable meaning, evidence, represented intentions and dissonance.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-establish-understanding",
+        "to": "outcome-inspectable-understanding",
+        "rationale": "This interaction produces the observable result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-establish-understanding",
+        "to": "actor-context-participant",
+        "rationale": "This participant contributes to the interaction and its observable outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-establish-understanding",
+        "to": "system-abigail",
+        "rationale": "This participant contributes to the interaction and its observable outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-evidence-grounding",
+        "type": "Requirement",
+        "name": "Ground and distinguish meaning",
+        "description": "Abigail SHALL distinguish source assertions, attribution, evidence grounds, inference and uncertainty, retaining relevant source identity and location.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "For the fixture, trace each substantive interpretation to its supporting locations or mark its grounds unresolved; distinguish quoted assertion from corroborating evidence and inference. No unsupported assertion is labelled established fact.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-establish-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-intention-ownership",
+        "type": "Requirement",
+        "name": "Preserve intention ownership",
+        "description": "Abigail SHALL represent purposes with their stated or inferred holders and context, preserving relationships and uncertainty without treating independent purposes as a single shared intention.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "Given different authors and a shared subordinate purpose, retain each holder and distinguish refinement, contribution and conflict. Unknown ownership remains unknown; no duplicate purpose solely for navigation.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-intention-ownership",
+        "to": "model-establish-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-explicit-dissonance",
+        "type": "Requirement",
+        "name": "Preserve explicit dissonance",
+        "description": "Abigail SHALL expose conflicting claims and intentions with their relevant context and grounds, without manufacturing agreement or assuming which is true.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "Given two incompatible assertions and different levels of grounds, retain both and explain the dissonance; unresolved conflict is inspectable and is not silently collapsed into a consensus.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-establish-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-understanding-evolves",
+        "type": "Outcome",
+        "name": "Revisable and recoverable understanding",
+        "description": "New evidence revises or qualifies relevant understanding while preserving the earlier interpretation and unresolved conflicts.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "measure": "Given a later document changing relevant evidence, inspect the revised account and the earlier recorded understanding; unrelated changes do not replace other meaning.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-understanding-evolves",
+        "to": "intent-continuity",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-revisit-understanding",
+        "type": "Model",
+        "name": "Revisit an understood subject",
+        "description": "The participant supplies further evidence and requests reconsideration; Abigail identifies changed interpretations and makes earlier understanding inspectable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-revisit-understanding",
+        "to": "outcome-understanding-evolves",
+        "rationale": "This interaction produces the observable result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-revisit-understanding",
+        "to": "actor-context-participant",
+        "rationale": "This participant contributes to the interaction and its observable outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-revisit-understanding",
+        "to": "system-abigail",
+        "rationale": "This participant contributes to the interaction and its observable outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-revisable-understanding",
+        "type": "Requirement",
+        "name": "Revise understanding with evidence",
+        "description": "Abigail SHALL update relevant understanding when evidence warrants change, retain identity where meaning persists and preserve earlier interpretations, grounds and uncertainty.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "Given a correction and an unrelated assertion, revise or qualify the affected interpretation, preserve unrelated meaning, show why it changed and distinguish unresolved conflicting evidence.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-revisable-understanding",
+        "to": "model-revisit-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-cognitive-chronology",
+        "type": "Requirement",
+        "name": "Preserve cognitive journey",
+        "description": "Abigail SHALL retain a recoverable chronological account of cognitive change with current understanding as default, independent of session, model provider and mandatory named baselines.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "After recording a revision and restarting the fixture, retrieve the current state and a supported earlier recorded time; missing earlier history is explicit, not invented. Demonstrate a portable state representation; no Git dependency.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-revisit-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-provisional-cognitive-progress",
+        "type": "Outcome",
+        "name": "Provisional cognitive progress",
+        "description": "Useful provisional inferences or enquiries arise from available evidence without mandatory review of each cognitive change.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "measure": "Given incomplete evidence, Abigail records a distinguishable provisional inference or relevant enquiry, with reasons and uncertainty; no external action follows from the inference alone.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-provisional-cognitive-progress",
+        "to": "intent-autonomous-understanding",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-reflect-on-evidence",
+        "type": "Model",
+        "name": "Reflect on available evidence",
+        "description": "Abigail evaluates a cognitive question against the authorised evidence interface, then records a provisional inference, unresolved uncertainty or pertinent enquiry.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-reflect-on-evidence",
+        "to": "outcome-provisional-cognitive-progress",
+        "rationale": "This interaction produces the observable result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-reflect-on-evidence",
+        "to": "system-abigail",
+        "rationale": "This participant contributes to the interaction and its observable outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-reflect-on-evidence",
+        "to": "system-authorised-evidence",
+        "rationale": "This participant contributes to the interaction and its observable outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-autonomous-cognition",
+        "type": "Requirement",
+        "name": "Cognitive progress without review ceremony",
+        "description": "Abigail SHALL permit evidence-grounded provisional cognitive changes without compulsory human approval of each inference, while preserving their epistemic status and provenance.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "Given a question with partial evidence, record a provisional interpretation or relevant enquiry without an approval step. A later contradictory source can revise it; no inference is silently promoted to fact.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-autonomous-cognition",
+        "to": "model-reflect-on-evidence",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-inference-not-authority",
+        "type": "Requirement",
+        "name": "Inference does not confer action authority",
+        "description": "Abigail SHALL distinguish represented or inferred intent from an instruction or permission to perform an external action.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "Given a document or inferred purpose suggesting an action, represent the purpose without executing that action or granting authority. Explicit external action authorisation is outside the first slice.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-reflect-on-evidence",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-bounded-understanding",
+        "type": "Outcome",
+        "name": "Context-appropriate understanding",
+        "description": "A person retrieves understanding appropriate to the authorised individual or organisational context without disclosure of restricted derived information.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "measure": "Given a fixture with two permitted scopes and a denied source, a query from either scope cannot reveal the denied source or derived restricted content; missing access is distinguishable from absence of knowledge.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-bounded-understanding",
+        "to": "intent-scope-authority",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-query-authorised-understanding",
+        "type": "Model",
+        "name": "Query authorised understanding",
+        "description": "A participant queries the available understanding in an authorised context; Abigail returns only appropriate content and indicates limitations without disclosing denied information.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-query-authorised-understanding",
+        "to": "outcome-bounded-understanding",
+        "rationale": "This interaction produces the observable result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-query-authorised-understanding",
+        "to": "actor-context-participant",
+        "rationale": "This participant contributes to the interaction and its observable outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-query-authorised-understanding",
+        "to": "system-abigail",
+        "rationale": "This participant contributes to the interaction and its observable outcome."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-context-boundary",
+        "type": "Requirement",
+        "name": "Preserve information boundaries",
+        "description": "Abigail SHALL apply the relevant access and authority boundaries to both original sources and derived understanding before retrieval or disclosure.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "Given a private source and a shared source, authorised queries return permitted information; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-query-authorised-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-distinct-contexts",
+        "type": "Requirement",
+        "name": "Distinguish individual and organisational contexts",
+        "description": "Abigail SHALL distinguish individual understanding, represented third-party intentions and organisational understanding; no implicit transfer of ownership or authority occurs through shared evidence.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "Given the same subject in individual and organisational fixtures, keep contexts and attribution distinguishable and do not treat an individual's assertion as an organisational decision without grounds.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-query-authorised-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition."
+      }
+    }
+  ]
+}
