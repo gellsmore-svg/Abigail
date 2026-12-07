@@ -13,14 +13,15 @@ empty until model integration.
 | Proposal | [proposal-028ef4af4248ea7e0ab80439](../../.scl/proposals/proposal-028ef4af4248ea7e0ab80439.json) |
 | State | `proposed`, awaiting human review |
 | Current model revision | `368fe1d43b961799cad531c0979fbfdb01bcd9eb28ecb40865365ad3c71e8357` |
-| Proposal revision | `edd2ac51500051473bd1d6494d220479afd658a1a51265c28f907aae9af3d14b` |
-| Preview candidate revision | `170006890a696063ed70110963dd1d3cc22177974643e5547d9d739e10f0390c` |
+| Proposal revision | `ad31ac0e9404780cfdf71b945b6ca68faf2559781e360636be404e242d7371ec` |
+| Preview candidate revision | `2c6754e8f0268cbd2f49243c878267e85101d4107f5011ab20fd0ee7978203d3` |
 
 The candidate revision is for the service's default preview reviewer. The
 actual reviewer identity is part of the integrated provenance.
 
-The proposal contains 37 records, 73 relationships, four source declarations
-and ten open questions. The initial review added three links for autonomous
+The proposal contains 37 records, 73 relationships, five source declarations
+and ten questions. Four are resolved within first-fixture bounds and six
+remain open. The initial review added three links for autonomous
 reflection. The PR review added 22 links that reuse existing requirements
 across interactions. Three requirements were clarified, covering contextual
 access, attribution and Abigail-initiated enquiries. Each declared source matches its Git revision.
@@ -93,27 +94,32 @@ The independent rubric lists expected observations and failure signals. The
 executed checks in this tranche were proposal validation and trace checks.
 [Fixture and evaluation rubric](CUV-REASONING-FIXTURE.md)
 
-## Open questions
+## First-fixture decisions and research
 
-Four questions have stable requirement IDs in the current `Blocks` field.
-The pinned SCL candidate stores these as text. Framework readiness reporting
-is tracked in [SCL #78](https://github.com/gellsmore-svg/SCL/issues/78).
+Graham accepted the following decisions for the local synthetic fixture.
+The pending proposal records the questions as resolved and preserves the
+affected requirement IDs in their `Blocks` fields for traceability.
+[Owner decision](https://github.com/gellsmore-svg/Abigail/pull/1#issuecomment-7488788837)
 
-| Question | First-fixture acceptance decision |
+| Question | Accepted first-fixture criterion |
 | --- | --- |
-| `OQ-001` | Evidence for organisational attribution and unresolved claims |
-| `OQ-002` | Access before derivation and permitted explanations of limits |
-| `OQ-004` | Qualitative criteria for both pertinence assessments |
-| `OQ-005` | Warranted relational change, earlier interpretation and unresolved alternatives |
+| `OQ-001` | Attribute an organisational position using evidence of an expression and a declared basis. Preserve unresolved attribution when the basis is missing or contested. |
+| `OQ-002` | Keep denied input outside cognition and compare denied- and absent-input runs within the same authorised synthetic scope. |
+| `OQ-004` | Judge the value of resolving an enquiry and the case for asking this participant now independently, with positive and restraint cases. |
+| `OQ-005` | Separate acquisition and integration from relational discovery over already assimilated facts, attributable correction and an unchanged repeat. Evaluate warrants, evidence and adoption separately. |
 
-The first fixture can use on-demand reflection, a local authorised evidence
-interface and an independent rubric while `OQ-003`, `OQ-006` and `OQ-007`
-remain open. `OQ-008` records the separate Ellensúly investigation for
-consequential dissonance, grounded balancing risks and explicit gaps. These questions are open with no first-fixture blockers. `OQ-009` asks which CUVs warrant
-persistence and when identity continues through change. `OQ-010` asks how to
-represent uncertain or competing accounts of the locus of disagreement. Both
-remain open while the fixture tests bounded cases. Full wording and evidence
-are in the service proposal.
+The relational-discovery run starts from recorded facts with the relation
+absent. Abigail receives a general reflection purpose and an opportunity to
+originate an enquiry. The independent evaluator keeps the target relation and
+expected result. These distinctions are experimental controls. The model
+adds no progress ontology or mandatory scoring mechanism.
+[Fixture controls and rubric](CUV-REASONING-FIXTURE.md)
+
+`OQ-003`, `OQ-006`, `OQ-007`, `OQ-008`, `OQ-009` and `OQ-010` remain
+open. They cover reflection timing and capacity, supplier boundaries,
+independent evidence for later realisations, possible Ellensúly handoff, CUV
+identity and retention, and how to represent a contested or unknown locus of
+disagreement. [SCL readiness tracking](https://github.com/gellsmore-svg/SCL/issues/78)
 
 ## SCL limitations
 
@@ -131,19 +137,23 @@ are in the service proposal.
   The live question register and recorded chronology gain entries when an
   approved change is integrated.
 
-The pinned SCL framework self-model uses 2.0.0 and has no `model_id`.
-GitHub's current main trees for Tirzah, Mahalath, Deborah and Keturah
-contained no `imk.json`, `metamodel.json` or `iomr-manifest.json` at
-the inspected paths. Supplier model identities, intent IDs and compatibility
-remain unverified. The first tranche uses local intent coverage.
+## Federation and PR readiness
+
+Graham requires eventual consumer-owned federation. Read-only provider
+checks identified proposed supplier Intents and existing scaffolds. Every
+supplier inspected lacks an eligible model identity, an integrated active
+Intent, or both. The first fixture uses local evidence.
+[Federated contribution matrix](FEDERATED-CONTRIBUTIONS.md)
+
+GitHub reported PR #1 mergeable and clean against `main` at `dae36f9`, and
+a local merge-tree check agreed. The PR remains a draft. The proposal and
+the exact review revision are still pending human SCL approval.
 
 ## Next steps
 
-1. Review the revised access, attribution and enquiry criteria with Graham
-   and settle the four first-fixture acceptance questions. Record genuine
-   model approval and integrate through SCL.
-2. Review the fixture and independent rubric with Graham. Agree the base
-   and expected control cases before using them to evaluate behaviour.
-3. Revisit wider realisations and the Tirzah, Mahalath and Ellensúly boundaries
-   when evidence establishes concrete integration needs and compatible model
-   identities can be verified.
+1. Review the exact proposal revision above and record genuine approval
+   and integration through SCL.
+2. After approval, use the agreed local fixture and independent rubric
+   for the bounded executable learning experiment.
+3. Stage consumer-owned federation links once eligible supplier
+   identities and active Intent records can be verified.
