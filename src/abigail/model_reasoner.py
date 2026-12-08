@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 
 from .reflection import PROPOSAL_SCHEMA
@@ -41,6 +42,10 @@ Respond with a single JSON object with exactly these keys (lists may be empty):
 """ + json.dumps(PROPOSAL_SCHEMA, indent=1)
 
 
+class ModelUnavailable(RuntimeError):
+    """The model could not be consulted. Never substitute a stub result for this."""
+
+
 class OllamaReasoner:
     def __init__(
         self, model: str | None = None, host: str | None = None, seed: int = 7, timeout: float = 900
@@ -67,8 +72,14 @@ class OllamaReasoner:
             f"{self.host}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"}
         )
         started = time.monotonic()
-        with urllib.request.urlopen(request, timeout=self.timeout) as response:
-            reply = json.load(response)
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                reply = json.load(response)
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode(errors="replace")[:500]
+            raise ModelUnavailable(f"{self.name} returned HTTP {error.code}: {detail}") from error
+        except urllib.error.URLError as error:
+            raise ModelUnavailable(f"{self.name} unreachable at {self.host}: {error.reason}") from error
         raw = reply.get("message", {}).get("content", "")
         call = {
             "model": self.model,

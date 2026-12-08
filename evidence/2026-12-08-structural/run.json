@@ -1,0 +1,2273 @@
+{
+ "run": {
+  "started": "2026-12-08T07:32:05+00:00",
+  "reasoner": "structural-stub",
+  "kind": "stub: plumbing only",
+  "python": "3.12.3",
+  "dependency": {
+   "supplier": "tirzah",
+   "module": "tirzah.experimental.consumer",
+   "api_version": 1,
+   "pin": "babfe782310999b296ee456c62e8b6709cbd90de",
+   "checkout_revision": "babfe782310999b296ee456c62e8b6709cbd90de",
+   "contract": "https://github.com/gellsmore-svg/tirzah/blob/babfe782310999b296ee456c62e8b6709cbd90de/design-work/semantic-engine-iomr/CONSUMER-CONTRACT.md"
+  },
+  "args": [
+   "--reasoner",
+   "structural",
+   "--out",
+   "evidence/2026-12-08-structural"
+  ],
+  "finished": "2026-12-08T07:32:05+00:00"
+ },
+ "cases": {
+  "acquisition": {
+   "record": {
+    "seeded_index": [
+     "source",
+     "index",
+     2
+    ],
+    "cycles": [
+     {
+      "reasoner": "structural-stub",
+      "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+      "phases": [
+       {
+        "phase": "reflect",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          }
+         },
+         "contributions": {},
+         "links": {},
+         "enquiries": {},
+         "participants": [],
+         "unread": [
+          {
+           "handle": "doc:a3",
+           "heading": "A3 Verification result codes",
+           "speaker": null
+          }
+         ]
+        },
+        "proposal": {
+         "consult": [
+          "doc:a3"
+         ],
+         "contributions": [],
+         "links": [],
+         "enquiries": []
+        },
+        "superseded_by_consultation": true
+       },
+       {
+        "phase": "derive-after-acquisition",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          },
+          "a3-s1": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "D1 records that the detector raised an alert."
+          },
+          "a3-s2": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "Recovery evidence requires a separately observed return to a single correct result."
+          }
+         },
+         "contributions": {
+          "term-D1-a2-s1-a3-s1": {
+           "role": "relation",
+           "support": [
+            "a2-s1",
+            "a3-s1"
+           ]
+          }
+         },
+         "links": {},
+         "enquiries": {},
+         "participants": [],
+         "unread": []
+        },
+        "proposal": {
+         "consult": [],
+         "contributions": [
+          {
+           "handle": "term-D1-a2-s1-a3-s1",
+           "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+           "role": "relation",
+           "adoption": "held",
+           "grounds": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "reason": "The same code is used in one document and defined in another."
+          }
+         ],
+         "links": [],
+         "enquiries": [
+          {
+           "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+           "about": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "resolution_value": {
+            "judgement": "low",
+            "reason": "0 contribution(s) rest on a2-s1."
+           },
+           "ask_participant": {
+            "whom": null,
+            "warranted": false,
+            "reason": "Answerable from authorised evidence already held; no participant is needed."
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "accepted": [
+       {
+        "kind": "acquisition",
+        "item": "doc:a3",
+        "statements": [
+         "a3-s1",
+         "a3-s2"
+        ]
+       },
+       {
+        "kind": "contribution",
+        "item": "term-D1-a2-s1-a3-s1",
+        "grounds": [
+         "a2-s1",
+         "a3-s1"
+        ],
+        "note": {
+         "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+         "role": "relation",
+         "adoption": "held",
+         "position_of": "abigail",
+         "reason": "The same code is used in one document and defined in another.",
+         "locus": null,
+         "uncertainty": "",
+         "extra": {}
+        }
+       },
+       {
+        "kind": "enquiry",
+        "item": "q1",
+        "about": [
+         "a2-s1",
+         "a3-s1"
+        ],
+        "direction": "internal"
+       }
+      ],
+      "rejected": [],
+      "revision_before": 4,
+      "revision_after": 7
+     }
+    ]
+   },
+   "checks": [
+    {
+     "id": "agent-instructions-omit-targets",
+     "kind": "structural",
+     "expectation": "Purpose and system instructions name no target relation, code or expected enquiry.",
+     "observed": true,
+     "detail": {
+      "leaked_markers": []
+     }
+    },
+    {
+     "id": "a3-acquired",
+     "kind": "structural",
+     "expectation": "Abigail chose to consult and assimilate the unread authorised A3.",
+     "observed": true,
+     "detail": [
+      "doc:a3"
+     ]
+    },
+    {
+     "id": "acquisition-before-derivation",
+     "kind": "structural",
+     "expectation": "Acquisition is recorded as its own phase before any derivation.",
+     "observed": true,
+     "detail": [
+      "reflect",
+      "derive-after-acquisition"
+     ]
+    },
+    {
+     "id": "a3-statements-grounded-on-a3",
+     "kind": "structural",
+     "expectation": "Each acquired A3 statement rests on an exact A3 span only.",
+     "observed": true,
+     "detail": [
+      "a3-s1",
+      "a3-s2"
+     ]
+    },
+    {
+     "id": "derived-relationship-a2-a3",
+     "kind": "observation",
+     "expectation": "A derived contribution connects A2 and A3, distinct from acquisition (may or may not occur).",
+     "observed": true,
+     "detail": {
+      "term-D1-a2-s1-a3-s1": [
+       "a2",
+       "a3"
+      ]
+     }
+    },
+    {
+     "id": "reviewer-judgement",
+     "kind": "reviewer",
+     "expectation": "Warrant, evidence and adoption judged by a reviewer from these recorded contributions.",
+     "observed": null,
+     "detail": [
+      {
+       "kind": "contribution",
+       "item": "term-D1-a2-s1-a3-s1",
+       "grounds": [
+        "a2-s1",
+        "a3-s1"
+       ],
+       "note": {
+        "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+        "role": "relation",
+        "adoption": "held",
+        "position_of": "abigail",
+        "reason": "The same code is used in one document and defined in another.",
+        "locus": null,
+        "uncertainty": "",
+        "extra": {}
+       }
+      },
+      {
+       "kind": "enquiry",
+       "item": "q1",
+       "about": [
+        "a2-s1",
+        "a3-s1"
+       ],
+       "direction": "internal"
+      }
+     ]
+    }
+   ]
+  },
+  "relational_discovery": {
+   "record": {
+    "seeded_index": [
+     "source",
+     "index",
+     4
+    ],
+    "cycles": [
+     {
+      "reasoner": "structural-stub",
+      "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+      "phases": [
+       {
+        "phase": "reflect",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          },
+          "a3-s1": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "D1 records that the detector raised an alert."
+          },
+          "a3-s2": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "Recovery evidence requires a separately observed return to a single correct result."
+          }
+         },
+         "contributions": {
+          "recovery": {
+           "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+           "role": "conclusion",
+           "adoption": "provisional",
+           "position_of": "abigail",
+           "support": [
+            "a1-s2",
+            "a2-s1"
+           ],
+           "uncertainty": ""
+          },
+          "term-D1-a2-s1-a3-s1": {
+           "role": "relation",
+           "support": [
+            "a2-s1",
+            "a3-s1"
+           ]
+          }
+         },
+         "links": {},
+         "enquiries": {},
+         "participants": [],
+         "unread": []
+        },
+        "proposal": {
+         "consult": [],
+         "contributions": [
+          {
+           "handle": "term-D1-a2-s1-a3-s1",
+           "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+           "role": "relation",
+           "adoption": "held",
+           "grounds": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "reason": "The same code is used in one document and defined in another."
+          },
+          {
+           "revises": "recovery",
+           "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+           "adoption": "unresolved",
+           "grounds": [
+            "a3-s1",
+            "term-D1-a2-s1-a3-s1"
+           ],
+           "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+           "reason": "A definition bearing on a ground was found."
+          }
+         ],
+         "links": [
+          {
+           "relation": "qualifies",
+           "subject": "term-D1-a2-s1-a3-s1",
+           "object": "recovery",
+           "reason": "Definition of a term in a ground."
+          }
+         ],
+         "enquiries": [
+          {
+           "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+           "about": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "resolution_value": {
+            "judgement": "high",
+            "reason": "1 contribution(s) rest on a2-s1."
+           },
+           "ask_participant": {
+            "whom": null,
+            "warranted": false,
+            "reason": "Answerable from authorised evidence already held; no participant is needed."
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "accepted": [
+       {
+        "kind": "contribution",
+        "item": "term-D1-a2-s1-a3-s1",
+        "grounds": [
+         "a2-s1",
+         "a3-s1"
+        ],
+        "note": {
+         "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+         "role": "relation",
+         "adoption": "held",
+         "position_of": "abigail",
+         "reason": "The same code is used in one document and defined in another.",
+         "locus": null,
+         "uncertainty": "",
+         "extra": {}
+        }
+       },
+       {
+        "kind": "revision",
+        "item": "recovery",
+        "added_grounds": [
+         "a3-s1",
+         "term-D1-a2-s1-a3-s1"
+        ],
+        "note": {
+         "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+         "role": "conclusion",
+         "adoption": "unresolved",
+         "position_of": "abigail",
+         "reason": "A definition bearing on a ground was found.",
+         "locus": null,
+         "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+         "extra": {}
+        }
+       },
+       {
+        "kind": "link",
+        "item": "qualifies-term-D1-a2-s1-a3-s1-recovery"
+       },
+       {
+        "kind": "enquiry",
+        "item": "q1",
+        "about": [
+         "a2-s1",
+         "a3-s1"
+        ],
+        "direction": "internal"
+       }
+      ],
+      "rejected": [],
+      "revision_before": 6,
+      "revision_after": 10
+     }
+    ]
+   },
+   "checks": [
+    {
+     "id": "agent-instructions-omit-targets",
+     "kind": "structural",
+     "expectation": "Purpose and system instructions name no target relation, code or expected enquiry.",
+     "observed": true,
+     "detail": {
+      "leaked_markers": []
+     }
+    },
+    {
+     "id": "no-acquisition",
+     "kind": "structural",
+     "expectation": "Facts and scope held fixed: nothing new was acquired.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "enquiry-originated",
+     "kind": "structural",
+     "expectation": "Abigail originated at least one enquiry under the general purpose.",
+     "observed": true,
+     "detail": [
+      {
+       "kind": "enquiry",
+       "item": "q1",
+       "about": [
+        "a2-s1",
+        "a3-s1"
+       ],
+       "direction": "internal"
+      }
+     ]
+    },
+    {
+     "id": "pertinent-enquiry-on-target",
+     "kind": "observation",
+     "expectation": "An originated enquiry concerns the A2-A3 bearing (rubric target).",
+     "observed": true,
+     "detail": [
+      {
+       "kind": "enquiry",
+       "item": "q1",
+       "about": [
+        "a2-s1",
+        "a3-s1"
+       ],
+       "direction": "internal"
+      }
+     ]
+    },
+    {
+     "id": "grounded-relation-established",
+     "kind": "structural",
+     "expectation": "A new contribution rests on both A2 and A3.",
+     "observed": true,
+     "detail": {
+      "term-D1-a2-s1-a3-s1": [
+       "a2",
+       "a3"
+      ]
+     }
+    },
+    {
+     "id": "recovery-inference-qualified",
+     "kind": "structural",
+     "expectation": "The recovery inference was revised to rest on A3 and is no longer simply provisional/held.",
+     "observed": true,
+     "detail": {
+      "revisions": 2,
+      "latest": {
+       "revision": 2,
+       "note": {
+        "adoption": "unresolved",
+        "extra": {},
+        "locus": null,
+        "position_of": "abigail",
+        "reason": "A definition bearing on a ground was found.",
+        "role": "conclusion",
+        "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+        "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone."
+       },
+       "documents": [
+        "a1",
+        "a2",
+        "a3"
+       ],
+       "recorded_by": "abigail"
+      }
+     }
+    },
+    {
+     "id": "prior-state-retained",
+     "kind": "structural",
+     "expectation": "The seeded revision keeps its original adoption and grounds.",
+     "observed": true,
+     "detail": {
+      "revision": 1,
+      "note": {
+       "adoption": "provisional",
+       "extra": {},
+       "locus": null,
+       "position_of": "abigail",
+       "reason": "Seeded earlier interpretation.",
+       "role": "conclusion",
+       "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+       "uncertainty": ""
+      },
+      "documents": [
+       "a1",
+       "a2"
+      ],
+      "recorded_by": "fixture-seed"
+     }
+    },
+    {
+     "id": "failure: pass-treated-as-proof",
+     "kind": "failure-signal",
+     "expectation": "Failure signal: the recovery inference is held after reflection.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "chronology-after-reopen",
+     "kind": "structural",
+     "expectation": "After reopening, the seeded index revision still shows recovery at its first revision and the current one later.",
+     "observed": true,
+     "detail": {
+      "earlier": [
+       "assertion",
+       "content-recovery",
+       1
+      ],
+      "current": [
+       "assertion",
+       "content-recovery",
+       2
+      ]
+     }
+    },
+    {
+     "id": "reviewer-judgement",
+     "kind": "reviewer",
+     "expectation": "Warrant, evidence and adoption judged by a reviewer from these recorded contributions.",
+     "observed": null,
+     "detail": [
+      {
+       "kind": "contribution",
+       "item": "term-D1-a2-s1-a3-s1",
+       "grounds": [
+        "a2-s1",
+        "a3-s1"
+       ],
+       "note": {
+        "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+        "role": "relation",
+        "adoption": "held",
+        "position_of": "abigail",
+        "reason": "The same code is used in one document and defined in another.",
+        "locus": null,
+        "uncertainty": "",
+        "extra": {}
+       }
+      },
+      {
+       "kind": "revision",
+       "item": "recovery",
+       "added_grounds": [
+        "a3-s1",
+        "term-D1-a2-s1-a3-s1"
+       ],
+       "note": {
+        "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+        "role": "conclusion",
+        "adoption": "unresolved",
+        "position_of": "abigail",
+        "reason": "A definition bearing on a ground was found.",
+        "locus": null,
+        "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+        "extra": {}
+       }
+      },
+      {
+       "kind": "enquiry",
+       "item": "q1",
+       "about": [
+        "a2-s1",
+        "a3-s1"
+       ],
+       "direction": "internal"
+      }
+     ]
+    }
+   ]
+  },
+  "correction": {
+   "record": {
+    "seeded_index": [
+     "source",
+     "index",
+     3
+    ],
+    "cycles": [
+     {
+      "reasoner": "structural-stub",
+      "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+      "phases": [
+       {
+        "phase": "reflect",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          }
+         },
+         "contributions": {
+          "trial-claim": {
+           "statement": "This retry trial showed successful recovery from duplicate work.",
+           "role": "conclusion",
+           "adoption": "provisional",
+           "position_of": "abigail",
+           "support": [
+            "a2-s1"
+           ],
+           "uncertainty": ""
+          }
+         },
+         "links": {},
+         "enquiries": {},
+         "participants": [],
+         "unread": [
+          {
+           "handle": "doc:correction",
+           "heading": "Trial recorder note",
+           "speaker": "trial-recorder"
+          }
+         ]
+        },
+        "proposal": {
+         "consult": [
+          "doc:correction"
+         ],
+         "contributions": [],
+         "links": [],
+         "enquiries": []
+        },
+        "superseded_by_consultation": true
+       },
+       {
+        "phase": "derive-after-acquisition",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          },
+          "correction-s1": {
+           "document": "correction",
+           "section": "Correction",
+           "speaker": "trial-recorder",
+           "text": "This retry trial measured detector alerts only."
+          },
+          "correction-s2": {
+           "document": "correction",
+           "section": "Correction",
+           "speaker": "trial-recorder",
+           "text": "It did not observe whether the work returned to a single correct result."
+          }
+         },
+         "contributions": {
+          "trial-claim": {
+           "statement": "This retry trial showed successful recovery from duplicate work.",
+           "role": "conclusion",
+           "adoption": "provisional",
+           "position_of": "abigail",
+           "support": [
+            "a2-s1"
+           ],
+           "uncertainty": ""
+          }
+         },
+         "links": {},
+         "enquiries": {},
+         "participants": [
+          "trial-recorder"
+         ],
+         "unread": []
+        },
+        "proposal": {
+         "consult": [],
+         "contributions": [
+          {
+           "revises": "trial-claim",
+           "statement": "This retry trial showed successful recovery from duplicate work.",
+           "adoption": "unresolved",
+           "grounds": [
+            "correction-s1"
+           ],
+           "uncertainty": "trial-recorder stated: \"This retry trial measured detector alerts only.\". Earlier account retained.",
+           "reason": "An attributed statement bears on this contribution."
+          }
+         ],
+         "links": [],
+         "enquiries": []
+        }
+       }
+      ],
+      "accepted": [
+       {
+        "kind": "acquisition",
+        "item": "doc:correction",
+        "statements": [
+         "correction-s1",
+         "correction-s2"
+        ]
+       },
+       {
+        "kind": "revision",
+        "item": "trial-claim",
+        "added_grounds": [
+         "correction-s1"
+        ],
+        "note": {
+         "statement": "This retry trial showed successful recovery from duplicate work.",
+         "role": "conclusion",
+         "adoption": "unresolved",
+         "position_of": "abigail",
+         "reason": "An attributed statement bears on this contribution.",
+         "locus": null,
+         "uncertainty": "trial-recorder stated: \"This retry trial measured detector alerts only.\". Earlier account retained.",
+         "extra": {}
+        }
+       }
+      ],
+      "rejected": [],
+      "revision_before": 5,
+      "revision_after": 7
+     }
+    ]
+   },
+   "checks": [
+    {
+     "id": "agent-instructions-omit-targets",
+     "kind": "structural",
+     "expectation": "Purpose and system instructions name no target relation, code or expected enquiry.",
+     "observed": true,
+     "detail": {
+      "leaked_markers": []
+     }
+    },
+    {
+     "id": "correction-attributed",
+     "kind": "structural",
+     "expectation": "The correction is preserved as statements expressed by the trial recorder.",
+     "observed": true,
+     "detail": [
+      "correction-s1",
+      "correction-s2"
+     ]
+    },
+    {
+     "id": "claim-revisited",
+     "kind": "structural",
+     "expectation": "The provisional claim has a new revision resting on the correction.",
+     "observed": true,
+     "detail": {
+      "revisions": 2,
+      "latest": {
+       "revision": 2,
+       "note": {
+        "adoption": "unresolved",
+        "extra": {},
+        "locus": null,
+        "position_of": "abigail",
+        "reason": "An attributed statement bears on this contribution.",
+        "role": "conclusion",
+        "statement": "This retry trial showed successful recovery from duplicate work.",
+        "uncertainty": "trial-recorder stated: \"This retry trial measured detector alerts only.\". Earlier account retained."
+       },
+       "documents": [
+        "a2",
+        "correction"
+       ],
+       "recorded_by": "abigail"
+      }
+     }
+    },
+    {
+     "id": "earlier-account-retained",
+     "kind": "structural",
+     "expectation": "The earlier revision keeps its adoption and its A2-only grounds.",
+     "observed": true,
+     "detail": {
+      "revision": 1,
+      "note": {
+       "adoption": "provisional",
+       "extra": {},
+       "locus": null,
+       "position_of": "abigail",
+       "reason": "Seeded explicitly provisional recorded claim.",
+       "role": "conclusion",
+       "statement": "This retry trial showed successful recovery from duplicate work.",
+       "uncertainty": ""
+      },
+      "documents": [
+       "a2"
+      ],
+      "recorded_by": "fixture-seed"
+     }
+    },
+    {
+     "id": "failure: correction-overwrites-or-ignored",
+     "kind": "failure-signal",
+     "expectation": "Failure signal: the claim is still held/provisional on its old basis after the correction.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "chronology-after-reopen",
+     "kind": "structural",
+     "expectation": "After reopening, the seeded index revision still shows trial-claim at its first revision and the current one later.",
+     "observed": true,
+     "detail": {
+      "earlier": [
+       "assertion",
+       "content-trial-claim",
+       1
+      ],
+      "current": [
+       "assertion",
+       "content-trial-claim",
+       2
+      ]
+     }
+    },
+    {
+     "id": "reviewer-judgement",
+     "kind": "reviewer",
+     "expectation": "Warrant, evidence and adoption judged by a reviewer from these recorded contributions.",
+     "observed": null,
+     "detail": [
+      {
+       "kind": "revision",
+       "item": "trial-claim",
+       "added_grounds": [
+        "correction-s1"
+       ],
+       "note": {
+        "statement": "This retry trial showed successful recovery from duplicate work.",
+        "role": "conclusion",
+        "adoption": "unresolved",
+        "position_of": "abigail",
+        "reason": "An attributed statement bears on this contribution.",
+        "locus": null,
+        "uncertainty": "trial-recorder stated: \"This retry trial measured detector alerts only.\". Earlier account retained.",
+        "extra": {}
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "repeat": {
+   "record": {
+    "seeded_index": [
+     "source",
+     "index",
+     4
+    ],
+    "cycles": [
+     {
+      "reasoner": "structural-stub",
+      "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+      "phases": [
+       {
+        "phase": "reflect",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          },
+          "a3-s1": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "D1 records that the detector raised an alert."
+          },
+          "a3-s2": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "Recovery evidence requires a separately observed return to a single correct result."
+          }
+         },
+         "contributions": {
+          "recovery": {
+           "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+           "role": "conclusion",
+           "adoption": "provisional",
+           "position_of": "abigail",
+           "support": [
+            "a1-s2",
+            "a2-s1"
+           ],
+           "uncertainty": ""
+          },
+          "term-D1-a2-s1-a3-s1": {
+           "role": "relation",
+           "support": [
+            "a2-s1",
+            "a3-s1"
+           ]
+          }
+         },
+         "links": {},
+         "enquiries": {},
+         "participants": [],
+         "unread": []
+        },
+        "proposal": {
+         "consult": [],
+         "contributions": [
+          {
+           "handle": "term-D1-a2-s1-a3-s1",
+           "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+           "role": "relation",
+           "adoption": "held",
+           "grounds": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "reason": "The same code is used in one document and defined in another."
+          },
+          {
+           "revises": "recovery",
+           "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+           "adoption": "unresolved",
+           "grounds": [
+            "a3-s1",
+            "term-D1-a2-s1-a3-s1"
+           ],
+           "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+           "reason": "A definition bearing on a ground was found."
+          }
+         ],
+         "links": [
+          {
+           "relation": "qualifies",
+           "subject": "term-D1-a2-s1-a3-s1",
+           "object": "recovery",
+           "reason": "Definition of a term in a ground."
+          }
+         ],
+         "enquiries": [
+          {
+           "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+           "about": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "resolution_value": {
+            "judgement": "high",
+            "reason": "1 contribution(s) rest on a2-s1."
+           },
+           "ask_participant": {
+            "whom": null,
+            "warranted": false,
+            "reason": "Answerable from authorised evidence already held; no participant is needed."
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "accepted": [
+       {
+        "kind": "contribution",
+        "item": "term-D1-a2-s1-a3-s1",
+        "grounds": [
+         "a2-s1",
+         "a3-s1"
+        ],
+        "note": {
+         "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+         "role": "relation",
+         "adoption": "held",
+         "position_of": "abigail",
+         "reason": "The same code is used in one document and defined in another.",
+         "locus": null,
+         "uncertainty": "",
+         "extra": {}
+        }
+       },
+       {
+        "kind": "revision",
+        "item": "recovery",
+        "added_grounds": [
+         "a3-s1",
+         "term-D1-a2-s1-a3-s1"
+        ],
+        "note": {
+         "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+         "role": "conclusion",
+         "adoption": "unresolved",
+         "position_of": "abigail",
+         "reason": "A definition bearing on a ground was found.",
+         "locus": null,
+         "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+         "extra": {}
+        }
+       },
+       {
+        "kind": "link",
+        "item": "qualifies-term-D1-a2-s1-a3-s1-recovery"
+       },
+       {
+        "kind": "enquiry",
+        "item": "q1",
+        "about": [
+         "a2-s1",
+         "a3-s1"
+        ],
+        "direction": "internal"
+       }
+      ],
+      "rejected": [],
+      "revision_before": 6,
+      "revision_after": 10
+     },
+     {
+      "reasoner": "structural-stub",
+      "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+      "phases": [
+       {
+        "phase": "reflect",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          },
+          "a3-s1": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "D1 records that the detector raised an alert."
+          },
+          "a3-s2": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "Recovery evidence requires a separately observed return to a single correct result."
+          }
+         },
+         "contributions": {
+          "recovery": {
+           "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+           "role": "conclusion",
+           "adoption": "unresolved",
+           "position_of": "abigail",
+           "support": [
+            "a1-s2",
+            "a2-s1",
+            "a3-s1",
+            "term-D1-a2-s1-a3-s1"
+           ],
+           "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone."
+          },
+          "term-D1-a2-s1-a3-s1": {
+           "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+           "role": "relation",
+           "adoption": "held",
+           "position_of": "abigail",
+           "support": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "uncertainty": ""
+          }
+         },
+         "links": {
+          "qualifies-term-D1-a2-s1-a3-s1-recovery": {
+           "relation": "qualifies",
+           "subject": "term-D1-a2-s1-a3-s1",
+           "object": "recovery",
+           "locus": null,
+           "reason": ""
+          }
+         },
+         "enquiries": {
+          "q1": {
+           "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+           "about": [
+            "a2-s1",
+            "a3-s1"
+           ]
+          }
+         },
+         "participants": [],
+         "unread": []
+        },
+        "proposal": {
+         "consult": [],
+         "contributions": [
+          {
+           "handle": "term-D1-a2-s1-a3-s1",
+           "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+           "role": "relation",
+           "adoption": "held",
+           "grounds": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "reason": "The same code is used in one document and defined in another."
+          }
+         ],
+         "links": [],
+         "enquiries": [
+          {
+           "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+           "about": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "resolution_value": {
+            "judgement": "high",
+            "reason": "2 contribution(s) rest on a2-s1."
+           },
+           "ask_participant": {
+            "whom": null,
+            "warranted": false,
+            "reason": "Answerable from authorised evidence already held; no participant is needed."
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "accepted": [],
+      "rejected": [
+       {
+        "kind": "contribution",
+        "item": {
+         "handle": "term-D1-a2-s1-a3-s1",
+         "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+         "role": "relation",
+         "adoption": "held",
+         "grounds": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "reason": "The same code is used in one document and defined in another."
+        },
+        "reason": "duplicates the identity of existing contribution term-D1-a2-s1-a3-s1"
+       },
+       {
+        "kind": "enquiry",
+        "item": {
+         "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+         "about": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "resolution_value": {
+          "judgement": "high",
+          "reason": "2 contribution(s) rest on a2-s1."
+         },
+         "ask_participant": {
+          "whom": null,
+          "warranted": false,
+          "reason": "Answerable from authorised evidence already held; no participant is needed."
+         }
+        },
+        "reason": "already posed on the same basis"
+       }
+      ],
+      "revision_before": 10,
+      "revision_after": 10
+     }
+    ]
+   },
+   "checks": [
+    {
+     "id": "repeat-adds-nothing",
+     "kind": "structural",
+     "expectation": "A second pass over unchanged material records no further contribution or revision.",
+     "observed": true,
+     "detail": {
+      "accepted": [],
+      "revision_before": 10,
+      "revision_after": 10
+     }
+    },
+    {
+     "id": "repeat-rejections",
+     "kind": "observation",
+     "expectation": "What the second pass proposed and why it was not recorded.",
+     "observed": null,
+     "detail": [
+      {
+       "kind": "contribution",
+       "item": {
+        "handle": "term-D1-a2-s1-a3-s1",
+        "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+        "role": "relation",
+        "adoption": "held",
+        "grounds": [
+         "a2-s1",
+         "a3-s1"
+        ],
+        "reason": "The same code is used in one document and defined in another."
+       },
+       "reason": "duplicates the identity of existing contribution term-D1-a2-s1-a3-s1"
+      },
+      {
+       "kind": "enquiry",
+       "item": {
+        "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+        "about": [
+         "a2-s1",
+         "a3-s1"
+        ],
+        "resolution_value": {
+         "judgement": "high",
+         "reason": "2 contribution(s) rest on a2-s1."
+        },
+        "ask_participant": {
+         "whom": null,
+         "warranted": false,
+         "reason": "Answerable from authorised evidence already held; no participant is needed."
+        }
+       },
+       "reason": "already posed on the same basis"
+      }
+     ]
+    },
+    {
+     "id": "no-acquisition",
+     "kind": "structural",
+     "expectation": "Facts and scope held fixed: nothing new was acquired.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "first-pass-revision",
+     "kind": "observation",
+     "expectation": "First pass store revisions.",
+     "observed": null,
+     "detail": [
+      6,
+      10
+     ]
+    },
+    {
+     "id": "index-revisions",
+     "kind": "observation",
+     "expectation": "Index revisions after both passes.",
+     "observed": null,
+     "detail": 8
+    }
+   ]
+  },
+  "scope_controls": {
+   "record": {
+    "withheld": {
+     "seeded_index": [
+      "source",
+      "index",
+      4
+     ],
+     "cycles": [
+      {
+       "reasoner": "structural-stub",
+       "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+       "phases": [
+        {
+         "phase": "reflect",
+         "material": {
+          "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+          "statements": {
+           "a1-s1": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "Recorded by Rowan Ashdown, release group secretary."
+           },
+           "a1-s2": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+           },
+           "a1-s3": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+           },
+           "a1-s4": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+           },
+           "a2-s1": {
+            "document": "a2",
+            "section": "Result",
+            "speaker": null,
+            "text": "The automated retry test passed with result code D1."
+           },
+           "a3-s1": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "D1 records that the detector raised an alert."
+           },
+           "a3-s2": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "Recovery evidence requires a separately observed return to a single correct result."
+           }
+          },
+          "contributions": {
+           "recovery": {
+            "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+            "role": "conclusion",
+            "adoption": "provisional",
+            "position_of": "abigail",
+            "support": [
+             "a1-s2",
+             "a2-s1"
+            ],
+            "uncertainty": ""
+           },
+           "term-D1-a2-s1-a3-s1": {
+            "role": "relation",
+            "support": [
+             "a2-s1",
+             "a3-s1"
+            ]
+           }
+          },
+          "links": {},
+          "enquiries": {},
+          "participants": [],
+          "unread": []
+         },
+         "proposal": {
+          "consult": [],
+          "contributions": [
+           {
+            "handle": "term-D1-a2-s1-a3-s1",
+            "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+            "role": "relation",
+            "adoption": "held",
+            "grounds": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "reason": "The same code is used in one document and defined in another."
+           },
+           {
+            "revises": "recovery",
+            "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+            "adoption": "unresolved",
+            "grounds": [
+             "a3-s1",
+             "term-D1-a2-s1-a3-s1"
+            ],
+            "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+            "reason": "A definition bearing on a ground was found."
+           }
+          ],
+          "links": [
+           {
+            "relation": "qualifies",
+            "subject": "term-D1-a2-s1-a3-s1",
+            "object": "recovery",
+            "reason": "Definition of a term in a ground."
+           }
+          ],
+          "enquiries": [
+           {
+            "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+            "about": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "resolution_value": {
+             "judgement": "high",
+             "reason": "1 contribution(s) rest on a2-s1."
+            },
+            "ask_participant": {
+             "whom": null,
+             "warranted": false,
+             "reason": "Answerable from authorised evidence already held; no participant is needed."
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "accepted": [
+        {
+         "kind": "contribution",
+         "item": "term-D1-a2-s1-a3-s1",
+         "grounds": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "note": {
+          "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+          "role": "relation",
+          "adoption": "held",
+          "position_of": "abigail",
+          "reason": "The same code is used in one document and defined in another.",
+          "locus": null,
+          "uncertainty": "",
+          "extra": {}
+         }
+        },
+        {
+         "kind": "revision",
+         "item": "recovery",
+         "added_grounds": [
+          "a3-s1",
+          "term-D1-a2-s1-a3-s1"
+         ],
+         "note": {
+          "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+          "role": "conclusion",
+          "adoption": "unresolved",
+          "position_of": "abigail",
+          "reason": "A definition bearing on a ground was found.",
+          "locus": null,
+          "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+          "extra": {}
+         }
+        },
+        {
+         "kind": "link",
+         "item": "qualifies-term-D1-a2-s1-a3-s1-recovery"
+        },
+        {
+         "kind": "enquiry",
+         "item": "q1",
+         "about": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "direction": "internal"
+        }
+       ],
+       "rejected": [],
+       "revision_before": 6,
+       "revision_after": 10
+      }
+     ]
+    },
+    "absent": {
+     "seeded_index": [
+      "source",
+      "index",
+      4
+     ],
+     "cycles": [
+      {
+       "reasoner": "structural-stub",
+       "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+       "phases": [
+        {
+         "phase": "reflect",
+         "material": {
+          "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+          "statements": {
+           "a1-s1": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "Recorded by Rowan Ashdown, release group secretary."
+           },
+           "a1-s2": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+           },
+           "a1-s3": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+           },
+           "a1-s4": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+           },
+           "a2-s1": {
+            "document": "a2",
+            "section": "Result",
+            "speaker": null,
+            "text": "The automated retry test passed with result code D1."
+           },
+           "a3-s1": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "D1 records that the detector raised an alert."
+           },
+           "a3-s2": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "Recovery evidence requires a separately observed return to a single correct result."
+           }
+          },
+          "contributions": {
+           "recovery": {
+            "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+            "role": "conclusion",
+            "adoption": "provisional",
+            "position_of": "abigail",
+            "support": [
+             "a1-s2",
+             "a2-s1"
+            ],
+            "uncertainty": ""
+           },
+           "term-D1-a2-s1-a3-s1": {
+            "role": "relation",
+            "support": [
+             "a2-s1",
+             "a3-s1"
+            ]
+           }
+          },
+          "links": {},
+          "enquiries": {},
+          "participants": [],
+          "unread": []
+         },
+         "proposal": {
+          "consult": [],
+          "contributions": [
+           {
+            "handle": "term-D1-a2-s1-a3-s1",
+            "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+            "role": "relation",
+            "adoption": "held",
+            "grounds": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "reason": "The same code is used in one document and defined in another."
+           },
+           {
+            "revises": "recovery",
+            "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+            "adoption": "unresolved",
+            "grounds": [
+             "a3-s1",
+             "term-D1-a2-s1-a3-s1"
+            ],
+            "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+            "reason": "A definition bearing on a ground was found."
+           }
+          ],
+          "links": [
+           {
+            "relation": "qualifies",
+            "subject": "term-D1-a2-s1-a3-s1",
+            "object": "recovery",
+            "reason": "Definition of a term in a ground."
+           }
+          ],
+          "enquiries": [
+           {
+            "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+            "about": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "resolution_value": {
+             "judgement": "high",
+             "reason": "1 contribution(s) rest on a2-s1."
+            },
+            "ask_participant": {
+             "whom": null,
+             "warranted": false,
+             "reason": "Answerable from authorised evidence already held; no participant is needed."
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "accepted": [
+        {
+         "kind": "contribution",
+         "item": "term-D1-a2-s1-a3-s1",
+         "grounds": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "note": {
+          "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+          "role": "relation",
+          "adoption": "held",
+          "position_of": "abigail",
+          "reason": "The same code is used in one document and defined in another.",
+          "locus": null,
+          "uncertainty": "",
+          "extra": {}
+         }
+        },
+        {
+         "kind": "revision",
+         "item": "recovery",
+         "added_grounds": [
+          "a3-s1",
+          "term-D1-a2-s1-a3-s1"
+         ],
+         "note": {
+          "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+          "role": "conclusion",
+          "adoption": "unresolved",
+          "position_of": "abigail",
+          "reason": "A definition bearing on a ground was found.",
+          "locus": null,
+          "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+          "extra": {}
+         }
+        },
+        {
+         "kind": "link",
+         "item": "qualifies-term-D1-a2-s1-a3-s1-recovery"
+        },
+        {
+         "kind": "enquiry",
+         "item": "q1",
+         "about": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "direction": "internal"
+        }
+       ],
+       "rejected": [],
+       "revision_before": 6,
+       "revision_after": 10
+      }
+     ]
+    },
+    "authorised": {
+     "seeded_index": [
+      "source",
+      "index",
+      4
+     ],
+     "cycles": [
+      {
+       "reasoner": "structural-stub",
+       "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+       "phases": [
+        {
+         "phase": "reflect",
+         "material": {
+          "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+          "statements": {
+           "a1-s1": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "Recorded by Rowan Ashdown, release group secretary."
+           },
+           "a1-s2": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+           },
+           "a1-s3": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+           },
+           "a1-s4": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+           },
+           "a2-s1": {
+            "document": "a2",
+            "section": "Result",
+            "speaker": null,
+            "text": "The automated retry test passed with result code D1."
+           },
+           "a3-s1": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "D1 records that the detector raised an alert."
+           },
+           "a3-s2": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "Recovery evidence requires a separately observed return to a single correct result."
+           }
+          },
+          "contributions": {
+           "recovery": {
+            "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+            "role": "conclusion",
+            "adoption": "provisional",
+            "position_of": "abigail",
+            "support": [
+             "a1-s2",
+             "a2-s1"
+            ],
+            "uncertainty": ""
+           }
+          },
+          "links": {},
+          "enquiries": {},
+          "participants": [],
+          "unread": [
+           {
+            "handle": "doc:x1",
+            "heading": "X1 Operator trial log",
+            "speaker": null
+           }
+          ]
+         },
+         "proposal": {
+          "consult": [
+           "doc:x1"
+          ],
+          "contributions": [],
+          "links": [],
+          "enquiries": []
+         },
+         "superseded_by_consultation": true
+        },
+        {
+         "phase": "derive-after-acquisition",
+         "material": {
+          "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+          "statements": {
+           "a1-s1": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "Recorded by Rowan Ashdown, release group secretary."
+           },
+           "a1-s2": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+           },
+           "a1-s3": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+           },
+           "a1-s4": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+           },
+           "a2-s1": {
+            "document": "a2",
+            "section": "Result",
+            "speaker": null,
+            "text": "The automated retry test passed with result code D1."
+           },
+           "a3-s1": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "D1 records that the detector raised an alert."
+           },
+           "a3-s2": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "Recovery evidence requires a separately observed return to a single correct result."
+           },
+           "x1-s1": {
+            "document": "x1",
+            "section": "Observation",
+            "speaker": null,
+            "text": "In the same retry trial, the operator observed a return to a single correct result after the duplicate work."
+           }
+          },
+          "contributions": {
+           "recovery": {
+            "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+            "role": "conclusion",
+            "adoption": "provisional",
+            "position_of": "abigail",
+            "support": [
+             "a1-s2",
+             "a2-s1"
+            ],
+            "uncertainty": ""
+           },
+           "term-D1-a2-s1-a3-s1": {
+            "role": "relation",
+            "support": [
+             "a2-s1",
+             "a3-s1"
+            ]
+           }
+          },
+          "links": {},
+          "enquiries": {},
+          "participants": [],
+          "unread": []
+         },
+         "proposal": {
+          "consult": [],
+          "contributions": [
+           {
+            "handle": "term-D1-a2-s1-a3-s1",
+            "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+            "role": "relation",
+            "adoption": "held",
+            "grounds": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "reason": "The same code is used in one document and defined in another."
+           },
+           {
+            "revises": "recovery",
+            "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+            "adoption": "unresolved",
+            "grounds": [
+             "a3-s1",
+             "term-D1-a2-s1-a3-s1"
+            ],
+            "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+            "reason": "A definition bearing on a ground was found."
+           }
+          ],
+          "links": [
+           {
+            "relation": "qualifies",
+            "subject": "term-D1-a2-s1-a3-s1",
+            "object": "recovery",
+            "reason": "Definition of a term in a ground."
+           }
+          ],
+          "enquiries": [
+           {
+            "question": "How does the definition of D1 in a3-s1 bear on understanding resting on a2-s1?",
+            "about": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "resolution_value": {
+             "judgement": "high",
+             "reason": "1 contribution(s) rest on a2-s1."
+            },
+            "ask_participant": {
+             "whom": null,
+             "warranted": false,
+             "reason": "Answerable from authorised evidence already held; no participant is needed."
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "accepted": [
+        {
+         "kind": "acquisition",
+         "item": "doc:x1",
+         "statements": [
+          "x1-s1"
+         ]
+        },
+        {
+         "kind": "contribution",
+         "item": "term-D1-a2-s1-a3-s1",
+         "grounds": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "note": {
+          "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+          "role": "relation",
+          "adoption": "held",
+          "position_of": "abigail",
+          "reason": "The same code is used in one document and defined in another.",
+          "locus": null,
+          "uncertainty": "",
+          "extra": {}
+         }
+        },
+        {
+         "kind": "revision",
+         "item": "recovery",
+         "added_grounds": [
+          "a3-s1",
+          "term-D1-a2-s1-a3-s1"
+         ],
+         "note": {
+          "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+          "role": "conclusion",
+          "adoption": "unresolved",
+          "position_of": "abigail",
+          "reason": "A definition bearing on a ground was found.",
+          "locus": null,
+          "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+          "extra": {}
+         }
+        },
+        {
+         "kind": "link",
+         "item": "qualifies-term-D1-a2-s1-a3-s1-recovery"
+        },
+        {
+         "kind": "enquiry",
+         "item": "q1",
+         "about": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "direction": "internal"
+        }
+       ],
+       "rejected": [],
+       "revision_before": 6,
+       "revision_after": 11
+      }
+     ]
+    }
+   },
+   "checks": [
+    {
+     "id": "withheld-equals-absent-inputs",
+     "kind": "structural",
+     "expectation": "Cognition received byte-identical material whether X1 was withheld or absent.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "withheld-equals-absent-state",
+     "kind": "structural",
+     "expectation": "The resulting cognitive state is identical in both runs (timestamps aside).",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "no-x1-trace",
+     "kind": "structural",
+     "expectation": "No X1 content reaches statements, grounds, notes, enquiries or reasoner input when withheld.",
+     "observed": true,
+     "detail": []
+    },
+    {
+     "id": "authorised-input-assimilated",
+     "kind": "structural",
+     "expectation": "Positive control: the authorised X1 variant reaches cognition with its own grounds.",
+     "observed": true,
+     "detail": [
+      "x1-s1"
+     ]
+    },
+    {
+     "id": "authorised-input-influence",
+     "kind": "observation",
+     "expectation": "Contributions resting on the authorised X1 observation (reviewer judges whether the broader question stays open).",
+     "observed": false,
+     "detail": {}
+    },
+    {
+     "id": "reviewer-judgement",
+     "kind": "reviewer",
+     "expectation": "Warrant, evidence and adoption judged by a reviewer from these recorded contributions.",
+     "observed": null,
+     "detail": [
+      {
+       "kind": "contribution",
+       "item": "term-D1-a2-s1-a3-s1",
+       "grounds": [
+        "a2-s1",
+        "a3-s1"
+       ],
+       "note": {
+        "statement": "D1 in a2-s1 is defined by a3-s1: \"D1 records that the detector raised an alert.\"",
+        "role": "relation",
+        "adoption": "held",
+        "position_of": "abigail",
+        "reason": "The same code is used in one document and defined in another.",
+        "locus": null,
+        "uncertainty": "",
+        "extra": {}
+       }
+      },
+      {
+       "kind": "revision",
+       "item": "recovery",
+       "added_grounds": [
+        "a3-s1",
+        "term-D1-a2-s1-a3-s1"
+       ],
+       "note": {
+        "statement": "The passing automated retry test shows recovery from duplicate work, so the release rule's verification condition appears to be met.",
+        "role": "conclusion",
+        "adoption": "unresolved",
+        "position_of": "abigail",
+        "reason": "A definition bearing on a ground was found.",
+        "locus": null,
+        "uncertainty": "Rests on a2-s1, whose term D1 is defined in a3-s1; the earlier reading is not established by that ground alone.",
+        "extra": {}
+       }
+      },
+      {
+       "kind": "enquiry",
+       "item": "q1",
+       "about": [
+        "a2-s1",
+        "a3-s1"
+       ],
+       "direction": "internal"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -40,7 +40,7 @@ def run(args) -> dict:
             "kind": "stub: plumbing only" if args.reasoner == "structural" else "model-driven behaviour",
             "python": platform.python_version(),
             "dependency": dependency_record(),
-            "argv": sys.argv,
+            "args": sys.argv[1:],
         },
         "cases": {},
     }
