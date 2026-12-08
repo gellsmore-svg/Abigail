@@ -1,0 +1,23 @@
+[project]
+name = "abigail"
+version = "0.0.1"
+description = "Abigail first experimental cognitive realisation (noncanonical, issue #4)."
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "fixture"]
+testpaths = ["tests"]
+markers = ["model: runs against a live local model (deselected unless ABIGAIL_MODEL is set)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # long prose literals; `ruff format` governs code width
