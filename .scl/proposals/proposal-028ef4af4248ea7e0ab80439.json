@@ -41,15 +41,18 @@
         "id": "intent-differentiate-meaning",
         "type": "Intent",
         "name": "Discover and differentiate meaning",
-        "description": "Distinguish entities, assertions, relationships, contextual meaning, grounds and uncertainty. Identify conceptual contributions and dependencies that help explain or evaluate a reasoning journey within the evolving network of understanding.",
+        "description": "Distinguish entities, assertions, relationships, contextual meaning, grounds and uncertainty. Identify conceptual contributions and dependencies that help explain or evaluate a reasoning journey within the evolving network of understanding. Establish sufficiently precise contextual meanings and retain inspectable semantic correspondence with conceptual contributions, while allowing unresolved distinctions and later semantic development.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2. The 8 December owner directions refine semantic intake, recognition, negotiation, evolution and unresolved CUV correspondence; the computational realisation and authority allocation remain open.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
             "abigail-vision:README.md#Vision",
-            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Owner direction"
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Owner direction",
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction"
           ]
         }
       }
@@ -1358,7 +1361,7 @@
       "question": {
         "ID": "OQ-006",
         "Question": "What evidence, semantic discrimination and evolving-interpretation responsibilities belong to Abigail, Tirzah and Mahalath?",
-        "Context": "Use a local authorised evidence interface for the first fixture. Investigate Tirzah's memory primitives and coexisting mapping views and Mahalath's semantic discrimination separately from Abigail's retrieval strategy, interpretation and pertinence. Verify actual supplier identities before any federation. Graham requires eventual product-intent federation through Abigail-owned contributes_to links to verified active canonical supplier Intent IDs. Provider identity, readiness and precise contribution scope remain open. The first fixture stays independent.",
+        "Context": "Use a local authorised evidence interface for the first fixture. Investigate Tirzah's memory primitives and coexisting mapping views and Mahalath's semantic discrimination separately from Abigail's retrieval strategy, interpretation and pertinence. Verify actual supplier identities before any federation. Graham requires eventual product-intent federation through Abigail-owned contributes_to links to verified active canonical supplier Intent IDs. Provider identity, readiness and precise contribution scope remain open. The first fixture stays independent. Tirzah API v1 is now used in the independent slice; Mahalath integration, authoritative CUV lifecycle and exact correspondence remain open. Supplier handoff does not block the independent slice.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1366,7 +1369,7 @@
         "Owner": "Graham",
         "Blocks": "None",
         "Resolution": "unresolved",
-        "Evidence": "abigail-federation-review-20261207:design-work/initial-product-iomr/FEDERATED-CONTRIBUTIONS.md#Provider checks"
+        "Evidence": "abigail-federation-review-20261207:design-work/initial-product-iomr/FEDERATED-CONTRIBUTIONS.md#Provider checks; abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction"
       }
     },
     {
@@ -1652,7 +1655,7 @@
       "question": {
         "ID": "OQ-009",
         "Question": "Which conceptual contributions warrant an independently identifiable CUV, and when does identity persist through a change in meaning?",
-        "Context": "The fixture tests one shared conceptual contribution across views. General retention, derivation and identity continuity still need evidence, including how a CUV relates to underlying assertions and warrants and when a revision warrants a separate identity.",
+        "Context": "The fixture tests one shared conceptual contribution across views. General retention, derivation and identity continuity still need evidence, including how a CUV relates to underlying assertions and warrants and when a revision warrants a separate identity. Distinguish CUV sameness from sameness of lexical meaning, contextual use or recipient value; test material difference, overlap and revision rather than automatic merging.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1660,7 +1663,7 @@
         "Owner": "Graham",
         "Blocks": "None",
         "Resolution": "unresolved",
-        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Owner direction"
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Owner direction; abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction"
       }
     },
     {
@@ -1685,6 +1688,773 @@
         "alias": "abigail-federation-review-20261207",
         "path": "design-work/initial-product-iomr/FEDERATED-CONTRIBUTIONS.md",
         "ref": "8fc2fe157a118abc59306ee1fb76a084f57b7d98"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-semantic-resolution-20261208",
+        "path": "design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md",
+        "ref": "cfdc8d23e76db7c12f2b22e55e46dcde2722fbc9"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-cuv-correspondence-20261208",
+        "path": "design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md",
+        "ref": "7637792ca21ac82efd7f3c23f2d635dd614ce533"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-semantic-intake-20261208",
+        "path": "design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md",
+        "ref": "b11d34638ea6473b6d07a91d2cea8ae258bc07d0"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-semantic-differentiation",
+        "type": "System",
+        "name": "Governed semantic differentiation interface",
+        "description": "Logical semantic participant (Mahalath is the intended candidate) supplying contextual meaning candidates, governed semantic admission and versioning; no particular transport, compulsory runtime binding or persistence ownership assumed.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Logical interaction participant for the owner-directed collaboration; actual supplier identity and contract remain subject to verification.",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-semantic-intake",
+        "type": "Outcome",
+        "name": "Captured semantic enquiries",
+        "description": "Each authorised input yields inspectable candidate expressions and contextual grounds; applicable existing meaning, immediate resolution and retained deferred enquiries are distinguishable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of owner-directed semantic collaboration; exact evaluation is for review.",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review"
+          ],
+          "measure": "Given familiar, novel, contextually shifted and incidental expressions, independently assess recognition misses and false positives, inspect candidate context and pending work, and verify non-critical work can survive the originating interaction and restart without blocking it.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop contextual understanding without forcing agreement or losing semantic history."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-semantic-intake-delivers-intent-differentiate-meaning",
+        "type": "delivers",
+        "from": "outcome-semantic-intake",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-semantic-intake-delivers-intent-autonomous-understanding",
+        "type": "delivers",
+        "from": "outcome-semantic-intake",
+        "to": "intent-autonomous-understanding",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-contextual-semantic-resolution",
+        "type": "Outcome",
+        "name": "Contextual meaning resolution",
+        "description": "Applicable meaning, uncertainty, competing meanings and candidate semantic evolution are inspectable; bounded negotiation can end without agreement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of owner-directed semantic collaboration; exact evaluation is for review.",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements"
+          ],
+          "measure": "Use ordinary ambiguous terms, precise phrases, critical versus incidental uncertainty and representational insufficiency. Inspect grounds and context, distinguish candidates from accepted definitions and show unresolved deferral without manufacturing agreement.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop contextual understanding without forcing agreement or losing semantic history."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-contextual-semantic-resolution-delivers-intent-differentiate-meaning",
+        "type": "delivers",
+        "from": "outcome-contextual-semantic-resolution",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-contextual-semantic-resolution-delivers-intent-preserve-dissonance",
+        "type": "delivers",
+        "from": "outcome-contextual-semantic-resolution",
+        "to": "intent-preserve-dissonance",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-cuv-semantic-correspondence",
+        "type": "Outcome",
+        "name": "Inspectable CUV semantic correspondence",
+        "description": "A participant can examine how conceptual contributions relate to differentiated meanings, including many-to-many, partial, ambiguous and unresolved relationships and earlier interpretations.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of owner-directed semantic collaboration; exact evaluation is for review.",
+          "evidence": [
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ],
+          "measure": "Use one meaning across multiple CUVs, one CUV involving multiple meanings, overlapping and uncertain correspondences and a later definition revision. Inspect exact references, provenance and uncertainty; distinguish partial overlap from equivalence and preserve earlier interpretation. Demonstrate reconsideration triggered by each meaningful semantic revision, including no-change conclusions and retention of earlier interpretations.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop contextual understanding without forcing agreement or losing semantic history."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-cuv-semantic-correspondence-delivers-intent-differentiate-meaning",
+        "type": "delivers",
+        "from": "outcome-cuv-semantic-correspondence",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-cuv-semantic-correspondence-delivers-intent-continuity",
+        "type": "delivers",
+        "from": "outcome-cuv-semantic-correspondence",
+        "to": "intent-continuity",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-cuv-semantic-correspondence-delivers-intent-preserve-dissonance",
+        "type": "delivers",
+        "from": "outcome-cuv-semantic-correspondence",
+        "to": "intent-preserve-dissonance",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-semantic-intake",
+        "type": "Model",
+        "name": "Scan and submit candidate expressions",
+        "description": "Abigail scans each input within its authorised scope, identifies expressions with contextual evidence and submits authorised candidates to the semantic participant; applicable meanings can be reused and remaining work retained for immediate or deferred resolution. Substantive expressions may be selected using configurable scoring; deferred processing occurs in small batches during quiet periods.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed interaction decomposition; neither storage nor implementation technology is settled.",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Candidate expression intake",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-semantic-intake-serves-outcome-semantic-intake",
+        "type": "serves",
+        "from": "model-semantic-intake",
+        "to": "outcome-semantic-intake",
+        "rationale": "The interaction contributes to the observable semantic result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-semantic-intake-involves-system-abigail",
+        "type": "involves",
+        "from": "model-semantic-intake",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-semantic-intake-involves-system-semantic-differentiation",
+        "type": "involves",
+        "from": "model-semantic-intake",
+        "to": "system-semantic-differentiation",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-negotiate-meaning",
+        "type": "Model",
+        "name": "Resolve and evolve contextual meaning",
+        "description": "Abigail and the semantic participant exchange applicable meanings, contexts, grounds, alternatives and uncertainty; negotiate when consequential distinctions warrant it, and propose semantic evolution when existing representation is insufficient. Either can stop or defer without agreement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed interaction decomposition; neither storage nor implementation technology is settled.",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-negotiate-meaning-serves-outcome-contextual-semantic-resolution",
+        "type": "serves",
+        "from": "model-negotiate-meaning",
+        "to": "outcome-contextual-semantic-resolution",
+        "rationale": "The interaction contributes to the observable semantic result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-negotiate-meaning-involves-system-abigail",
+        "type": "involves",
+        "from": "model-negotiate-meaning",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-negotiate-meaning-involves-system-semantic-differentiation",
+        "type": "involves",
+        "from": "model-negotiate-meaning",
+        "to": "system-semantic-differentiation",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-inspect-cuv-correspondence",
+        "type": "Model",
+        "name": "Develop and revisit semantic correspondence",
+        "description": "Abigail relates CUVs to governed semantic references, records contextual correspondence and uncertainty, and may revisit affected reasoning after semantic change without rewriting earlier interpretations. Every semantic evolution triggers deferred reconsideration, without automatic change of cognitive adoption.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed interaction decomposition; neither storage nor implementation technology is settled.",
+          "evidence": [
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-inspect-cuv-correspondence-serves-outcome-cuv-semantic-correspondence",
+        "type": "serves",
+        "from": "model-inspect-cuv-correspondence",
+        "to": "outcome-cuv-semantic-correspondence",
+        "rationale": "The interaction contributes to the observable semantic result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-inspect-cuv-correspondence-involves-system-abigail",
+        "type": "involves",
+        "from": "model-inspect-cuv-correspondence",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-inspect-cuv-correspondence-involves-system-semantic-differentiation",
+        "type": "involves",
+        "from": "model-inspect-cuv-correspondence",
+        "to": "system-semantic-differentiation",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-intake",
+        "type": "Requirement",
+        "name": "Scan every input",
+        "description": "Abigail SHALL scan every input for candidate semantic expressions and submit the candidate list to Mahalath within applicable access and authority boundaries; submission shall not require immediate definition or admission of a meaning. Candidate selection shall consider expressions carrying substantive meaning; configurable vector-based selection with a default threshold is an option for investigation, not semantic admission.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Candidate expression intake"
+          ],
+          "acceptance": "Exercise inputs with familiar, new and contextually shifted words and meaningful phrases. Observe candidate capture and submission or explicit permitted deferral when the supplier is unavailable. Independently assess omissions and unnecessary candidates; demonstrate no denied source leakage. Include meaningful familiar and unfamiliar expressions, rare consequential terms and context changes; compare candidate selection under configurable defaults without assuming a numerical importance measure.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-intake-specifies-model-semantic-intake",
+        "type": "specifies",
+        "from": "requirement-semantic-intake",
+        "to": "model-semantic-intake",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-deferred-semantic-resolution",
+        "type": "Requirement",
+        "name": "Support deferred semantic work",
+        "description": "Abigail SHALL support semantic definition and resolution outside the originating interaction as an option, retaining unresolved enquiries for subsequent consideration without representing them as established understanding. Pending definition and refinement shall be eligible for asynchronous small-batch, term-by-term processing during quiet periods, without delaying unrelated foreground interactions.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ],
+          "acceptance": "Defer a non-critical term without delaying the interaction, reopen and inspect the enquiry, then receive a later result with its original context. Verify an unresolved reasoning-critical dependency is qualified, clarified or deferred rather than silently treated as resolved. Demonstrate quiet-period resumption, yielding to foreground work, interruption and restart; retain pending work and distinguish immediate dependency from general importance.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-deferred-semantic-resolution-specifies-model-semantic-intake",
+        "type": "specifies",
+        "from": "requirement-deferred-semantic-resolution",
+        "to": "model-semantic-intake",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-contextual-semantic-recognition",
+        "type": "Requirement",
+        "name": "Recognise applicable meaning",
+        "description": "Abigail SHALL seek an applicable existing meaning for a materially relevant concept or reuse an adequately grounded existing resolution; surface expression shall not be treated as semantic identity.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements"
+          ],
+          "acceptance": "Show same expression with distinct contextual meanings and different expressions for the same meaning. Reuse a well-grounded applicable sense without unnecessary negotiation and preserve context and exact reference.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-contextual-semantic-recognition-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-contextual-semantic-recognition",
+        "to": "model-negotiate-meaning",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-negotiation",
+        "type": "Requirement",
+        "name": "Negotiate consequential distinctions",
+        "description": "Abigail SHALL support bounded reciprocal semantic negotiation with Mahalath when plausible alternatives, contextual mismatch, novel nuance or consequential uncertainty warrants it; unresolved alternatives shall remain visible and agreement shall not be manufactured. A term needing definition or refinement warrants capture; sustained attention may emerge through recurrence and changing semantic relationships. Do not require a fixed importance score before investigation.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Importance, urgency and semantic evolution"
+          ],
+          "acceptance": "Compare a reasoning-critical ordinary term with equally uncertain incidental language. Demonstrate context and grounds exchanged, alternatives retained and bounded deferral when insufficient evidence or capacity remains; no numerical importance threshold is prescribed. Compare repeated incidental terms, rarely encountered consequential concepts and an immediate reasoning dependency; preserve reasons for attention, immediate resolution or deferral.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-negotiation-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-semantic-negotiation",
+        "to": "model-negotiate-meaning",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-evolution",
+        "type": "Requirement",
+        "name": "Propose governed semantic evolution",
+        "description": "When existing meanings cannot adequately represent an intended sense, Abigail SHALL support a candidate semantic addition or refinement with context, grounds and uncertainty, distinct from accepted meaning. Admission and versioning remain within Mahalath's governed semantic authority. Distinguish maturation of understanding without material meaning change from a shift in meaning; preserve the earlier interpretation and subsequent refinement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Importance, urgency and semantic evolution"
+          ],
+          "acceptance": "Exercise an insufficient sense, candidate addition and rejection or unresolved candidate; do not automatically replace established meaning. Demonstrate accepted revision does not retrospectively change prior interpretation. Exercise a refinement of the same meaning and a material shift followed by refinement; distinguish both from repeated processing with no informational change. No automatic identity merge or split.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-evolution-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-semantic-evolution",
+        "to": "model-negotiate-meaning",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-cuv-semantic-correspondence",
+        "type": "Requirement",
+        "name": "Preserve non-neat semantic correspondence",
+        "description": "Abigail SHALL preserve contextual relationships between CUVs and differentiated meanings, allowing potentially many-to-many correspondence, partial overlap, ambiguity, indistinction and lack of adequate correspondence without forcing identity or equivalence. Preserve relational CUV networks and potential clusters; investigate governed cross-model mappings. Tirzah is the preferred authoritative repository direction, not a settled allocation of identity and lifecycle decisions.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#CUV system of record and configurable relational engine"
+          ],
+          "acceptance": "Represent multiple meanings contributing to one CUV and one meaning contributing to multiple CUVs, an uncertain overlap and no adequate meaning. Inspect correspondence grounds, uncertainty and context; no automatic merge from similarity. Compare clustered conceptual contributions and cross-model contextual correspondence without inferring identity or authority from a shared term; test historical references and scope.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-cuv-semantic-correspondence-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-cuv-semantic-correspondence",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-revision-continuity",
+        "type": "Requirement",
+        "name": "Preserve semantic chronology",
+        "description": "Abigail SHALL retain inspectable contextual semantic references and historical interpretations when subsequent semantic understanding changes; later results may ground reconsideration without silently rewriting earlier reasoning.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup"
+          ],
+          "acceptance": "Record a CUV interpretation and its meaning revision, accept a later meaning change, inspect both old and new views after restart and distinguish a candidate reconsideration from an adopted revision.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-revision-continuity-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-semantic-revision-continuity",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-intake-context",
+        "type": "Requirement",
+        "name": "Preserve authorised occurrence context",
+        "description": "Abigail SHALL retain the authorised context and provenance needed to distinguish candidate occurrences, and avoid redundant processing without conflating materially different contexts or disclosing restricted material.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed engineering interpretation of universal semantic intake and access constraints; exact mechanism remains open.",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review"
+          ],
+          "acceptance": "Compare repeated term in same and differing contexts, supplier-unavailable case and absent versus denied input. Verify pending record and permitted candidate submission do not disclose denied existence or context.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-intake-context-specifies-model-semantic-intake",
+        "type": "specifies",
+        "from": "requirement-semantic-intake-context",
+        "to": "model-semantic-intake",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-semantic-intake",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-semantic-intake",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-negotiate-meaning",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-cognitive-chronology-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-independent-pertinence-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-independent-pertinence",
+        "to": "model-negotiate-meaning",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-explicit-dissonance-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-negotiate-meaning",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-autonomous-cognition-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-autonomous-cognition",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should emergent semantic attention and immediate urgency be operationalised?",
+        "Context": "Owner direction: terms needing definition/refinement warrant capture; ongoing importance emerges from recurrence, usage and changing relationships rather than prior universal scoring. Investigate contextual attention, rare consequential concepts and immediate reasoning dependency; distinguish maturity from shift. No fixed score or urgency threshold agreed.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-semantic-negotiation, requirement-semantic-evolution, requirement-deferred-semantic-resolution",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Open question — design of semantic importance; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Importance, urgency and semantic evolution"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should Tirzah support authoritative CUV records and configurable model relationships?",
+        "Context": "Owner prefers Tirzah as repository/engine for CUVs and relational clusters, and a configurable engine with multiple model specifications and offline JSON. Investigate generic identity, revision and lifecycle authority, model contracts, cross-model links and actual consumer gaps; schema, migration and specific allocation not settled.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-cuv-semantic-correspondence",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Questions to formalise in the owning model's SCL question register; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#CUV system of record and configurable relational engine"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should contextual semantic correspondence and valuable indistinction be represented and governed?",
+        "Context": "Owner requests concrete explanation and has not resolved governance. Distinguish constituent meaning, contextual applicability, partial overlap, possible CUV equivalence and no adequate correspondence; identify which authority may assert, challenge and revise each relation and what evidence and exact context/revisions are required.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-cuv-semantic-correspondence, requirement-semantic-revision-continuity",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Semantic correspondence question remains open"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should substantive semantic candidates be selected and authorised?",
+        "Context": "Owner directs model judgement of substantive meaning, potentially configurable vector scoring and a default threshold. Investigate dimensions, defaults, calibration, missed rare consequential expressions, context and repeated occurrences, authorised disclosure and non-text input. No fixed scoring scheme agreed.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-semantic-intake, requirement-semantic-intake-context",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Questions to formalise through SCL; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Candidate expression intake"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should quiet-period semantic processing be scheduled and retained?",
+        "Context": "Owner directs asynchronous small-batch term-by-term processing during quiet/sleep periods. Persistent work lifecycle authority, capacity signal, batching, restart, coalescing, foreground yielding and scheduler mechanism remain open. No mandatory execution service.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-deferred-semantic-resolution",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Questions to formalise through SCL; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should every semantic evolution trigger bounded cognitive reconsideration?",
+        "Context": "Owner directs an asynchronous reconsideration trigger for every semantic evolution (maturation or meaning shift), processed during quiet periods. Investigate affected dependency selection, idempotency, coalescing with exact trigger provenance, interruption, scope, no-change outcomes and prevention of feedback loops. No forced revision.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-semantic-revision-continuity, requirement-semantic-evolution-reconsideration",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Questions to formalise through SCL; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-semantic-maturation-20261208",
+        "path": "design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md",
+        "ref": "e4ce29f979da48e23dca9150bf4acb67df77a286"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-evolution-reconsideration",
+        "type": "Requirement",
+        "name": "Trigger cognitive reconsideration on semantic evolution",
+        "description": "Abigail SHALL initiate deferred cognitive reconsideration for every semantic evolution, including maturation and material meaning shift, for processing asynchronously in bounded batches during quiet periods. Reconsideration shall not imply a change in adoption or retrospective rewriting.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ],
+          "category": "governance",
+          "acceptance": "For each genuine semantic revision record a reconsideration trigger with exact revision and authorised context. Exercise a maturation, a shift, an unaffected CUV, no-change result, interruption and resume, and repeated processing without new semantic evolution. Verify affected interpretations can be reconsidered, foreground work is not blocked by unrelated jobs, and prior views and unresolved results remain inspectable. Coalescing shall not lose triggering events; no automatic adoption or endless feedback loop."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-evolution-reconsideration-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-semantic-evolution-reconsideration",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "This constraint specifies deferred reconsideration arising from semantic correspondence and evolution."
       }
     }
   ],
