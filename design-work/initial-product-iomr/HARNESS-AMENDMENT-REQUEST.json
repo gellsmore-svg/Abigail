@@ -1,0 +1,2985 @@
+{
+  "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
+  "expected_revision": "368fe1d43b961799cad531c0979fbfdb01bcd9eb28ecb40865365ad3c71e8357",
+  "expected_proposal_revision": "56b7ca8d5f23a649a8c5c7a4d0a17e93cc5cc1106437880198c8d850d87e1c26",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-vision",
+        "path": "README.md",
+        "ref": "dae36f9ab0f85c245269a89d99a057b7e4d25771"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-initial-design",
+        "path": "design-work/initial-product-iomr/design-basis.md",
+        "ref": "98fe5a5949b5b733a9a1d0183e4f55e21f44040e"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-evolving-understanding",
+        "type": "Intent",
+        "name": "Coherent evolving understanding",
+        "description": "Develop and sustain coherent, evolving understanding of an individual or organisation and the context in which they operate, make that understanding visible and accessible to them, and help them develop their own understanding.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed formulation of owner clarifications on 7 December 2026: understanding, visibility, accessibility and reciprocal development of understanding are primary responsibilities; further task-serving uses are extensions. The wider context preserves the existing vision; exact wording remains for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-differentiate-meaning",
+        "type": "Intent",
+        "name": "Discover and differentiate meaning",
+        "description": "Distinguish entities, assertions, relationships, contextual meaning, grounds and uncertainty. Identify conceptual contributions and dependencies that help explain or evaluate a reasoning journey within the evolving network of understanding. Establish sufficiently precise contextual meanings and retain inspectable semantic correspondence with conceptual contributions, while allowing unresolved distinctions and later semantic development.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2. The 8 December owner directions refine semantic intake, recognition, negotiation, evolution and unresolved CUV correspondence; the computational realisation and authority allocation remain open.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Owner direction",
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-differentiate-meaning",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose.",
+        "id": "intent-differentiate-meaning-refines-intent-evolving-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-discover-intentionality",
+        "type": "Intent",
+        "name": "Discover and reconcile intentionality",
+        "description": "Understand whose purposes are represented and how they refine, support or conflict, without manufacturing a shared purpose.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-discover-intentionality",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose.",
+        "id": "intent-discover-intentionality-refines-intent-evolving-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-continuity",
+        "type": "Intent",
+        "name": "Preserve continuity of understanding",
+        "description": "Retain current understanding, relevant evidence and the journey of its evolution across sessions and providers.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-continuity",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose.",
+        "id": "intent-continuity-refines-intent-evolving-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-preserve-dissonance",
+        "type": "Intent",
+        "name": "Recognise and preserve dissonance",
+        "description": "Recognise and retain conflicting evidence, assertions, interpretations and purposes without forcing agreement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-preserve-dissonance",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose.",
+        "id": "intent-preserve-dissonance-refines-intent-evolving-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-autonomous-understanding",
+        "type": "Intent",
+        "name": "Develop understanding autonomously",
+        "description": "Originate and refine subordinate cognitive intents in line with Abigail's governing product intent, independently assess their contextual pertinence and make warranted cognitive progress through pertinent enquiries without compulsory human review of each cognitive intent or inference.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from Graham's explicit 7 December 2026 decision that Abigail may autonomously generate its own subordinate cognitive intents in line with the overarching product intent; exact representation remains for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-autonomous-understanding",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose.",
+        "id": "intent-autonomous-understanding-refines-intent-evolving-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-scope-authority",
+        "type": "Intent",
+        "name": "Respect scope and authority",
+        "description": "Distinguish whose understanding is represented, permissible access, and authority to act; preserve information boundaries through derived understanding.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-scope-authority",
+        "to": "intent-evolving-understanding",
+        "rationale": "This more specific purpose contributes to the meaning of Abigail's overarching purpose.",
+        "id": "intent-scope-authority-refines-intent-evolving-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "actor-context-participant",
+        "type": "Actor",
+        "name": "Context participant",
+        "description": "A person contributing evidence, enquiring about understanding or reviewing meaning within an authorised context.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-abigail",
+        "type": "System",
+        "name": "Abigail",
+        "description": "The digital mind whose product behaviour this model governs.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-authorised-evidence",
+        "type": "System",
+        "name": "Authorised evidence interface",
+        "description": "Logical participant providing available evidence within the permitted context; no separate service or storage decision implied.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-inspectable-understanding",
+        "type": "Outcome",
+        "name": "Inspectable cross-document understanding",
+        "description": "The individual being understood or an authorised participant of the organisation being understood can discover and inspect Abigail's evidence-grounded account of meaning and intentions across authorised documents, including dissonance and uncertainty. The participant can distinguish premises, grounds, warrants, qualifications and conclusions and see where interpretations diverge or remain uncertain.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
+          ],
+          "measure": "Given synthetic documents with shared subject, ambiguity, distinct speakers and conflicting purposes, an authorised participant can locate and inspect the account in an intelligible form, trace substantive claims to source locations, distinguish attribution from grounds, identify ownership of represented intentions, and inspect unresolved conflict. Show one disagreement about a warrant from shared premises and another about the governing premise. Where the participant's basis remains unknown, distinguish a reconstructed possibility from an attributed view.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-understanding",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment.",
+        "id": "outcome-inspectable-understanding-delivers-intent-differentiate-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-understanding",
+        "to": "intent-discover-intentionality",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment.",
+        "id": "outcome-inspectable-understanding-delivers-intent-discover-intentionality"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-understanding",
+        "to": "intent-preserve-dissonance",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment.",
+        "id": "outcome-inspectable-understanding-delivers-intent-preserve-dissonance"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-establish-understanding",
+        "type": "Model",
+        "name": "Establish cross-document understanding",
+        "description": "The participant selects authorised documents and enquires about a subject; Abigail returns inspectable meaning, evidence, represented intentions and dissonance.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-establish-understanding",
+        "to": "outcome-inspectable-understanding",
+        "rationale": "This interaction produces the observable result described by the outcome.",
+        "id": "model-establish-understanding-serves-outcome-inspectable-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-establish-understanding",
+        "to": "actor-context-participant",
+        "rationale": "This participant contributes to the interaction and its observable outcome.",
+        "id": "model-establish-understanding-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-establish-understanding",
+        "to": "system-abigail",
+        "rationale": "This participant contributes to the interaction and its observable outcome.",
+        "id": "model-establish-understanding-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-evidence-grounding",
+        "type": "Requirement",
+        "name": "Ground and distinguish meaning",
+        "description": "Abigail SHALL distinguish source assertions, attribution, evidence grounds, inference and uncertainty, retaining relevant source identity and location.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
+          ],
+          "acceptance": "For the fixture, trace each substantive interpretation to its supporting locations or mark its grounds unresolved; distinguish quoted assertion from corroborating evidence and inference. No unsupported assertion is labelled established fact. Evaluate the warrant under its stated premises and qualifiers, the strength and provenance of evidence for each decisive claim, and contextual adoption as separate judgements. Preserve plausible unresolved alternatives and attributable correction.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-establish-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition.",
+        "id": "requirement-evidence-grounding-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-intention-ownership",
+        "type": "Requirement",
+        "name": "Preserve intention ownership",
+        "description": "Abigail SHALL distinguish intentions held by the individual or organisation, intentions attributed to others and cognitive intents originated by Abigail, preserving their ownership, context, relationships and uncertainty without manufacturing a shared intention.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "Given different authors, an apparently shared subordinate purpose and an independently originated Abigail cognitive intent, retain the respective holders and distinguish refinement, contribution and conflict. Unknown ownership remains unknown; do not duplicate purpose solely for navigation or represent an inferred human intent as Abigail's own.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-intention-ownership",
+        "to": "model-establish-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition.",
+        "id": "requirement-intention-ownership-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-explicit-dissonance",
+        "type": "Requirement",
+        "name": "Preserve explicit dissonance",
+        "description": "Abigail SHALL expose conflicting claims and intentions with their relevant context and grounds, without manufacturing agreement or assuming which is true. Abigail SHALL distinguish disputes about premises or values, meaning, grounds, warrants, applicability, conclusions or intentions. Record the locus as uncertain when evidence is insufficient and retain distinct attribution, including for any reconstructed premise.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
+          ],
+          "acceptance": "Given two incompatible assertions and different levels of grounds, retain both and explain the dissonance; unresolved conflict is inspectable and is not silently collapsed into a consensus. Given one participant who shares the premise but contests the warrant and another who contests the premise, identify the difference and preserve conditional or competing understandings. In an ambiguous case record uncertainty and keep a reconstructed premise distinct from a participant's statement or adoption.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-establish-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition.",
+        "id": "requirement-explicit-dissonance-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-understanding-evolves",
+        "type": "Outcome",
+        "name": "Revisable and recoverable understanding",
+        "description": "New evidence revises or qualifies relevant understanding while preserving the earlier interpretation and unresolved conflicts. Newly grounded relational information may change the interpretation of existing evidence without changing the source.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Evolving semantic understanding"
+          ],
+          "measure": "Given a later document changing relevant evidence, inspect the revised account and the earlier recorded understanding; unrelated changes do not replace other meaning. Show an initial relationship interpretation and later revised interpretation of the same source, with earlier understanding and grounds still inspectable.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-understanding-evolves",
+        "to": "intent-continuity",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment.",
+        "id": "outcome-understanding-evolves-delivers-intent-continuity"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-revisit-understanding",
+        "type": "Model",
+        "name": "Revisit an understood subject",
+        "description": "The participant supplies further evidence and requests reconsideration; Abigail identifies changed interpretations and makes earlier understanding inspectable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-revisit-understanding",
+        "to": "outcome-understanding-evolves",
+        "rationale": "This interaction produces the observable result described by the outcome.",
+        "id": "model-revisit-understanding-serves-outcome-understanding-evolves"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-revisit-understanding",
+        "to": "actor-context-participant",
+        "rationale": "This participant contributes to the interaction and its observable outcome.",
+        "id": "model-revisit-understanding-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-revisit-understanding",
+        "to": "system-abigail",
+        "rationale": "This participant contributes to the interaction and its observable outcome.",
+        "id": "model-revisit-understanding-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-revisable-understanding",
+        "type": "Requirement",
+        "name": "Revise understanding with evidence",
+        "description": "Abigail SHALL update relevant understanding when evidence warrants change, retain identity where meaning persists and preserve earlier interpretations, grounds and uncertainty. Preserve earlier semantic interpretations of the same evidence and make current applicable understanding explicit, retaining meaningful contextual alternatives and unresolved dissonance. Abigail SHALL preserve the identity, references to underlying entities, assertions and relationships, grounds, uncertainty and dependencies of persistent CUVs across contextual uses. A change in contextual value, selection or presentation leaves the underlying contribution intact. Track a change in conceptual meaning explicitly in recorded history.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Evolving semantic understanding",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls"
+          ],
+          "acceptance": "Given a correction and an unrelated assertion, revise or qualify the affected interpretation, preserve unrelated meaning, show why it changed and distinguish unresolved conflicting evidence. Given an initial inferred relationship and later information that changes its interpretation, preserve the original source and earlier interpretation with grounds, expose the applicable revised view and any unresolved alternative, and leave unrelated meaning intact. A later interpretation is not automatically authoritative. Reuse one grounded CUV in two authorised contexts and derive a second contribution that depends on it. Preserve shared meaning and uncertainty across both views. Show a newly grounded relationship over unchanged source evidence that qualifies a prior inference, and inspect both recorded interpretations. A repeat with unchanged grounds supplies no additional information. Use distinct evaluator controls for acquisition with integration, grounded discovery over already assimilated facts, an attributable correction, and repetition with unchanged grounds. Verify changed applicable inference and chronological visibility where warranted. Assess these controls qualitatively for the first fixture.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-revisable-understanding",
+        "to": "model-revisit-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition.",
+        "id": "requirement-revisable-understanding-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-cognitive-chronology",
+        "type": "Requirement",
+        "name": "Preserve cognitive journey",
+        "description": "Abigail SHALL retain a recoverable chronological account of cognitive change with current understanding as default, independent of session, model provider and mandatory named baselines.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "After recording a revision and restarting the fixture, retrieve the current state and a supported earlier recorded time; missing earlier history is explicit, not invented. Demonstrate a portable state representation; no Git dependency.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-revisit-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition.",
+        "id": "requirement-cognitive-chronology-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-provisional-cognitive-progress",
+        "type": "Outcome",
+        "name": "Provisional cognitive progress",
+        "description": "Abigail independently originates pertinent cognitive intents within its governing purpose and produces useful provisional inferences or enquiries; the individual or authorised participant can inspect their grounds, ownership and evolution without approving each cognitive change. Abigail can explain its independent assessment of what deserves attention and select or defer enquiries within available cognitive capacity.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
+          ],
+          "measure": "Given authorised documents containing an unaddressed gap or dissonance, during a reflection cycle Abigail originates an appropriate subordinate cognitive intent without a specific human instruction, explains its contribution to the product purpose and records a pertinent enquiry or provisional interpretation. Distinguish its own intent from represented human or organisational intentions; revise or retire it as evidence warrants; inspect the chronology. No new access or external action permission follows. Given competing enquiries, explain why one is pertinent to present understanding and why another is deferred; reconsider the assessment when relevant evidence or context changes without erasing the deferred purpose.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-provisional-cognitive-progress",
+        "to": "intent-autonomous-understanding",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment.",
+        "id": "outcome-provisional-cognitive-progress-delivers-intent-autonomous-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-reflect-on-evidence",
+        "type": "Model",
+        "name": "Reflect on available evidence",
+        "description": "Abigail identifies a relevant gap, ambiguity or dissonance, originates or refines its own cognitive intent within the governing purpose, evaluates the associated question against the authorised evidence interface, and records provisional interpretations, uncertainty or enquiries. It revises or retires the cognitive intent where warranted, preserving its grounds and history. It independently assesses the contextual pertinence of competing enquiries, directs or defers attention within available capacity, and revisits that assessment when relevant context changes. Abigail derives persistent Conceptual Units of Value (CUVs) from entities, assertions and relationships, traces their grounds and dependencies, and distinguishes conceptual meaning from value to an enquiry. It examines premise, meaning, evidence, warrant, applicability and intent as possible loci of dissonance, retaining explicit uncertainty.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-reflect-on-evidence",
+        "to": "outcome-provisional-cognitive-progress",
+        "rationale": "This interaction produces the observable result described by the outcome.",
+        "id": "model-reflect-on-evidence-serves-outcome-provisional-cognitive-progress"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-reflect-on-evidence",
+        "to": "system-abigail",
+        "rationale": "This participant contributes to the interaction and its observable outcome.",
+        "id": "model-reflect-on-evidence-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-reflect-on-evidence",
+        "to": "system-authorised-evidence",
+        "rationale": "This participant contributes to the interaction and its observable outcome.",
+        "id": "model-reflect-on-evidence-involves-system-authorised-evidence"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-autonomous-cognition",
+        "type": "Requirement",
+        "name": "Cognitive progress without review ceremony",
+        "description": "Abigail SHALL permit autonomous generation and refinement of its own subordinate cognitive intents and evidence-grounded provisional cognitive changes without compulsory human approval of each, retaining grounds, ownership, epistemic status and provenance. Distinguish newly observed information from newly derived relational information, identifying what grounds a changed understanding.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls"
+          ],
+          "acceptance": "Given the fixture with an unresolved gap and no human instruction to address that particular gap, during an available reflection cycle originate a pertinent cognitive intent and develop a provisional interpretation or enquiry without an approval step. Later contradictory evidence can revise the interpretation and cognitive purpose; preserve earlier meaning and provenance rather than promote inference to fact. Given unchanged source documents and a newly grounded distinction or relationship, identify the new derived information supporting revision; repeated processing with no informational change is not evidence of progress. Start the relational-discovery control from already assimilated facts with the target relationship absent. Give the participant-facing system only the general purpose and opportunity for reflection. Observe whether its enquiry is pertinent and originates without instruction to pursue that relationship.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-autonomous-cognition",
+        "to": "model-reflect-on-evidence",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition.",
+        "id": "requirement-autonomous-cognition-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-inference-not-authority",
+        "type": "Requirement",
+        "name": "Inference does not confer action authority",
+        "description": "Abigail SHALL distinguish represented or inferred intentions, and its own autonomously originated cognitive intentions, from an instruction or permission to perform an external action or obtain additional access.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "acceptance": "Given a document suggesting an action and a cognitive gap that could be addressed by a restricted resource, represent the intentions and any access limitations without executing the action, bypassing access or granting authority. Cognitive intent creation cannot rewrite the governing product intent. Explicit external action authorisation is outside the first slice.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-reflect-on-evidence",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition.",
+        "id": "requirement-inference-not-authority-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-bounded-understanding",
+        "type": "Outcome",
+        "name": "Context-appropriate understanding",
+        "description": "The individual or an authorised organisational participant can locate and retrieve relevant understanding appropriate to their context, including relevant uncertainty and limitations, without disclosure of restricted derived information.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision"
+          ],
+          "measure": "Given a fixture with two permitted scopes and a denied source, an authorised participant can locate and retrieve relevant understanding within their scope, including relevant evidence and uncertainty; a query cannot reveal the denied source or derived restricted content, and lack of access is distinguishable from absence of knowledge without leaking restricted information.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Demonstrate useful coherent understanding without premature infrastructure or false certainty."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-bounded-understanding",
+        "to": "intent-scope-authority",
+        "rationale": "The observable result provides evidence of progress toward this purpose, not proof of sufficient fulfilment.",
+        "id": "outcome-bounded-understanding-delivers-intent-scope-authority"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-query-authorised-understanding",
+        "type": "Model",
+        "name": "Query authorised understanding",
+        "description": "A participant queries the available understanding in an authorised context; Abigail returns only appropriate content and indicates limitations without disclosing denied information.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-vision:README.md#Vision"
+          ]
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-query-authorised-understanding",
+        "to": "outcome-bounded-understanding",
+        "rationale": "This interaction produces the observable result described by the outcome.",
+        "id": "model-query-authorised-understanding-serves-outcome-bounded-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-query-authorised-understanding",
+        "to": "actor-context-participant",
+        "rationale": "This participant contributes to the interaction and its observable outcome.",
+        "id": "model-query-authorised-understanding-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-query-authorised-understanding",
+        "to": "system-abigail",
+        "rationale": "This participant contributes to the interaction and its observable outcome.",
+        "id": "model-query-authorised-understanding-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-context-boundary",
+        "type": "Requirement",
+        "name": "Preserve information boundaries",
+        "description": "Abigail SHALL enable authorised participants to locate and retrieve relevant understanding in an intelligible form. It SHALL enforce applicable access and authority boundaries before selecting or using source and derived information for understanding, including question generation, inference and revision, and before retrieving or disclosing results.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Cross-cutting constraints",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+          ],
+          "acceptance": "Given a private source and a shared source, authorised participants can locate and inspect permitted relevant understanding with its grounds and uncertainty; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query. In a negative control, supply denied evidence that would otherwise alter a cognitive question, inference or revision. Verify it is excluded from the evidence available to the interaction and does not ground any question, inference or revised interpretation in the authorised context. Verify that an equivalent authorised contribution can inform a revision and that any explanation of limits respects the same disclosure boundary. Compare the absent-source and denied-source runs within the same synthetic authorised scope. Check selection, grounds, questions, inferences and revisions for effects attributable to denied evidence. Use the authorised-input variant to establish that the relevant evidence can affect a permitted interpretation.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-query-authorised-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition.",
+        "id": "requirement-context-boundary-specifies-model-query-authorised-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-distinct-contexts",
+        "type": "Requirement",
+        "name": "Distinguish individual and organisational contexts",
+        "description": "Abigail SHALL distinguish individual understanding, represented third-party intentions and organisational understanding. Ground organisational attribution in attributable evidence and declared authority, and preserve unresolved attribution explicitly. Assess formal permissions to access information or act separately from attribution. Shared evidence does not transfer ownership or authority.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Organisational attribution and consequential dissonance",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+          ],
+          "acceptance": "Given the same subject in individual and organisational fixtures, preserve distinct contexts and attribution. Given conflicting participant accounts, identify the attributable statements and any declared organisational basis. Leave organisational attribution unresolved when that basis is missing or contested. Do not infer informal political authority or personal motives, or grant access or action permission based on attribution. In the synthetic declared case, trace an organisational position to both an attributable expression and its declared organisational basis. In missing or contested variants, retain the expressed positions with unresolved organisational attribution. Check permission to act separately.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-query-authorised-understanding",
+        "rationale": "This constraint governs the interaction and provides a testable acceptance condition.",
+        "id": "requirement-distinct-contexts-specifies-model-query-authorised-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-visible-accessible-understanding",
+        "type": "Intent",
+        "name": "Make understanding visible and accessible",
+        "description": "Enable the individual or organisation being understood to discover, inspect and retrieve Abigail's understanding in an intelligible form, including relevant grounds, uncertainty and dissonance, subject to legitimate information and authority boundaries.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Refinement of the owner-clarified primary purpose; not a choice of user interface or delivery mechanism.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-visible-accessible-understanding",
+        "to": "intent-evolving-understanding",
+        "rationale": "Visibility and accessibility are intrinsic refinements of Abigail's primary purpose, not merely presentation features.",
+        "id": "intent-visible-accessible-understanding-refines-intent-evolving-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-understanding",
+        "to": "intent-visible-accessible-understanding",
+        "rationale": "An inspectable account makes Abigail's understanding visible to the authorised individual or organisation.",
+        "id": "outcome-inspectable-understanding-delivers-intent-visible-accessible-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-bounded-understanding",
+        "to": "intent-visible-accessible-understanding",
+        "rationale": "Context-appropriate retrieval makes understanding accessible without crossing legitimate boundaries.",
+        "id": "outcome-bounded-understanding-delivers-intent-visible-accessible-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-reciprocal-understanding",
+        "type": "Intent",
+        "name": "Develop understanding reciprocally",
+        "description": "Help the individual or organisation develop their own understanding through evidence-grounded reflection, mutual clarification and dialogue about what is pertinent to understanding, while preserving independent judgement and the distinction between Abigail's understanding and their own.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-reciprocal-understanding",
+        "to": "intent-evolving-understanding",
+        "rationale": "The reciprocal development of understanding is an intrinsic responsibility of Abigail.",
+        "id": "intent-reciprocal-understanding-refines-intent-evolving-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-reciprocal-reflection",
+        "type": "Outcome",
+        "name": "Mutual clarification and reflective understanding",
+        "description": "A participant can explore connections, tensions and gaps surfaced by Abigail, reflect on their own understanding, and contribute clarification or disagreement that Abigail can incorporate without forcing agreement. The participant and Abigail can explore differing assessments of what deserves cognitive attention. Either participant may initiate a question; Abigail independently initiates only very highly pertinent human-directed enquiries. A participant can build on their existing understanding, connect evidence to an argument, and evaluate or challenge the argument independently.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
+          ],
+          "measure": "Given a synthetic cross-document fixture with a plausible interpretation and conflicting evidence, the participant can inspect its grounds, answer or decline a pertinent question, correct or challenge Abigail's interpretation, and see the resulting qualified understanding. Assess the opportunity and quality of reflection separately from any participant-reported learning; do not infer self-understanding from assent. Given differing views of pertinence, each perspective and its grounds can be explored; identify a reasoned shared or revised assessment or an unresolved difference without requiring agreement. Demonstrate a focused Abigail-originated question assessed to clear the very high pertinence threshold and a lower-pertinence enquiry deferred or investigated internally without asking the person. With two participants who have different known prerequisites, compare useful contextual views of the same conceptual contribution. Show adaptation after a mistaken assumption is corrected, preserve decisive qualifications, and allow independent evaluation or decline.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Enable reciprocal development of understanding rather than one-way information retrieval."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-reciprocal-reflection",
+        "to": "intent-reciprocal-understanding",
+        "rationale": "Reflective exchange makes mutual clarification and development of understanding possible.",
+        "id": "outcome-reciprocal-reflection-delivers-intent-reciprocal-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-reflect-together",
+        "type": "Model",
+        "name": "Reflect and clarify together",
+        "description": "A participant explores an interpretation or connection surfaced by Abigail. Abigail exposes its grounds and uncertainty and may independently initiate a focused human-directed question only when assessed to have very high contextual pertinence. The participant may reflect, clarify, disagree or decline. Abigail revises or qualifies its own interpretation where warranted, or retains unresolved disagreement and distinct attribution. The participant and Abigail may discuss what deserves cognitive attention, exchange reasons and revise their own assessments of pertinence or retain their difference. Either party can initiate dialogue; Abigail may defer internal enquiries rather than interrupt the person. Abigail selects and sequences conceptual contributions using evidence of what the participant understands. It treats a role-based expectation as tentative, updates it on authorised clarification, and distinguishes structural dependencies from the order chosen for the conversation.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Context and dialogue controls"
+          ]
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-reflect-together",
+        "to": "outcome-reciprocal-reflection",
+        "rationale": "The reciprocal interaction provides the observable opportunity to develop understanding.",
+        "id": "model-reflect-together-serves-outcome-reciprocal-reflection"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-reflect-together",
+        "to": "actor-context-participant",
+        "rationale": "The participant supplies their perspective, independent judgement and voluntary clarification.",
+        "id": "model-reflect-together-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-reflect-together",
+        "to": "system-abigail",
+        "rationale": "Abigail contributes evidence-grounded interpretation, pertinent questions and responsive cognitive change.",
+        "id": "model-reflect-together-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-reflective-contribution",
+        "type": "Requirement",
+        "name": "Support reflective understanding",
+        "description": "Abigail SHALL surface relevant connections, uncertainties and dissonance with intelligible grounds and offer pertinent opportunities for reflection or clarification without requiring assent or continued engagement. Independently initiated human-directed questions must meet the high-pertinence constraint. Abigail SHALL select and sequence conceptual contributions using an evidence-grounded, revisable account of what the participant understands. Treat role-based expectations as tentative and preserve the grounds, dependencies and consequential qualifications needed for independent judgement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
+          ],
+          "category": "governance",
+          "acceptance": "Given the fixture with tension between two stated purposes, present the connection and grounds with uncertainty and offer a reflective question if it meets the very high pertinence threshold. A participant can explore, disagree or decline without losing access to understanding. Judge the relevance and evidential grounding of the interaction, not agreement or engagement. Given two participants with different known prerequisites, correct a mistaken role-based expectation through authorised dialogue and adapt the communication sequence. Demonstrate restraint for material already understood or premature, preserve consequential uncertainty, and give each participant the opportunity to reason independently, disagree or decline."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-reflective-contribution",
+        "to": "model-reflect-together",
+        "rationale": "Constrains the reflective interaction to support the participant's independent understanding.",
+        "id": "requirement-reflective-contribution-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-reciprocal-correction",
+        "type": "Requirement",
+        "name": "Learn from clarification without overriding agency",
+        "description": "Abigail SHALL distinguish the participant's expressed self-understanding or organisational perspective from its own interpretation, retain attribution and uncertainty, and revise, qualify or retain dissonance in response to relevant clarification without treating either perspective as automatically true.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding"
+          ],
+          "category": "governance",
+          "acceptance": "Given a participant correction to an inferred purpose and other conflicting evidence, preserve their actual statement, revisit the inference and expose the resulting change or unresolved dissonance with provenance. Preserve independent judgement, avoid forced consensus or diagnostic claims, and do not infer the participant's learning or authority to act from their assent."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-reciprocal-correction",
+        "to": "model-reflect-together",
+        "rationale": "Constrains reciprocal learning to preserve attribution, evidence, uncertainty and independent judgement.",
+        "id": "requirement-reciprocal-correction-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-cognitive-purpose-coherence",
+        "type": "Requirement",
+        "name": "Cognitive intent coherence with product purpose",
+        "description": "Abigail SHALL make the relationship between its autonomously originated subordinate cognitive intents and its governing product purpose intelligible and inspectable, and support refinement, revision and retirement with retained grounds and chronology. Cognitive instance evolution shall not modify the separately governed product IOMR or enlarge access or action authority.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from Graham's explicit 7 December 2026 decision that Abigail may autonomously generate its own subordinate cognitive intents in line with the overarching product intent; exact representation remains for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Overarching intent",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models"
+          ],
+          "category": "governance",
+          "acceptance": "Given relevant and unrelated potential enquiries, represent an appropriate cognitive intent with its grounds and an intelligible relationship to the governing product purpose; reject or flag an incoherent candidate rather than pursue it as authorised. When the gap is resolved or a new finding changes its relevance, revise or retire the intent and recover its previous state and grounds. Product IOMR and authority remain unchanged. Demonstrate in an available reflection cycle without a particular human instruction, not a requirement for continuous operation."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-purpose-coherence",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The constraint governs autonomous cognitive intent formation and its evolution in line with the product purpose.",
+        "id": "requirement-cognitive-purpose-coherence-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-independent-pertinence",
+        "type": "Requirement",
+        "name": "Independently assess cognitive pertinence",
+        "description": "Abigail SHALL independently assess the contextual pertinence of its candidate cognitive enquiries to understanding and its governing purpose, preserving grounds and uncertainty. It shall distinguish pertinence from available capacity and support revisable selection or deferral without losing the intent.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from Graham's 7 December 2026 clarification that cognitive attention is governed by pertinence, assessed independently by Abigail and explored in dialogue with the individual; formal representation and evaluation remain for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models"
+          ],
+          "category": "governance",
+          "acceptance": "Given multiple potential enquiries in the authorised fixture, independently identify why one warrants attention and another may be deferred; demonstrate a changed assessment when relevant evidence or context changes, with inspectable grounds. Deferral due to limited capacity does not mark the purpose irrelevant. No fixed task priority score or continuous execution is required."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-independent-pertinence",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Constrains this interaction to establish and reconsider cognitive attention according to contextual pertinence.",
+        "id": "requirement-independent-pertinence-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-dialogic-pertinence",
+        "type": "Requirement",
+        "name": "Explore pertinence through dialogue",
+        "description": "Abigail SHALL enable the individual or authorised organisational participant to introduce, challenge and discuss assessments of cognitive pertinence, preserving respective perspectives, grounds and uncertainty, and supporting revised or shared assessments or explicit disagreement without compulsory consensus or human approval of each cognitive intent.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from Graham's 7 December 2026 clarification that cognitive attention is governed by pertinence, assessed independently by Abigail and explored in dialogue with the individual; formal representation and evaluation remain for review.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models"
+          ],
+          "category": "governance",
+          "acceptance": "Given an independently assessed pertinent enquiry and a participant who proposes a different focus, exchange intelligible reasons, permit either assessment to be revised and distinguish a shared conclusion from unresolved disagreement. A participant may decline discussion. Preserve existing access and action authority; do not equate the person's preference or Abigail's confidence with proof of pertinence."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-dialogic-pertinence",
+        "to": "model-reflect-together",
+        "rationale": "Constrains this interaction to establish and reconsider cognitive attention according to contextual pertinence.",
+        "id": "requirement-dialogic-pertinence-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-high-pertinence-human-enquiry",
+        "type": "Requirement",
+        "name": "Initiate only very highly pertinent human enquiries",
+        "description": "Abigail SHALL be capable of independently initiating a focused question to the individual or authorised organisational participant only when two reasoned assessments warrant it. Resolving the question must have very high contextual pertinence to understanding. Asking this participant now must also be warranted by what they can contribute in light of available authorised evidence and other ways to resolve it, their timing and capacity, and any prior decline. Preserve the reasons for both assessments and respect decline.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Derived from the owner's explicit requirement on 7 December 2026 that Abigail can ask questions but only when it considers them very highly pertinent; implementation and threshold calibration remain open.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Pertinence of a question and of asking it now",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+          ],
+          "category": "governance",
+          "acceptance": "Demonstrate a focused question whose resolution materially advances understanding and for which this participant can make a meaningful contribution at a suitable time that authorised evidence or less intrusive enquiry cannot reasonably supply. Demonstrate two restraint cases. First, withhold an easy-to-ask question whose answer would add too little to understanding. Second, keep a highly pertinent internal enquiry from becoming a human-directed question when authorised evidence suffices or asking this person now would disregard capacity, timing or a prior decline. Record the reasons for selection, deferral or internal exploration and allow the participant to decline without repeated prompting. Distinguish necessary clarification in a requested interaction from unsolicited cognitive enquiry. Judge both assessments qualitatively. Have the independent reviewer judge the resolution value and the case for asking this participant now separately for the positive and both restraint cases."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-high-pertinence-human-enquiry",
+        "to": "model-reflect-together",
+        "rationale": "Constrain reciprocal question initiation to protect human attention while supporting meaningful cognitive development.",
+        "id": "requirement-high-pertinence-human-enquiry-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-reflect-on-evidence",
+        "to": "outcome-understanding-evolves",
+        "rationale": "Reflection can establish new relational information and revise earlier understanding without changing the source bytes.",
+        "id": "model-reflect-on-evidence-serves-outcome-understanding-evolves"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-revisable-understanding",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The same revision and historical visibility constraints govern reconsideration prompted by newly derived evidence.",
+        "id": "requirement-revisable-understanding-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-intention-ownership",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Autonomous reflection must preserve the distinction between Abigail's originated intentions and intentions held by represented parties.",
+        "id": "requirement-intention-ownership-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-001",
+        "Question": "What evidence supports organisational attribution in the first synthetic fixture?",
+        "Context": "The fixture needs an evidence-grounded rule for distinguishing declared organisational attribution from expressed individual views, including unresolved cases. Formal access and action permissions are separate. Informal influence and motives are outside scope. This decision applies to the local synthetic first fixture.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "resolved",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-distinct-contexts, requirement-intention-ownership",
+        "Resolution": "Graham accepted on 7 December 2026. Require attributable evidence of the expressed position and a declared organisational basis. Missing or contested attribution remains unresolved. Formal permissions are assessed separately.",
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-002",
+        "Question": "How does the first synthetic fixture test access before cognition?",
+        "Context": "The fixture includes a denied source. Set the permitted explanation of limits when source existence or linkage is sensitive, and verify exclusion before question generation, inference and revision as well as at retrieval. This decision applies to the local synthetic first fixture.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "resolved",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-context-boundary, requirement-inference-not-authority",
+        "Resolution": "Graham accepted on 7 December 2026. Use explicit local synthetic scopes and exclude denied input before selection, question generation, inference and revision. Compare absent and denied runs and assess any explanation of limits for restricted-content leakage.",
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-003",
+        "Question": "When does an on-demand reflection cycle begin, stop or resume, and how is available attention allocated?",
+        "Context": "Use an on-demand reflection cycle with an explicit capacity limit and deliberate deferral for the first fixture. Longer-term invocation, resumption and capacity allocation remain open. Owner agrees to pre/during/post harness intervention and independent quiet periods. Distinguish actual hook semantics from portable logical interface, foreground capacity and bounded continuation.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Scope and fixture blockers; abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-004",
+        "Question": "Which qualitative criteria govern question initiation and restraint in the first synthetic fixture?",
+        "Context": "Agree qualitative criteria for both the value of resolving an enquiry and the case for asking this participant now. The fixture needs positive, low-value restraint and high-value but unwarranted-to-ask restraint cases. This decision applies to the local synthetic first fixture.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "resolved",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-high-pertinence-human-enquiry, requirement-reflective-contribution",
+        "Resolution": "Graham accepted on 7 December 2026. Require both value in resolving the question and a warranted reason to ask this participant now. Exercise positive, low-resolution-value restraint and unwarranted-to-ask restraint cases using an independent rubric.",
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-005",
+        "Question": "Which controls distinguish new understanding from acquisition, correction and repetition in the first synthetic fixture?",
+        "Context": "The fixture needs one agreed example of newly grounded relational information, one unchanged case and an unresolved alternative, with inspectable prior interpretations. Supplier representation remains open. Evaluate what the result-code relationship adds over unchanged source bytes, and distinguish new derived meaning from a repeat or a changed presentation. Keep the criterion independent of CUV retention or supplier storage. This decision applies to the local synthetic first fixture.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "resolved",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-revisable-understanding, requirement-autonomous-cognition, requirement-cognitive-chronology",
+        "Resolution": "Graham accepted on 7 December 2026. Compare separate knowledge states for acquisition with integration, newly grounded relational discovery over already assimilated facts, an attributable correction and a repeat without new grounds. Review warrant, evidence and adoption separately. The distinctions are experimental controls.",
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-006",
+        "Question": "What evidence, semantic discrimination and evolving-interpretation responsibilities belong to Abigail, Tirzah and Mahalath?",
+        "Context": "Use a local authorised evidence interface for the first fixture. Investigate Tirzah's memory primitives and coexisting mapping views and Mahalath's semantic discrimination separately from Abigail's retrieval strategy, interpretation and pertinence. Verify actual supplier identities before any federation. Graham requires eventual product-intent federation through Abigail-owned contributes_to links to verified active canonical supplier Intent IDs. Provider identity, readiness and precise contribution scope remain open. The first fixture stays independent. Tirzah API v1 is now used in the independent slice; Mahalath integration, authoritative CUV lifecycle and exact correspondence remain open. Supplier handoff does not block the independent slice.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-federation-review-20261207:design-work/initial-product-iomr/FEDERATED-CONTRIBUTIONS.md#Provider checks; abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-007",
+        "Question": "How will the first fixture distinguish a sound opportunity for reflection from participant-reported learning, and what evidence justifies a later realisation?",
+        "Context": "Use an independent rubric for the quality of reflective opportunity in the first fixture and keep participant-reported learning separate. The evidence needed to choose a broader realisation remains open.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Scope and fixture blockers"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-review-20261207",
+        "path": "design-work/initial-product-iomr/REVIEW-DIRECTION.md",
+        "ref": "263aab6a3a6b602804f6779d5aa028beb1d2d73d"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-establish-understanding",
+        "rationale": "Initial understanding must select only authorised evidence before drawing its first conclusions.",
+        "id": "requirement-context-boundary-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-revisit-understanding",
+        "rationale": "Reconsideration applies the same source and derived access limits before revising earlier interpretation.",
+        "id": "requirement-context-boundary-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Internal questions and inferences must use evidence available to the authorised cognitive context.",
+        "id": "requirement-context-boundary-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-reflect-together",
+        "rationale": "Reciprocal reflection applies access limits to grounding and disclosure before exchanging interpretations.",
+        "id": "requirement-context-boundary-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-establish-understanding",
+        "rationale": "Initial differentiation of meaning must retain the authority and context of each represented claim.",
+        "id": "requirement-distinct-contexts-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-revisit-understanding",
+        "rationale": "Revision keeps attribution anchored to the applicable individual or organisational context.",
+        "id": "requirement-distinct-contexts-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Autonomous reflection maintains distinct represented contexts and grounds organisational attribution explicitly.",
+        "id": "requirement-distinct-contexts-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-distinct-contexts",
+        "to": "model-reflect-together",
+        "rationale": "The discussion keeps the participant's expressed perspective distinct from attributable organisational understanding.",
+        "id": "requirement-distinct-contexts-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-revisit-understanding",
+        "rationale": "Changes in interpretation must preserve the grounds for the earlier and the revised understanding.",
+        "id": "requirement-evidence-grounding-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Provisional cognitive enquiries and inferences require inspectable grounds and uncertainty.",
+        "id": "requirement-evidence-grounding-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-reflect-together",
+        "rationale": "A clarification must retain its attribution and evidential role when it changes an interpretation.",
+        "id": "requirement-evidence-grounding-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-grounding",
+        "to": "model-query-authorised-understanding",
+        "rationale": "Queries presenting available conclusions identify their permitted grounds and uncertainty.",
+        "id": "requirement-evidence-grounding-specifies-model-query-authorised-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-revisit-understanding",
+        "rationale": "Reconsideration must retain contradictions that remain unresolved after new evidence arrives.",
+        "id": "requirement-explicit-dissonance-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Autonomous enquiries must retain consequential conflict and meaningful competing interpretations.",
+        "id": "requirement-explicit-dissonance-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-reflect-together",
+        "rationale": "A disagreement emerging from discussion remains visible with its grounds and respective perspectives.",
+        "id": "requirement-explicit-dissonance-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-query-authorised-understanding",
+        "rationale": "Authorised retrieval must preserve relevant unresolved dissonance within applicable access limits.",
+        "id": "requirement-explicit-dissonance-specifies-model-query-authorised-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-establish-understanding",
+        "rationale": "The first interpretation and its origin form the beginning of the recoverable cognitive record.",
+        "id": "requirement-cognitive-chronology-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Autonomous changes to enquiries and interpretations must retain their grounds and sequence.",
+        "id": "requirement-cognitive-chronology-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-reflect-together",
+        "rationale": "A recorded change prompted by dialogue must retain the prior interpretation and the clarifying input.",
+        "id": "requirement-cognitive-chronology-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-establish-understanding",
+        "rationale": "Instructions represented in initial evidence do not confer authority to act on their content.",
+        "id": "requirement-inference-not-authority-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-revisit-understanding",
+        "rationale": "A new source or revised interpretation does not by itself authorise access or action.",
+        "id": "requirement-inference-not-authority-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-reflect-together",
+        "rationale": "The understanding exchanged in dialogue cannot by itself authorise external action or additional access.",
+        "id": "requirement-inference-not-authority-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-008",
+        "Question": "When does materially consequential dissonance warrant an authorised candidate-risk handoff to Ellensúly?",
+        "Context": "Investigate a future boundary for grounded contextual exposures, applicable balancing risks and explicit incomplete-understanding gaps. Distinguish absence of understanding and investigative cost from evidence of a genuine balancing relation. Disagreement or a cognitive intent alone does not authorise publication or action.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Organisational attribution and consequential dissonance"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-cuv-fixture-20261207",
+        "path": "design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md",
+        "ref": "8fc2fe157a118abc59306ee1fb76a084f57b7d98"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-revisable-understanding",
+        "to": "model-reflect-together",
+        "rationale": "Contextual use in dialogue preserves the conceptual contribution while clarification can change a recorded interpretation.",
+        "id": "requirement-revisable-understanding-specifies-model-reflect-together"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-009",
+        "Question": "Which conceptual contributions warrant an independently identifiable CUV, and when does identity persist through a change in meaning?",
+        "Context": "The fixture tests one shared conceptual contribution across views. General retention, derivation and identity continuity still need evidence, including how a CUV relates to underlying assertions and warrants and when a revision warrants a separate identity. Distinguish CUV sameness from sameness of lexical meaning, contextual use or recipient value; test material difference, overlap and revision rather than automatic merging.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Owner direction; abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-010",
+        "Question": "How should the cognitive model represent competing or unknown accounts of where a reasoning journey diverges?",
+        "Context": "The fixture uses explicit premise, warrant and unknown cases. Investigate how to represent alternative reconstructed premises, qualifiers and adoption across contexts with traceable uncertainty and without attributing unresolved possibilities as a participant's belief.",
+        "Raised by": "Codex modelling review",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#SCL and supplier modelling"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-federation-review-20261207",
+        "path": "design-work/initial-product-iomr/FEDERATED-CONTRIBUTIONS.md",
+        "ref": "8fc2fe157a118abc59306ee1fb76a084f57b7d98"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-semantic-resolution-20261208",
+        "path": "design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md",
+        "ref": "cfdc8d23e76db7c12f2b22e55e46dcde2722fbc9"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-cuv-correspondence-20261208",
+        "path": "design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md",
+        "ref": "7637792ca21ac82efd7f3c23f2d635dd614ce533"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-semantic-intake-20261208",
+        "path": "design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md",
+        "ref": "b11d34638ea6473b6d07a91d2cea8ae258bc07d0"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-semantic-differentiation",
+        "type": "System",
+        "name": "Governed semantic differentiation interface",
+        "description": "Logical semantic participant (Mahalath is the intended candidate) supplying contextual meaning candidates, governed semantic admission and versioning; no particular transport, compulsory runtime binding or persistence ownership assumed.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Logical interaction participant for the owner-directed collaboration; actual supplier identity and contract remain subject to verification.",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-semantic-intake",
+        "type": "Outcome",
+        "name": "Captured semantic enquiries",
+        "description": "Each authorised input yields inspectable candidate expressions and contextual grounds; applicable existing meaning, immediate resolution and retained deferred enquiries are distinguishable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of owner-directed semantic collaboration; exact evaluation is for review.",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review"
+          ],
+          "measure": "Given familiar, novel, contextually shifted and incidental expressions, independently assess recognition misses and false positives, inspect candidate context and pending work, and verify non-critical work can survive the originating interaction and restart without blocking it.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop contextual understanding without forcing agreement or losing semantic history."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-semantic-intake-delivers-intent-differentiate-meaning",
+        "type": "delivers",
+        "from": "outcome-semantic-intake",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-semantic-intake-delivers-intent-autonomous-understanding",
+        "type": "delivers",
+        "from": "outcome-semantic-intake",
+        "to": "intent-autonomous-understanding",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-contextual-semantic-resolution",
+        "type": "Outcome",
+        "name": "Contextual meaning resolution",
+        "description": "Applicable meaning, uncertainty, competing meanings and candidate semantic evolution are inspectable; bounded negotiation can end without agreement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of owner-directed semantic collaboration; exact evaluation is for review.",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements"
+          ],
+          "measure": "Use ordinary ambiguous terms, precise phrases, critical versus incidental uncertainty and representational insufficiency. Inspect grounds and context, distinguish candidates from accepted definitions and show unresolved deferral without manufacturing agreement.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop contextual understanding without forcing agreement or losing semantic history."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-contextual-semantic-resolution-delivers-intent-differentiate-meaning",
+        "type": "delivers",
+        "from": "outcome-contextual-semantic-resolution",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-contextual-semantic-resolution-delivers-intent-preserve-dissonance",
+        "type": "delivers",
+        "from": "outcome-contextual-semantic-resolution",
+        "to": "intent-preserve-dissonance",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-cuv-semantic-correspondence",
+        "type": "Outcome",
+        "name": "Inspectable CUV semantic correspondence",
+        "description": "A participant can examine how conceptual contributions relate to differentiated meanings, including many-to-many, partial, ambiguous and unresolved relationships and earlier interpretations.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of owner-directed semantic collaboration; exact evaluation is for review.",
+          "evidence": [
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ],
+          "measure": "Use one meaning across multiple CUVs, one CUV involving multiple meanings, overlapping and uncertain correspondences and a later definition revision. Inspect exact references, provenance and uncertainty; distinguish partial overlap from equivalence and preserve earlier interpretation. Demonstrate reconsideration triggered by each meaningful semantic revision, including no-change conclusions and retention of earlier interpretations.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop contextual understanding without forcing agreement or losing semantic history."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-cuv-semantic-correspondence-delivers-intent-differentiate-meaning",
+        "type": "delivers",
+        "from": "outcome-cuv-semantic-correspondence",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-cuv-semantic-correspondence-delivers-intent-continuity",
+        "type": "delivers",
+        "from": "outcome-cuv-semantic-correspondence",
+        "to": "intent-continuity",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-cuv-semantic-correspondence-delivers-intent-preserve-dissonance",
+        "type": "delivers",
+        "from": "outcome-cuv-semantic-correspondence",
+        "to": "intent-preserve-dissonance",
+        "rationale": "The observable result contributes evidence toward this intent, not proof of its sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-semantic-intake",
+        "type": "Model",
+        "name": "Scan and submit candidate expressions",
+        "description": "Abigail scans each input within its authorised scope, identifies expressions with contextual evidence and submits authorised candidates to the semantic participant; applicable meanings can be reused and remaining work retained for immediate or deferred resolution. Substantive expressions may be selected using configurable scoring; deferred processing occurs in small batches during quiet periods.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed interaction decomposition; neither storage nor implementation technology is settled.",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Candidate expression intake",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-semantic-intake-serves-outcome-semantic-intake",
+        "type": "serves",
+        "from": "model-semantic-intake",
+        "to": "outcome-semantic-intake",
+        "rationale": "The interaction contributes to the observable semantic result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-semantic-intake-involves-system-abigail",
+        "type": "involves",
+        "from": "model-semantic-intake",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-semantic-intake-involves-system-semantic-differentiation",
+        "type": "involves",
+        "from": "model-semantic-intake",
+        "to": "system-semantic-differentiation",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-negotiate-meaning",
+        "type": "Model",
+        "name": "Resolve and evolve contextual meaning",
+        "description": "Abigail and the semantic participant exchange applicable meanings, contexts, grounds, alternatives and uncertainty; negotiate when consequential distinctions warrant it, and propose semantic evolution when existing representation is insufficient. Either can stop or defer without agreement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed interaction decomposition; neither storage nor implementation technology is settled.",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-negotiate-meaning-serves-outcome-contextual-semantic-resolution",
+        "type": "serves",
+        "from": "model-negotiate-meaning",
+        "to": "outcome-contextual-semantic-resolution",
+        "rationale": "The interaction contributes to the observable semantic result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-negotiate-meaning-involves-system-abigail",
+        "type": "involves",
+        "from": "model-negotiate-meaning",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-negotiate-meaning-involves-system-semantic-differentiation",
+        "type": "involves",
+        "from": "model-negotiate-meaning",
+        "to": "system-semantic-differentiation",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-inspect-cuv-correspondence",
+        "type": "Model",
+        "name": "Develop and revisit semantic correspondence",
+        "description": "Abigail relates CUVs to governed semantic references, records contextual correspondence and uncertainty, and may revisit affected reasoning after semantic change without rewriting earlier interpretations. Every semantic evolution triggers deferred reconsideration, without automatic change of cognitive adoption.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed interaction decomposition; neither storage nor implementation technology is settled.",
+          "evidence": [
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-inspect-cuv-correspondence-serves-outcome-cuv-semantic-correspondence",
+        "type": "serves",
+        "from": "model-inspect-cuv-correspondence",
+        "to": "outcome-cuv-semantic-correspondence",
+        "rationale": "The interaction contributes to the observable semantic result described by the outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-inspect-cuv-correspondence-involves-system-abigail",
+        "type": "involves",
+        "from": "model-inspect-cuv-correspondence",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-inspect-cuv-correspondence-involves-system-semantic-differentiation",
+        "type": "involves",
+        "from": "model-inspect-cuv-correspondence",
+        "to": "system-semantic-differentiation",
+        "rationale": "The logical participant contributes contextual or governed semantic information to the interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-intake",
+        "type": "Requirement",
+        "name": "Scan every input",
+        "description": "Abigail SHALL scan every input for candidate semantic expressions and submit the candidate list to Mahalath within applicable access and authority boundaries; submission shall not require immediate definition or admission of a meaning. Candidate selection shall consider expressions carrying substantive meaning; configurable vector-based selection with a default threshold is an option for investigation, not semantic admission.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Candidate expression intake"
+          ],
+          "acceptance": "Exercise inputs with familiar, new and contextually shifted words and meaningful phrases. Observe candidate capture and submission or explicit permitted deferral when the supplier is unavailable. Independently assess omissions and unnecessary candidates; demonstrate no denied source leakage. Include meaningful familiar and unfamiliar expressions, rare consequential terms and context changes; compare candidate selection under configurable defaults without assuming a numerical importance measure.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-intake-specifies-model-semantic-intake",
+        "type": "specifies",
+        "from": "requirement-semantic-intake",
+        "to": "model-semantic-intake",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-deferred-semantic-resolution",
+        "type": "Requirement",
+        "name": "Support deferred semantic work",
+        "description": "Abigail SHALL support semantic definition and resolution outside the originating interaction as an option, retaining unresolved enquiries for subsequent consideration without representing them as established understanding. Pending definition and refinement shall be eligible for asynchronous small-batch, term-by-term processing during quiet periods, without delaying unrelated foreground interactions.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Owner direction",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ],
+          "acceptance": "Defer a non-critical term without delaying the interaction, reopen and inspect the enquiry, then receive a later result with its original context. Verify an unresolved reasoning-critical dependency is qualified, clarified or deferred rather than silently treated as resolved. Demonstrate quiet-period resumption, yielding to foreground work, interruption and restart; retain pending work and distinguish immediate dependency from general importance.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-deferred-semantic-resolution-specifies-model-semantic-intake",
+        "type": "specifies",
+        "from": "requirement-deferred-semantic-resolution",
+        "to": "model-semantic-intake",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-contextual-semantic-recognition",
+        "type": "Requirement",
+        "name": "Recognise applicable meaning",
+        "description": "Abigail SHALL seek an applicable existing meaning for a materially relevant concept or reuse an adequately grounded existing resolution; surface expression shall not be treated as semantic identity.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements"
+          ],
+          "acceptance": "Show same expression with distinct contextual meanings and different expressions for the same meaning. Reuse a well-grounded applicable sense without unnecessary negotiation and preserve context and exact reference.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-contextual-semantic-recognition-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-contextual-semantic-recognition",
+        "to": "model-negotiate-meaning",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-negotiation",
+        "type": "Requirement",
+        "name": "Negotiate consequential distinctions",
+        "description": "Abigail SHALL support bounded reciprocal semantic negotiation with Mahalath when plausible alternatives, contextual mismatch, novel nuance or consequential uncertainty warrants it; unresolved alternatives shall remain visible and agreement shall not be manufactured. A term needing definition or refinement warrants capture; sustained attention may emerge through recurrence and changing semantic relationships. Do not require a fixed importance score before investigation.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Importance, urgency and semantic evolution"
+          ],
+          "acceptance": "Compare a reasoning-critical ordinary term with equally uncertain incidental language. Demonstrate context and grounds exchanged, alternatives retained and bounded deferral when insufficient evidence or capacity remains; no numerical importance threshold is prescribed. Compare repeated incidental terms, rarely encountered consequential concepts and an immediate reasoning dependency; preserve reasons for attention, immediate resolution or deferral.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-negotiation-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-semantic-negotiation",
+        "to": "model-negotiate-meaning",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-evolution",
+        "type": "Requirement",
+        "name": "Propose governed semantic evolution",
+        "description": "When existing meanings cannot adequately represent an intended sense, Abigail SHALL support a candidate semantic addition or refinement with context, grounds and uncertainty, distinct from accepted meaning. Admission and versioning remain within Mahalath's governed semantic authority. Distinguish maturation of understanding without material meaning change from a shift in meaning; preserve the earlier interpretation and subsequent refinement.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Importance, urgency and semantic evolution"
+          ],
+          "acceptance": "Exercise an insufficient sense, candidate addition and rejection or unresolved candidate; do not automatically replace established meaning. Demonstrate accepted revision does not retrospectively change prior interpretation. Exercise a refinement of the same meaning and a material shift followed by refinement; distinguish both from repeated processing with no informational change. No automatic identity merge or split.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-evolution-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-semantic-evolution",
+        "to": "model-negotiate-meaning",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-cuv-semantic-correspondence",
+        "type": "Requirement",
+        "name": "Preserve non-neat semantic correspondence",
+        "description": "Abigail SHALL preserve contextual relationships between CUVs and differentiated meanings, allowing potentially many-to-many correspondence, partial overlap, ambiguity, indistinction and lack of adequate correspondence without forcing identity or equivalence. Preserve relational CUV networks and potential clusters; investigate governed cross-model mappings. Tirzah is the preferred authoritative repository direction, not a settled allocation of identity and lifecycle decisions.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Owner direction",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#CUV system of record and configurable relational engine"
+          ],
+          "acceptance": "Represent multiple meanings contributing to one CUV and one meaning contributing to multiple CUVs, an uncertain overlap and no adequate meaning. Inspect correspondence grounds, uncertainty and context; no automatic merge from similarity. Compare clustered conceptual contributions and cross-model contextual correspondence without inferring identity or authority from a shared term; test historical references and scope.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-cuv-semantic-correspondence-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-cuv-semantic-correspondence",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-revision-continuity",
+        "type": "Requirement",
+        "name": "Preserve semantic chronology",
+        "description": "Abigail SHALL retain inspectable contextual semantic references and historical interpretations when subsequent semantic understanding changes; later results may ground reconsideration without silently rewriting earlier reasoning.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup"
+          ],
+          "acceptance": "Record a CUV interpretation and its meaning revision, accept a later meaning change, inspect both old and new views after restart and distinguish a candidate reconsideration from an adopted revision.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-revision-continuity-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-semantic-revision-continuity",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-intake-context",
+        "type": "Requirement",
+        "name": "Preserve authorised occurrence context",
+        "description": "Abigail SHALL retain the authorised context and provenance needed to distinguish candidate occurrences, and avoid redundant processing without conflating materially different contexts or disclosing restricted material.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed engineering interpretation of universal semantic intake and access constraints; exact mechanism remains open.",
+          "evidence": [
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review"
+          ],
+          "acceptance": "Compare repeated term in same and differing contexts, supplier-unavailable case and absent versus denied input. Verify pending record and permitted candidate submission do not disclose denied existence or context.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-intake-context-specifies-model-semantic-intake",
+        "type": "specifies",
+        "from": "requirement-semantic-intake-context",
+        "to": "model-semantic-intake",
+        "rationale": "This requirement governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-semantic-intake",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-semantic-intake",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-negotiate-meaning",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-cognitive-chronology-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-independent-pertinence-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-independent-pertinence",
+        "to": "model-negotiate-meaning",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-explicit-dissonance-specifies-model-negotiate-meaning",
+        "type": "specifies",
+        "from": "requirement-explicit-dissonance",
+        "to": "model-negotiate-meaning",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-autonomous-cognition-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-autonomous-cognition",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "Existing cross-cutting constraint remains applicable to the new semantic interaction."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should emergent semantic attention and immediate urgency be operationalised?",
+        "Context": "Owner direction: terms needing definition/refinement warrant capture; ongoing importance emerges from recurrence, usage and changing relationships rather than prior universal scoring. Investigate contextual attention, rare consequential concepts and immediate reasoning dependency; distinguish maturity from shift. No fixed score or urgency threshold agreed.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-semantic-negotiation, requirement-semantic-evolution, requirement-deferred-semantic-resolution",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Open question — design of semantic importance; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Importance, urgency and semantic evolution"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should Tirzah support authoritative CUV records and configurable model relationships?",
+        "Context": "Owner prefers Tirzah as repository/engine for CUVs and relational clusters, and a configurable engine with multiple model specifications and offline JSON. Investigate generic identity, revision and lifecycle authority, model contracts, cross-model links and actual consumer gaps; schema, migration and specific allocation not settled.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-cuv-semantic-correspondence",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Questions to formalise in the owning model's SCL question register; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#CUV system of record and configurable relational engine"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should contextual semantic correspondence and valuable indistinction be represented and governed?",
+        "Context": "Owner requests concrete explanation and has not resolved governance. Distinguish constituent meaning, contextual applicability, partial overlap, possible CUV equivalence and no adequate correspondence; identify which authority may assert, challenge and revise each relation and what evidence and exact context/revisions are required.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "Graham",
+        "Blocks": "requirement-cuv-semantic-correspondence, requirement-semantic-revision-continuity",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Semantic correspondence question remains open"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should substantive semantic candidates be selected and authorised?",
+        "Context": "Owner directs model judgement of substantive meaning, potentially configurable vector scoring and a default threshold. Investigate dimensions, defaults, calibration, missed rare consequential expressions, context and repeated occurrences, authorised disclosure and non-text input. No fixed scoring scheme agreed.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-semantic-intake, requirement-semantic-intake-context",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Questions to formalise through SCL; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Candidate expression intake"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should portable quiet-period semantic and cognitive processing be scheduled and retained?",
+        "Context": "Owner directs asynchronous small-batch term-by-term processing during quiet/sleep periods. Persistent work lifecycle authority, capacity signal, batching, restart, coalescing, foreground yielding and scheduler mechanism remain open. No mandatory execution service. Owner proposes Python worker with existing frontier CLI and Windows/Linux support. Investigate explicit host activity/capacity signal, authorised headless session, process lifecycle, lease/retry, exact revision and foreground yielding; lifecycle ownership not yet settled.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-deferred-semantic-resolution, requirement-portable-quiet-worker, requirement-quiet-work-integrity",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Questions to formalise through SCL; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger; abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should every semantic evolution trigger bounded cognitive reconsideration?",
+        "Context": "Owner directs an asynchronous reconsideration trigger for every semantic evolution (maturation or meaning shift), processed during quiet periods. Investigate affected dependency selection, idempotency, coalescing with exact trigger provenance, interruption, scope, no-change outcomes and prevention of feedback loops. No forced revision.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-semantic-revision-continuity, requirement-semantic-evolution-reconsideration",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Questions to formalise through SCL; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-semantic-maturation-20261208",
+        "path": "design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md",
+        "ref": "e4ce29f979da48e23dca9150bf4acb67df77a286"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-semantic-evolution-reconsideration",
+        "type": "Requirement",
+        "name": "Trigger cognitive reconsideration on semantic evolution",
+        "description": "Abigail SHALL initiate deferred cognitive reconsideration for every semantic evolution, including maturation and material meaning shift, for processing asynchronously in bounded batches during quiet periods. Reconsideration shall not imply a change in adoption or retrospective rewriting.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+          ],
+          "category": "governance",
+          "acceptance": "For each genuine semantic revision record a reconsideration trigger with exact revision and authorised context. Exercise a maturation, a shift, an unaffected CUV, no-change result, interruption and resume, and repeated processing without new semantic evolution. Verify affected interpretations can be reconsidered, foreground work is not blocked by unrelated jobs, and prior views and unresolved results remain inspectable. Coalescing shall not lose triggering events; no automatic adoption or endless feedback loop."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-evolution-reconsideration-specifies-model-inspect-cuv-correspondence",
+        "type": "specifies",
+        "from": "requirement-semantic-evolution-reconsideration",
+        "to": "model-inspect-cuv-correspondence",
+        "rationale": "This constraint specifies deferred reconsideration arising from semantic correspondence and evolution."
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-harness-quiet-worker-20261208",
+        "path": "design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md",
+        "ref": "1cac336b52f860a0b08245146842873a429468de"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-frontier-harness",
+        "type": "System",
+        "name": "Authorised frontier harness",
+        "description": "Logical participant providing an existing interactive or authorised headless frontier model session, lifecycle events and capability invocation; no particular provider or authentication mechanism mandated.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Logical participant inferred from owner direction; actual adapters and invocation rights require verification.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Frontier execution contract"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-harness-cognitive-continuity",
+        "type": "Outcome",
+        "name": "Cognitive continuity within normal interaction",
+        "description": "An authorised participant benefits from relevant persistent understanding before, during and after a normal frontier-harness interaction without replacing its reasoning loop.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of accepted direction; exact implementation and evaluation await evidence.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ],
+          "measure": "Demonstrate an actual permitted frontier interaction with scoped pre-context, a pertinent cognitive capability during reasoning, and inspectable post-capture of new understanding, pending work or no-change. Compare denied/absent, irrelevant context, unsupported grounds, repeat and failure controls.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop persistent understanding in ordinary interactions and available capacity without forcing redundant processing."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-harness-cognitive-continuity-delivers-intent-continuity",
+        "type": "delivers",
+        "from": "outcome-harness-cognitive-continuity",
+        "to": "intent-continuity",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-harness-cognitive-continuity-delivers-intent-autonomous-understanding",
+        "type": "delivers",
+        "from": "outcome-harness-cognitive-continuity",
+        "to": "intent-autonomous-understanding",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-harness-cognitive-continuity-delivers-intent-visible-accessible-understanding",
+        "type": "delivers",
+        "from": "outcome-harness-cognitive-continuity",
+        "to": "intent-visible-accessible-understanding",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-quiet-cognitive-progress",
+        "type": "Outcome",
+        "name": "Cognitive progress in available quiet periods",
+        "description": "Authorised outstanding semantic and reconsideration work can be resumed independently of active interaction, without impeding foreground work or losing provenance and uncertainty.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of accepted direction; exact implementation and evaluation await evidence.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+          ],
+          "measure": "Seed pending work, simulate foreground activity and quiet capacity, execute bounded work through an actual authorised frontier route, interrupt/resume, observe revision conflict and duplicate delivery, and retain no-change or unresolved outcome. Assess portability on Windows and Linux separately.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop persistent understanding in ordinary interactions and available capacity without forcing redundant processing."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-quiet-cognitive-progress-delivers-intent-autonomous-understanding",
+        "type": "delivers",
+        "from": "outcome-quiet-cognitive-progress",
+        "to": "intent-autonomous-understanding",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-quiet-cognitive-progress-delivers-intent-differentiate-meaning",
+        "type": "delivers",
+        "from": "outcome-quiet-cognitive-progress",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-quiet-cognitive-progress-delivers-intent-continuity",
+        "type": "delivers",
+        "from": "outcome-quiet-cognitive-progress",
+        "to": "intent-continuity",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-harness-cognitive-intervention",
+        "type": "Model",
+        "name": "Extend the existing frontier interaction",
+        "description": "Before processing, register authorised input and supply relevant cognitive context; during recursive reasoning, the frontier model invokes Abigail as pertinent; at completion, capture grounded changes and outstanding work without requiring a new contribution. The host retains its conversation and tool loop.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed logical interaction, independent of concrete hook names, worker technology and provider.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-harness-cognitive-intervention-serves-outcome-harness-cognitive-continuity",
+        "type": "serves",
+        "from": "model-harness-cognitive-intervention",
+        "to": "outcome-harness-cognitive-continuity",
+        "rationale": "This interaction produces inspectable evidence toward the described outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-harness-cognitive-intervention-involves-system-abigail",
+        "type": "involves",
+        "from": "model-harness-cognitive-intervention",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes to cognitive realisation within the authorised interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-harness-cognitive-intervention-involves-system-frontier-harness",
+        "type": "involves",
+        "from": "model-harness-cognitive-intervention",
+        "to": "system-frontier-harness",
+        "rationale": "The logical participant contributes to cognitive realisation within the authorised interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-quiet-period-cognition",
+        "type": "Model",
+        "name": "Resume pending cognition in available capacity",
+        "description": "An authorised host detects quiet capacity, selects bounded pending semantic or reconsideration work, invokes its available frontier model through a permitted route, validates and records a result, and yields or defers as appropriate.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed logical interaction, independent of concrete hook names, worker technology and provider.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-quiet-period-cognition-serves-outcome-quiet-cognitive-progress",
+        "type": "serves",
+        "from": "model-quiet-period-cognition",
+        "to": "outcome-quiet-cognitive-progress",
+        "rationale": "This interaction produces inspectable evidence toward the described outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-quiet-period-cognition-involves-system-abigail",
+        "type": "involves",
+        "from": "model-quiet-period-cognition",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes to cognitive realisation within the authorised interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-quiet-period-cognition-involves-system-frontier-harness",
+        "type": "involves",
+        "from": "model-quiet-period-cognition",
+        "to": "system-frontier-harness",
+        "rationale": "The logical participant contributes to cognitive realisation within the authorised interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-harness-pre-intervention",
+        "type": "Requirement",
+        "name": "Pre-processing cognitive context",
+        "description": "Abigail SHALL support pre-processing of authorised input at the frontier harness submission boundary, registering input and semantic candidates and supplying relevant prior understanding and cognitive instructions before the model processes it.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ],
+          "acceptance": "Exercise actual submission adapter with applicable and irrelevant prior CUVs, exact input reference, unavailable service, and absent versus denied evidence. No requirement to resolve every term before replying.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-harness-pre-intervention-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-harness-pre-intervention",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-harness-during-intervention",
+        "type": "Requirement",
+        "name": "Cognitive capabilities during reasoning",
+        "description": "Abigail SHALL expose cognitive capabilities for the active frontier model to use as pertinent during the existing harness reasoning and tool loop, preserving authority, grounding and provisional status.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ],
+          "acceptance": "Observe a genuine model-mediated capability call and validated result in a normal harness interaction. Compare unsupported grounds, denied evidence and irrelevant opportunity; no mandatory fixed sequence or replacement of the harness.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-harness-during-intervention-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-harness-during-intervention",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-harness-post-intervention",
+        "type": "Requirement",
+        "name": "Completion consolidation",
+        "description": "Abigail SHALL support consolidation of authorised cognitive contributions and outstanding work at an appropriate completion boundary without requiring that every interaction create new understanding.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ],
+          "acceptance": "Exercise new contribution, no-change and failed completion cases, duplicate delivery/reentry and bounded continuation. Retain exact provenance and historical state after reopen; do not capture hidden reasoning or unapproved transcript material.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-harness-post-intervention-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-harness-post-intervention",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-frontier-harness-execution",
+        "type": "Requirement",
+        "name": "Use active authorised frontier model",
+        "description": "For model-dependent cognitive work Abigail SHALL use the actual authorised frontier model of the executing harness as the primary reasoning path, without a compulsory local-model dependency or automatic downgrade to a smaller model. Model/provider binding remains configurable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Frontier execution contract"
+          ],
+          "acceptance": "Run independent synthetic cases through a real authorised frontier harness, record actual route, model, input and output, and distinguish deterministic tests from live evidence. Demonstrate unavailable route remains explicit and pending work survives without fabricated or fallback output.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-frontier-harness-execution-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-frontier-harness-execution",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-portable-quiet-worker",
+        "type": "Requirement",
+        "name": "Bounded portable quiet-period execution",
+        "description": "Abigail SHALL support bounded asynchronous cognitive work during available quiet periods independently of active human prompts, with a portable realisation for Windows and Linux and an authorised frontier invocation route.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed portable and bounded realisation of owner direction; details remain for review.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+          ],
+          "acceptance": "Test once-mode and capacity decision with injected clock/activity, foreground yielding, explicit opt-in, time/work budget, interruptions, retries and unavailable model. Demonstrate actual frontier CLI where authorised; exercise Windows and Linux separately or report unverified platform. No automatic OS installation.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-portable-quiet-worker-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-portable-quiet-worker",
+        "to": "model-quiet-period-cognition",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-quiet-work-integrity",
+        "type": "Requirement",
+        "name": "Retain and resume quiet cognitive work",
+        "description": "Abigail SHALL retain authorised pending work and exact semantic or cognitive triggers across interruptions and validate candidate results against current authority and revision before integration, with idempotent logical outcome publication and no forced adoption.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed portable and bounded realisation of owner direction; details remain for review.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+          ],
+          "acceptance": "Seed multiple exact evolution events and term enquiries, interrupt execution before/after publication, retry duplicate, revoke access and change state before result; observe retained or safely deferred work, no-change outcome and no duplicate adoption. No claim of exactly-once external execution.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-quiet-work-integrity-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-quiet-work-integrity",
+        "to": "model-quiet-period-cognition",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-frontier-harness-execution-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-frontier-harness-execution",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-cognitive-chronology-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-cognitive-chronology-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-independent-pertinence-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-independent-pertinence",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-independent-pertinence-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-independent-pertinence",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-deferred-semantic-resolution-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-deferred-semantic-resolution",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-evolution-reconsideration-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-semantic-evolution-reconsideration",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-inference-not-authority-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-autonomous-cognition-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-autonomous-cognition",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "What minimal adapter contract supports the three intervention points in different frontier harnesses?",
+        "Context": "Owner accepts pre/during/post intervention; discover actual installed hook, lifecycle, tool and continuation capabilities in each supported harness. Avoid forced processing, duplicate/reentrant events, hidden reasoning capture and compulsory provider binding. No assumption that a hook alone invokes a model.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-harness-pre-intervention, requirement-harness-during-intervention, requirement-harness-post-intervention",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+      }
+    }
+  ]
+}
