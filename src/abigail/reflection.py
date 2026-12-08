@@ -161,8 +161,9 @@ def reflect(
         by_handle = {f"doc:{e.ref.key}": e for e in gateway.available()}
         acquired = {}
         for handle in requested:
-            acquired[handle] = mind.acquire(by_handle[handle])
-            report.accepted.append({"kind": "acquisition", "item": handle, "statements": acquired[handle]})
+            if handle in by_handle:
+                acquired[handle] = mind.acquire(by_handle[handle])
+                report.accepted.append({"kind": "acquisition", "item": handle, "statements": acquired[handle]})
         report.phases[-1]["superseded_by_consultation"] = True
         given = material(mind, gateway, purpose, context)
         proposal = reasoner.reflect(given)
