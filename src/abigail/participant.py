@@ -56,7 +56,18 @@ def record_view(mind, context: dict, item: dict, resolve, report) -> None:
         cuv = resolve(assessment.get("cuv"))
         status, ground = assessment.get("status"), assessment.get("ground")
         reason = assessment.get("reason")
-        if (
+        if any(
+            decline.get("ground") == ground and decline["participant"] == participant
+            for decline in state["declines"].values()
+        ):
+            report.rejected.append(
+                {
+                    "kind": "understanding",
+                    "item": assessment,
+                    "reason": "A decline does not show understanding.",
+                }
+            )
+        elif (
             cuv in cuvs
             and status in ("demonstrated", "clarification-needed")
             and isinstance(ground, str)

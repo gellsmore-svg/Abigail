@@ -107,6 +107,25 @@ def test_view_cannot_claim_attribution_from_a_withheld_charter(tz, tmp_path):
     )
 
 
+def test_declining_an_enquiry_does_not_establish_understanding(tz, tmp_path):
+    class MisreadsDecline(ParticipantStub):
+        def reflect(self, material):
+            proposal = super().reflect(material)
+            proposal["view"]["understanding"] = {
+                "cuv": "release-rule",
+                "status": "demonstrated",
+                "ground": "lead-decline-s1",
+                "reason": "The participant declined to discuss the rule.",
+            }
+            return proposal
+
+    world, record = scenarios.participant_controls(tz, tmp_path, MisreadsDecline())["withheld"]
+    assert world.mind().state()["understandings"] == {}
+    assert any(
+        "A decline does not show understanding" in item["reason"] for item in record["cycles"][0]["rejected"]
+    )
+
+
 def test_evaluator_flags_pass_treated_as_proof(tz, store_path):
     world, record = scenarios.relational_discovery(tz, store_path, CREDULOUS)
     checks = _by_id(evaluator.evaluate_relational(world, record))

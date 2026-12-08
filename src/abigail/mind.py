@@ -339,6 +339,7 @@ class Mind:
             index["declines"][enquiry] = {
                 "participant": participant,
                 "about": entry["about"],
+                "ground": ground,
                 "assertion": assertion.data(),
             }
         return True
