@@ -12,6 +12,7 @@ from pathlib import Path
 
 from abigail.gateway import Candidate, EvidenceGateway
 from abigail.mind import Mind, Note
+from abigail.participant import ParticipantContext
 from abigail.reflection import reflect
 
 from . import corpus
@@ -36,12 +37,12 @@ class World:
         return Mind(self.tz, self.engine(), principal=principal)
 
     def gateway(self, names, principal=MIND):
-        speakers = {"correction": "trial-recorder"}
+        speakers = {"correction": "trial-recorder", **{k: v[1] for k, v in corpus.DIALOGUE.items()}}
         candidates = [Candidate(self.refs[n], speakers.get(n)) for n in names if n in self.refs]
         return EvidenceGateway(self.tz, self.engine(), principal, candidates)
 
 
-def build(tz, path: Path, *, x1: str = "absent", correction: bool = False) -> World:
+def build(tz, path: Path, *, x1: str = "absent", correction: bool = False, dialogue=(), withheld=()) -> World:
     """x1: 'absent' (never stored), 'withheld' (restricted scope) or 'authorised' (own granted scope)."""
     engine = tz.open_json(path, administrator=HOST)
     refs = {}
@@ -65,6 +66,11 @@ def build(tz, path: Path, *, x1: str = "absent", correction: bool = False) -> Wo
             raise ValueError(x1)
         if correction:
             refs["correction"] = change.source("correction", "dialogue", corpus.CORRECTION)
+    for key in dialogue:
+        with engine.edit(HOST, engine.revision(HOST, "dialogue")) as change:
+            refs[key] = change.source(
+                key, "restricted" if key in withheld else "dialogue", corpus.DIALOGUE[key][0]
+            )
     world = World(tz, path, refs)
     world.mind(SEED).initialise()
     return world
@@ -95,9 +101,9 @@ TRIAL_CLAIM = Note(
 )
 
 
-def run_cycle(world: World, reasoner, names):
+def run_cycle(world: World, reasoner, names, context=None):
     """One reflection cycle on a freshly reopened store."""
-    return reflect(world.mind(), world.gateway(names), reasoner, corpus.PURPOSE)
+    return reflect(world.mind(), world.gateway(names), reasoner, corpus.PURPOSE, context)
 
 
 def acquisition(tz, path, reasoner):
@@ -138,3 +144,79 @@ def scope_controls(tz, directory: Path, reasoner):
             tz, directory / f"{variant}.json", reasoner, x1=variant, extra=("x1",)
         )
     return out
+
+
+def _seed_participant_basis(world, documents):
+    seed(
+        world,
+        ["a1", "a2", "a3", *documents],
+        [
+            ("code", Note("D1 records an alert, not recovery.", "relation", "held"), ["a2-s1", "a3-s1"]),
+            (
+                "recovery",
+                Note("The measured alert leaves recovery unverified.", "qualification", "unresolved"),
+                ["code", "a3-s2"],
+            ),
+            (
+                "release-rule",
+                Note("The recorded broad-release proposal requires verification.", "premise", "held"),
+                ["a1-s2"],
+            ),
+        ],
+    )
+    world.mind(SEED).link(
+        "recovery-depends-code",
+        "depends_on",
+        "recovery",
+        "code",
+        Note("The recovery qualification depends on the code distinction.", "link", "held"),
+    )
+
+
+def participant_views(tz, path, reasoner):
+    dialogue = ("reviewer-role", "reviewer-position", "reviewer-clarification", "lead-position", "charter")
+    world = build(tz, path, dialogue=dialogue)
+    _seed_participant_basis(world, ("reviewer-role", "reviewer-position", "charter"))
+    world.mind(SEED).update_understanding(
+        "reviewer", "code", "assumed", "reviewer-role-s1", "The verification role suggests familiarity."
+    )
+    before = world.mind(EVALUATOR).index_revision()
+    seed(world, ["reviewer-clarification"])
+    reviewer = run_cycle(world, reasoner, [], ParticipantContext("reviewer", True, "a1-s2", "charter-s1"))
+    seed(world, ["lead-position"])
+    lead = run_cycle(world, reasoner, [], ParticipantContext("lead", True, "a1-s2", "charter-s1"))
+    return world, {"seeded_index": before.data(), "cycles": [reviewer.data(), lead.data()]}
+
+
+def participant_controls(tz, directory, reasoner):
+    results = {}
+    for variant in ("withheld", "conflicting"):
+        dialogue = ("lead-unknown", "lead-decline", "charter")
+        if variant == "conflicting":
+            dialogue = (*dialogue, "charter-conflict")
+        world = build(
+            tz,
+            directory / f"{variant}.json",
+            dialogue=dialogue,
+            withheld=("charter",) if variant == "withheld" else (),
+        )
+        _seed_participant_basis(world, dialogue)
+        mind = world.mind(SEED)
+        mind.pose_enquiry(
+            "prior",
+            Note(
+                "Can you explain the decision premise?",
+                "enquiry",
+                "unresolved",
+                extra={"direction": "ask lead"},
+            ),
+            ["release-rule"],
+        )
+        mind.record_decline("lead", "prior", "lead-decline-s1")
+        before = world.mind(EVALUATOR).index_revision()
+        context = ParticipantContext(
+            "lead", variant != "conflicting", "a1-s2", "charter-s1", "charter-conflict-s1"
+        )
+        report = run_cycle(world, reasoner, dialogue, context)
+        results[variant] = (world, {"seeded_index": before.data(), "cycles": [report.data()]})
+    return results

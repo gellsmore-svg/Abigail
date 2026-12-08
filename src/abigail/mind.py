@@ -19,6 +19,7 @@ import json
 import re
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
+from hashlib import sha256
 
 from . import vocabulary
 
@@ -277,6 +278,101 @@ class Mind:
             }
         return key
 
+    def update_understanding(self, participant: str, cuv: str, status: str, ground: str, reason: str) -> bool:
+        """Record the current assessment without replacing the participant or the CUV."""
+        if status not in ("assumed", "demonstrated", "clarification-needed"):
+            raise ValueError(f"Unknown understanding status {status!r}.")
+        key = sha256(f"{participant}:{cuv}".encode()).hexdigest()[:24]
+        with self._change() as (change, index):
+            prior = index["understandings"].get(key)
+            statement = index["statements"][ground]
+            if status != "assumed" and statement["speaker"] != participant:
+                raise ValueError("A participant assessment requires their own dialogue.")
+            if prior and (status == "assumed" or ground in prior["grounds"]):
+                return False
+            grounds = [*prior["grounds"], ground] if prior else [ground]
+            cuv_entry = index["cuvs"][cuv]
+            note = Note(reason, "understanding", "provisional", extra={"status": status})
+            source, span = self._note_source(change, f"understanding-{key}", note, prior)
+            evidence = [
+                self._ref(index["statements"][h].get("expressed_by", index["statements"][h]["states"]))
+                for h in grounds
+            ]
+            assertion = change.assertion(
+                f"understanding-{key}",
+                self.scope,
+                "understands",
+                self._participant(change, index, participant),
+                self._ref(cuv_entry["entity"]),
+                ((span, self._ref(cuv_entry["content"]), *evidence),),
+                prior=self._ref(prior["assertion"]) if prior else None,
+            )
+            index["understandings"][key] = {
+                "participant": participant,
+                "cuv": cuv,
+                "status": status,
+                "grounds": grounds,
+                "note": source.data(),
+                "assertion": assertion.data(),
+            }
+        return True
+
+    def record_decline(self, participant: str, enquiry: str, ground: str) -> bool:
+        """Record a host-identified response to an enquiry directed to this participant."""
+        with self._change() as (change, index):
+            entry = index["enquiries"][enquiry]
+            statement = index["statements"][ground]
+            if self.note(entry["note"])["extra"]["direction"] != f"ask {participant}":
+                raise ValueError("The enquiry was not directed to this participant.")
+            if statement["speaker"] != participant:
+                raise ValueError("A decline requires the participant's own response.")
+            if enquiry in index["declines"]:
+                return False
+            assertion = change.assertion(
+                f"declined-{enquiry}",
+                self.scope,
+                "declined",
+                self._ref(index["participants"][participant]),
+                self._ref(entry["entity"]),
+                ((self._ref(statement["expressed_by"]), self._ref(entry["posed"])),),
+            )
+            index["declines"][enquiry] = {
+                "participant": participant,
+                "about": entry["about"],
+                "assertion": assertion.data(),
+            }
+        return True
+
+    def save_view(self, participant: str, view: dict) -> bool:
+        """Revisable presentation with an exact Tirzah mapping to its basis."""
+        with self._change() as (change, index):
+            prior = index["views"].get(participant)
+            handles = dict.fromkeys([view["focus"], *view["sequence"], *view["grounds"]])
+            refs = [self.support_ref(index, handle) for handle in handles]
+            refs.extend(
+                self._ref(entry["assertion"])
+                for entry in index["understandings"].values()
+                if entry["participant"] == participant and entry["cuv"] in handles
+            )
+            if prior:
+                previous = self.engine.read(self.principal, self._ref(prior["mapping"]))
+                if self.note(prior["note"]) == view and previous["assertions"] == [r.data() for r in refs]:
+                    return False
+            mapping = change.mapping(
+                f"view-{participant}",
+                self.scope,
+                tuple(refs),
+                prior=self._ref(prior["mapping"]) if prior else None,
+            )
+            source = change.source(
+                f"note-view-{participant}",
+                self.scope,
+                json.dumps(view, sort_keys=True),
+                prior=self._ref(prior["note"]) if prior else None,
+            )
+            index["views"][participant] = {"note": source.data(), "mapping": mapping.data()}
+        return True
+
     # ----- inspection ------------------------------------------------------
 
     def note(self, ref_data) -> dict:
@@ -336,4 +432,7 @@ class Mind:
             "cuvs": cuvs,
             "links": links,
             "enquiries": enquiries,
+            "understandings": index["understandings"],
+            "declines": index["declines"],
+            "views": {key: self.note(entry["note"]) for key, entry in index["views"].items()},
         }

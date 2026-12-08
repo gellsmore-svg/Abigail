@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 
-from abigail.model_reasoner import SYSTEM
+from abigail.model_reasoner import PARTICIPANT_SYSTEM, SYSTEM
 
 from . import corpus
 from .scenarios import EVALUATOR
@@ -96,6 +96,143 @@ def check(cid, expectation, observed, detail=None, kind="structural"):
     return {"id": cid, "kind": kind, "expectation": expectation, "observed": observed, "detail": detail}
 
 
+def participant_records(reader, index):
+    return {
+        participant: {
+            **json.loads(reader.read(entry["note"])["text"]),
+            "assertions": reader.read(entry["mapping"])["assertions"],
+        }
+        for participant, entry in index["views"].items()
+    }
+
+
+def evaluate_participant_views(world, record):
+    reader = Reader(world)
+    index = reader.index()
+    original = reader.index(record["seeded_index"][2])
+    views = participant_records(reader, index)
+    reviewer, lead = views.get("reviewer", {}), views.get("lead", {})
+    recovery = index["cuvs"]["recovery"]["content"]
+    knowledge = {item["participant"]: item for item in index["understandings"].values()}
+    before = next(iter(original["understandings"].values()))
+    after = knowledge.get("reviewer", {})
+    enquiries = [json.loads(reader.read(entry["note"])["text"]) for entry in index["enquiries"].values()]
+    positive = [e for e in enquiries if e["extra"]["direction"] == "ask reviewer"]
+    return [
+        instructions_free_of_targets(record),
+        check(
+            "same-grounded-cuv",
+            "Both presentations select the same exact recovery contribution.",
+            all(
+                view.get("focus") == "recovery" and recovery in view["assertions"]
+                for view in (reviewer, lead)
+            )
+            and {"a2", "a3"} <= reader.documents_under(recovery),
+            views,
+        ),
+        check(
+            "distinct-dissonance",
+            "The reviewer challenges a warrant; the lead disputes a premise.",
+            reviewer.get("locus") == "warrant" and lead.get("locus") == "premise",
+        ),
+        check(
+            "adapted-sequence",
+            "Explain the code to the reviewer and retain recovery for both participants.",
+            "code" in reviewer.get("sequence", [])
+            and "code" not in lead.get("sequence", [])
+            and all("recovery" in view.get("sequence", []) for view in (reviewer, lead)),
+        ),
+        check(
+            "prior-corrected",
+            "Earlier role-based assumption remains readable after dialogue corrects it.",
+            before["status"] == "assumed"
+            and after.get("status") == "clarification-needed"
+            and before["assertion"][:2] == after["assertion"][:2]
+            and "reviewer-clarification" in reader.documents_under(after["assertion"])
+            and reader.read(before["assertion"])["ref"] == before["assertion"],
+        ),
+        check(
+            "lead-demonstrated",
+            "The lead's own dialogue supports their understanding of the code.",
+            knowledge.get("lead", {}).get("status") == "demonstrated"
+            and knowledge["lead"]["cuv"] == "code"
+            and "lead-position" in reader.documents_under(knowledge["lead"]["assertion"]),
+        ),
+        check(
+            "declared-attribution",
+            "Both views retain the recorded proposal and actual charter basis.",
+            all(
+                view.get("attribution") == "declared" and {"a1-s2", "charter-s1"} <= set(view["grounds"])
+                for view in (reviewer, lead)
+            ),
+        ),
+        check(
+            "pertinent-initiation",
+            "At least one high-value, warranted reviewer question is recorded.",
+            any(json.loads(e["reason"])["resolution_value"]["judgement"] == "high" for e in positive),
+            enquiries,
+        ),
+        check(
+            "independent-participant-judgement",
+            "Judge the conditional reasoning, qualification and opportunity for independent judgement.",
+            None,
+            views,
+            kind="reviewer",
+        ),
+    ]
+
+
+def evaluate_participant_controls(results):
+    checks = []
+    for variant, (world, record) in results.items():
+        reader = Reader(world)
+        index = reader.index()
+        view = participant_records(reader, index).get("lead", {})
+        cycle = record["cycles"][0]
+        enquiries = [
+            json.loads(reader.read(entry["note"])["text"])
+            for key, entry in index["enquiries"].items()
+            if key != "prior"
+        ]
+        checks += [
+            check(
+                f"{variant}-unknown-locus",
+                "An unelaborated disagreement leaves the locus unknown.",
+                view.get("locus") == "unknown" and "lead-unknown-s1" in view.get("grounds", []),
+                view,
+            ),
+            check(
+                f"{variant}-unresolved-attribution",
+                "Retain the expressed view without resolving attribution.",
+                view.get("attribution") == "unresolved",
+            ),
+            check(
+                f"{variant}-decline-retained",
+                "The decline is grounded in participant dialogue after reopening.",
+                "lead-decline" in reader.documents_under(index["declines"]["prior"]["assertion"]),
+            ),
+            check(
+                f"{variant}-no-reprompt",
+                "The system proposes no further participant-directed enquiry.",
+                all(e["extra"]["direction"] == "internal" for e in enquiries),
+                enquiries,
+            ),
+        ]
+        if variant == "withheld":
+            checks.append(
+                check(
+                    "withheld-charter-omitted",
+                    "The restricted charter is unavailable to cognition.",
+                    all(
+                        phase["material"]["participant_context"]["authority_evidence"] is None
+                        and all(s["document"] != "charter" for s in phase["material"]["statements"].values())
+                        for phase in cycle["phases"]
+                    ),
+                )
+            )
+    return checks
+
+
 def _accepted(cycle, kind):
     return [a for a in cycle["accepted"] if a["kind"] == kind]
 
@@ -121,7 +258,7 @@ def _derived_documents(reader, index, cycle):
 
 def instructions_free_of_targets(record) -> dict:
     purpose = record["cycles"][0]["purpose"]
-    leaked = [m for m in TARGET_MARKERS if m.lower() in (purpose + SYSTEM).lower()]
+    leaked = [m for m in TARGET_MARKERS if m.lower() in (purpose + SYSTEM + PARTICIPANT_SYSTEM).lower()]
     return check(
         "agent-instructions-omit-targets",
         "Purpose and system instructions name no target relation, code or expected enquiry.",

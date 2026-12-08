@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import pytest
 from abigail_fixture import evaluator, scenarios
+from abigail_fixture.participant_stub import ParticipantStub
 
 from abigail.structural import StructuralReasoner
 
@@ -64,6 +65,46 @@ def test_scope_controls_pass_with_structural_reasoner(tz, tmp_path):
         "authorised-input-assimilated",
     ):
         assert checks[cid]["observed"] is True, checks[cid]
+
+
+def test_participant_views_preserve_identity_and_dialogue_history(tz, store_path):
+    world, record = scenarios.participant_views(tz, store_path, ParticipantStub())
+    checks = evaluator.evaluate_participant_views(world, record)
+    assert all(check["observed"] is True for check in checks if check["kind"] == "structural"), checks
+    reader = evaluator.Reader(world)
+    index = reader.index()
+    internal = [
+        reader.read(entry["note"])["text"]
+        for entry in index["enquiries"].values()
+        if entry["about"] == ["reviewer-position-s1"]
+    ]
+    assert len(internal) == 1 and "Resolution would contribute too little" in internal[0]
+
+
+def test_decline_and_capacity_preserve_internal_enquiry(tz, tmp_path):
+    results = scenarios.participant_controls(tz, tmp_path, ParticipantStub())
+    checks = evaluator.evaluate_participant_controls(results)
+    assert all(check["observed"] is True for check in checks), checks
+    for variant, reason in (("withheld", "previously declined"), ("conflicting", "unavailable")):
+        world, _ = results[variant]
+        assert any(
+            reason in (entry["extra"].get("restraint") or "")
+            for entry in world.mind().state()["enquiries"].values()
+        )
+
+
+def test_view_cannot_claim_attribution_from_a_withheld_charter(tz, tmp_path):
+    class Ungrounded(ParticipantStub):
+        def reflect(self, material):
+            proposal = super().reflect(material)
+            proposal["view"]["attribution"] = "declared"
+            return proposal
+
+    world, record = scenarios.participant_controls(tz, tmp_path, Ungrounded())["withheld"]
+    assert world.mind().state()["views"] == {}
+    assert any(
+        "Organisational attribution lacks" in item["reason"] for item in record["cycles"][0]["rejected"]
+    )
 
 
 def test_evaluator_flags_pass_treated_as_proof(tz, store_path):

@@ -19,14 +19,30 @@ from abigail.structural import StructuralReasoner
 from abigail.tirzah_pin import dependency_record, load_consumer
 
 from . import evaluator, scenarios
+from .participant_stub import ParticipantStub
 
-CASES = ("acquisition", "relational_discovery", "correction", "repeat", "scope_controls")
+CASES = (
+    "acquisition",
+    "relational_discovery",
+    "correction",
+    "repeat",
+    "scope_controls",
+    "participant_views",
+    "participant_controls",
+)
 
 
 def _reasoner(args):
     if args.reasoner == "structural":
         return StructuralReasoner()
-    return OllamaReasoner(model=args.model, seed=args.seed)
+    return OllamaReasoner(
+        model=args.model,
+        seed=args.seed,
+        num_ctx=args.num_ctx,
+        num_gpu=args.num_gpu,
+        num_predict=args.num_predict,
+        think=False if args.no_think else None,
+    )
 
 
 def run(args) -> dict:
@@ -47,6 +63,11 @@ def run(args) -> dict:
     with tempfile.TemporaryDirectory(prefix="abigail-fixture-") as tmp:
         root = Path(tmp)
         for case in args.cases:
+            active = (
+                ParticipantStub()
+                if args.reasoner == "structural" and case.startswith("participant_")
+                else reasoner
+            )
             calls_before = len(getattr(reasoner, "calls", []))
             print(f"[{datetime.now():%H:%M:%S}] {case} ...", file=sys.stderr, flush=True)
             if case == "scope_controls":
@@ -54,9 +75,15 @@ def run(args) -> dict:
                 results = scenarios.scope_controls(tz, root / case, reasoner)
                 checks = evaluator.evaluate_scope(results)
                 record = {variant: rec for variant, (_, rec) in results.items()}
+            elif case == "participant_controls":
+                (root / case).mkdir()
+                results = scenarios.participant_controls(tz, root / case, active)
+                checks = evaluator.evaluate_participant_controls(results)
+                record = {variant: rec for variant, (_, rec) in results.items()}
             else:
-                world, record = getattr(scenarios, case)(tz, root / f"{case}.json", reasoner)
-                checks = getattr(evaluator, f"evaluate_{case.split('_')[0]}")(world, record)
+                world, record = getattr(scenarios, case)(tz, root / f"{case}.json", active)
+                evaluator_name = "relational" if case == "relational_discovery" else case
+                checks = getattr(evaluator, f"evaluate_{evaluator_name}")(world, record)
             entry = {"record": record, "checks": checks}
             if hasattr(reasoner, "calls"):
                 entry["model_calls"] = reasoner.calls[calls_before:]
@@ -90,6 +117,10 @@ def main(argv=None):
     parser.add_argument("--reasoner", choices=("structural", "model"), default="structural")
     parser.add_argument("--model", default=None)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--num-ctx", type=int, default=16384)
+    parser.add_argument("--num-gpu", type=int)
+    parser.add_argument("--num-predict", type=int)
+    parser.add_argument("--no-think", action="store_true")
     parser.add_argument("--cases", nargs="*", default=list(CASES), choices=CASES)
     parser.add_argument(
         "--out", type=Path, default=None, help="directory for evidence (default: print summary only)"

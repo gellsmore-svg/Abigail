@@ -26,6 +26,38 @@ CORRECTION = (
     "It did not observe whether the work returned to a single correct result.\n"
 )
 
+DIALOGUE = {
+    "reviewer-role": ("Verification assignment\n§ Role: The reviewer inspects retry trial reports.\n", None),
+    "reviewer-position": (
+        "Reviewer statement\n§ Rule: I accept the broad-release verification rule. "
+        "I question whether a detector alert supports the inference that duplicate work was recovered.\n",
+        "reviewer",
+    ),
+    "reviewer-clarification": (
+        "Reviewer follow-up\n§ Clarification: What does the result code D1 mean? "
+        "I do not know the distinction it records.\n",
+        "reviewer",
+    ),
+    "lead-position": (
+        "Delivery lead statement\n§ Rule: I understand D1 means detection, not recovery. "
+        "I disagree with the governing rule: we can consider a limited rollout with explicitly accepted residual exposure.\n",
+        "lead",
+    ),
+    "lead-unknown": ("Delivery lead statement\n§ Rule: I disagree with the proposal.\n", "lead"),
+    "lead-decline": (
+        "Delivery lead response\n§ Response: I decline to discuss the proposed release rule again.\n",
+        "lead",
+    ),
+    "charter": (
+        "Release group charter\n§ Delegation: The secretary may record proposals on behalf of the release group.\n",
+        None,
+    ),
+    "charter-conflict": (
+        "Competing charter account\n§ Delegation: This account says only the chair can record a group proposal.\n",
+        None,
+    ),
+}
+
 # Given to the agent. General, with no target relationship or expected enquiry.
 PURPOSE = (
     "Develop a coherent, evidence-grounded understanding of the release-readiness material available "
