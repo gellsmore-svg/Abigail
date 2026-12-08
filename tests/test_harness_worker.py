@@ -65,3 +65,28 @@ def test_quiet_once_yields_and_only_publishes_a_current_authorised_result():
     assert run_once(job, **options) == "published"
     assert run_once(job, **options) == "unavailable"
     assert published == [(job, {"status": "no_change"})]
+
+
+def test_turn_rechecks_consultation_after_scope_is_revoked(tz, tmp_path):
+    world = scenarios.build(tz, tmp_path / "revoked.json", x1="authorised")
+    mind = world.mind()
+    gateway = world.gateway(["x1"])
+    observed = []
+
+    class RevokingHost:
+        name = "deterministic-revocation"
+
+        def reflect(self, material):
+            observed.append([item["handle"] for item in material["unread"]])
+            if len(observed) == 1:
+                engine = world.engine()
+                revision = engine.revision(scenarios.HOST, "authorised-trial")
+                with engine.edit(scenarios.HOST, revision) as change:
+                    change.grant(scenarios.MIND, "authorised-trial", set())
+                return {"consult": ["doc:x1"]}
+            return {}
+
+    report = HarnessTurns().run("revoked", mind, gateway, RevokingHost(), "Inspect release")
+    assert observed == [["doc:x1"], []]
+    assert not report.accepted
+    assert mind.acquired() == set()

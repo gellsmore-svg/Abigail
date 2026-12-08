@@ -15,7 +15,7 @@ for inspection. Durable work ownership, Windows validation, live hook event
 wiring and participant-view quality remain open. The previous participant
 evaluation and its two misses remain recorded separately.
 
-The deterministic suite passed 24 tests and skipped one live-only test.
+The deterministic suite passed 25 tests and skipped one live-only test.
 Controls exercised re-entry, denied consultation, changed authority or
 revision at publication, interruption, model unavailability and foreground
 priority. The host callback remains responsible for atomic publication.
@@ -38,3 +38,9 @@ zero findings. The resulting review revision was
 candidate model hash was
 `cf5125b568e397bc823583653511963687260468e58ebdc2d82eb58c27693365`.
 Service support for the full amendment awaits review of the SCL change.
+
+The isolated 225-operation preview traced all nine intents. The service
+allocated OQ-011 through OQ-017 after the original ten. The revocation
+control removes read authority between the initial reasoning request and
+the consultation, then verifies that the source is neither acquired nor
+made available to the second reasoning pass.
