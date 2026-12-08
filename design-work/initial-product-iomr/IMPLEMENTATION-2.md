@@ -17,6 +17,8 @@ A withheld or conflicting charter leaves attribution unresolved while preserving
 ```sh
 python -m pytest -q
 PYTHONPATH=src:fixture python -m abigail_fixture.run --reasoner structural
+PYTHONPATH=src:fixture python -m abigail_fixture.run --reasoner frontier \
+  --model gpt-6.2-sol --effort low --cases participant_views participant_controls --out /tmp/abigail-frontier
 PYTHONPATH=src:fixture python -m abigail_fixture.run --reasoner model \
   --model gemma4:e2b --num-gpu 0 --num-ctx 4096 --num-predict 700 --no-think \
   --cases participant_views participant_controls --out /tmp/abigail-live
@@ -25,11 +27,32 @@ PYTHONPATH=src:fixture python -m abigail_fixture.run --reasoner model \
 The pinned Tirzah consumer example reproduced API v1, exact current and historical mappings,
 scoped unavailability, and the stale-write conflict. Both public consumer fixture tests passed.
 The Abigail suite passed 22 tests. The optional model smoke test was skipped in that suite, and
-the live fixture ran separately. All seven scripted fixture cases passed the automated structural
-checks. Scripted participant views exercise storage and validation. The live run supplies the
-evidence for model behaviour.
+the live fixtures ran separately. All seven scripted fixture cases passed the automated structural
+checks. Scripted participant views exercise storage and validation.
 
-## Live model
+## Direct frontier evaluation
+
+The same independent evaluator receives the records produced by a separate, direct Codex
+model-under-test invocation for each context. The fixture sends the authorised case without
+the rubric, runs each invocation from an empty temporary directory, and records the exact
+input, raw final reply, model, execution route, effort setting, and usage. The harness uses an
+existing ChatGPT login and rejects invocations that use tools.
+
+The [first GPT-6.2-Sol run](../../evidence/2026-12-08-participant-frontier-initial/SUMMARY.md)
+identified the two disagreement loci, corrected the role-based prior, and grounded the lead’s
+understanding. In the withheld-charter case it used the description inside the recorded proposal
+as if that description were separate charter evidence. The runtime rejected that attribution.
+The follow-up prompt names the separate authority handle explicitly. The shared-CUV check now
+requires the same exact CUV in both presentations and allows each view to choose a different focus.
+
+The [confirmation run](../../evidence/2026-12-08-participant-frontier/SUMMARY.md) met 15 of 17 automated
+checks, including all nine withheld and conflicting authority controls. Both views retained the
+same exact recovery CUV, located the distinct disagreements, and used each participant’s dialogue
+to assess their knowledge. The lead’s sequence still included the code explanation CUV. Neither
+view initiated a warranted new reviewer question. The raw inputs and replies are in the linked
+run directories. Qualitative assessment of the opportunity for independent judgement remains open.
+
+## Local compatibility
 
 The Windows Ollama 0.23.4 server ran local Gemma `gemma4:e2b`
 (`7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e`) on CPU

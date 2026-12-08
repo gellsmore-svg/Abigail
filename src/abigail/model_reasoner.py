@@ -49,7 +49,10 @@ own dialogue does not locate it. Cite the participant's statement supporting a d
 Only propose an understanding assessment when their own dialogue demonstrates understanding or requests clarification.
 A role-based prior alone cannot establish understanding. For 'understanding.ground' use one exact dialogue handle.
 Organisational attribution is declared only when the declared statement and authority evidence are both available and
-there is no conflicting evidence. Cite both for declared attribution. A proposal does not confer action authority.
+there is no conflicting evidence. Use the separate authority_evidence handle in participant_context for this check.
+A description of the charter inside another statement cannot replace that handle. If it is missing or contested,
+preserve each expressed position and leave organisational attribution unresolved. Cite both handles for declared
+attribution. A proposal does not confer action authority.
 An unsolicited question needs both high resolution value and a reason to ask this participant now. Respect prior
 declines and capacity. Prefer no new enquiry if the available evidence answers it or its basis is already recorded.
 Use exact handles and return JSON matching the provided schema. Use 'consult' only for unread evidence you need."""

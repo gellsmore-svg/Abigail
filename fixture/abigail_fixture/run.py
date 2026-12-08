@@ -19,6 +19,7 @@ from abigail.structural import StructuralReasoner
 from abigail.tirzah_pin import dependency_record, load_consumer
 
 from . import evaluator, scenarios
+from .frontier import FrontierReasoner
 from .participant_stub import ParticipantStub
 
 CASES = (
@@ -35,6 +36,8 @@ CASES = (
 def _reasoner(args):
     if args.reasoner == "structural":
         return StructuralReasoner()
+    if args.reasoner == "frontier":
+        return FrontierReasoner(model=args.model, effort=args.effort)
     return OllamaReasoner(
         model=args.model,
         seed=args.seed,
@@ -53,7 +56,11 @@ def run(args) -> dict:
         "run": {
             "started": started.isoformat(timespec="seconds"),
             "reasoner": reasoner.name,
-            "kind": "stub: plumbing only" if args.reasoner == "structural" else "model-driven behaviour",
+            "kind": {
+                "structural": "stub: plumbing only",
+                "frontier": "direct frontier-model evaluation",
+                "model": "local model compatibility",
+            }[args.reasoner],
             "python": platform.python_version(),
             "dependency": dependency_record(),
             "args": sys.argv[1:],
@@ -114,18 +121,21 @@ def summary(result: dict) -> str:
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--reasoner", choices=("structural", "model"), default="structural")
+    parser.add_argument("--reasoner", choices=("structural", "frontier", "model"), default="structural")
     parser.add_argument("--model", default=None)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--num-ctx", type=int, default=16384)
     parser.add_argument("--num-gpu", type=int)
     parser.add_argument("--num-predict", type=int)
     parser.add_argument("--no-think", action="store_true")
+    parser.add_argument("--effort", choices=("low", "medium", "high"), default="low")
     parser.add_argument("--cases", nargs="*", default=list(CASES), choices=CASES)
     parser.add_argument(
         "--out", type=Path, default=None, help="directory for evidence (default: print summary only)"
     )
     args = parser.parse_args(argv)
+    if args.reasoner == "frontier" and not args.model:
+        parser.error("--reasoner frontier requires an explicit --model identity")
     result = run(args)
     text = summary(result)
     print(text)

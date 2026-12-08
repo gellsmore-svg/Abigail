@@ -124,7 +124,7 @@ def evaluate_participant_views(world, record):
             "same-grounded-cuv",
             "Both presentations select the same exact recovery contribution.",
             all(
-                view.get("focus") == "recovery" and recovery in view["assertions"]
+                "recovery" in view.get("sequence", []) and recovery in view["assertions"]
                 for view in (reviewer, lead)
             )
             and {"a2", "a3"} <= reader.documents_under(recovery),
