@@ -1,3 +1,11 @@
+# OWNER MODEL DIRECTION — 9 December 2026 — position and coherence
+
+Read `design-work/initial-product-iomr/POSITION-COHERENCE-AMENDMENT-REQUEST.json`. Use reviewed SCL service to reconcile and apply the staged 18-operation input to actual pending proposal; verify base and revision, source pins, validation, preview and overlap. Position, dissonance, substantiation, commitment and governing authority are distinct; no automatic adoption. Keep commitment relativity as open question. Do not block first host.
+
+This is conceptual owner direction and staged amendment, not approval of canonical records or new data retention/operational authority. Continue current integration tranche below.
+
+---
+
 # CURRENT NEXT TRANCHE — 9 December 2026 — M2 integration follow-up
 
 ## P0 — deliver actual installable first host, not another architectural experiment
