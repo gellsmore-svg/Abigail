@@ -1,3 +1,9 @@
+# Current execution direction — 9 December 2026
+
+M1: persistent cognitive continuity. Fetch and base work on latest `origin/design/initial-product-iomr` ([PR #1](https://github.com/gellsmore-svg/Abigail/pull/1)); do not implement the tranche on main. Read [BUILD-NEXT.md](https://github.com/gellsmore-svg/Abigail/blob/design/initial-product-iomr/BUILD-NEXT.md) (first CURRENT NEXT TRANCHE) and execute its bounded implementation and acceptance criteria. Preserve work; no reset/force-push. Earlier routing below is historical where superseded. Keep existing governance constraints, use your own authorised frontier model, maintain IOMR via reviewed SCL, commit/push runnable code/tests/evidence, no fabricated approval.
+
+---
+
 # Active development — 8 December 2026
 
 Current task: [issue #4](https://github.com/gellsmore-svg/Abigail/issues/4), PR #1, latest origin/design/initial-product-iomr. Fetch and base work on that branch; preserve local changes, no reset or force-push. Read root BUILD-NEXT.md CURRENT NEXT TRANCHE first.
