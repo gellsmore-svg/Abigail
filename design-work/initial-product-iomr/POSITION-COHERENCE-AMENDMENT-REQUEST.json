@@ -1,5 +1,5 @@
 {
-  "status": "Staged model service amendment input; not applied, validated or approved. Reconcile overlaps against live pending proposal before update_proposal; preserve all existing changes and use expected current base/proposal revisions. No canonical edits.",
+  "status": "Staged model service amendment input, updated with owner-confirmed purpose-relative commitment and inquiry direction; not applied, validated or approved. Reconcile against live pending proposal via reviewed SCL service; preserve history and exact expected revisions.",
   "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
   "base_revision": "368fe1d43b961799cad531c0979fbfdb01bcd9eb28ecb40865365ad3c71e8357",
   "expected_proposal_revision": "055fc2caef253a473eb33efa1b9e16b8bfe502964b5a7311a78fe308429b2539",
@@ -10,6 +10,14 @@
         "alias": "abigail-position-coherence-owner-20261209",
         "path": "design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md",
         "ref": "5fff25a870e92cf8644a44b3e7addc7f239c01a2"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-commitment-inquiry-owner-20261209",
+        "path": "design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md",
+        "ref": "d1aeb9240a2f8af1746c3ce22d0dc32fac74c490"
       }
     },
     {
@@ -155,14 +163,15 @@
         "id": "requirement-position-commitment-authority-separation",
         "type": "Requirement",
         "name": "Separate position, commitment and governing authority",
-        "description": "Abigail SHALL distinguish its own evolving position, its degree of warranted reliance or commitment, and a participant's authorised governing adoption. A cognitive position or contribution SHALL NOT confer authority to acquire restricted information, act externally, change another participant's stated position, or amend an authoritative model or manuscript. Commitment and adoption SHALL retain explicit attribution and scope.",
+        "description": "Abigail SHALL distinguish its own evolving position, its degree of warranted reliance or commitment, and a participant's authorised governing adoption. A cognitive position or contribution SHALL NOT confer authority to acquire restricted information, act externally, change another participant's stated position, or amend an authoritative model or manuscript. Commitment and adoption SHALL retain explicit attribution and scope. The warrant required for exploratory commitment, sustained inquiry and epistemic reliance SHALL be assessed in relation to the intended purpose and consequence, without making truth relative to intention or inferring operational authority.",
         "status": "proposed",
         "metadata": {
           "basis": "stated",
           "evidence": [
-            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Commitment and authority"
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Commitment and authority",
+            "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Owner clarification"
           ],
-          "acceptance": "Develop a candidate position without per-thought approval; demonstrate the candidate remains separate from the human's or organisation's governing position, and attempts to alter authoritative records or act without authority fail. A commitment may be qualified or revisited without erasing prior records.",
+          "acceptance": "Develop a candidate position without per-thought approval; demonstrate the candidate remains separate from the human's or organisation's governing position, and attempts to alter authoritative records or act without authority fail. A commitment may be qualified or revisited without erasing prior records. Distinguish inquiry-worthiness from publication-worthiness and authority to act for the same speculative position.",
           "category": "governance",
           "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
         }
@@ -211,16 +220,65 @@
     {
       "op": "add_question",
       "question": {
-        "Question": "Is commitment to reliance purpose-relative, and what makes substantiation adequate for an intended use and consequence?",
-        "Context": "Owner accepted position/commitment/authority distinction. Purpose-relative sufficiency is the proposed next refinement, not settled policy. Distinguish epistemic reliance from legitimate operational authorisation.",
+        "Question": "How should purpose-relative substantiation and the value and focus of an inquiry be assessed, including when to defer or reopen it?",
+        "Context": "Owner confirmed commitment is relational to intentionality: an inquiry can be warranted without warranting adoption of its candidate explanation. The general principle is settled; operational sufficiency, focus, capacity and reopening criteria remain open. Preserve learning from the vorton/knots/twists inquiry even though the proposed mechanism was removed from the book.",
         "Raised by": "9 December owner dialogue and proposed follow-up",
         "Date raised": "2026-12-09",
         "Status": "open",
         "Risk Level": "Medium",
         "Owner": "Graham",
         "Blocks": "requirement-position-commitment-authority-separation",
-        "Resolution": "unresolved",
-        "Evidence": "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Open refinement"
+        "Resolution": "Principle confirmed; operational policy and empirical evaluation unresolved.",
+        "Evidence": "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Remaining open questions"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-focused-inquiry-learning-and-deferral",
+        "type": "Requirement",
+        "name": "Focused inquiry, learning and deferral",
+        "description": "Abigail SHALL use applicable coherence factors and meaningful substantiation gaps or dissonance to identify bounded, pertinent inquiries capable of discriminating alternatives or clarifying limits. It SHALL retain useful learning, model-scoped findings, historical hypotheses, reasons to stop or defer and evidence or capability that could make renewed inquiry pertinent, even where an explanation is not adopted. It SHALL NOT equate concordance with sufficient focus, repeated effort with progress, or deferral with falsity.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Learning, stopping and resumption"
+          ],
+          "acceptance": "Given a speculative concordant candidate, targeted investigation produces model-scoped learning but no warrant for adopting the mechanism. Preserve the rationale and learning across restart, record reason to defer and a potential discriminating reopening condition; test unchanged evidence, non-progress, contrary evidence and inaccessible prerequisites. No automatic monitoring or resource permission.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; assessment criteria and live implementation remain open."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-focused-inquiry-learning-and-deferral-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-focused-inquiry-learning-and-deferral",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Owner-confirmed inquiry purpose, focused exploration and learning constrain this interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-focused-inquiry-learning-and-deferral-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-focused-inquiry-learning-and-deferral",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Owner-confirmed inquiry purpose, focused exploration and learning constrain this interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-focused-inquiry-learning-and-deferral-specifies-model-revisit-understanding",
+        "type": "specifies",
+        "from": "requirement-focused-inquiry-learning-and-deferral",
+        "to": "model-revisit-understanding",
+        "rationale": "Owner-confirmed inquiry purpose, focused exploration and learning constrain this interaction."
       }
     }
   ]
