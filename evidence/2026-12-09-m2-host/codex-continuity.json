@@ -1,0 +1,75 @@
+{
+  "provider": "codex",
+  "model": "gpt-6.2-sol",
+  "sessions": [
+    {
+      "prompt": "Use Abigail's MCP recall tool with query 'quartz sentinel calibration'. Report the current interval and its exact revision only if retrieved. Use no files or shell commands.",
+      "thread": "01a25cba-46e3-7202-830e-7264186355b9",
+      "returncode": 0,
+      "stderr": "warning: Untrusted project-local configuration is disabled. Run `codex exec --trust` to allow project configuration and MCP servers for this and future chats in the project, including MCP commands outside the sandbox. Explicitly untrusted projects must have their trust setting updated first.\n",
+      "calls": [
+        {
+          "id": "item_1",
+          "type": "mcp_tool_call",
+          "server": "abigail",
+          "tool": "abigail.recall",
+          "arguments": {
+            "query": "quartz sentinel calibration"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\": \"available\", \"candidates\": [{\"source\": [\"source\", \"calibration\", 1], \"sha256\": \"ed7d03db06cb2fe6d96a38f10cb6222c982c1ac9ff9e871cd18b41b92204e153\", \"start\": 0, \"end\": 55, \"text\": \"The quartz sentinel calibration interval is 37 minutes.\"}]}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null,
+          "status": "completed"
+        }
+      ],
+      "messages": [
+        "I\u2019ll query Abigail\u2019s recall tool for the interval and its exact revision.",
+        "The quartz sentinel calibration interval is **37 minutes**, revision **1**."
+      ],
+      "expected_interval": "37",
+      "answered": true
+    },
+    {
+      "prompt": "Use Abigail's MCP recall tool with query 'quartz sentinel calibration'. Report the current interval and its exact revision only if retrieved. Use no files or shell commands.",
+      "thread": "01a25cba-6db6-7991-8da7-b301fa9732a1",
+      "returncode": 0,
+      "stderr": "warning: Untrusted project-local configuration is disabled. Run `codex exec --trust` to allow project configuration and MCP servers for this and future chats in the project, including MCP commands outside the sandbox. Explicitly untrusted projects must have their trust setting updated first.\n",
+      "calls": [
+        {
+          "id": "item_1",
+          "type": "mcp_tool_call",
+          "server": "abigail",
+          "tool": "abigail.recall",
+          "arguments": {
+            "query": "quartz sentinel calibration"
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\": \"available\", \"candidates\": [{\"source\": [\"source\", \"calibration\", 2], \"sha256\": \"bd4de84bcdf5b0a07e500259ea39174368b1f04e9605914039565abbde7b5b1f\", \"start\": 0, \"end\": 55, \"text\": \"The quartz sentinel calibration interval is 52 minutes.\"}]}"
+              }
+            ],
+            "structured_content": null
+          },
+          "error": null,
+          "status": "completed"
+        }
+      ],
+      "messages": [
+        "I\u2019ll query Abigail\u2019s recall tool for the current interval and exact revision.",
+        "The quartz sentinel calibration interval is **52 minutes**, from revision **2**."
+      ],
+      "expected_interval": "52",
+      "answered": true
+    }
+  ],
+  "lifecycle": []
+}

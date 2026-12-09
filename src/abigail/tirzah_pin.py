@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
-TIRZAH_PIN = "babfe782310999b296ee456c62e8b6709cbd90de"
+TIRZAH_PIN = "52b86fdf769d7f9b59a78fd58a572977108ff9f8"
 TIRZAH_API_VERSION = 1
 TIRZAH_CONTRACT = "design-work/semantic-engine-iomr/CONSUMER-CONTRACT.md"
 
@@ -43,9 +43,9 @@ def checkout_revision(root: Path) -> str:
     return result.stdout.strip()
 
 
-def load_consumer() -> ModuleType:
+def load_consumer(root: Path | None = None) -> ModuleType:
     """Import and return ``tirzah.experimental.consumer`` after verifying the pin."""
-    root = tirzah_root()
+    root = root.resolve() if root is not None else tirzah_root()
     revision = checkout_revision(root)
     if revision != TIRZAH_PIN:
         raise PinError(f"Tirzah checkout {root} is at {revision}; Abigail is verified against {TIRZAH_PIN}.")

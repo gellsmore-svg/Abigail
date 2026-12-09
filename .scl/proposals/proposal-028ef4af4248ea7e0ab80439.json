@@ -1313,7 +1313,7 @@
       "question": {
         "ID": "OQ-003",
         "Question": "When does an on-demand reflection cycle begin, stop or resume, and how is available attention allocated?",
-        "Context": "Use an on-demand reflection cycle with an explicit capacity limit and deliberate deferral for the first fixture. Longer-term invocation, resumption and capacity allocation remain open.",
+        "Context": "Use an on-demand reflection cycle with an explicit capacity limit and deliberate deferral for the first fixture. Longer-term invocation, resumption and capacity allocation remain open. Owner agrees to pre/during/post harness intervention and independent quiet periods. Distinguish actual hook semantics from portable logical interface, foreground capacity and bounded continuation.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1321,7 +1321,7 @@
         "Owner": "Graham",
         "Blocks": "None",
         "Resolution": "unresolved",
-        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Scope and fixture blockers"
+        "Evidence": "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Scope and fixture blockers; abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
       }
     },
     {
@@ -2394,16 +2394,16 @@
     {
       "op": "add_question",
       "question": {
-        "Question": "How should quiet-period semantic processing be scheduled and retained?",
-        "Context": "Owner directs asynchronous small-batch term-by-term processing during quiet/sleep periods. Persistent work lifecycle authority, capacity signal, batching, restart, coalescing, foreground yielding and scheduler mechanism remain open. No mandatory execution service.",
+        "Question": "How should portable quiet-period semantic and cognitive processing be scheduled and retained?",
+        "Context": "Owner directs asynchronous small-batch term-by-term processing during quiet/sleep periods. Persistent work lifecycle authority, capacity signal, batching, restart, coalescing, foreground yielding and scheduler mechanism remain open. No mandatory execution service. Owner proposes Python worker with existing frontier CLI and Windows/Linux support. Investigate explicit host activity/capacity signal, authorised headless session, process lifecycle, lease/retry, exact revision and foreground yielding; lifecycle ownership not yet settled.",
         "Raised by": "Owner discussion, draft formalisation by ChatGPT",
         "Date raised": "2026-12-08",
         "Status": "open",
         "Risk Level": "Medium",
         "Owner": "Graham",
-        "Blocks": "requirement-deferred-semantic-resolution",
+        "Blocks": "requirement-deferred-semantic-resolution, requirement-portable-quiet-worker, requirement-quiet-work-integrity",
         "Resolution": "unresolved",
-        "Evidence": "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Questions to formalise through SCL; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+        "Evidence": "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Questions to formalise through SCL; abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger; abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
       }
     },
     {
@@ -2455,6 +2455,528 @@
         "from": "requirement-semantic-evolution-reconsideration",
         "to": "model-inspect-cuv-correspondence",
         "rationale": "This constraint specifies deferred reconsideration arising from semantic correspondence and evolution."
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-harness-quiet-worker-20261208",
+        "path": "design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md",
+        "ref": "1cac336b52f860a0b08245146842873a429468de"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-frontier-harness",
+        "type": "System",
+        "name": "Authorised frontier harness",
+        "description": "Logical participant providing an existing interactive or authorised headless frontier model session, lifecycle events and capability invocation; no particular provider or authentication mechanism mandated.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Logical participant inferred from owner direction; actual adapters and invocation rights require verification.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Frontier execution contract"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-harness-cognitive-continuity",
+        "type": "Outcome",
+        "name": "Cognitive continuity within normal interaction",
+        "description": "An authorised participant benefits from relevant persistent understanding before, during and after a normal frontier-harness interaction without replacing its reasoning loop.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of accepted direction; exact implementation and evaluation await evidence.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ],
+          "measure": "Demonstrate an actual permitted frontier interaction with scoped pre-context, a pertinent cognitive capability during reasoning, and inspectable post-capture of new understanding, pending work or no-change. Compare denied/absent, irrelevant context, unsupported grounds, repeat and failure controls.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop persistent understanding in ordinary interactions and available capacity without forcing redundant processing."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-harness-cognitive-continuity-delivers-intent-continuity",
+        "type": "delivers",
+        "from": "outcome-harness-cognitive-continuity",
+        "to": "intent-continuity",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-harness-cognitive-continuity-delivers-intent-autonomous-understanding",
+        "type": "delivers",
+        "from": "outcome-harness-cognitive-continuity",
+        "to": "intent-autonomous-understanding",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-harness-cognitive-continuity-delivers-intent-visible-accessible-understanding",
+        "type": "delivers",
+        "from": "outcome-harness-cognitive-continuity",
+        "to": "intent-visible-accessible-understanding",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-quiet-cognitive-progress",
+        "type": "Outcome",
+        "name": "Cognitive progress in available quiet periods",
+        "description": "Authorised outstanding semantic and reconsideration work can be resumed independently of active interaction, without impeding foreground work or losing provenance and uncertainty.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed observable outcome of accepted direction; exact implementation and evaluation await evidence.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+          ],
+          "measure": "Seed pending work, simulate foreground activity and quiet capacity, execute bounded work through an actual authorised frontier route, interrupt/resume, observe revision conflict and duplicate delivery, and retain no-change or unresolved outcome. Assess portability on Windows and Linux separately.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "Develop persistent understanding in ordinary interactions and available capacity without forcing redundant processing."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-quiet-cognitive-progress-delivers-intent-autonomous-understanding",
+        "type": "delivers",
+        "from": "outcome-quiet-cognitive-progress",
+        "to": "intent-autonomous-understanding",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-quiet-cognitive-progress-delivers-intent-differentiate-meaning",
+        "type": "delivers",
+        "from": "outcome-quiet-cognitive-progress",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-quiet-cognitive-progress-delivers-intent-continuity",
+        "type": "delivers",
+        "from": "outcome-quiet-cognitive-progress",
+        "to": "intent-continuity",
+        "rationale": "The observable result contributes evidence towards this purpose without asserting sufficient fulfilment."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-harness-cognitive-intervention",
+        "type": "Model",
+        "name": "Extend the existing frontier interaction",
+        "description": "Before processing, register authorised input and supply relevant cognitive context; during recursive reasoning, the frontier model invokes Abigail as pertinent; at completion, capture grounded changes and outstanding work without requiring a new contribution. The host retains its conversation and tool loop.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed logical interaction, independent of concrete hook names, worker technology and provider.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-harness-cognitive-intervention-serves-outcome-harness-cognitive-continuity",
+        "type": "serves",
+        "from": "model-harness-cognitive-intervention",
+        "to": "outcome-harness-cognitive-continuity",
+        "rationale": "This interaction produces inspectable evidence toward the described outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-harness-cognitive-intervention-involves-system-abigail",
+        "type": "involves",
+        "from": "model-harness-cognitive-intervention",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes to cognitive realisation within the authorised interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-harness-cognitive-intervention-involves-system-frontier-harness",
+        "type": "involves",
+        "from": "model-harness-cognitive-intervention",
+        "to": "system-frontier-harness",
+        "rationale": "The logical participant contributes to cognitive realisation within the authorised interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-quiet-period-cognition",
+        "type": "Model",
+        "name": "Resume pending cognition in available capacity",
+        "description": "An authorised host detects quiet capacity, selects bounded pending semantic or reconsideration work, invokes its available frontier model through a permitted route, validates and records a result, and yields or defers as appropriate.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed logical interaction, independent of concrete hook names, worker technology and provider.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-quiet-period-cognition-serves-outcome-quiet-cognitive-progress",
+        "type": "serves",
+        "from": "model-quiet-period-cognition",
+        "to": "outcome-quiet-cognitive-progress",
+        "rationale": "This interaction produces inspectable evidence toward the described outcome."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-quiet-period-cognition-involves-system-abigail",
+        "type": "involves",
+        "from": "model-quiet-period-cognition",
+        "to": "system-abigail",
+        "rationale": "The logical participant contributes to cognitive realisation within the authorised interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-quiet-period-cognition-involves-system-frontier-harness",
+        "type": "involves",
+        "from": "model-quiet-period-cognition",
+        "to": "system-frontier-harness",
+        "rationale": "The logical participant contributes to cognitive realisation within the authorised interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-harness-pre-intervention",
+        "type": "Requirement",
+        "name": "Pre-processing cognitive context",
+        "description": "Abigail SHALL support pre-processing of authorised input at the frontier harness submission boundary, registering input and semantic candidates and supplying relevant prior understanding and cognitive instructions before the model processes it.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ],
+          "acceptance": "Exercise actual submission adapter with applicable and irrelevant prior CUVs, exact input reference, unavailable service, and absent versus denied evidence. No requirement to resolve every term before replying.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-harness-pre-intervention-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-harness-pre-intervention",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-harness-during-intervention",
+        "type": "Requirement",
+        "name": "Cognitive capabilities during reasoning",
+        "description": "Abigail SHALL expose cognitive capabilities for the active frontier model to use as pertinent during the existing harness reasoning and tool loop, preserving authority, grounding and provisional status.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ],
+          "acceptance": "Observe a genuine model-mediated capability call and validated result in a normal harness interaction. Compare unsupported grounds, denied evidence and irrelevant opportunity; no mandatory fixed sequence or replacement of the harness.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-harness-during-intervention-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-harness-during-intervention",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-harness-post-intervention",
+        "type": "Requirement",
+        "name": "Completion consolidation",
+        "description": "Abigail SHALL support consolidation of authorised cognitive contributions and outstanding work at an appropriate completion boundary without requiring that every interaction create new understanding.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+          ],
+          "acceptance": "Exercise new contribution, no-change and failed completion cases, duplicate delivery/reentry and bounded continuation. Retain exact provenance and historical state after reopen; do not capture hidden reasoning or unapproved transcript material.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-harness-post-intervention-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-harness-post-intervention",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-frontier-harness-execution",
+        "type": "Requirement",
+        "name": "Use active authorised frontier model",
+        "description": "For model-dependent cognitive work Abigail SHALL use the actual authorised frontier model of the executing harness as the primary reasoning path, without a compulsory local-model dependency or automatic downgrade to a smaller model. Model/provider binding remains configurable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Frontier execution contract"
+          ],
+          "acceptance": "Run independent synthetic cases through a real authorised frontier harness, record actual route, model, input and output, and distinguish deterministic tests from live evidence. Demonstrate unavailable route remains explicit and pending work survives without fabricated or fallback output.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-frontier-harness-execution-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-frontier-harness-execution",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-portable-quiet-worker",
+        "type": "Requirement",
+        "name": "Bounded portable quiet-period execution",
+        "description": "Abigail SHALL support bounded asynchronous cognitive work during available quiet periods independently of active human prompts, with a portable realisation for Windows and Linux and an authorised frontier invocation route.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed portable and bounded realisation of owner direction; details remain for review.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+          ],
+          "acceptance": "Test once-mode and capacity decision with injected clock/activity, foreground yielding, explicit opt-in, time/work budget, interruptions, retries and unavailable model. Demonstrate actual frontier CLI where authorised; exercise Windows and Linux separately or report unverified platform. No automatic OS installation.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-portable-quiet-worker-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-portable-quiet-worker",
+        "to": "model-quiet-period-cognition",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-quiet-work-integrity",
+        "type": "Requirement",
+        "name": "Retain and resume quiet cognitive work",
+        "description": "Abigail SHALL retain authorised pending work and exact semantic or cognitive triggers across interruptions and validate candidate results against current authority and revision before integration, with idempotent logical outcome publication and no forced adoption.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Proposed portable and bounded realisation of owner direction; details remain for review.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+          ],
+          "acceptance": "Seed multiple exact evolution events and term enquiries, interrupt execution before/after publication, retry duplicate, revoke access and change state before result; observe retained or safely deferred work, no-change outcome and no duplicate adoption. No claim of exactly-once external execution.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-quiet-work-integrity-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-quiet-work-integrity",
+        "to": "model-quiet-period-cognition",
+        "rationale": "This constraint governs the interaction and its independently testable acceptance conditions."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-frontier-harness-execution-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-frontier-harness-execution",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-context-boundary-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-context-boundary",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-cognitive-chronology-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-cognitive-chronology-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-cognitive-chronology",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-independent-pertinence-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-independent-pertinence",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-independent-pertinence-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-independent-pertinence",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-deferred-semantic-resolution-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-deferred-semantic-resolution",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-semantic-evolution-reconsideration-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-semantic-evolution-reconsideration",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-inference-not-authority-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-inference-not-authority",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-autonomous-cognition-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-autonomous-cognition",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Existing or shared constraint applies to the proposed harness and quiet-period realisation."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "What minimal adapter contract supports the three intervention points in different frontier harnesses?",
+        "Context": "Owner accepts pre/during/post intervention; discover actual installed hook, lifecycle, tool and continuation capabilities in each supported harness. Avoid forced processing, duplicate/reentrant events, hidden reasoning capture and compulsory provider binding. No assumption that a hook alone invokes a model.",
+        "Raised by": "Owner discussion, draft formalisation by ChatGPT",
+        "Date raised": "2026-12-08",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-harness-pre-intervention, requirement-harness-during-intervention, requirement-harness-post-intervention",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
       }
     }
   ],
