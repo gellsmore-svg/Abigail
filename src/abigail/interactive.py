@@ -1,0 +1,307 @@
+"""Opt-in Codex host for one isolated, Tirzah-backed local mind."""
+
+from __future__ import annotations
+
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import shlex
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from .tirzah_pin import TIRZAH_PIN as TIRZAH
+from .tirzah_pin import load_consumer
+
+KETURAH = "6a6aa767912fa543105188d77902fef67257865d"
+ADMIN = "host"
+READER = "interactive"
+MEMORY = "memory"
+PROPOSALS = "proposals"
+EVENTS = "events"
+HOOKS = ("SessionStart", "UserPromptSubmit", "Stop")
+
+
+def atomic(path: Path, data: dict) -> None:
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as out:
+        temporary = Path(out.name)
+        try:
+            json.dump(data, out, indent=2, ensure_ascii=False)
+            out.write("\n")
+            out.flush()
+            os.fsync(out.fileno())
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def supplier(path: str, expected: str) -> None:
+    root = Path(path)
+    revision = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True, timeout=5).strip()
+    modified = subprocess.check_output(
+        ["git", "-C", path, "status", "--porcelain", "--", "src"], text=True, timeout=5
+    )
+    if revision != expected or modified:
+        raise ValueError(f"Expected a clean supplier checkout at {expected}: {path}")
+    sys.path.insert(0, str(root / "src"))
+
+
+class LocalMind:
+    def __init__(self, home: Path):
+        self.home = home.resolve()
+        self.profile = self.home / "profile.json"
+        self.paused = self.home / "paused"
+
+    def open(self):
+        config = json.loads(self.profile.read_text())
+        supplier(config["tirzah"], TIRZAH)
+        consumer = load_consumer(Path(config["tirzah"]))
+        return consumer, consumer.open_json(self.home / "mind.json", administrator=ADMIN)
+
+    def initialise(self, tirzah: Path, keturah: Path) -> None:
+        config = {"tirzah": str(tirzah.resolve()), "keturah": str(keturah.resolve())}
+        supplier(config["tirzah"], TIRZAH)
+        supplier(config["keturah"], KETURAH)
+        self.home.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with (self.home / "init.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if self.profile.exists():
+                if json.loads(self.profile.read_text()) != config:
+                    raise ValueError("This mind already has a different supplier configuration.")
+                return
+            consumer = load_consumer(Path(config["tirzah"]))
+            engine = consumer.open_json(self.home / "mind.json", administrator=ADMIN)
+            with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
+                change.grant(READER, MEMORY, {"read"})
+                change.grant(READER, PROPOSALS, {"read", "write"})
+            atomic(self.profile, config)
+
+    def capture(self, key: str, text: str, replace: bool = False):
+        tz, engine = self.open()
+        revision = engine.revision(ADMIN, MEMORY)
+        try:
+            prior = engine.latest(ADMIN, MEMORY, "source", key)
+        except tz.Unavailable:
+            prior = None
+        if bool(prior) != replace:
+            raise ValueError("Use --replace for an existing source, without it for a new source.")
+        with engine.edit(ADMIN, revision) as change:
+            return change.source(key, MEMORY, text, prior=prior).data()
+
+    def recall(self, query: str):
+        if self.paused.exists():
+            return {"status": "paused", "candidates": []}
+        tz, engine = self.open()
+        found = []
+        for span in engine.search_sources(READER, MEMORY, query, limit=4):
+            try:
+                if span.source != engine.latest(READER, MEMORY, "source", span.source.key):
+                    continue
+                found.append(engine.read_span(READER, span))
+            except tz.Unavailable:
+                continue
+        return {"status": "available", "candidates": found}
+
+    def propose(self, key: str, revision: int, statement: str):
+        if self.paused.exists():
+            return {"status": "paused"}
+        if not isinstance(statement, str) or not statement.strip() or len(statement) > 400:
+            raise ValueError("A proposal needs a statement of at most 400 characters.")
+        tz, engine = self.open()
+        expected = engine.revision(READER, PROPOSALS)
+        try:
+            source = tz.Ref("source", key, revision)
+            if source != engine.latest(READER, MEMORY, "source", key):
+                return {"status": "unavailable"}
+            data = {"statement": statement, "state": "proposed", "source": source.data()}
+            identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+            with engine.edit(READER, expected) as change:
+                work = change.work("proposal-" + identity, PROPOSALS, data, trigger=source)
+        except (tz.Unavailable, tz.Conflict):
+            return {"status": "unavailable"}
+        return {"status": "proposed", "reference": work.data()}
+
+    def event(self, event: dict):
+        if self.paused.exists():
+            return
+        name, session, turn = (event.get(field) for field in ("hook_event_name", "session_id", "turn_id"))
+        if name not in HOOKS or not isinstance(session, str) or not 1 <= len(session) <= 120:
+            raise ValueError("Invalid lifecycle event.")
+        if name != "SessionStart" and (not isinstance(turn, str) or not 1 <= len(turn) <= 120):
+            raise ValueError("Turn-scoped events require a turn identifier.")
+        _, engine = self.open()
+        data = {"event": name, "session": session, "turn": turn if name != "SessionStart" else None}
+        identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+        with engine.edit(ADMIN, engine.revision(ADMIN, EVENTS)) as change:
+            change.work("event-" + identity, EVENTS, data)
+
+    def command(self, action: str) -> list[str]:
+        return [sys.executable, "-m", "abigail.interactive", "--mind", str(self.home), action]
+
+    def entries(self):
+        return {
+            name: {"hooks": [{"type": "command", "command": shlex.join(self.command("hook")), "timeout": 5}]}
+            for name in HOOKS
+        }
+
+    def install(self, project: Path, remove: bool = False):
+        directory = project.resolve() / ".codex"
+        if remove and not directory.exists():
+            return
+        directory.mkdir(exist_ok=True)
+        if directory.is_symlink():
+            raise ValueError("The project .codex directory must be a local directory.")
+        path = directory / "hooks.json"
+        with (directory / ".abigail-install.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if path.is_symlink():
+                raise ValueError("Refusing to replace a symlinked hooks file.")
+            current = json.loads(path.read_text()) if path.exists() else {}
+            hooks = current.setdefault("hooks", {})
+            before = json.dumps(hooks)
+            for name, entry in self.entries().items():
+                if remove:
+                    if name in hooks and entry in hooks[name]:
+                        hooks[name] = [item for item in hooks[name] if item != entry]
+                        if not hooks[name]:
+                            del hooks[name]
+                elif entry not in hooks.setdefault(name, []):
+                    hooks[name].append(entry)
+            if json.dumps(hooks) != before:
+                atomic(path, current)
+
+    def mcp(self):
+        config = json.loads(self.profile.read_text())
+        supplier(config["keturah"], KETURAH)
+        from keturah import Registry, capability, manifest
+        from keturah.mcp import run_stdio_server, tool_contract_revision
+
+        text = {"type": "string"}
+        tools = [
+            capability(
+                "recall",
+                "Find bounded authorised source excerpts",
+                input_schema={
+                    "type": "object",
+                    "properties": {"query": text},
+                    "required": ["query"],
+                    "additionalProperties": False,
+                },
+            ),
+            capability(
+                "propose",
+                "Record a pending grounded contribution for human review",
+                input_schema={
+                    "type": "object",
+                    "properties": {"key": text, "revision": {"type": "integer"}, "statement": text},
+                    "required": ["key", "revision", "statement"],
+                    "additionalProperties": False,
+                },
+            ),
+        ]
+        registry = Registry([manifest("abigail", version="m2.1", capabilities=tools)])
+        approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
+        run_stdio_server(
+            registry,
+            handlers={"abigail.recall": self.recall, "abigail.propose": self.propose},
+            authorize=lambda name, fingerprint: (
+                not self.paused.exists() and approved.get(name) == fingerprint
+            ),
+            server_name="abigail-mind",
+        )
+
+    def launch(self, args):
+        command = self.command("mcp")
+        options = {
+            "command": command[0],
+            "args": command[1:],
+            "tool_timeout_sec": 5,
+        }
+        config = [
+            arg
+            for key, value in options.items()
+            for arg in ("-c", f"mcp_servers.abigail.{key}={json.dumps(value)}")
+        ]
+        executable = ["codex", *config, *args]
+        os.execvp(executable[0], executable)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mind", type=Path, required=True)
+    actions = parser.add_subparsers(dest="action", required=True)
+    init = actions.add_parser("init")
+    init.add_argument("--tirzah-root", type=Path, required=True)
+    init.add_argument("--keturah-root", type=Path, required=True)
+    capture = actions.add_parser("capture")
+    capture.add_argument("key")
+    capture.add_argument("file", type=Path)
+    capture.add_argument("--replace", action="store_true")
+    for name in ("install", "uninstall"):
+        actions.add_parser(name).add_argument("project", type=Path)
+    actions.add_parser("recall").add_argument("query")
+    inspect = actions.add_parser("inspect")
+    inspect.add_argument("key")
+    inspect.add_argument("revision", type=int)
+    for name in ("preview", "doctor", "status", "pending", "pause", "resume", "mcp", "hook"):
+        actions.add_parser(name)
+    actions.add_parser("launch").add_argument("codex_args", nargs=argparse.REMAINDER)
+    args = parser.parse_args(argv)
+    mind = LocalMind(args.mind)
+    action = args.action
+    if action == "hook":
+        try:
+            mind.event(json.loads(sys.stdin.buffer.read(65537)))
+        except Exception:
+            print("Abigail did not record this lifecycle event.", file=sys.stderr)
+        print('{"continue":true}')
+        return
+    if action == "init":
+        mind.initialise(args.tirzah_root, args.keturah_root)
+    elif action in ("install", "uninstall"):
+        mind.install(args.project, action == "uninstall")
+    elif action == "preview":
+        print(json.dumps({"hooks": mind.entries(), "mcp": mind.command("mcp")}))
+    elif action in ("pause", "resume"):
+        if action == "pause":
+            mind.paused.touch(mode=0o600)
+        else:
+            mind.paused.unlink(missing_ok=True)
+    elif action == "mcp":
+        mind.mcp()
+    elif action == "launch":
+        mind.launch(args.codex_args[1:] if args.codex_args[:1] == ["--"] else args.codex_args)
+    elif action == "capture":
+        print(json.dumps(mind.capture(args.key, args.file.read_text(), args.replace)))
+    elif action == "recall":
+        print(json.dumps(mind.recall(args.query)))
+    else:
+        tz, engine = mind.open()
+        if action == "inspect":
+            data = engine.read(READER, tz.Ref("source", args.key, args.revision))
+        elif action == "pending":
+            data = [
+                engine.read(READER, ref) for ref in engine.list_latest(READER, PROPOSALS, "work", limit=16)
+            ]
+        else:
+            data = {
+                "mind": str(mind.home),
+                "paused": mind.paused.exists(),
+                "tirzah": TIRZAH,
+                "keturah": KETURAH,
+                "events": [
+                    engine.read(ADMIN, r)["payload"]
+                    for r in engine.list_latest(ADMIN, EVENTS, "work", limit=16)
+                ],
+            }
+            if action == "doctor":
+                supplier(json.loads(mind.profile.read_text())["keturah"], KETURAH)
+                data["codex"] = subprocess.check_output(["codex", "--version"], text=True, timeout=5).strip()
+        print(json.dumps(data))
+
+
+if __name__ == "__main__":
+    main()

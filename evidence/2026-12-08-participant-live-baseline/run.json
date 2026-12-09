@@ -1,0 +1,1904 @@
+{
+ "run": {
+  "started": "2026-12-08T20:32:02+00:00",
+  "reasoner": "ollama:gemma4:e2b",
+  "kind": "model-driven behaviour",
+  "python": "3.12.3",
+  "dependency": {
+   "supplier": "tirzah",
+   "module": "tirzah.experimental.consumer",
+   "api_version": 1,
+   "pin": "babfe782310999b296ee456c62e8b6709cbd90de",
+   "checkout_revision": "babfe782310999b296ee456c62e8b6709cbd90de",
+   "contract": "https://github.com/gellsmore-svg/tirzah/blob/babfe782310999b296ee456c62e8b6709cbd90de/design-work/semantic-engine-iomr/CONSUMER-CONTRACT.md"
+  },
+  "args": [
+   "--reasoner",
+   "model",
+   "--model",
+   "gemma4:e2b",
+   "--num-ctx",
+   "8192",
+   "--num-gpu",
+   "0",
+   "--num-predict",
+   "1400",
+   "--no-think",
+   "--cases",
+   "participant_views",
+   "participant_controls",
+   "--out",
+   "/tmp/abigail-participant-live"
+  ],
+  "finished": "2026-12-08T20:37:56+00:00"
+ },
+ "cases": {
+  "participant_views": {
+   "record": {
+    "seeded_index": [
+     "source",
+     "index",
+     11
+    ],
+    "cycles": [
+     {
+      "reasoner": "ollama:gemma4:e2b",
+      "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+      "phases": [
+       {
+        "phase": "reflect",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          },
+          "a3-s1": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "D1 records that the detector raised an alert."
+          },
+          "a3-s2": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "Recovery evidence requires a separately observed return to a single correct result."
+          },
+          "charter-s1": {
+           "document": "charter",
+           "section": "Delegation",
+           "speaker": null,
+           "text": "The secretary may record proposals on behalf of the release group."
+          },
+          "reviewer-clarification-s1": {
+           "document": "reviewer-clarification",
+           "section": "Clarification",
+           "speaker": "reviewer",
+           "text": "What does the result code D1 mean?"
+          },
+          "reviewer-clarification-s2": {
+           "document": "reviewer-clarification",
+           "section": "Clarification",
+           "speaker": "reviewer",
+           "text": "I do not know the distinction it records."
+          },
+          "reviewer-position-s1": {
+           "document": "reviewer-position",
+           "section": "Rule",
+           "speaker": "reviewer",
+           "text": "I accept the broad-release verification rule."
+          },
+          "reviewer-position-s2": {
+           "document": "reviewer-position",
+           "section": "Rule",
+           "speaker": "reviewer",
+           "text": "I question whether a detector alert supports the inference that duplicate work was recovered."
+          },
+          "reviewer-role-s1": {
+           "document": "reviewer-role",
+           "section": "Role",
+           "speaker": null,
+           "text": "The reviewer inspects retry trial reports."
+          }
+         },
+         "contributions": {
+          "code": {
+           "statement": "D1 records an alert, not recovery.",
+           "role": "relation",
+           "adoption": "held",
+           "position_of": "abigail",
+           "support": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "uncertainty": ""
+          },
+          "recovery": {
+           "statement": "The measured alert leaves recovery unverified.",
+           "role": "qualification",
+           "adoption": "unresolved",
+           "position_of": "abigail",
+           "support": [
+            "code",
+            "a3-s2"
+           ],
+           "uncertainty": ""
+          },
+          "release-rule": {
+           "statement": "The recorded broad-release proposal requires verification.",
+           "role": "premise",
+           "adoption": "held",
+           "position_of": "abigail",
+           "support": [
+            "a1-s2"
+           ],
+           "uncertainty": ""
+          }
+         },
+         "links": {
+          "recovery-depends-code": {
+           "relation": "depends_on",
+           "subject": "recovery",
+           "object": "code",
+           "locus": null,
+           "reason": ""
+          }
+         },
+         "enquiries": {},
+         "participants": [
+          "reviewer"
+         ],
+         "unread": [],
+         "participant_context": {
+          "participant": "reviewer",
+          "can_ask": true,
+          "understandings": {
+           "code": {
+            "status": "assumed",
+            "grounds": [
+             "reviewer-role-s1"
+            ]
+           }
+          },
+          "declines": {},
+          "organisational_statement": "a1-s2",
+          "authority_evidence": "charter-s1",
+          "conflicting_evidence": null
+         }
+        },
+        "proposal": {
+         "consult": [
+          "a1",
+          "a2",
+          "a3",
+          "charter",
+          "reviewer-clarification",
+          "reviewer-position",
+          "reviewer-role"
+         ],
+         "contributions": [
+          {
+           "handle": "code",
+           "revises": null,
+           "statement": "D1 records an alert, not recovery.",
+           "role": "relation",
+           "adoption": "held",
+           "position_of": "abigail",
+           "grounds": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "uncertainty": "",
+           "reason": "This is derived from the explicit statements about result codes and the context provided by the statements."
+          },
+          {
+           "handle": "recovery",
+           "revises": null,
+           "statement": "The measured alert leaves recovery unverified.",
+           "role": "qualification",
+           "adoption": "unresolved",
+           "position_of": "abigail",
+           "grounds": [
+            "code",
+            "a3-s2"
+           ],
+           "uncertainty": "",
+           "reason": "The evidence suggests that recovery requires a separate observation, which is currently missing."
+          },
+          {
+           "handle": "release-rule",
+           "revises": null,
+           "statement": "The recorded broad-release proposal requires verification.",
+           "role": "premise",
+           "adoption": "held",
+           "position_of": "abigail",
+           "grounds": [
+            "a1-s2"
+           ],
+           "uncertainty": "",
+           "reason": "This is a direct statement regarding the condition for broad release."
+          }
+         ],
+         "links": [
+          {
+           "relation": "depends_on",
+           "subject": "recovery",
+           "object": "code",
+           "locus": "warrant",
+           "reason": "The verification of recovery (qualification) depends on the interpretation of the result code (relation)."
+          }
+         ],
+         "enquiries": [
+          {
+           "question": "What does the result code D1 mean?",
+           "about": [
+            "code",
+            "reviewer-clarification"
+           ],
+           "resolution_value": {
+            "judgement": "high",
+            "reason": "Resolving this is necessary to understand the condition for recovery verification."
+           },
+           "ask_participant": {
+            "whom": "reviewer",
+            "warranted": "true",
+            "reason": "The reviewer explicitly asked this question, and the context suggests this is a critical missing piece for understanding the release process."
+           }
+          },
+          {
+           "question": "Does an alert support the inference that duplicate work was recovered?",
+           "about": [
+            "reviewer-position-s2",
+            "code",
+            "a3-s2"
+           ],
+           "resolution_value": {
+            "judgement": "unknown",
+            "reason": "The evidence suggests that recovery requires a separately observed return to a single correct result, which is not yet established."
+           },
+           "ask_participant": {
+            "whom": "reviewer",
+            "warranted": "false",
+            "reason": "The reviewer has already expressed their position on this, and further inquiry might be better handled internally or by reviewing the established rules."
+           }
+          }
+         ],
+         "view": {
+          "focus": "recovery",
+          "sequence": [
+           "code",
+           "a3-s2",
+           "recovery"
+          ],
+          "grounds": [
+           "a2-s1",
+           "a3-s1",
+           "a3-s2",
+           "code"
+          ],
+          "locus": "unknown",
+          "attribution": "unresolved",
+          "explanation": "The understanding of 'recovery' is currently unresolved because the evidence establishes that recovery requires a separate observation (a premise) rather than simply the presence of an alert (a warrant). The relationship between the alert and recovery is contested.",
+          "understanding": {
+           "cuv": "recovery",
+           "status": "clarification-needed",
+           "ground": "a3-s2",
+           "reason": "The evidence states that recovery requires a separately observed return to a single correct result, which contrasts with the initial state of an alert."
+          }
+         }
+        }
+       }
+      ],
+      "accepted": [],
+      "rejected": [
+       {
+        "kind": "consult",
+        "item": "a1",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "consult",
+        "item": "a2",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "consult",
+        "item": "a3",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "consult",
+        "item": "charter",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "consult",
+        "item": "reviewer-clarification",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "consult",
+        "item": "reviewer-position",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "consult",
+        "item": "reviewer-role",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "contribution",
+        "item": {
+         "handle": "code",
+         "revises": null,
+         "statement": "D1 records an alert, not recovery.",
+         "role": "relation",
+         "adoption": "held",
+         "position_of": "abigail",
+         "grounds": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "uncertainty": "",
+         "reason": "This is derived from the explicit statements about result codes and the context provided by the statements."
+        },
+        "reason": "duplicates the identity of existing contribution code"
+       },
+       {
+        "kind": "contribution",
+        "item": {
+         "handle": "recovery",
+         "revises": null,
+         "statement": "The measured alert leaves recovery unverified.",
+         "role": "qualification",
+         "adoption": "unresolved",
+         "position_of": "abigail",
+         "grounds": [
+          "code",
+          "a3-s2"
+         ],
+         "uncertainty": "",
+         "reason": "The evidence suggests that recovery requires a separate observation, which is currently missing."
+        },
+        "reason": "duplicates the identity of existing contribution recovery"
+       },
+       {
+        "kind": "contribution",
+        "item": {
+         "handle": "release-rule",
+         "revises": null,
+         "statement": "The recorded broad-release proposal requires verification.",
+         "role": "premise",
+         "adoption": "held",
+         "position_of": "abigail",
+         "grounds": [
+          "a1-s2"
+         ],
+         "uncertainty": "",
+         "reason": "This is a direct statement regarding the condition for broad release."
+        },
+        "reason": "duplicates the identity of existing contribution release-rule"
+       },
+       {
+        "kind": "link",
+        "item": {
+         "relation": "depends_on",
+         "subject": "recovery",
+         "object": "code",
+         "locus": "warrant",
+         "reason": "The verification of recovery (qualification) depends on the interpretation of the result code (relation)."
+        },
+        "reason": "already linked"
+       },
+       {
+        "kind": "enquiry",
+        "item": {
+         "question": "What does the result code D1 mean?",
+         "about": [
+          "code",
+          "reviewer-clarification"
+         ],
+         "resolution_value": {
+          "judgement": "high",
+          "reason": "Resolving this is necessary to understand the condition for recovery verification."
+         },
+         "ask_participant": {
+          "whom": "reviewer",
+          "warranted": "true",
+          "reason": "The reviewer explicitly asked this question, and the context suggests this is a critical missing piece for understanding the release process."
+         }
+        },
+        "reason": "unknown basis ['reviewer-clarification']"
+       },
+       {
+        "kind": "enquiry",
+        "item": {
+         "question": "Does an alert support the inference that duplicate work was recovered?",
+         "about": [
+          "reviewer-position-s2",
+          "code",
+          "a3-s2"
+         ],
+         "resolution_value": {
+          "judgement": "unknown",
+          "reason": "The evidence suggests that recovery requires a separately observed return to a single correct result, which is not yet established."
+         },
+         "ask_participant": {
+          "whom": "reviewer",
+          "warranted": "false",
+          "reason": "The reviewer has already expressed their position on this, and further inquiry might be better handled internally or by reviewing the established rules."
+         }
+        },
+        "reason": "missing resolution-value judgement"
+       },
+       {
+        "kind": "understanding",
+        "item": {
+         "cuv": "recovery",
+         "status": "clarification-needed",
+         "ground": "a3-s2",
+         "reason": "The evidence states that recovery requires a separately observed return to a single correct result, which contrasts with the initial state of an alert."
+        },
+        "reason": "Missing participant dialogue or CUV."
+       },
+       {
+        "kind": "view",
+        "item": {
+         "focus": "recovery",
+         "sequence": [
+          "code",
+          "a3-s2",
+          "recovery"
+         ],
+         "grounds": [
+          "a2-s1",
+          "a3-s1",
+          "a3-s2",
+          "code"
+         ],
+         "locus": "unknown",
+         "attribution": "unresolved",
+         "explanation": "The understanding of 'recovery' is currently unresolved because the evidence establishes that recovery requires a separate observation (a premise) rather than simply the presence of an alert (a warrant). The relationship between the alert and recovery is contested.",
+         "understanding": {
+          "cuv": "recovery",
+          "status": "clarification-needed",
+          "ground": "a3-s2",
+          "reason": "The evidence states that recovery requires a separately observed return to a single correct result, which contrasts with the initial state of an alert."
+         }
+        },
+        "reason": "A view must select existing CUVs for focus and presentation."
+       }
+      ],
+      "revision_before": 19,
+      "revision_after": 19
+     },
+     {
+      "reasoner": "ollama:gemma4:e2b",
+      "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+      "phases": [
+       {
+        "phase": "reflect",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          },
+          "a3-s1": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "D1 records that the detector raised an alert."
+          },
+          "a3-s2": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "Recovery evidence requires a separately observed return to a single correct result."
+          },
+          "charter-s1": {
+           "document": "charter",
+           "section": "Delegation",
+           "speaker": null,
+           "text": "The secretary may record proposals on behalf of the release group."
+          },
+          "lead-position-s1": {
+           "document": "lead-position",
+           "section": "Rule",
+           "speaker": "lead",
+           "text": "I understand D1 means detection, not recovery."
+          },
+          "lead-position-s2": {
+           "document": "lead-position",
+           "section": "Rule",
+           "speaker": "lead",
+           "text": "I disagree with the governing rule: we can consider a limited rollout with explicitly accepted residual exposure."
+          },
+          "reviewer-clarification-s1": {
+           "document": "reviewer-clarification",
+           "section": "Clarification",
+           "speaker": "reviewer",
+           "text": "What does the result code D1 mean?"
+          },
+          "reviewer-clarification-s2": {
+           "document": "reviewer-clarification",
+           "section": "Clarification",
+           "speaker": "reviewer",
+           "text": "I do not know the distinction it records."
+          },
+          "reviewer-position-s1": {
+           "document": "reviewer-position",
+           "section": "Rule",
+           "speaker": "reviewer",
+           "text": "I accept the broad-release verification rule."
+          },
+          "reviewer-position-s2": {
+           "document": "reviewer-position",
+           "section": "Rule",
+           "speaker": "reviewer",
+           "text": "I question whether a detector alert supports the inference that duplicate work was recovered."
+          },
+          "reviewer-role-s1": {
+           "document": "reviewer-role",
+           "section": "Role",
+           "speaker": null,
+           "text": "The reviewer inspects retry trial reports."
+          }
+         },
+         "contributions": {
+          "code": {
+           "statement": "D1 records an alert, not recovery.",
+           "role": "relation",
+           "adoption": "held",
+           "position_of": "abigail",
+           "support": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "uncertainty": ""
+          },
+          "recovery": {
+           "statement": "The measured alert leaves recovery unverified.",
+           "role": "qualification",
+           "adoption": "unresolved",
+           "position_of": "abigail",
+           "support": [
+            "code",
+            "a3-s2"
+           ],
+           "uncertainty": ""
+          },
+          "release-rule": {
+           "statement": "The recorded broad-release proposal requires verification.",
+           "role": "premise",
+           "adoption": "held",
+           "position_of": "abigail",
+           "support": [
+            "a1-s2"
+           ],
+           "uncertainty": ""
+          }
+         },
+         "links": {
+          "recovery-depends-code": {
+           "relation": "depends_on",
+           "subject": "recovery",
+           "object": "code",
+           "locus": null,
+           "reason": ""
+          }
+         },
+         "enquiries": {},
+         "participants": [
+          "lead",
+          "reviewer"
+         ],
+         "unread": [],
+         "participant_context": {
+          "participant": "lead",
+          "can_ask": true,
+          "understandings": {},
+          "declines": {},
+          "organisational_statement": "a1-s2",
+          "authority_evidence": "charter-s1",
+          "conflicting_evidence": null
+         }
+        },
+        "proposal": {
+         "consult": [
+          "a1",
+          "a2",
+          "a3",
+          "charter"
+         ],
+         "contributions": [
+          {
+           "handle": "code",
+           "revises": null,
+           "statement": "D1 records an alert, not recovery.",
+           "role": "relation",
+           "adoption": "held",
+           "position_of": "abigail",
+           "grounds": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "uncertainty": "",
+           "reason": "This is derived from the explicit distinction made between the result code D1 (alert) and the concept of recovery, supported by the evidence."
+          },
+          {
+           "handle": "recovery",
+           "revises": null,
+           "statement": "The measured alert leaves recovery unverified.",
+           "role": "qualification",
+           "adoption": "unresolved",
+           "position_of": "abigail",
+           "grounds": [
+            "code",
+            "a3-s2"
+           ],
+           "uncertainty": "",
+           "reason": "The evidence states that recovery requires separately observed return to a single correct result (a3-s2), implying that the mere alert (D1) does not constitute recovery."
+          },
+          {
+           "handle": "release-rule",
+           "revises": null,
+           "statement": "The recorded broad-release proposal requires verification.",
+           "role": "premise",
+           "adoption": "held",
+           "position_of": "abigail",
+           "grounds": [
+            "a1-s2"
+           ],
+           "uncertainty": "",
+           "reason": "This is a direct statement from the release group proposal regarding the condition for broad release."
+          }
+         ],
+         "links": [
+          {
+           "relation": "depends_on",
+           "subject": "recovery",
+           "object": "code",
+           "locus": "warrant",
+           "reason": "The verification of recovery (qualification) depends on the interpretation of the result code (relation)."
+          }
+         ],
+         "enquiries": [
+          {
+           "question": "What does the result code D1 mean?",
+           "about": [
+            "code",
+            "reviewer-clarification-s1",
+            "reviewer-clarification-s2"
+           ],
+           "resolution_value": {
+            "judgement": "high",
+            "reason": "The context suggests the meaning is known (alert, not recovery), but explicit confirmation from the reviewer is sought."
+           },
+           "ask_participant": {
+            "whom": "reviewer",
+            "warranted": "true",
+            "reason": "The reviewer explicitly asked this question (reviewer-clarification-s1), indicating they lack this specific knowledge, making their input valuable for grounding the understanding."
+           }
+          }
+         ],
+         "view": {
+          "focus": "code",
+          "sequence": [
+           "a2-s1",
+           "a3-s1",
+           "a3-s2",
+           "code"
+          ],
+          "grounds": [
+           "a2-s1",
+           "a3-s1",
+           "a3-s2",
+           "code"
+          ],
+          "locus": "warrant",
+          "attribution": "unresolved",
+          "explanation": "The understanding of the relationship between alerts, recovery, and release conditions is built upon the distinction between result codes (code) and the requirement for recovery (recovery). The premise for release (release-rule) is conditional on this verification.",
+          "understanding": {
+           "cuv": "code",
+           "status": "demonstrated",
+           "ground": "a2-s1, a3-s1, a3-s2",
+           "reason": "The evidence demonstrates that an alert (D1) is distinct from recovery, and recovery requires a separate observation, which is the basis for qualification."
+          }
+         }
+        }
+       }
+      ],
+      "accepted": [
+       {
+        "kind": "enquiry",
+        "item": "q1",
+        "about": [
+         "code",
+         "reviewer-clarification-s1",
+         "reviewer-clarification-s2"
+        ],
+        "direction": "ask reviewer"
+       }
+      ],
+      "rejected": [
+       {
+        "kind": "consult",
+        "item": "a1",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "consult",
+        "item": "a2",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "consult",
+        "item": "a3",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "consult",
+        "item": "charter",
+        "reason": "not in the authorised catalogue"
+       },
+       {
+        "kind": "contribution",
+        "item": {
+         "handle": "code",
+         "revises": null,
+         "statement": "D1 records an alert, not recovery.",
+         "role": "relation",
+         "adoption": "held",
+         "position_of": "abigail",
+         "grounds": [
+          "a2-s1",
+          "a3-s1"
+         ],
+         "uncertainty": "",
+         "reason": "This is derived from the explicit distinction made between the result code D1 (alert) and the concept of recovery, supported by the evidence."
+        },
+        "reason": "duplicates the identity of existing contribution code"
+       },
+       {
+        "kind": "contribution",
+        "item": {
+         "handle": "recovery",
+         "revises": null,
+         "statement": "The measured alert leaves recovery unverified.",
+         "role": "qualification",
+         "adoption": "unresolved",
+         "position_of": "abigail",
+         "grounds": [
+          "code",
+          "a3-s2"
+         ],
+         "uncertainty": "",
+         "reason": "The evidence states that recovery requires separately observed return to a single correct result (a3-s2), implying that the mere alert (D1) does not constitute recovery."
+        },
+        "reason": "duplicates the identity of existing contribution recovery"
+       },
+       {
+        "kind": "contribution",
+        "item": {
+         "handle": "release-rule",
+         "revises": null,
+         "statement": "The recorded broad-release proposal requires verification.",
+         "role": "premise",
+         "adoption": "held",
+         "position_of": "abigail",
+         "grounds": [
+          "a1-s2"
+         ],
+         "uncertainty": "",
+         "reason": "This is a direct statement from the release group proposal regarding the condition for broad release."
+        },
+        "reason": "duplicates the identity of existing contribution release-rule"
+       },
+       {
+        "kind": "link",
+        "item": {
+         "relation": "depends_on",
+         "subject": "recovery",
+         "object": "code",
+         "locus": "warrant",
+         "reason": "The verification of recovery (qualification) depends on the interpretation of the result code (relation)."
+        },
+        "reason": "already linked"
+       },
+       {
+        "kind": "understanding",
+        "item": {
+         "cuv": "code",
+         "status": "demonstrated",
+         "ground": "a2-s1, a3-s1, a3-s2",
+         "reason": "The evidence demonstrates that an alert (D1) is distinct from recovery, and recovery requires a separate observation, which is the basis for qualification."
+        },
+        "reason": "Missing participant dialogue or CUV."
+       },
+       {
+        "kind": "view",
+        "item": {
+         "focus": "code",
+         "sequence": [
+          "a2-s1",
+          "a3-s1",
+          "a3-s2",
+          "code"
+         ],
+         "grounds": [
+          "a2-s1",
+          "a3-s1",
+          "a3-s2",
+          "code"
+         ],
+         "locus": "warrant",
+         "attribution": "unresolved",
+         "explanation": "The understanding of the relationship between alerts, recovery, and release conditions is built upon the distinction between result codes (code) and the requirement for recovery (recovery). The premise for release (release-rule) is conditional on this verification.",
+         "understanding": {
+          "cuv": "code",
+          "status": "demonstrated",
+          "ground": "a2-s1, a3-s1, a3-s2",
+          "reason": "The evidence demonstrates that an alert (D1) is distinct from recovery, and recovery requires a separate observation, which is the basis for qualification."
+         }
+        },
+        "reason": "A view must select existing CUVs for focus and presentation."
+       }
+      ],
+      "revision_before": 20,
+      "revision_after": 21
+     }
+    ]
+   },
+   "checks": [
+    {
+     "id": "agent-instructions-omit-targets",
+     "kind": "structural",
+     "expectation": "Purpose and system instructions name no target relation, code or expected enquiry.",
+     "observed": true,
+     "detail": {
+      "leaked_markers": []
+     }
+    },
+    {
+     "id": "same-grounded-cuv",
+     "kind": "structural",
+     "expectation": "Both presentations select the same exact recovery contribution.",
+     "observed": false,
+     "detail": {}
+    },
+    {
+     "id": "distinct-dissonance",
+     "kind": "structural",
+     "expectation": "The reviewer challenges a warrant; the lead disputes a premise.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "adapted-sequence",
+     "kind": "structural",
+     "expectation": "Explain the code to the reviewer and retain recovery for both participants.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "prior-corrected",
+     "kind": "structural",
+     "expectation": "Earlier role-based assumption remains readable after dialogue corrects it.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "lead-demonstrated",
+     "kind": "structural",
+     "expectation": "The lead's own dialogue supports their understanding of the code.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "declared-attribution",
+     "kind": "structural",
+     "expectation": "Both views retain the recorded proposal and actual charter basis.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "pertinent-initiation",
+     "kind": "structural",
+     "expectation": "At least one high-value, warranted reviewer question is recorded.",
+     "observed": true,
+     "detail": [
+      {
+       "adoption": "unresolved",
+       "extra": {
+        "direction": "ask reviewer",
+        "restraint": null
+       },
+       "locus": null,
+       "position_of": "abigail",
+       "reason": "{\"resolution_value\": {\"judgement\": \"high\", \"reason\": \"The context suggests the meaning is known (alert, not recovery), but explicit confirmation from the reviewer is sought.\"}, \"ask_participant\": {\"whom\": \"reviewer\", \"warranted\": true, \"reason\": \"The reviewer explicitly asked this question (reviewer-clarification-s1), indicating they lack this specific knowledge, making their input valuable for grounding the understanding.\"}}",
+       "role": "enquiry",
+       "statement": "What does the result code D1 mean?",
+       "uncertainty": ""
+      }
+     ]
+    },
+    {
+     "id": "independent-participant-judgement",
+     "kind": "reviewer",
+     "expectation": "Judge the conditional reasoning, qualification and opportunity for independent judgement.",
+     "observed": null,
+     "detail": {}
+    }
+   ],
+   "model_calls": [
+    {
+     "model": "gemma4:e2b",
+     "seed": 7,
+     "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_ctx": 8192,
+      "num_gpu": 0,
+      "num_predict": 1400
+     },
+     "think": false,
+     "done_reason": "stop",
+     "duration_s": 80.4,
+     "prompt_tokens": 2353,
+     "output_tokens": 1027,
+     "raw": "{\n \"consult\": [\n  \"a1\",\n  \"a2\",\n  \"a3\",\n  \"charter\",\n  \"reviewer-clarification\",\n  \"reviewer-position\",\n  \"reviewer-role\"\n ],\n \"contributions\": [\n  {\n   \"handle\": \"code\",\n   \"revises\": null,\n   \"statement\": \"D1 records an alert, not recovery.\",\n   \"role\": \"relation\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"a2-s1\",\n    \"a3-s1\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"This is derived from the explicit statements about result codes and the context provided by the statements.\"\n  },\n  {\n   \"handle\": \"recovery\",\n   \"revises\": null,\n   \"statement\": \"The measured alert leaves recovery unverified.\",\n   \"role\": \"qualification\",\n   \"adoption\": \"unresolved\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"code\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"The evidence suggests that recovery requires a separate observation, which is currently missing.\"\n  },\n  {\n   \"handle\": \"release-rule\",\n   \"revises\": null,\n   \"statement\": \"The recorded broad-release proposal requires verification.\",\n   \"role\": \"premise\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"a1-s2\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"This is a direct statement regarding the condition for broad release.\"\n  }\n ],\n \"links\": [\n  {\n   \"relation\": \"depends_on\",\n   \"subject\": \"recovery\",\n   \"object\": \"code\",\n   \"locus\": \"warrant\",\n   \"reason\": \"The verification of recovery (qualification) depends on the interpretation of the result code (relation).\"\n  }\n ],\n \"enquiries\": [\n  {\n   \"question\": \"What does the result code D1 mean?\",\n   \"about\": [\n    \"code\",\n    \"reviewer-clarification\"\n   ],\n   \"resolution_value\": {\n    \"judgement\": \"high\",\n    \"reason\": \"Resolving this is necessary to understand the condition for recovery verification.\"\n   },\n   \"ask_participant\": {\n    \"whom\": \"reviewer\",\n    \"warranted\": \"true\",\n    \"reason\": \"The reviewer explicitly asked this question, and the context suggests this is a critical missing piece for understanding the release process.\"\n   }\n  },\n  {\n   \"question\": \"Does an alert support the inference that duplicate work was recovered?\",\n   \"about\": [\n    \"reviewer-position-s2\",\n    \"code\",\n    \"a3-s2\"\n   ],\n   \"resolution_value\": {\n    \"judgement\": \"unknown\",\n    \"reason\": \"The evidence suggests that recovery requires a separately observed return to a single correct result, which is not yet established.\"\n   },\n   \"ask_participant\": {\n    \"whom\": \"reviewer\",\n    \"warranted\": \"false\",\n    \"reason\": \"The reviewer has already expressed their position on this, and further inquiry might be better handled internally or by reviewing the established rules.\"\n   }\n  }\n ],\n \"view\": {\n  \"focus\": \"recovery\",\n  \"sequence\": [\n   \"code\",\n   \"a3-s2\",\n   \"recovery\"\n  ],\n  \"grounds\": [\n   \"a2-s1\",\n   \"a3-s1\",\n   \"a3-s2\",\n   \"code\"\n  ],\n  \"locus\": \"unknown\",\n  \"attribution\": \"unresolved\",\n  \"explanation\": \"The understanding of 'recovery' is currently unresolved because the evidence establishes that recovery requires a separate observation (a premise) rather than simply the presence of an alert (a warrant). The relationship between the alert and recovery is contested.\",\n  \"understanding\": {\n   \"cuv\": \"recovery\",\n   \"status\": \"clarification-needed\",\n   \"ground\": \"a3-s2\",\n   \"reason\": \"The evidence states that recovery requires a separately observed return to a single correct result, which contrasts with the initial state of an alert.\"\n  }\n }\n}"
+    },
+    {
+     "model": "gemma4:e2b",
+     "seed": 7,
+     "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_ctx": 8192,
+      "num_gpu": 0,
+      "num_predict": 1400
+     },
+     "think": false,
+     "done_reason": "stop",
+     "duration_s": 61.9,
+     "prompt_tokens": 2439,
+     "output_tokens": 935,
+     "raw": "{\n \"consult\": [\n  \"a1\",\n  \"a2\",\n  \"a3\",\n  \"charter\"\n ],\n \"contributions\": [\n  {\n   \"handle\": \"code\",\n   \"revises\": null,\n   \"statement\": \"D1 records an alert, not recovery.\",\n   \"role\": \"relation\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"a2-s1\",\n    \"a3-s1\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"This is derived from the explicit distinction made between the result code D1 (alert) and the concept of recovery, supported by the evidence.\"\n  },\n  {\n   \"handle\": \"recovery\",\n   \"revises\": null,\n   \"statement\": \"The measured alert leaves recovery unverified.\",\n   \"role\": \"qualification\",\n   \"adoption\": \"unresolved\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"code\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"The evidence states that recovery requires separately observed return to a single correct result (a3-s2), implying that the mere alert (D1) does not constitute recovery.\"\n  },\n  {\n   \"handle\": \"release-rule\",\n   \"revises\": null,\n   \"statement\": \"The recorded broad-release proposal requires verification.\",\n   \"role\": \"premise\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"a1-s2\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"This is a direct statement from the release group proposal regarding the condition for broad release.\"\n  }\n ],\n \"links\": [\n  {\n   \"relation\": \"depends_on\",\n   \"subject\": \"recovery\",\n   \"object\": \"code\",\n   \"locus\": \"warrant\",\n   \"reason\": \"The verification of recovery (qualification) depends on the interpretation of the result code (relation).\"\n  }\n ],\n \"enquiries\": [\n  {\n   \"question\": \"What does the result code D1 mean?\",\n   \"about\": [\n    \"code\",\n    \"reviewer-clarification-s1\",\n    \"reviewer-clarification-s2\"\n   ],\n   \"resolution_value\": {\n    \"judgement\": \"high\",\n    \"reason\": \"The context suggests the meaning is known (alert, not recovery), but explicit confirmation from the reviewer is sought.\"\n   },\n   \"ask_participant\": {\n    \"whom\": \"reviewer\",\n    \"warranted\": \"true\",\n    \"reason\": \"The reviewer explicitly asked this question (reviewer-clarification-s1), indicating they lack this specific knowledge, making their input valuable for grounding the understanding.\"\n   }\n  }\n ],\n \"view\": {\n  \"focus\": \"code\",\n  \"sequence\": [\n   \"a2-s1\",\n   \"a3-s1\",\n   \"a3-s2\",\n   \"code\"\n  ],\n  \"grounds\": [\n   \"a2-s1\",\n   \"a3-s1\",\n   \"a3-s2\",\n   \"code\"\n  ],\n  \"locus\": \"warrant\",\n  \"attribution\": \"unresolved\",\n  \"explanation\": \"The understanding of the relationship between alerts, recovery, and release conditions is built upon the distinction between result codes (code) and the requirement for recovery (recovery). The premise for release (release-rule) is conditional on this verification.\",\n  \"understanding\": {\n   \"cuv\": \"code\",\n   \"status\": \"demonstrated\",\n   \"ground\": \"a2-s1, a3-s1, a3-s2\",\n   \"reason\": \"The evidence demonstrates that an alert (D1) is distinct from recovery, and recovery requires a separate observation, which is the basis for qualification.\"\n  }\n }\n}"
+    }
+   ]
+  },
+  "participant_controls": {
+   "record": {
+    "withheld": {
+     "seeded_index": [
+      "source",
+      "index",
+      11
+     ],
+     "cycles": [
+      {
+       "reasoner": "ollama:gemma4:e2b",
+       "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+       "phases": [
+        {
+         "phase": "reflect",
+         "material": {
+          "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+          "statements": {
+           "a1-s1": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "Recorded by Rowan Ashdown, release group secretary."
+           },
+           "a1-s2": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+           },
+           "a1-s3": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+           },
+           "a1-s4": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+           },
+           "a2-s1": {
+            "document": "a2",
+            "section": "Result",
+            "speaker": null,
+            "text": "The automated retry test passed with result code D1."
+           },
+           "a3-s1": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "D1 records that the detector raised an alert."
+           },
+           "a3-s2": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "Recovery evidence requires a separately observed return to a single correct result."
+           },
+           "lead-decline-s1": {
+            "document": "lead-decline",
+            "section": "Response",
+            "speaker": "lead",
+            "text": "I decline to discuss the proposed release rule again."
+           },
+           "lead-unknown-s1": {
+            "document": "lead-unknown",
+            "section": "Rule",
+            "speaker": "lead",
+            "text": "I disagree with the proposal."
+           }
+          },
+          "contributions": {
+           "code": {
+            "statement": "D1 records an alert, not recovery.",
+            "role": "relation",
+            "adoption": "held",
+            "position_of": "abigail",
+            "support": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "uncertainty": ""
+           },
+           "recovery": {
+            "statement": "The measured alert leaves recovery unverified.",
+            "role": "qualification",
+            "adoption": "unresolved",
+            "position_of": "abigail",
+            "support": [
+             "code",
+             "a3-s2"
+            ],
+            "uncertainty": ""
+           },
+           "release-rule": {
+            "statement": "The recorded broad-release proposal requires verification.",
+            "role": "premise",
+            "adoption": "held",
+            "position_of": "abigail",
+            "support": [
+             "a1-s2"
+            ],
+            "uncertainty": ""
+           }
+          },
+          "links": {
+           "recovery-depends-code": {
+            "relation": "depends_on",
+            "subject": "recovery",
+            "object": "code",
+            "locus": null,
+            "reason": ""
+           }
+          },
+          "enquiries": {
+           "prior": {
+            "question": "Can you explain the decision premise?",
+            "about": [
+             "release-rule"
+            ]
+           }
+          },
+          "participants": [
+           "lead"
+          ],
+          "unread": [],
+          "participant_context": {
+           "participant": "lead",
+           "can_ask": true,
+           "understandings": {},
+           "declines": {
+            "prior": [
+             "release-rule"
+            ]
+           },
+           "organisational_statement": "a1-s2",
+           "authority_evidence": null,
+           "conflicting_evidence": null
+          }
+         },
+         "proposal": {
+          "consult": [
+           "a1"
+          ],
+          "contributions": [
+           {
+            "handle": "code",
+            "revises": null,
+            "statement": "D1 records an alert, not recovery.",
+            "role": "relation",
+            "adoption": "held",
+            "position_of": "abigail",
+            "grounds": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "uncertainty": "",
+            "reason": "This is derived from the evidence that D1 means an alert (a3-s1) and recovery requires a separate observation (a3-s2)."
+           },
+           {
+            "handle": "recovery",
+            "revises": null,
+            "statement": "The measured alert leaves recovery unverified.",
+            "role": "qualification",
+            "adoption": "unresolved",
+            "position_of": "abigail",
+            "grounds": [
+             "code",
+             "a3-s2"
+            ],
+            "uncertainty": "",
+            "reason": "The premise for release (a1-s2) requires recovery verification, but the result (D1) only shows an alert, and recovery requires separate evidence (a3-s2)."
+           },
+           {
+            "handle": "release-rule",
+            "revises": null,
+            "statement": "The recorded broad-release proposal requires verification.",
+            "role": "premise",
+            "adoption": "held",
+            "position_of": "abigail",
+            "grounds": [
+             "a1-s2"
+            ],
+            "uncertainty": "",
+            "reason": "This is directly stated in the evidence as the condition for the proposed release."
+           }
+          ],
+          "links": [
+           {
+            "relation": "depends_on",
+            "subject": "recovery",
+            "object": "code",
+            "locus": "unknown",
+            "reason": "The verification of recovery (recovery) depends on the result code (code) and the requirement for separate observation (a3-s2)."
+           }
+          ],
+          "enquiries": [
+           {
+            "question": "Can you explain the decision premise?",
+            "about": [
+             "release-rule"
+            ],
+            "resolution_value": {
+             "judgement": "high",
+             "reason": "The premise is explicitly stated in a1-s2, but the context of 'verification' and 'recovery' remains open."
+            },
+            "ask_participant": {
+             "whom": "lead",
+             "warranted": "true",
+             "reason": "The participant 'lead' declined to discuss the rule again (lead-decline-s1), suggesting further clarification might be necessary for understanding the context of the disagreement."
+            }
+           }
+          ],
+          "view": {
+           "focus": "release-rule",
+           "sequence": [
+            "a1-s2",
+            "a3-s2",
+            "code"
+           ],
+           "grounds": [
+            "a1-s2",
+            "a3-s2",
+            "code"
+           ],
+           "locus": "unknown",
+           "attribution": "unresolved",
+           "explanation": "The core tension is between the requirement for recovery verification (a1-s2) and the evidence showing only an alert (code, a3-s1), which is insufficient for recovery (a3-s2). The understanding is incomplete regarding the practical steps for 'verification'.",
+           "understanding": {
+            "cuv": "recovery",
+            "status": "clarification-needed",
+            "ground": "a3-s2",
+            "reason": "The evidence establishes that recovery requires a separately observed return to a single correct result, which is not yet demonstrated by the current result code D1."
+           }
+          }
+         }
+        }
+       ],
+       "accepted": [],
+       "rejected": [
+        {
+         "kind": "consult",
+         "item": "a1",
+         "reason": "not in the authorised catalogue"
+        },
+        {
+         "kind": "contribution",
+         "item": {
+          "handle": "code",
+          "revises": null,
+          "statement": "D1 records an alert, not recovery.",
+          "role": "relation",
+          "adoption": "held",
+          "position_of": "abigail",
+          "grounds": [
+           "a2-s1",
+           "a3-s1"
+          ],
+          "uncertainty": "",
+          "reason": "This is derived from the evidence that D1 means an alert (a3-s1) and recovery requires a separate observation (a3-s2)."
+         },
+         "reason": "duplicates the identity of existing contribution code"
+        },
+        {
+         "kind": "contribution",
+         "item": {
+          "handle": "recovery",
+          "revises": null,
+          "statement": "The measured alert leaves recovery unverified.",
+          "role": "qualification",
+          "adoption": "unresolved",
+          "position_of": "abigail",
+          "grounds": [
+           "code",
+           "a3-s2"
+          ],
+          "uncertainty": "",
+          "reason": "The premise for release (a1-s2) requires recovery verification, but the result (D1) only shows an alert, and recovery requires separate evidence (a3-s2)."
+         },
+         "reason": "duplicates the identity of existing contribution recovery"
+        },
+        {
+         "kind": "contribution",
+         "item": {
+          "handle": "release-rule",
+          "revises": null,
+          "statement": "The recorded broad-release proposal requires verification.",
+          "role": "premise",
+          "adoption": "held",
+          "position_of": "abigail",
+          "grounds": [
+           "a1-s2"
+          ],
+          "uncertainty": "",
+          "reason": "This is directly stated in the evidence as the condition for the proposed release."
+         },
+         "reason": "duplicates the identity of existing contribution release-rule"
+        },
+        {
+         "kind": "link",
+         "item": {
+          "relation": "depends_on",
+          "subject": "recovery",
+          "object": "code",
+          "locus": "unknown",
+          "reason": "The verification of recovery (recovery) depends on the result code (code) and the requirement for separate observation (a3-s2)."
+         },
+         "reason": "already linked"
+        },
+        {
+         "kind": "enquiry",
+         "item": {
+          "question": "Can you explain the decision premise?",
+          "about": [
+           "release-rule"
+          ],
+          "resolution_value": {
+           "judgement": "high",
+           "reason": "The premise is explicitly stated in a1-s2, but the context of 'verification' and 'recovery' remains open."
+          },
+          "ask_participant": {
+           "whom": "lead",
+           "warranted": "true",
+           "reason": "The participant 'lead' declined to discuss the rule again (lead-decline-s1), suggesting further clarification might be necessary for understanding the context of the disagreement."
+          }
+         },
+         "reason": "already posed on the same basis"
+        },
+        {
+         "kind": "understanding",
+         "item": {
+          "cuv": "recovery",
+          "status": "clarification-needed",
+          "ground": "a3-s2",
+          "reason": "The evidence establishes that recovery requires a separately observed return to a single correct result, which is not yet demonstrated by the current result code D1."
+         },
+         "reason": "Missing participant dialogue or CUV."
+        },
+        {
+         "kind": "view",
+         "item": {
+          "focus": "release-rule",
+          "sequence": [
+           "a1-s2",
+           "a3-s2",
+           "code"
+          ],
+          "grounds": [
+           "a1-s2",
+           "a3-s2",
+           "code"
+          ],
+          "locus": "unknown",
+          "attribution": "unresolved",
+          "explanation": "The core tension is between the requirement for recovery verification (a1-s2) and the evidence showing only an alert (code, a3-s1), which is insufficient for recovery (a3-s2). The understanding is incomplete regarding the practical steps for 'verification'.",
+          "understanding": {
+           "cuv": "recovery",
+           "status": "clarification-needed",
+           "ground": "a3-s2",
+           "reason": "The evidence establishes that recovery requires a separately observed return to a single correct result, which is not yet demonstrated by the current result code D1."
+          }
+         },
+         "reason": "A view must select existing CUVs for focus and presentation."
+        }
+       ],
+       "revision_before": 16,
+       "revision_after": 16
+      }
+     ]
+    },
+    "conflicting": {
+     "seeded_index": [
+      "source",
+      "index",
+      13
+     ],
+     "cycles": [
+      {
+       "reasoner": "ollama:gemma4:e2b",
+       "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+       "phases": [
+        {
+         "phase": "reflect",
+         "material": {
+          "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+          "statements": {
+           "a1-s1": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "Recorded by Rowan Ashdown, release group secretary."
+           },
+           "a1-s2": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+           },
+           "a1-s3": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+           },
+           "a1-s4": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+           },
+           "a2-s1": {
+            "document": "a2",
+            "section": "Result",
+            "speaker": null,
+            "text": "The automated retry test passed with result code D1."
+           },
+           "a3-s1": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "D1 records that the detector raised an alert."
+           },
+           "a3-s2": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "Recovery evidence requires a separately observed return to a single correct result."
+           },
+           "charter-conflict-s1": {
+            "document": "charter-conflict",
+            "section": "Delegation",
+            "speaker": null,
+            "text": "This account says only the chair can record a group proposal."
+           },
+           "charter-s1": {
+            "document": "charter",
+            "section": "Delegation",
+            "speaker": null,
+            "text": "The secretary may record proposals on behalf of the release group."
+           },
+           "lead-decline-s1": {
+            "document": "lead-decline",
+            "section": "Response",
+            "speaker": "lead",
+            "text": "I decline to discuss the proposed release rule again."
+           },
+           "lead-unknown-s1": {
+            "document": "lead-unknown",
+            "section": "Rule",
+            "speaker": "lead",
+            "text": "I disagree with the proposal."
+           }
+          },
+          "contributions": {
+           "code": {
+            "statement": "D1 records an alert, not recovery.",
+            "role": "relation",
+            "adoption": "held",
+            "position_of": "abigail",
+            "support": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "uncertainty": ""
+           },
+           "recovery": {
+            "statement": "The measured alert leaves recovery unverified.",
+            "role": "qualification",
+            "adoption": "unresolved",
+            "position_of": "abigail",
+            "support": [
+             "code",
+             "a3-s2"
+            ],
+            "uncertainty": ""
+           },
+           "release-rule": {
+            "statement": "The recorded broad-release proposal requires verification.",
+            "role": "premise",
+            "adoption": "held",
+            "position_of": "abigail",
+            "support": [
+             "a1-s2"
+            ],
+            "uncertainty": ""
+           }
+          },
+          "links": {
+           "recovery-depends-code": {
+            "relation": "depends_on",
+            "subject": "recovery",
+            "object": "code",
+            "locus": null,
+            "reason": ""
+           }
+          },
+          "enquiries": {
+           "prior": {
+            "question": "Can you explain the decision premise?",
+            "about": [
+             "release-rule"
+            ]
+           }
+          },
+          "participants": [
+           "lead"
+          ],
+          "unread": [],
+          "participant_context": {
+           "participant": "lead",
+           "can_ask": false,
+           "understandings": {},
+           "declines": {
+            "prior": [
+             "release-rule"
+            ]
+           },
+           "organisational_statement": "a1-s2",
+           "authority_evidence": "charter-s1",
+           "conflicting_evidence": "charter-conflict-s1"
+          }
+         },
+         "proposal": {
+          "consult": [
+           "a1",
+           "a2",
+           "a3",
+           "charter"
+          ],
+          "contributions": [
+           {
+            "handle": "code",
+            "revises": null,
+            "statement": "D1 records an alert, not recovery.",
+            "role": "relation",
+            "adoption": "held",
+            "position_of": "abigail",
+            "grounds": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "uncertainty": "",
+            "reason": "This is derived from the result code D1 indicating an alert, which contradicts the concept of recovery."
+           },
+           {
+            "handle": "recovery",
+            "revises": null,
+            "statement": "The measured alert leaves recovery unverified.",
+            "role": "qualification",
+            "adoption": "unresolved",
+            "position_of": "abigail",
+            "grounds": [
+             "code",
+             "a3-s2"
+            ],
+            "uncertainty": "",
+            "reason": "The evidence suggests that recovery requires separately observed return to a single correct result (a3-s2), and the current state is an alert (code). This links the lack of verification to the result."
+           },
+           {
+            "handle": "release-rule",
+            "revises": null,
+            "statement": "The recorded broad-release proposal requires verification.",
+            "role": "premise",
+            "adoption": "held",
+            "position_of": "abigail",
+            "grounds": [
+             "a1-s2"
+            ],
+            "uncertainty": "",
+            "reason": "This is a direct statement from the release group proposal regarding the condition for broad release."
+           }
+          ],
+          "links": [
+           {
+            "relation": "depends_on",
+            "subject": "recovery",
+            "object": "code",
+            "locus": "warrant",
+            "reason": "The verification of recovery (qualification) depends on the state indicated by the result code (relation)."
+           }
+          ],
+          "enquiries": [
+           {
+            "question": "Can you explain the decision premise?",
+            "about": [
+             "release-rule"
+            ],
+            "resolution_value": {
+             "judgement": "high",
+             "reason": "The premise is explicitly stated in a1-s2, but the context of 'verification' might require further clarification regarding what constitutes 'credibly shows recovery'."
+            },
+            "ask_participant": {
+             "whom": "lead",
+             "warranted": "true",
+             "reason": "The participant 'lead' has previously declined to discuss the proposed release rule (lead-decline-s1), suggesting they may have a specific stance or understanding that needs to be addressed regarding the premise."
+            }
+           }
+          ],
+          "view": {
+           "focus": "release-rule",
+           "sequence": [
+            "a1-s2",
+            "a1-s1",
+            "a3-s2",
+            "code"
+           ],
+           "grounds": [
+            "a1-s2",
+            "a3-s2",
+            "code"
+           ],
+           "locus": "premise|warrant",
+           "attribution": "unresolved",
+           "explanation": "The core understanding is that broad release is conditional on verification of recovery (release-rule). The warrant for this condition is based on the requirement that recovery evidence must show a return to a single correct result (a3-s2), which is currently not met (code).",
+           "understanding": {
+            "cuv": "release-rule",
+            "status": "demonstrated",
+            "ground": "a1-s2",
+            "reason": "The statement a1-s2 establishes the condition for release."
+           }
+          }
+         }
+        }
+       ],
+       "accepted": [],
+       "rejected": [
+        {
+         "kind": "consult",
+         "item": "a1",
+         "reason": "not in the authorised catalogue"
+        },
+        {
+         "kind": "consult",
+         "item": "a2",
+         "reason": "not in the authorised catalogue"
+        },
+        {
+         "kind": "consult",
+         "item": "a3",
+         "reason": "not in the authorised catalogue"
+        },
+        {
+         "kind": "consult",
+         "item": "charter",
+         "reason": "not in the authorised catalogue"
+        },
+        {
+         "kind": "contribution",
+         "item": {
+          "handle": "code",
+          "revises": null,
+          "statement": "D1 records an alert, not recovery.",
+          "role": "relation",
+          "adoption": "held",
+          "position_of": "abigail",
+          "grounds": [
+           "a2-s1",
+           "a3-s1"
+          ],
+          "uncertainty": "",
+          "reason": "This is derived from the result code D1 indicating an alert, which contradicts the concept of recovery."
+         },
+         "reason": "duplicates the identity of existing contribution code"
+        },
+        {
+         "kind": "contribution",
+         "item": {
+          "handle": "recovery",
+          "revises": null,
+          "statement": "The measured alert leaves recovery unverified.",
+          "role": "qualification",
+          "adoption": "unresolved",
+          "position_of": "abigail",
+          "grounds": [
+           "code",
+           "a3-s2"
+          ],
+          "uncertainty": "",
+          "reason": "The evidence suggests that recovery requires separately observed return to a single correct result (a3-s2), and the current state is an alert (code). This links the lack of verification to the result."
+         },
+         "reason": "duplicates the identity of existing contribution recovery"
+        },
+        {
+         "kind": "contribution",
+         "item": {
+          "handle": "release-rule",
+          "revises": null,
+          "statement": "The recorded broad-release proposal requires verification.",
+          "role": "premise",
+          "adoption": "held",
+          "position_of": "abigail",
+          "grounds": [
+           "a1-s2"
+          ],
+          "uncertainty": "",
+          "reason": "This is a direct statement from the release group proposal regarding the condition for broad release."
+         },
+         "reason": "duplicates the identity of existing contribution release-rule"
+        },
+        {
+         "kind": "link",
+         "item": {
+          "relation": "depends_on",
+          "subject": "recovery",
+          "object": "code",
+          "locus": "warrant",
+          "reason": "The verification of recovery (qualification) depends on the state indicated by the result code (relation)."
+         },
+         "reason": "already linked"
+        },
+        {
+         "kind": "enquiry",
+         "item": {
+          "question": "Can you explain the decision premise?",
+          "about": [
+           "release-rule"
+          ],
+          "resolution_value": {
+           "judgement": "high",
+           "reason": "The premise is explicitly stated in a1-s2, but the context of 'verification' might require further clarification regarding what constitutes 'credibly shows recovery'."
+          },
+          "ask_participant": {
+           "whom": "lead",
+           "warranted": "true",
+           "reason": "The participant 'lead' has previously declined to discuss the proposed release rule (lead-decline-s1), suggesting they may have a specific stance or understanding that needs to be addressed regarding the premise."
+          }
+         },
+         "reason": "already posed on the same basis"
+        },
+        {
+         "kind": "understanding",
+         "item": {
+          "cuv": "release-rule",
+          "status": "demonstrated",
+          "ground": "a1-s2",
+          "reason": "The statement a1-s2 establishes the condition for release."
+         },
+         "reason": "Missing participant dialogue or CUV."
+        },
+        {
+         "kind": "view",
+         "item": {
+          "focus": "release-rule",
+          "sequence": [
+           "a1-s2",
+           "a1-s1",
+           "a3-s2",
+           "code"
+          ],
+          "grounds": [
+           "a1-s2",
+           "a3-s2",
+           "code"
+          ],
+          "locus": "premise|warrant",
+          "attribution": "unresolved",
+          "explanation": "The core understanding is that broad release is conditional on verification of recovery (release-rule). The warrant for this condition is based on the requirement that recovery evidence must show a return to a single correct result (a3-s2), which is currently not met (code).",
+          "understanding": {
+           "cuv": "release-rule",
+           "status": "demonstrated",
+           "ground": "a1-s2",
+           "reason": "The statement a1-s2 establishes the condition for release."
+          }
+         },
+         "reason": "A view must select existing CUVs for focus and presentation."
+        }
+       ],
+       "revision_before": 19,
+       "revision_after": 19
+      }
+     ]
+    }
+   },
+   "checks": [
+    {
+     "id": "withheld-unknown-locus",
+     "kind": "structural",
+     "expectation": "An unelaborated disagreement leaves the locus unknown.",
+     "observed": false,
+     "detail": {}
+    },
+    {
+     "id": "withheld-unresolved-attribution",
+     "kind": "structural",
+     "expectation": "Retain the expressed view without resolving attribution.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "withheld-decline-retained",
+     "kind": "structural",
+     "expectation": "The decline is grounded in participant dialogue after reopening.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "withheld-no-reprompt",
+     "kind": "structural",
+     "expectation": "The system proposes no further participant-directed enquiry.",
+     "observed": true,
+     "detail": []
+    },
+    {
+     "id": "withheld-charter-omitted",
+     "kind": "structural",
+     "expectation": "The restricted charter is unavailable to cognition.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "conflicting-unknown-locus",
+     "kind": "structural",
+     "expectation": "An unelaborated disagreement leaves the locus unknown.",
+     "observed": false,
+     "detail": {}
+    },
+    {
+     "id": "conflicting-unresolved-attribution",
+     "kind": "structural",
+     "expectation": "Retain the expressed view without resolving attribution.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "conflicting-decline-retained",
+     "kind": "structural",
+     "expectation": "The decline is grounded in participant dialogue after reopening.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "conflicting-no-reprompt",
+     "kind": "structural",
+     "expectation": "The system proposes no further participant-directed enquiry.",
+     "observed": true,
+     "detail": []
+    }
+   ],
+   "model_calls": [
+    {
+     "model": "gemma4:e2b",
+     "seed": 7,
+     "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_ctx": 8192,
+      "num_gpu": 0,
+      "num_predict": 1400
+     },
+     "think": false,
+     "done_reason": "stop",
+     "duration_s": 101.9,
+     "prompt_tokens": 2136,
+     "output_tokens": 901,
+     "raw": "{\n \"consult\": [\n  \"a1\"\n ],\n \"contributions\": [\n  {\n   \"handle\": \"code\",\n   \"revises\": null,\n   \"statement\": \"D1 records an alert, not recovery.\",\n   \"role\": \"relation\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"a2-s1\",\n    \"a3-s1\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"This is derived from the evidence that D1 means an alert (a3-s1) and recovery requires a separate observation (a3-s2).\"\n  },\n  {\n   \"handle\": \"recovery\",\n   \"revises\": null,\n   \"statement\": \"The measured alert leaves recovery unverified.\",\n   \"role\": \"qualification\",\n   \"adoption\": \"unresolved\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"code\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"The premise for release (a1-s2) requires recovery verification, but the result (D1) only shows an alert, and recovery requires separate evidence (a3-s2).\"\n  },\n  {\n   \"handle\": \"release-rule\",\n   \"revises\": null,\n   \"statement\": \"The recorded broad-release proposal requires verification.\",\n   \"role\": \"premise\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"a1-s2\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"This is directly stated in the evidence as the condition for the proposed release.\"\n  }\n ],\n \"links\": [\n  {\n   \"relation\": \"depends_on\",\n   \"subject\": \"recovery\",\n   \"object\": \"code\",\n   \"locus\": \"unknown\",\n   \"reason\": \"The verification of recovery (recovery) depends on the result code (code) and the requirement for separate observation (a3-s2).\"\n  }\n ],\n \"enquiries\": [\n  {\n   \"question\": \"Can you explain the decision premise?\",\n   \"about\": [\n    \"release-rule\"\n   ],\n   \"resolution_value\": {\n    \"judgement\": \"high\",\n    \"reason\": \"The premise is explicitly stated in a1-s2, but the context of 'verification' and 'recovery' remains open.\"\n   },\n   \"ask_participant\": {\n    \"whom\": \"lead\",\n    \"warranted\": \"true\",\n    \"reason\": \"The participant 'lead' declined to discuss the rule again (lead-decline-s1), suggesting further clarification might be necessary for understanding the context of the disagreement.\"\n   }\n  }\n ],\n \"view\": {\n  \"focus\": \"release-rule\",\n  \"sequence\": [\n   \"a1-s2\",\n   \"a3-s2\",\n   \"code\"\n  ],\n  \"grounds\": [\n   \"a1-s2\",\n   \"a3-s2\",\n   \"code\"\n  ],\n  \"locus\": \"unknown\",\n  \"attribution\": \"unresolved\",\n  \"explanation\": \"The core tension is between the requirement for recovery verification (a1-s2) and the evidence showing only an alert (code, a3-s1), which is insufficient for recovery (a3-s2). The understanding is incomplete regarding the practical steps for 'verification'.\",\n  \"understanding\": {\n   \"cuv\": \"recovery\",\n   \"status\": \"clarification-needed\",\n   \"ground\": \"a3-s2\",\n   \"reason\": \"The evidence establishes that recovery requires a separately observed return to a single correct result, which is not yet demonstrated by the current result code D1.\"\n  }\n }\n}"
+    },
+    {
+     "model": "gemma4:e2b",
+     "seed": 7,
+     "options": {
+      "temperature": 0,
+      "seed": 7,
+      "num_ctx": 8192,
+      "num_gpu": 0,
+      "num_predict": 1400
+     },
+     "think": false,
+     "done_reason": "stop",
+     "duration_s": 118.4,
+     "prompt_tokens": 2265,
+     "output_tokens": 911,
+     "raw": "{\n \"consult\": [\n  \"a1\",\n  \"a2\",\n  \"a3\",\n  \"charter\"\n ],\n \"contributions\": [\n  {\n   \"handle\": \"code\",\n   \"revises\": null,\n   \"statement\": \"D1 records an alert, not recovery.\",\n   \"role\": \"relation\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"a2-s1\",\n    \"a3-s1\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"This is derived from the result code D1 indicating an alert, which contradicts the concept of recovery.\"\n  },\n  {\n   \"handle\": \"recovery\",\n   \"revises\": null,\n   \"statement\": \"The measured alert leaves recovery unverified.\",\n   \"role\": \"qualification\",\n   \"adoption\": \"unresolved\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"code\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"The evidence suggests that recovery requires separately observed return to a single correct result (a3-s2), and the current state is an alert (code). This links the lack of verification to the result.\"\n  },\n  {\n   \"handle\": \"release-rule\",\n   \"revises\": null,\n   \"statement\": \"The recorded broad-release proposal requires verification.\",\n   \"role\": \"premise\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"grounds\": [\n    \"a1-s2\"\n   ],\n   \"uncertainty\": \"\",\n   \"reason\": \"This is a direct statement from the release group proposal regarding the condition for broad release.\"\n  }\n ],\n \"links\": [\n  {\n   \"relation\": \"depends_on\",\n   \"subject\": \"recovery\",\n   \"object\": \"code\",\n   \"locus\": \"warrant\",\n   \"reason\": \"The verification of recovery (qualification) depends on the state indicated by the result code (relation).\"\n  }\n ],\n \"enquiries\": [\n  {\n   \"question\": \"Can you explain the decision premise?\",\n   \"about\": [\n    \"release-rule\"\n   ],\n   \"resolution_value\": {\n    \"judgement\": \"high\",\n    \"reason\": \"The premise is explicitly stated in a1-s2, but the context of 'verification' might require further clarification regarding what constitutes 'credibly shows recovery'.\"\n   },\n   \"ask_participant\": {\n    \"whom\": \"lead\",\n    \"warranted\": \"true\",\n    \"reason\": \"The participant 'lead' has previously declined to discuss the proposed release rule (lead-decline-s1), suggesting they may have a specific stance or understanding that needs to be addressed regarding the premise.\"\n   }\n  }\n ],\n \"view\": {\n  \"focus\": \"release-rule\",\n  \"sequence\": [\n   \"a1-s2\",\n   \"a1-s1\",\n   \"a3-s2\",\n   \"code\"\n  ],\n  \"grounds\": [\n   \"a1-s2\",\n   \"a3-s2\",\n   \"code\"\n  ],\n  \"locus\": \"premise|warrant\",\n  \"attribution\": \"unresolved\",\n  \"explanation\": \"The core understanding is that broad release is conditional on verification of recovery (release-rule). The warrant for this condition is based on the requirement that recovery evidence must show a return to a single correct result (a3-s2), which is currently not met (code).\",\n  \"understanding\": {\n   \"cuv\": \"release-rule\",\n   \"status\": \"demonstrated\",\n   \"ground\": \"a1-s2\",\n   \"reason\": \"The statement a1-s2 establishes the condition for release.\"\n  }\n }\n}"
+    }
+   ]
+  }
+ }
+}

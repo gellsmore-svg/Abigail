@@ -1,0 +1,58 @@
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+from abigail.interactive import ADMIN, EVENTS, MEMORY, LocalMind
+
+
+def test_install_is_repeatable_and_removes_only_its_entries(tmp_path):
+    mind = LocalMind(tmp_path / "mind with spaces")
+    project = tmp_path / "project with spaces"
+    config = project / ".codex"
+    config.mkdir(parents=True)
+    existing = {"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": "existing"}]}]}}
+    config_file = config / "hooks.json"
+    config_file.write_text(json.dumps(existing))
+    mind.install(project)
+    previous = config_file.read_bytes()
+    mind.install(project)
+    assert config_file.read_bytes() == previous
+    mind.install(project, remove=True)
+    assert json.loads(config_file.read_text()) == existing
+
+
+def test_scoped_continuity_and_lifecycle(tmp_path):
+    tirzah = os.environ.get("ABIGAIL_M2_TIRZAH_ROOT")
+    keturah = os.environ.get("ABIGAIL_M2_KETURAH_ROOT")
+    if not tirzah or not keturah:
+        pytest.skip("set ABIGAIL_M2_TIRZAH_ROOT and ABIGAIL_M2_KETURAH_ROOT to the exact supplier pins")
+    mind = LocalMind(tmp_path / "mind")
+    mind.initialise(Path(tirzah), Path(keturah))
+    first = mind.capture("runbook", "The quartz calibration interval is 37 minutes.")
+    _, engine = mind.open()
+    with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
+        change.source("decoy", "private", "The quartz calibration interval is 99 minutes.")
+    fresh = LocalMind(mind.home)
+    assert [hit["source"] for hit in fresh.recall("quartz calibration")["candidates"]] == [first]
+    second = fresh.capture("runbook", "The quartz calibration interval is 52 minutes.", replace=True)
+    assert fresh.propose("runbook", 1, "Use the older value.") == {"status": "unavailable"}
+    assert fresh.propose("decoy", 1, "Use the restricted value.") == {"status": "unavailable"}
+    proposed = fresh.propose("runbook", 2, "Retain the revised interval.")
+    assert proposed == fresh.propose("runbook", 2, "Retain the revised interval.")
+    assert [hit["source"] for hit in fresh.recall("quartz calibration")["candidates"]] == [second]
+    event = dict(hook_event_name="UserPromptSubmit", session_id="one", turn_id="two", prompt="not retained")
+    mind.event(event)
+    fresh.event(event)
+    _, engine = fresh.open()
+    (ref,) = engine.list_latest(ADMIN, EVENTS, "work")
+    assert engine.read(ADMIN, ref)["payload"] == {
+        "event": "UserPromptSubmit",
+        "session": "one",
+        "turn": "two",
+    }
+    with pytest.raises(ValueError):
+        fresh.event({"hook_event_name": "Stop", "session_id": "one"})
+    fresh.paused.touch()
+    assert mind.recall("quartz calibration") == {"status": "paused", "candidates": []}

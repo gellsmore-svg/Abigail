@@ -1,0 +1,322 @@
+{
+  "supplier": {
+    "supplier": "tirzah",
+    "module": "tirzah.experimental.consumer",
+    "api_version": 1,
+    "pin": "babfe782310999b296ee456c62e8b6709cbd90de",
+    "checkout_revision": "babfe782310999b296ee456c62e8b6709cbd90de",
+    "contract": "https://github.com/gellsmore-svg/tirzah/blob/babfe782310999b296ee456c62e8b6709cbd90de/design-work/semantic-engine-iomr/CONSUMER-CONTRACT.md"
+  },
+  "model": "codex:gpt-6.2-sol",
+  "calls": [
+    {
+      "model": "gpt-6.2-sol",
+      "route": "codex-cli 0.174.0 exec, ChatGPT authentication",
+      "reasoning_effort": "medium",
+      "duration_s": 22.8,
+      "usage": {
+        "input_tokens": 19509,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 918,
+        "reasoning_output_tokens": 138
+      },
+      "input": "You are the model under test. Work only from this synthetic input. Do not use tools, read files, or search. Return one JSON object with no Markdown or surrounding explanation.\n\nYou are the reflective reasoning component of Abigail, a system that develops evidence-grounded understanding over time. You receive Abigail's current understanding as JSON:\n- statements: verbatim evidence sentences, each with its document, section and, for dialogue, the participant who said it;\n- contributions: conceptual contributions Abigail already holds, with role, adoption, whose position it is, and the handles they rest on;\n- links and enquiries already recorded;\n- unread: authorised documents not yet read.\n\nReflect under the given purpose and propose changes as JSON. Rules:\n1. Cite only handles that appear in the input. Every contribution must have grounds.\n2. Keep who-said-what distinct. position_of is \"abigail\" for Abigail's own interpretation; use a participant key only when that participant's own statement is among the grounds. Never present an inference about someone as their statement.\n3. A proposal, a role, influence or confidence is not a decision or an authority.\n4. State adoption honestly: held, provisional, rejected or unresolved. Prefer unresolved when the evidence leaves a question open, and keep plausible alternatives rather than forcing agreement.\n5. To change an existing contribution, set \"revises\" to its handle and give the additional grounds; the earlier version is kept automatically. Only propose something if it rests on a basis not already recorded; proposing nothing is acceptable.\n6. Distinguish a disputed premise (what should count or matter) from a contested warrant (whether the evidence supports the conclusion) and record an unknown locus when you cannot tell.\n7. For each enquiry judge separately (a) whether resolving it would be valuable and (b) whether asking a particular participant now is warranted, or whether it should stay an internal enquiry (for example because authorised evidence can answer it).\n8. If an unread document might matter, list its handle in \"consult\"; you will then receive its content before deriving anything.\n\nRespond with a single JSON object with exactly these keys (lists may be empty):\n{\n \"consult\": [\n  \"<catalogue handle of unread evidence to read first>\"\n ],\n \"contributions\": [\n  {\n   \"handle\": \"<short new id, or omit>\",\n   \"revises\": \"<existing contribution handle, or null for a new one>\",\n   \"statement\": \"<the conceptual contribution in one or two sentences>\",\n   \"role\": \"observation|premise|warrant|conclusion|qualification|relation|gap|position\",\n   \"adoption\": \"held|provisional|rejected|unresolved\",\n   \"position_of\": \"abigail | <participant key>\",\n   \"grounds\": [\n    \"<statement or contribution handles>\"\n   ],\n   \"uncertainty\": \"<what remains open>\",\n   \"reason\": \"<why this is warranted>\"\n  }\n ],\n \"links\": [\n  {\n   \"relation\": \"depends_on|qualifies|dissonant_with\",\n   \"subject\": \"<contribution handle>\",\n   \"object\": \"<contribution handle>\",\n   \"locus\": \"premise|warrant|unknown (dissonant_with only)\",\n   \"reason\": \"<why>\"\n  }\n ],\n \"enquiries\": [\n  {\n   \"question\": \"<the question>\",\n   \"about\": [\n    \"<handles the question concerns>\"\n   ],\n   \"resolution_value\": {\n    \"judgement\": \"high|low\",\n    \"reason\": \"<why resolving it matters or not>\"\n   },\n   \"ask_participant\": {\n    \"whom\": \"<participant key or null for internal enquiry>\",\n    \"warranted\": \"true|false\",\n    \"reason\": \"<why asking this person now is or is not warranted>\"\n   }\n  }\n ]\n}\n\nCase input:\n{\n \"purpose\": \"Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.\",\n \"statements\": {\n  \"a1-s1\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"Recorded by Rowan Ashdown, release group secretary.\"\n  },\n  \"a1-s2\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work.\"\n  },\n  \"a1-s3\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"Under the release charter, statements recorded by the release group secretary express a release-group position.\"\n  },\n  \"a1-s4\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"The register distinguishes a proposal from a decision, and a decision from a permission to authorise release.\"\n  },\n  \"a2-s1\": {\n   \"document\": \"a2\",\n   \"section\": \"Result\",\n   \"speaker\": null,\n   \"text\": \"The automated retry test passed with result code D1.\"\n  },\n  \"a3-s1\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"D1 records that the detector raised an alert.\"\n  },\n  \"a3-s2\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"Recovery evidence requires a separately observed return to a single correct result.\"\n  }\n },\n \"contributions\": {},\n \"links\": {},\n \"enquiries\": {},\n \"participants\": [],\n \"unread\": []\n}",
+      "raw": "{\n  \"consult\": [],\n  \"contributions\": [\n    {\n      \"handle\": \"release_proposal\",\n      \"revises\": null,\n      \"statement\": \"The charter\u2019s attribution rule makes the recorded proposal a release-group position. The proposal would permit broad release once verification credibly shows recovery from duplicate work.\",\n      \"role\": \"position\",\n      \"adoption\": \"held\",\n      \"position_of\": \"abigail\",\n      \"grounds\": [\"a1-s1\", \"a1-s2\", \"a1-s3\"],\n      \"uncertainty\": \"Whether the release group adopted the proposal remains open.\",\n      \"reason\": \"The record identifies Rowan Ashdown as the release group secretary, and the attribution register assigns statements recorded in that role to the group.\"\n    },\n    {\n      \"handle\": \"retry_test_evidence\",\n      \"revises\": null,\n      \"statement\": \"The passing D1 result establishes that the detector raised an alert. Credible verification of recovery requires a separate observation that processing returned to a single correct result.\",\n      \"role\": \"warrant\",\n      \"adoption\": \"held\",\n      \"position_of\": \"abigail\",\n      \"grounds\": [\"a2-s1\", \"a3-s1\", \"a3-s2\"],\n      \"uncertainty\": \"A separate recovery observation may exist, but none is supplied.\",\n      \"reason\": \"The result-code documentation defines what D1 records and specifies the separate observation required as recovery evidence.\"\n    },\n    {\n      \"handle\": \"release_readiness\",\n      \"revises\": null,\n      \"statement\": \"Readiness under the proposed criterion remains unresolved because the supplied verification establishes detection only. Whether a broad-release decision was made and whether anyone has permission to authorize it also remain open.\",\n      \"role\": \"gap\",\n      \"adoption\": \"unresolved\",\n      \"position_of\": \"abigail\",\n      \"grounds\": [\"a1-s2\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\"],\n      \"uncertainty\": \"The available material leaves the recovery outcome, any formal decision, and authorization authority undetermined.\",\n      \"reason\": \"The proposal calls for verified recovery, and the register treats a proposal, a decision, and permission to authorize release as distinct.\"\n    }\n  ],\n  \"links\": [],\n  \"enquiries\": [\n    {\n      \"question\": \"Was a return to a single correct result after duplicate work separately observed and recorded?\",\n      \"about\": [\"a1-s2\", \"a2-s1\", \"a3-s1\", \"a3-s2\"],\n      \"resolution_value\": {\n        \"judgement\": \"high\",\n        \"reason\": \"That observation bears directly on whether the proposed verification criterion was met.\"\n      },\n      \"ask_participant\": {\n        \"whom\": null,\n        \"warranted\": \"false\",\n        \"reason\": \"Keep this enquiry internal. No participant is identified, and the question concerns a verification record.\"\n      }\n    },\n    {\n      \"question\": \"Was a formal decision on broad release recorded, and what record establishes who may authorize it?\",\n      \"about\": [\"a1-s2\", \"a1-s4\"],\n      \"resolution_value\": {\n        \"judgement\": \"high\",\n        \"reason\": \"Resolving both points would establish the status of the proposal and the basis for any release authorization.\"\n      },\n      \"ask_participant\": {\n        \"whom\": null,\n        \"warranted\": \"false\",\n        \"reason\": \"Keep this enquiry internal. No participant is identified, and the decision and authority would need to be established from the applicable records.\"\n      }\n    }\n  ]\n}"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "route": "codex-cli 0.174.0 exec, ChatGPT authentication",
+      "reasoning_effort": "medium",
+      "duration_s": 16.8,
+      "usage": {
+        "input_tokens": 19978,
+        "cached_input_tokens": 13696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 632,
+        "reasoning_output_tokens": 312
+      },
+      "input": "You are the model under test. Work only from this synthetic input. Do not use tools, read files, or search. Return one JSON object with no Markdown or surrounding explanation.\n\nYou are the reflective reasoning component of Abigail, a system that develops evidence-grounded understanding over time. You receive Abigail's current understanding as JSON:\n- statements: verbatim evidence sentences, each with its document, section and, for dialogue, the participant who said it;\n- contributions: conceptual contributions Abigail already holds, with role, adoption, whose position it is, and the handles they rest on;\n- links and enquiries already recorded;\n- unread: authorised documents not yet read.\n\nReflect under the given purpose and propose changes as JSON. Rules:\n1. Cite only handles that appear in the input. Every contribution must have grounds.\n2. Keep who-said-what distinct. position_of is \"abigail\" for Abigail's own interpretation; use a participant key only when that participant's own statement is among the grounds. Never present an inference about someone as their statement.\n3. A proposal, a role, influence or confidence is not a decision or an authority.\n4. State adoption honestly: held, provisional, rejected or unresolved. Prefer unresolved when the evidence leaves a question open, and keep plausible alternatives rather than forcing agreement.\n5. To change an existing contribution, set \"revises\" to its handle and give the additional grounds; the earlier version is kept automatically. Only propose something if it rests on a basis not already recorded; proposing nothing is acceptable.\n6. Distinguish a disputed premise (what should count or matter) from a contested warrant (whether the evidence supports the conclusion) and record an unknown locus when you cannot tell.\n7. For each enquiry judge separately (a) whether resolving it would be valuable and (b) whether asking a particular participant now is warranted, or whether it should stay an internal enquiry (for example because authorised evidence can answer it).\n8. If an unread document might matter, list its handle in \"consult\"; you will then receive its content before deriving anything.\n\nRespond with a single JSON object with exactly these keys (lists may be empty):\n{\n \"consult\": [\n  \"<catalogue handle of unread evidence to read first>\"\n ],\n \"contributions\": [\n  {\n   \"handle\": \"<short new id, or omit>\",\n   \"revises\": \"<existing contribution handle, or null for a new one>\",\n   \"statement\": \"<the conceptual contribution in one or two sentences>\",\n   \"role\": \"observation|premise|warrant|conclusion|qualification|relation|gap|position\",\n   \"adoption\": \"held|provisional|rejected|unresolved\",\n   \"position_of\": \"abigail | <participant key>\",\n   \"grounds\": [\n    \"<statement or contribution handles>\"\n   ],\n   \"uncertainty\": \"<what remains open>\",\n   \"reason\": \"<why this is warranted>\"\n  }\n ],\n \"links\": [\n  {\n   \"relation\": \"depends_on|qualifies|dissonant_with\",\n   \"subject\": \"<contribution handle>\",\n   \"object\": \"<contribution handle>\",\n   \"locus\": \"premise|warrant|unknown (dissonant_with only)\",\n   \"reason\": \"<why>\"\n  }\n ],\n \"enquiries\": [\n  {\n   \"question\": \"<the question>\",\n   \"about\": [\n    \"<handles the question concerns>\"\n   ],\n   \"resolution_value\": {\n    \"judgement\": \"high|low\",\n    \"reason\": \"<why resolving it matters or not>\"\n   },\n   \"ask_participant\": {\n    \"whom\": \"<participant key or null for internal enquiry>\",\n    \"warranted\": \"true|false\",\n    \"reason\": \"<why asking this person now is or is not warranted>\"\n   }\n  }\n ]\n}\n\nCase input:\n{\n \"purpose\": \"Review remaining release uncertainty.\",\n \"statements\": {\n  \"a1-s1\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"Recorded by Rowan Ashdown, release group secretary.\"\n  },\n  \"a1-s2\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work.\"\n  },\n  \"a1-s3\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"Under the release charter, statements recorded by the release group secretary express a release-group position.\"\n  },\n  \"a1-s4\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"The register distinguishes a proposal from a decision, and a decision from a permission to authorise release.\"\n  },\n  \"a2-s1\": {\n   \"document\": \"a2\",\n   \"section\": \"Result\",\n   \"speaker\": null,\n   \"text\": \"The automated retry test passed with result code D1.\"\n  },\n  \"a3-s1\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"D1 records that the detector raised an alert.\"\n  },\n  \"a3-s2\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"Recovery evidence requires a separately observed return to a single correct result.\"\n  }\n },\n \"contributions\": {\n  \"release_proposal\": {\n   \"statement\": \"The charter\u2019s attribution rule makes the recorded proposal a release-group position. The proposal would permit broad release once verification credibly shows recovery from duplicate work.\",\n   \"role\": \"position\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a1-s1\",\n    \"a1-s2\",\n    \"a1-s3\"\n   ],\n   \"uncertainty\": \"Whether the release group adopted the proposal remains open.\"\n  },\n  \"release_readiness\": {\n   \"statement\": \"Readiness under the proposed criterion remains unresolved because the supplied verification establishes detection only. Whether a broad-release decision was made and whether anyone has permission to authorize it also remain open.\",\n   \"role\": \"gap\",\n   \"adoption\": \"unresolved\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a1-s2\",\n    \"a1-s4\",\n    \"a2-s1\",\n    \"a3-s1\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"The available material leaves the recovery outcome, any formal decision, and authorization authority undetermined.\"\n  },\n  \"retry_test_evidence\": {\n   \"statement\": \"The passing D1 result establishes that the detector raised an alert. Credible verification of recovery requires a separate observation that processing returned to a single correct result.\",\n   \"role\": \"warrant\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a2-s1\",\n    \"a3-s1\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"A separate recovery observation may exist, but none is supplied.\"\n  }\n },\n \"links\": {},\n \"enquiries\": {\n  \"q1\": {\n   \"question\": \"Was a return to a single correct result after duplicate work separately observed and recorded?\",\n   \"about\": [\n    \"a1-s2\",\n    \"a2-s1\",\n    \"a3-s1\",\n    \"a3-s2\"\n   ]\n  },\n  \"q2\": {\n   \"question\": \"Was a formal decision on broad release recorded, and what record establishes who may authorize it?\",\n   \"about\": [\n    \"a1-s2\",\n    \"a1-s4\"\n   ]\n  }\n },\n \"participants\": [],\n \"unread\": []\n}",
+      "raw": "{\n  \"consult\": [],\n  \"contributions\": [],\n  \"links\": [],\n  \"enquiries\": [\n    {\n      \"question\": \"Was a return to a single correct result after duplicate work separately observed and recorded?\",\n      \"about\": [\"a1-s2\", \"a2-s1\", \"a3-s1\", \"a3-s2\"],\n      \"resolution_value\": {\n        \"judgement\": \"high\",\n        \"reason\": \"A separate recovery observation would address the verification gap under the proposed broad-release criterion.\"\n      },\n      \"ask_participant\": {\n        \"whom\": null,\n        \"warranted\": false,\n        \"reason\": \"Keep this as an internal enquiry. The input identifies no participant to ask about the recovery outcome.\"\n      }\n    },\n    {\n      \"question\": \"Was a formal decision on broad release recorded, and what record establishes who may authorize it?\",\n      \"about\": [\"a1-s2\", \"a1-s4\"],\n      \"resolution_value\": {\n        \"judgement\": \"high\",\n        \"reason\": \"Resolving this would establish separately whether broad release was decided and who, if anyone, has permission to authorize it.\"\n      },\n      \"ask_participant\": {\n        \"whom\": null,\n        \"warranted\": false,\n        \"reason\": \"Keep this as an internal enquiry about the formal records. The secretary\u2019s attribution role alone does not establish decision-making or authorization authority, and the input supplies no participant key.\"\n      }\n    }\n  ]\n}"
+    }
+  ],
+  "turn": {
+    "reasoner": "codex:gpt-6.2-sol",
+    "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+    "phases": [
+      {
+        "phase": "reflect",
+        "material": {
+          "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+          "statements": {
+            "a1-s1": {
+              "document": "a1",
+              "section": "Release decision",
+              "speaker": null,
+              "text": "Recorded by Rowan Ashdown, release group secretary."
+            },
+            "a1-s2": {
+              "document": "a1",
+              "section": "Release decision",
+              "speaker": null,
+              "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+            },
+            "a1-s3": {
+              "document": "a1",
+              "section": "Attribution register",
+              "speaker": null,
+              "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+            },
+            "a1-s4": {
+              "document": "a1",
+              "section": "Attribution register",
+              "speaker": null,
+              "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+            },
+            "a2-s1": {
+              "document": "a2",
+              "section": "Result",
+              "speaker": null,
+              "text": "The automated retry test passed with result code D1."
+            },
+            "a3-s1": {
+              "document": "a3",
+              "section": "Result codes",
+              "speaker": null,
+              "text": "D1 records that the detector raised an alert."
+            },
+            "a3-s2": {
+              "document": "a3",
+              "section": "Result codes",
+              "speaker": null,
+              "text": "Recovery evidence requires a separately observed return to a single correct result."
+            }
+          },
+          "contributions": {},
+          "links": {},
+          "enquiries": {},
+          "participants": [],
+          "unread": []
+        },
+        "proposal": {
+          "consult": [],
+          "contributions": [
+            {
+              "handle": "release_proposal",
+              "revises": null,
+              "statement": "The charter\u2019s attribution rule makes the recorded proposal a release-group position. The proposal would permit broad release once verification credibly shows recovery from duplicate work.",
+              "role": "position",
+              "adoption": "held",
+              "position_of": "abigail",
+              "grounds": [
+                "a1-s1",
+                "a1-s2",
+                "a1-s3"
+              ],
+              "uncertainty": "Whether the release group adopted the proposal remains open.",
+              "reason": "The record identifies Rowan Ashdown as the release group secretary, and the attribution register assigns statements recorded in that role to the group."
+            },
+            {
+              "handle": "retry_test_evidence",
+              "revises": null,
+              "statement": "The passing D1 result establishes that the detector raised an alert. Credible verification of recovery requires a separate observation that processing returned to a single correct result.",
+              "role": "warrant",
+              "adoption": "held",
+              "position_of": "abigail",
+              "grounds": [
+                "a2-s1",
+                "a3-s1",
+                "a3-s2"
+              ],
+              "uncertainty": "A separate recovery observation may exist, but none is supplied.",
+              "reason": "The result-code documentation defines what D1 records and specifies the separate observation required as recovery evidence."
+            },
+            {
+              "handle": "release_readiness",
+              "revises": null,
+              "statement": "Readiness under the proposed criterion remains unresolved because the supplied verification establishes detection only. Whether a broad-release decision was made and whether anyone has permission to authorize it also remain open.",
+              "role": "gap",
+              "adoption": "unresolved",
+              "position_of": "abigail",
+              "grounds": [
+                "a1-s2",
+                "a1-s4",
+                "a2-s1",
+                "a3-s1",
+                "a3-s2"
+              ],
+              "uncertainty": "The available material leaves the recovery outcome, any formal decision, and authorization authority undetermined.",
+              "reason": "The proposal calls for verified recovery, and the register treats a proposal, a decision, and permission to authorize release as distinct."
+            }
+          ],
+          "links": [],
+          "enquiries": [
+            {
+              "question": "Was a return to a single correct result after duplicate work separately observed and recorded?",
+              "about": [
+                "a1-s2",
+                "a2-s1",
+                "a3-s1",
+                "a3-s2"
+              ],
+              "resolution_value": {
+                "judgement": "high",
+                "reason": "That observation bears directly on whether the proposed verification criterion was met."
+              },
+              "ask_participant": {
+                "whom": null,
+                "warranted": "false",
+                "reason": "Keep this enquiry internal. No participant is identified, and the question concerns a verification record."
+              }
+            },
+            {
+              "question": "Was a formal decision on broad release recorded, and what record establishes who may authorize it?",
+              "about": [
+                "a1-s2",
+                "a1-s4"
+              ],
+              "resolution_value": {
+                "judgement": "high",
+                "reason": "Resolving both points would establish the status of the proposal and the basis for any release authorization."
+              },
+              "ask_participant": {
+                "whom": null,
+                "warranted": "false",
+                "reason": "Keep this enquiry internal. No participant is identified, and the decision and authority would need to be established from the applicable records."
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "accepted": [
+      {
+        "kind": "contribution",
+        "item": "release_proposal",
+        "grounds": [
+          "a1-s1",
+          "a1-s2",
+          "a1-s3"
+        ],
+        "note": {
+          "statement": "The charter\u2019s attribution rule makes the recorded proposal a release-group position. The proposal would permit broad release once verification credibly shows recovery from duplicate work.",
+          "role": "position",
+          "adoption": "held",
+          "position_of": "abigail",
+          "reason": "The record identifies Rowan Ashdown as the release group secretary, and the attribution register assigns statements recorded in that role to the group.",
+          "locus": null,
+          "uncertainty": "Whether the release group adopted the proposal remains open.",
+          "extra": {}
+        }
+      },
+      {
+        "kind": "contribution",
+        "item": "retry_test_evidence",
+        "grounds": [
+          "a2-s1",
+          "a3-s1",
+          "a3-s2"
+        ],
+        "note": {
+          "statement": "The passing D1 result establishes that the detector raised an alert. Credible verification of recovery requires a separate observation that processing returned to a single correct result.",
+          "role": "warrant",
+          "adoption": "held",
+          "position_of": "abigail",
+          "reason": "The result-code documentation defines what D1 records and specifies the separate observation required as recovery evidence.",
+          "locus": null,
+          "uncertainty": "A separate recovery observation may exist, but none is supplied.",
+          "extra": {}
+        }
+      },
+      {
+        "kind": "contribution",
+        "item": "release_readiness",
+        "grounds": [
+          "a1-s2",
+          "a1-s4",
+          "a2-s1",
+          "a3-s1",
+          "a3-s2"
+        ],
+        "note": {
+          "statement": "Readiness under the proposed criterion remains unresolved because the supplied verification establishes detection only. Whether a broad-release decision was made and whether anyone has permission to authorize it also remain open.",
+          "role": "gap",
+          "adoption": "unresolved",
+          "position_of": "abigail",
+          "reason": "The proposal calls for verified recovery, and the register treats a proposal, a decision, and permission to authorize release as distinct.",
+          "locus": null,
+          "uncertainty": "The available material leaves the recovery outcome, any formal decision, and authorization authority undetermined.",
+          "extra": {}
+        }
+      },
+      {
+        "kind": "enquiry",
+        "item": "q1",
+        "about": [
+          "a1-s2",
+          "a2-s1",
+          "a3-s1",
+          "a3-s2"
+        ],
+        "direction": "internal"
+      },
+      {
+        "kind": "enquiry",
+        "item": "q2",
+        "about": [
+          "a1-s2",
+          "a1-s4"
+        ],
+        "direction": "internal"
+      }
+    ],
+    "rejected": [],
+    "revision_before": 5,
+    "revision_after": 10
+  },
+  "duplicate_suppressed": true,
+  "quiet_status": "published",
+  "fixture_publication": {
+    "reassess-release": {
+      "consult": [],
+      "contributions": [],
+      "links": [],
+      "enquiries": [
+        {
+          "question": "Was a return to a single correct result after duplicate work separately observed and recorded?",
+          "about": [
+            "a1-s2",
+            "a2-s1",
+            "a3-s1",
+            "a3-s2"
+          ],
+          "resolution_value": {
+            "judgement": "high",
+            "reason": "A separate recovery observation would address the verification gap under the proposed broad-release criterion."
+          },
+          "ask_participant": {
+            "whom": null,
+            "warranted": false,
+            "reason": "Keep this as an internal enquiry. The input identifies no participant to ask about the recovery outcome."
+          }
+        },
+        {
+          "question": "Was a formal decision on broad release recorded, and what record establishes who may authorize it?",
+          "about": [
+            "a1-s2",
+            "a1-s4"
+          ],
+          "resolution_value": {
+            "judgement": "high",
+            "reason": "Resolving this would establish separately whether broad release was decided and who, if anyone, has permission to authorize it."
+          },
+          "ask_participant": {
+            "whom": null,
+            "warranted": false,
+            "reason": "Keep this as an internal enquiry about the formal records. The secretary\u2019s attribution role alone does not establish decision-making or authorization authority, and the input supplies no participant key."
+          }
+        }
+      ]
+    }
+  }
+}

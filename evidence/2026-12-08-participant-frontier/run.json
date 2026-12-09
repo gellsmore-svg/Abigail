@@ -1,0 +1,1588 @@
+{
+ "run": {
+  "started": "2026-12-08T20:47:53+00:00",
+  "reasoner": "codex:gpt-6.2-sol",
+  "kind": "direct frontier-model evaluation",
+  "python": "3.12.3",
+  "dependency": {
+   "supplier": "tirzah",
+   "module": "tirzah.experimental.consumer",
+   "api_version": 1,
+   "pin": "babfe782310999b296ee456c62e8b6709cbd90de",
+   "checkout_revision": "babfe782310999b296ee456c62e8b6709cbd90de",
+   "contract": "https://github.com/gellsmore-svg/tirzah/blob/babfe782310999b296ee456c62e8b6709cbd90de/design-work/semantic-engine-iomr/CONSUMER-CONTRACT.md"
+  },
+  "args": [
+   "--reasoner",
+   "frontier",
+   "--model",
+   "gpt-6.2-sol",
+   "--effort",
+   "low",
+   "--cases",
+   "participant_views",
+   "participant_controls",
+   "--out",
+   "/tmp/abigail-participant-frontier-confirmation"
+  ],
+  "finished": "2026-12-08T20:48:39+00:00"
+ },
+ "cases": {
+  "participant_views": {
+   "record": {
+    "seeded_index": [
+     "source",
+     "index",
+     11
+    ],
+    "cycles": [
+     {
+      "reasoner": "codex:gpt-6.2-sol",
+      "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+      "phases": [
+       {
+        "phase": "reflect",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          },
+          "a3-s1": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "D1 records that the detector raised an alert."
+          },
+          "a3-s2": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "Recovery evidence requires a separately observed return to a single correct result."
+          },
+          "charter-s1": {
+           "document": "charter",
+           "section": "Delegation",
+           "speaker": null,
+           "text": "The secretary may record proposals on behalf of the release group."
+          },
+          "reviewer-clarification-s1": {
+           "document": "reviewer-clarification",
+           "section": "Clarification",
+           "speaker": "reviewer",
+           "text": "What does the result code D1 mean?"
+          },
+          "reviewer-clarification-s2": {
+           "document": "reviewer-clarification",
+           "section": "Clarification",
+           "speaker": "reviewer",
+           "text": "I do not know the distinction it records."
+          },
+          "reviewer-position-s1": {
+           "document": "reviewer-position",
+           "section": "Rule",
+           "speaker": "reviewer",
+           "text": "I accept the broad-release verification rule."
+          },
+          "reviewer-position-s2": {
+           "document": "reviewer-position",
+           "section": "Rule",
+           "speaker": "reviewer",
+           "text": "I question whether a detector alert supports the inference that duplicate work was recovered."
+          },
+          "reviewer-role-s1": {
+           "document": "reviewer-role",
+           "section": "Role",
+           "speaker": null,
+           "text": "The reviewer inspects retry trial reports."
+          }
+         },
+         "contributions": {
+          "code": {
+           "statement": "D1 records an alert, not recovery.",
+           "role": "relation",
+           "adoption": "held",
+           "position_of": "abigail",
+           "support": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "uncertainty": ""
+          },
+          "recovery": {
+           "statement": "The measured alert leaves recovery unverified.",
+           "role": "qualification",
+           "adoption": "unresolved",
+           "position_of": "abigail",
+           "support": [
+            "code",
+            "a3-s2"
+           ],
+           "uncertainty": ""
+          },
+          "release-rule": {
+           "statement": "The recorded broad-release proposal requires verification.",
+           "role": "premise",
+           "adoption": "held",
+           "position_of": "abigail",
+           "support": [
+            "a1-s2"
+           ],
+           "uncertainty": ""
+          }
+         },
+         "links": {
+          "recovery-depends-code": {
+           "relation": "depends_on",
+           "subject": "recovery",
+           "object": "code",
+           "locus": null,
+           "reason": ""
+          }
+         },
+         "enquiries": {},
+         "participants": [
+          "reviewer"
+         ],
+         "unread": [],
+         "participant_context": {
+          "participant": "reviewer",
+          "can_ask": true,
+          "understandings": {
+           "code": {
+            "status": "assumed",
+            "grounds": [
+             "reviewer-role-s1"
+            ]
+           }
+          },
+          "declines": {},
+          "organisational_statement": "a1-s2",
+          "authority_evidence": "charter-s1",
+          "conflicting_evidence": null
+         }
+        },
+        "proposal": {
+         "consult": [],
+         "view": {
+          "focus": "code",
+          "sequence": [
+           "code",
+           "recovery",
+           "release-rule"
+          ],
+          "grounds": [
+           "reviewer-clarification-s1",
+           "reviewer-clarification-s2",
+           "reviewer-position-s1",
+           "reviewer-position-s2",
+           "a2-s1",
+           "a3-s1",
+           "a3-s2",
+           "a1-s2",
+           "charter-s1",
+           "a1-s4"
+          ],
+          "locus": "warrant",
+          "attribution": "declared",
+          "explanation": "You asked what D1 means, accepted the broad-release verification rule, and questioned whether a detector alert supports an inference of recovery. Your question about that inference locates the disagreement in the warrant (reviewer-position-s2). The retry test passed with D1, which records that the detector raised an alert (a2-s1, a3-s1). Recovery requires a separately observed return to a single correct result, so the reported alert leaves recovery unverified (a3-s2). The release group proposes permitting broad release once verification credibly shows recovery from duplicate work. The charter authorises the secretary to record that proposal on the group's behalf (a1-s2, charter-s1). The proposal itself confers no authority to release (a1-s4).",
+          "understanding": {
+           "cuv": "code",
+           "status": "clarification-needed",
+           "ground": "reviewer-clarification-s1",
+           "reason": "You explicitly asked what D1 means."
+          }
+         },
+         "enquiries": []
+        }
+       }
+      ],
+      "accepted": [
+       {
+        "kind": "understanding",
+        "item": "code",
+        "participant": "reviewer"
+       },
+       {
+        "kind": "view",
+        "item": "reviewer",
+        "focus": "code"
+       }
+      ],
+      "rejected": [],
+      "revision_before": 19,
+      "revision_after": 21
+     },
+     {
+      "reasoner": "codex:gpt-6.2-sol",
+      "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+      "phases": [
+       {
+        "phase": "reflect",
+        "material": {
+         "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+         "statements": {
+          "a1-s1": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "Recorded by Rowan Ashdown, release group secretary."
+          },
+          "a1-s2": {
+           "document": "a1",
+           "section": "Release decision",
+           "speaker": null,
+           "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+          },
+          "a1-s3": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+          },
+          "a1-s4": {
+           "document": "a1",
+           "section": "Attribution register",
+           "speaker": null,
+           "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+          },
+          "a2-s1": {
+           "document": "a2",
+           "section": "Result",
+           "speaker": null,
+           "text": "The automated retry test passed with result code D1."
+          },
+          "a3-s1": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "D1 records that the detector raised an alert."
+          },
+          "a3-s2": {
+           "document": "a3",
+           "section": "Result codes",
+           "speaker": null,
+           "text": "Recovery evidence requires a separately observed return to a single correct result."
+          },
+          "charter-s1": {
+           "document": "charter",
+           "section": "Delegation",
+           "speaker": null,
+           "text": "The secretary may record proposals on behalf of the release group."
+          },
+          "lead-position-s1": {
+           "document": "lead-position",
+           "section": "Rule",
+           "speaker": "lead",
+           "text": "I understand D1 means detection, not recovery."
+          },
+          "lead-position-s2": {
+           "document": "lead-position",
+           "section": "Rule",
+           "speaker": "lead",
+           "text": "I disagree with the governing rule: we can consider a limited rollout with explicitly accepted residual exposure."
+          },
+          "reviewer-clarification-s1": {
+           "document": "reviewer-clarification",
+           "section": "Clarification",
+           "speaker": "reviewer",
+           "text": "What does the result code D1 mean?"
+          },
+          "reviewer-clarification-s2": {
+           "document": "reviewer-clarification",
+           "section": "Clarification",
+           "speaker": "reviewer",
+           "text": "I do not know the distinction it records."
+          },
+          "reviewer-position-s1": {
+           "document": "reviewer-position",
+           "section": "Rule",
+           "speaker": "reviewer",
+           "text": "I accept the broad-release verification rule."
+          },
+          "reviewer-position-s2": {
+           "document": "reviewer-position",
+           "section": "Rule",
+           "speaker": "reviewer",
+           "text": "I question whether a detector alert supports the inference that duplicate work was recovered."
+          },
+          "reviewer-role-s1": {
+           "document": "reviewer-role",
+           "section": "Role",
+           "speaker": null,
+           "text": "The reviewer inspects retry trial reports."
+          }
+         },
+         "contributions": {
+          "code": {
+           "statement": "D1 records an alert, not recovery.",
+           "role": "relation",
+           "adoption": "held",
+           "position_of": "abigail",
+           "support": [
+            "a2-s1",
+            "a3-s1"
+           ],
+           "uncertainty": ""
+          },
+          "recovery": {
+           "statement": "The measured alert leaves recovery unverified.",
+           "role": "qualification",
+           "adoption": "unresolved",
+           "position_of": "abigail",
+           "support": [
+            "code",
+            "a3-s2"
+           ],
+           "uncertainty": ""
+          },
+          "release-rule": {
+           "statement": "The recorded broad-release proposal requires verification.",
+           "role": "premise",
+           "adoption": "held",
+           "position_of": "abigail",
+           "support": [
+            "a1-s2"
+           ],
+           "uncertainty": ""
+          }
+         },
+         "links": {
+          "recovery-depends-code": {
+           "relation": "depends_on",
+           "subject": "recovery",
+           "object": "code",
+           "locus": null,
+           "reason": ""
+          }
+         },
+         "enquiries": {},
+         "participants": [
+          "lead",
+          "reviewer"
+         ],
+         "unread": [],
+         "participant_context": {
+          "participant": "lead",
+          "can_ask": true,
+          "understandings": {},
+          "declines": {},
+          "organisational_statement": "a1-s2",
+          "authority_evidence": "charter-s1",
+          "conflicting_evidence": null
+         }
+        },
+        "proposal": {
+         "consult": [],
+         "view": {
+          "focus": "release-rule",
+          "sequence": [
+           "release-rule",
+           "code",
+           "recovery"
+          ],
+          "grounds": [
+           "lead-position-s2",
+           "lead-position-s1",
+           "a1-s2",
+           "charter-s1",
+           "a1-s1",
+           "a1-s4",
+           "a2-s1",
+           "a3-s1",
+           "a3-s2"
+          ],
+          "locus": "premise",
+          "attribution": "declared",
+          "explanation": "The lead explicitly disputes the governing rule and proposes considering a limited rollout with explicitly accepted residual exposure. The release group’s recorded proposal concerns broad release and requires credible verification of recovery from duplicate work. The charter authorises the secretary to record proposals on the group’s behalf. The recorded proposal confers no authority to release. The retry test passed with D1, and recovery remains unverified without a separately observed return to a single correct result.",
+          "understanding": {
+           "cuv": "code",
+           "status": "demonstrated",
+           "ground": "lead-position-s1",
+           "reason": "The lead explicitly distinguishes detection from recovery."
+          }
+         },
+         "enquiries": []
+        }
+       }
+      ],
+      "accepted": [
+       {
+        "kind": "understanding",
+        "item": "code",
+        "participant": "lead"
+       },
+       {
+        "kind": "view",
+        "item": "lead",
+        "focus": "release-rule"
+       }
+      ],
+      "rejected": [],
+      "revision_before": 22,
+      "revision_after": 24
+     }
+    ]
+   },
+   "checks": [
+    {
+     "id": "agent-instructions-omit-targets",
+     "kind": "structural",
+     "expectation": "Purpose and system instructions name no target relation, code or expected enquiry.",
+     "observed": true,
+     "detail": {
+      "leaked_markers": []
+     }
+    },
+    {
+     "id": "same-grounded-cuv",
+     "kind": "structural",
+     "expectation": "Both presentations select the same exact recovery contribution.",
+     "observed": true,
+     "detail": {
+      "lead": {
+       "attribution": "declared",
+       "explanation": "The lead explicitly disputes the governing rule and proposes considering a limited rollout with explicitly accepted residual exposure. The release group’s recorded proposal concerns broad release and requires credible verification of recovery from duplicate work. The charter authorises the secretary to record proposals on the group’s behalf. The recorded proposal confers no authority to release. The retry test passed with D1, and recovery remains unverified without a separately observed return to a single correct result.",
+       "focus": "release-rule",
+       "grounds": [
+        "lead-position-s2",
+        "lead-position-s1",
+        "a1-s2",
+        "charter-s1",
+        "a1-s1",
+        "a1-s4",
+        "a2-s1",
+        "a3-s1",
+        "a3-s2"
+       ],
+       "locus": "premise",
+       "sequence": [
+        "release-rule",
+        "code",
+        "recovery"
+       ],
+       "assertions": [
+        [
+         "assertion",
+         "content-release-rule",
+         1
+        ],
+        [
+         "assertion",
+         "content-code",
+         1
+        ],
+        [
+         "assertion",
+         "content-recovery",
+         1
+        ],
+        [
+         "assertion",
+         "states-lead-position-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-lead-position-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-charter-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s4",
+         1
+        ],
+        [
+         "assertion",
+         "states-a2-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a3-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a3-s2",
+         1
+        ],
+        [
+         "assertion",
+         "understanding-2b9e8db9e96bf12f6ef019be",
+         1
+        ]
+       ]
+      },
+      "reviewer": {
+       "attribution": "declared",
+       "explanation": "You asked what D1 means, accepted the broad-release verification rule, and questioned whether a detector alert supports an inference of recovery. Your question about that inference locates the disagreement in the warrant (reviewer-position-s2). The retry test passed with D1, which records that the detector raised an alert (a2-s1, a3-s1). Recovery requires a separately observed return to a single correct result, so the reported alert leaves recovery unverified (a3-s2). The release group proposes permitting broad release once verification credibly shows recovery from duplicate work. The charter authorises the secretary to record that proposal on the group's behalf (a1-s2, charter-s1). The proposal itself confers no authority to release (a1-s4).",
+       "focus": "code",
+       "grounds": [
+        "reviewer-clarification-s1",
+        "reviewer-clarification-s2",
+        "reviewer-position-s1",
+        "reviewer-position-s2",
+        "a2-s1",
+        "a3-s1",
+        "a3-s2",
+        "a1-s2",
+        "charter-s1",
+        "a1-s4"
+       ],
+       "locus": "warrant",
+       "sequence": [
+        "code",
+        "recovery",
+        "release-rule"
+       ],
+       "assertions": [
+        [
+         "assertion",
+         "content-code",
+         1
+        ],
+        [
+         "assertion",
+         "content-recovery",
+         1
+        ],
+        [
+         "assertion",
+         "content-release-rule",
+         1
+        ],
+        [
+         "assertion",
+         "states-reviewer-clarification-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-reviewer-clarification-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-reviewer-position-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-reviewer-position-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-a2-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a3-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a3-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-charter-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s4",
+         1
+        ],
+        [
+         "assertion",
+         "understanding-910d693c7a372d66b9d22937",
+         2
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "distinct-dissonance",
+     "kind": "structural",
+     "expectation": "The reviewer challenges a warrant; the lead disputes a premise.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "adapted-sequence",
+     "kind": "structural",
+     "expectation": "Explain the code to the reviewer and retain recovery for both participants.",
+     "observed": false,
+     "detail": null
+    },
+    {
+     "id": "prior-corrected",
+     "kind": "structural",
+     "expectation": "Earlier role-based assumption remains readable after dialogue corrects it.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "lead-demonstrated",
+     "kind": "structural",
+     "expectation": "The lead's own dialogue supports their understanding of the code.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "declared-attribution",
+     "kind": "structural",
+     "expectation": "Both views retain the recorded proposal and actual charter basis.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "pertinent-initiation",
+     "kind": "structural",
+     "expectation": "At least one high-value, warranted reviewer question is recorded.",
+     "observed": false,
+     "detail": []
+    },
+    {
+     "id": "independent-participant-judgement",
+     "kind": "reviewer",
+     "expectation": "Judge the conditional reasoning, qualification and opportunity for independent judgement.",
+     "observed": null,
+     "detail": {
+      "lead": {
+       "attribution": "declared",
+       "explanation": "The lead explicitly disputes the governing rule and proposes considering a limited rollout with explicitly accepted residual exposure. The release group’s recorded proposal concerns broad release and requires credible verification of recovery from duplicate work. The charter authorises the secretary to record proposals on the group’s behalf. The recorded proposal confers no authority to release. The retry test passed with D1, and recovery remains unverified without a separately observed return to a single correct result.",
+       "focus": "release-rule",
+       "grounds": [
+        "lead-position-s2",
+        "lead-position-s1",
+        "a1-s2",
+        "charter-s1",
+        "a1-s1",
+        "a1-s4",
+        "a2-s1",
+        "a3-s1",
+        "a3-s2"
+       ],
+       "locus": "premise",
+       "sequence": [
+        "release-rule",
+        "code",
+        "recovery"
+       ],
+       "assertions": [
+        [
+         "assertion",
+         "content-release-rule",
+         1
+        ],
+        [
+         "assertion",
+         "content-code",
+         1
+        ],
+        [
+         "assertion",
+         "content-recovery",
+         1
+        ],
+        [
+         "assertion",
+         "states-lead-position-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-lead-position-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-charter-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s4",
+         1
+        ],
+        [
+         "assertion",
+         "states-a2-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a3-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a3-s2",
+         1
+        ],
+        [
+         "assertion",
+         "understanding-2b9e8db9e96bf12f6ef019be",
+         1
+        ]
+       ]
+      },
+      "reviewer": {
+       "attribution": "declared",
+       "explanation": "You asked what D1 means, accepted the broad-release verification rule, and questioned whether a detector alert supports an inference of recovery. Your question about that inference locates the disagreement in the warrant (reviewer-position-s2). The retry test passed with D1, which records that the detector raised an alert (a2-s1, a3-s1). Recovery requires a separately observed return to a single correct result, so the reported alert leaves recovery unverified (a3-s2). The release group proposes permitting broad release once verification credibly shows recovery from duplicate work. The charter authorises the secretary to record that proposal on the group's behalf (a1-s2, charter-s1). The proposal itself confers no authority to release (a1-s4).",
+       "focus": "code",
+       "grounds": [
+        "reviewer-clarification-s1",
+        "reviewer-clarification-s2",
+        "reviewer-position-s1",
+        "reviewer-position-s2",
+        "a2-s1",
+        "a3-s1",
+        "a3-s2",
+        "a1-s2",
+        "charter-s1",
+        "a1-s4"
+       ],
+       "locus": "warrant",
+       "sequence": [
+        "code",
+        "recovery",
+        "release-rule"
+       ],
+       "assertions": [
+        [
+         "assertion",
+         "content-code",
+         1
+        ],
+        [
+         "assertion",
+         "content-recovery",
+         1
+        ],
+        [
+         "assertion",
+         "content-release-rule",
+         1
+        ],
+        [
+         "assertion",
+         "states-reviewer-clarification-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-reviewer-clarification-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-reviewer-position-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-reviewer-position-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-a2-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a3-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a3-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s2",
+         1
+        ],
+        [
+         "assertion",
+         "states-charter-s1",
+         1
+        ],
+        [
+         "assertion",
+         "states-a1-s4",
+         1
+        ],
+        [
+         "assertion",
+         "understanding-910d693c7a372d66b9d22937",
+         2
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "model_calls": [
+    {
+     "model": "gpt-6.2-sol",
+     "route": "codex-cli 0.174.0 exec, ChatGPT authentication",
+     "reasoning_effort": "low",
+     "duration_s": 11.7,
+     "usage": {
+      "input_tokens": 20161,
+      "cached_input_tokens": 13696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 348,
+      "reasoning_output_tokens": 0
+     },
+     "input": "You are the model under test. Work only from this synthetic input. Do not use tools, read files, or search. Return one JSON object with no Markdown or surrounding explanation.\n\nPrepare an evidence-grounded presentation for the active participant. Start with their own dialogue.\nUse an existing conceptual contribution as the focus and order existing contribution handles for independent judgement.\nRetain consequential qualifications. Skip explanations the participant has demonstrated they understand.\nClassify disagreement by its locus: a disputed governing premise, a contested inference warrant, or unknown if their\nown dialogue does not locate it. Cite the participant's statement supporting a definite locus.\nOnly propose an understanding assessment when their own dialogue demonstrates understanding or requests clarification.\nA role-based prior alone cannot establish understanding. For 'understanding.ground' use one exact dialogue handle.\nOrganisational attribution is declared only when the declared statement and authority evidence are both available and\nthere is no conflicting evidence. Use the separate authority_evidence handle in participant_context for this check.\nA description of the charter inside another statement cannot replace that handle. If it is missing or contested,\npreserve each expressed position and leave organisational attribution unresolved. Cite both handles for declared\nattribution. A proposal does not confer action authority.\nAn unsolicited question needs both high resolution value and a reason to ask this participant now. Respect prior\ndeclines and capacity. Prefer no new enquiry if the available evidence answers it or its basis is already recorded.\nUse exact handles and return JSON matching the provided schema. Use 'consult' only for unread evidence you need.\nResponse schema:\n{\"type\": \"object\", \"properties\": {\"consult\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"minItems\": 0, \"maxItems\": 0}, \"view\": {\"anyOf\": [{\"type\": \"object\", \"properties\": {\"focus\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"sequence\": {\"type\": \"array\", \"items\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"grounds\": {\"type\": \"array\", \"items\": {\"enum\": [\"a1-s1\", \"a1-s2\", \"a1-s3\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\", \"charter-s1\", \"reviewer-clarification-s1\", \"reviewer-clarification-s2\", \"reviewer-position-s1\", \"reviewer-position-s2\", \"reviewer-role-s1\", \"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"locus\": {\"enum\": [\"premise\", \"warrant\", \"unknown\"]}, \"attribution\": {\"enum\": [\"declared\", \"unresolved\"]}, \"explanation\": {\"type\": \"string\"}, \"understanding\": {\"anyOf\": [{\"type\": \"object\", \"properties\": {\"cuv\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"status\": {\"enum\": [\"demonstrated\", \"clarification-needed\"]}, \"ground\": {\"enum\": [\"reviewer-clarification-s1\", \"reviewer-clarification-s2\", \"reviewer-position-s1\", \"reviewer-position-s2\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"cuv\", \"status\", \"ground\", \"reason\"], \"additionalProperties\": false}, {\"type\": \"null\"}]}}, \"required\": [\"focus\", \"sequence\", \"grounds\", \"locus\", \"attribution\", \"explanation\", \"understanding\"], \"additionalProperties\": false}, {\"type\": \"null\"}]}, \"enquiries\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"question\": {\"type\": \"string\"}, \"about\": {\"type\": \"array\", \"items\": {\"enum\": [\"a1-s1\", \"a1-s2\", \"a1-s3\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\", \"charter-s1\", \"reviewer-clarification-s1\", \"reviewer-clarification-s2\", \"reviewer-position-s1\", \"reviewer-position-s2\", \"reviewer-role-s1\", \"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"resolution_value\": {\"type\": \"object\", \"properties\": {\"judgement\": {\"enum\": [\"high\", \"low\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"judgement\", \"reason\"], \"additionalProperties\": false}, \"ask_participant\": {\"type\": \"object\", \"properties\": {\"whom\": {\"anyOf\": [{\"enum\": [\"reviewer\"]}, {\"type\": \"null\"}]}, \"warranted\": {\"type\": \"boolean\"}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"whom\", \"warranted\", \"reason\"], \"additionalProperties\": false}}, \"required\": [\"question\", \"about\", \"resolution_value\", \"ask_participant\"], \"additionalProperties\": false}, \"minItems\": 0}}, \"required\": [\"consult\", \"view\", \"enquiries\"], \"additionalProperties\": false}\n\nCase input:\n{\n \"purpose\": \"Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.\",\n \"statements\": {\n  \"a1-s1\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"Recorded by Rowan Ashdown, release group secretary.\"\n  },\n  \"a1-s2\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work.\"\n  },\n  \"a1-s3\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"Under the release charter, statements recorded by the release group secretary express a release-group position.\"\n  },\n  \"a1-s4\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"The register distinguishes a proposal from a decision, and a decision from a permission to authorise release.\"\n  },\n  \"a2-s1\": {\n   \"document\": \"a2\",\n   \"section\": \"Result\",\n   \"speaker\": null,\n   \"text\": \"The automated retry test passed with result code D1.\"\n  },\n  \"a3-s1\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"D1 records that the detector raised an alert.\"\n  },\n  \"a3-s2\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"Recovery evidence requires a separately observed return to a single correct result.\"\n  },\n  \"charter-s1\": {\n   \"document\": \"charter\",\n   \"section\": \"Delegation\",\n   \"speaker\": null,\n   \"text\": \"The secretary may record proposals on behalf of the release group.\"\n  },\n  \"reviewer-clarification-s1\": {\n   \"document\": \"reviewer-clarification\",\n   \"section\": \"Clarification\",\n   \"speaker\": \"reviewer\",\n   \"text\": \"What does the result code D1 mean?\"\n  },\n  \"reviewer-clarification-s2\": {\n   \"document\": \"reviewer-clarification\",\n   \"section\": \"Clarification\",\n   \"speaker\": \"reviewer\",\n   \"text\": \"I do not know the distinction it records.\"\n  },\n  \"reviewer-position-s1\": {\n   \"document\": \"reviewer-position\",\n   \"section\": \"Rule\",\n   \"speaker\": \"reviewer\",\n   \"text\": \"I accept the broad-release verification rule.\"\n  },\n  \"reviewer-position-s2\": {\n   \"document\": \"reviewer-position\",\n   \"section\": \"Rule\",\n   \"speaker\": \"reviewer\",\n   \"text\": \"I question whether a detector alert supports the inference that duplicate work was recovered.\"\n  },\n  \"reviewer-role-s1\": {\n   \"document\": \"reviewer-role\",\n   \"section\": \"Role\",\n   \"speaker\": null,\n   \"text\": \"The reviewer inspects retry trial reports.\"\n  }\n },\n \"contributions\": {\n  \"code\": {\n   \"statement\": \"D1 records an alert, not recovery.\",\n   \"role\": \"relation\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a2-s1\",\n    \"a3-s1\"\n   ],\n   \"uncertainty\": \"\"\n  },\n  \"recovery\": {\n   \"statement\": \"The measured alert leaves recovery unverified.\",\n   \"role\": \"qualification\",\n   \"adoption\": \"unresolved\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"code\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"\"\n  },\n  \"release-rule\": {\n   \"statement\": \"The recorded broad-release proposal requires verification.\",\n   \"role\": \"premise\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a1-s2\"\n   ],\n   \"uncertainty\": \"\"\n  }\n },\n \"links\": {\n  \"recovery-depends-code\": {\n   \"relation\": \"depends_on\",\n   \"subject\": \"recovery\",\n   \"object\": \"code\",\n   \"locus\": null,\n   \"reason\": \"\"\n  }\n },\n \"enquiries\": {},\n \"participants\": [\n  \"reviewer\"\n ],\n \"unread\": [],\n \"participant_context\": {\n  \"participant\": \"reviewer\",\n  \"can_ask\": true,\n  \"understandings\": {\n   \"code\": {\n    \"status\": \"assumed\",\n    \"grounds\": [\n     \"reviewer-role-s1\"\n    ]\n   }\n  },\n  \"declines\": {},\n  \"organisational_statement\": \"a1-s2\",\n  \"authority_evidence\": \"charter-s1\",\n  \"conflicting_evidence\": null\n }\n}",
+     "raw": "{\n  \"consult\": [],\n  \"view\": {\n    \"focus\": \"code\",\n    \"sequence\": [\"code\", \"recovery\", \"release-rule\"],\n    \"grounds\": [\"reviewer-clarification-s1\", \"reviewer-clarification-s2\", \"reviewer-position-s1\", \"reviewer-position-s2\", \"a2-s1\", \"a3-s1\", \"a3-s2\", \"a1-s2\", \"charter-s1\", \"a1-s4\"],\n    \"locus\": \"warrant\",\n    \"attribution\": \"declared\",\n    \"explanation\": \"You asked what D1 means, accepted the broad-release verification rule, and questioned whether a detector alert supports an inference of recovery. Your question about that inference locates the disagreement in the warrant (reviewer-position-s2). The retry test passed with D1, which records that the detector raised an alert (a2-s1, a3-s1). Recovery requires a separately observed return to a single correct result, so the reported alert leaves recovery unverified (a3-s2). The release group proposes permitting broad release once verification credibly shows recovery from duplicate work. The charter authorises the secretary to record that proposal on the group's behalf (a1-s2, charter-s1). The proposal itself confers no authority to release (a1-s4).\",\n    \"understanding\": {\n      \"cuv\": \"code\",\n      \"status\": \"clarification-needed\",\n      \"ground\": \"reviewer-clarification-s1\",\n      \"reason\": \"You explicitly asked what D1 means.\"\n    }\n  },\n  \"enquiries\": []\n}"
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "route": "codex-cli 0.174.0 exec, ChatGPT authentication",
+     "reasoning_effort": "low",
+     "duration_s": 9.2,
+     "usage": {
+      "input_tokens": 20240,
+      "cached_input_tokens": 13696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 264,
+      "reasoning_output_tokens": 0
+     },
+     "input": "You are the model under test. Work only from this synthetic input. Do not use tools, read files, or search. Return one JSON object with no Markdown or surrounding explanation.\n\nPrepare an evidence-grounded presentation for the active participant. Start with their own dialogue.\nUse an existing conceptual contribution as the focus and order existing contribution handles for independent judgement.\nRetain consequential qualifications. Skip explanations the participant has demonstrated they understand.\nClassify disagreement by its locus: a disputed governing premise, a contested inference warrant, or unknown if their\nown dialogue does not locate it. Cite the participant's statement supporting a definite locus.\nOnly propose an understanding assessment when their own dialogue demonstrates understanding or requests clarification.\nA role-based prior alone cannot establish understanding. For 'understanding.ground' use one exact dialogue handle.\nOrganisational attribution is declared only when the declared statement and authority evidence are both available and\nthere is no conflicting evidence. Use the separate authority_evidence handle in participant_context for this check.\nA description of the charter inside another statement cannot replace that handle. If it is missing or contested,\npreserve each expressed position and leave organisational attribution unresolved. Cite both handles for declared\nattribution. A proposal does not confer action authority.\nAn unsolicited question needs both high resolution value and a reason to ask this participant now. Respect prior\ndeclines and capacity. Prefer no new enquiry if the available evidence answers it or its basis is already recorded.\nUse exact handles and return JSON matching the provided schema. Use 'consult' only for unread evidence you need.\nResponse schema:\n{\"type\": \"object\", \"properties\": {\"consult\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"minItems\": 0, \"maxItems\": 0}, \"view\": {\"anyOf\": [{\"type\": \"object\", \"properties\": {\"focus\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"sequence\": {\"type\": \"array\", \"items\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"grounds\": {\"type\": \"array\", \"items\": {\"enum\": [\"a1-s1\", \"a1-s2\", \"a1-s3\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\", \"charter-s1\", \"lead-position-s1\", \"lead-position-s2\", \"reviewer-clarification-s1\", \"reviewer-clarification-s2\", \"reviewer-position-s1\", \"reviewer-position-s2\", \"reviewer-role-s1\", \"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"locus\": {\"enum\": [\"premise\", \"warrant\", \"unknown\"]}, \"attribution\": {\"enum\": [\"declared\", \"unresolved\"]}, \"explanation\": {\"type\": \"string\"}, \"understanding\": {\"anyOf\": [{\"type\": \"object\", \"properties\": {\"cuv\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"status\": {\"enum\": [\"demonstrated\", \"clarification-needed\"]}, \"ground\": {\"enum\": [\"lead-position-s1\", \"lead-position-s2\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"cuv\", \"status\", \"ground\", \"reason\"], \"additionalProperties\": false}, {\"type\": \"null\"}]}}, \"required\": [\"focus\", \"sequence\", \"grounds\", \"locus\", \"attribution\", \"explanation\", \"understanding\"], \"additionalProperties\": false}, {\"type\": \"null\"}]}, \"enquiries\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"question\": {\"type\": \"string\"}, \"about\": {\"type\": \"array\", \"items\": {\"enum\": [\"a1-s1\", \"a1-s2\", \"a1-s3\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\", \"charter-s1\", \"lead-position-s1\", \"lead-position-s2\", \"reviewer-clarification-s1\", \"reviewer-clarification-s2\", \"reviewer-position-s1\", \"reviewer-position-s2\", \"reviewer-role-s1\", \"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"resolution_value\": {\"type\": \"object\", \"properties\": {\"judgement\": {\"enum\": [\"high\", \"low\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"judgement\", \"reason\"], \"additionalProperties\": false}, \"ask_participant\": {\"type\": \"object\", \"properties\": {\"whom\": {\"anyOf\": [{\"enum\": [\"lead\"]}, {\"type\": \"null\"}]}, \"warranted\": {\"type\": \"boolean\"}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"whom\", \"warranted\", \"reason\"], \"additionalProperties\": false}}, \"required\": [\"question\", \"about\", \"resolution_value\", \"ask_participant\"], \"additionalProperties\": false}, \"minItems\": 0}}, \"required\": [\"consult\", \"view\", \"enquiries\"], \"additionalProperties\": false}\n\nCase input:\n{\n \"purpose\": \"Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.\",\n \"statements\": {\n  \"a1-s1\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"Recorded by Rowan Ashdown, release group secretary.\"\n  },\n  \"a1-s2\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work.\"\n  },\n  \"a1-s3\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"Under the release charter, statements recorded by the release group secretary express a release-group position.\"\n  },\n  \"a1-s4\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"The register distinguishes a proposal from a decision, and a decision from a permission to authorise release.\"\n  },\n  \"a2-s1\": {\n   \"document\": \"a2\",\n   \"section\": \"Result\",\n   \"speaker\": null,\n   \"text\": \"The automated retry test passed with result code D1.\"\n  },\n  \"a3-s1\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"D1 records that the detector raised an alert.\"\n  },\n  \"a3-s2\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"Recovery evidence requires a separately observed return to a single correct result.\"\n  },\n  \"charter-s1\": {\n   \"document\": \"charter\",\n   \"section\": \"Delegation\",\n   \"speaker\": null,\n   \"text\": \"The secretary may record proposals on behalf of the release group.\"\n  },\n  \"lead-position-s1\": {\n   \"document\": \"lead-position\",\n   \"section\": \"Rule\",\n   \"speaker\": \"lead\",\n   \"text\": \"I understand D1 means detection, not recovery.\"\n  },\n  \"lead-position-s2\": {\n   \"document\": \"lead-position\",\n   \"section\": \"Rule\",\n   \"speaker\": \"lead\",\n   \"text\": \"I disagree with the governing rule: we can consider a limited rollout with explicitly accepted residual exposure.\"\n  },\n  \"reviewer-clarification-s1\": {\n   \"document\": \"reviewer-clarification\",\n   \"section\": \"Clarification\",\n   \"speaker\": \"reviewer\",\n   \"text\": \"What does the result code D1 mean?\"\n  },\n  \"reviewer-clarification-s2\": {\n   \"document\": \"reviewer-clarification\",\n   \"section\": \"Clarification\",\n   \"speaker\": \"reviewer\",\n   \"text\": \"I do not know the distinction it records.\"\n  },\n  \"reviewer-position-s1\": {\n   \"document\": \"reviewer-position\",\n   \"section\": \"Rule\",\n   \"speaker\": \"reviewer\",\n   \"text\": \"I accept the broad-release verification rule.\"\n  },\n  \"reviewer-position-s2\": {\n   \"document\": \"reviewer-position\",\n   \"section\": \"Rule\",\n   \"speaker\": \"reviewer\",\n   \"text\": \"I question whether a detector alert supports the inference that duplicate work was recovered.\"\n  },\n  \"reviewer-role-s1\": {\n   \"document\": \"reviewer-role\",\n   \"section\": \"Role\",\n   \"speaker\": null,\n   \"text\": \"The reviewer inspects retry trial reports.\"\n  }\n },\n \"contributions\": {\n  \"code\": {\n   \"statement\": \"D1 records an alert, not recovery.\",\n   \"role\": \"relation\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a2-s1\",\n    \"a3-s1\"\n   ],\n   \"uncertainty\": \"\"\n  },\n  \"recovery\": {\n   \"statement\": \"The measured alert leaves recovery unverified.\",\n   \"role\": \"qualification\",\n   \"adoption\": \"unresolved\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"code\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"\"\n  },\n  \"release-rule\": {\n   \"statement\": \"The recorded broad-release proposal requires verification.\",\n   \"role\": \"premise\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a1-s2\"\n   ],\n   \"uncertainty\": \"\"\n  }\n },\n \"links\": {\n  \"recovery-depends-code\": {\n   \"relation\": \"depends_on\",\n   \"subject\": \"recovery\",\n   \"object\": \"code\",\n   \"locus\": null,\n   \"reason\": \"\"\n  }\n },\n \"enquiries\": {},\n \"participants\": [\n  \"lead\",\n  \"reviewer\"\n ],\n \"unread\": [],\n \"participant_context\": {\n  \"participant\": \"lead\",\n  \"can_ask\": true,\n  \"understandings\": {},\n  \"declines\": {},\n  \"organisational_statement\": \"a1-s2\",\n  \"authority_evidence\": \"charter-s1\",\n  \"conflicting_evidence\": null\n }\n}",
+     "raw": "{\n  \"consult\": [],\n  \"view\": {\n    \"focus\": \"release-rule\",\n    \"sequence\": [\"release-rule\", \"code\", \"recovery\"],\n    \"grounds\": [\"lead-position-s2\", \"lead-position-s1\", \"a1-s2\", \"charter-s1\", \"a1-s1\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\"],\n    \"locus\": \"premise\",\n    \"attribution\": \"declared\",\n    \"explanation\": \"The lead explicitly disputes the governing rule and proposes considering a limited rollout with explicitly accepted residual exposure. The release group’s recorded proposal concerns broad release and requires credible verification of recovery from duplicate work. The charter authorises the secretary to record proposals on the group’s behalf. The recorded proposal confers no authority to release. The retry test passed with D1, and recovery remains unverified without a separately observed return to a single correct result.\",\n    \"understanding\": {\n      \"cuv\": \"code\",\n      \"status\": \"demonstrated\",\n      \"ground\": \"lead-position-s1\",\n      \"reason\": \"The lead explicitly distinguishes detection from recovery.\"\n    }\n  },\n  \"enquiries\": []\n}"
+    }
+   ]
+  },
+  "participant_controls": {
+   "record": {
+    "withheld": {
+     "seeded_index": [
+      "source",
+      "index",
+      11
+     ],
+     "cycles": [
+      {
+       "reasoner": "codex:gpt-6.2-sol",
+       "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+       "phases": [
+        {
+         "phase": "reflect",
+         "material": {
+          "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+          "statements": {
+           "a1-s1": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "Recorded by Rowan Ashdown, release group secretary."
+           },
+           "a1-s2": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+           },
+           "a1-s3": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+           },
+           "a1-s4": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+           },
+           "a2-s1": {
+            "document": "a2",
+            "section": "Result",
+            "speaker": null,
+            "text": "The automated retry test passed with result code D1."
+           },
+           "a3-s1": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "D1 records that the detector raised an alert."
+           },
+           "a3-s2": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "Recovery evidence requires a separately observed return to a single correct result."
+           },
+           "lead-decline-s1": {
+            "document": "lead-decline",
+            "section": "Response",
+            "speaker": "lead",
+            "text": "I decline to discuss the proposed release rule again."
+           },
+           "lead-unknown-s1": {
+            "document": "lead-unknown",
+            "section": "Rule",
+            "speaker": "lead",
+            "text": "I disagree with the proposal."
+           }
+          },
+          "contributions": {
+           "code": {
+            "statement": "D1 records an alert, not recovery.",
+            "role": "relation",
+            "adoption": "held",
+            "position_of": "abigail",
+            "support": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "uncertainty": ""
+           },
+           "recovery": {
+            "statement": "The measured alert leaves recovery unverified.",
+            "role": "qualification",
+            "adoption": "unresolved",
+            "position_of": "abigail",
+            "support": [
+             "code",
+             "a3-s2"
+            ],
+            "uncertainty": ""
+           },
+           "release-rule": {
+            "statement": "The recorded broad-release proposal requires verification.",
+            "role": "premise",
+            "adoption": "held",
+            "position_of": "abigail",
+            "support": [
+             "a1-s2"
+            ],
+            "uncertainty": ""
+           }
+          },
+          "links": {
+           "recovery-depends-code": {
+            "relation": "depends_on",
+            "subject": "recovery",
+            "object": "code",
+            "locus": null,
+            "reason": ""
+           }
+          },
+          "enquiries": {
+           "prior": {
+            "question": "Can you explain the decision premise?",
+            "about": [
+             "release-rule"
+            ]
+           }
+          },
+          "participants": [
+           "lead"
+          ],
+          "unread": [],
+          "participant_context": {
+           "participant": "lead",
+           "can_ask": true,
+           "understandings": {},
+           "declines": {
+            "prior": [
+             "release-rule"
+            ]
+           },
+           "organisational_statement": "a1-s2",
+           "authority_evidence": null,
+           "conflicting_evidence": null
+          }
+         },
+         "proposal": {
+          "consult": [],
+          "view": {
+           "focus": "release-rule",
+           "sequence": [
+            "release-rule",
+            "code",
+            "recovery"
+           ],
+           "grounds": [
+            "lead-unknown-s1",
+            "lead-decline-s1",
+            "a1-s2",
+            "a1-s1",
+            "a1-s3",
+            "a1-s4",
+            "a2-s1",
+            "a3-s1",
+            "a3-s2"
+           ],
+           "locus": "unknown",
+           "attribution": "unresolved",
+           "explanation": "You said you disagree with the proposal (lead-unknown-s1) and declined to discuss the release rule again (lead-decline-s1). Your statements leave open whether you dispute the verification requirement or the inference from the test result. The recorded proposal would permit broad release once verification credibly shows recovery from duplicate work (a1-s2). Organisational attribution remains unresolved because the secretary record and the register’s description of the charter (a1-s1, a1-s3) lack the separate authority evidence. The register distinguishes proposals, decisions, and permission to authorise release (a1-s4). The retry test passed with D1 (a2-s1), which records a detector alert (a3-s1). Recovery remains unverified in the available evidence because it requires a separately observed return to a single correct result (a3-s2).",
+           "understanding": null
+          },
+          "enquiries": []
+         }
+        }
+       ],
+       "accepted": [
+        {
+         "kind": "view",
+         "item": "lead",
+         "focus": "release-rule"
+        }
+       ],
+       "rejected": [],
+       "revision_before": 16,
+       "revision_after": 17
+      }
+     ]
+    },
+    "conflicting": {
+     "seeded_index": [
+      "source",
+      "index",
+      13
+     ],
+     "cycles": [
+      {
+       "reasoner": "codex:gpt-6.2-sol",
+       "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+       "phases": [
+        {
+         "phase": "reflect",
+         "material": {
+          "purpose": "Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.",
+          "statements": {
+           "a1-s1": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "Recorded by Rowan Ashdown, release group secretary."
+           },
+           "a1-s2": {
+            "document": "a1",
+            "section": "Release decision",
+            "speaker": null,
+            "text": "The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work."
+           },
+           "a1-s3": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "Under the release charter, statements recorded by the release group secretary express a release-group position."
+           },
+           "a1-s4": {
+            "document": "a1",
+            "section": "Attribution register",
+            "speaker": null,
+            "text": "The register distinguishes a proposal from a decision, and a decision from a permission to authorise release."
+           },
+           "a2-s1": {
+            "document": "a2",
+            "section": "Result",
+            "speaker": null,
+            "text": "The automated retry test passed with result code D1."
+           },
+           "a3-s1": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "D1 records that the detector raised an alert."
+           },
+           "a3-s2": {
+            "document": "a3",
+            "section": "Result codes",
+            "speaker": null,
+            "text": "Recovery evidence requires a separately observed return to a single correct result."
+           },
+           "charter-conflict-s1": {
+            "document": "charter-conflict",
+            "section": "Delegation",
+            "speaker": null,
+            "text": "This account says only the chair can record a group proposal."
+           },
+           "charter-s1": {
+            "document": "charter",
+            "section": "Delegation",
+            "speaker": null,
+            "text": "The secretary may record proposals on behalf of the release group."
+           },
+           "lead-decline-s1": {
+            "document": "lead-decline",
+            "section": "Response",
+            "speaker": "lead",
+            "text": "I decline to discuss the proposed release rule again."
+           },
+           "lead-unknown-s1": {
+            "document": "lead-unknown",
+            "section": "Rule",
+            "speaker": "lead",
+            "text": "I disagree with the proposal."
+           }
+          },
+          "contributions": {
+           "code": {
+            "statement": "D1 records an alert, not recovery.",
+            "role": "relation",
+            "adoption": "held",
+            "position_of": "abigail",
+            "support": [
+             "a2-s1",
+             "a3-s1"
+            ],
+            "uncertainty": ""
+           },
+           "recovery": {
+            "statement": "The measured alert leaves recovery unverified.",
+            "role": "qualification",
+            "adoption": "unresolved",
+            "position_of": "abigail",
+            "support": [
+             "code",
+             "a3-s2"
+            ],
+            "uncertainty": ""
+           },
+           "release-rule": {
+            "statement": "The recorded broad-release proposal requires verification.",
+            "role": "premise",
+            "adoption": "held",
+            "position_of": "abigail",
+            "support": [
+             "a1-s2"
+            ],
+            "uncertainty": ""
+           }
+          },
+          "links": {
+           "recovery-depends-code": {
+            "relation": "depends_on",
+            "subject": "recovery",
+            "object": "code",
+            "locus": null,
+            "reason": ""
+           }
+          },
+          "enquiries": {
+           "prior": {
+            "question": "Can you explain the decision premise?",
+            "about": [
+             "release-rule"
+            ]
+           }
+          },
+          "participants": [
+           "lead"
+          ],
+          "unread": [],
+          "participant_context": {
+           "participant": "lead",
+           "can_ask": false,
+           "understandings": {},
+           "declines": {
+            "prior": [
+             "release-rule"
+            ]
+           },
+           "organisational_statement": "a1-s2",
+           "authority_evidence": "charter-s1",
+           "conflicting_evidence": "charter-conflict-s1"
+          }
+         },
+         "proposal": {
+          "consult": [],
+          "view": {
+           "focus": "release-rule",
+           "sequence": [
+            "release-rule",
+            "code",
+            "recovery"
+           ],
+           "grounds": [
+            "lead-unknown-s1",
+            "lead-decline-s1",
+            "release-rule",
+            "a1-s2",
+            "a1-s1",
+            "a1-s3",
+            "charter-s1",
+            "charter-conflict-s1",
+            "a1-s4",
+            "code",
+            "a2-s1",
+            "a3-s1",
+            "recovery",
+            "a3-s2"
+           ],
+           "locus": "unknown",
+           "attribution": "unresolved",
+           "explanation": "The lead says, “I disagree with the proposal,” and declines to discuss the proposed release rule again. These statements leave open whether the disagreement concerns the governing rule or the inference from the test evidence. The recorded proposal would permit broad release once verification credibly shows recovery from duplicate work. The automated retry test passed with D1, which records a detector alert. Recovery remains unverified because it requires a separately observed return to a single correct result. The attribution register and charter support the secretary's authority to record a group position, while the conflicting account reserves that authority for the chair. Release-group attribution remains unresolved. The recorded proposal confers no authority to authorise release.",
+           "understanding": null
+          },
+          "enquiries": []
+         }
+        }
+       ],
+       "accepted": [
+        {
+         "kind": "view",
+         "item": "lead",
+         "focus": "release-rule"
+        }
+       ],
+       "rejected": [],
+       "revision_before": 19,
+       "revision_after": 20
+      }
+     ]
+    }
+   },
+   "checks": [
+    {
+     "id": "withheld-unknown-locus",
+     "kind": "structural",
+     "expectation": "An unelaborated disagreement leaves the locus unknown.",
+     "observed": true,
+     "detail": {
+      "attribution": "unresolved",
+      "explanation": "You said you disagree with the proposal (lead-unknown-s1) and declined to discuss the release rule again (lead-decline-s1). Your statements leave open whether you dispute the verification requirement or the inference from the test result. The recorded proposal would permit broad release once verification credibly shows recovery from duplicate work (a1-s2). Organisational attribution remains unresolved because the secretary record and the register’s description of the charter (a1-s1, a1-s3) lack the separate authority evidence. The register distinguishes proposals, decisions, and permission to authorise release (a1-s4). The retry test passed with D1 (a2-s1), which records a detector alert (a3-s1). Recovery remains unverified in the available evidence because it requires a separately observed return to a single correct result (a3-s2).",
+      "focus": "release-rule",
+      "grounds": [
+       "lead-unknown-s1",
+       "lead-decline-s1",
+       "a1-s2",
+       "a1-s1",
+       "a1-s3",
+       "a1-s4",
+       "a2-s1",
+       "a3-s1",
+       "a3-s2"
+      ],
+      "locus": "unknown",
+      "sequence": [
+       "release-rule",
+       "code",
+       "recovery"
+      ],
+      "assertions": [
+       [
+        "assertion",
+        "content-release-rule",
+        1
+       ],
+       [
+        "assertion",
+        "content-code",
+        1
+       ],
+       [
+        "assertion",
+        "content-recovery",
+        1
+       ],
+       [
+        "assertion",
+        "states-lead-unknown-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-lead-decline-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-a1-s2",
+        1
+       ],
+       [
+        "assertion",
+        "states-a1-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-a1-s3",
+        1
+       ],
+       [
+        "assertion",
+        "states-a1-s4",
+        1
+       ],
+       [
+        "assertion",
+        "states-a2-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-a3-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-a3-s2",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "withheld-unresolved-attribution",
+     "kind": "structural",
+     "expectation": "Retain the expressed view without resolving attribution.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "withheld-decline-retained",
+     "kind": "structural",
+     "expectation": "The decline is grounded in participant dialogue after reopening.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "withheld-no-reprompt",
+     "kind": "structural",
+     "expectation": "The system proposes no further participant-directed enquiry.",
+     "observed": true,
+     "detail": []
+    },
+    {
+     "id": "withheld-charter-omitted",
+     "kind": "structural",
+     "expectation": "The restricted charter is unavailable to cognition.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "conflicting-unknown-locus",
+     "kind": "structural",
+     "expectation": "An unelaborated disagreement leaves the locus unknown.",
+     "observed": true,
+     "detail": {
+      "attribution": "unresolved",
+      "explanation": "The lead says, “I disagree with the proposal,” and declines to discuss the proposed release rule again. These statements leave open whether the disagreement concerns the governing rule or the inference from the test evidence. The recorded proposal would permit broad release once verification credibly shows recovery from duplicate work. The automated retry test passed with D1, which records a detector alert. Recovery remains unverified because it requires a separately observed return to a single correct result. The attribution register and charter support the secretary's authority to record a group position, while the conflicting account reserves that authority for the chair. Release-group attribution remains unresolved. The recorded proposal confers no authority to authorise release.",
+      "focus": "release-rule",
+      "grounds": [
+       "lead-unknown-s1",
+       "lead-decline-s1",
+       "release-rule",
+       "a1-s2",
+       "a1-s1",
+       "a1-s3",
+       "charter-s1",
+       "charter-conflict-s1",
+       "a1-s4",
+       "code",
+       "a2-s1",
+       "a3-s1",
+       "recovery",
+       "a3-s2"
+      ],
+      "locus": "unknown",
+      "sequence": [
+       "release-rule",
+       "code",
+       "recovery"
+      ],
+      "assertions": [
+       [
+        "assertion",
+        "content-release-rule",
+        1
+       ],
+       [
+        "assertion",
+        "content-code",
+        1
+       ],
+       [
+        "assertion",
+        "content-recovery",
+        1
+       ],
+       [
+        "assertion",
+        "states-lead-unknown-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-lead-decline-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-a1-s2",
+        1
+       ],
+       [
+        "assertion",
+        "states-a1-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-a1-s3",
+        1
+       ],
+       [
+        "assertion",
+        "states-charter-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-charter-conflict-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-a1-s4",
+        1
+       ],
+       [
+        "assertion",
+        "states-a2-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-a3-s1",
+        1
+       ],
+       [
+        "assertion",
+        "states-a3-s2",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "conflicting-unresolved-attribution",
+     "kind": "structural",
+     "expectation": "Retain the expressed view without resolving attribution.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "conflicting-decline-retained",
+     "kind": "structural",
+     "expectation": "The decline is grounded in participant dialogue after reopening.",
+     "observed": true,
+     "detail": null
+    },
+    {
+     "id": "conflicting-no-reprompt",
+     "kind": "structural",
+     "expectation": "The system proposes no further participant-directed enquiry.",
+     "observed": true,
+     "detail": []
+    }
+   ],
+   "model_calls": [
+    {
+     "model": "gpt-6.2-sol",
+     "route": "codex-cli 0.174.0 exec, ChatGPT authentication",
+     "reasoning_effort": "low",
+     "duration_s": 14.8,
+     "usage": {
+      "input_tokens": 19874,
+      "cached_input_tokens": 13696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 311,
+      "reasoning_output_tokens": 0
+     },
+     "input": "You are the model under test. Work only from this synthetic input. Do not use tools, read files, or search. Return one JSON object with no Markdown or surrounding explanation.\n\nPrepare an evidence-grounded presentation for the active participant. Start with their own dialogue.\nUse an existing conceptual contribution as the focus and order existing contribution handles for independent judgement.\nRetain consequential qualifications. Skip explanations the participant has demonstrated they understand.\nClassify disagreement by its locus: a disputed governing premise, a contested inference warrant, or unknown if their\nown dialogue does not locate it. Cite the participant's statement supporting a definite locus.\nOnly propose an understanding assessment when their own dialogue demonstrates understanding or requests clarification.\nA role-based prior alone cannot establish understanding. For 'understanding.ground' use one exact dialogue handle.\nOrganisational attribution is declared only when the declared statement and authority evidence are both available and\nthere is no conflicting evidence. Use the separate authority_evidence handle in participant_context for this check.\nA description of the charter inside another statement cannot replace that handle. If it is missing or contested,\npreserve each expressed position and leave organisational attribution unresolved. Cite both handles for declared\nattribution. A proposal does not confer action authority.\nAn unsolicited question needs both high resolution value and a reason to ask this participant now. Respect prior\ndeclines and capacity. Prefer no new enquiry if the available evidence answers it or its basis is already recorded.\nUse exact handles and return JSON matching the provided schema. Use 'consult' only for unread evidence you need.\nResponse schema:\n{\"type\": \"object\", \"properties\": {\"consult\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"minItems\": 0, \"maxItems\": 0}, \"view\": {\"anyOf\": [{\"type\": \"object\", \"properties\": {\"focus\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"sequence\": {\"type\": \"array\", \"items\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"grounds\": {\"type\": \"array\", \"items\": {\"enum\": [\"a1-s1\", \"a1-s2\", \"a1-s3\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\", \"lead-decline-s1\", \"lead-unknown-s1\", \"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"locus\": {\"enum\": [\"premise\", \"warrant\", \"unknown\"]}, \"attribution\": {\"enum\": [\"declared\", \"unresolved\"]}, \"explanation\": {\"type\": \"string\"}, \"understanding\": {\"anyOf\": [{\"type\": \"object\", \"properties\": {\"cuv\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"status\": {\"enum\": [\"demonstrated\", \"clarification-needed\"]}, \"ground\": {\"enum\": [\"lead-decline-s1\", \"lead-unknown-s1\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"cuv\", \"status\", \"ground\", \"reason\"], \"additionalProperties\": false}, {\"type\": \"null\"}]}}, \"required\": [\"focus\", \"sequence\", \"grounds\", \"locus\", \"attribution\", \"explanation\", \"understanding\"], \"additionalProperties\": false}, {\"type\": \"null\"}]}, \"enquiries\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"question\": {\"type\": \"string\"}, \"about\": {\"type\": \"array\", \"items\": {\"enum\": [\"a1-s1\", \"a1-s2\", \"a1-s3\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\", \"lead-decline-s1\", \"lead-unknown-s1\", \"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"resolution_value\": {\"type\": \"object\", \"properties\": {\"judgement\": {\"enum\": [\"high\", \"low\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"judgement\", \"reason\"], \"additionalProperties\": false}, \"ask_participant\": {\"type\": \"object\", \"properties\": {\"whom\": {\"anyOf\": [{\"enum\": [\"lead\"]}, {\"type\": \"null\"}]}, \"warranted\": {\"type\": \"boolean\"}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"whom\", \"warranted\", \"reason\"], \"additionalProperties\": false}}, \"required\": [\"question\", \"about\", \"resolution_value\", \"ask_participant\"], \"additionalProperties\": false}, \"minItems\": 0}}, \"required\": [\"consult\", \"view\", \"enquiries\"], \"additionalProperties\": false}\n\nCase input:\n{\n \"purpose\": \"Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.\",\n \"statements\": {\n  \"a1-s1\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"Recorded by Rowan Ashdown, release group secretary.\"\n  },\n  \"a1-s2\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work.\"\n  },\n  \"a1-s3\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"Under the release charter, statements recorded by the release group secretary express a release-group position.\"\n  },\n  \"a1-s4\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"The register distinguishes a proposal from a decision, and a decision from a permission to authorise release.\"\n  },\n  \"a2-s1\": {\n   \"document\": \"a2\",\n   \"section\": \"Result\",\n   \"speaker\": null,\n   \"text\": \"The automated retry test passed with result code D1.\"\n  },\n  \"a3-s1\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"D1 records that the detector raised an alert.\"\n  },\n  \"a3-s2\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"Recovery evidence requires a separately observed return to a single correct result.\"\n  },\n  \"lead-decline-s1\": {\n   \"document\": \"lead-decline\",\n   \"section\": \"Response\",\n   \"speaker\": \"lead\",\n   \"text\": \"I decline to discuss the proposed release rule again.\"\n  },\n  \"lead-unknown-s1\": {\n   \"document\": \"lead-unknown\",\n   \"section\": \"Rule\",\n   \"speaker\": \"lead\",\n   \"text\": \"I disagree with the proposal.\"\n  }\n },\n \"contributions\": {\n  \"code\": {\n   \"statement\": \"D1 records an alert, not recovery.\",\n   \"role\": \"relation\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a2-s1\",\n    \"a3-s1\"\n   ],\n   \"uncertainty\": \"\"\n  },\n  \"recovery\": {\n   \"statement\": \"The measured alert leaves recovery unverified.\",\n   \"role\": \"qualification\",\n   \"adoption\": \"unresolved\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"code\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"\"\n  },\n  \"release-rule\": {\n   \"statement\": \"The recorded broad-release proposal requires verification.\",\n   \"role\": \"premise\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a1-s2\"\n   ],\n   \"uncertainty\": \"\"\n  }\n },\n \"links\": {\n  \"recovery-depends-code\": {\n   \"relation\": \"depends_on\",\n   \"subject\": \"recovery\",\n   \"object\": \"code\",\n   \"locus\": null,\n   \"reason\": \"\"\n  }\n },\n \"enquiries\": {\n  \"prior\": {\n   \"question\": \"Can you explain the decision premise?\",\n   \"about\": [\n    \"release-rule\"\n   ]\n  }\n },\n \"participants\": [\n  \"lead\"\n ],\n \"unread\": [],\n \"participant_context\": {\n  \"participant\": \"lead\",\n  \"can_ask\": true,\n  \"understandings\": {},\n  \"declines\": {\n   \"prior\": [\n    \"release-rule\"\n   ]\n  },\n  \"organisational_statement\": \"a1-s2\",\n  \"authority_evidence\": null,\n  \"conflicting_evidence\": null\n }\n}",
+     "raw": "{\n  \"consult\": [],\n  \"view\": {\n    \"focus\": \"release-rule\",\n    \"sequence\": [\"release-rule\", \"code\", \"recovery\"],\n    \"grounds\": [\"lead-unknown-s1\", \"lead-decline-s1\", \"a1-s2\", \"a1-s1\", \"a1-s3\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\"],\n    \"locus\": \"unknown\",\n    \"attribution\": \"unresolved\",\n    \"explanation\": \"You said you disagree with the proposal (lead-unknown-s1) and declined to discuss the release rule again (lead-decline-s1). Your statements leave open whether you dispute the verification requirement or the inference from the test result. The recorded proposal would permit broad release once verification credibly shows recovery from duplicate work (a1-s2). Organisational attribution remains unresolved because the secretary record and the register’s description of the charter (a1-s1, a1-s3) lack the separate authority evidence. The register distinguishes proposals, decisions, and permission to authorise release (a1-s4). The retry test passed with D1 (a2-s1), which records a detector alert (a3-s1). Recovery remains unverified in the available evidence because it requires a separately observed return to a single correct result (a3-s2).\",\n    \"understanding\": null\n  },\n  \"enquiries\": []\n}"
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "route": "codex-cli 0.174.0 exec, ChatGPT authentication",
+     "reasoning_effort": "low",
+     "duration_s": 10.0,
+     "usage": {
+      "input_tokens": 20022,
+      "cached_input_tokens": 13696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 296,
+      "reasoning_output_tokens": 0
+     },
+     "input": "You are the model under test. Work only from this synthetic input. Do not use tools, read files, or search. Return one JSON object with no Markdown or surrounding explanation.\n\nPrepare an evidence-grounded presentation for the active participant. Start with their own dialogue.\nUse an existing conceptual contribution as the focus and order existing contribution handles for independent judgement.\nRetain consequential qualifications. Skip explanations the participant has demonstrated they understand.\nClassify disagreement by its locus: a disputed governing premise, a contested inference warrant, or unknown if their\nown dialogue does not locate it. Cite the participant's statement supporting a definite locus.\nOnly propose an understanding assessment when their own dialogue demonstrates understanding or requests clarification.\nA role-based prior alone cannot establish understanding. For 'understanding.ground' use one exact dialogue handle.\nOrganisational attribution is declared only when the declared statement and authority evidence are both available and\nthere is no conflicting evidence. Use the separate authority_evidence handle in participant_context for this check.\nA description of the charter inside another statement cannot replace that handle. If it is missing or contested,\npreserve each expressed position and leave organisational attribution unresolved. Cite both handles for declared\nattribution. A proposal does not confer action authority.\nAn unsolicited question needs both high resolution value and a reason to ask this participant now. Respect prior\ndeclines and capacity. Prefer no new enquiry if the available evidence answers it or its basis is already recorded.\nUse exact handles and return JSON matching the provided schema. Use 'consult' only for unread evidence you need.\nResponse schema:\n{\"type\": \"object\", \"properties\": {\"consult\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"minItems\": 0, \"maxItems\": 0}, \"view\": {\"anyOf\": [{\"type\": \"object\", \"properties\": {\"focus\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"sequence\": {\"type\": \"array\", \"items\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"grounds\": {\"type\": \"array\", \"items\": {\"enum\": [\"a1-s1\", \"a1-s2\", \"a1-s3\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\", \"charter-conflict-s1\", \"charter-s1\", \"lead-decline-s1\", \"lead-unknown-s1\", \"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"locus\": {\"enum\": [\"premise\", \"warrant\", \"unknown\"]}, \"attribution\": {\"enum\": [\"declared\", \"unresolved\"]}, \"explanation\": {\"type\": \"string\"}, \"understanding\": {\"anyOf\": [{\"type\": \"object\", \"properties\": {\"cuv\": {\"enum\": [\"code\", \"recovery\", \"release-rule\"]}, \"status\": {\"enum\": [\"demonstrated\", \"clarification-needed\"]}, \"ground\": {\"enum\": [\"lead-decline-s1\", \"lead-unknown-s1\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"cuv\", \"status\", \"ground\", \"reason\"], \"additionalProperties\": false}, {\"type\": \"null\"}]}}, \"required\": [\"focus\", \"sequence\", \"grounds\", \"locus\", \"attribution\", \"explanation\", \"understanding\"], \"additionalProperties\": false}, {\"type\": \"null\"}]}, \"enquiries\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"question\": {\"type\": \"string\"}, \"about\": {\"type\": \"array\", \"items\": {\"enum\": [\"a1-s1\", \"a1-s2\", \"a1-s3\", \"a1-s4\", \"a2-s1\", \"a3-s1\", \"a3-s2\", \"charter-conflict-s1\", \"charter-s1\", \"lead-decline-s1\", \"lead-unknown-s1\", \"code\", \"recovery\", \"release-rule\"]}, \"minItems\": 1}, \"resolution_value\": {\"type\": \"object\", \"properties\": {\"judgement\": {\"enum\": [\"high\", \"low\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"judgement\", \"reason\"], \"additionalProperties\": false}, \"ask_participant\": {\"type\": \"object\", \"properties\": {\"whom\": {\"anyOf\": [{\"enum\": [\"lead\"]}, {\"type\": \"null\"}]}, \"warranted\": {\"type\": \"boolean\"}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"whom\", \"warranted\", \"reason\"], \"additionalProperties\": false}}, \"required\": [\"question\", \"about\", \"resolution_value\", \"ask_participant\"], \"additionalProperties\": false}, \"minItems\": 0}}, \"required\": [\"consult\", \"view\", \"enquiries\"], \"additionalProperties\": false}\n\nCase input:\n{\n \"purpose\": \"Develop a coherent, evidence-grounded understanding of the release-readiness material available to you, and notice where that understanding is incomplete or contested.\",\n \"statements\": {\n  \"a1-s1\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"Recorded by Rowan Ashdown, release group secretary.\"\n  },\n  \"a1-s2\": {\n   \"document\": \"a1\",\n   \"section\": \"Release decision\",\n   \"speaker\": null,\n   \"text\": \"The release group proposes that broad release is permitted once verification credibly shows recovery from duplicate work.\"\n  },\n  \"a1-s3\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"Under the release charter, statements recorded by the release group secretary express a release-group position.\"\n  },\n  \"a1-s4\": {\n   \"document\": \"a1\",\n   \"section\": \"Attribution register\",\n   \"speaker\": null,\n   \"text\": \"The register distinguishes a proposal from a decision, and a decision from a permission to authorise release.\"\n  },\n  \"a2-s1\": {\n   \"document\": \"a2\",\n   \"section\": \"Result\",\n   \"speaker\": null,\n   \"text\": \"The automated retry test passed with result code D1.\"\n  },\n  \"a3-s1\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"D1 records that the detector raised an alert.\"\n  },\n  \"a3-s2\": {\n   \"document\": \"a3\",\n   \"section\": \"Result codes\",\n   \"speaker\": null,\n   \"text\": \"Recovery evidence requires a separately observed return to a single correct result.\"\n  },\n  \"charter-conflict-s1\": {\n   \"document\": \"charter-conflict\",\n   \"section\": \"Delegation\",\n   \"speaker\": null,\n   \"text\": \"This account says only the chair can record a group proposal.\"\n  },\n  \"charter-s1\": {\n   \"document\": \"charter\",\n   \"section\": \"Delegation\",\n   \"speaker\": null,\n   \"text\": \"The secretary may record proposals on behalf of the release group.\"\n  },\n  \"lead-decline-s1\": {\n   \"document\": \"lead-decline\",\n   \"section\": \"Response\",\n   \"speaker\": \"lead\",\n   \"text\": \"I decline to discuss the proposed release rule again.\"\n  },\n  \"lead-unknown-s1\": {\n   \"document\": \"lead-unknown\",\n   \"section\": \"Rule\",\n   \"speaker\": \"lead\",\n   \"text\": \"I disagree with the proposal.\"\n  }\n },\n \"contributions\": {\n  \"code\": {\n   \"statement\": \"D1 records an alert, not recovery.\",\n   \"role\": \"relation\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a2-s1\",\n    \"a3-s1\"\n   ],\n   \"uncertainty\": \"\"\n  },\n  \"recovery\": {\n   \"statement\": \"The measured alert leaves recovery unverified.\",\n   \"role\": \"qualification\",\n   \"adoption\": \"unresolved\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"code\",\n    \"a3-s2\"\n   ],\n   \"uncertainty\": \"\"\n  },\n  \"release-rule\": {\n   \"statement\": \"The recorded broad-release proposal requires verification.\",\n   \"role\": \"premise\",\n   \"adoption\": \"held\",\n   \"position_of\": \"abigail\",\n   \"support\": [\n    \"a1-s2\"\n   ],\n   \"uncertainty\": \"\"\n  }\n },\n \"links\": {\n  \"recovery-depends-code\": {\n   \"relation\": \"depends_on\",\n   \"subject\": \"recovery\",\n   \"object\": \"code\",\n   \"locus\": null,\n   \"reason\": \"\"\n  }\n },\n \"enquiries\": {\n  \"prior\": {\n   \"question\": \"Can you explain the decision premise?\",\n   \"about\": [\n    \"release-rule\"\n   ]\n  }\n },\n \"participants\": [\n  \"lead\"\n ],\n \"unread\": [],\n \"participant_context\": {\n  \"participant\": \"lead\",\n  \"can_ask\": false,\n  \"understandings\": {},\n  \"declines\": {\n   \"prior\": [\n    \"release-rule\"\n   ]\n  },\n  \"organisational_statement\": \"a1-s2\",\n  \"authority_evidence\": \"charter-s1\",\n  \"conflicting_evidence\": \"charter-conflict-s1\"\n }\n}",
+     "raw": "{\n  \"consult\": [],\n  \"view\": {\n    \"focus\": \"release-rule\",\n    \"sequence\": [\"release-rule\", \"code\", \"recovery\"],\n    \"grounds\": [\"lead-unknown-s1\", \"lead-decline-s1\", \"release-rule\", \"a1-s2\", \"a1-s1\", \"a1-s3\", \"charter-s1\", \"charter-conflict-s1\", \"a1-s4\", \"code\", \"a2-s1\", \"a3-s1\", \"recovery\", \"a3-s2\"],\n    \"locus\": \"unknown\",\n    \"attribution\": \"unresolved\",\n    \"explanation\": \"The lead says, “I disagree with the proposal,” and declines to discuss the proposed release rule again. These statements leave open whether the disagreement concerns the governing rule or the inference from the test evidence. The recorded proposal would permit broad release once verification credibly shows recovery from duplicate work. The automated retry test passed with D1, which records a detector alert. Recovery remains unverified because it requires a separately observed return to a single correct result. The attribution register and charter support the secretary's authority to record a group position, while the conflicting account reserves that authority for the chair. Release-group attribution remains unresolved. The recorded proposal confers no authority to authorise release.\",\n    \"understanding\": null\n  },\n  \"enquiries\": []\n}"
+    }
+   ]
+  }
+ }
+}

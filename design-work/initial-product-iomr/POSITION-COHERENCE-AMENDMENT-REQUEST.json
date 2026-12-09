@@ -1,0 +1,227 @@
+{
+  "status": "Staged model service amendment input; not applied, validated or approved. Reconcile overlaps against live pending proposal before update_proposal; preserve all existing changes and use expected current base/proposal revisions. No canonical edits.",
+  "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
+  "base_revision": "368fe1d43b961799cad531c0979fbfdb01bcd9eb28ecb40865365ad3c71e8357",
+  "expected_proposal_revision": "055fc2caef253a473eb33efa1b9e16b8bfe502964b5a7311a78fe308429b2539",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-position-coherence-owner-20261209",
+        "path": "design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md",
+        "ref": "5fff25a870e92cf8644a44b3e7addc7f239c01a2"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-position-as-evolving-reasoning",
+        "type": "Requirement",
+        "name": "Position as evolving reasoning",
+        "description": "Abigail SHALL represent the participant-specific current orientation of understanding as a revisable reasoning structure, distinguishing held, expressed and inferred positions, and retaining exact grounds, warrants, applicability, uncertainty and chronology. Holding or developing its own position within authorised context SHALL NOT require approval of each cognitive change.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Position is inherent"
+          ],
+          "acceptance": "Given different participants and an uncertain candidate, preserve distinct orientations, alternatives and provenance. New grounded relations revise an earlier position without erasing its history or changing another participant's authoritative position.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-as-evolving-reasoning-specifies-model-establish-understanding",
+        "type": "specifies",
+        "from": "requirement-position-as-evolving-reasoning",
+        "to": "model-establish-understanding",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-as-evolving-reasoning-specifies-model-revisit-understanding",
+        "type": "specifies",
+        "from": "requirement-position-as-evolving-reasoning",
+        "to": "model-revisit-understanding",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-as-evolving-reasoning-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-position-as-evolving-reasoning",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-concordance-and-substantiation",
+        "type": "Requirement",
+        "name": "Independent concordance and substantiation",
+        "description": "Abigail SHALL independently represent identified dissonance and substantiation of consequential reasoning transitions, distinguishing discordant, speculative concordant and substantively concordant positions within assessed scope, and unknown or incomplete assessment. Absence of identified contradiction SHALL NOT establish substantive support or truth; substantiation SHALL NOT be reduced to waypoint count or confidence.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Concordance and substantiation"
+          ],
+          "acceptance": "Inspect a well-supported but discordant case, a concordant case with a material unsupported transition, a substantially supported concordant case, and an incompletely examined case. Preserve gaps and dissonance independently and their exact grounds, and revise assessment when factors change.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-concordance-and-substantiation-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-concordance-and-substantiation",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-concordance-and-substantiation-specifies-model-revisit-understanding",
+        "type": "specifies",
+        "from": "requirement-concordance-and-substantiation",
+        "to": "model-revisit-understanding",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-concordance-and-substantiation-specifies-model-query-authorised-understanding",
+        "type": "specifies",
+        "from": "requirement-concordance-and-substantiation",
+        "to": "model-query-authorised-understanding",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-dissonance-and-gap-enquiry",
+        "type": "Requirement",
+        "name": "Dissonance and substantiation driven enquiry",
+        "description": "Abigail SHALL be capable of originating pertinent cognitive enquiries from either unresolved dissonance or insufficient substantive grounds along a material reasoning transition. It SHALL preserve enquiry locus, rationale, scope, evidence and deferral, with no forced closure or compulsory approval of each cognitive thought; execution remains subject to authorised access and resource boundaries.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Cognitive consequences"
+          ],
+          "acceptance": "Given no known contradiction but an unsupported important transition, originate or justify deferring an enquiry without specific human instruction; given independent dissonance and gap, preserve both and show resolution of one need not resolve the other. Do not equate repeated processing or model confidence with progress.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-dissonance-and-gap-enquiry-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-dissonance-and-gap-enquiry",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-dissonance-and-gap-enquiry-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-dissonance-and-gap-enquiry",
+        "to": "model-quiet-period-cognition",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-position-commitment-authority-separation",
+        "type": "Requirement",
+        "name": "Separate position, commitment and governing authority",
+        "description": "Abigail SHALL distinguish its own evolving position, its degree of warranted reliance or commitment, and a participant's authorised governing adoption. A cognitive position or contribution SHALL NOT confer authority to acquire restricted information, act externally, change another participant's stated position, or amend an authoritative model or manuscript. Commitment and adoption SHALL retain explicit attribution and scope.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Commitment and authority"
+          ],
+          "acceptance": "Develop a candidate position without per-thought approval; demonstrate the candidate remains separate from the human's or organisation's governing position, and attempts to alter authoritative records or act without authority fail. A commitment may be qualified or revisited without erasing prior records.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-commitment-authority-separation-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-position-commitment-authority-separation",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-commitment-authority-separation-specifies-model-reflect-together",
+        "type": "specifies",
+        "from": "requirement-position-commitment-authority-separation",
+        "to": "model-reflect-together",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-commitment-authority-separation-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-position-commitment-authority-separation",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-commitment-authority-separation-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-position-commitment-authority-separation",
+        "to": "model-quiet-period-cognition",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "Is commitment to reliance purpose-relative, and what makes substantiation adequate for an intended use and consequence?",
+        "Context": "Owner accepted position/commitment/authority distinction. Purpose-relative sufficiency is the proposed next refinement, not settled policy. Distinguish epistemic reliance from legitimate operational authorisation.",
+        "Raised by": "9 December owner dialogue and proposed follow-up",
+        "Date raised": "2026-12-09",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-position-commitment-authority-separation",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Open refinement"
+      }
+    }
+  ]
+}
