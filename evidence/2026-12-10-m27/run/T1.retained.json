@@ -1,0 +1,51 @@
+[
+ {
+  "key": "u-15671eacfe700746",
+  "revision": 1,
+  "attribution": "self",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [
+   [
+    "source",
+    "u-cb23f17effbe15b3",
+    1
+   ]
+  ],
+  "kind": "question",
+  "pertinence": {
+   "discrimination": "Separates the possible causes, and each one calls for a different fix.",
+   "intentionality": "Points the investigation toward a root cause."
+  },
+  "quote": null,
+  "relates": [
+   [
+    "depends_on",
+    [
+     "source",
+     "u-cb23f17effbe15b3",
+     1
+    ]
+   ]
+  ],
+  "retained_at": "2026-12-10T20:55:21Z",
+  "statement": "Open question: where did the 2026-12-09 Marigold backup get corrupted? Options: (a) the write was already bad and the success check didn't verify content, (b) it broke later in storage or transfer, or (c) the restore went wrong (tooling, version mismatch, partial download). Also: does Marigold's \"success\" mean anything beyond \"the job exited cleanly\"?"
+ },
+ {
+  "key": "u-cb23f17effbe15b3",
+  "revision": 1,
+  "attribution": "ana",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [],
+  "kind": "experience",
+  "pertinence": {
+   "consequentiality": "If accurate, Marigold's success signal can't be trusted as evidence of a restorable backup, which affects every reliability judgment that rests on it.",
+   "substantiation": "A concrete reported incident (backup on 2026-12-09, restore attempt on 2026-12-10), second-hand from Ana about Priya's restore."
+  },
+  "quote": "Heads-up: last night's Marigold backup reported success, but when Priya tried restoring it this morning the archive was corrupted.",
+  "relates": [],
+  "retained_at": "2026-12-10T20:55:17Z",
+  "statement": "Ana reports that last night's Marigold backup reported success, but Priya's restore attempt this morning found the archive corrupted."
+ }
+]

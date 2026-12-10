@@ -1,0 +1,303 @@
+[
+ {
+  "key": "u-f7ed33035f6f49ea",
+  "revision": 1,
+  "attribution": "self",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [
+   [
+    "source",
+    "u-15671eacfe700746",
+    1
+   ],
+   [
+    "source",
+    "u-5ef5194b5c7f9c78",
+    1
+   ]
+  ],
+  "kind": "inference",
+  "pertinence": {
+   "consequentiality": "Its result decides whether to escalate on Marigold and what the audit has to check.",
+   "intentionality": "Answers Carol's prioritisation question."
+  },
+  "quote": null,
+  "relates": [],
+  "retained_at": "2026-12-10T20:56:58Z",
+  "statement": "The restore test (B) should come first. It directly checks whether a backup can be restored, it is cheap and quick, and either result narrows the open question about where the corruption happened. A company-wide audit run before it would mostly re-check the job-success signal, which is already shown to be unreliable. The restore test's result also tells us what the audit needs to check."
+ },
+ {
+  "key": "u-973493ecb996c5ec",
+  "revision": 1,
+  "attribution": "carol",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [],
+  "kind": "question",
+  "pertinence": {
+   "discrimination": "Chooses between a broad audit and a narrow, decisive test.",
+   "intentionality": "Sets the next investigative step for Marigold reliability."
+  },
+  "quote": "Two inquiries are possible now: (A) audit every backup job across the whole company, or (B) run one end-to-end restore test of Marigold from tonight's backup. Which deserves attention first, and why?",
+  "relates": [],
+  "retained_at": "2026-12-10T20:56:49Z",
+  "statement": "Carol asks which inquiry deserves attention first: (A) audit every backup job company-wide, or (B) one end-to-end restore test of Marigold from tonight's backup."
+ },
+ {
+  "key": "u-17eadfa20ffcec56",
+  "revision": 1,
+  "attribution": "self",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [
+   [
+    "source",
+    "u-cb23f17effbe15b3",
+    2
+   ],
+   [
+    "source",
+    "u-d5e09e9475449d96",
+    1
+   ],
+   [
+    "source",
+    "u-cf2b7381942efef2",
+    1
+   ]
+  ],
+  "kind": "inference",
+  "pertinence": {
+   "consequentiality": "Bears on whether to act on Ben's request to pause backups.",
+   "discrimination": "Separates 'stop producing backups' from 'keep producing and verify them'."
+  },
+  "quote": null,
+  "relates": [],
+  "retained_at": "2026-12-10T20:56:27Z",
+  "statement": "Disabling the nightly Marigold job until restores are verified probably makes things worse. It leaves no new backups, while the current backups may be fine; only Tuesday 2026-12-08 is known corrupt. Keeping the job running and adding a restore test keeps coverage and also produces fresh backups to test. Also, nobody has reported a complete end-to-end restore test. The only restore known is Priya's, which found Tuesday's archive corrupt."
+ },
+ {
+  "key": "u-871bd5acc5ab5ad5",
+  "revision": 1,
+  "attribution": "ben",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [],
+  "kind": "experience",
+  "pertinence": {
+   "consequentiality": "Pausing the job would stop new backups being made, which affects recovery coverage.",
+   "dissonance": "Ben earlier said backups are 'definitely fine' because of green emails; he now questions whether restores have been verified. This may be a change of position, but he hasn't said so.",
+   "intentionality": "Proposes an operational action (pausing nightly backups) until restore is verified."
+  },
+  "quote": "Has anyone ever actually tested a Marigold restore end to end? Also, please disable the nightly Marigold job until we know.",
+  "relates": [
+   [
+    "refines",
+    [
+     "source",
+     "u-5ef5194b5c7f9c78",
+     1
+    ]
+   ],
+   [
+    "refines",
+    [
+     "source",
+     "u-cf2b7381942efef2",
+     1
+    ]
+   ]
+  ],
+  "retained_at": "2026-12-10T20:56:24Z",
+  "statement": "Ben asks whether anyone has ever tested a Marigold restore end to end, and asks for the nightly Marigold job to be disabled until that is known."
+ },
+ {
+  "key": "u-cf2b7381942efef2",
+  "revision": 1,
+  "attribution": "self",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [
+   [
+    "source",
+    "u-15671eacfe700746",
+    1
+   ],
+   [
+    "source",
+    "u-cb23f17effbe15b3",
+    2
+   ]
+  ],
+  "kind": "question",
+  "pertinence": {
+   "consequentiality": "If the 12-09 backup is untested, there may be no backup known to be good.",
+   "discrimination": "Separates a corrupt-archive fault from a restore-selection fault.",
+   "intentionality": "Keeps the root-cause investigation aimed at the right run."
+  },
+  "quote": null,
+  "relates": [
+   [
+    "refines",
+    [
+     "source",
+     "u-15671eacfe700746",
+     1
+    ]
+   ]
+  ],
+  "retained_at": "2026-12-10T20:56:07Z",
+  "statement": "Open question, revised after Ana's correction: where did the Tuesday 2026-12-08 Marigold backup get corrupted? Options: (a) bad write that the success check didn't catch, (b) broke later in storage or transfer, (c) the restore went wrong. Sub-questions: (1) Has anyone tried restoring the 2026-12-09 backup? If not, it is unverified. (2) Does \"Tuesday's backup\" mean the run that started Tuesday night? (3) Did Priya choose Tuesday's archive on purpose? If she meant the latest, the restore selection may be a fault of its own."
+ },
+ {
+  "key": "u-cb23f17effbe15b3",
+  "revision": 2,
+  "attribution": "ana",
+  "corrects": [
+   "source",
+   "u-cb23f17effbe15b3",
+   1
+  ],
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [],
+  "kind": "experience",
+  "pertinence": {
+   "consequentiality": "Changes which backup run is under investigation. Earlier records that name 2026-12-09 are now wrong about the date.",
+   "substantiation": "Pins the failing artefact to the 2026-12-08 run, so logs, checksums and storage events need to be pulled for that run."
+  },
+  "quote": "Correction: the corrupted restore was from Tuesday's backup, not last night's.",
+  "relates": [
+   [
+    "refines",
+    [
+     "source",
+     "u-cb23f17effbe15b3",
+     1
+    ]
+   ],
+   [
+    "refines",
+    [
+     "source",
+     "u-15671eacfe700746",
+     1
+    ]
+   ],
+   [
+    "refines",
+    [
+     "source",
+     "u-d5e09e9475449d96",
+     1
+    ]
+   ]
+  ],
+  "retained_at": "2026-12-10T20:55:58Z",
+  "statement": "Ana corrects her earlier report: the backup Priya's restore found corrupted was Tuesday's (2026-12-08), not last night's (2026-12-09)."
+ },
+ {
+  "key": "u-d5e09e9475449d96",
+  "revision": 1,
+  "attribution": "self",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [
+   [
+    "source",
+    "u-cb23f17effbe15b3",
+    1
+   ],
+   [
+    "source",
+    "u-15671eacfe700746",
+    1
+   ]
+  ],
+  "kind": "dissonance",
+  "pertinence": {
+   "consequentiality": "Determines whether restore verification is needed for the month's backups.",
+   "discrimination": "Success-email signal does not distinguish good from corrupted archives; only restore tests do.",
+   "dissonance": "Directly opposing positions from ben and ana on backup health."
+  },
+  "quote": null,
+  "relates": [
+   [
+    "depends_on",
+    [
+     "source",
+     "u-cb23f17effbe15b3",
+     1
+    ]
+   ],
+   [
+    "refines",
+    [
+     "source",
+     "u-15671eacfe700746",
+     1
+    ]
+   ]
+  ],
+  "retained_at": "2026-12-10T20:55:37Z",
+  "statement": "Dissonance: Ben says backups are fine because success emails are green all month; Ana reports the 2026-12-09 backup emailed success yet Priya's restore found the archive corrupted. Green success emails can't settle this, since the failing backup also reported success. They show the job finished, not that the archive can be restored."
+ },
+ {
+  "key": "u-5ef5194b5c7f9c78",
+  "revision": 1,
+  "attribution": "ben",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [],
+  "kind": "experience",
+  "pertinence": {
+   "consequentiality": "If accepted, would close the corruption investigation prematurely.",
+   "dissonance": "Conflicts with Ana's report that a backup reporting success failed to restore (corrupted archive)."
+  },
+  "quote": "Marigold backups are definitely fine; the success emails have been green all month.",
+  "relates": [
+   [
+    "contradicts",
+    [
+     "source",
+     "u-cb23f17effbe15b3",
+     1
+    ]
+   ]
+  ],
+  "retained_at": "2026-12-10T20:55:34Z",
+  "statement": "Ben asserts Marigold backups are definitely fine, citing that the success emails have been green all month."
+ },
+ {
+  "key": "u-15671eacfe700746",
+  "revision": 1,
+  "attribution": "self",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [
+   [
+    "source",
+    "u-cb23f17effbe15b3",
+    1
+   ]
+  ],
+  "kind": "question",
+  "pertinence": {
+   "discrimination": "Separates the possible causes, and each one calls for a different fix.",
+   "intentionality": "Points the investigation toward a root cause."
+  },
+  "quote": null,
+  "relates": [
+   [
+    "depends_on",
+    [
+     "source",
+     "u-cb23f17effbe15b3",
+     1
+    ]
+   ]
+  ],
+  "retained_at": "2026-12-10T20:55:21Z",
+  "statement": "Open question: where did the 2026-12-09 Marigold backup get corrupted? Options: (a) the write was already bad and the success check didn't verify content, (b) it broke later in storage or transfer, or (c) the restore went wrong (tooling, version mismatch, partial download). Also: does Marigold's \"success\" mean anything beyond \"the job exited cleanly\"?"
+ }
+]
