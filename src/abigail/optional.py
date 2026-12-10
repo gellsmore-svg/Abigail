@@ -9,7 +9,7 @@ from pathlib import Path
 from .interactive import ADMIN, MEMORY, READER, LocalMind, supplier
 
 MAHALATH = "73c62700d1c1ae5008874c9f872207ad1faffa6b"
-MILCAH = "387baa223095c8e7fd598a64c04caeaeb564d5d5"
+MILCAH = "f7d15e4833ce9b36e24c1dd9dfa19361291cb651"
 MEANINGS = "meanings"
 
 
@@ -71,7 +71,7 @@ def consult(mind: LocalMind, root: Path, request: dict, spans: dict, transition_
 
 
 
-DEBORAH = "a888dca09321111c4941224cd1701c16e1041ec1"
+DEBORAH = "202f32c0a4d3e5944cde84eeb395a894fb538e46"
 REFLECTIONS = "reflections"
 
 

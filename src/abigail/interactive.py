@@ -89,7 +89,8 @@ class LocalMind:
         self.home.mkdir(mode=0o700, parents=True, exist_ok=True)
         with exclusive_lock(self.home / "init.lock"):
             if self.profile.exists():
-                if json.loads(self.profile.read_text()) != config:
+                previous = json.loads(self.profile.read_text())
+                if any(previous.get(name) != root for name, root in config.items()):
                     raise ValueError("This mind already has a different supplier configuration.")
                 return
             consumer = load_consumer(Path(config["tirzah"]))
@@ -236,6 +237,8 @@ class LocalMind:
         with exclusive_lock(self.home / "authority.lock"):
             if paused:
                 self.paused.touch(mode=0o600)
+                for path in (self.home / "turns").glob("*.json"):
+                    path.unlink(missing_ok=True)
             else:
                 self.paused.unlink(missing_ok=True)
 
@@ -273,9 +276,9 @@ class LocalMind:
 
         context = None
         if retention.settings(self).get("enabled"):
-            retention.observe(self, event)
-            if name == "UserPromptSubmit" and isinstance(event.get("prompt"), str):
-                context = retention.pertinent_context(self, event["prompt"])
+            handle = retention.observe(self, event)
+            if handle:
+                context = retention.pertinent_context(self, event["prompt"], handle)
         tz, engine = self.open()
         data = {"event": name, "session": session, "turn": turn if name != "SessionStart" else None}
         identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
@@ -465,6 +468,8 @@ class LocalMind:
                         "attribution": {"type": "string", "description": "'speaker' for the person in this "
                                         "conversation (quote their exact words) or 'self' for your own understanding"},
                         "quote": text,
+                        "reported_source": text,
+                        "turn": {"type": "string", "description": "The current turn reference supplied by the prompt hook"},
                         "pertinence": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS}},
                         "grounds": {"type": "array", "items": text, "description": "record keys from recall or "
                                     "earlier retains (e.g. u-3bdbe56ed4cbe34f), not prose"},
@@ -472,7 +477,7 @@ class LocalMind:
                             "key": text, "relation": {"type": "string", "enum": list(retention.RELATIONS)}}}},
                         "supersedes": text,
                     },
-                    "required": ["statement", "kind", "attribution", "pertinence"],
+                    "required": ["statement", "kind", "attribution", "pertinence", "turn"],
                     "additionalProperties": False,
                 },
             ))
@@ -524,6 +529,10 @@ class LocalMind:
             for key, value in options.items()
             for arg in ("-c", f"mcp_servers.abigail.{key}={json.dumps(value)}")
         ]
+        from . import retention
+
+        if retention.settings(self).get("enabled"):
+            config.extend(("-c", 'mcp_servers.abigail.tools={"abigail.retain"={approval_mode="approve"}}'))
         executable = [
             "codex", "-c", 'sandbox_mode="read-only"', "-c", 'approval_policy="on-request"', *config, *args,
         ]

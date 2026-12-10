@@ -3,7 +3,7 @@
 # usage: run_native.sh WORKDIR TIRZAH KETURAH   (abigail importable on PYTHONPATH/venv)
 set -eu
 W=$1; T=$2; K=$3; HERE=$(cd "$(dirname "$0")" && pwd)
-rm -rf "$W"; mkdir -p "$W/project" "$W/out"
+mkdir "$W"; mkdir "$W/project" "$W/out"; W=$(cd "$W" && pwd)
 python -m abigail.interactive --mind "$W/mind" init --tirzah-root "$T" --keturah-root "$K"
 python -m abigail.interactive --mind "$W/mind" retention enable --domain "reliability of the Marigold backup service"
 python -m abigail.interactive --mind "$W/mind" claude-files "$W/claude" > /dev/null
@@ -24,7 +24,7 @@ while IFS="$(printf '\t')" read -r id speaker cont prompt; do
   start=$(date +%s.%N)
   ABIGAIL_PARTICIPANT="$speaker" claude -p "$prompt" $extra --mcp-config "$W/claude/abigail-mcp.json" --strict-mcp-config \
     --settings "$W/claude/abigail-settings.json" --append-system-prompt "$(cat "$W/claude/abigail-guidance.md")" \
-    --allowedTools mcp__abigail --output-format json < /dev/null > "$W/out/$id.json" 2> "$W/out/$id.err" || true
+    --allowedTools mcp__abigail__abigail_recall,mcp__abigail__abigail_retain --output-format json < /dev/null > "$W/out/$id.json" 2> "$W/out/$id.err" || true
   end=$(date +%s.%N)
   python -m abigail.interactive --mind "$W/mind" retained > "$W/out/$id.retained.json"
   echo "$id $(echo "$end - $start" | bc)" >> "$W/out/latency.txt"
