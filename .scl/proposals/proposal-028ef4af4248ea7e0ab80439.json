@@ -381,9 +381,10 @@
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
-            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
+            "abigail-m26-native-trial:evidence/2026-12-10-m26/recall-cases.json#L2"
           ],
-          "acceptance": "For the fixture, trace each substantive interpretation to its supporting locations or mark its grounds unresolved; distinguish quoted assertion from corroborating evidence and inference. No unsupported assertion is labelled established fact. Evaluate the warrant under its stated premises and qualifiers, the strength and provenance of evidence for each decisive claim, and contextual adoption as separate judgements. Preserve plausible unresolved alternatives and attributable correction.",
+          "acceptance": "For the fixture, trace each substantive interpretation to its supporting locations or mark its grounds unresolved; distinguish quoted assertion from corroborating evidence and inference. No unsupported assertion is labelled established fact. Evaluate the warrant under its stated premises and qualifiers, the strength and provenance of evidence for each decisive claim, and contextual adoption as separate judgements. Preserve plausible unresolved alternatives and attributable correction. For native recall, show exact retrieved excerpts and authorised relationship paths separately from the warrant for reliance. Compare graph-assisted recall against lexical-only and fresh plain controls. The rational review binds source claims to exact host-verified disclosures.",
           "category": "governance"
         }
       }
@@ -3220,7 +3221,7 @@
           "evidence": [
             "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Learning, stopping and resumption"
           ],
-          "acceptance": "Given a speculative concordant candidate, targeted investigation produces model-scoped learning but no warrant for adopting the mechanism. Preserve the rationale and learning across restart, record reason to defer and a potential discriminating reopening condition; test unchanged evidence, non-progress, contrary evidence and inaccessible prerequisites. No automatic monitoring or resource permission.",
+          "acceptance": "Given a speculative concordant candidate, targeted investigation produces model-scoped learning but no warrant for adopting the mechanism. Preserve the rationale and learning across restart, record reason to defer and a potential discriminating reopening condition; test unchanged evidence, non-progress, contrary evidence and inaccessible prerequisites. No automatic monitoring or resource permission. Record an operator-started exact work revision, its non-progress outcome, and what evidence would materially change that outcome. A retained opening condition carries no dispatch authority.",
           "category": "governance",
           "gaps": "Owner direction formalised for review; assessment criteria and live implementation remain open."
         }
@@ -3254,6 +3255,14 @@
         "from": "requirement-focused-inquiry-learning-and-deferral",
         "to": "model-revisit-understanding",
         "rationale": "Owner-confirmed inquiry purpose, focused exploration and learning constrain this interaction."
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m26-native-trial",
+        "path": "evidence/2026-12-10-m26/recall-cases.json",
+        "ref": "fe6c8721c5b047b64f932c9a53a351eefcf64887"
       }
     }
   ],

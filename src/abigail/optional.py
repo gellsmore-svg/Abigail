@@ -71,7 +71,7 @@ def consult(mind: LocalMind, root: Path, request: dict, spans: dict, transition_
 
 
 
-DEBORAH = "644fe8c55a66abd829897e344906be6d16e6f1cf"
+DEBORAH = "a888dca09321111c4941224cd1701c16e1041ec1"
 REFLECTIONS = "reflections"
 
 

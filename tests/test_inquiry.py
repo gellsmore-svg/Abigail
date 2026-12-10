@@ -143,9 +143,14 @@ def test_relational_discovery_reaches_nonlexical_evidence(mind):
         finding = change.entity("measured", MEMORY, "finding")
         link = change.assertion("warrant", MEMORY, "constrains", position, finding,
                                 ((tz.Span(first, 0, 7), tz.Span(witness, 0, 14)),))
-    assert [hit["source"] for hit in mind.recall("thermal valve")["candidates"]] == [first.data()]
+    assert [hit["source"] for hit in mind.recall("thermal valve", graph=False)["candidates"]] == [first.data()]
+    lexical, connected = mind.recall("thermal valve")["candidates"]
+    assert lexical["source"] == first.data()
+    assert connected["source"] == witness.data()
+    assert connected["relationship"]["status"] == "candidate"
     paths = mind.related(first.key, first.revision)["paths"]
     corroboration = next(path for path in paths if path["ref"] == witness.data())
     assert [edge["assertion"] for edge in corroboration["path"]] == [link.data(), link.data()]
     mind.capture(witness.key, "The recorded drift was corrected.", replace=True)
     assert mind.related(first.key, first.revision)["paths"] == ()
+    assert [hit["source"] for hit in mind.recall("thermal valve")["candidates"]] == [first.data()]

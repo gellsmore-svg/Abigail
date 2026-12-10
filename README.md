@@ -68,7 +68,7 @@ The intended first experimental realisation is cross-document intent discovery a
 The reviewed development baseline includes an experimental package and an opt-in
 Codex host. M2 review adds native interactive recall, scoped pending contributions
 and optional inquiry capabilities backed by Tirzah. See the
-[interactive Codex guide](docs/interactive-codex.md).
+[M2.6 interactive quickstart](docs/m26-quickstart.md).
 
 The product IOMR proposal remains under SCL review. The interactive host uses
 a local mind and records evidence and cognitive history in that instance.

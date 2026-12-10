@@ -51,3 +51,4 @@ jobs:
       - run: ruff check src tests scripts
       - run: python -m pytest -q
       - run: python scripts/verify-native-evidence.py
+      - run: python scripts/verify-m26-evidence.py

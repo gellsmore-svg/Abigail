@@ -74,6 +74,14 @@ def test_scoped_continuity_and_lifecycle(tmp_path):
     fresh.pause(False)
     assert fresh.allows_mcp("abigail.recall", None)
     assert not fresh.allows_mcp("abigail.propose", None)
+    fresh.set_grant("one-launch", True)
+    token = fresh.claim_grant("one-launch")
+    assert not fresh.proposes("one-launch")
+    assert fresh.allows_mcp("abigail.propose", "one-launch", token)
+    with pytest.raises(ValueError, match="already used"):
+        mind.claim_grant("one-launch")
+    fresh.set_grant("one-launch", True)
+    assert not mind.allows_mcp("abigail.propose", "one-launch", token)
     fresh.set_grant("another-session", True)
     assert fresh.allows_mcp("abigail.propose", "another-session")
     with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:

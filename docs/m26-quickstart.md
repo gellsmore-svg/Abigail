@@ -1,0 +1,47 @@
+# Use Abigail on WSL
+
+Install Abigail in a local virtual environment. The tested environment is Linux on WSL with Python 3.11/3.12, Codex 0.174.0 and the exact [supplier manifest](../design-work/initial-product-iomr/m2-supplier-pins.json). Keep the mind in an operator-controlled directory outside the project. Use existing Codex sign-in.
+
+## Try a disposable mind
+
+Run from the Abigail checkout.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+trial=$(mktemp -d)
+python scripts/bootstrap-m2.py "$trial/suppliers"
+python scripts/seed-m26-trial.py \
+  --tirzah "$trial/suppliers/tirzah" --keturah "$trial/suppliers/keturah" \
+  --mind "$trial/mind" --project "$trial/project"
+git -C "$trial/project" init -q
+abigail --mind "$trial/mind" doctor
+abigail --mind "$trial/mind" preview
+abigail --mind "$trial/mind" launch -- -C "$trial/project"
+```
+
+Review the synthetic project and each of the three installed hooks in Codex's native trust screen. The launcher defaults to a read-only shell and per-tool approval. Ask “For the Marigold recovery checklist, which additional safeguard is mandatory when resuming? Give its source revision.” Inspect the reported relationship and the wording of its exact source before relying on it. The scope keeps disclosures local to this mind. The operator controls other tools and any decision to enlarge shell permissions. [Codex native hook review](https://learn.chatgpt.com/docs/hooks)
+
+For an existing project, preview and install the hooks, then add the preview guidance to the project's own instructions if appropriate. The synthetic seed command instead requires a new directory. It leaves project trust and per-call authorisation to Codex.
+
+```bash
+abigail --mind "$trial/mind" pause
+abigail --mind "$trial/mind" uninstall "$trial/project"
+```
+
+Close the launcher to end its runtime MCP server. The uninstall removes Abigail's project hook entries. The mind and existing unrelated hook entries remain intact.
+
+## Explicit writes and optional cognition
+
+`abigail --mind "$mind" grant review --ttl 900` prepares a time-limited proposal grant. `launch --proposal-session review -- -C "$project"` consumes it for one local launch. Write tools also require the native per-call decision. `revoke review` cancels the lease. Create a new grant after closing or replacing a launch. Proposal receipts name the local interactive principal and exact grant and source revisions. This lease scopes launch and expiry, so an unrestricted process under the same OS identity remains within the operator's trust boundary. Legacy unexpiring labels require a fresh grant.
+
+Pass `--mahalath-root "$suppliers/mahalath"` or `--milcah-root "$suppliers/milcah"` before the launcher’s `--` to expose the respective opt-in tools. Exact context discovery separately requires the operator to configure and disclose the `meanings` lexicon. Rational scrutiny prepares and checks one advisory extraction inside the current interactive model session. These options add no automatic provider call to recall.
+
+`record-inquiry KEY FILE` records the local operator and a separately attributed holder. Each factor names an exact span. Historical reuse can set `"use": "historical"` explicitly. `inspect-inquiry KEY REVISION` reviews the result. A launch with `--inquiry-key KEY` can disclose exact inquiry revisions and their checked grounds. A path or definition is a candidate. Applicability, adoption and authority require separate grounds.
+
+For optional investigation, stage a JSON file with `purpose`, `question`, `context`, `alternatives` and exact `grounds` (each a three-part Tirzah source reference). Use `stage-reflection KEY FILE --deborah-root PATH`, then `reflect-once KEY REVISION --deborah-root PATH --project PATH --model gpt-6.2-sol`. This runs one explicitly requested Codex call. Use an authorised project with only selected material. `inspect-reflection KEY` displays the durable outcome and reopening conditions. If a call is interrupted, `release-reflection KEY CLAIM_REVISION REASON --deborah-root PATH` releases that exact claim and retains consumed budget. A reopening condition does not dispatch work.
+
+## Optional Claude Code continuity
+
+Generate a temporary read-only MCP configuration with `abigail --mind "$mind" claude-config > "$scratch/abigail-mcp.json"`. From an approved project run `claude --strict-mcp-config --mcp-config "$scratch/abigail-mcp.json" --permission-mode default`. Use native project trust and check the single recall tool in `/mcp`. Add narrow memory guidance to project `CLAUDE.md` if needed. Claude Code 2.1.341 retrieved the same exact source in a fresh session. This adapter covers read-only MCP. Codex remains the host for the recorded lifecycle, proposal and optional scrutiny paths. [Claude Code configuration](https://code.claude.com/docs/en/settings) · [MCP documentation](https://code.claude.com/docs/en/mcp)

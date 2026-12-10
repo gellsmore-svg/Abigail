@@ -465,7 +465,9 @@ class LocalMind:
             for key, value in options.items()
             for arg in ("-c", f"mcp_servers.abigail.{key}={json.dumps(value)}")
         ]
-        executable = ["codex", *config, *args]
+        executable = [
+            "codex", "-c", 'sandbox_mode="read-only"', "-c", 'approval_policy="on-request"', *config, *args,
+        ]
         os.execvp(executable[0], executable)
 
 
