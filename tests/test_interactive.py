@@ -37,10 +37,17 @@ def test_scoped_continuity_and_lifecycle(tmp_path):
     fresh = LocalMind(mind.home)
     assert [hit["source"] for hit in fresh.recall("quartz calibration")["candidates"]] == [first]
     second = fresh.capture("runbook", "The quartz calibration interval is 52 minutes.", replace=True)
-    assert fresh.propose("runbook", 1, "Use the older value.") == {"status": "unavailable"}
-    assert fresh.propose("decoy", 1, "Use the restricted value.") == {"status": "unavailable"}
-    proposed = fresh.propose("runbook", 2, "Retain the revised interval.")
-    assert proposed == fresh.propose("runbook", 2, "Retain the revised interval.")
+    assert fresh.propose("runbook", 2, 0, 10, "No grant.") == {"status": "unavailable"}
+    fresh.set_grant("test", True)
+    assert fresh.proposes("test")
+    assert fresh.propose("runbook", 1, 0, 10, "Use the older value.", session="test") == {"status": "unavailable"}
+    assert fresh.propose("decoy", 1, 0, 10, "Use the restricted value.", session="test") == {"status": "unavailable"}
+    proposed = fresh.propose("runbook", 2, 0, 10, "Retain the revised interval.", session="test")
+    assert proposed["status"] == "proposed"
+    assert proposed == fresh.propose("runbook", 2, 0, 10, "Retain the revised interval.", session="test")
+    fresh.set_grant("test", False)
+    assert not fresh.proposes("test")
+    assert fresh.propose("runbook", 2, 0, 10, "Revoked.", session="test") == {"status": "unavailable"}
     assert [hit["source"] for hit in fresh.recall("quartz calibration")["candidates"]] == [second]
     event = dict(hook_event_name="UserPromptSubmit", session_id="one", turn_id="two", prompt="not retained")
     mind.event(event)
