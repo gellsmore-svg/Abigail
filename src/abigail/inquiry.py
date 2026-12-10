@@ -133,3 +133,22 @@ def disclosed(mind: LocalMind, key: str, revision: int):
         if record["scope"] != MEMORY or record["sha256"] != factor["sha256"]:
             raise tz.Unavailable("Requested material is unavailable.")
     return result
+
+
+def assess_reopening(mind: LocalMind, key: str, revision: int, evidence):
+    """Check whether exact evidence adds anything to the recorded grounds."""
+    tz, engine = mind.open()
+    journey = disclosed(mind, key, revision)
+    known = {tuple(factor["source"]) for factor in journey["record"]["factors"]}
+    refs = tuple(dict.fromkeys(tz.Ref(*item) for item in evidence))
+    records = engine.read_exact(READER, *refs, scopes=(MEMORY,), current=True)
+    new = []
+    for ref, record in zip(refs, records, strict=True):
+        if ref.kind != "source" or record["scope"] != MEMORY:
+            raise tz.Unavailable("Requested material is unavailable.")
+        if tuple(ref.data()) not in known:
+            new.append({"source": ref.data(), "sha256": record["sha256"]})
+    return {
+        "inquiry": journey["reference"], "conditions": journey["record"]["reopening"],
+        "new_evidence": new, "status": "review-required" if new else "no-new-evidence",
+    }

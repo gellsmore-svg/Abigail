@@ -50,6 +50,12 @@ def test_learning_deferral_and_history(mind):
     tz, _ = fresh.open()
     with pytest.raises(tz.Conflict):
         inquiry.record(fresh, "marker", revised, 1)
+    same = inquiry.assess_reopening(fresh, "marker", 1, [source])
+    assert same["status"] == "no-new-evidence"
+    support = fresh.capture("new-measurement", "The calibrated detector distinguishes two origins.")
+    review = inquiry.assess_reopening(fresh, "marker", 1, [source, support])
+    assert review["status"] == "review-required"
+    assert [item["source"] for item in review["new_evidence"]] == [support]
     first_record = inquiry.inspect(fresh, "marker", 1)["record"]
     assert first_record["outcome"] == "deferred"
     assert first_record["reopening"][0]["kind"] == "experimental-capability"

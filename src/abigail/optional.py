@@ -9,7 +9,7 @@ from pathlib import Path
 from .interactive import ADMIN, MEMORY, READER, LocalMind, supplier
 
 MAHALATH = "73c62700d1c1ae5008874c9f872207ad1faffa6b"
-MILCAH = "2acc9dce85419cd3a6a1beba92cbd9059c827bb6"
+MILCAH = "387baa223095c8e7fd598a64c04caeaeb564d5d5"
 MEANINGS = "meanings"
 
 

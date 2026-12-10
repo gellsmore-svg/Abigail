@@ -497,6 +497,10 @@ def main(argv=None):
     inquiry = actions.add_parser("inspect-inquiry")
     inquiry.add_argument("key")
     inquiry.add_argument("revision", type=int)
+    reopening = actions.add_parser("assess-reopening")
+    reopening.add_argument("key")
+    reopening.add_argument("revision", type=int)
+    reopening.add_argument("evidence", type=Path)
     inspect = actions.add_parser("inspect")
     inspect.add_argument("key")
     inspect.add_argument("revision", type=int)
@@ -586,6 +590,10 @@ def main(argv=None):
         else:
             result = manual_reflection.work_record(mind, args.key)
         print(json.dumps(result))
+    elif action == "assess-reopening":
+        from .inquiry import assess_reopening
+
+        print(json.dumps(assess_reopening(mind, args.key, args.revision, json.loads(args.evidence.read_text()))))
     elif action in ("record-inquiry", "inspect-inquiry"):
         from .inquiry import inspect, record
 
