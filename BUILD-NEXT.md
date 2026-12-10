@@ -1,5 +1,10 @@
 # CURRENT NEXT TRANCHE — 10 December 2026 evening — M2.7 one mind, automatic retention and pertinence
 
+## Owner clarification — optional personal attribution (10 December)
+
+[Updated owner direction](https://github.com/gellsmore-svg/Abigail/blob/b79ea0dff2ef0a40b4aed9da2cde83fed389e7d4/design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md). Apply the structured owner-direction amendment request `design-work/initial-product-iomr/OWNER-DIRECTION-M27-AMENDMENT-REQUEST.json` via reviewed SCL, reconciling the five replacements against the latest proposal (not duplicate IDs), preserve links and prior evidence. Review any conflicting assumptions in dependent records. Required attribution capability, optional per-record person; unknown is valid, no invented identity. Retain known original source vs intermediary where possible and separate Abigail's own inference. Native fresh-session tests with two known people disagreeing, unknown contributor, relayed claim, and later grounded attribution clarification; no per-person world or mandatory registration.
+
+
 Reviewed branch `codex/m2-interactive-inquiry`, #5 052cefc5. Earlier directions superseded where inconsistent.
 
 ## P0 — actual mind: automatic cognitive retention and attention
