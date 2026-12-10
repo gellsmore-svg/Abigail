@@ -6,9 +6,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 run = Path(sys.argv[1])
+suffix = sys.argv[2] if len(sys.argv) > 2 else ""  # "" for v1, "-v2" for the memory-only addendum
 cases = json.loads((HERE / "cases.json").read_text())["cases"]
-scores = json.loads((run / "scores.raw.json").read_text())
-key = json.loads((run / "blinding-key.json").read_text())
+scores = json.loads((run / f"scores{suffix}.raw.json").read_text())
+key = json.loads((run / f"blinding-key{suffix}.json").read_text())
 measure = {check["id"]: check["measure"] for case in cases for check in case["rubric"]}
 totals = collections.defaultdict(lambda: [0, 0])
 per_case = {}
@@ -28,8 +29,9 @@ for case in cases:
 summary = {}
 for (m, condition), (p, n) in sorted(totals.items()):
     summary.setdefault(m, {})[condition] = f"{p}/{n}"
-(run / "scores-unblinded.json").write_text(json.dumps({"by_measure": summary, "by_case": per_case}, indent=1) + "\n")
+(run / f"scores-unblinded{suffix}.json").write_text(json.dumps({"by_measure": summary, "by_case": per_case}, indent=1) + "\n")
 print(json.dumps(summary, indent=1))
 for cid, row in per_case.items():
-    print(cid, row["ordinary"]["passed"], "/", row["ordinary"]["of"], "| informed", row["informed"]["passed"], "/",
-          row["informed"]["of"], "| failed O:", row["ordinary"]["failed"], "I:", row["informed"]["failed"])
+    other = next(name for name in row if name != "ordinary")
+    print(cid, "ordinary", row["ordinary"]["passed"], "/", row["ordinary"]["of"], "|", other, row[other]["passed"], "/",
+          row[other]["of"], "| failed:", row["ordinary"]["failed"], row[other]["failed"])
