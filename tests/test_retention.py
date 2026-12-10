@@ -160,3 +160,9 @@ def test_speaker_and_self_aliases_resolve_from_the_host_not_the_model(mind):
     assert own["status"] == "retained"
     reply = prompt(mind, "Anything else?", participant="dara", turn="t5")
     assert "current speaker is dara" in reply["hookSpecificOutput"]["additionalContext"]
+
+
+def test_prose_grounds_are_refused_with_guidance_not_an_exception(mind):
+    result = retention.retain(mind, "The job should keep running.", "inference", "self", {"intentionality": "x"},
+                              grounds=["ben (T6) asked to disable the nightly job"])
+    assert result["status"] == "refused" and "record keys" in result["reason"]

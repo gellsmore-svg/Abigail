@@ -466,7 +466,8 @@ class LocalMind:
                                         "conversation (quote their exact words) or 'self' for your own understanding"},
                         "quote": text,
                         "pertinence": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS}},
-                        "grounds": {"type": "array", "items": text},
+                        "grounds": {"type": "array", "items": text, "description": "record keys from recall or "
+                                    "earlier retains (e.g. u-3bdbe56ed4cbe34f), not prose"},
                         "relates": {"type": "array", "items": {"type": "object", "properties": {
                             "key": text, "relation": {"type": "string", "enum": list(retention.RELATIONS)}}}},
                         "supersedes": text,

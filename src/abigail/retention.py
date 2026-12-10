@@ -117,6 +117,7 @@ def _quoted(mind, quote: str, role: str | None) -> bool:
     )
 
 
+KEY = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}")
 SELF = {"self", "abigail", "me", "mind", "the mind"}
 SPEAKER = {"speaker", "user", "participant", "the user", "the speaker"}
 
@@ -184,6 +185,14 @@ def retain(mind, statement: str, kind: str, attribution: str, pertinence: dict, 
         raise ValueError("Give a short qualitative reason under at least one of: " + ", ".join(DIMENSIONS))
     grounds = list(grounds or [])
     relates = list(relates or [])
+    keys = [str(g).split("@", 1)[0] for g in grounds] + [str((r or {}).get("key", "")) for r in relates
+                                                          if isinstance(r, dict)]
+    keys += [supersedes] if supersedes else []
+    bad = [k for k in keys if not KEY.fullmatch(k)]
+    if bad:
+        return {"status": "refused", "reason": "grounds, relates and supersedes take record keys returned by recall "
+                "or retain (for example u-3bdbe56ed4cbe34f); put a person's visible words in quote instead. "
+                f"Not a record key: {bad[0][:60]!r}"}
     tz, engine = mind.open()
 
     # Attribution: words attributed to a person must be words they visibly typed.
