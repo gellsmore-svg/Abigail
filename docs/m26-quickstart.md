@@ -32,6 +32,20 @@ abigail --mind "$trial/mind" uninstall "$trial/project"
 
 Close the launcher to end its runtime MCP server. The uninstall removes Abigail's project hook entries. The mind and existing unrelated hook entries remain intact.
 
+## Enable automatic retention
+
+For an existing local mind with hooks installed, describe the domain the operator authorises:
+
+```bash
+abigail --mind "$mind" retention enable --domain "Synthetic Aster archive restoration"
+abigail --mind "$mind" launch -- -C "$project"
+abigail --mind "$mind" retained
+```
+
+Review the project and its hooks in Codex. During a turn the executing model can retain a pertinent development without an individual approval prompt. The hook supplies applicable remembered excerpts and a temporary reference for checking quotes from the current visible prompt. The default speaker is unknown. Set `ABIGAIL_PARTICIPANT` for a launch only when the operator can supply the current participant's name. Applicable excerpts and historical records remain inspectable. Run `retention disable` to stop new retention, or `pause` to suspend the mind's disclosures too. Restart native launches after changing the configuration to refresh the advertised tools.
+
+The domain is a qualitative instruction for the model's judgement. Use a project and local mind whose data the operator can authorise. The native prompt remains in force for explicit recall and proposals, and proposals require a valid grant. [Synthetic interactive evidence](../evidence/2026-12-10-m27/codex-takeover-native.json)
+
 ## Explicit writes and optional cognition
 
 `abigail --mind "$mind" grant review --ttl 900` prepares a time-limited proposal grant. `launch --proposal-session review -- -C "$project"` consumes it for one local launch. Write tools also require the native per-call decision. `revoke review` cancels the lease. Create a new grant after closing or replacing a launch. Proposal receipts name the local interactive principal and exact grant and source revisions. This lease scopes launch and expiry, so an unrestricted process under the same OS identity remains within the operator's trust boundary. Legacy unexpiring labels require a fresh grant.

@@ -8,7 +8,7 @@ Its fundamental responsibility is **understanding**: not merely remembering info
 
 ## Vision
 
-Abigail is intended to support both individual and organisational digital minds. An individual mind may span many aspects of human experience; an organisational mind may represent shared understanding within a defined purpose, scope and authority boundary.
+Each Abigail instance is one mind. It can preserve understanding across many aspects of experience and distinguish its own understanding from perspectives expressed by people or organisations. The attribution and applicability of a perspective depend on the available evidence and authority.
 
 The long-term vision encompasses:
 
@@ -34,7 +34,7 @@ The following principles describe the intended direction, pending formalisation 
 - **Continuity and portability:** Cognitive identity and historical understanding should survive changes in language model, storage technology, execution environment and service provider.
 - **Local-first, on-demand operation:** A continuously running service should not be a prerequisite for cognitive persistence. Network-accessible operation may be supported where appropriate.
 - **Storage independence:** Favour a portable JSON representation, including discrete Git-compatible snapshots. Consider embedded SQLite for indexed, transactional operation and server-backed persistence where justified by actual workloads.
-- **Appropriate information boundaries:** Distinguish individual and organisational minds, preserve access boundaries through derived understanding, and keep cognitive instance data separate from product source code.
+- **Appropriate information boundaries:** Preserve applicable information boundaries through derived understanding and keep cognitive instance data separate from product source code.
 
 Git-compatible snapshots are intended to support sharing, portability, inspection and development collaboration. Git is not a substitute for cognitive provenance or revision history, and live cognitive state need not be continuously committed.
 

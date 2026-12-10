@@ -203,3 +203,32 @@ def test_retention_cannot_replace_manually_captured_source(mind):
     assert retain(mind, "A different report came in.", "experience", "speaker",
                   {"intentionality": "review"}, quote="A different report came in.",
                   supersedes="manual")["status"] == "refused"
+
+
+def test_retention_extends_the_current_strict_contract_without_inheriting_drafts(mind):
+    from abigail.interactive import ADMIN, MEMORY
+
+    tz, engine = mind.open()
+    types = {"asset": {"attributes": {"name": {"type": "string", "required": True}}}}
+    with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
+        remote = change.contract("labels-contract", "labels", (tz.Rule("aliases", "label", "label"),),
+                                 types={"label": {}})
+        accepted = change.contract("asset-contract", MEMORY,
+                                   (tz.Rule("labelled", "asset", "label", object_scope="labels"),),
+                                   types=types, references={"labels": remote})
+        change.adopt_contract(MEMORY, accepted)
+        change.contract("draft-contract", MEMORY, (tz.Rule("draft", "asset", "asset"),), types=types)
+
+    prompt(mind, "Restore verification failed on Friday.")
+    result = retain(mind, "Restore verification failed on Friday.", "experience", "speaker",
+                    {"consequentiality": "changes confidence in recovery"}, quote="Restore verification failed")
+    linked = retain(mind, "Completion and recoverability need separate checks.", "inference", "self",
+                    {"discrimination": "distinguishes the checks"}, grounds=[result["reference"][1]],
+                    relates=[{"key": result["reference"][1], "relation": "refines"}])
+    assert linked["status"] == "retained"
+    with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
+        adopted = change.adopted_contract(MEMORY)
+        assert adopted["references"] == {"labels": remote.data()}
+        assert adopted["rules"]["labelled"]["object_scope"] == "labels"
+        assert "draft" not in adopted["rules"]
+        assert adopted["types"]["asset"] == types["asset"]

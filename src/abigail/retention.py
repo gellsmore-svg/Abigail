@@ -244,7 +244,10 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         links.append((item["relation"], target))
 
     # No redundant records: the same statement, kind and attribution is already current.
-    identity = hashlib.sha256(f"{kind}|{attribution}|{normalise(statement)}".encode()).hexdigest()[:16]
+    identity_text = f"{kind}|{attribution}|{normalise(statement)}"
+    if reported_source is not None:
+        identity_text += f"|source={normalise(reported_source)}"
+    identity = hashlib.sha256(identity_text.encode()).hexdigest()[:16]
     key = supersedes or f"u-{identity}"
     prior = _latest(tz, engine, ADMIN, MEMORY, "source", key)
     record_ref = _latest(tz, engine, ADMIN, UNDERSTANDING, "source", _record_key(key))
@@ -255,7 +258,8 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
     if supersedes:
         current = json.loads(engine.read(ADMIN, record_ref)["text"])
         if (normalise(current["statement"]) == normalise(statement)
-                and current["attribution"] == attribution and current.get("reported_source") == reported_source):
+                and current["kind"] == kind and current["attribution"] == attribution
+                and current.get("reported_source") == reported_source):
             return {"status": "unchanged", "reference": prior.data()}
 
     who = "the mind's own understanding" if own else f"reported by {attribution or 'an unnamed speaker'}"
