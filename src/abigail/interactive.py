@@ -178,6 +178,11 @@ class LocalMind:
             if name == "abigail.context":
                 engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
+            if name == "abigail.retain":
+                # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
+                from . import retention
+
+                return bool(retention.settings(self).get("enabled"))
             if name != "abigail.propose" or session is None:
                 return False
             engine.revision(READER, PROPOSALS)
@@ -260,8 +265,17 @@ class LocalMind:
         name, session, turn = (event.get(field) for field in ("hook_event_name", "session_id", "turn_id"))
         if name not in HOOKS or not isinstance(session, str) or not 1 <= len(session) <= 120:
             raise ValueError("Invalid lifecycle event.")
+        if turn is None:
+            turn = event.get("prompt_id")  # Claude Code names the turn identifier prompt_id
         if name != "SessionStart" and (not isinstance(turn, str) or not 1 <= len(turn) <= 120):
             raise ValueError("Turn-scoped events require a turn identifier.")
+        from . import retention
+
+        context = None
+        if retention.settings(self).get("enabled"):
+            retention.observe(self, event)
+            if name == "UserPromptSubmit" and isinstance(event.get("prompt"), str):
+                context = retention.pertinent_context(self, event["prompt"])
         tz, engine = self.open()
         data = {"event": name, "session": session, "turn": turn if name != "SessionStart" else None}
         identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
@@ -269,7 +283,7 @@ class LocalMind:
             try:
                 with engine.edit(ADMIN, engine.revision(ADMIN, EVENTS)) as change:
                     change.work("event-" + identity, EVENTS, data)
-                return
+                return context
             except tz.Conflict:
                 if attempt == 2:
                     raise
@@ -277,6 +291,23 @@ class LocalMind:
     def claude_config(self) -> dict:
         command = self.command("mcp")
         return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:]}}}
+
+    def claude_files(self, directory: Path) -> dict:
+        """Write an opt-in Claude Code MCP config, hook settings and guidance for this mind."""
+        from . import retention
+
+        directory = directory.resolve()
+        directory.mkdir(parents=True, exist_ok=True)
+        hook = shlex.join(self.command("hook"))
+        settings = {"hooks": {name: [{"hooks": [{"type": "command", "command": hook, "timeout": 5}]}]
+                              for name in HOOKS}}
+        domain = retention.settings(self).get("domain") or "(retention not enabled)"
+        files = {"mcp": directory / "abigail-mcp.json", "settings": directory / "abigail-settings.json",
+                 "guidance": directory / "abigail-guidance.md"}
+        atomic(files["mcp"], self.claude_config())
+        atomic(files["settings"], settings)
+        files["guidance"].write_text(retention.GUIDANCE.format(domain=domain) + "\n", encoding="utf-8")
+        return {name: str(path) for name, path in files.items()}
 
     def command(self, action: str) -> list[str]:
         return [sys.executable, "-m", "abigail.interactive", "--mind", str(self.home), action]
@@ -418,12 +449,37 @@ class LocalMind:
             ))
             handlers.update({"abigail.prepare_scrutiny": native.prepare, "abigail.finish_scrutiny": native.finish})
 
-        registry = Registry([manifest("abigail", version="m2.6", capabilities=tools)])
+        from . import retention
+
+        if retention.settings(self).get("enabled"):
+            tools.append(capability(
+                "retain",
+                "Retain a pertinent development in this mind's understanding, without asking permission: "
+                "experience someone stated (quote their exact words), your own inference (give grounds), a question, "
+                "a dissonance, a learning or a reopening condition. Give qualitative reasons under any of: "
+                + ", ".join(retention.DIMENSIONS) + ". Retention is memory, not truth or action.",
+                input_schema={
+                    "type": "object",
+                    "properties": {
+                        "statement": text, "kind": {"type": "string", "enum": list(retention.KINDS)},
+                        "attribution": text, "quote": text,
+                        "pertinence": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS}},
+                        "grounds": {"type": "array", "items": text},
+                        "relates": {"type": "array", "items": {"type": "object", "properties": {
+                            "key": text, "relation": {"type": "string", "enum": list(retention.RELATIONS)}}}},
+                        "supersedes": text,
+                    },
+                    "required": ["statement", "kind", "attribution", "pertinence"],
+                    "additionalProperties": False,
+                },
+            ))
+            handlers["abigail.retain"] = lambda **arguments: retention.retain(self, **arguments)
+        registry = Registry([manifest("abigail", version="m2.7", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
             schema = tool["inputSchema"]
-            kinds = {"string": str, "integer": int, "array": list}
-            return set(arguments) == set(schema["required"]) and all(
+            kinds = {"string": str, "integer": int, "array": list, "object": dict}
+            return set(schema["required"]) <= set(arguments) <= set(schema["properties"]) and all(
                 type(value) is kinds[schema["properties"][key]["type"]] for key, value in arguments.items()
             )
 
@@ -504,6 +560,12 @@ def main(argv=None):
     inspect = actions.add_parser("inspect")
     inspect.add_argument("key")
     inspect.add_argument("revision", type=int)
+    retain_cfg = actions.add_parser("retention")
+    retain_cfg.add_argument("state", choices=("enable", "disable", "status"))
+    retain_cfg.add_argument("--domain")
+    actions.add_parser("retained")
+    claude_files = actions.add_parser("claude-files")
+    claude_files.add_argument("directory", type=Path)
     for name in ("preview", "doctor", "status", "pending", "pause", "resume", "hook", "claude-config"):
         actions.add_parser(name)
     grant = actions.add_parser("grant")
@@ -547,10 +609,15 @@ def main(argv=None):
             data = sys.stdin.buffer.read(MAX_HOOK_BYTES + 1)
             if len(data) > MAX_HOOK_BYTES:
                 raise ValueError("Lifecycle event exceeds its size limit.")
-            mind.event(json.loads(data))
+            context = mind.event(json.loads(data))
         except Exception:
+            context = None
             print("Abigail did not record this lifecycle event.", file=sys.stderr)
-        print('{"continue":true}')
+        if context:
+            print(json.dumps({"continue": True, "hookSpecificOutput": {
+                "hookEventName": "UserPromptSubmit", "additionalContext": context}}))
+        else:
+            print('{"continue":true}')
         return
     if action == "init":
         mind.initialise(args.tirzah_root, args.keturah_root)
@@ -558,6 +625,19 @@ def main(argv=None):
         mind.install(args.project, action == "uninstall")
     elif action == "claude-config":
         print(json.dumps(mind.claude_config()))
+    elif action == "retention":
+        from . import retention
+
+        if args.state == "status":
+            print(json.dumps(retention.settings(mind)))
+        else:
+            print(json.dumps(retention.configure(mind, args.state == "enable", args.domain)))
+    elif action == "retained":
+        from . import retention
+
+        print(json.dumps(retention.retained(mind), indent=1))
+    elif action == "claude-files":
+        print(json.dumps(mind.claude_files(args.directory)))
     elif action == "preview":
         print(json.dumps({"hooks": mind.entries(), "mcp": mind.command("mcp"), "project_guidance": GUIDANCE}))
     elif action in ("grant", "revoke"):

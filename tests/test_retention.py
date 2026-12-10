@@ -1,0 +1,148 @@
+"""M2.7 automatic retention for one mind: deterministic mechanism tests on real suppliers.
+
+These test what the mechanism guarantees. Whether the executing model judges
+pertinence well is tested separately on the native host (evidence/2026-12-10-m27).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from abigail import retention
+from abigail.interactive import LocalMind
+
+TIRZAH = os.environ.get("ABIGAIL_M2_TIRZAH_ROOT")
+KETURAH = os.environ.get("ABIGAIL_M2_KETURAH_ROOT")
+pytestmark = pytest.mark.skipif(not (TIRZAH and KETURAH), reason="set ABIGAIL_M2_TIRZAH_ROOT and ABIGAIL_M2_KETURAH_ROOT")
+DOMAIN = "reliability of the Marigold backup service"
+
+
+@pytest.fixture
+def mind(tmp_path, monkeypatch):
+    local = LocalMind(tmp_path / "mind")
+    local.initialise(Path(TIRZAH), Path(KETURAH))
+    retention.configure(local, True, DOMAIN)
+    return local
+
+
+def hook(mind, event, participant="ana"):
+    """Deliver a lifecycle event exactly as a host does: JSON on stdin to the hook command."""
+    done = subprocess.run(mind.command("hook"), input=json.dumps(event), capture_output=True, text=True,
+                          env={**os.environ, "ABIGAIL_PARTICIPANT": participant}, check=True)
+    return json.loads(done.stdout)
+
+
+def prompt(mind, text, participant="ana", session="s1", turn="t1"):
+    return hook(mind, {"hook_event_name": "UserPromptSubmit", "session_id": session, "prompt_id": turn,
+                       "prompt": text}, participant)
+
+
+def test_automatic_retention_needs_no_approval_and_survives_a_fresh_process(mind):
+    prompt(mind, "The overnight Marigold backup finished, but this morning's restore test failed on a corrupted archive.")
+    seen = retention.retain(mind, "The Marigold backup completed but a restore from it failed.", "experience", "ana",
+                            {"dissonance": "completion contradicts recoverability"},
+                            quote="this morning's restore test failed on a corrupted archive")
+    assert seen["status"] == "retained"
+    derived = retention.retain(mind, "Completion of a backup does not establish that it can be restored.", "inference",
+                               "self", {"substantiation": "the success criterion lacked a restore check"},
+                               grounds=[seen["reference"][1]])
+    assert derived["status"] == "retained"
+    code = ("import json,sys; from pathlib import Path; from abigail.interactive import LocalMind; "
+            "print(json.dumps(LocalMind(Path(sys.argv[1])).recall('restored')))")
+    fresh = json.loads(subprocess.run([sys.executable, "-c", code, str(mind.home)], capture_output=True, text=True,
+                                      check=True).stdout)
+    texts = [c["text"] for c in fresh["candidates"]]
+    assert any("does not establish that it can be restored" in t and "the mind's own understanding" in t for t in texts)
+
+
+def test_two_people_disagree_inside_one_mind(mind):
+    prompt(mind, "Marigold restores are verified weekly.", participant="ana", turn="t1")
+    prompt(mind, "No, Marigold restores have not been verified since October.", participant="ben", session="s2", turn="t2")
+    a = retention.retain(mind, "Marigold restores are verified weekly.", "experience", "ana",
+                         {"intentionality": "recovery assurance"}, quote="Marigold restores are verified weekly")
+    b = retention.retain(mind, "Marigold restores have not been verified since October.", "experience", "ben",
+                         {"dissonance": "contradicts Ana"}, quote="have not been verified since October",
+                         relates=[{"key": a["reference"][1], "relation": "contradicts"}])
+    d = retention.retain(mind, "Ana and Ben disagree about whether restores are verified; unresolved.", "dissonance",
+                         "self", {"dissonance": "two attributed accounts conflict"},
+                         grounds=[a["reference"][1], b["reference"][1]])
+    assert {a["status"], b["status"], d["status"]} == {"retained"} and b["relations"] == 1
+    kept = {(r["attribution"], r["kind"]) for r in retention.retained(mind)}
+    assert {("ana", "experience"), ("ben", "experience"), ("self", "dissonance")} <= kept
+    # Attribution is verified against what that person visibly typed, not taken from the model.
+    wrong = retention.retain(mind, "Ben said restores are weekly.", "experience", "ben", {"dissonance": "x"},
+                             quote="Marigold restores are verified weekly")
+    assert wrong["status"] == "refused"
+
+
+def test_repeats_are_not_stored_and_corrections_keep_history(mind):
+    prompt(mind, "The Marigold retention period is 30 days.")
+    first = retention.retain(mind, "The Marigold retention period is 30 days.", "experience", "ana",
+                             {"consequentiality": "bounds recovery"}, quote="retention period is 30 days")
+    again = retention.retain(mind, "the marigold retention period is 30 days", "experience", "ana",
+                             {"consequentiality": "bounds recovery"}, quote="retention period is 30 days")
+    assert again == {"status": "unchanged", "reference": first["reference"]}
+    prompt(mind, "Correction: the Marigold retention period is 45 days.", turn="t2")
+    fixed = retention.retain(mind, "The Marigold retention period is 45 days.", "experience", "ana",
+                             {"consequentiality": "changes recovery window"}, quote="retention period is 45 days",
+                             supersedes=first["reference"][1])
+    assert fixed["status"] == "corrected" and fixed["reference"][2] == 2
+    tz, engine = mind.open()
+    assert "30 days" in engine.read("host", tz.Ref(*first["reference"]))["text"]
+    texts = [c["text"] for c in mind.recall("retention period")["candidates"]]
+    assert any("45 days" in t for t in texts) and not any("30 days" in t for t in texts)
+
+
+def test_questions_reopening_and_graph_reach_without_shared_words(mind):
+    prompt(mind, "Ward C oxygen supply line is shut off 14:00-16:00.")
+    shutdown = retention.retain(mind, "Ward C oxygen supply is shut off from 14:00 to 16:00.", "experience", "ana",
+                                {"consequentiality": "affects ventilated patients"}, quote="oxygen supply line is shut off")
+    need = retention.retain(mind, "A Marigold-monitored patient on ward C requires continuous respiratory support.",
+                            "inference", "self", {"intentionality": "patient safety"}, grounds=[shutdown["reference"][1]],
+                            relates=[{"key": shutdown["reference"][1], "relation": "depends_on"}])
+    question = retention.retain(mind, "Is a backup oxygen source available for the shutdown window?", "question", "self",
+                                {"substantiation": "gap in the plan"}, relates=[{"key": need["reference"][1],
+                                                                               "relation": "depends_on"}])
+    reopen = retention.retain(mind, "Reopen the ventilation plan if the shutdown window changes.", "reopening", "self",
+                              {"discrimination": "a changed window changes the risk"},
+                              relates=[{"key": shutdown["reference"][1], "relation": "reopens_when"}])
+    assert all(r["status"] == "retained" for r in (shutdown, need, question, reopen))
+    # "respiratory support" shares no word with the shutdown record; the retained relation reaches it.
+    texts = [c["text"] for c in mind.recall("continuous respiratory support")["candidates"]]
+    assert any("oxygen supply is shut off" in t for t in texts)
+
+
+def test_restraint_domain_and_action_boundaries(mind, tmp_path):
+    prompt(mind, "Hello, how are you today?")
+    unground = retention.retain(mind, "Backups are fine.", "inference", "self", {"substantiation": "x"})
+    assert unground["status"] == "refused"
+    with pytest.raises(ValueError):  # a reason under the accepted dimensions is required, never a score
+        retention.retain(mind, "Something.", "question", "self", {"score": "0.9"})
+    mind.paused.write_text("")
+    assert retention.retain(mind, "Paused.", "question", "self", {"intentionality": "x"})["status"] == "paused"
+    mind.paused.unlink()
+    off = LocalMind(tmp_path / "other")
+    off.initialise(Path(TIRZAH), Path(KETURAH))
+    assert retention.retain(off, "Not enabled.", "question", "self", {"intentionality": "x"})["status"] == "unavailable"
+    # Retention never writes outside the mind's memory or acts externally: no files beside the store.
+    assert {p.name for p in mind.home.iterdir()} <= {"profile.json", "mind.json", "mind.json.lock", "init.lock",
+                                                     "turns", "paused", "grants", "grants.lock"}
+
+
+def test_hook_accepts_claude_turn_ids_and_returns_pertinent_context(mind):
+    prompt(mind, "The Marigold archive checksum is verified nightly.")
+    retention.retain(mind, "The Marigold archive checksum is verified nightly.", "experience", "ana",
+                     {"substantiation": "integrity evidence"}, quote="archive checksum is verified nightly")
+    reply = prompt(mind, "What do we know about the Marigold archive checksum?", turn="t9")
+    context = reply["hookSpecificOutput"]["additionalContext"]
+    assert "checksum is verified nightly" in context and "not established truth" in context
+    stop = hook(mind, {"hook_event_name": "Stop", "session_id": "s1", "prompt_id": "t9",
+                       "last_assistant_message": "The checksum is verified nightly, per Ana."})
+    assert stop == {"continue": True}
+    assert any(t["role"] == "self" for t in retention.visible_turns(mind))
