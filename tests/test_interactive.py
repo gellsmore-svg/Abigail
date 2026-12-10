@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from abigail.interactive import ADMIN, EVENTS, MEMORY, LocalMind
+from abigail.interactive import ADMIN, EVENTS, MEMORY, READER, LocalMind
 
 
 def test_install_is_repeatable_and_removes_only_its_entries(tmp_path):
@@ -70,6 +70,16 @@ def test_scoped_continuity_and_lifecycle(tmp_path):
         fresh.event({"hook_event_name": "Stop", "session_id": "one"})
     fresh.paused.touch()
     assert mind.recall("quartz calibration") == {"status": "paused", "candidates": []}
+
+    fresh.pause(False)
+    assert fresh.allows_mcp("abigail.recall", None)
+    assert not fresh.allows_mcp("abigail.propose", None)
+    fresh.set_grant("another-session", True)
+    assert fresh.allows_mcp("abigail.propose", "another-session")
+    with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
+        change.grant(READER, MEMORY, set())
+    assert not fresh.allows_mcp("abigail.recall", None)
+    assert not fresh.allows_mcp("abigail.propose", "another-session")
 
 
 def test_install_rejects_redirected_hook_file_and_lock(tmp_path):

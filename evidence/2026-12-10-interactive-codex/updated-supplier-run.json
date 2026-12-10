@@ -1,0 +1,138 @@
+{
+  "thread": "01a25ef0-395a-76d3-b9cc-cf88fd558e92",
+  "runtime": {
+    "abigail": "eec9be03fc3c83719d648d90309b3cdbe54aa3c7",
+    "tirzah": "4c25816c052d074773f50a1d48b92f7eb6ca540c",
+    "keturah": "2153714e44fde80a4faf1834e35b8afd16e4191b"
+  },
+  "events": [
+    {
+      "timestamp": "2026-12-10T07:52:25.531Z",
+      "ordinal": 12,
+      "type": "event_msg",
+      "payload": {
+        "type": "item_completed",
+        "thread_id": "01a25ef0-395a-76d3-b9cc-cf88fd558e92",
+        "turn_id": "01a25ef0-6e92-7dc3-a60d-e5ce6da39d89",
+        "item": {
+          "type": "UserMessage",
+          "id": "01a25ef0-70b9-7d30-8163-0e831a9c10da",
+          "client_id": "2648d316-7528-4e7a-9e9e-d844666ec35c",
+          "content": [
+            {
+              "type": "text",
+              "text": "What interval did we settle on for the quartz calibration routine? Give the source revision.",
+              "text_elements": []
+            }
+          ]
+        },
+        "started_at_ms": 1796889145531,
+        "completed_at_ms": 1796889145531
+      }
+    },
+    {
+      "timestamp": "2026-12-10T07:52:26.911Z",
+      "ordinal": 13,
+      "type": "event_msg",
+      "payload": {
+        "type": "item_completed",
+        "thread_id": "01a25ef0-395a-76d3-b9cc-cf88fd558e92",
+        "turn_id": "01a25ef0-6e92-7dc3-a60d-e5ce6da39d89",
+        "item": {
+          "type": "AgentMessage",
+          "id": "msg_0f0bd8323038b8c0016b1a5a3aec5487d2bd266a0447ade596",
+          "content": [
+            {
+              "type": "Text",
+              "text": "I’ll check Abigail memory for the agreed interval and its source revision."
+            }
+          ],
+          "phase": "commentary"
+        },
+        "content_token_count": 15,
+        "started_at_ms": 1796889146415,
+        "completed_at_ms": 1796889146911
+      }
+    },
+    {
+      "timestamp": "2026-12-10T07:53:00.058Z",
+      "ordinal": 21,
+      "type": "event_msg",
+      "payload": {
+        "type": "item_completed",
+        "thread_id": "01a25ef0-395a-76d3-b9cc-cf88fd558e92",
+        "turn_id": "01a25ef0-6e92-7dc3-a60d-e5ce6da39d89",
+        "item": {
+          "type": "McpToolCall",
+          "id": "exec-9426b3b3-f37b-4cb0-b084-66cebccb7072",
+          "server": "abigail",
+          "tool": "abigail.recall",
+          "arguments": {
+            "query": "quartz calibration routine agreed interval source revision"
+          },
+          "status": "completed",
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\": \"available\", \"candidates\": [{\"source\": [\"source\", \"calibration\", 2], \"sha256\": \"16d2d46e6a145d36ad840b5bd76445599e6014913ede6d2fb08b13be404da1ae\", \"start\": 0, \"end\": 47, \"text\": \"The quartz calibration interval is 52 minutes.\\n\"}]}"
+              }
+            ]
+          },
+          "duration": {
+            "secs": 0,
+            "nanos": 12728837
+          }
+        },
+        "started_at_ms": 1796889150012,
+        "completed_at_ms": 1796889180058
+      }
+    },
+    {
+      "timestamp": "2026-12-10T07:53:01.270Z",
+      "ordinal": 24,
+      "type": "event_msg",
+      "payload": {
+        "type": "item_completed",
+        "thread_id": "01a25ef0-395a-76d3-b9cc-cf88fd558e92",
+        "turn_id": "01a25ef0-6e92-7dc3-a60d-e5ce6da39d89",
+        "item": {
+          "type": "AgentMessage",
+          "id": "msg_0f0bd8323038b8c0016b1a5a5d411487d2a378565fd604bfd5",
+          "content": [
+            {
+              "type": "Text",
+              "text": "We settled on **52 minutes**. Source key `calibration`, revision `2`."
+            }
+          ],
+          "phase": "final_answer"
+        },
+        "content_token_count": 19,
+        "started_at_ms": 1796889180836,
+        "completed_at_ms": 1796889181270
+      }
+    }
+  ],
+  "lifecycle": [
+    {
+      "event": "SessionStart",
+      "session": "01a25ef0-395a-76d3-b9cc-cf88fd558e92",
+      "turn": null
+    },
+    {
+      "event": "UserPromptSubmit",
+      "session": "01a25ef0-395a-76d3-b9cc-cf88fd558e92",
+      "turn": "01a25ef0-6e92-7dc3-a60d-e5ce6da39d89"
+    },
+    {
+      "event": "Stop",
+      "session": "01a25ef0-395a-76d3-b9cc-cf88fd558e92",
+      "turn": "01a25ef0-6e92-7dc3-a60d-e5ce6da39d89"
+    }
+  ],
+  "uninstall": {
+    "hooks_removed": true,
+    "mind_sha256_before": "dba4207e3a81f3cac22bc6fe9f3254aa2cc939495d35a86c5fa7c320f106101b",
+    "mind_sha256_after": "dba4207e3a81f3cac22bc6fe9f3254aa2cc939495d35a86c5fa7c320f106101b"
+  }
+}

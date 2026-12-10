@@ -64,7 +64,16 @@ def main():
         assert ("SessionStart", None) in observed
         for turn in session:
             assert {("UserPromptSubmit", turn), ("Stop", turn)} <= observed
-    print("Native Codex evidence verified: exact recalled revisions, pending contribution, empty retrieval and lifecycle.")
+    updated = load("updated-supplier-run.json")
+    repeat, = turns(updated).values()
+    name, output = repeat["calls"][0]
+    assert name == "abigail.recall"
+    assert [candidate["source"] for candidate in output["candidates"]] == [cases["second"]["source"]]
+    assert cases["second"]["answer"] in repeat["answer"]
+    assert {row["event"] for row in updated["lifecycle"]} == {"SessionStart", "UserPromptSubmit", "Stop"}
+    assert updated["uninstall"]["hooks_removed"]
+    assert updated["uninstall"]["mind_sha256_before"] == updated["uninstall"]["mind_sha256_after"]
+    print("Native Codex evidence verified: exact recall, pending proposal, lifecycle and reversible installation.")
 
 
 if __name__ == "__main__":

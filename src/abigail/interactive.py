@@ -152,11 +152,23 @@ class LocalMind:
         except tz.Unavailable:
             return None
 
-    def proposes(self, session: str | None) -> bool:
-        if session is None or self.paused.exists():
+    def allows_mcp(self, name: str, session: str | None) -> bool:
+        if self.paused.exists():
             return False
         tz, engine = self.open()
-        return self.proposal_grant(tz, engine, session) is not None
+        try:
+            engine.read_exact(READER, scopes=(MEMORY,))
+            if name == "abigail.recall":
+                return True
+            if name != "abigail.propose" or session is None:
+                return False
+            engine.revision(READER, PROPOSALS)
+            return self.proposal_grant(tz, engine, session) is not None
+        except (tz.Unavailable, tz.Denied):
+            return False
+
+    def proposes(self, session: str | None) -> bool:
+        return self.allows_mcp("abigail.propose", session)
 
     def propose(
         self, key: str, revision: int, start: int, end: int, statement: str, *, session: str | None = None
@@ -346,9 +358,7 @@ class LocalMind:
                 "abigail.propose": lambda **arguments: self.propose(**arguments, session=session),
             },
             authorize=lambda name, fingerprint: (
-                not self.paused.exists()
-                and approved.get(name) == fingerprint
-                and (name != "abigail.propose" or self.proposes(session))
+                approved.get(name) == fingerprint and self.allows_mcp(name, session)
             ),
             server_name="abigail-mind",
             max_result_bytes=8192,
