@@ -14,13 +14,13 @@ COMMITMENTS = {"exploration", "resources", "epistemic-reliance"}
 
 
 def _text(value, field):
-    if not isinstance(value, str) or not value.strip():
+    if not isinstance(value, str) or not value.strip() or len(value) > 800:
         raise ValueError(f"Supply text for {field}.")
     return value.strip()
 
 
 def _records(value, field):
-    if not isinstance(value, list) or any(not isinstance(item, dict) for item in value):
+    if not isinstance(value, list) or len(value) > 16 or any(not isinstance(item, dict) for item in value):
         raise ValueError(f"Supply a list of records for {field}.")
     return value
 
@@ -47,11 +47,13 @@ def record(mind: LocalMind, key: str, draft: dict, prior_revision: int | None = 
     if draft["outcome"] not in OUTCOMES:
         raise ValueError("Supply an explicit inquiry outcome.")
 
-    payload = dict(draft)
+    payload = {**draft, "recorded_by": ADMIN, "contract": "abigail.inquiry/2"}
+    if draft["attribution"] == "own" and draft["holder"] != ADMIN:
+        raise ValueError("An own position must name the local recorder. Use reported or inferred for another holder.")
     for field in ("position", "holder", "purpose", "applicability", "reason"):
         payload[field] = _text(draft[field], field)
     for field in ("gaps", "learning"):
-        if not isinstance(draft[field], list):
+        if not isinstance(draft[field], list) or len(draft[field]) > 16:
             raise ValueError(f"Supply a list for {field}.")
         payload[field] = [_text(item, field) for item in draft[field]]
     for dependency in _records(draft["reopening"], "reopening"):
@@ -65,18 +67,24 @@ def record(mind: LocalMind, key: str, draft: dict, prior_revision: int | None = 
         raise ValueError("State what the inquiry discovered.")
 
     payload["factors"] = []
+    current = set()
     for factor in _records(draft["factors"], "factors"):
-        if set(factor) != {"role", "description", "source", "start", "end"}:
+        if set(factor) - {"use"} != {"role", "description", "source", "start", "end"}:
             raise ValueError("Each factor needs a role, description and exact source span.")
         if factor["role"] not in {"support", "contrary", "context", "methodological-limit"}:
             raise ValueError("Supply a factor role.")
         source = tz.Ref(*factor["source"])
         _text(factor["description"], "factor description")
-        if engine.read(READER, source)["scope"] != MEMORY:
+        use = factor.get("use", "current")
+        if use not in {"current", "historical"} or source.kind != "source":
+            raise ValueError("A factor requires a source and explicit current or historical use.")
+        span = tz.Span(source, factor["start"], factor["end"])
+        evidence, = engine.read_exact(READER, source, scopes=(MEMORY,), current=use == "current")
+        if evidence["scope"] != MEMORY or span.end > len(evidence["text"]):
             raise tz.Unavailable("Requested material is unavailable.")
-        evidence = engine.read_span(READER, tz.Span(source, factor["start"], factor["end"]))
-        evidence.pop("text")
-        payload["factors"].append({**factor, "sha256": evidence["sha256"]})
+        if use == "current":
+            current.add(source)
+        payload["factors"].append({**factor, "use": use, "sha256": evidence["sha256"]})
 
     for transition in _records(draft["transitions"], "transitions"):
         if set(transition) != {"from", "to", "warrant", "factors"}:
@@ -94,8 +102,12 @@ def record(mind: LocalMind, key: str, draft: dict, prior_revision: int | None = 
         _text(commitment["grounds"], "commitment grounds")
 
     encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    if len(encoded.encode()) > 16384:
+        raise ValueError("The inquiry exceeds its retained record size limit.")
     with engine.edit(ADMIN, expected) as change:
-        if prior is not None and engine.read(ADMIN, prior)["text"] == encoded:
+        for source in current:
+            change.require_current(source)
+        if prior is not None and change.closure(prior)[prior]["text"] == encoded:
             return {"status": "unchanged", "reference": prior.data()}
         ref = change.source(key, INQUIRIES, encoded, prior=prior)
     return {"status": "recorded", "reference": ref.data()}
@@ -108,3 +120,16 @@ def inspect(mind: LocalMind, key: str, revision: int):
     if data["scope"] != INQUIRIES:
         raise tz.Unavailable("Requested material is unavailable.")
     return {"reference": ref.data(), "sha256": data["sha256"], "record": json.loads(data["text"])}
+
+
+def disclosed(mind: LocalMind, key: str, revision: int):
+    """Use the operator's named disclosure and recheck its exact grounds."""
+    tz, engine = mind.open()
+    result = inspect(mind, key, revision)
+    factors = result["record"]["factors"]
+    for factor in factors:
+        ref = tz.Ref(*factor["source"])
+        record, = engine.read_exact(READER, ref, scopes=(MEMORY,))
+        if record["scope"] != MEMORY or record["sha256"] != factor["sha256"]:
+            raise tz.Unavailable("Requested material is unavailable.")
+    return result

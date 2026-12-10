@@ -173,7 +173,10 @@ class LocalMind:
         tz, engine = self.open()
         try:
             engine.read_exact(READER, scopes=(MEMORY,))
-            if name == "abigail.recall":
+            if name in {"abigail.recall", "abigail.prepare_scrutiny", "abigail.finish_scrutiny", "abigail.inquiry"}:
+                return True
+            if name == "abigail.context":
+                engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
             if name != "abigail.propose" or session is None:
                 return False
@@ -271,6 +274,10 @@ class LocalMind:
                 if attempt == 2:
                     raise
 
+    def claude_config(self) -> dict:
+        command = self.command("mcp")
+        return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:]}}}
+
     def command(self, action: str) -> list[str]:
         return [sys.executable, "-m", "abigail.interactive", "--mind", str(self.home), action]
 
@@ -332,7 +339,10 @@ class LocalMind:
             if json.dumps(hooks) != before:
                 atomic(path, current)
 
-    def mcp(self, session: str | None = None, lease: str | None = None, *, graph: bool = True):
+    def mcp(
+        self, session: str | None = None, lease: str | None = None, *, graph: bool = True,
+        mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
+    ):
         config = json.loads(self.profile.read_text())
         supplier(config["keturah"], KETURAH)
         from keturah import Registry, capability, manifest
@@ -367,37 +377,83 @@ class LocalMind:
                 },
             ),
         ]
+        def tool(name, description, **properties):
+            return capability(name, description, input_schema={
+                "type": "object", "properties": properties, "required": list(properties),
+                "additionalProperties": False,
+            })
+
+        from .native_cognition import NativeCognition
+
+        native = NativeCognition(self, mahalath, milcah)
+        handlers = {
+            "abigail.recall": lambda query: self.recall(query, graph=graph),
+            "abigail.propose": lambda **arguments: self.propose(**arguments, session=session, lease=lease),
+        }
+        integer = {"type": "integer"}
+        if mahalath is not None:
+            tools.append(tool(
+                "context", "Find scoped candidate definitions automatically in an exact source excerpt",
+                key=text, revision=integer, start=integer, end=integer,
+            ))
+            handlers["abigail.context"] = native.context
+        if inquiry_key is not None:
+            from .inquiry import disclosed
+
+            tools.append(tool("inquiry", "Read a revision of the inquiry explicitly selected by the operator",
+                              revision=integer))
+            handlers["abigail.inquiry"] = lambda revision: disclosed(self, inquiry_key, revision)
+        if milcah is not None:
+            tools.extend((
+                tool("prepare_scrutiny",
+                     "Prepare a Milcah advisory assessment when requested. Each span has key, revision, start "
+                     "and end. Put the proposed consequential transition last. Use the returned instructions "
+                     "to form the JSON extraction and call finish_scrutiny with its token.",
+                     spans={"type": "array", "items": {
+                         "type": "object", "properties": {"key": text, "revision": integer, "start": integer, "end": integer},
+                         "required": ["key", "revision", "start", "end"], "additionalProperties": False,
+                     }}),
+                tool("finish_scrutiny", "Check one prepared Milcah extraction and return the grounded advisory view",
+                     token=text, response=text),
+            ))
+            handlers.update({"abigail.prepare_scrutiny": native.prepare, "abigail.finish_scrutiny": native.finish})
+
         registry = Registry([manifest("abigail", version="m2.6", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
             schema = tool["inputSchema"]
-            kinds = {"string": str, "integer": int}
+            kinds = {"string": str, "integer": int, "array": list}
             return set(arguments) == set(schema["required"]) and all(
                 type(value) is kinds[schema["properties"][key]["type"]] for key, value in arguments.items()
             )
 
         run_stdio_server(
             registry,
-            handlers={
-                "abigail.recall": lambda query: self.recall(query, graph=graph),
-                "abigail.propose": lambda **arguments: self.propose(**arguments, session=session, lease=lease),
-            },
+            handlers=handlers,
             authorize=lambda name, fingerprint: (
                 approved.get(name) == fingerprint
                 and (name != "abigail.propose" or lease is not None)
                 and self.allows_mcp(name, session, lease)
             ),
             server_name="abigail-mind",
-            max_result_bytes=8192,
+            max_result_bytes=18000 if milcah is not None else 8192,
             validate_arguments=arguments_match,
         )
 
-    def launch(self, args, session: str | None = None, *, graph: bool = True):
+    def launch(
+        self, args, session: str | None = None, *, graph: bool = True,
+        mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
+    ):
         command = self.command("mcp")
         if session is not None:
             command.extend(("--proposal-session", session, "--proposal-lease", self.claim_grant(session)))
         if not graph:
             command.append("--lexical-only")
+        if inquiry_key is not None:
+            command.extend(("--inquiry-key", inquiry_key))
+        for name, root in (("mahalath", mahalath), ("milcah", milcah)):
+            if root is not None:
+                command.extend((f"--{name}-root", str(root.resolve())))
         options = {
             "command": command[0],
             "args": command[1:],
@@ -442,7 +498,7 @@ def main(argv=None):
     inspect = actions.add_parser("inspect")
     inspect.add_argument("key")
     inspect.add_argument("revision", type=int)
-    for name in ("preview", "doctor", "status", "pending", "pause", "resume", "hook"):
+    for name in ("preview", "doctor", "status", "pending", "pause", "resume", "hook", "claude-config"):
         actions.add_parser(name)
     grant = actions.add_parser("grant")
     grant.add_argument("session")
@@ -455,7 +511,28 @@ def main(argv=None):
     launch = actions.add_parser("launch")
     launch.add_argument("--proposal-session")
     launch.add_argument("--lexical-only", action="store_true")
+    for host in (mcp, launch):
+        host.add_argument("--mahalath-root", type=Path)
+        host.add_argument("--milcah-root", type=Path)
+    for host in (mcp, launch):
+        host.add_argument("--inquiry-key")
     launch.add_argument("codex_args", nargs=argparse.REMAINDER)
+    stage = actions.add_parser("stage-reflection")
+    stage.add_argument("key")
+    stage.add_argument("file", type=Path)
+    stage.add_argument("--deborah-root", type=Path, required=True)
+    reflect = actions.add_parser("reflect-once")
+    reflect.add_argument("key")
+    reflect.add_argument("revision", type=int)
+    reflect.add_argument("--deborah-root", type=Path, required=True)
+    reflect.add_argument("--project", type=Path, required=True)
+    reflect.add_argument("--model", required=True)
+    actions.add_parser("inspect-reflection").add_argument("key")
+    recover = actions.add_parser("release-reflection")
+    recover.add_argument("key")
+    recover.add_argument("revision", type=int)
+    recover.add_argument("reason")
+    recover.add_argument("--deborah-root", type=Path, required=True)
     args = parser.parse_args(argv)
     mind = LocalMind(args.mind)
     action = args.action
@@ -473,6 +550,8 @@ def main(argv=None):
         mind.initialise(args.tirzah_root, args.keturah_root)
     elif action in ("install", "uninstall"):
         mind.install(args.project, action == "uninstall")
+    elif action == "claude-config":
+        print(json.dumps(mind.claude_config()))
     elif action == "preview":
         print(json.dumps({"hooks": mind.entries(), "mcp": mind.command("mcp"), "project_guidance": GUIDANCE}))
     elif action in ("grant", "revoke"):
@@ -480,16 +559,31 @@ def main(argv=None):
     elif action in ("pause", "resume"):
         mind.pause(action == "pause")
     elif action == "mcp":
-        mind.mcp(args.proposal_session, args.proposal_lease, graph=not args.lexical_only)
+        mind.mcp(args.proposal_session, args.proposal_lease, graph=not args.lexical_only,
+                 mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key)
     elif action == "launch":
         codex_args = args.codex_args[1:] if args.codex_args[:1] == ["--"] else args.codex_args
-        mind.launch(codex_args, args.proposal_session, graph=not args.lexical_only)
+        mind.launch(codex_args, args.proposal_session, graph=not args.lexical_only,
+                    mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key)
     elif action == "capture":
         print(json.dumps(mind.capture(args.key, args.file.read_text(), args.replace)))
     elif action == "recall":
         print(json.dumps(mind.recall(args.query, graph=not args.lexical_only)))
     elif action == "related":
         print(json.dumps(mind.related(args.key, args.revision)))
+    elif action in ("stage-reflection", "reflect-once", "inspect-reflection", "release-reflection"):
+        from . import manual_reflection
+
+        if action == "stage-reflection":
+            result = manual_reflection.stage(mind, args.deborah_root, args.key, args.file)
+        elif action == "reflect-once":
+            result = manual_reflection.execute(mind, args.deborah_root, args.key, args.revision,
+                                               args.project, args.model)
+        elif action == "release-reflection":
+            result = manual_reflection.release(mind, args.deborah_root, args.key, args.revision, args.reason)
+        else:
+            result = manual_reflection.work_record(mind, args.key)
+        print(json.dumps(result))
     elif action in ("record-inquiry", "inspect-inquiry"):
         from .inquiry import inspect, record
 

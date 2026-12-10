@@ -21,7 +21,7 @@ def test_learning_deferral_and_history(mind):
     source = mind.capture("trial", "The marker appeared in the control sample.")
     draft = {
         "position": "The marker may be produced only by the treatment.",
-        "holder": "trial-operator",
+        "holder": ADMIN,
         "attribution": "own",
         "purpose": "Find a diagnostic marker for the treatment",
         "concordance": "discordant",

@@ -8,8 +8,8 @@ from pathlib import Path
 
 from .interactive import ADMIN, MEMORY, READER, LocalMind, supplier
 
-MAHALATH = "f63d4ad350fe3f0be2151f3976aaa880620e0537"
-MILCAH = "9118416f3684a3aa5af5153934c5bceccbf588fd"
+MAHALATH = "73c62700d1c1ae5008874c9f872207ad1faffa6b"
+MILCAH = "2acc9dce85419cd3a6a1beba92cbd9059c827bb6"
 MEANINGS = "meanings"
 
 
@@ -43,27 +43,35 @@ def consult(mind: LocalMind, root: Path, request: dict, spans: dict, transition_
         raise ValueError("Supply an exact authorised span for each proposition.")
 
     def check_disclosure():
-        records = engine.read_exact(READER, *(spans[item["id"]].source for item in originals), scopes=(MEMORY,))
-        checked = []
+        records = engine.read_exact(
+            READER, *(spans[item["id"]].source for item in originals), scopes=(MEMORY,), current=True,
+        )
+        checked = {}
         for item, record in zip(originals, records, strict=True):
             span = spans[item["id"]]
             text = record["text"]
-            if record["scope"] != MEMORY or span.end > len(text) or text[span.start:span.end] != item["text"]:
+            if record["scope"] != MEMORY or span.end > len(text):
                 raise tz.Unavailable("Requested material is unavailable.")
-            checked.append({
-                "proposition": item["id"], "source": span.source.data(), "sha256": record["sha256"],
-                "start": span.start, "end": span.end,
-            })
+            checked[item["id"]] = {
+                "text": text[span.start:span.end],
+                "source": {"ref": span.source.data(), "sha256": record["sha256"], "start": span.start, "end": span.end},
+            }
         return checked
 
+    disclosed = check_disclosure()
+    bound = milcah.bind_disclosures(request, disclosed)
+    result = milcah.consult(bound, submit)
+    view = scrutiny.inspect_transitions(result, bound, transition_ids)
     check_disclosure()
-    result = milcah.consult(request, submit)
-    view = scrutiny.inspect_transitions(result, request, transition_ids)
-    evidence = check_disclosure()
+    evidence = [
+        {**item["source"], "proposition": identifier, "source": item["source"]["ref"]}
+        for identifier, item in disclosed.items()
+    ]
     return {"supplier": MILCAH, "evidence": evidence, "consultation": result, "scrutiny": view}
 
 
-DEBORAH = "06cccc941a0e69e9ac060bd7c9391ed2a0154a87"
+
+DEBORAH = "644fe8c55a66abd829897e344906be6d16e6f1cf"
 REFLECTIONS = "reflections"
 
 
