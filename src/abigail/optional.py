@@ -6,7 +6,7 @@ from dataclasses import asdict
 from importlib import import_module
 from pathlib import Path
 
-from .interactive import MEMORY, READER, LocalMind, supplier
+from .interactive import ADMIN, MEMORY, READER, LocalMind, supplier
 
 MAHALATH = "f63d4ad350fe3f0be2151f3976aaa880620e0537"
 MILCAH = "9118416f3684a3aa5af5153934c5bceccbf588fd"
@@ -61,3 +61,46 @@ def consult(mind: LocalMind, root: Path, request: dict, spans: dict, transition_
     view = scrutiny.inspect_transitions(result, request, transition_ids)
     evidence = check_disclosure()
     return {"supplier": MILCAH, "evidence": evidence, "consultation": result, "scrutiny": view}
+
+
+DEBORAH = "06cccc941a0e69e9ac060bd7c9391ed2a0154a87"
+REFLECTIONS = "reflections"
+
+
+def _disclosed_sources(engine, grounds):
+    records = engine.read_exact(READER, *grounds, scopes=(MEMORY,))
+    if any(record["scope"] != MEMORY for record in records):
+        from tirzah.experimental.consumer import Unavailable
+
+        raise Unavailable("Requested material is unavailable.")
+    return records
+
+
+def stage_reflection(mind: LocalMind, root: Path, key: str, *, purpose, question, context, alternatives, grounds):
+    """Stage one explicitly bounded investigation over the local disclosed sources."""
+    _, engine = mind.open()
+    module = _load("deborah.runtime.inquiry", root, DEBORAH)
+    expected = engine.revision(ADMIN, REFLECTIONS)
+    _disclosed_sources(engine, grounds)
+    request = module.Inquiry(purpose, question, context, alternatives, grounds, max_attempts=1)
+    with engine.edit(ADMIN, expected) as change:
+        change.require_current(*grounds)
+        change.grant(READER, REFLECTIONS, {"read", "write"})
+        return change.work(key, REFLECTIONS, request.payload(), trigger=grounds[0])
+
+
+def reflect_once(mind: LocalMind, root: Path, work, *, authorize, investigate):
+    """Run one named work item through a caller-owned route and explicit authority check."""
+    tz, engine = mind.open()
+    module = _load("deborah.runtime.inquiry", root, DEBORAH)
+
+    def allowed(principal, scope, reference, request):
+        if mind.paused.exists() or authorize(reference, request) is not True:
+            return False
+        try:
+            _disclosed_sources(engine, request.grounds)
+        except tz.Unavailable:
+            return False
+        return True
+
+    return module.run_once(engine, READER, REFLECTIONS, work, authorize=allowed, investigate=investigate)

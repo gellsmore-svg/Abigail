@@ -65,13 +65,13 @@ The intended first experimental realisation is cross-document intent discovery a
 
 ## Project status
 
-**Foundational definition — pre-model and pre-implementation.**
+The reviewed development baseline includes an experimental package and an opt-in
+Codex host. M2 review adds native interactive recall, scoped pending contributions
+and optional inquiry capabilities backed by Tirzah. See the
+[interactive Codex guide](docs/interactive-codex.md).
 
-This README records the product vision and provisional architectural direction. It is not an authoritative IOMR model, a formal specification or a commitment to a particular implementation.
-
-The next milestone is to establish Abigail's authoritative product IOMR using SCL once the current enhancements to SCL and its metamodel have been completed and validated.
-
-No implementation, schemas, API contracts, persistence adapters or runtime infrastructure are introduced at this stage.
+The product IOMR proposal remains under SCL review. The interactive host uses
+a local mind and records evidence and cognitive history in that instance.
 
 ## Licence
 

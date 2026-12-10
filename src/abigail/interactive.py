@@ -32,6 +32,14 @@ When explicitly asked to retain a grounded learning, propose it only if the
 contribution capability is available. Preserve its pending status in your answer.
 """
 HOOKS = ("SessionStart", "UserPromptSubmit", "Stop")
+MAX_HOOK_BYTES = 65536
+
+
+@contextmanager
+def exclusive_lock(path: Path):
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def atomic(path: Path, data: dict) -> None:
@@ -77,8 +85,7 @@ class LocalMind:
         supplier(config["tirzah"], TIRZAH)
         supplier(config["keturah"], KETURAH)
         self.home.mkdir(mode=0o700, parents=True, exist_ok=True)
-        with (self.home / "init.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
+        with exclusive_lock(self.home / "init.lock"):
             if self.profile.exists():
                 if json.loads(self.profile.read_text()) != config:
                     raise ValueError("This mind already has a different supplier configuration.")
@@ -178,7 +185,7 @@ class LocalMind:
                 "authority": grant.data(),
             }
             identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
-            with self.authority_lock(), engine.edit(READER, expected) as change:
+            with exclusive_lock(self.home / "authority.lock"), engine.edit(READER, expected) as change:
                 if self.paused.exists():
                     return {"status": "paused"}
                 change.require_current(source)
@@ -187,14 +194,8 @@ class LocalMind:
             return {"status": "unavailable"}
         return {"status": "proposed", "reference": work.data()}
 
-    @contextmanager
-    def authority_lock(self):
-        with (self.home / "authority.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
-            yield
-
     def pause(self, paused: bool):
-        with self.authority_lock():
+        with exclusive_lock(self.home / "authority.lock"):
             if paused:
                 self.paused.touch(mode=0o600)
             else:
@@ -221,6 +222,8 @@ class LocalMind:
     def event(self, event: dict):
         if self.paused.exists():
             return
+        if not isinstance(event, dict):
+            raise ValueError("Expected a lifecycle event object.")
         name, session, turn = (event.get(field) for field in ("hook_event_name", "session_id", "turn_id"))
         if name not in HOOKS or not isinstance(session, str) or not 1 <= len(session) <= 120:
             raise ValueError("Invalid lifecycle event.")
@@ -276,8 +279,7 @@ class LocalMind:
         if directory.is_symlink():
             raise ValueError("The project .codex directory must be a local directory.")
         path = directory / "hooks.json"
-        with (directory / ".abigail-install.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
+        with exclusive_lock(directory / ".abigail-install.lock"):
             if path.is_symlink():
                 raise ValueError("Refusing to replace a symlinked hooks file.")
             current = json.loads(path.read_text()) if path.exists() else {}
@@ -413,7 +415,10 @@ def main(argv=None):
     action = args.action
     if action == "hook":
         try:
-            mind.event(json.loads(sys.stdin.buffer.read(65537)))
+            data = sys.stdin.buffer.read(MAX_HOOK_BYTES + 1)
+            if len(data) > MAX_HOOK_BYTES:
+                raise ValueError("Lifecycle event exceeds its size limit.")
+            mind.event(json.loads(data))
         except Exception:
             print("Abigail did not record this lifecycle event.", file=sys.stderr)
         print('{"continue":true}')

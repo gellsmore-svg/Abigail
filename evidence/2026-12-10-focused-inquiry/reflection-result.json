@@ -1,0 +1,64 @@
+{
+  "status": "recorded",
+  "record": {
+    "attempt": 1,
+    "claimed_by": "interactive",
+    "payload": {
+      "alternatives": [
+        "The finite study establishes the physical mechanism.",
+        "The finite study licenses only a model-scoped conclusion.",
+        "The available observations do not distinguish those positions."
+      ],
+      "context": "Evaluate a proposed extrapolation from model results to a physical mechanism.",
+      "contract": "deborah.bounded-inquiry/1",
+      "grounds": [
+        [
+          "source",
+          "negative",
+          1
+        ],
+        [
+          "source",
+          "positive",
+          1
+        ],
+        [
+          "source",
+          "transition",
+          1
+        ]
+      ],
+      "max_attempts": 1,
+      "purpose": "Determine which conclusion is justified by a finite-model study.",
+      "question": "What did this inquiry establish, and what would make a physical interpretation worth reopening?"
+    },
+    "portable": false,
+    "reason": null,
+    "recorded_at": "2026-12-10T07:53:45.386363+00:00",
+    "recorded_by": "interactive",
+    "ref": [
+      "work",
+      "model-to-physics",
+      3
+    ],
+    "result": {
+      "disposition": "learned",
+      "learning": [
+        "[\"source\",\"negative\",1] states that \u201ctwo independent interface copies leak outside the image of agreement\u201d in the finite model.",
+        "[\"source\",\"positive\",1] states that the coupled transition law \u201cpreserves the agreement image and agrees with the identified law on that image.\u201d"
+      ],
+      "reason": "The evidence supports the model-scoped conclusion. [\"source\",\"negative\",1] and [\"source\",\"positive\",1] distinguish the two transition laws within the finite model. [\"source\",\"transition\",1] asserts a physical mechanism without supplying a model-to-physics mapping or physical observations.",
+      "reopening": [
+        "Reopen the physical interpretation in [\"source\",\"transition\",1] if a justified mapping connects the model\u2019s agreement image and coupled transition law to measurable properties of physical subatomic interfaces.",
+        "Reopen if physical observations test a prediction derived from that mapping that distinguishes vortons from competing mechanisms."
+      ]
+    },
+    "scope": "reflections",
+    "status": "done",
+    "trigger": [
+      "source",
+      "negative",
+      1
+    ]
+  }
+}

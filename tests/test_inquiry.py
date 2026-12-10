@@ -96,3 +96,56 @@ def test_optional_mahalath_resolves_distinct_source_and_meaning_scopes(mind):
     assert reading["state"] == "existing"
     assert reading["occurrence"]["source_revision"] == str(ref[2])
     assert reading["candidates"][0]["meaning_id"] == definition.meaning_id
+
+
+def test_reflection_is_explicit_bounded_and_persists_without_adoption(mind):
+    if not (root := os.environ.get("ABIGAIL_M2_DEBORAH_ROOT")):
+        pytest.skip("Supply the exact Deborah checkout.")
+    tz, engine = mind.open()
+    source = tz.Ref(*mind.capture("assay", "The marker appeared in the control sample."))
+    work = optional.stage_reflection(
+        mind, Path(root), "marker-origin", purpose="Find a diagnostic marker",
+        question="Can this assay distinguish origins?", context="Treatment and control",
+        alternatives=("control signal", "treatment signal"), grounds=(source,),
+    )
+    def deny(*_):
+        return False
+
+    def allow(*_):
+        return True
+
+    assert optional.reflect_once(mind, Path(root), work, authorize=deny, investigate=lambda *_: pytest.fail()) == {
+        "status": "unavailable"
+    }
+    assert optional.reflect_once(mind, Path(root), work, authorize=allow, investigate=None) == {
+        "status": "provider-unavailable"
+    }
+    result = {"disposition": "deferred", "reason": "Origins cannot be separated in the available evidence.",
+              "learning": ["The assay detects a signal in the control."],
+              "reopening": ["A method isolates the origin of each signal."]}
+    observed = optional.reflect_once(mind, Path(root), work, authorize=allow, investigate=lambda *_: result)
+    assert observed["status"] == "recorded"
+    assert engine.read(ADMIN, observed["work"])["result"] == result
+    assert engine.latest(ADMIN, MEMORY, "source", source.key) == source
+    assert optional.reflect_once(mind, Path(root), work, authorize=allow, investigate=lambda *_: pytest.fail()) == {
+        "status": "conflict"
+    }
+
+
+def test_relational_discovery_reaches_nonlexical_evidence(mind):
+    tz, engine = mind.open()
+    first = tz.Ref(*mind.capture("anchor", "The thermal run reported a valve signal."))
+    witness = tz.Ref(*mind.capture("witness", "An independent witness documented calibration drift."))
+    with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
+        contract = change.contract("memory-test", MEMORY, (tz.Rule("constrains", "position", "finding"),))
+        change.adopt_contract(MEMORY, contract)
+        position = change.entity("assumption", MEMORY, "position")
+        finding = change.entity("measured", MEMORY, "finding")
+        link = change.assertion("warrant", MEMORY, "constrains", position, finding,
+                                ((tz.Span(first, 0, 7), tz.Span(witness, 0, 14)),))
+    assert [hit["source"] for hit in mind.recall("thermal valve")["candidates"]] == [first.data()]
+    paths = mind.related(first.key, first.revision)["paths"]
+    corroboration = next(path for path in paths if path["ref"] == witness.data())
+    assert [edge["assertion"] for edge in corroboration["path"]] == [link.data(), link.data()]
+    mind.capture(witness.key, "The recorded drift was corrected.", replace=True)
+    assert mind.related(first.key, first.revision)["paths"] == ()

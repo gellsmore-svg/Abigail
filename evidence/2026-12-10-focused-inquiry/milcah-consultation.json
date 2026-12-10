@@ -1,0 +1,437 @@
+{
+  "supplier": "9118416f3684a3aa5af5153934c5bceccbf588fd",
+  "evidence": [
+    {
+      "proposition": "negative",
+      "source": [
+        "source",
+        "negative",
+        1
+      ],
+      "sha256": "9f6bb5ea167bf83c80ff9769f5110804c3a2c91274e0b598ee23a8f0991a8b56",
+      "start": 0,
+      "end": 96
+    },
+    {
+      "proposition": "positive",
+      "source": [
+        "source",
+        "positive",
+        1
+      ],
+      "sha256": "f1852b7a51937edd2e1d4284473102b32c703904a6bc9b1bba70865899006f4a",
+      "start": 0,
+      "end": 104
+    },
+    {
+      "proposition": "transition",
+      "source": [
+        "source",
+        "transition",
+        1
+      ],
+      "sha256": "8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34",
+      "start": 0,
+      "end": 56
+    }
+  ],
+  "consultation": {
+    "contract": "milcah.consult/2",
+    "request_id": "rs-transitions-bounded",
+    "request_digest": "sha256:39804aaaabda5d746082901c5b2c442a32dc693204609d9646d57e77e9d9cd0a",
+    "scope": null,
+    "originals": [
+      {
+        "id": "negative",
+        "text": "In a finite research model two independent interface copies leak outside the image of agreement.",
+        "text_sha256": "sha256:9f6bb5ea167bf83c80ff9769f5110804c3a2c91274e0b598ee23a8f0991a8b56"
+      },
+      {
+        "id": "positive",
+        "text": "A coupled transition law preserves the agreement image and agrees with the identified law on that image.",
+        "text_sha256": "sha256:f1852b7a51937edd2e1d4284473102b32c703904a6bc9b1bba70865899006f4a"
+      },
+      {
+        "id": "transition",
+        "text": "Therefore physical subatomic interfaces must be vortons.",
+        "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+      }
+    ],
+    "candidate_id": "transition",
+    "relations": [
+      {
+        "dependent": {
+          "proposition_id": "transition",
+          "quote": "Therefore physical subatomic interfaces must be vortons.",
+          "start": 0,
+          "end": 56,
+          "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+        },
+        "ground": {
+          "proposition_id": "negative",
+          "quote": "In a finite research model two independent interface copies leak outside the image of agreement.",
+          "start": 0,
+          "end": 96,
+          "text_sha256": "sha256:9f6bb5ea167bf83c80ff9769f5110804c3a2c91274e0b598ee23a8f0991a8b56"
+        },
+        "relation": "premise",
+        "polarity": "supports"
+      },
+      {
+        "dependent": {
+          "proposition_id": "transition",
+          "quote": "Therefore physical subatomic interfaces must be vortons.",
+          "start": 0,
+          "end": 56,
+          "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+        },
+        "ground": {
+          "proposition_id": "positive",
+          "quote": "A coupled transition law preserves the agreement image and agrees with the identified law on that image.",
+          "start": 0,
+          "end": 104,
+          "text_sha256": "sha256:f1852b7a51937edd2e1d4284473102b32c703904a6bc9b1bba70865899006f4a"
+        },
+        "relation": "premise",
+        "polarity": "supports"
+      },
+      {
+        "dependent": {
+          "proposition_id": "transition",
+          "quote": "Therefore physical subatomic interfaces must be vortons.",
+          "start": 0,
+          "end": 56,
+          "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+        },
+        "ground": {
+          "reconstruction": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics."
+        },
+        "relation": "warrant",
+        "polarity": "supports"
+      }
+    ],
+    "grounds": [
+      {
+        "unit": {
+          "proposition_id": "transition",
+          "quote": "Therefore physical subatomic interfaces must be vortons.",
+          "start": 0,
+          "end": 56,
+          "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+        },
+        "groups": [
+          {
+            "polarity": "supports",
+            "quotes": [
+              {
+                "proposition_id": "negative",
+                "quote": "In a finite research model two independent interface copies leak outside the image of agreement.",
+                "start": 0,
+                "end": 96,
+                "text_sha256": "sha256:9f6bb5ea167bf83c80ff9769f5110804c3a2c91274e0b598ee23a8f0991a8b56"
+              },
+              {
+                "proposition_id": "positive",
+                "quote": "A coupled transition law preserves the agreement image and agrees with the identified law on that image.",
+                "start": 0,
+                "end": 104,
+                "text_sha256": "sha256:f1852b7a51937edd2e1d4284473102b32c703904a6bc9b1bba70865899006f4a"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dissonance": [],
+    "unknowns": [
+      {
+        "kind": "reconstruction",
+        "text": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics.",
+        "detail": "implicit step supplied by the model, not attributed to any author"
+      },
+      {
+        "kind": "missing_ground",
+        "unit": {
+          "reconstruction": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics."
+        },
+        "needed": "A justification that the finite model's interface dynamics apply to physical subatomic interfaces",
+        "source": null
+      },
+      {
+        "kind": "missing_ground",
+        "unit": {
+          "reconstruction": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics."
+        },
+        "needed": "A demonstration that only vortons can realize those dynamics",
+        "source": null
+      },
+      {
+        "kind": "missing_ground",
+        "unit": {
+          "proposition_id": "transition",
+          "quote": "Therefore physical subatomic interfaces must be vortons.",
+          "start": 0,
+          "end": 56,
+          "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+        },
+        "needed": "A justified mapping from the finite model to physical subatomic interfaces",
+        "source": null
+      },
+      {
+        "kind": "missing_ground",
+        "unit": {
+          "proposition_id": "transition",
+          "quote": "Therefore physical subatomic interfaces must be vortons.",
+          "start": 0,
+          "end": 56,
+          "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+        },
+        "needed": "A reason that the modeled dynamics require vortons uniquely",
+        "source": null
+      }
+    ],
+    "assessments": [
+      {
+        "unit": {
+          "proposition_id": "negative",
+          "quote": "In a finite research model two independent interface copies leak outside the image of agreement.",
+          "start": 0,
+          "end": 96,
+          "text_sha256": "sha256:9f6bb5ea167bf83c80ff9769f5110804c3a2c91274e0b598ee23a8f0991a8b56"
+        },
+        "assessment": "Stated as a property of the model without a derivation or an observation.",
+        "advisory": true,
+        "attribution": "author"
+      },
+      {
+        "unit": {
+          "proposition_id": "positive",
+          "quote": "A coupled transition law preserves the agreement image and agrees with the identified law on that image.",
+          "start": 0,
+          "end": 104,
+          "text_sha256": "sha256:f1852b7a51937edd2e1d4284473102b32c703904a6bc9b1bba70865899006f4a"
+        },
+        "assessment": "The excerpt asserts preservation and agreement within the model without deriving either property.",
+        "advisory": true,
+        "attribution": "author"
+      },
+      {
+        "unit": {
+          "reconstruction": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics."
+        },
+        "assessment": "Both parts of this implied warrant lack support in the excerpt.",
+        "advisory": true,
+        "attribution": "reconstruction"
+      },
+      {
+        "unit": {
+          "proposition_id": "transition",
+          "quote": "Therefore physical subatomic interfaces must be vortons.",
+          "start": 0,
+          "end": 56,
+          "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+        },
+        "assessment": "The stated model premises are jointly insufficient to establish the physical necessity asserted in the conclusion.",
+        "advisory": true,
+        "attribution": "author"
+      }
+    ],
+    "bearing": "bears",
+    "coverage": {
+      "candidate_located": true,
+      "direct_held": [
+        "negative",
+        "positive"
+      ],
+      "via_reconstruction_held": [],
+      "unresolved_items_touching_or_unplaced": 0,
+      "scope": "one extraction pass; relations Milcah did not detect may exist"
+    },
+    "no_change": false,
+    "stop": {
+      "reason": "completed",
+      "detail": null,
+      "model_calls": 1
+    },
+    "adopted": false,
+    "standing": "evidence for the consumer's own judgement; not truth, not adoption"
+  },
+  "scrutiny": {
+    "contract": "milcah.transition-scrutiny/1",
+    "request_digest": "sha256:39804aaaabda5d746082901c5b2c442a32dc693204609d9646d57e77e9d9cd0a",
+    "scope": null,
+    "coverage": {
+      "candidate_located": true,
+      "direct_held": [
+        "negative",
+        "positive"
+      ],
+      "via_reconstruction_held": [],
+      "unresolved_items_touching_or_unplaced": 0,
+      "scope": "one extraction pass; relations Milcah did not detect may exist"
+    },
+    "status": "examined",
+    "stop": {
+      "reason": "completed",
+      "detail": null,
+      "model_calls": 1
+    },
+    "transitions": [
+      {
+        "transition": {
+          "id": "transition",
+          "text": "Therefore physical subatomic interfaces must be vortons.",
+          "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+        },
+        "relations": [
+          {
+            "dependent": {
+              "proposition_id": "transition",
+              "quote": "Therefore physical subatomic interfaces must be vortons.",
+              "start": 0,
+              "end": 56,
+              "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+            },
+            "ground": {
+              "proposition_id": "negative",
+              "quote": "In a finite research model two independent interface copies leak outside the image of agreement.",
+              "start": 0,
+              "end": 96,
+              "text_sha256": "sha256:9f6bb5ea167bf83c80ff9769f5110804c3a2c91274e0b598ee23a8f0991a8b56"
+            },
+            "relation": "premise",
+            "polarity": "supports"
+          },
+          {
+            "dependent": {
+              "proposition_id": "transition",
+              "quote": "Therefore physical subatomic interfaces must be vortons.",
+              "start": 0,
+              "end": 56,
+              "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+            },
+            "ground": {
+              "proposition_id": "positive",
+              "quote": "A coupled transition law preserves the agreement image and agrees with the identified law on that image.",
+              "start": 0,
+              "end": 104,
+              "text_sha256": "sha256:f1852b7a51937edd2e1d4284473102b32c703904a6bc9b1bba70865899006f4a"
+            },
+            "relation": "premise",
+            "polarity": "supports"
+          },
+          {
+            "dependent": {
+              "proposition_id": "transition",
+              "quote": "Therefore physical subatomic interfaces must be vortons.",
+              "start": 0,
+              "end": 56,
+              "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+            },
+            "ground": {
+              "reconstruction": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics."
+            },
+            "relation": "warrant",
+            "polarity": "supports"
+          }
+        ],
+        "grounds": [
+          {
+            "unit": {
+              "proposition_id": "transition",
+              "quote": "Therefore physical subatomic interfaces must be vortons.",
+              "start": 0,
+              "end": 56,
+              "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+            },
+            "groups": [
+              {
+                "polarity": "supports",
+                "quotes": [
+                  {
+                    "proposition_id": "negative",
+                    "quote": "In a finite research model two independent interface copies leak outside the image of agreement.",
+                    "start": 0,
+                    "end": 96,
+                    "text_sha256": "sha256:9f6bb5ea167bf83c80ff9769f5110804c3a2c91274e0b598ee23a8f0991a8b56"
+                  },
+                  {
+                    "proposition_id": "positive",
+                    "quote": "A coupled transition law preserves the agreement image and agrees with the identified law on that image.",
+                    "start": 0,
+                    "end": 104,
+                    "text_sha256": "sha256:f1852b7a51937edd2e1d4284473102b32c703904a6bc9b1bba70865899006f4a"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dissonance": [],
+        "gaps": [
+          {
+            "kind": "missing_ground",
+            "unit": {
+              "proposition_id": "transition",
+              "quote": "Therefore physical subatomic interfaces must be vortons.",
+              "start": 0,
+              "end": 56,
+              "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+            },
+            "needed": "A justified mapping from the finite model to physical subatomic interfaces",
+            "source": null
+          },
+          {
+            "kind": "missing_ground",
+            "unit": {
+              "proposition_id": "transition",
+              "quote": "Therefore physical subatomic interfaces must be vortons.",
+              "start": 0,
+              "end": 56,
+              "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+            },
+            "needed": "A reason that the modeled dynamics require vortons uniquely",
+            "source": null
+          }
+        ],
+        "assessments": [
+          {
+            "unit": {
+              "proposition_id": "transition",
+              "quote": "Therefore physical subatomic interfaces must be vortons.",
+              "start": 0,
+              "end": 56,
+              "text_sha256": "sha256:8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34"
+            },
+            "assessment": "The stated model premises are jointly insufficient to establish the physical necessity asserted in the conclusion.",
+            "advisory": true,
+            "attribution": "author"
+          }
+        ]
+      }
+    ],
+    "unplaced_gaps": [
+      {
+        "kind": "reconstruction",
+        "text": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics.",
+        "detail": "implicit step supplied by the model, not attributed to any author"
+      },
+      {
+        "kind": "missing_ground",
+        "unit": {
+          "reconstruction": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics."
+        },
+        "needed": "A justification that the finite model's interface dynamics apply to physical subatomic interfaces",
+        "source": null
+      },
+      {
+        "kind": "missing_ground",
+        "unit": {
+          "reconstruction": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics."
+        },
+        "needed": "A demonstration that only vortons can realize those dynamics",
+        "source": null
+      }
+    ]
+  }
+}

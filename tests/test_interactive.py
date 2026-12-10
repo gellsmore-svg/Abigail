@@ -70,3 +70,23 @@ def test_scoped_continuity_and_lifecycle(tmp_path):
         fresh.event({"hook_event_name": "Stop", "session_id": "one"})
     fresh.paused.touch()
     assert mind.recall("quartz calibration") == {"status": "paused", "candidates": []}
+
+
+def test_install_rejects_redirected_hook_file_and_lock(tmp_path):
+    mind = LocalMind(tmp_path / "mind")
+    config = tmp_path / ".codex"
+    config.mkdir()
+    target = tmp_path / "external.json"
+    target.write_text("{}")
+    path = config / "hooks.json"
+    path.symlink_to(target)
+    with pytest.raises(ValueError, match="symlinked hooks"):
+        mind.install(tmp_path)
+    path.unlink()
+    lock = config / ".abigail-install.lock"
+    lock.unlink()
+    lock.symlink_to(target)
+    with pytest.raises(OSError):
+        mind.install(tmp_path)
+    assert target.read_text() == "{}"
+    assert not path.exists()
