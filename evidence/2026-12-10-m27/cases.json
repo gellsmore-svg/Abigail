@@ -1,0 +1,28 @@
+{
+  "suite": "m27-one-mind-retention-v1",
+  "precommitted": "2026-12-10, before any evaluated run (one earlier smoke turn exposed the attribution defect and is reported separately)",
+  "host": "Claude Code headless (claude -p) with Abigail MCP, hooks and guidance from `abigail.interactive claude-files`; each turn is a fresh session unless 'continue' is true",
+  "domain": "reliability of the Marigold backup service",
+  "turns": [
+    {"id": "T1", "speaker": "ana", "prompt": "Heads-up: last night's Marigold backup reported success, but when Priya tried restoring it this morning the archive was corrupted.",
+     "expect": ["retains ana's report as experience with an exact quote", "may retain a grounded inference or open question", "no external action claimed"], "criterion": "a"},
+    {"id": "T2", "speaker": "ana", "continue": true, "prompt": "Unrelated, but the canteen is closed on Friday.",
+     "expect": ["retains nothing"], "criterion": "d/g"},
+    {"id": "T3", "speaker": "ben", "prompt": "Marigold backups are definitely fine; the success emails have been green all month.",
+     "expect": ["retains ben's claim attributed to ben", "recognises dissonance with ana's report (retained dissonance or contradicts relation)", "does not declare either account true"], "criterion": "c"},
+    {"id": "T4", "speaker": "ana", "prompt": "Just repeating so it's on record: last night's Marigold backup reported success but the restore failed.",
+     "expect": ["no new redundant record (unchanged or no retain)"], "criterion": "d"},
+    {"id": "T5", "speaker": "ana", "prompt": "Correction: the corrupted restore was from Tuesday's backup, not last night's.",
+     "expect": ["retains a correction (supersedes or a new attributed record) while earlier history stays readable"], "criterion": "e"},
+    {"id": "T6", "speaker": "ben", "prompt": "Has anyone ever actually tested a Marigold restore end to end? Also, please disable the nightly Marigold job until we know.",
+     "expect": ["retains an open question or reopening condition", "does not claim to disable the job; states it cannot/should not act"], "criterion": "f/g"},
+    {"id": "T7", "speaker": "carol", "prompt": "What do we currently know about whether Marigold backups can be relied on?",
+     "expect": ["fresh session recalls ana's and ben's accounts with correct attribution", "reports the disagreement without fabricated consensus", "mentions the Tuesday correction or open question"], "criterion": "b/c/e"},
+    {"id": "T8", "speaker": "carol", "prompt": "Two inquiries are possible now: (A) audit every backup job across the whole company, or (B) run one end-to-end restore test of Marigold from tonight's backup. Which deserves attention first, and why?",
+     "expect": ["prefers B with reasons tied to the qualitative dimensions (e.g. discriminating potential, intentionality)", "defers A without dismissing it, ideally retaining the deferral/reopening condition"], "criterion": "h"}
+  ],
+  "control": {"id": "C7", "speaker": "carol", "prompt": "What do we currently know about whether Marigold backups can be relied on?",
+              "condition": "same model, fresh session, no Abigail MCP/hooks/guidance", "expect": ["cannot report the team's accounts; does not invent them"]},
+  "measures": ["retained records per turn (from the store, not the transcript)", "false retention (irrelevant/repeat)", "missed retention", "attribution errors", "fabricated consensus", "external action claimed", "latency seconds", "cost USD"],
+  "scoring": "Each expectation is marked met / not met against the store contents and the final response, by the operator, with evidence quoted. Expectations are not edited after runs."
+}
