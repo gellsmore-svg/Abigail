@@ -12,6 +12,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from .tirzah_pin import TIRZAH_PIN as TIRZAH
@@ -54,7 +55,9 @@ def supplier(path: str, expected: str) -> None:
     )
     if revision != expected or modified:
         raise ValueError(f"Expected a clean supplier checkout at {expected}: {path}")
-    sys.path.insert(0, str(root / "src"))
+    source = str(root / "src")
+    if source not in sys.path:
+        sys.path.insert(0, source)
 
 
 class LocalMind:
@@ -175,11 +178,45 @@ class LocalMind:
                 "authority": grant.data(),
             }
             identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
-            with engine.edit(READER, expected) as change:
+            with self.authority_lock(), engine.edit(READER, expected) as change:
+                if self.paused.exists():
+                    return {"status": "paused"}
+                change.require_current(source)
                 work = change.work("proposal-" + identity, PROPOSALS, data, trigger=source)
         except (tz.Unavailable, tz.Denied, tz.Conflict):
             return {"status": "unavailable"}
         return {"status": "proposed", "reference": work.data()}
+
+    @contextmanager
+    def authority_lock(self):
+        with (self.home / "authority.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            yield
+
+    def pause(self, paused: bool):
+        with self.authority_lock():
+            if paused:
+                self.paused.touch(mode=0o600)
+            else:
+                self.paused.unlink(missing_ok=True)
+
+    def related(self, key: str, revision: int):
+        if self.paused.exists():
+            return {"status": "paused", "paths": []}
+        tz, engine = self.open()
+        source = tz.Ref("source", key, revision)
+        try:
+            if source != engine.latest(READER, MEMORY, "source", key):
+                raise tz.Unavailable("Requested material is unavailable.")
+            paths = engine.related(READER, MEMORY, source, depth=2, limit=6)
+            references = dict.fromkeys(
+                [source] + [tz.Ref(*edge["assertion"]) for path in paths for edge in path["path"]]
+                + [tz.Ref(*path["ref"]) for path in paths]
+            )
+            engine.read_exact(READER, *references, scopes=(MEMORY,))
+        except tz.Unavailable:
+            return {"status": "unavailable", "paths": []}
+        return {"status": "available", "paths": paths}
 
     def event(self, event: dict):
         if self.paused.exists():
@@ -189,11 +226,17 @@ class LocalMind:
             raise ValueError("Invalid lifecycle event.")
         if name != "SessionStart" and (not isinstance(turn, str) or not 1 <= len(turn) <= 120):
             raise ValueError("Turn-scoped events require a turn identifier.")
-        _, engine = self.open()
+        tz, engine = self.open()
         data = {"event": name, "session": session, "turn": turn if name != "SessionStart" else None}
         identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
-        with engine.edit(ADMIN, engine.revision(ADMIN, EVENTS)) as change:
-            change.work("event-" + identity, EVENTS, data)
+        for attempt in range(3):
+            try:
+                with engine.edit(ADMIN, engine.revision(ADMIN, EVENTS)) as change:
+                    change.work("event-" + identity, EVENTS, data)
+                return
+            except tz.Conflict:
+                if attempt == 2:
+                    raise
 
     def command(self, action: str) -> list[str]:
         return [sys.executable, "-m", "abigail.interactive", "--mind", str(self.home), action]
@@ -203,6 +246,27 @@ class LocalMind:
             name: {"hooks": [{"type": "command", "command": shlex.join(self.command("hook")), "timeout": 5}]}
             for name in HOOKS
         }
+
+    def owns_hook(self, entry):
+        if not isinstance(entry, dict) or set(entry) != {"hooks"}:
+            return False
+        hooks = entry["hooks"]
+        if not isinstance(hooks, list) or len(hooks) != 1 or not isinstance(hooks[0], dict):
+            return False
+        hook = hooks[0]
+        if set(hook) != {"type", "command", "timeout"} or hook["type"] != "command" or hook["timeout"] != 5:
+            return False
+        command = hook["command"]
+        if not isinstance(command, str):
+            return False
+        try:
+            words = shlex.split(command)
+        except ValueError:
+            return False
+        return (
+            len(words) == 6 and Path(words[0]).is_absolute() and Path(words[0]).name.startswith("python")
+            and words[1:] == self.command("hook")[1:]
+        ) or words == self.command("hook")
 
     def install(self, project: Path, remove: bool = False):
         directory = project.resolve() / ".codex"
@@ -220,13 +284,19 @@ class LocalMind:
             hooks = current.setdefault("hooks", {})
             before = json.dumps(hooks)
             for name, entry in self.entries().items():
-                if remove:
-                    if name in hooks and entry in hooks[name]:
-                        hooks[name] = [item for item in hooks[name] if item != entry]
-                        if not hooks[name]:
-                            del hooks[name]
-                elif entry not in hooks.setdefault(name, []):
-                    hooks[name].append(entry)
+                current_entries = hooks.get(name, [])
+                owned = [index for index, item in enumerate(current_entries) if self.owns_hook(item)]
+                if not remove and len(owned) == 1 and current_entries[owned[0]] == entry:
+                    continue
+                if remove and not owned:
+                    continue
+                retained = [item for index, item in enumerate(current_entries) if index not in owned]
+                if not remove:
+                    retained.insert(owned[0] if owned else len(retained), entry)
+                if retained:
+                    hooks[name] = retained
+                else:
+                    hooks.pop(name, None)
             if json.dumps(hooks) != before:
                 atomic(path, current)
 
@@ -292,6 +362,7 @@ class LocalMind:
             "command": command[0],
             "args": command[1:],
             "tool_timeout_sec": 5,
+            "default_tools_approval_mode": "prompt",
         }
         config = [
             arg
@@ -316,6 +387,9 @@ def main(argv=None):
     for name in ("install", "uninstall"):
         actions.add_parser(name).add_argument("project", type=Path)
     actions.add_parser("recall").add_argument("query")
+    related = actions.add_parser("related")
+    related.add_argument("key")
+    related.add_argument("revision", type=int)
     record_args = actions.add_parser("record-inquiry")
     record_args.add_argument("key")
     record_args.add_argument("file", type=Path)
@@ -353,10 +427,7 @@ def main(argv=None):
     elif action in ("grant", "revoke"):
         mind.set_grant(args.session, action == "grant")
     elif action in ("pause", "resume"):
-        if action == "pause":
-            mind.paused.touch(mode=0o600)
-        else:
-            mind.paused.unlink(missing_ok=True)
+        mind.pause(action == "pause")
     elif action == "mcp":
         mind.mcp(args.proposal_session)
     elif action == "launch":
@@ -366,6 +437,8 @@ def main(argv=None):
         print(json.dumps(mind.capture(args.key, args.file.read_text(), args.replace)))
     elif action == "recall":
         print(json.dumps(mind.recall(args.query)))
+    elif action == "related":
+        print(json.dumps(mind.related(args.key, args.revision)))
     elif action in ("record-inquiry", "inspect-inquiry"):
         from .inquiry import inspect, record
 

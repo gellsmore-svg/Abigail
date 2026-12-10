@@ -35,7 +35,7 @@ def record(mind: LocalMind, key: str, draft: dict, prior_revision: int | None = 
         prior = None
     if prior_revision != (prior.revision if prior else None):
         raise tz.Conflict("The inquiry has a different current revision.")
-    if set(draft) != {
+    if not isinstance(draft, dict) or set(draft) != {
         "position", "holder", "attribution", "purpose", "concordance", "substantiation", "factors",
         "transitions", "applicability", "gaps", "commitments", "outcome", "learning", "reopening", "reason",
     }:
@@ -50,10 +50,15 @@ def record(mind: LocalMind, key: str, draft: dict, prior_revision: int | None = 
     payload = dict(draft)
     for field in ("position", "holder", "purpose", "applicability", "reason"):
         payload[field] = _text(draft[field], field)
-    for field in ("gaps", "learning", "reopening"):
+    for field in ("gaps", "learning"):
         if not isinstance(draft[field], list):
             raise ValueError(f"Supply a list for {field}.")
         payload[field] = [_text(item, field) for item in draft[field]]
+    for dependency in _records(draft["reopening"], "reopening"):
+        if set(dependency) != {"kind", "condition", "discriminates"}:
+            raise ValueError("Each reopening dependency needs a kind, condition and discriminating purpose.")
+        for field in ("kind", "condition", "discriminates"):
+            _text(dependency[field], f"reopening {field}")
     if draft["outcome"] == "deferred" and not payload["reopening"]:
         raise ValueError("A deferral requires an inspectable reopening condition.")
     if draft["outcome"] == "learning" and not payload["learning"]:

@@ -1,14 +1,33 @@
 {
   "tirzah": {
     "repository": "gellsmore-svg/tirzah",
-    "revision": "52b86fdf769d7f9b59a78fd58a572977108ff9f8",
+    "revision": "4c25816c052d074773f50a1d48b92f7eb6ca540c",
     "consumer_api": 1,
-    "feature": "scoped-source-search-1"
+    "features": [
+      "scoped-source-search-1",
+      "scoped-relational-discovery",
+      "exact-batch-reads",
+      "current-publication-preconditions",
+      "work-records"
+    ]
   },
   "keturah": {
     "repository": "gellsmore-svg/keturah",
     "revision": "2153714e44fde80a4faf1834e35b8afd16e4191b",
     "entry_point": "keturah.mcp.run_stdio_server",
     "host_authority": "exact visible declaration"
+  },
+  "mahalath": {
+    "repository": "gellsmore-svg/mahalath",
+    "revision": "f63d4ad350fe3f0be2151f3976aaa880620e0537",
+    "entry_point": "mahalath.tirzah_intake.TirzahLexicon.resolve_span",
+    "optional": true
+  },
+  "milcah": {
+    "repository": "gellsmore-svg/Milcah",
+    "revision": "9118416f3684a3aa5af5153934c5bceccbf588fd",
+    "entry_point": "milcah.consult.consult",
+    "contract": "milcah.consult/2",
+    "optional": true
   }
 }

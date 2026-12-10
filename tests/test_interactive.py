@@ -19,6 +19,13 @@ def test_install_is_repeatable_and_removes_only_its_entries(tmp_path):
     previous = config_file.read_bytes()
     mind.install(project)
     assert config_file.read_bytes() == previous
+    data = json.loads(previous)
+    old = mind.entries()["SessionStart"]
+    old["hooks"][0]["command"] = old["hooks"][0]["command"].replace(mind.command("hook")[0], "/old/bin/python")
+    data["hooks"]["SessionStart"].append(old)
+    config_file.write_text(json.dumps(data))
+    mind.install(project)
+    assert config_file.read_bytes() == previous
     mind.install(project, remove=True)
     assert json.loads(config_file.read_text()) == existing
 
