@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
-TIRZAH_PIN = "4c25816c052d074773f50a1d48b92f7eb6ca540c"
+TIRZAH_PIN = "5eb53ab3ca5d79a07c67d399c0c0b2c939b91768"
 TIRZAH_API_VERSION = 1
 TIRZAH_CONTRACT = "design-work/semantic-engine-iomr/CONSUMER-CONTRACT.md"
 

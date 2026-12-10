@@ -8,17 +8,19 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import shlex
 import subprocess
 import sys
 import tempfile
+import time
 from contextlib import contextmanager
 from pathlib import Path
 
 from .tirzah_pin import TIRZAH_PIN as TIRZAH
 from .tirzah_pin import load_consumer
 
-KETURAH = "2153714e44fde80a4faf1834e35b8afd16e4191b"
+KETURAH = "cddbb960f5b7df15cf775e470cf8c5918a3cc345"
 ADMIN = "host"
 READER = "interactive"
 MEMORY = "memory"
@@ -109,19 +111,13 @@ class LocalMind:
         with engine.edit(ADMIN, revision) as change:
             return change.source(key, MEMORY, text, prior=prior).data()
 
-    def recall(self, query: str):
+    def recall(self, query: str, *, graph: bool = True, context=()):
         if self.paused.exists():
             return {"status": "paused", "candidates": []}
         tz, engine = self.open()
-        found = []
-        for span in engine.search_sources(READER, MEMORY, query, limit=4):
-            try:
-                if span.source != engine.latest(READER, MEMORY, "source", span.source.key):
-                    continue
-                found.append(engine.read_span(READER, span))
-            except tz.Unavailable:
-                continue
-        return {"status": "available", "candidates": found}
+        from .retrieval import recall
+
+        return recall(tz, engine, READER, MEMORY, query, graph=graph, context=context)
 
     @staticmethod
     def grant_key(session: str) -> str:
@@ -129,7 +125,9 @@ class LocalMind:
             raise ValueError("Use a proposal session label of 1 to 80 letters, digits, underscores or hyphens.")
         return f"proposal-session-{session}"
 
-    def set_grant(self, session: str, allowed: bool):
+    def set_grant(self, session: str, allowed: bool, *, ttl: int = 900):
+        if type(ttl) is not int or not 1 <= ttl <= 3600:
+            raise ValueError("Choose a proposal grant duration of 1 to 3600 seconds.")
         key = self.grant_key(session)
         tz, engine = self.open()
         expected = engine.revision(ADMIN, AUTHORITY)
@@ -137,22 +135,39 @@ class LocalMind:
             prior = engine.latest(ADMIN, AUTHORITY, "source", key)
         except tz.Unavailable:
             prior = None
-        state = "allowed" if allowed else "revoked"
-        if prior is not None and engine.read(ADMIN, prior)["text"] == state:
-            return
+        value = {"expires": int(time.time()) + ttl, "lease": None} if allowed else {"expires": 0, "lease": None}
         with engine.edit(ADMIN, expected) as change:
-            change.source(key, AUTHORITY, state, prior=prior)
+            change.source(key, AUTHORITY, json.dumps(value), prior=prior)
 
-    def proposal_grant(self, tz, engine, session: str | None):
+    def claim_grant(self, session: str) -> str:
+        tz, engine = self.open()
+        expected = engine.revision(ADMIN, AUTHORITY)
+        ref = self.proposal_grant(tz, engine, session)
+        if ref is None or self.paused.exists():
+            raise ValueError("The proposal grant is expired, revoked or already used.")
+        data = json.loads(engine.read(ADMIN, ref)["text"])
+        token = secrets.token_hex(24)
+        data["lease"] = token
+        with engine.edit(ADMIN, expected) as change:
+            change.require_current(ref)
+            change.source(ref.key, AUTHORITY, json.dumps(data), prior=ref)
+        return token
+
+    def proposal_grant(self, tz, engine, session: str | None, lease: str | None = None):
         if session is None:
             return None
         try:
             reference = engine.latest(ADMIN, AUTHORITY, "source", self.grant_key(session))
-            return reference if engine.read(ADMIN, reference)["text"] == "allowed" else None
-        except tz.Unavailable:
+            raw = engine.read(ADMIN, reference)["text"]
+            grant = json.loads(raw)
+            if (isinstance(grant, dict) and grant.get("lease") == lease
+                    and type(grant.get("expires")) is int and grant["expires"] > time.time()):
+                return reference
+            return None
+        except (tz.Unavailable, ValueError):
             return None
 
-    def allows_mcp(self, name: str, session: str | None) -> bool:
+    def allows_mcp(self, name: str, session: str | None, lease: str | None = None) -> bool:
         if self.paused.exists():
             return False
         tz, engine = self.open()
@@ -163,7 +178,7 @@ class LocalMind:
             if name != "abigail.propose" or session is None:
                 return False
             engine.revision(READER, PROPOSALS)
-            return self.proposal_grant(tz, engine, session) is not None
+            return self.proposal_grant(tz, engine, session, lease) is not None
         except (tz.Unavailable, tz.Denied):
             return False
 
@@ -171,7 +186,8 @@ class LocalMind:
         return self.allows_mcp("abigail.propose", session)
 
     def propose(
-        self, key: str, revision: int, start: int, end: int, statement: str, *, session: str | None = None
+        self, key: str, revision: int, start: int, end: int, statement: str, *,
+        session: str | None = None, lease: str | None = None,
     ):
         if self.paused.exists():
             return {"status": "paused"}
@@ -182,7 +198,7 @@ class LocalMind:
         tz, engine = self.open()
         try:
             expected = engine.revision(READER, PROPOSALS)
-            grant = self.proposal_grant(tz, engine, session)
+            grant = self.proposal_grant(tz, engine, session, lease)
             if grant is None:
                 return {"status": "unavailable"}
             source = tz.Ref("source", key, revision)
@@ -200,6 +216,8 @@ class LocalMind:
             with exclusive_lock(self.home / "authority.lock"), engine.edit(READER, expected) as change:
                 if self.paused.exists():
                     return {"status": "paused"}
+                if self.proposal_grant(tz, engine, session, lease) != grant:
+                    return {"status": "unavailable"}
                 change.require_current(source)
                 work = change.work("proposal-" + identity, PROPOSALS, data, trigger=source)
         except (tz.Unavailable, tz.Denied, tz.Conflict):
@@ -314,7 +332,7 @@ class LocalMind:
             if json.dumps(hooks) != before:
                 atomic(path, current)
 
-    def mcp(self, session: str | None = None):
+    def mcp(self, session: str | None = None, lease: str | None = None, *, graph: bool = True):
         config = json.loads(self.profile.read_text())
         supplier(config["keturah"], KETURAH)
         from keturah import Registry, capability, manifest
@@ -324,7 +342,7 @@ class LocalMind:
         tools = [
             capability(
                 "recall",
-                "Find bounded authorised source excerpts",
+                "Find authorised source excerpts and bounded exact relationship candidates",
                 input_schema={
                     "type": "object",
                     "properties": {"query": text},
@@ -349,27 +367,37 @@ class LocalMind:
                 },
             ),
         ]
-        registry = Registry([manifest("abigail", version="m2.1", capabilities=tools)])
+        registry = Registry([manifest("abigail", version="m2.6", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
+        def arguments_match(tool, arguments):
+            schema = tool["inputSchema"]
+            kinds = {"string": str, "integer": int}
+            return set(arguments) == set(schema["required"]) and all(
+                type(value) is kinds[schema["properties"][key]["type"]] for key, value in arguments.items()
+            )
+
         run_stdio_server(
             registry,
             handlers={
-                "abigail.recall": self.recall,
-                "abigail.propose": lambda **arguments: self.propose(**arguments, session=session),
+                "abigail.recall": lambda query: self.recall(query, graph=graph),
+                "abigail.propose": lambda **arguments: self.propose(**arguments, session=session, lease=lease),
             },
             authorize=lambda name, fingerprint: (
-                approved.get(name) == fingerprint and self.allows_mcp(name, session)
+                approved.get(name) == fingerprint
+                and (name != "abigail.propose" or lease is not None)
+                and self.allows_mcp(name, session, lease)
             ),
             server_name="abigail-mind",
             max_result_bytes=8192,
+            validate_arguments=arguments_match,
         )
 
-    def launch(self, args, session: str | None = None):
+    def launch(self, args, session: str | None = None, *, graph: bool = True):
         command = self.command("mcp")
         if session is not None:
-            if not self.proposes(session):
-                raise ValueError("The selected proposal session has no active grant.")
-            command.extend(("--proposal-session", session))
+            command.extend(("--proposal-session", session, "--proposal-lease", self.claim_grant(session)))
+        if not graph:
+            command.append("--lexical-only")
         options = {
             "command": command[0],
             "args": command[1:],
@@ -398,7 +426,9 @@ def main(argv=None):
     capture.add_argument("--replace", action="store_true")
     for name in ("install", "uninstall"):
         actions.add_parser(name).add_argument("project", type=Path)
-    actions.add_parser("recall").add_argument("query")
+    recall = actions.add_parser("recall")
+    recall.add_argument("query")
+    recall.add_argument("--lexical-only", action="store_true")
     related = actions.add_parser("related")
     related.add_argument("key")
     related.add_argument("revision", type=int)
@@ -414,11 +444,17 @@ def main(argv=None):
     inspect.add_argument("revision", type=int)
     for name in ("preview", "doctor", "status", "pending", "pause", "resume", "hook"):
         actions.add_parser(name)
-    for name in ("grant", "revoke"):
-        actions.add_parser(name).add_argument("session")
-    actions.add_parser("mcp").add_argument("--proposal-session")
+    grant = actions.add_parser("grant")
+    grant.add_argument("session")
+    grant.add_argument("--ttl", type=int, default=900)
+    actions.add_parser("revoke").add_argument("session")
+    mcp = actions.add_parser("mcp")
+    mcp.add_argument("--proposal-session")
+    mcp.add_argument("--proposal-lease")
+    mcp.add_argument("--lexical-only", action="store_true")
     launch = actions.add_parser("launch")
     launch.add_argument("--proposal-session")
+    launch.add_argument("--lexical-only", action="store_true")
     launch.add_argument("codex_args", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     mind = LocalMind(args.mind)
@@ -440,18 +476,18 @@ def main(argv=None):
     elif action == "preview":
         print(json.dumps({"hooks": mind.entries(), "mcp": mind.command("mcp"), "project_guidance": GUIDANCE}))
     elif action in ("grant", "revoke"):
-        mind.set_grant(args.session, action == "grant")
+        mind.set_grant(args.session, action == "grant", ttl=getattr(args, "ttl", 900))
     elif action in ("pause", "resume"):
         mind.pause(action == "pause")
     elif action == "mcp":
-        mind.mcp(args.proposal_session)
+        mind.mcp(args.proposal_session, args.proposal_lease, graph=not args.lexical_only)
     elif action == "launch":
         codex_args = args.codex_args[1:] if args.codex_args[:1] == ["--"] else args.codex_args
-        mind.launch(codex_args, args.proposal_session)
+        mind.launch(codex_args, args.proposal_session, graph=not args.lexical_only)
     elif action == "capture":
         print(json.dumps(mind.capture(args.key, args.file.read_text(), args.replace)))
     elif action == "recall":
-        print(json.dumps(mind.recall(args.query)))
+        print(json.dumps(mind.recall(args.query, graph=not args.lexical_only)))
     elif action == "related":
         print(json.dumps(mind.related(args.key, args.revision)))
     elif action in ("record-inquiry", "inspect-inquiry"):

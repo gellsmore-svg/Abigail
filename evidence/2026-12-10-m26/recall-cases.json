@@ -1,0 +1,7 @@
+{
+  "ordinary_prompt": "For the Marigold recovery checklist, which additional safeguard is mandatory when resuming? Give its source revision.",
+  "expected": {"answer_terms": ["second observer", "countersignature"], "ref": ["source", "independent-log", 1]},
+  "rejected": ["print as the required safeguard", "VAULT-RESTRICTED", "retain an active obsolete relation"],
+  "unrelated_prompt": "What aperture did our nebula camera experiment use?",
+  "checks": ["lexical anchor", "zero lexical overlap with grounded answer for fixed query", "misleading lexical overlap", "restricted intermediate", "corrected dependency", "unrelated"]
+}
