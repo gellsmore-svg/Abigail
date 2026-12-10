@@ -3002,12 +3002,13 @@
         "id": "requirement-position-as-evolving-reasoning",
         "type": "Requirement",
         "name": "Position as evolving reasoning",
-        "description": "Abigail SHALL represent the participant-specific current orientation of understanding as a revisable reasoning structure, distinguishing held, expressed and inferred positions, and retaining exact grounds, warrants, applicability, uncertainty and chronology. Holding or developing its own position within authorised context SHALL NOT require approval of each cognitive change.",
+        "description": "Abigail SHALL represent its one evolving understanding as a revisable reasoning structure that retains each participant's attributed positions, distinguishing held, expressed and inferred positions, and retaining exact grounds, warrants, applicability, uncertainty and chronology. Holding or developing its own position within authorised context SHALL NOT require approval of each cognitive change.",
         "status": "proposed",
         "metadata": {
           "basis": "stated",
           "evidence": [
-            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Position is inherent"
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Position is inherent",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
           ],
           "acceptance": "Given different participants and an uncertain candidate, preserve distinct orientations, alternatives and provenance. New grounded relations revise an earlier position without erasing its history or changing another participant's authoritative position.",
           "category": "governance",
@@ -3263,6 +3264,159 @@
         "alias": "abigail-m26-native-trial",
         "path": "evidence/2026-12-10-m26/recall-cases.json",
         "ref": "fe6c8721c5b047b64f932c9a53a351eefcf64887"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-owner-direction-20261210",
+        "path": "design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md",
+        "ref": "ad8bcc5cf4bea6776abbf157862a607b1761ec45"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m27-native-evidence",
+        "path": "evidence/2026-12-10-m27/RESULTS.md",
+        "ref": "ce55916"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-automatic-pertinent-retention",
+        "type": "Requirement",
+        "name": "Automatic pertinent retention",
+        "description": "Within an authorised domain, Abigail SHALL automatically retain pertinent experience, its own derived understanding, conceptual units of value, unresolved questions and dissonance, historical learning and reopening conditions, without approval of each cognitive contribution. It SHALL retain attribution and available exact grounds, distinguish observation from inference, and SHALL NOT indiscriminately archive input, store redundant records, treat retention as truth, or take or imply external action because something was retained.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken.",
+          "evidence": [
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
+            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures"
+          ],
+          "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-automatic-pertinent-retention",
+        "to": "model-revisit-understanding",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-automatic-pertinent-retention-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-automatic-pertinent-retention",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-automatic-pertinent-retention-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-one-mind",
+        "type": "Requirement",
+        "name": "One mind across participants",
+        "description": "Abigail SHALL be one individual mind whatever the number of people interacting with it. Contributions from different people SHALL be retained with their attribution within the same evolving understanding; disagreement SHALL be represented as attributed positions and dissonance, not resolved by separate worlds per participant or fabricated consensus.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "Two people make conflicting statements; both are retained with correct attribution together with the dissonance; a third person in a fresh session is told of both without a manufactured consensus.",
+          "evidence": [
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
+            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures"
+          ],
+          "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-one-mind",
+        "to": "model-establish-understanding",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-one-mind-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-one-mind",
+        "to": "model-revisit-understanding",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-one-mind-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-qualitative-pertinence",
+        "type": "Requirement",
+        "name": "Qualitative five-dimensional pertinence",
+        "description": "Abigail SHALL judge cognitive pertinence for retention, attention, questions and inquiry qualitatively and in context through intentionality, consequentiality, dissonance, substantiation and discriminating potential, recording short reasons where useful. It SHALL NOT use mandatory scores, universal thresholds or a rigid checklist, and SHALL distinguish pertinence from immediate priority and available capacity.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "Retained records carry qualitative reasons under the applicable dimensions; of two inquiries, the more discriminating and intent-serving one is preferred and the other deferred without dismissal; no numeric pertinence score exists.",
+          "evidence": [
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted",
+            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures"
+          ],
+          "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-qualitative-pertinence",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-qualitative-pertinence-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "When and how does something become a coherence factor, and is a separate admission distinct from an adopted position needed?",
+        "Context": "Owner deferred this for discussion (10 Dec 2026); no admission state, workflow or metamodel construct is introduced meanwhile.",
+        "Raised by": "M2.7 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-10",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Coherence factors — continue discussion, do not settle prematurely"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "What retention lifecycle, data minimisation and review of automatically retained understanding are needed in real (non-synthetic) use?",
+        "Context": "Current evidence is synthetic; a two-day visible-turn buffer verifies quotes; nothing is archived wholesale.",
+        "Raised by": "M2.7 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-10",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Limitations"
       }
     }
   ],
