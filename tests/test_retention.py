@@ -146,3 +146,17 @@ def test_hook_accepts_claude_turn_ids_and_returns_pertinent_context(mind):
                        "last_assistant_message": "The checksum is verified nightly, per Ana."})
     assert stop == {"continue": True}
     assert any(t["role"] == "self" for t in retention.visible_turns(mind))
+
+
+def test_speaker_and_self_aliases_resolve_from_the_host_not_the_model(mind):
+    prompt(mind, "Our offsite copy of Marigold is kept in Leeds.", participant="dara")
+    named = retention.retain(mind, "The Marigold offsite copy is in Leeds.", "experience", "user",
+                             {"intentionality": "recovery location"}, quote="offsite copy of Marigold is kept in Leeds")
+    assert named["status"] == "retained"
+    assert any(r["attribution"] == "dara" for r in retention.retained(mind))
+    unquoted = retention.retain(mind, "Someone said something.", "experience", "speaker", {"intentionality": "x"})
+    assert unquoted["status"] == "refused" and "speaker" in unquoted["reason"]
+    own = retention.retain(mind, "Is the Leeds copy tested?", "question", "Abigail", {"substantiation": "gap"})
+    assert own["status"] == "retained"
+    reply = prompt(mind, "Anything else?", participant="dara", turn="t5")
+    assert "current speaker is dara" in reply["hookSpecificOutput"]["additionalContext"]

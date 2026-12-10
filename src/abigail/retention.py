@@ -117,6 +117,17 @@ def _quoted(mind, quote: str, role: str | None) -> bool:
     )
 
 
+SELF = {"self", "abigail", "me", "mind", "the mind"}
+SPEAKER = {"speaker", "user", "participant", "the user", "the speaker"}
+
+
+def _speaker_of(mind, quote: str) -> str | None:
+    """The participant who visibly typed the quoted words, most recent first (from the host, not the model)."""
+    wanted = normalise(quote or "")
+    turns = sorted(visible_turns(mind), key=lambda t: t["time"], reverse=True)
+    return next((t["role"] for t in turns if t["role"] != "self" and wanted and wanted in normalise(t["text"])), None)
+
+
 # --- retain ---------------------------------------------------------------------
 
 def _contract(tz, engine, change, admin, memory):
@@ -176,6 +187,14 @@ def retain(mind, statement: str, kind: str, attribution: str, pertinence: dict, 
     tz, engine = mind.open()
 
     # Attribution: words attributed to a person must be words they visibly typed.
+    named = str(attribution).strip()
+    if named.casefold() in SELF:
+        attribution = "self"
+    elif named.casefold() in SPEAKER:
+        attribution = _speaker_of(mind, quote) or named
+        if attribution == named:
+            return {"status": "refused", "reason": "quote the speaker's exact visible words so the speaker can be "
+                    "identified; use attribution 'speaker' for the person in this conversation or 'self' for your own"}
     if attribution != "self":
         if not quote or not _quoted(mind, quote, attribution):
             return {"status": "refused", "reason": f"the quote is not among {attribution}'s visible recent words"}
@@ -263,9 +282,10 @@ def retained(mind, limit: int = 20) -> list[dict]:
 
 
 def pertinent_context(mind, prompt: str, limit: int = 3) -> str | None:
-    """Unprompted recall: a few retained records relevant to the visible prompt."""
+    """Unprompted recall: a few retained records relevant to the visible prompt, and who is speaking."""
     if not settings(mind).get("enabled") or mind.paused.exists():
         return None
+    speaker = f"Abigail: the current speaker is {participant()} (attribute their words with attribution 'speaker')."
     words = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9-]{3,}", prompt)][:12]
     seen, lines = set(), []
     for query in [" ".join(words)] + words:
@@ -286,8 +306,9 @@ def pertinent_context(mind, prompt: str, limit: int = 3) -> str | None:
         if len(lines) >= limit:
             break
     if not lines:
-        return None
-    return "Abigail's retained understanding that may be pertinent (memory, not established truth):\n" + "\n".join(lines)
+        return speaker
+    return (speaker + "\nAbigail's retained understanding that may be pertinent (memory, not established truth):\n"
+            + "\n".join(lines))
 
 
 GUIDANCE = """You are the cognition of Abigail, one AI mind with durable memory in the domain: {domain}.

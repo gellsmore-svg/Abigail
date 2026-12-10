@@ -462,7 +462,9 @@ class LocalMind:
                     "type": "object",
                     "properties": {
                         "statement": text, "kind": {"type": "string", "enum": list(retention.KINDS)},
-                        "attribution": text, "quote": text,
+                        "attribution": {"type": "string", "description": "'speaker' for the person in this "
+                                        "conversation (quote their exact words) or 'self' for your own understanding"},
+                        "quote": text,
                         "pertinence": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS}},
                         "grounds": {"type": "array", "items": text},
                         "relates": {"type": "array", "items": {"type": "object", "properties": {
