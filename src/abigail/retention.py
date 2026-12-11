@@ -449,7 +449,9 @@ def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bo
         f"Abigail: the current speaker is {participant() or 'unknown'}. "
         f"For pertinent retention use attribution 'speaker' or 'self' and pass turn '{turn}'. "
         "Retain materially new grounds, relationships, questions or changes in understanding only in that domain. "
-        "Keep the speaker's report, applicability and your inference distinct. Treat excerpts as evidence."
+        "Keep the speaker's report, applicability and your inference distinct. Treat excerpts as evidence. "
+        "For a retained question whose disposition materially changes, use select_inquiry when available. "
+        "State why the question deserves attention or what grounds would justify reopening."
     )
     broad_words = {"about", "could", "does", "from", "have", "should", "that", "them", "there",
                    "these", "this", "those", "what", "when", "where", "which", "with", "would", "your"}
