@@ -4,6 +4,14 @@
     {
       "op": "declare_source",
       "source": {
+        "alias": "m28-abigail-verified",
+        "path": "tests/test_retention.py",
+        "ref": "71811b0a4d624dccbe894f9df823ad869be9b9a4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
         "alias": "abigail-vision",
         "path": "README.md",
         "ref": "dae36f9ab0f85c245269a89d99a057b7e4d25771"
@@ -3309,11 +3317,12 @@
         "status": "proposed",
         "metadata": {
           "basis": "stated",
-          "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken.",
+          "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken. Repeated wording with distinct grounds, grounded relationships or changed applicability can develop the same understanding. Check old wording after correction, distinguish independent reports from repetition, and preserve contextual recall with exact link candidates without implying warrant.",
           "evidence": [
             "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
             "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
-            "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1"
+            "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1",
+            "m28-abigail-verified:tests/test_retention.py#L240"
           ],
           "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement."
         }
