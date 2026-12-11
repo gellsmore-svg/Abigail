@@ -232,3 +232,68 @@ def test_retention_extends_the_current_strict_contract_without_inheriting_drafts
         assert adopted["rules"]["labelled"]["object_scope"] == "labels"
         assert "draft" not in adopted["rules"]
         assert adopted["types"]["asset"] == types["asset"]
+
+
+def test_same_statement_develops_on_new_grounds_and_graph_path(mind):
+    prompt(mind, "The recovery path has a test log.")
+    mind.capture("recovery-approval", "Dual signoff remains an independent contingency.")
+    mind.capture("lab-run", "The first failed checksum came from a disposable test.")
+    terms = ("Checksum validation is incomplete.", "inference", "self",
+             {"substantiation": "Recovery evidence is incomplete."})
+    first = retain(mind, *terms, grounds=["lab-run"])
+    assert first["status"] == "retained"
+    assert retain(mind, *terms, grounds=["lab-run"])["status"] == "unchanged"
+    developed = retain(mind, *terms, grounds=["recovery-approval"],
+                       relates=[{"key": "recovery-approval", "relation": "contradicts"}],
+                       context="Only for the disposable rehearsal")
+    assert developed["status"] == "developed"
+    _, key, revision = developed["reference"]
+    assert revision == 2
+    tz, engine = mind.open()
+    historical = json.loads(engine.read("host", tz.Ref("source", key + "-record", 1))["text"])
+    assert historical["grounds"] == [["source", "lab-run", 1]]
+    item, = retention.retained(mind)
+    assert item["grounds"] == [["source", "lab-run", 1], ["source", "recovery-approval", 1]]
+    assert item["context"] == "Only for the disposable rehearsal"
+    fresh = prompt(mind, "Where does checksum validation stand?", session="new", turn="new")
+    context = fresh["hookSpecificOutput"]["additionalContext"]
+    assert all(value in context for value in ("Dual signoff", '"relationship"', "u_contradicts", '"sha256"', "applicability"))
+
+
+def test_corrections_index_new_wording_and_keep_reappearing_old_report_historical(mind):
+    terms = ("experience", "speaker", {"consequentiality": "Changes the recovery decision."})
+    prompt(mind, "I observed 30 days of retention.")
+    first = retain(mind, "Observed 30 days of retention.", *terms, quote="I observed 30 days of retention.")
+    key = first["reference"][1]
+    prompt(mind, "Correction: I observed 45 days of retention.", turn="t2")
+    fixed = retain(mind, "Observed 45 days of retention.", *terms, quote="I observed 45 days of retention.",
+                   supersedes=key)
+    assert fixed["status"] == "corrected"
+    assert retain(mind, "Observed 45 days of retention.", *terms,
+                  quote="I observed 45 days of retention.")["reference"] == fixed["reference"]
+    prompt(mind, "I observed 30 days of retention.", turn="t3")
+    old = retain(mind, "Observed 30 days of retention.", *terms, quote="I observed 30 days of retention.")
+    assert old == {"status": "unchanged", "reference": first["reference"]}
+    prompt(mind, "I independently counted 30 days on the cold tier.", participant="ben", turn="t4")
+    assert retain(mind, "Observed 30 days of retention.", *terms, quote="I independently counted 30 days",
+                  supersedes=key)["status"] == "refused"
+    assert retain(mind, "Observed 30 days of retention.", *terms, quote="I independently counted 30 days",
+                  relates=[{"key": key, "relation": "contradicts"}])["status"] == "retained"
+
+
+def test_concept_survives_rewording_and_unknown_observations_can_add_ground(mind):
+    terms = ("experience", "speaker", {"discrimination": "Separates two evidence sources."})
+    prompt(mind, "The first independent test reported a mismatch.", participant="")
+    first = retain(mind, "A mismatch was reported.", *terms, quote="The first independent test reported a mismatch.")
+    prompt(mind, "A separate rehearsal also reported a mismatch.", participant="", session="s2", turn="t2")
+    second = retain(mind, "A mismatch was reported.", *terms, quote="A separate rehearsal also reported a mismatch.")
+    assert second["status"] == "developed"
+    assert second["reference"][1] == first["reference"][1]
+    report, = retention.retained(mind)
+    assert report["attribution"] is None and len(report["quotes"]) == 2
+    idea = ("inference", "self", {"discrimination": "Separates reporting from repeatability."})
+    initial = retain(mind, "Agreement alone leaves repeatability untested.", *idea, concept="repeatability",
+                     grounds=[second["reference"][1]])
+    again = retain(mind, "Consensus does not demonstrate reproducibility.", *idea, concept="repeatability",
+                   grounds=[second["reference"][1]])
+    assert again == {"status": "unchanged", "reference": initial["reference"]}
