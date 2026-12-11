@@ -13,7 +13,7 @@ from the fetched main revisions below. Reviews remain open.
 | Tirzah | `7c1a82c5535f7c15f08f74fa9bdca7e24492a74e` | [#93](https://github.com/gellsmore-svg/tirzah/pull/93), `70110eec62d65c0b5bf320491d0df5318b2734e2` |
 | Mahalath | `b5419ed3326526843e1925d91c0a56ad4878ea05` | [#31](https://github.com/gellsmore-svg/mahalath/pull/31), `f1a9d7b1f8a605fd8d1f362d3c2a5dc5747c6172` |
 | Milcah | `a53992c33d3cabb5c374d509ac0dded362978833` | [#26](https://github.com/gellsmore-svg/Milcah/pull/26), `2d3e493852d5b0800113b8555e0f7b02964db1f1` |
-| Keturah | `5ccecc39c7fe5d367a8d7372d4c6603f321abe13` | [#21](https://github.com/gellsmore-svg/keturah/pull/21), `406238f129f1f7f183cf8b739e0fadb5917e40f1` |
+| Keturah | `5ccecc39c7fe5d367a8d7372d4c6603f321abe13` | [#21](https://github.com/gellsmore-svg/keturah/pull/21), `98b4cff9b3f4be54dcaf25643e861f72177cfbaf` |
 | Deborah | `31269df47d27708f1a88a8ab0511335e26b29a65` | [#26](https://github.com/gellsmore-svg/Deborah/pull/26), `0cb0b950637757266aa6b71521c4caaed74acf38` |
 | SCL | `582330474192f9e8fc53a819bc0105fd175cc2cb` | [#104](https://github.com/gellsmore-svg/SCL/pull/104), `fa63acd021f1f3aba673775b726a42e20078c318` |
 | Relational Substrate | `3bc70fe688015cd3dfc59dfd01a1dedaf28da625` | [#29](https://github.com/gellsmore-svg/Relational-Substrate/pull/29), `ac5b8589ae27d77bdd247f12d7339a5d5c5e80e6` |
@@ -106,11 +106,16 @@ The records trace demonstrated behaviour to existing requirements.
 | Tirzah | `51e33467ecf99c5f806a3541e0e7afc5a4eb38bdff049ed809afc83d9817433c` |
 | Mahalath | `354615a5cbcb746fa3efe444229d2fdb6f004cfb0cac1509649b9ca9d97b7913` |
 | Milcah | `67e04a075b47a6e49e45fff98f9c38ebf75ea947cf869f9036c4f338ceaf00d8` |
-| Keturah | `b419708a89ee92517a9102440d3ec5b4cd5ae7cb1ba5e2a87c70983eaa800911` |
+| Keturah | `414e6d60722104d39e3ed5a1ce1f32ac789aeae4c9d03d0d6fcd724424068a71` |
 | Deborah | `3a803f1b9a0f4a9cb59dea33e58361ac73379bddfc35a55fa2688b53b808ac9b` |
 
 The later Abigail inquiry amendment has a [separate preview receipt](inquiry-model-preview.json).
-The other exact bases, candidate revisions, findings and coverage are in the
+Keturah's final amendment corrects the exact fixture line in the source
+anchor. Its base remained `3af8cf00e5b974a4823c30a4ab057866d1e509c8e1cb93ef7f885da8dca4549f`.
+The reviewed service validated candidate
+`7085b070aa8e82144a561245d6d0bb5d082f623db8b8d542581dc3ac2614a17c`
+with zero findings, intent coverage readable and approval unverified.
+Earlier previews and the other exact bases and candidates are in the
 [SCL preview receipt](https://github.com/gellsmore-svg/SCL/blob/fa63acd021f1f3aba673775b726a42e20078c318/design-work/m28/product-previews.json).
 SCL's older independent-review self-model draft still reports a stale
 base. Its separate [authoritative boundary workflow](https://github.com/gellsmore-svg/SCL/actions/runs/48734117563)
