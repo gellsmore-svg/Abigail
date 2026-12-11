@@ -345,3 +345,21 @@ def test_verified_supplier_update_keeps_memory_and_retention_policy(mind, tmp_pa
     mind.upgrade_suppliers(Path(TIRZAH), Path(KETURAH))
     assert retention.settings(mind) == {"enabled": True, "domain": DOMAIN}
     assert mind.recall("surviving")["candidates"][0]["source"] == ["source", "operator-note", 1]
+
+
+def test_native_inquiry_tool_contract_is_explicit_and_read_only_config_cannot_write(mind):
+    root = os.environ.get("ABIGAIL_M2_DEBORAH_ROOT")
+    if not root:
+        pytest.skip("Supply the exact Deborah checkout.")
+    request = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+    command = mind.command("mcp")
+    got = subprocess.run([*command, "--deborah-root", root], input=json.dumps(request) + "\n",
+                         text=True, capture_output=True, check=True).stdout
+    offered = {tool["name"]: tool for tool in json.loads(got)["result"]["tools"]}
+    schema = offered["abigail.select_inquiry"]["inputSchema"]
+    assert set(schema["required"]) == {"key", "decision", "dimensions", "capacity", "turn"}
+    assert "reopen_when" in schema["properties"] and "trigger" in schema["properties"]
+    settings = mind.claude_config()["mcpServers"]["abigail"]
+    got = subprocess.run([settings["command"], *settings["args"]], input=json.dumps(request) + "\n",
+                         text=True, capture_output=True, check=True).stdout
+    assert [tool["name"] for tool in json.loads(got)["result"]["tools"]] == ["abigail.recall"]
