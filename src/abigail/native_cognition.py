@@ -82,3 +82,77 @@ class NativeCognition:
             "unplaced_gaps": view["unplaced_gaps"],
             "relation_usage": "Stated argument role. Applicability and sufficiency remain advisory.",
         }
+
+
+def visible_meanings(mind, root, text, turn):
+    """Show scoped candidate definitions without persisting the visible prompt."""
+    import json
+    import subprocess
+
+    from .retention import MAX_TEXT
+
+    tz, engine = mind.open()
+    try:
+        engine.read_exact(READER, scopes=(MEMORY, MEANINGS))
+        module = _load("mahalath.tirzah_intake", root, MAHALATH)
+        lexicon = module.TirzahLexicon(engine, READER, MEANINGS)
+        candidates = lexicon.discover_visible(text[:MAX_TEXT], context_id=turn, limit=3)["candidates"]
+    except (tz.Unavailable, tz.Denied, tz.Bounds, ValueError, ImportError, OSError, subprocess.SubprocessError):
+        return None
+    if not candidates:
+        return None
+    lines = []
+    for candidate in candidates:
+        line = json.dumps(candidate, ensure_ascii=False)
+        if sum(map(len, lines)) + len(line) <= 1700:
+            lines.append(line)
+    if lines:
+        return ("Visible-turn semantic candidates. Check contextual applicability. Keep a grounded interpretation "
+                "or unresolved ambiguity only when pertinent, quoting the visible occurrence.\n" + "\n".join(lines))
+    return None
+
+
+def select_inquiry(mind, root, *, key, judgement, capacity, turn, grounds, quote):
+    """Check and keep a single disposition in the ordinary memory transaction."""
+    from . import retention
+    from .interactive import ADMIN, exclusive_lock
+    from .optional import DEBORAH
+
+    module = _load("deborah.runtime.pertinence", root, DEBORAH)
+    selected, = module.assess({"inquiries": [{"id": key, **judgement}]}, [key], capacity)
+    if selected["plan"] == "no-change":
+        return {"status": "unchanged", "decision": selected}
+    if not retention.KEY.fullmatch(key) or len(grounds) > 5:
+        raise ValueError("Supply a retained question key and at most five additional grounds.")
+    tz, engine = mind.open()
+    concept = f"decision-{key}"
+    with exclusive_lock(mind.home / "authority.lock"):
+        try:
+            question = engine.latest(READER, MEMORY, "source", key)
+            record_ref = engine.latest(ADMIN, retention.UNDERSTANDING, "source", retention._record_key(key))
+            record = retention._body(engine, ADMIN, record_ref)
+        except tz.Unavailable:
+            return {"status": "unavailable"}
+        if record["kind"] != "question":
+            return {"status": "refused", "reason": "Choose a retained question."}
+        statement = "Inquiry disposition for " + record["statement"][:550]
+        disposition_key = retention._identity(statement, "question", "self", None, concept)
+        previous = retention._latest(tz, engine, ADMIN, retention.UNDERSTANDING,
+                                     "source", retention._record_key(disposition_key))
+        if selected["decision"] == "reopen":
+            prior = retention._body(engine, ADMIN, previous) if previous else {}
+            known = {ref[1] for ref in prior.get("grounds", [])}
+            additional = any(ground.split("@", 1)[0] not in known | {key} for ground in grounds)
+            new_quote = bool(quote and quote not in prior.get("quotes", []))
+            if not prior.get("context", "").startswith("defer") or not (additional or new_quote):
+                return {"status": "refused", "reason": "Reopening needs a prior deferral and distinct current grounds."}
+        note = selected["reopen_when"] or selected["trigger"]
+        context = selected["plan"] + (f" — {note}" if note else "")
+        pertinence = selected["dimensions"] or {"intentionality": "Preserve the stated condition for reconsideration."}
+        result = retention._retain(
+            mind, statement, "question", "self", pertinence, turn, quote or None,
+            [f"{key}@{question.revision}", *grounds],
+            [{"key": key, "relation": "reopens_when" if selected["reopen_when"] else "refines"}],
+            None, None, context, concept,
+        )
+        return {**result, "decision": selected}

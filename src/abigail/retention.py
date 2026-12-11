@@ -439,7 +439,7 @@ def retained(mind, limit: int = 20) -> list[dict]:
     return sorted(out, key=lambda r: r["retained_at"], reverse=True)[:limit]
 
 
-def pertinent_context(mind, prompt: str, turn: str, limit: int = 3) -> str | None:
+def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bool = True) -> str | None:
     """Unprompted recall: a few retained records relevant to the visible prompt, and who is speaking."""
     if not settings(mind).get("enabled") or mind.paused.exists():
         return None
@@ -456,7 +456,7 @@ def pertinent_context(mind, prompt: str, turn: str, limit: int = 3) -> str | Non
     for query in dict.fromkeys([" ".join(words), *words[:3]]):
         if not query:
             continue
-        for candidate in mind.recall(query).get("candidates", []):
+        for candidate in mind.recall(query, graph=graph).get("candidates", []):
             ref = tuple(candidate["source"])
             if "relationship" in candidate:
                 related.setdefault(ref, candidate)

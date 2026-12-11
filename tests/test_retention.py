@@ -297,3 +297,40 @@ def test_concept_survives_rewording_and_unknown_observations_can_add_ground(mind
     again = retain(mind, "Consensus does not demonstrate reproducibility.", *idea, concept="repeatability",
                    grounds=[second["reference"][1]])
     assert again == {"status": "unchanged", "reference": initial["reference"]}
+
+
+def test_optional_visible_attention_and_durable_inquiry(mind, monkeypatch):
+    roots = [os.environ.get(f"ABIGAIL_M2_{supplier}_ROOT") for supplier in ("MAHALATH", "DEBORAH")]
+    if not all(roots):
+        pytest.skip("Supply the exact Mahalath and Deborah checkouts.")
+    from abigail.native_cognition import select_inquiry
+    from abigail.optional import MAHALATH, MEANINGS, _load
+
+    _, engine = mind.open()
+    with engine.edit("host", engine.revision("host", MEANINGS)) as change:
+        change.grant("interactive", MEANINGS, {"read"})
+    lexicon = _load("mahalath.tirzah_intake", Path(roots[0]), MAHALATH).TirzahLexicon(engine, "host", MEANINGS)
+    lexicon.configure()
+    definition = lexicon.record_input("fixture-definition", "A countersignature requires an independent reviewer.")
+    lexicon.admit("countersignature", "independent reviewer sign-off",
+                  lexicon.occurrences(definition, "countersignature", "restart"))
+    monkeypatch.setenv("ABIGAIL_HOOK_MAHALATH", roots[0])
+    reply = prompt(mind, "The countersignature only appeared on the earlier worksheet.")
+    assert "independent reviewer sign-off" in reply["hookSpecificOutput"]["additionalContext"]
+    Q = "Would an independent reviewer sign the revised worksheet?"
+    q = retain(mind, Q, "question", "self", {"substantiation": "No review of the revision."})
+    key = q["reference"][1]
+    deferred = select_inquiry(mind, Path(roots[1]), key=key, turn=mind.test_turn, capacity=1, grounds=[], quote="",
+                             judgement={"decision": "defer", "dimensions": {"discrimination": "Need an independent review."},
+                                        "reopen_when": "A dated review for the revised worksheet appears."})
+    assert deferred["status"] == "retained"
+    assert "dated review" in next(r for r in retention.retained(mind) if r["concept"])["context"]
+    reopen = {"decision": "reopen", "dimensions": {"substantiation": "Revision is independently reviewed."},
+              "trigger": "A signed revision appeared"}
+    assert select_inquiry(mind, Path(roots[1]), key=key, turn=mind.test_turn, capacity=1,
+                          grounds=[], quote="", judgement=reopen)["status"] == "refused"
+    prompt(mind, "A signed revision appeared in the independent review log.", session="next", turn="t2")
+    opened = select_inquiry(mind, Path(roots[1]), key=key, turn=mind.test_turn, capacity=1,
+                           grounds=[], quote="A signed revision appeared", judgement=reopen)
+    assert opened["status"] == "developed" and opened["reference"][1] == deferred["reference"][1]
+    assert len([r for r in retention.retained(mind) if r["concept"]]) == 1
