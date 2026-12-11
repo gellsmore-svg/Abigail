@@ -519,13 +519,44 @@ class LocalMind:
             if deborah is not None:
                 from .native_cognition import select_inquiry
 
-                tools.append(tool("select_inquiry",
-                                  "Check and retain qualitative inquiry disposition for one existing question. "
-                                  "Judgement includes decision, qualitative dimensions, and condition for deferral "
-                                  "or trigger for reopening. No external action or model call is dispatched.",
-                                  key=text, judgement={"type": "object"}, capacity=integer, turn=text,
-                                  grounds={"type": "array", "items": text}, quote=text))
-                handlers["abigail.select_inquiry"] = lambda **arguments: select_inquiry(self, deborah, **arguments)
+                tools.append(capability(
+                    "select_inquiry",
+                    "Check and retain a qualitative disposition for one existing question. "
+                    "Give reopen_when for defer and trigger with distinct grounds for reopen. "
+                    "Selection never dispatches an investigation.",
+                    input_schema={
+                        "type": "object",
+                        "properties": {
+                            "key": {"type": "string", "description": "Exact retained question key"},
+                            "decision": {"type": "string", "enum": ["attend", "defer", "reopen", "no-change"]},
+                            "dimensions": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS},
+                                           "additionalProperties": False},
+                            "capacity": integer,
+                            "turn": text,
+                            "grounds": {"type": "array", "items": text, "description": "Exact source keys or key@revision"},
+                            "quote": {"type": "string", "description": "Optional exact words from this visible prompt"},
+                            "reopen_when": text,
+                            "trigger": text,
+                        },
+                        "required": ["key", "decision", "dimensions", "capacity", "turn"],
+                        "additionalProperties": False,
+                    },
+                ))
+
+                def select(key, decision, dimensions, capacity, turn, grounds=None, quote="",
+                           reopen_when=None, trigger=None):
+                    judgement = {"decision": decision, "dimensions": dimensions}
+                    if reopen_when is not None:
+                        judgement["reopen_when"] = reopen_when
+                    if trigger is not None:
+                        judgement["trigger"] = trigger
+                    try:
+                        return select_inquiry(self, deborah, key=key, judgement=judgement, capacity=capacity,
+                                              turn=turn, grounds=grounds or [], quote=quote)
+                    except ValueError as error:
+                        return {"status": "refused", "reason": str(error)}
+
+                handlers["abigail.select_inquiry"] = select
         registry = Registry([manifest("abigail", version="m2.8", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
