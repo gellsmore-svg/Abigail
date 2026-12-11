@@ -118,12 +118,14 @@ def select_inquiry(mind, root, *, key, judgement, capacity, turn, grounds, quote
     from .interactive import ADMIN, exclusive_lock
     from .optional import DEBORAH
 
+    if not isinstance(key, str) or not retention.KEY.fullmatch(key) or len(grounds) > 5:
+        raise ValueError("Supply a retained question key and at most five additional grounds.")
+    if not all(isinstance(ground, str) for ground in grounds):
+        raise ValueError("Additional grounds must be exact source keys or revisions.")
     module = _load("deborah.runtime.pertinence", root, DEBORAH)
     selected, = module.assess({"inquiries": [{"id": key, **judgement}]}, [key], capacity)
     if selected["plan"] == "no-change":
         return {"status": "unchanged", "decision": selected}
-    if not retention.KEY.fullmatch(key) or len(grounds) > 5:
-        raise ValueError("Supply a retained question key and at most five additional grounds.")
     tz, engine = mind.open()
     concept = f"decision-{key}"
     with exclusive_lock(mind.home / "authority.lock"):
@@ -141,10 +143,13 @@ def select_inquiry(mind, root, *, key, judgement, capacity, turn, grounds, quote
                                      "source", retention._record_key(disposition_key))
         if selected["decision"] == "reopen":
             prior = retention._body(engine, ADMIN, previous) if previous else {}
-            known = {ref[1] for ref in prior.get("grounds", [])}
-            additional = any(ground.split("@", 1)[0] not in known | {key} for ground in grounds)
+            new_keys = [ground.split("@", 1)[0] for ground in grounds]
+            known = {tuple(ref) for ref in prior.get("grounds", [])}
+            exact = [retention._latest(tz, engine, READER, MEMORY, "source", candidate)
+                     for candidate in new_keys if candidate != key]
+            additional = any(ref and tuple(ref.data()) not in known for ref in exact)
             new_quote = bool(quote and quote not in prior.get("quotes", []))
-            if not prior.get("context", "").startswith("defer") or not (additional or new_quote):
+            if not (prior.get("context") or "").startswith("defer") or not (additional or new_quote):
                 return {"status": "refused", "reason": "Reopening needs a prior deferral and distinct current grounds."}
         note = selected["reopen_when"] or selected["trigger"]
         context = selected["plan"] + (f" — {note}" if note else "")

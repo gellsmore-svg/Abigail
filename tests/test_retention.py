@@ -334,3 +334,14 @@ def test_optional_visible_attention_and_durable_inquiry(mind, monkeypatch):
                            grounds=[], quote="A signed revision appeared", judgement=reopen)
     assert opened["status"] == "developed" and opened["reference"][1] == deferred["reference"][1]
     assert len([r for r in retention.retained(mind) if r["concept"]]) == 1
+
+
+def test_verified_supplier_update_keeps_memory_and_retention_policy(mind, tmp_path):
+    mind.capture("operator-note", "A surviving revision.")
+    prior = mind.profile.read_bytes()
+    with pytest.raises((ValueError, subprocess.CalledProcessError)):
+        mind.upgrade_suppliers(tmp_path / "absent", Path(KETURAH))
+    assert mind.profile.read_bytes() == prior
+    mind.upgrade_suppliers(Path(TIRZAH), Path(KETURAH))
+    assert retention.settings(mind) == {"enabled": True, "domain": DOMAIN}
+    assert mind.recall("surviving")["candidates"][0]["source"] == ["source", "operator-note", 1]

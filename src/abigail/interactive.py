@@ -100,6 +100,21 @@ class LocalMind:
                 change.grant(READER, PROPOSALS, {"read", "write"})
             atomic(self.profile, config)
 
+    def upgrade_suppliers(self, tirzah: Path, keturah: Path) -> None:
+        """Point an existing local mind at the reviewed pins after verifying its store."""
+        config = {"tirzah": str(tirzah.resolve()), "keturah": str(keturah.resolve())}
+        supplier(config["tirzah"], TIRZAH)
+        supplier(config["keturah"], KETURAH)
+        with exclusive_lock(self.home / "authority.lock"), exclusive_lock(self.home / "init.lock"):
+            profile = json.loads(self.profile.read_text())
+            store = self.home / "mind.json"
+            if not store.is_file():
+                raise ValueError("The existing mind store is missing.")
+            consumer = load_consumer(tirzah)
+            engine = consumer.open_json(store, administrator=ADMIN)
+            engine.read_exact(READER, scopes=(MEMORY,))
+            atomic(self.profile, {**profile, **config})
+
     def capture(self, key: str, text: str, replace: bool = False):
         tz, engine = self.open()
         revision = engine.revision(ADMIN, MEMORY)
@@ -582,9 +597,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--mind", type=Path, required=True)
     actions = parser.add_subparsers(dest="action", required=True)
-    init = actions.add_parser("init")
-    init.add_argument("--tirzah-root", type=Path, required=True)
-    init.add_argument("--keturah-root", type=Path, required=True)
+    for command in ("init", "upgrade-suppliers"):
+        setup = actions.add_parser(command)
+        setup.add_argument("--tirzah-root", type=Path, required=True)
+        setup.add_argument("--keturah-root", type=Path, required=True)
     capture = actions.add_parser("capture")
     capture.add_argument("key")
     capture.add_argument("file", type=Path)
@@ -675,6 +691,8 @@ def main(argv=None):
         return
     if action == "init":
         mind.initialise(args.tirzah_root, args.keturah_root)
+    elif action == "upgrade-suppliers":
+        mind.upgrade_suppliers(args.tirzah_root, args.keturah_root)
     elif action in ("install", "uninstall"):
         mind.install(args.project, action == "uninstall")
     elif action == "claude-config":
