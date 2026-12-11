@@ -4,6 +4,14 @@
     {
       "op": "declare_source",
       "source": {
+        "alias": "m28-abigail-native-inquiry",
+        "path": "tests/test_retention.py",
+        "ref": "c5929ad3f267220848884502a6001e07cf208851"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
         "alias": "m28-abigail-verified",
         "path": "tests/test_retention.py",
         "ref": "71811b0a4d624dccbe894f9df823ad869be9b9a4"
@@ -1177,10 +1185,11 @@
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
-            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted"
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted",
+            "m28-abigail-native-inquiry:tests/test_retention.py#L309"
           ],
           "category": "governance",
-          "acceptance": "Given competing information and avenues of enquiry, explain why some are pertinent and others deferred or not retained. Show how changed intent, a newly identified relationship, contradiction, significant gap or opportunity to distinguish alternatives changes the judgement. No unnecessary repetition or inference of action authority. Evaluate qualitative judgements on fresh cases."
+          "acceptance": "Given competing information and avenues of enquiry, explain why some are pertinent and others deferred or not retained. Show how changed intent, a newly identified relationship, contradiction, significant gap or opportunity to distinguish alternatives changes the judgement. No unnecessary repetition or inference of action authority. Evaluate qualitative judgements on fresh cases. An optional bounded supplier checks selection, deferral and reopening. Retain the rationale and exact dependencies in the local mind. Renew relevance only when evidence or purpose changes, and preserve restraint when the judgement has no new grounds."
         }
       }
     },
