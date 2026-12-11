@@ -120,6 +120,7 @@ def _visible_turn(mind, handle: str) -> dict | None:
 
 
 KEY = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}")
+CONCEPT = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}")
 SELF = {"self", "abigail", "me", "mind", "the mind"}
 SPEAKER = {"speaker", "user", "participant", "the user", "the speaker"}
 
@@ -242,7 +243,7 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
     if context is not None and (not isinstance(context, str) or not context.strip() or len(context) > MAX_CONTEXT):
         raise ValueError("Context needs a short description of applicability.")
     context = context.strip() if context else None
-    if concept is not None and (not isinstance(concept, str) or not KEY.fullmatch(concept)):
+    if concept is not None and (not isinstance(concept, str) or not CONCEPT.fullmatch(concept)):
         raise ValueError("A concept needs a reusable key of at most 80 characters.")
     if kind not in KINDS:
         raise ValueError("kind must be one of: " + ", ".join(KINDS))

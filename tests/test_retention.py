@@ -292,9 +292,9 @@ def test_concept_survives_rewording_and_unknown_observations_can_add_ground(mind
     report, = retention.retained(mind)
     assert report["attribution"] is None and len(report["quotes"]) == 2
     idea = ("inference", "self", {"discrimination": "Separates reporting from repeatability."})
-    initial = retain(mind, "Agreement alone leaves repeatability untested.", *idea, concept="repeatability",
+    initial = retain(mind, "Agreement alone leaves repeatability untested.", *idea, concept="recovery.repeatability",
                      grounds=[second["reference"][1]])
-    again = retain(mind, "Consensus does not demonstrate reproducibility.", *idea, concept="repeatability",
+    again = retain(mind, "Consensus does not demonstrate reproducibility.", *idea, concept="recovery.repeatability",
                    grounds=[second["reference"][1]])
     assert again == {"status": "unchanged", "reference": initial["reference"]}
 

@@ -502,7 +502,8 @@ class LocalMind:
                         "quote": text,
                         "reported_source": text,
                         "context": {"type": "string", "description": "A material scope or applicability qualification"},
-                        "concept": {"type": "string", "description": "A stable key for a reusable grounded concept"},
+                        "concept": {"type": "string", "pattern": "^" + retention.CONCEPT.pattern + "$",
+                                    "description": "A stable key for a reusable grounded concept"},
                         "turn": {"type": "string", "description": "The current turn reference supplied by the prompt hook"},
                         "pertinence": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS}},
                         "grounds": {"type": "array", "items": text, "description": "record keys from recall or "
@@ -515,7 +516,13 @@ class LocalMind:
                     "additionalProperties": False,
                 },
             ))
-            handlers["abigail.retain"] = lambda **arguments: retention.retain(self, **arguments)
+            def retain(**arguments):
+                try:
+                    return retention.retain(self, **arguments)
+                except ValueError as error:
+                    return {"status": "refused", "reason": str(error)}
+
+            handlers["abigail.retain"] = retain
             if deborah is not None:
                 from .native_cognition import select_inquiry
 
