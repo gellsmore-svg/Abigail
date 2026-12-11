@@ -4,6 +4,22 @@
     {
       "op": "declare_source",
       "source": {
+        "alias": "m28-abigail-native-inquiry",
+        "path": "tests/test_retention.py",
+        "ref": "c5929ad3f267220848884502a6001e07cf208851"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "m28-abigail-verified",
+        "path": "tests/test_retention.py",
+        "ref": "71811b0a4d624dccbe894f9df823ad869be9b9a4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
         "alias": "abigail-vision",
         "path": "README.md",
         "ref": "dae36f9ab0f85c245269a89d99a057b7e4d25771"
@@ -1169,10 +1185,11 @@
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
-            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted"
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted",
+            "m28-abigail-native-inquiry:tests/test_retention.py#L309"
           ],
           "category": "governance",
-          "acceptance": "Given competing information and avenues of enquiry, explain why some are pertinent and others deferred or not retained. Show how changed intent, a newly identified relationship, contradiction, significant gap or opportunity to distinguish alternatives changes the judgement. No unnecessary repetition or inference of action authority. Evaluate qualitative judgements on fresh cases."
+          "acceptance": "Given competing information and avenues of enquiry, explain why some are pertinent and others deferred or not retained. Show how changed intent, a newly identified relationship, contradiction, significant gap or opportunity to distinguish alternatives changes the judgement. No unnecessary repetition or inference of action authority. Evaluate qualitative judgements on fresh cases. An optional bounded supplier checks selection, deferral and reopening. Retain the rationale and exact dependencies in the local mind. Renew relevance only when evidence or purpose changes, and preserve restraint when the judgement has no new grounds."
         }
       }
     },
@@ -3309,11 +3326,12 @@
         "status": "proposed",
         "metadata": {
           "basis": "stated",
-          "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken.",
+          "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken. Repeated wording with distinct grounds, grounded relationships or changed applicability can develop the same understanding. Check old wording after correction, distinguish independent reports from repetition, and preserve contextual recall with exact link candidates without implying warrant.",
           "evidence": [
             "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
             "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
-            "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1"
+            "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1",
+            "m28-abigail-verified:tests/test_retention.py#L240"
           ],
           "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement."
         }
