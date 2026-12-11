@@ -8,7 +8,7 @@ Its fundamental responsibility is **understanding**: not merely remembering info
 
 ## Vision
 
-Abigail is intended to support both individual and organisational digital minds. An individual mind may span many aspects of human experience; an organisational mind may represent shared understanding within a defined purpose, scope and authority boundary.
+Each Abigail instance is one mind. It can preserve understanding across many aspects of experience and distinguish its own understanding from perspectives expressed by people or organisations. The attribution and applicability of a perspective depend on the available evidence and authority.
 
 The long-term vision encompasses:
 
@@ -34,7 +34,7 @@ The following principles describe the intended direction, pending formalisation 
 - **Continuity and portability:** Cognitive identity and historical understanding should survive changes in language model, storage technology, execution environment and service provider.
 - **Local-first, on-demand operation:** A continuously running service should not be a prerequisite for cognitive persistence. Network-accessible operation may be supported where appropriate.
 - **Storage independence:** Favour a portable JSON representation, including discrete Git-compatible snapshots. Consider embedded SQLite for indexed, transactional operation and server-backed persistence where justified by actual workloads.
-- **Appropriate information boundaries:** Distinguish individual and organisational minds, preserve access boundaries through derived understanding, and keep cognitive instance data separate from product source code.
+- **Appropriate information boundaries:** Preserve applicable information boundaries through derived understanding and keep cognitive instance data separate from product source code.
 
 Git-compatible snapshots are intended to support sharing, portability, inspection and development collaboration. Git is not a substitute for cognitive provenance or revision history, and live cognitive state need not be continuously committed.
 
@@ -65,13 +65,13 @@ The intended first experimental realisation is cross-document intent discovery a
 
 ## Project status
 
-**Foundational definition — pre-model and pre-implementation.**
+The reviewed development baseline includes an experimental package and an opt-in
+Codex host. M2 review adds native interactive recall, scoped pending contributions
+and optional inquiry capabilities backed by Tirzah. See the
+[M2.6 interactive quickstart](docs/m26-quickstart.md).
 
-This README records the product vision and provisional architectural direction. It is not an authoritative IOMR model, a formal specification or a commitment to a particular implementation.
-
-The next milestone is to establish Abigail's authoritative product IOMR using SCL once the current enhancements to SCL and its metamodel have been completed and validated.
-
-No implementation, schemas, API contracts, persistence adapters or runtime infrastructure are introduced at this stage.
+The product IOMR proposal remains under SCL review. The interactive host uses
+a local mind and records evidence and cognitive history in that instance.
 
 ## Licence
 

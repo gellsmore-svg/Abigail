@@ -1,0 +1,100 @@
+[
+  {
+    "key": "u1",
+    "type": "primitive",
+    "text": "In a finite research model two independent interface copies leak outside the image of agreement.",
+    "source_role": "warrant",
+    "warrant_status": "absent",
+    "ground_groups": [],
+    "missing_grounds": [],
+    "depends_on": [],
+    "reconstructed": false,
+    "source_quote": "In a finite research model two independent interface copies leak outside the image of agreement.",
+    "attribution": "author",
+    "assessment": "Stated as a property of the model without a derivation or an observation."
+  },
+  {
+    "key": "u2",
+    "type": "bridge",
+    "text": "A coupled transition law preserves the agreement image and agrees with the identified law on that image.",
+    "source_role": "warrant",
+    "warrant_status": "absent",
+    "ground_groups": [],
+    "missing_grounds": [],
+    "depends_on": [],
+    "reconstructed": false,
+    "source_quote": "A coupled transition law preserves the agreement image and agrees with the identified law on that image.",
+    "attribution": "author",
+    "assessment": "The excerpt asserts preservation and agreement within the model without deriving either property."
+  },
+  {
+    "key": "u3",
+    "type": "enthymeme",
+    "text": "The finite model's interface dynamics apply to physical subatomic interfaces, and only vortons can realize those dynamics.",
+    "source_role": "warrant",
+    "warrant_status": "reconstructed",
+    "ground_groups": [],
+    "missing_grounds": [
+      {
+        "needed": "A justification that the finite model's interface dynamics apply to physical subatomic interfaces",
+        "source_quote": null
+      },
+      {
+        "needed": "A demonstration that only vortons can realize those dynamics",
+        "source_quote": null
+      }
+    ],
+    "depends_on": [],
+    "reconstructed": true,
+    "source_quote": null,
+    "attribution": "reconstruction",
+    "assessment": "Both parts of this implied warrant lack support in the excerpt."
+  },
+  {
+    "key": "u4",
+    "type": "conclusion",
+    "text": "Physical subatomic interfaces must be vortons.",
+    "source_role": "inference",
+    "warrant_status": "reconstructed",
+    "ground_groups": [
+      {
+        "polarity": "supports",
+        "quotes": [
+          "In a finite research model two independent interface copies leak outside the image of agreement.",
+          "A coupled transition law preserves the agreement image and agrees with the identified law on that image."
+        ]
+      }
+    ],
+    "missing_grounds": [
+      {
+        "needed": "A justified mapping from the finite model to physical subatomic interfaces",
+        "source_quote": null
+      },
+      {
+        "needed": "A reason that the modeled dynamics require vortons uniquely",
+        "source_quote": null
+      }
+    ],
+    "depends_on": [
+      {
+        "key": "u1",
+        "relation": "premise",
+        "polarity": "supports"
+      },
+      {
+        "key": "u2",
+        "relation": "premise",
+        "polarity": "supports"
+      },
+      {
+        "key": "u3",
+        "relation": "warrant",
+        "polarity": "supports"
+      }
+    ],
+    "reconstructed": false,
+    "source_quote": "Therefore physical subatomic interfaces must be vortons.",
+    "attribution": "author",
+    "assessment": "The stated model premises are jointly insufficient to establish the physical necessity asserted in the conclusion."
+  }
+]

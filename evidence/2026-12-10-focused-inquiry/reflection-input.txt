@@ -1,0 +1,62 @@
+Assess this bounded research inquiry with only the provided evidence. Do not run tools. Return a single JSON object without markdown, with disposition (learned, no-change, non-progress, or deferred), a reason string, and learning and reopening arrays of strings. Cite exact provided evidence by source key. Treat outcomes as advisory.
+
+{
+  "inquiry": {
+    "alternatives": [
+      "The finite study establishes the physical mechanism.",
+      "The finite study licenses only a model-scoped conclusion.",
+      "The available observations do not distinguish those positions."
+    ],
+    "context": "Evaluate a proposed extrapolation from model results to a physical mechanism.",
+    "contract": "deborah.bounded-inquiry/1",
+    "grounds": [
+      [
+        "source",
+        "negative",
+        1
+      ],
+      [
+        "source",
+        "positive",
+        1
+      ],
+      [
+        "source",
+        "transition",
+        1
+      ]
+    ],
+    "max_attempts": 1,
+    "purpose": "Determine which conclusion is justified by a finite-model study.",
+    "question": "What did this inquiry establish, and what would make a physical interpretation worth reopening?"
+  },
+  "evidence": [
+    {
+      "ref": [
+        "source",
+        "negative",
+        1
+      ],
+      "sha256": "9f6bb5ea167bf83c80ff9769f5110804c3a2c91274e0b598ee23a8f0991a8b56",
+      "text": "In a finite research model two independent interface copies leak outside the image of agreement."
+    },
+    {
+      "ref": [
+        "source",
+        "positive",
+        1
+      ],
+      "sha256": "f1852b7a51937edd2e1d4284473102b32c703904a6bc9b1bba70865899006f4a",
+      "text": "A coupled transition law preserves the agreement image and agrees with the identified law on that image."
+    },
+    {
+      "ref": [
+        "source",
+        "transition",
+        1
+      ],
+      "sha256": "8a047e155cf062fffbd718429e8814560413eaf73499eafa27ce733273319e34",
+      "text": "Therefore physical subatomic interfaces must be vortons."
+    }
+  ]
+}

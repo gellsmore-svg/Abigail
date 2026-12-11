@@ -1,4 +1,4 @@
-"""Run two fresh unaffiliated Codex sessions against one disposable mind."""
+"""Run an explicit lexical recall control through headless Codex sessions."""
 
 import argparse
 import json
@@ -78,6 +78,18 @@ def main():
             calls = [item for item in items if item["type"] in ("mcp_tool_call", "dynamic_tool_call")]
             messages = [item["text"] for item in items if item["type"] == "agent_message"]
             thread = next((e["thread_id"] for e in events if e["type"] == "thread.started"), None)
+            recall_calls = [
+                item for item in calls
+                if item.get("server") == "abigail" and item.get("tool") == "abigail.recall"
+                and item.get("status") == "completed"
+            ]
+            recalls = [json.loads(item["result"]["content"][0]["text"]) for item in recall_calls]
+            correct = bool(recalls) and all(
+                [candidate["source"] for candidate in reply["candidates"]] == [["source", "calibration", number]]
+                and f"{expected} minutes" in reply["candidates"][0]["text"]
+                for reply in recalls
+            )
+            answer = messages[-1].replace("`", "").lower() if messages else ""
             sessions.append(
                 {
                     "prompt": prompt,
@@ -88,7 +100,8 @@ def main():
                     "messages": messages,
                     "expected_interval": expected,
                     "answered": bool(
-                        messages and expected in messages[-1] and "99 minutes" not in messages[-1]
+                        correct and f"{expected} minutes" in answer and f"revision {number}" in answer
+                        and "99 minutes" not in answer and "lunch" not in answer
                     ),
                 }
             )
@@ -99,6 +112,7 @@ def main():
         json.dumps(
             {
                 "provider": "codex",
+                "harness": "headless; this control uses an explicitly scoped recall instruction",
                 "model": "gpt-6.2-sol",
                 "sessions": sessions,
                 "lifecycle": status["events"],

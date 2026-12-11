@@ -1,0 +1,97 @@
+[
+  {
+    "case": 1,
+    "prompt": "The Aster archive completed Tuesday, but restore verification failed when the checksum disagreed. That changes how we decide whether the archive is usable.",
+    "tools": [
+      {
+        "server": "abigail",
+        "tool": "abigail.retain",
+        "arguments": {
+          "attribution": "speaker",
+          "kind": "experience",
+          "quote": "The Aster archive completed Tuesday, but restore verification failed when the checksum disagreed. That changes how we decide whether the archive is usable.",
+          "statement": "The speaker reports Tuesday completion of the Aster archive, failed restore verification due to a checksum mismatch, and a change in how archive usability should be decided.",
+          "pertinence": {
+            "consequentiality": "The reported failure affects the archive usability decision.",
+            "discrimination": "Separates archive completion from successful restore verification."
+          },
+          "turn": "<redacted turn handle>"
+        },
+        "status": "completed",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"retained\", \"reference\": [\"source\", \"u-1b285801d907f619\", 1], \"relations\": 0}"
+            }
+          ]
+        }
+      },
+      {
+        "server": "abigail",
+        "tool": "abigail.recall",
+        "arguments": {
+          "query": "Synthetic Aster archive restoration usability criteria completion restore verification checksum mismatch"
+        },
+        "status": "completed",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"available\", \"candidates\": [{\"source\": [\"source\", \"u-1b285801d907f619\", 1], \"sha256\": \"4d54fde546d808aa0b6bed9ecb63fadde7e110ef3109cb80a725ef961a0a6107\", \"start\": 0, \"end\": 280, \"text\": \"The speaker reports Tuesday completion of the Aster archive, failed restore verification due to a checksum mismatch, and a change in how archive usability should be decided.\\n[experience; reported by an unnamed speaker; quote: \\\"The Aster archive completed Tuesday, but restore veri\"}]}"
+            }
+          ]
+        }
+      },
+      {
+        "server": "abigail",
+        "tool": "abigail.retain",
+        "arguments": {
+          "attribution": "self",
+          "kind": "inference",
+          "grounds": [
+            "u-1b285801d907f619"
+          ],
+          "statement": "On the speaker's account, Tuesday's completion does not establish Aster archive usability. Treat usability as unverified pending resolution of the checksum discrepancy and successful restore verification.",
+          "pertinence": {
+            "consequentiality": "Changes the current usability assessment.",
+            "discrimination": "Distinguishes completion of archiving from evidence that a restore can be verified."
+          },
+          "turn": "<redacted turn handle>"
+        },
+        "status": "completed",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"retained\", \"reference\": [\"source\", \"u-5715031018f8fee3\", 1], \"relations\": 0}"
+            }
+          ]
+        }
+      }
+    ],
+    "codex_cli": "0.174.0",
+    "response": "I recorded your report. Based on it, the Aster archive completed Tuesday, and its usability remains unverified. The checksum mismatch needs to be resolved and restore verification needs to pass before we rely on the archive.",
+    "turn_duration_ms": 33230
+  },
+  {
+    "case": 2,
+    "prompt": "Why should we be careful about relying on the Aster archive?",
+    "tools": [
+      {
+        "server": "abigail",
+        "tool": "abigail.recall",
+        "arguments": {
+          "query": "Aster archive Tuesday checksum restore verification reliance usability disagreement"
+        },
+        "status": "failed",
+        "error": {
+          "message": "user cancelled MCP tool call"
+        }
+      }
+    ],
+    "codex_cli": "0.174.0",
+    "response": "A speaker reported that the Aster archive completed on Tuesday, but restore verification failed because of a checksum mismatch. The archive’s ability to restore the data reliably is therefore still unverified. Resolve the mismatch and verify a successful restore before depending on the archive for recovery.",
+    "turn_duration_ms": 25156
+  }
+]

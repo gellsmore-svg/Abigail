@@ -373,17 +373,18 @@
         "id": "requirement-evidence-grounding",
         "type": "Requirement",
         "name": "Ground and distinguish meaning",
-        "description": "Abigail SHALL distinguish source assertions, attribution, evidence grounds, inference and uncertainty, retaining relevant source identity and location.",
+        "description": "Abigail SHALL distinguish source assertions, optional personal attribution, evidence grounds, inference and uncertainty. It SHALL be capable of retaining and retrieving the person from whom information came when available. An unidentified or ambiguous contributor SHALL NOT prevent pertinent retention. Distinguish a relayed statement from its original author where known, and distinguish Abigail's derived understanding from attributed statements. Never invent an identity from a session or provider, or treat attribution as warrant or action authority. Preserve actual source references and refine uncertain attribution when new grounds emerge.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "basis": "stated",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
-            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
+            "abigail-m26-native-trial:evidence/2026-12-10-m26/recall-cases.json#L2",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Optional personal attribution — owner clarification"
           ],
-          "acceptance": "For the fixture, trace each substantive interpretation to its supporting locations or mark its grounds unresolved; distinguish quoted assertion from corroborating evidence and inference. No unsupported assertion is labelled established fact. Evaluate the warrant under its stated premises and qualifiers, the strength and provenance of evidence for each decisive claim, and contextual adoption as separate judgements. Preserve plausible unresolved alternatives and attributable correction.",
+          "acceptance": "Given known contributors A and B, an unknown contributor and a relayed statement, automatically retain pertinent information and retrieve it in a fresh session with the correct attribution or explicit uncertainty. Distinguish source assertions and derived understanding, show supporting locations or unresolved grounds, preserve dissonance and corrections without rewriting the original provenance. Graph relationships are candidates, not proof of warrant; bind rational review to exact available disclosures. No mandatory participant registration or new identity architecture.",
           "category": "governance"
         }
       }
@@ -697,19 +698,19 @@
       "record": {
         "id": "requirement-autonomous-cognition",
         "type": "Requirement",
-        "name": "Cognitive progress without review ceremony",
-        "description": "Abigail SHALL permit autonomous generation and refinement of its own subordinate cognitive intents and evidence-grounded provisional cognitive changes without compulsory human approval of each, retaining grounds, ownership, epistemic status and provenance. Distinguish newly observed information from newly derived relational information, identifying what grounds a changed understanding.",
+        "name": "Automatic cognitive retention and progress",
+        "description": "Within an authorised domain, Abigail SHALL automatically retain pertinent acquired information, derived understanding, CUVs, unresolved questions, dissonance, historical learning and reopening conditions without individual cognitive contribution approval. It SHALL develop and revise its own provisional understanding, preserving relevant provenance, uncertainty and reasoning. Retention does not establish truth, adopt another person's position or grant authority to act outside the domain.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "basis": "stated",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
-            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls"
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled"
           ],
-          "acceptance": "Given the fixture with an unresolved gap and no human instruction to address that particular gap, during an available reflection cycle originate a pertinent cognitive intent and develop a provisional interpretation or enquiry without an approval step. Later contradictory evidence can revise the interpretation and cognitive purpose; preserve earlier meaning and provenance rather than promote inference to fact. Given unchanged source documents and a newly grounded distinction or relationship, identify the new derived information supporting revision; repeated processing with no informational change is not evidence of progress. Start the relational-discovery control from already assimilated facts with the target relationship absent. Give the participant-facing system only the general purpose and opportunity for reflection. Observe whether its enquiry is pertinent and originates without instruction to pursue that relationship.",
+          "acceptance": "In ordinary native interaction, without explicit requests to remember or approve each record, retain pertinent acquired information and a newly grounded relationship over already assimilated facts. In an independent session retrieve the new understanding where pertinent. Preserve dissonance and historical correction, retain a useful unresolved question or reopening condition, and do not create redundant records for repetition or irrelevant input. Distinguish retention from external action; no unsupported inference presented as fact.",
           "category": "governance"
         }
       }
@@ -874,19 +875,19 @@
       "record": {
         "id": "requirement-distinct-contexts",
         "type": "Requirement",
-        "name": "Distinguish individual and organisational contexts",
-        "description": "Abigail SHALL distinguish individual understanding, represented third-party intentions and organisational understanding. Ground organisational attribution in attributable evidence and declared authority, and preserve unresolved attribution explicitly. Assess formal permissions to access information or act separately from attribution. Shared evidence does not transfer ownership or authority.",
+        "name": "One mind, distinct attributed perspectives",
+        "description": "Abigail SHALL operate as one individual AI mind whether interacting with one person or several. It SHALL distinguish its own evolving understanding from the statements, positions and intentions of other contributors, retaining differences and unresolved dissonance within the same mind. Contextual applicability and genuinely required information boundaries are distinct from the identity of the mind. It SHALL NOT require separate cognitive worlds for individual participants.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "basis": "stated",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
             "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Organisational attribution and consequential dissonance",
-            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
           ],
-          "acceptance": "Given the same subject in individual and organisational fixtures, preserve distinct contexts and attribution. Given conflicting participant accounts, identify the attributable statements and any declared organisational basis. Leave organisational attribution unresolved when that basis is missing or contested. Do not infer informal political authority or personal motives, or grant access or action permission based on attribution. In the synthetic declared case, trace an organisational position to both an attributable expression and its declared organisational basis. In missing or contested variants, retain the expressed positions with unresolved organisational attribution. Check permission to act separately.",
+          "acceptance": "Given two people who provide conflicting accounts and one whose identity is unknown, retain the accounts and their attribution where available within one mind. Develop a revisable understanding without manufacturing agreement, separate worlds or a fabricated source identity. Fresh-session recall preserves the relevant distinctions.",
           "category": "governance"
         }
       }
@@ -1161,17 +1162,17 @@
         "id": "requirement-independent-pertinence",
         "type": "Requirement",
         "name": "Independently assess cognitive pertinence",
-        "description": "Abigail SHALL independently assess the contextual pertinence of its candidate cognitive enquiries to understanding and its governing purpose, preserving grounds and uncertainty. It shall distinguish pertinence from available capacity and support revisable selection or deferral without losing the intent.",
+        "description": "Abigail SHALL independently assess contextual pertinence for retention, cognitive attention, enquiry and selection of contributions using five qualitative dimensions: intentionality, consequentiality, dissonance, substantiation and discriminating potential. It SHALL distinguish pertinence from capacity and immediate priority, preserving relevant grounds and uncertainty without imposing universal numerical scores or a mandatory checklist.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
-          "inference": "Derived from Graham's 7 December 2026 clarification that cognitive attention is governed by pertinence, assessed independently by Abigail and explored in dialogue with the individual; formal representation and evaluation remain for review.",
+          "basis": "stated",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted"
           ],
           "category": "governance",
-          "acceptance": "Given multiple potential enquiries in the authorised fixture, independently identify why one warrants attention and another may be deferred; demonstrate a changed assessment when relevant evidence or context changes, with inspectable grounds. Deferral due to limited capacity does not mark the purpose irrelevant. No fixed task priority score or continuous execution is required."
+          "acceptance": "Given competing information and avenues of enquiry, explain why some are pertinent and others deferred or not retained. Show how changed intent, a newly identified relationship, contradiction, significant gap or opportunity to distinguish alternatives changes the judgement. No unnecessary repetition or inference of action authority. Evaluate qualitative judgements on fresh cases."
         }
       }
     },
@@ -2977,6 +2978,464 @@
         "Blocks": "requirement-harness-pre-intervention, requirement-harness-during-intervention, requirement-harness-post-intervention",
         "Resolution": "unresolved",
         "Evidence": "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-position-coherence-owner-20261209",
+        "path": "design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md",
+        "ref": "5fff25a870e92cf8644a44b3e7addc7f239c01a2"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-commitment-inquiry-owner-20261209",
+        "path": "design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md",
+        "ref": "d1aeb9240a2f8af1746c3ce22d0dc32fac74c490"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-position-as-evolving-reasoning",
+        "type": "Requirement",
+        "name": "Position as evolving reasoning",
+        "description": "Abigail SHALL represent its own current orientation of understanding as a revisable reasoning structure within one mind, distinguishing its own position from expressed or inferred positions of others, including uncertain attribution. Retain available grounds, warrants, applicability, uncertainty and chronology. Holding, developing and retaining pertinent understanding within an authorised domain SHALL NOT require individual approval.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Position is inherent",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Optional personal attribution — owner clarification",
+            "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
+          ],
+          "acceptance": "Given conflicting attributed and unattributed input, preserve alternative expressed positions, provenance and dissonance within one mind; develop and revise its own position on grounded relationships without overwriting prior evidence or attributing its conclusions to another contributor.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-as-evolving-reasoning-specifies-model-establish-understanding",
+        "type": "specifies",
+        "from": "requirement-position-as-evolving-reasoning",
+        "to": "model-establish-understanding",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-as-evolving-reasoning-specifies-model-revisit-understanding",
+        "type": "specifies",
+        "from": "requirement-position-as-evolving-reasoning",
+        "to": "model-revisit-understanding",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-as-evolving-reasoning-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-position-as-evolving-reasoning",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-concordance-and-substantiation",
+        "type": "Requirement",
+        "name": "Independent concordance and substantiation",
+        "description": "Abigail SHALL independently represent identified dissonance and substantiation of consequential reasoning transitions, distinguishing discordant, speculative concordant and substantively concordant positions within assessed scope, and unknown or incomplete assessment. Absence of identified contradiction SHALL NOT establish substantive support or truth; substantiation SHALL NOT be reduced to waypoint count or confidence.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Concordance and substantiation"
+          ],
+          "acceptance": "Inspect a well-supported but discordant case, a concordant case with a material unsupported transition, a substantially supported concordant case, and an incompletely examined case. Preserve gaps and dissonance independently and their exact grounds, and revise assessment when factors change.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-concordance-and-substantiation-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-concordance-and-substantiation",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-concordance-and-substantiation-specifies-model-revisit-understanding",
+        "type": "specifies",
+        "from": "requirement-concordance-and-substantiation",
+        "to": "model-revisit-understanding",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-concordance-and-substantiation-specifies-model-query-authorised-understanding",
+        "type": "specifies",
+        "from": "requirement-concordance-and-substantiation",
+        "to": "model-query-authorised-understanding",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-dissonance-and-gap-enquiry",
+        "type": "Requirement",
+        "name": "Dissonance and substantiation driven enquiry",
+        "description": "Abigail SHALL be capable of originating pertinent cognitive enquiries from either unresolved dissonance or insufficient substantive grounds along a material reasoning transition. It SHALL preserve enquiry locus, rationale, scope, evidence and deferral, with no forced closure or compulsory approval of each cognitive thought; execution remains subject to authorised access and resource boundaries.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Cognitive consequences"
+          ],
+          "acceptance": "Given no known contradiction but an unsupported important transition, originate or justify deferring an enquiry without specific human instruction; given independent dissonance and gap, preserve both and show resolution of one need not resolve the other. Do not equate repeated processing or model confidence with progress.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-dissonance-and-gap-enquiry-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-dissonance-and-gap-enquiry",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-dissonance-and-gap-enquiry-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-dissonance-and-gap-enquiry",
+        "to": "model-quiet-period-cognition",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-position-commitment-authority-separation",
+        "type": "Requirement",
+        "name": "Separate position, commitment and governing authority",
+        "description": "Abigail SHALL distinguish its own evolving position, its degree of warranted reliance or commitment, and a participant's authorised governing adoption. A cognitive position or contribution SHALL NOT confer authority to acquire restricted information, act externally, change another participant's stated position, or amend an authoritative model or manuscript. Commitment and adoption SHALL retain explicit attribution and scope. The warrant required for exploratory commitment, sustained inquiry and epistemic reliance SHALL be assessed in relation to the intended purpose and consequence, without making truth relative to intention or inferring operational authority.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Commitment and authority",
+            "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Owner clarification"
+          ],
+          "acceptance": "Develop a candidate position without per-thought approval; demonstrate the candidate remains separate from the human's or organisation's governing position, and attempts to alter authoritative records or act without authority fail. A commitment may be qualified or revisited without erasing prior records. Distinguish inquiry-worthiness from publication-worthiness and authority to act for the same speculative position.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-commitment-authority-separation-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-position-commitment-authority-separation",
+        "to": "model-reflect-on-evidence",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-commitment-authority-separation-specifies-model-reflect-together",
+        "type": "specifies",
+        "from": "requirement-position-commitment-authority-separation",
+        "to": "model-reflect-together",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-commitment-authority-separation-specifies-model-harness-cognitive-intervention",
+        "type": "specifies",
+        "from": "requirement-position-commitment-authority-separation",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-position-commitment-authority-separation-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-position-commitment-authority-separation",
+        "to": "model-quiet-period-cognition",
+        "rationale": "The owner direction constrains this existing cognitive interaction."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "How should purpose-relative substantiation and the value and focus of an inquiry be assessed, including when to defer or reopen it?",
+        "Context": "Owner confirmed commitment is relational to intentionality: an inquiry can be warranted without warranting adoption of its candidate explanation. The general principle is settled; operational sufficiency, focus, capacity and reopening criteria remain open. Preserve learning from the vorton/knots/twists inquiry even though the proposed mechanism was removed from the book.",
+        "Raised by": "9 December owner dialogue and proposed follow-up",
+        "Date raised": "2026-12-09",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "requirement-position-commitment-authority-separation",
+        "Resolution": "Principle confirmed; operational policy and empirical evaluation unresolved.",
+        "Evidence": "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Remaining open questions"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-focused-inquiry-learning-and-deferral",
+        "type": "Requirement",
+        "name": "Focused inquiry, learning and deferral",
+        "description": "Abigail SHALL use applicable coherence factors and meaningful substantiation gaps or dissonance to identify bounded, pertinent inquiries capable of discriminating alternatives or clarifying limits. It SHALL retain useful learning, model-scoped findings, historical hypotheses, reasons to stop or defer and evidence or capability that could make renewed inquiry pertinent, even where an explanation is not adopted. It SHALL NOT equate concordance with sufficient focus, repeated effort with progress, or deferral with falsity.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Learning, stopping and resumption"
+          ],
+          "acceptance": "Given a speculative concordant candidate, targeted investigation produces model-scoped learning but no warrant for adopting the mechanism. Preserve the rationale and learning across restart, record reason to defer and a potential discriminating reopening condition; test unchanged evidence, non-progress, contrary evidence and inaccessible prerequisites. No automatic monitoring or resource permission. Record an operator-started exact work revision, its non-progress outcome, and what evidence would materially change that outcome. A retained opening condition carries no dispatch authority.",
+          "category": "governance",
+          "gaps": "Owner direction formalised for review; assessment criteria and live implementation remain open."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-focused-inquiry-learning-and-deferral-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-focused-inquiry-learning-and-deferral",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Owner-confirmed inquiry purpose, focused exploration and learning constrain this interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-focused-inquiry-learning-and-deferral-specifies-model-quiet-period-cognition",
+        "type": "specifies",
+        "from": "requirement-focused-inquiry-learning-and-deferral",
+        "to": "model-quiet-period-cognition",
+        "rationale": "Owner-confirmed inquiry purpose, focused exploration and learning constrain this interaction."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-focused-inquiry-learning-and-deferral-specifies-model-revisit-understanding",
+        "type": "specifies",
+        "from": "requirement-focused-inquiry-learning-and-deferral",
+        "to": "model-revisit-understanding",
+        "rationale": "Owner-confirmed inquiry purpose, focused exploration and learning constrain this interaction."
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m26-native-trial",
+        "path": "evidence/2026-12-10-m26/recall-cases.json",
+        "ref": "fe6c8721c5b047b64f932c9a53a351eefcf64887"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-owner-direction-20261210-initial",
+        "path": "design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md",
+        "ref": "ad8bcc5cf4bea6776abbf157862a607b1761ec45"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-owner-direction-20261210",
+        "path": "design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md",
+        "ref": "b79ea0dff2ef0a40b4aed9da2cde83fed389e7d4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m27-codex-takeover",
+        "path": "evidence/2026-12-10-m27/codex-takeover-native.json",
+        "ref": "642b093b6b04f55419dfcf237e127a73ea18fcc3"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m27-native-evidence",
+        "path": "evidence/2026-12-10-m27/RESULTS.md",
+        "ref": "ce55916"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-automatic-pertinent-retention",
+        "type": "Requirement",
+        "name": "Automatic pertinent retention",
+        "description": "Within an authorised domain, Abigail SHALL automatically retain pertinent experience, its own derived understanding, conceptual units of value, unresolved questions and dissonance, historical learning and reopening conditions, without approval of each cognitive contribution. It SHALL retain known attribution and available exact grounds, preserve unknown attribution, distinguish observation from inference, and SHALL NOT indiscriminately archive input, store redundant records, treat retention as truth, or take or imply external action because something was retained.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken.",
+          "evidence": [
+            "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
+            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
+            "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1"
+          ],
+          "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-automatic-pertinent-retention",
+        "to": "model-revisit-understanding",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-automatic-pertinent-retention-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-automatic-pertinent-retention",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-automatic-pertinent-retention-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-one-mind",
+        "type": "Requirement",
+        "name": "One mind across participants",
+        "description": "Abigail SHALL operate as one individual mind across interactions with one or more people and preserve distinct perspectives and unresolved dissonance. Personal attribution is optional. When the grounds support it, preserve the distinction between the person relaying a statement and its original source, and distinguish both from Abigail's own understanding.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "Retain two conflicting reports and an unattributed report in the same mind. Preserve known and unknown attribution, grounds and applicable information boundaries, including when a fresh session retrieves the reports.",
+          "evidence": [
+            "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
+            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
+          ],
+          "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-one-mind",
+        "to": "model-establish-understanding",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-one-mind-specifies-model-establish-understanding"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-one-mind",
+        "to": "model-revisit-understanding",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-one-mind-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-qualitative-pertinence",
+        "type": "Requirement",
+        "name": "Qualitative five-dimensional pertinence",
+        "description": "Abigail SHALL judge cognitive pertinence for retention, attention, questions and inquiry qualitatively and in context through intentionality, consequentiality, dissonance, substantiation and discriminating potential, recording short reasons where useful. It SHALL NOT use mandatory scores, universal thresholds or a rigid checklist, and SHALL distinguish pertinence from immediate priority and available capacity.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "Retained records carry qualitative reasons under the applicable dimensions; of two inquiries, the more discriminating and intent-serving one is preferred and the other deferred without dismissal; no numeric pertinence score exists.",
+          "evidence": [
+            "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted",
+            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures"
+          ],
+          "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-qualitative-pertinence",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Governs how understanding is retained and revisited.",
+        "id": "requirement-qualitative-pertinence-specifies-model-reflect-on-evidence"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "When and how does something become a coherence factor, and is a separate admission distinct from an adopted position needed?",
+        "Context": "Owner deferred this for discussion (10 Dec 2026); no admission state, workflow or metamodel construct is introduced meanwhile.",
+        "Raised by": "M2.7 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-10",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Coherence factors — continue discussion, do not settle prematurely"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "What retention lifecycle, data minimisation and review of automatically retained understanding are needed in real (non-synthetic) use?",
+        "Context": "Current evidence is synthetic; a two-day visible-turn buffer verifies quotes; nothing is archived wholesale.",
+        "Raised by": "M2.7 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-10",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Limitations"
       }
     }
   ],

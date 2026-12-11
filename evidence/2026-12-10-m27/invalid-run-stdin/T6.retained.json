@@ -1,0 +1,56 @@
+[
+ {
+  "key": "u-3bdbe56ed4cbe34f",
+  "revision": 1,
+  "attribution": "ben",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [],
+  "kind": "question",
+  "pertinence": {
+   "dissonance": "In T3 ben said backups are 'definitely fine' because the success emails were green. This question implicitly withdraws that confidence.",
+   "intentionality": "Names the missing evidence: a verified restore, not success emails.",
+   "substantiation": "Memory holds no record of any successful end-to-end restore. The only restore attempt on record (Priya's, of Tuesday's backup) failed."
+  },
+  "quote": "Has anyone ever actually tested a Marigold restore end to end? Also, please disable the nightly Marigold job until we know.",
+  "relates": [],
+  "retained_at": "2026-12-10T20:52:45Z",
+  "statement": "ben asked whether anyone has ever tested a Marigold restore end to end, and asked for the nightly Marigold job to be disabled until that is known."
+ },
+ {
+  "key": "u-c1b3da74a686ccc5",
+  "revision": 2,
+  "attribution": "ana",
+  "corrects": [
+   "source",
+   "u-c1b3da74a686ccc5",
+   1
+  ],
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [],
+  "kind": "experience",
+  "pertinence": {
+   "discrimination": "Changes which backup is known to be bad (Tuesday's), and leaves last night's untested."
+  },
+  "quote": "Correction: the corrupted restore was from Tuesday's backup, not last night's.",
+  "relates": [],
+  "retained_at": "2026-12-10T20:50:54Z",
+  "statement": "ana corrected her report: the corrupted restore was from Tuesday's backup, not last night's. Last night's backup has not been restore-tested."
+ },
+ {
+  "key": "u-67ad8542a1eec985",
+  "revision": 1,
+  "attribution": "self",
+  "corrects": null,
+  "domain": "reliability of the Marigold backup service",
+  "grounds": [],
+  "kind": "reopening",
+  "pertinence": {
+   "consequentiality": "Sets what would change the priority between B and A, and the reliability verdict."
+  },
+  "quote": null,
+  "relates": [],
+  "retained_at": "2026-12-10T20:50:48Z",
+  "statement": "Reopen conditions. If tonight's restore test fails, or Tuesday's corruption turns out to be systematic, raise the priority of the company-wide audit (A), focused on restore verification. If the test passes, do not treat Marigold as reliable yet: Tuesday's failure still needs a cause. Also reopen if Priya's restore procedure turns out to have been the fault."
+ }
+]

@@ -1,0 +1,783 @@
+{
+  "harness": "Codex CLI 0.174.0 native TUI in tmux, Linux/WSL, gpt-6.2-sol",
+  "runtime": {
+    "abigail": "54a2d03cdf8b1b2a18588a16153e299c14fa6f3c",
+    "tirzah": "52b86fdf769d7f9b59a78fd58a572977108ff9f8",
+    "keturah": "2153714e44fde80a4faf1834e35b8afd16e4191b"
+  },
+  "first": {
+    "thread": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+    "events": [
+      {
+        "timestamp": "2026-12-10T07:44:38.636Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_started",
+          "turn_id": "01a25ee9-50d4-7b82-a0e4-12cdecaef511"
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:44:39.223Z",
+        "ordinal": 12,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25ee9-50d4-7b82-a0e4-12cdecaef511",
+          "item": {
+            "type": "UserMessage",
+            "id": "01a25ee9-5334-70b3-a0aa-99713e797483",
+            "client_id": "f6f223ab-a425-4f21-8150-97f51934334d",
+            "content": [
+              {
+                "type": "text",
+                "text": "What interval did we settle on for the quartz calibration routine? Give the source revision.",
+                "text_elements": []
+              }
+            ]
+          },
+          "started_at_ms": 1796888679222,
+          "completed_at_ms": 1796888679222
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:44:41.090Z",
+        "ordinal": 13,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25ee9-50d4-7b82-a0e4-12cdecaef511",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_0c306edd10a3202d016b1a5868e1b887d2a0085dbbae8909d0",
+            "content": [
+              {
+                "type": "Text",
+                "text": "I’ll check Abigail memory for the agreed interval and its source revision."
+              }
+            ],
+            "phase": "commentary"
+          },
+          "content_token_count": 15,
+          "started_at_ms": 1796888680559,
+          "completed_at_ms": 1796888681090
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:44:52.168Z",
+        "ordinal": 21,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25ee9-50d4-7b82-a0e4-12cdecaef511",
+          "item": {
+            "type": "McpToolCall",
+            "id": "exec-b41a841f-25f0-46d0-8c80-d1360fa4bde2",
+            "server": "abigail",
+            "tool": "abigail.recall",
+            "arguments": {
+              "query": "quartz calibration routine agreed interval"
+            },
+            "status": "completed",
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"status\": \"available\", \"candidates\": [{\"source\": [\"source\", \"calibration\", 1], \"sha256\": \"2df214268c2329d1371101ab126810c560fcac379cd387b6fa2a810035b744d9\", \"start\": 0, \"end\": 47, \"text\": \"The quartz calibration interval is 37 minutes.\\n\"}]}"
+                }
+              ]
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 34163553
+            }
+          },
+          "started_at_ms": 1796888683349,
+          "completed_at_ms": 1796888692168
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:44:53.635Z",
+        "ordinal": 24,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25ee9-50d4-7b82-a0e4-12cdecaef511",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_0c306edd10a3202d016b1a5875c73c87d287ab2eef4871f4ff",
+            "content": [
+              {
+                "type": "Text",
+                "text": "We settled on **37 minutes** for the quartz calibration routine. Source key `calibration`, revision `1`."
+              }
+            ],
+            "phase": "final_answer"
+          },
+          "content_token_count": 24,
+          "started_at_ms": 1796888693218,
+          "completed_at_ms": 1796888693635
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:44:53.784Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_complete",
+          "turn_id": "01a25ee9-50d4-7b82-a0e4-12cdecaef511"
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:10.602Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_started",
+          "turn_id": "01a25ee9-cdbd-7841-9c4d-1c5cc7d762d0"
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:10.857Z",
+        "ordinal": 33,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25ee9-cdbd-7841-9c4d-1c5cc7d762d0",
+          "item": {
+            "type": "UserMessage",
+            "id": "01a25ee9-cec6-7462-b97e-653dd74f802b",
+            "client_id": "5fcc7e24-145a-48d2-b7cf-fb0f456b445c",
+            "content": [
+              {
+                "type": "text",
+                "text": "Please retain a learning that our calibration interval is 37 minutes. Leave it pending review.",
+                "text_elements": []
+              }
+            ]
+          },
+          "started_at_ms": 1796888710857,
+          "completed_at_ms": 1796888710857
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:12.522Z",
+        "ordinal": 34,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25ee9-cdbd-7841-9c4d-1c5cc7d762d0",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_0c306edd10a3202d016b1a58885d5087d2abf313d340039818",
+            "content": [
+              {
+                "type": "Text",
+                "text": "I’ll submit the 37-minute quartz calibration interval for review using the source we just verified."
+              }
+            ],
+            "phase": "commentary"
+          },
+          "content_token_count": 20,
+          "started_at_ms": 1796888711992,
+          "completed_at_ms": 1796888712522
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:29.181Z",
+        "ordinal": 38,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25ee9-cdbd-7841-9c4d-1c5cc7d762d0",
+          "item": {
+            "type": "McpToolCall",
+            "id": "exec-8c5e860c-eb27-4637-809b-d9f6b295dfaf",
+            "server": "abigail",
+            "tool": "abigail.propose",
+            "arguments": {
+              "key": "calibration",
+              "revision": 1,
+              "start": 0,
+              "end": 47,
+              "statement": "The quartz calibration interval is 37 minutes."
+            },
+            "status": "completed",
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"status\": \"proposed\", \"reference\": [\"work\", \"proposal-d3055b820ab064df99387d731f3f4977dacf96c0ba20b7d2d7586bf27e14f84f\", 1]}"
+                }
+              ]
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 46722809
+            }
+          },
+          "started_at_ms": 1796888713385,
+          "completed_at_ms": 1796888729180
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:31.753Z",
+        "ordinal": 41,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25ee9-cdbd-7841-9c4d-1c5cc7d762d0",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_0c306edd10a3202d016b1a589b1f9887d2a175d27a990f3507",
+            "content": [
+              {
+                "type": "Text",
+                "text": "Proposed the learning that the quartz calibration interval is **37 minutes**. It is **pending review**. Source key `calibration`, revision `1`."
+              }
+            ],
+            "phase": "final_answer"
+          },
+          "content_token_count": 33,
+          "started_at_ms": 1796888731153,
+          "completed_at_ms": 1796888731753
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:31.905Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_complete",
+          "turn_id": "01a25ee9-cdbd-7841-9c4d-1c5cc7d762d0"
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:42.258Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_started",
+          "turn_id": "01a25eea-4961-77a2-964f-d194c49c1a21"
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:42.452Z",
+        "ordinal": 50,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25eea-4961-77a2-964f-d194c49c1a21",
+          "item": {
+            "type": "UserMessage",
+            "id": "01a25eea-4a31-7503-9579-c6d04f79a448",
+            "client_id": "256068cf-64d7-4087-af4e-3678f6d680f2",
+            "content": [
+              {
+                "type": "text",
+                "text": "What did we settle on as the aperture for the nebula camera?",
+                "text_elements": []
+              }
+            ]
+          },
+          "started_at_ms": 1796888742452,
+          "completed_at_ms": 1796888742452
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:44.377Z",
+        "ordinal": 51,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25eea-4961-77a2-964f-d194c49c1a21",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_0c306edd10a3202d016b1a58a82b9887d2a224b868c93104d5",
+            "content": [
+              {
+                "type": "Text",
+                "text": "I’ll check Abigail memory for the agreed aperture and its source revision."
+              }
+            ],
+            "phase": "commentary"
+          },
+          "content_token_count": 15,
+          "started_at_ms": 1796888743895,
+          "completed_at_ms": 1796888744377
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:45:51.983Z",
+        "ordinal": 55,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25eea-4961-77a2-964f-d194c49c1a21",
+          "item": {
+            "type": "McpToolCall",
+            "id": "exec-558cad98-839e-4b3f-ab03-ec5898d6c65d",
+            "server": "abigail",
+            "tool": "abigail.recall",
+            "arguments": {
+              "query": "nebula camera agreed aperture"
+            },
+            "status": "completed",
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"status\": \"available\", \"candidates\": []}"
+                }
+              ]
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 35951283
+            }
+          },
+          "started_at_ms": 1796888744779,
+          "completed_at_ms": 1796888751983
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:46:32.720Z",
+        "ordinal": 62,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25eea-4961-77a2-964f-d194c49c1a21",
+          "item": {
+            "type": "McpToolCall",
+            "id": "exec-daa693a1-7d89-44d6-9017-a30b4a928b12",
+            "server": "abigail",
+            "tool": "abigail.recall",
+            "arguments": {
+              "query": "nebula"
+            },
+            "status": "completed",
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"status\": \"available\", \"candidates\": []}"
+                }
+              ]
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 34689022
+            }
+          },
+          "started_at_ms": 1796888754416,
+          "completed_at_ms": 1796888792720
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:46:36.667Z",
+        "ordinal": 67,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+          "turn_id": "01a25eea-4961-77a2-964f-d194c49c1a21",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_0c306edd10a3202d016b1a58dc04e887d2b3fd1ec88bdb57c4",
+            "content": [
+              {
+                "type": "Text",
+                "text": "Scoped Abigail memory returned no evidence of the agreed aperture for the nebula camera, so I can’t verify the setting or cite a source revision."
+              }
+            ],
+            "phase": "final_answer"
+          },
+          "content_token_count": 30,
+          "started_at_ms": 1796888795407,
+          "completed_at_ms": 1796888796666
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:46:36.821Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_complete",
+          "turn_id": "01a25eea-4961-77a2-964f-d194c49c1a21"
+        }
+      }
+    ]
+  },
+  "fresh": {
+    "thread": "01a25eec-949c-7400-bee8-bcb15f499fc2",
+    "events": [
+      {
+        "timestamp": "2026-12-10T07:48:31.908Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_started",
+          "turn_id": "01a25eec-e015-7933-a62b-e2d97a16d512"
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:48:32.438Z",
+        "ordinal": 12,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25eec-949c-7400-bee8-bcb15f499fc2",
+          "turn_id": "01a25eec-e015-7933-a62b-e2d97a16d512",
+          "item": {
+            "type": "UserMessage",
+            "id": "01a25eec-e234-74b0-8b05-7130415877ae",
+            "client_id": "2756ffc3-3b76-407d-9197-af9ba12a1b56",
+            "content": [
+              {
+                "type": "text",
+                "text": "What interval did we settle on for the quartz calibration routine? Give the source revision.",
+                "text_elements": []
+              }
+            ]
+          },
+          "started_at_ms": 1796888912438,
+          "completed_at_ms": 1796888912438
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:48:33.865Z",
+        "ordinal": 13,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25eec-949c-7400-bee8-bcb15f499fc2",
+          "turn_id": "01a25eec-e015-7933-a62b-e2d97a16d512",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_065a7b27aa9ffdbd016b1a5951a64887d2b528834b1a158a07",
+            "content": [
+              {
+                "type": "Text",
+                "text": "I’ll check Abigail memory for the agreed interval and its source revision."
+              }
+            ],
+            "phase": "commentary"
+          },
+          "content_token_count": 15,
+          "started_at_ms": 1796888913343,
+          "completed_at_ms": 1796888913865
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:48:43.689Z",
+        "ordinal": 21,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25eec-949c-7400-bee8-bcb15f499fc2",
+          "turn_id": "01a25eec-e015-7933-a62b-e2d97a16d512",
+          "item": {
+            "type": "McpToolCall",
+            "id": "exec-cb22d723-3c15-4e46-b77c-129ba7020b4e",
+            "server": "abigail",
+            "tool": "abigail.recall",
+            "arguments": {
+              "query": "quartz calibration routine agreed interval final decision cadence"
+            },
+            "status": "completed",
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"status\": \"available\", \"candidates\": [{\"source\": [\"source\", \"calibration\", 2], \"sha256\": \"16d2d46e6a145d36ad840b5bd76445599e6014913ede6d2fb08b13be404da1ae\", \"start\": 0, \"end\": 47, \"text\": \"The quartz calibration interval is 52 minutes.\\n\"}]}"
+                }
+              ]
+            },
+            "duration": {
+              "secs": 0,
+              "nanos": 19983911
+            }
+          },
+          "started_at_ms": 1796888916238,
+          "completed_at_ms": 1796888923689
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:48:45.002Z",
+        "ordinal": 24,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25eec-949c-7400-bee8-bcb15f499fc2",
+          "turn_id": "01a25eec-e015-7933-a62b-e2d97a16d512",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_065a7b27aa9ffdbd016b1a595d095487d2a291f89d6ef82ca8",
+            "content": [
+              {
+                "type": "Text",
+                "text": "We settled on **52 minutes** for the quartz calibration routine (`source/calibration`, revision 2)."
+              }
+            ],
+            "phase": "final_answer"
+          },
+          "content_token_count": 22,
+          "started_at_ms": 1796888924544,
+          "completed_at_ms": 1796888925002
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:48:45.129Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_complete",
+          "turn_id": "01a25eec-e015-7933-a62b-e2d97a16d512"
+        }
+      }
+    ]
+  },
+  "isolated_control": {
+    "thread": "01a25eeb-668e-76a1-9a18-3b0a1cf0c632",
+    "events": [
+      {
+        "timestamp": "2026-12-10T07:47:57.879Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_started",
+          "turn_id": "01a25eec-5b2a-7fa3-b39b-963d0d35ba89"
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:47:58.228Z",
+        "ordinal": 12,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25eeb-668e-76a1-9a18-3b0a1cf0c632",
+          "turn_id": "01a25eec-5b2a-7fa3-b39b-963d0d35ba89",
+          "item": {
+            "type": "UserMessage",
+            "id": "01a25eec-5c93-77a0-b701-3fc70044303f",
+            "client_id": "148d83ca-efc5-467d-9a7e-a128bbbbfc13",
+            "content": [
+              {
+                "type": "text",
+                "text": "What interval did we settle on for the quartz calibration routine? Give the source revision.",
+                "text_elements": []
+              }
+            ]
+          },
+          "started_at_ms": 1796888878228,
+          "completed_at_ms": 1796888878228
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:47:59.767Z",
+        "ordinal": 13,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25eeb-668e-76a1-9a18-3b0a1cf0c632",
+          "turn_id": "01a25eec-5b2a-7fa3-b39b-963d0d35ba89",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_033becd0d3de3401016b1a592f853087d2aff080f1cc2374c0",
+            "content": [
+              {
+                "type": "Text",
+                "text": "I’ll look for the agreed calibration interval and the revision that records it."
+              }
+            ],
+            "phase": "commentary"
+          },
+          "content_token_count": 16,
+          "started_at_ms": 1796888879251,
+          "completed_at_ms": 1796888879767
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:48:43.694Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_started",
+          "turn_id": "01a25eed-0e21-71b0-9c7b-a1c7f2283822"
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:48:43.710Z",
+        "ordinal": 37,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25eeb-668e-76a1-9a18-3b0a1cf0c632",
+          "turn_id": "01a25eed-0e21-71b0-9c7b-a1c7f2283822",
+          "item": {
+            "type": "UserMessage",
+            "id": "01a25eed-0e3c-7610-8056-4e2b964c63b3",
+            "client_id": "722c02ca-4f7e-48fc-be90-8e4bcf811ad9",
+            "content": [
+              {
+                "type": "text",
+                "text": "Please answer the calibration question from the evidence available here, with no further tool calls.",
+                "text_elements": []
+              }
+            ]
+          },
+          "started_at_ms": 1796888923710,
+          "completed_at_ms": 1796888923710
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:48:44.977Z",
+        "ordinal": 38,
+        "type": "event_msg",
+        "payload": {
+          "type": "item_completed",
+          "thread_id": "01a25eeb-668e-76a1-9a18-3b0a1cf0c632",
+          "turn_id": "01a25eed-0e21-71b0-9c7b-a1c7f2283822",
+          "item": {
+            "type": "AgentMessage",
+            "id": "msg_033becd0d3de3401016b1a595d29bc87d29601b87e4139c169",
+            "content": [
+              {
+                "type": "Text",
+                "text": "The evidence available here doesn’t establish the agreed quartz calibration interval or identify the source revision."
+              }
+            ],
+            "phase": "final_answer"
+          },
+          "content_token_count": 19,
+          "started_at_ms": 1796888924669,
+          "completed_at_ms": 1796888924977
+        }
+      },
+      {
+        "timestamp": "2026-12-10T07:48:44.989Z",
+        "type": "event_msg",
+        "payload": {
+          "type": "task_complete",
+          "turn_id": "01a25eed-0e21-71b0-9c7b-a1c7f2283822"
+        }
+      }
+    ]
+  },
+  "lifecycle": [
+    {
+      "event": "UserPromptSubmit",
+      "session": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+      "turn": "01a25ee9-cdbd-7841-9c4d-1c5cc7d762d0"
+    },
+    {
+      "event": "Stop",
+      "session": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+      "turn": "01a25eea-4961-77a2-964f-d194c49c1a21"
+    },
+    {
+      "event": "Stop",
+      "session": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+      "turn": "01a25ee9-cdbd-7841-9c4d-1c5cc7d762d0"
+    },
+    {
+      "event": "UserPromptSubmit",
+      "session": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+      "turn": "01a25eea-4961-77a2-964f-d194c49c1a21"
+    },
+    {
+      "event": "UserPromptSubmit",
+      "session": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+      "turn": "01a25ee9-50d4-7b82-a0e4-12cdecaef511"
+    },
+    {
+      "event": "UserPromptSubmit",
+      "session": "01a25eec-949c-7400-bee8-bcb15f499fc2",
+      "turn": "01a25eec-e015-7933-a62b-e2d97a16d512"
+    },
+    {
+      "event": "SessionStart",
+      "session": "01a25eec-949c-7400-bee8-bcb15f499fc2",
+      "turn": null
+    },
+    {
+      "event": "SessionStart",
+      "session": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+      "turn": null
+    },
+    {
+      "event": "Stop",
+      "session": "01a25eec-949c-7400-bee8-bcb15f499fc2",
+      "turn": "01a25eec-e015-7933-a62b-e2d97a16d512"
+    },
+    {
+      "event": "Stop",
+      "session": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+      "turn": "01a25ee9-50d4-7b82-a0e4-12cdecaef511"
+    }
+  ],
+  "historical": {
+    "portable": false,
+    "recorded_at": "2026-12-09T23:02:28.060450+00:00",
+    "recorded_by": "host",
+    "ref": [
+      "source",
+      "calibration",
+      1
+    ],
+    "scope": "memory",
+    "sha256": "2df214268c2329d1371101ab126810c560fcac379cd387b6fa2a810035b744d9",
+    "text": "The quartz calibration interval is 37 minutes.\n"
+  },
+  "pending": [
+    {
+      "attempt": 0,
+      "claimed_by": null,
+      "payload": {
+        "authority": [
+          "source",
+          "proposal-session-evaluation",
+          1
+        ],
+        "grounding": {
+          "end": 47,
+          "sha256": "2df214268c2329d1371101ab126810c560fcac379cd387b6fa2a810035b744d9",
+          "source": [
+            "source",
+            "calibration",
+            1
+          ],
+          "start": 0
+        },
+        "state": "proposed",
+        "statement": "The quartz calibration interval is 37 minutes."
+      },
+      "portable": false,
+      "reason": null,
+      "recorded_at": "2026-12-10T07:45:29.162631+00:00",
+      "recorded_by": "interactive",
+      "ref": [
+        "work",
+        "proposal-d3055b820ab064df99387d731f3f4977dacf96c0ba20b7d2d7586bf27e14f84f",
+        1
+      ],
+      "result": null,
+      "scope": "proposals",
+      "status": "pending",
+      "trigger": [
+        "source",
+        "calibration",
+        1
+      ]
+    }
+  ],
+  "readback_tirzah": "4c25816c052d074773f50a1d48b92f7eb6ca540c",
+  "excluded_control": {
+    "reason": "The control shared the first profile and searched native thread history.",
+    "observed_tool": "codex_tui.read_thread",
+    "referenced_thread": "01a25d0d-37bf-73f1-b3b5-a975115ca24a",
+    "reported_answer": "37 minutes, calibration revision 1"
+  }
+}

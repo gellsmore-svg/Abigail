@@ -1,7 +1,8 @@
 """One bounded opt-in pass. Host callbacks own authority and atomic publication."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Literal
+from typing import Literal
 
 from .model_reasoner import ModelUnavailable
 

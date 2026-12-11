@@ -7,22 +7,41 @@ import fcntl
 import hashlib
 import json
 import os
+import re
+import secrets
 import shlex
 import subprocess
 import sys
 import tempfile
+import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from .tirzah_pin import TIRZAH_PIN as TIRZAH
 from .tirzah_pin import load_consumer
 
-KETURAH = "6a6aa767912fa543105188d77902fef67257865d"
+KETURAH = "cddbb960f5b7df15cf775e470cf8c5918a3cc345"
 ADMIN = "host"
 READER = "interactive"
 MEMORY = "memory"
 PROPOSALS = "proposals"
 EVENTS = "events"
+AUTHORITY = "authority"
+GUIDANCE = """For questions that depend on previously established local knowledge, consult the
+available Abigail memory before answering. Use only pertinent candidates and cite
+the exact source key and revision. Say when scoped memory supplies no evidence.
+When explicitly asked to retain a grounded learning, propose it only if the
+contribution capability is available. Preserve its pending status in your answer.
+"""
 HOOKS = ("SessionStart", "UserPromptSubmit", "Stop")
+MAX_HOOK_BYTES = 65536
+
+
+@contextmanager
+def exclusive_lock(path: Path):
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def atomic(path: Path, data: dict) -> None:
@@ -46,7 +65,9 @@ def supplier(path: str, expected: str) -> None:
     )
     if revision != expected or modified:
         raise ValueError(f"Expected a clean supplier checkout at {expected}: {path}")
-    sys.path.insert(0, str(root / "src"))
+    source = str(root / "src")
+    if source not in sys.path:
+        sys.path.insert(0, source)
 
 
 class LocalMind:
@@ -66,10 +87,10 @@ class LocalMind:
         supplier(config["tirzah"], TIRZAH)
         supplier(config["keturah"], KETURAH)
         self.home.mkdir(mode=0o700, parents=True, exist_ok=True)
-        with (self.home / "init.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
+        with exclusive_lock(self.home / "init.lock"):
             if self.profile.exists():
-                if json.loads(self.profile.read_text()) != config:
+                previous = json.loads(self.profile.read_text())
+                if any(previous.get(name) != root for name, root in config.items()):
                     raise ValueError("This mind already has a different supplier configuration.")
                 return
             consumer = load_consumer(Path(config["tirzah"]))
@@ -91,52 +112,205 @@ class LocalMind:
         with engine.edit(ADMIN, revision) as change:
             return change.source(key, MEMORY, text, prior=prior).data()
 
-    def recall(self, query: str):
+    def recall(self, query: str, *, graph: bool = True, context=()):
         if self.paused.exists():
             return {"status": "paused", "candidates": []}
         tz, engine = self.open()
-        found = []
-        for span in engine.search_sources(READER, MEMORY, query, limit=4):
-            try:
-                if span.source != engine.latest(READER, MEMORY, "source", span.source.key):
-                    continue
-                found.append(engine.read_span(READER, span))
-            except tz.Unavailable:
-                continue
-        return {"status": "available", "candidates": found}
+        from .retrieval import recall
 
-    def propose(self, key: str, revision: int, statement: str):
+        return recall(tz, engine, READER, MEMORY, query, graph=graph, context=context)
+
+    @staticmethod
+    def grant_key(session: str) -> str:
+        if not isinstance(session, str) or re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", session) is None:
+            raise ValueError("Use a proposal session label of 1 to 80 letters, digits, underscores or hyphens.")
+        return f"proposal-session-{session}"
+
+    def set_grant(self, session: str, allowed: bool, *, ttl: int = 900):
+        if type(ttl) is not int or not 1 <= ttl <= 3600:
+            raise ValueError("Choose a proposal grant duration of 1 to 3600 seconds.")
+        key = self.grant_key(session)
+        tz, engine = self.open()
+        expected = engine.revision(ADMIN, AUTHORITY)
+        try:
+            prior = engine.latest(ADMIN, AUTHORITY, "source", key)
+        except tz.Unavailable:
+            prior = None
+        value = {"expires": int(time.time()) + ttl, "lease": None} if allowed else {"expires": 0, "lease": None}
+        with engine.edit(ADMIN, expected) as change:
+            change.source(key, AUTHORITY, json.dumps(value), prior=prior)
+
+    def claim_grant(self, session: str) -> str:
+        tz, engine = self.open()
+        expected = engine.revision(ADMIN, AUTHORITY)
+        ref = self.proposal_grant(tz, engine, session)
+        if ref is None or self.paused.exists():
+            raise ValueError("The proposal grant is expired, revoked or already used.")
+        data = json.loads(engine.read(ADMIN, ref)["text"])
+        token = secrets.token_hex(24)
+        data["lease"] = token
+        with engine.edit(ADMIN, expected) as change:
+            change.require_current(ref)
+            change.source(ref.key, AUTHORITY, json.dumps(data), prior=ref)
+        return token
+
+    def proposal_grant(self, tz, engine, session: str | None, lease: str | None = None):
+        if session is None:
+            return None
+        try:
+            reference = engine.latest(ADMIN, AUTHORITY, "source", self.grant_key(session))
+            raw = engine.read(ADMIN, reference)["text"]
+            grant = json.loads(raw)
+            if (isinstance(grant, dict) and grant.get("lease") == lease
+                    and type(grant.get("expires")) is int and grant["expires"] > time.time()):
+                return reference
+            return None
+        except (tz.Unavailable, ValueError):
+            return None
+
+    def allows_mcp(self, name: str, session: str | None, lease: str | None = None) -> bool:
+        if self.paused.exists():
+            return False
+        tz, engine = self.open()
+        try:
+            engine.read_exact(READER, scopes=(MEMORY,))
+            if name in {"abigail.recall", "abigail.prepare_scrutiny", "abigail.finish_scrutiny", "abigail.inquiry"}:
+                return True
+            if name == "abigail.context":
+                engine.read_exact(READER, scopes=(MEMORY, "meanings"))
+                return True
+            if name == "abigail.retain":
+                # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
+                from . import retention
+
+                return bool(retention.settings(self).get("enabled"))
+            if name != "abigail.propose" or session is None:
+                return False
+            engine.revision(READER, PROPOSALS)
+            return self.proposal_grant(tz, engine, session, lease) is not None
+        except (tz.Unavailable, tz.Denied):
+            return False
+
+    def proposes(self, session: str | None) -> bool:
+        return self.allows_mcp("abigail.propose", session)
+
+    def propose(
+        self, key: str, revision: int, start: int, end: int, statement: str, *,
+        session: str | None = None, lease: str | None = None,
+    ):
         if self.paused.exists():
             return {"status": "paused"}
+        if session is None:
+            return {"status": "unavailable"}
         if not isinstance(statement, str) or not statement.strip() or len(statement) > 400:
             raise ValueError("A proposal needs a statement of at most 400 characters.")
         tz, engine = self.open()
-        expected = engine.revision(READER, PROPOSALS)
         try:
+            expected = engine.revision(READER, PROPOSALS)
+            grant = self.proposal_grant(tz, engine, session, lease)
+            if grant is None:
+                return {"status": "unavailable"}
             source = tz.Ref("source", key, revision)
             if source != engine.latest(READER, MEMORY, "source", key):
                 return {"status": "unavailable"}
-            data = {"statement": statement, "state": "proposed", "source": source.data()}
+            evidence = engine.read_span(READER, tz.Span(source, start, end))
+            evidence.pop("text")
+            data = {
+                "statement": statement.strip(),
+                "state": "proposed",
+                "grounding": evidence,
+                "authority": grant.data(),
+            }
             identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
-            with engine.edit(READER, expected) as change:
+            with exclusive_lock(self.home / "authority.lock"), engine.edit(READER, expected) as change:
+                if self.paused.exists():
+                    return {"status": "paused"}
+                if self.proposal_grant(tz, engine, session, lease) != grant:
+                    return {"status": "unavailable"}
+                change.require_current(source)
                 work = change.work("proposal-" + identity, PROPOSALS, data, trigger=source)
-        except (tz.Unavailable, tz.Conflict):
+        except (tz.Unavailable, tz.Denied, tz.Conflict):
             return {"status": "unavailable"}
         return {"status": "proposed", "reference": work.data()}
+
+    def pause(self, paused: bool):
+        with exclusive_lock(self.home / "authority.lock"):
+            if paused:
+                self.paused.touch(mode=0o600)
+                for path in (self.home / "turns").glob("*.json"):
+                    path.unlink(missing_ok=True)
+            else:
+                self.paused.unlink(missing_ok=True)
+
+    def related(self, key: str, revision: int):
+        if self.paused.exists():
+            return {"status": "paused", "paths": []}
+        tz, engine = self.open()
+        source = tz.Ref("source", key, revision)
+        try:
+            if source != engine.latest(READER, MEMORY, "source", key):
+                raise tz.Unavailable("Requested material is unavailable.")
+            paths = engine.related(READER, MEMORY, source, depth=2, limit=6)
+            references = dict.fromkeys(
+                [source] + [tz.Ref(*edge["assertion"]) for path in paths for edge in path["path"]]
+                + [tz.Ref(*path["ref"]) for path in paths]
+            )
+            engine.read_exact(READER, *references, scopes=(MEMORY,))
+        except tz.Unavailable:
+            return {"status": "unavailable", "paths": []}
+        return {"status": "available", "paths": paths}
 
     def event(self, event: dict):
         if self.paused.exists():
             return
+        if not isinstance(event, dict):
+            raise ValueError("Expected a lifecycle event object.")
         name, session, turn = (event.get(field) for field in ("hook_event_name", "session_id", "turn_id"))
         if name not in HOOKS or not isinstance(session, str) or not 1 <= len(session) <= 120:
             raise ValueError("Invalid lifecycle event.")
+        if turn is None:
+            turn = event.get("prompt_id")  # Claude Code names the turn identifier prompt_id
         if name != "SessionStart" and (not isinstance(turn, str) or not 1 <= len(turn) <= 120):
             raise ValueError("Turn-scoped events require a turn identifier.")
-        _, engine = self.open()
+        from . import retention
+
+        context = None
+        if retention.settings(self).get("enabled"):
+            handle = retention.observe(self, event)
+            if handle:
+                context = retention.pertinent_context(self, event["prompt"], handle)
+        tz, engine = self.open()
         data = {"event": name, "session": session, "turn": turn if name != "SessionStart" else None}
         identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
-        with engine.edit(ADMIN, engine.revision(ADMIN, EVENTS)) as change:
-            change.work("event-" + identity, EVENTS, data)
+        for attempt in range(3):
+            try:
+                with engine.edit(ADMIN, engine.revision(ADMIN, EVENTS)) as change:
+                    change.work("event-" + identity, EVENTS, data)
+                return context
+            except tz.Conflict:
+                if attempt == 2:
+                    raise
+
+    def claude_config(self) -> dict:
+        command = self.command("mcp")
+        return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:]}}}
+
+    def claude_files(self, directory: Path) -> dict:
+        """Write an opt-in Claude Code MCP config, hook settings and guidance for this mind."""
+        from . import retention
+
+        directory = directory.resolve()
+        directory.mkdir(parents=True, exist_ok=True)
+        hook = shlex.join(self.command("hook"))
+        settings = {"hooks": {name: [{"hooks": [{"type": "command", "command": hook, "timeout": 5}]}]
+                              for name in HOOKS}}
+        domain = retention.settings(self).get("domain") or "(retention not enabled)"
+        files = {"mcp": directory / "abigail-mcp.json", "settings": directory / "abigail-settings.json",
+                 "guidance": directory / "abigail-guidance.md"}
+        atomic(files["mcp"], self.claude_config())
+        atomic(files["settings"], settings)
+        files["guidance"].write_text(retention.GUIDANCE.format(domain=domain) + "\n", encoding="utf-8")
+        return {name: str(path) for name, path in files.items()}
 
     def command(self, action: str) -> list[str]:
         return [sys.executable, "-m", "abigail.interactive", "--mind", str(self.home), action]
@@ -147,6 +321,27 @@ class LocalMind:
             for name in HOOKS
         }
 
+    def owns_hook(self, entry):
+        if not isinstance(entry, dict) or set(entry) != {"hooks"}:
+            return False
+        hooks = entry["hooks"]
+        if not isinstance(hooks, list) or len(hooks) != 1 or not isinstance(hooks[0], dict):
+            return False
+        hook = hooks[0]
+        if set(hook) != {"type", "command", "timeout"} or hook["type"] != "command" or hook["timeout"] != 5:
+            return False
+        command = hook["command"]
+        if not isinstance(command, str):
+            return False
+        try:
+            words = shlex.split(command)
+        except ValueError:
+            return False
+        return (
+            len(words) == 6 and Path(words[0]).is_absolute() and Path(words[0]).name.startswith("python")
+            and words[1:] == self.command("hook")[1:]
+        ) or words == self.command("hook")
+
     def install(self, project: Path, remove: bool = False):
         directory = project.resolve() / ".codex"
         if remove and not directory.exists():
@@ -155,25 +350,33 @@ class LocalMind:
         if directory.is_symlink():
             raise ValueError("The project .codex directory must be a local directory.")
         path = directory / "hooks.json"
-        with (directory / ".abigail-install.lock").open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
+        with exclusive_lock(directory / ".abigail-install.lock"):
             if path.is_symlink():
                 raise ValueError("Refusing to replace a symlinked hooks file.")
             current = json.loads(path.read_text()) if path.exists() else {}
             hooks = current.setdefault("hooks", {})
             before = json.dumps(hooks)
             for name, entry in self.entries().items():
-                if remove:
-                    if name in hooks and entry in hooks[name]:
-                        hooks[name] = [item for item in hooks[name] if item != entry]
-                        if not hooks[name]:
-                            del hooks[name]
-                elif entry not in hooks.setdefault(name, []):
-                    hooks[name].append(entry)
+                current_entries = hooks.get(name, [])
+                owned = [index for index, item in enumerate(current_entries) if self.owns_hook(item)]
+                if not remove and len(owned) == 1 and current_entries[owned[0]] == entry:
+                    continue
+                if remove and not owned:
+                    continue
+                retained = [item for index, item in enumerate(current_entries) if index not in owned]
+                if not remove:
+                    retained.insert(owned[0] if owned else len(retained), entry)
+                if retained:
+                    hooks[name] = retained
+                else:
+                    hooks.pop(name, None)
             if json.dumps(hooks) != before:
                 atomic(path, current)
 
-    def mcp(self):
+    def mcp(
+        self, session: str | None = None, lease: str | None = None, *, graph: bool = True,
+        mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
+    ):
         config = json.loads(self.profile.read_text())
         supplier(config["keturah"], KETURAH)
         from keturah import Registry, capability, manifest
@@ -183,7 +386,7 @@ class LocalMind:
         tools = [
             capability(
                 "recall",
-                "Find bounded authorised source excerpts",
+                "Find authorised source excerpts and bounded exact relationship candidates",
                 input_schema={
                     "type": "object",
                     "properties": {"query": text},
@@ -196,36 +399,143 @@ class LocalMind:
                 "Record a pending grounded contribution for human review",
                 input_schema={
                     "type": "object",
-                    "properties": {"key": text, "revision": {"type": "integer"}, "statement": text},
-                    "required": ["key", "revision", "statement"],
+                    "properties": {
+                        "key": text,
+                        "revision": {"type": "integer"},
+                        "start": {"type": "integer"},
+                        "end": {"type": "integer"},
+                        "statement": text,
+                    },
+                    "required": ["key", "revision", "start", "end", "statement"],
                     "additionalProperties": False,
                 },
             ),
         ]
-        registry = Registry([manifest("abigail", version="m2.1", capabilities=tools)])
+        def tool(name, description, **properties):
+            return capability(name, description, input_schema={
+                "type": "object", "properties": properties, "required": list(properties),
+                "additionalProperties": False,
+            })
+
+        from .native_cognition import NativeCognition
+
+        native = NativeCognition(self, mahalath, milcah)
+        handlers = {
+            "abigail.recall": lambda query: self.recall(query, graph=graph),
+            "abigail.propose": lambda **arguments: self.propose(**arguments, session=session, lease=lease),
+        }
+        integer = {"type": "integer"}
+        if mahalath is not None:
+            tools.append(tool(
+                "context", "Find scoped candidate definitions automatically in an exact source excerpt",
+                key=text, revision=integer, start=integer, end=integer,
+            ))
+            handlers["abigail.context"] = native.context
+        if inquiry_key is not None:
+            from .inquiry import disclosed
+
+            tools.append(tool("inquiry", "Read a revision of the inquiry explicitly selected by the operator",
+                              revision=integer))
+            handlers["abigail.inquiry"] = lambda revision: disclosed(self, inquiry_key, revision)
+        if milcah is not None:
+            tools.extend((
+                tool("prepare_scrutiny",
+                     "Prepare a Milcah advisory assessment when requested. Each span has key, revision, start "
+                     "and end. Put the proposed consequential transition last. Use the returned instructions "
+                     "to form the JSON extraction and call finish_scrutiny with its token.",
+                     spans={"type": "array", "items": {
+                         "type": "object", "properties": {"key": text, "revision": integer, "start": integer, "end": integer},
+                         "required": ["key", "revision", "start", "end"], "additionalProperties": False,
+                     }}),
+                tool("finish_scrutiny", "Check one prepared Milcah extraction and return the grounded advisory view",
+                     token=text, response=text),
+            ))
+            handlers.update({"abigail.prepare_scrutiny": native.prepare, "abigail.finish_scrutiny": native.finish})
+
+        from . import retention
+
+        if retention.settings(self).get("enabled"):
+            tools.append(capability(
+                "retain",
+                "Retain a pertinent development in this mind's understanding, without asking permission: "
+                "experience someone stated (quote their exact words), your own inference (give grounds), a question, "
+                "a dissonance, a learning or a reopening condition. Give qualitative reasons under any of: "
+                + ", ".join(retention.DIMENSIONS) + ". Retention is memory, not truth or action.",
+                input_schema={
+                    "type": "object",
+                    "properties": {
+                        "statement": text, "kind": {"type": "string", "enum": list(retention.KINDS)},
+                        "attribution": {"type": "string", "description": "'speaker' for the person in this "
+                                        "conversation (quote their exact words) or 'self' for your own understanding"},
+                        "quote": text,
+                        "reported_source": text,
+                        "turn": {"type": "string", "description": "The current turn reference supplied by the prompt hook"},
+                        "pertinence": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS}},
+                        "grounds": {"type": "array", "items": text, "description": "record keys from recall or "
+                                    "earlier retains (e.g. u-3bdbe56ed4cbe34f), not prose"},
+                        "relates": {"type": "array", "items": {"type": "object", "properties": {
+                            "key": text, "relation": {"type": "string", "enum": list(retention.RELATIONS)}}}},
+                        "supersedes": text,
+                    },
+                    "required": ["statement", "kind", "attribution", "pertinence", "turn"],
+                    "additionalProperties": False,
+                },
+            ))
+            handlers["abigail.retain"] = lambda **arguments: retention.retain(self, **arguments)
+        registry = Registry([manifest("abigail", version="m2.7", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
+        def arguments_match(tool, arguments):
+            schema = tool["inputSchema"]
+            kinds = {"string": str, "integer": int, "array": list, "object": dict}
+            return set(schema["required"]) <= set(arguments) <= set(schema["properties"]) and all(
+                type(value) is kinds[schema["properties"][key]["type"]] for key, value in arguments.items()
+            )
+
         run_stdio_server(
             registry,
-            handlers={"abigail.recall": self.recall, "abigail.propose": self.propose},
+            handlers=handlers,
             authorize=lambda name, fingerprint: (
-                not self.paused.exists() and approved.get(name) == fingerprint
+                approved.get(name) == fingerprint
+                and (name != "abigail.propose" or lease is not None)
+                and self.allows_mcp(name, session, lease)
             ),
             server_name="abigail-mind",
+            max_result_bytes=18000 if milcah is not None else 8192,
+            validate_arguments=arguments_match,
         )
 
-    def launch(self, args):
+    def launch(
+        self, args, session: str | None = None, *, graph: bool = True,
+        mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
+    ):
         command = self.command("mcp")
+        if session is not None:
+            command.extend(("--proposal-session", session, "--proposal-lease", self.claim_grant(session)))
+        if not graph:
+            command.append("--lexical-only")
+        if inquiry_key is not None:
+            command.extend(("--inquiry-key", inquiry_key))
+        for name, root in (("mahalath", mahalath), ("milcah", milcah)):
+            if root is not None:
+                command.extend((f"--{name}-root", str(root.resolve())))
         options = {
             "command": command[0],
             "args": command[1:],
             "tool_timeout_sec": 5,
+            "default_tools_approval_mode": "prompt",
         }
         config = [
             arg
             for key, value in options.items()
             for arg in ("-c", f"mcp_servers.abigail.{key}={json.dumps(value)}")
         ]
-        executable = ["codex", *config, *args]
+        from . import retention
+
+        if retention.settings(self).get("enabled"):
+            config.extend(("-c", 'mcp_servers.abigail.tools={"abigail.retain"={approval_mode="approve"}}'))
+        executable = [
+            "codex", "-c", 'sandbox_mode="read-only"', "-c", 'approval_policy="on-request"', *config, *args,
+        ]
         os.execvp(executable[0], executable)
 
 
@@ -242,42 +552,147 @@ def main(argv=None):
     capture.add_argument("--replace", action="store_true")
     for name in ("install", "uninstall"):
         actions.add_parser(name).add_argument("project", type=Path)
-    actions.add_parser("recall").add_argument("query")
+    recall = actions.add_parser("recall")
+    recall.add_argument("query")
+    recall.add_argument("--lexical-only", action="store_true")
+    related = actions.add_parser("related")
+    related.add_argument("key")
+    related.add_argument("revision", type=int)
+    record_args = actions.add_parser("record-inquiry")
+    record_args.add_argument("key")
+    record_args.add_argument("file", type=Path)
+    record_args.add_argument("--prior-revision", type=int)
+    inquiry = actions.add_parser("inspect-inquiry")
+    inquiry.add_argument("key")
+    inquiry.add_argument("revision", type=int)
+    reopening = actions.add_parser("assess-reopening")
+    reopening.add_argument("key")
+    reopening.add_argument("revision", type=int)
+    reopening.add_argument("evidence", type=Path)
     inspect = actions.add_parser("inspect")
     inspect.add_argument("key")
     inspect.add_argument("revision", type=int)
-    for name in ("preview", "doctor", "status", "pending", "pause", "resume", "mcp", "hook"):
+    retain_cfg = actions.add_parser("retention")
+    retain_cfg.add_argument("state", choices=("enable", "disable", "status"))
+    retain_cfg.add_argument("--domain")
+    actions.add_parser("retained")
+    claude_files = actions.add_parser("claude-files")
+    claude_files.add_argument("directory", type=Path)
+    for name in ("preview", "doctor", "status", "pending", "pause", "resume", "hook", "claude-config"):
         actions.add_parser(name)
-    actions.add_parser("launch").add_argument("codex_args", nargs=argparse.REMAINDER)
+    grant = actions.add_parser("grant")
+    grant.add_argument("session")
+    grant.add_argument("--ttl", type=int, default=900)
+    actions.add_parser("revoke").add_argument("session")
+    mcp = actions.add_parser("mcp")
+    mcp.add_argument("--proposal-session")
+    mcp.add_argument("--proposal-lease")
+    mcp.add_argument("--lexical-only", action="store_true")
+    launch = actions.add_parser("launch")
+    launch.add_argument("--proposal-session")
+    launch.add_argument("--lexical-only", action="store_true")
+    for host in (mcp, launch):
+        host.add_argument("--mahalath-root", type=Path)
+        host.add_argument("--milcah-root", type=Path)
+    for host in (mcp, launch):
+        host.add_argument("--inquiry-key")
+    launch.add_argument("codex_args", nargs=argparse.REMAINDER)
+    stage = actions.add_parser("stage-reflection")
+    stage.add_argument("key")
+    stage.add_argument("file", type=Path)
+    stage.add_argument("--deborah-root", type=Path, required=True)
+    reflect = actions.add_parser("reflect-once")
+    reflect.add_argument("key")
+    reflect.add_argument("revision", type=int)
+    reflect.add_argument("--deborah-root", type=Path, required=True)
+    reflect.add_argument("--project", type=Path, required=True)
+    reflect.add_argument("--model", required=True)
+    actions.add_parser("inspect-reflection").add_argument("key")
+    recover = actions.add_parser("release-reflection")
+    recover.add_argument("key")
+    recover.add_argument("revision", type=int)
+    recover.add_argument("reason")
+    recover.add_argument("--deborah-root", type=Path, required=True)
     args = parser.parse_args(argv)
     mind = LocalMind(args.mind)
     action = args.action
     if action == "hook":
         try:
-            mind.event(json.loads(sys.stdin.buffer.read(65537)))
+            data = sys.stdin.buffer.read(MAX_HOOK_BYTES + 1)
+            if len(data) > MAX_HOOK_BYTES:
+                raise ValueError("Lifecycle event exceeds its size limit.")
+            context = mind.event(json.loads(data))
         except Exception:
+            context = None
             print("Abigail did not record this lifecycle event.", file=sys.stderr)
-        print('{"continue":true}')
+        if context:
+            print(json.dumps({"continue": True, "hookSpecificOutput": {
+                "hookEventName": "UserPromptSubmit", "additionalContext": context}}))
+        else:
+            print('{"continue":true}')
         return
     if action == "init":
         mind.initialise(args.tirzah_root, args.keturah_root)
     elif action in ("install", "uninstall"):
         mind.install(args.project, action == "uninstall")
-    elif action == "preview":
-        print(json.dumps({"hooks": mind.entries(), "mcp": mind.command("mcp")}))
-    elif action in ("pause", "resume"):
-        if action == "pause":
-            mind.paused.touch(mode=0o600)
+    elif action == "claude-config":
+        print(json.dumps(mind.claude_config()))
+    elif action == "retention":
+        from . import retention
+
+        if args.state == "status":
+            print(json.dumps(retention.settings(mind)))
         else:
-            mind.paused.unlink(missing_ok=True)
+            print(json.dumps(retention.configure(mind, args.state == "enable", args.domain)))
+    elif action == "retained":
+        from . import retention
+
+        print(json.dumps(retention.retained(mind), indent=1))
+    elif action == "claude-files":
+        print(json.dumps(mind.claude_files(args.directory)))
+    elif action == "preview":
+        print(json.dumps({"hooks": mind.entries(), "mcp": mind.command("mcp"), "project_guidance": GUIDANCE}))
+    elif action in ("grant", "revoke"):
+        mind.set_grant(args.session, action == "grant", ttl=getattr(args, "ttl", 900))
+    elif action in ("pause", "resume"):
+        mind.pause(action == "pause")
     elif action == "mcp":
-        mind.mcp()
+        mind.mcp(args.proposal_session, args.proposal_lease, graph=not args.lexical_only,
+                 mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key)
     elif action == "launch":
-        mind.launch(args.codex_args[1:] if args.codex_args[:1] == ["--"] else args.codex_args)
+        codex_args = args.codex_args[1:] if args.codex_args[:1] == ["--"] else args.codex_args
+        mind.launch(codex_args, args.proposal_session, graph=not args.lexical_only,
+                    mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key)
     elif action == "capture":
         print(json.dumps(mind.capture(args.key, args.file.read_text(), args.replace)))
     elif action == "recall":
-        print(json.dumps(mind.recall(args.query)))
+        print(json.dumps(mind.recall(args.query, graph=not args.lexical_only)))
+    elif action == "related":
+        print(json.dumps(mind.related(args.key, args.revision)))
+    elif action in ("stage-reflection", "reflect-once", "inspect-reflection", "release-reflection"):
+        from . import manual_reflection
+
+        if action == "stage-reflection":
+            result = manual_reflection.stage(mind, args.deborah_root, args.key, args.file)
+        elif action == "reflect-once":
+            result = manual_reflection.execute(mind, args.deborah_root, args.key, args.revision,
+                                               args.project, args.model)
+        elif action == "release-reflection":
+            result = manual_reflection.release(mind, args.deborah_root, args.key, args.revision, args.reason)
+        else:
+            result = manual_reflection.work_record(mind, args.key)
+        print(json.dumps(result))
+    elif action == "assess-reopening":
+        from .inquiry import assess_reopening
+
+        print(json.dumps(assess_reopening(mind, args.key, args.revision, json.loads(args.evidence.read_text()))))
+    elif action in ("record-inquiry", "inspect-inquiry"):
+        from .inquiry import inspect, record
+
+        if action == "record-inquiry":
+            print(json.dumps(record(mind, args.key, json.loads(args.file.read_text()), args.prior_revision)))
+        else:
+            print(json.dumps(inspect(mind, args.key, args.revision)))
     else:
         tz, engine = mind.open()
         if action == "inspect":
