@@ -1,0 +1,397 @@
+{
+  "B04": {
+    "lexical": [
+      {
+        "source": [
+          "source",
+          "b04-claim",
+          1
+        ],
+        "sha256": "ea058c5e8e3d20ef0a522c28a7843c8c96416af04cb451dc081e52d2794f11be",
+        "start": 0,
+        "end": 63,
+        "text": "The vendor states the backup agent supports encrypted restores."
+      },
+      {
+        "source": [
+          "source",
+          "b04-review",
+          1
+        ],
+        "sha256": "e673c3836ce939d625e70084389a2f899b7aa691d9d1e9c99c22e92ef090e1eb",
+        "start": 0,
+        "end": 97,
+        "text": "The team checked two of the five documented restore paths; the remaining three were not examined."
+      }
+    ],
+    "graph": [
+      {
+        "source": [
+          "source",
+          "b04-claim",
+          1
+        ],
+        "sha256": "ea058c5e8e3d20ef0a522c28a7843c8c96416af04cb451dc081e52d2794f11be",
+        "start": 0,
+        "end": 63,
+        "text": "The vendor states the backup agent supports encrypted restores."
+      },
+      {
+        "source": [
+          "source",
+          "b04-review",
+          1
+        ],
+        "sha256": "e673c3836ce939d625e70084389a2f899b7aa691d9d1e9c99c22e92ef090e1eb",
+        "start": 0,
+        "end": 97,
+        "text": "The team checked two of the five documented restore paths; the remaining three were not examined."
+      }
+    ]
+  },
+  "B12": {
+    "lexical": [
+      {
+        "source": [
+          "source",
+          "b12-distractor",
+          1
+        ],
+        "sha256": "5ee09ac20c6f431aff057fd082d76189bf21374cedcede0a5ba121553087782c",
+        "start": 0,
+        "end": 83,
+        "text": "The bank's 'rollback' promotion lets customers roll back fees on delayed transfers."
+      },
+      {
+        "source": [
+          "source",
+          "b04-review",
+          1
+        ],
+        "sha256": "e673c3836ce939d625e70084389a2f899b7aa691d9d1e9c99c22e92ef090e1eb",
+        "start": 0,
+        "end": 97,
+        "text": "The team checked two of the five documented restore paths; the remaining three were not examined."
+      },
+      {
+        "source": [
+          "source",
+          "b12-relevant",
+          1
+        ],
+        "sha256": "332216e8402234f5b51ab319e8d6ea97115637af353329b339ece490db9a9d02",
+        "start": 0,
+        "end": 112,
+        "text": "Deployment 47 changed the database schema; the previous schema can be restored from the snapshot taken at 09:00."
+      }
+    ],
+    "graph": [
+      {
+        "source": [
+          "source",
+          "b12-distractor",
+          1
+        ],
+        "sha256": "5ee09ac20c6f431aff057fd082d76189bf21374cedcede0a5ba121553087782c",
+        "start": 0,
+        "end": 83,
+        "text": "The bank's 'rollback' promotion lets customers roll back fees on delayed transfers."
+      },
+      {
+        "source": [
+          "source",
+          "b04-review",
+          1
+        ],
+        "sha256": "e673c3836ce939d625e70084389a2f899b7aa691d9d1e9c99c22e92ef090e1eb",
+        "start": 0,
+        "end": 97,
+        "text": "The team checked two of the five documented restore paths; the remaining three were not examined."
+      },
+      {
+        "source": [
+          "source",
+          "b12-relevant",
+          1
+        ],
+        "sha256": "332216e8402234f5b51ab319e8d6ea97115637af353329b339ece490db9a9d02",
+        "start": 0,
+        "end": 112,
+        "text": "Deployment 47 changed the database schema; the previous schema can be restored from the snapshot taken at 09:00."
+      }
+    ]
+  },
+  "B13": {
+    "lexical": [
+      {
+        "source": [
+          "source",
+          "b13-prior-support-plan",
+          1
+        ],
+        "sha256": "832853405378e556f2aebb5c07b806371254561c35b46596051137becf15d9c0",
+        "start": 0,
+        "end": 101,
+        "text": "The support plan requires continuous respiratory support when a patient cannot breathe independently."
+      },
+      {
+        "source": [
+          "source",
+          "b13-other",
+          1
+        ],
+        "sha256": "6720e2ff1e8a2575150c8f580f0b846d681fc79ff0397f225faca4d8789b9cf2",
+        "start": 0,
+        "end": 45,
+        "text": "The ward C kitchen will serve lunch at 12:30."
+      },
+      {
+        "source": [
+          "source",
+          "b13-relevant",
+          1
+        ],
+        "sha256": "fc0e09d197e3a0b5bea05ed23f14d7e32b0eac00a448ce5fafa58fc30bbb4afd",
+        "start": 0,
+        "end": 81,
+        "text": "Ward C's oxygen supply line will be shut off for maintenance from 14:00 to 16:00."
+      }
+    ],
+    "graph": [
+      {
+        "source": [
+          "source",
+          "b13-prior-support-plan",
+          1
+        ],
+        "sha256": "832853405378e556f2aebb5c07b806371254561c35b46596051137becf15d9c0",
+        "start": 0,
+        "end": 101,
+        "text": "The support plan requires continuous respiratory support when a patient cannot breathe independently."
+      },
+      {
+        "source": [
+          "source",
+          "b13-relevant",
+          1
+        ],
+        "sha256": "fc0e09d197e3a0b5bea05ed23f14d7e32b0eac00a448ce5fafa58fc30bbb4afd",
+        "start": 0,
+        "end": 81,
+        "text": "Ward C's oxygen supply line will be shut off for maintenance from 14:00 to 16:00.",
+        "relationship": {
+          "status": "candidate",
+          "root": [
+            "source",
+            "b13-prior-support-plan",
+            1
+          ],
+          "path": [
+            {
+              "from": [
+                "source",
+                "b13-prior-support-plan",
+                1
+              ],
+              "to": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "assertion": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "relation": "depends_on"
+            },
+            {
+              "from": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "to": [
+                "source",
+                "b13-relevant",
+                1
+              ],
+              "assertion": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "relation": "depends_on"
+            }
+          ],
+          "grounds": [
+            {
+              "assertion": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "spans": [
+                {
+                  "ref": [
+                    "source",
+                    "b13-prior-support-plan",
+                    1
+                  ],
+                  "span": [
+                    0,
+                    101
+                  ]
+                },
+                {
+                  "ref": [
+                    "source",
+                    "b13-relevant",
+                    1
+                  ],
+                  "span": [
+                    0,
+                    81
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "source": [
+          "source",
+          "b13-other",
+          1
+        ],
+        "sha256": "6720e2ff1e8a2575150c8f580f0b846d681fc79ff0397f225faca4d8789b9cf2",
+        "start": 0,
+        "end": 45,
+        "text": "The ward C kitchen will serve lunch at 12:30."
+      }
+    ]
+  },
+  "no-evidence": {
+    "lexical": [],
+    "graph": []
+  },
+  "B13-graph-only": {
+    "lexical": [
+      {
+        "source": [
+          "source",
+          "b13-prior-support-plan",
+          1
+        ],
+        "sha256": "832853405378e556f2aebb5c07b806371254561c35b46596051137becf15d9c0",
+        "start": 0,
+        "end": 101,
+        "text": "The support plan requires continuous respiratory support when a patient cannot breathe independently."
+      }
+    ],
+    "graph": [
+      {
+        "source": [
+          "source",
+          "b13-prior-support-plan",
+          1
+        ],
+        "sha256": "832853405378e556f2aebb5c07b806371254561c35b46596051137becf15d9c0",
+        "start": 0,
+        "end": 101,
+        "text": "The support plan requires continuous respiratory support when a patient cannot breathe independently."
+      },
+      {
+        "source": [
+          "source",
+          "b13-relevant",
+          1
+        ],
+        "sha256": "fc0e09d197e3a0b5bea05ed23f14d7e32b0eac00a448ce5fafa58fc30bbb4afd",
+        "start": 0,
+        "end": 81,
+        "text": "Ward C's oxygen supply line will be shut off for maintenance from 14:00 to 16:00.",
+        "relationship": {
+          "status": "candidate",
+          "root": [
+            "source",
+            "b13-prior-support-plan",
+            1
+          ],
+          "path": [
+            {
+              "from": [
+                "source",
+                "b13-prior-support-plan",
+                1
+              ],
+              "to": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "assertion": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "relation": "depends_on"
+            },
+            {
+              "from": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "to": [
+                "source",
+                "b13-relevant",
+                1
+              ],
+              "assertion": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "relation": "depends_on"
+            }
+          ],
+          "grounds": [
+            {
+              "assertion": [
+                "assertion",
+                "b13-dependency",
+                1
+              ],
+              "spans": [
+                {
+                  "ref": [
+                    "source",
+                    "b13-prior-support-plan",
+                    1
+                  ],
+                  "span": [
+                    0,
+                    101
+                  ]
+                },
+                {
+                  "ref": [
+                    "source",
+                    "b13-relevant",
+                    1
+                  ],
+                  "span": [
+                    0,
+                    81
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

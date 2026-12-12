@@ -2,7 +2,7 @@
 # Fetch the exact Tirzah revision Abigail is verified against into .deps/tirzah.
 # The pin is defined in src/abigail/tirzah_pin.py; keep both in step.
 set -eu
-PIN=6181d45c0191514c1576d37d854461bcc21aa1d8
+PIN=7c1a82c5535f7c15f08f74fa9bdca7e24492a74e
 URL=${TIRZAH_URL:-https://github.com/gellsmore-svg/tirzah.git}
 DEST=$(dirname "$0")/../.deps/tirzah
 if [ ! -d "$DEST/.git" ] && [ ! -f "$DEST/.git" ]; then

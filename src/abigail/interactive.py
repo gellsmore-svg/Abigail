@@ -20,7 +20,7 @@ from pathlib import Path
 from .tirzah_pin import TIRZAH_PIN as TIRZAH
 from .tirzah_pin import load_consumer
 
-KETURAH = "cddbb960f5b7df15cf775e470cf8c5918a3cc345"
+KETURAH = "5ccecc39c7fe5d367a8d7372d4c6603f321abe13"
 ADMIN = "host"
 READER = "interactive"
 MEMORY = "memory"
@@ -99,6 +99,21 @@ class LocalMind:
                 change.grant(READER, MEMORY, {"read"})
                 change.grant(READER, PROPOSALS, {"read", "write"})
             atomic(self.profile, config)
+
+    def upgrade_suppliers(self, tirzah: Path, keturah: Path) -> None:
+        """Point an existing local mind at the reviewed pins after verifying its store."""
+        config = {"tirzah": str(tirzah.resolve()), "keturah": str(keturah.resolve())}
+        supplier(config["tirzah"], TIRZAH)
+        supplier(config["keturah"], KETURAH)
+        with exclusive_lock(self.home / "authority.lock"), exclusive_lock(self.home / "init.lock"):
+            profile = json.loads(self.profile.read_text())
+            store = self.home / "mind.json"
+            if not store.is_file():
+                raise ValueError("The existing mind store is missing.")
+            consumer = load_consumer(tirzah)
+            engine = consumer.open_json(store, administrator=ADMIN)
+            engine.read_exact(READER, scopes=(MEMORY,))
+            atomic(self.profile, {**profile, **config})
 
     def capture(self, key: str, text: str, replace: bool = False):
         tz, engine = self.open()
@@ -179,7 +194,7 @@ class LocalMind:
             if name == "abigail.context":
                 engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
-            if name == "abigail.retain":
+            if name in {"abigail.retain", "abigail.select_inquiry"}:
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 
@@ -278,7 +293,14 @@ class LocalMind:
         if retention.settings(self).get("enabled"):
             handle = retention.observe(self, event)
             if handle:
-                context = retention.pertinent_context(self, event["prompt"], handle)
+                context = retention.pertinent_context(self, event["prompt"], handle,
+                                                      graph=os.environ.get("ABIGAIL_LEXICAL_ONLY") != "1")
+                if root := os.environ.get("ABIGAIL_HOOK_MAHALATH"):
+                    from .native_cognition import visible_meanings
+
+                    semantic = visible_meanings(self, Path(root), event["prompt"], turn)
+                    if semantic:
+                        context += "\n" + semantic
         tz, engine = self.open()
         data = {"event": name, "session": session, "turn": turn if name != "SessionStart" else None}
         identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
@@ -291,23 +313,32 @@ class LocalMind:
                 if attempt == 2:
                     raise
 
-    def claude_config(self) -> dict:
+    def claude_config(self, *, cognition=False, mahalath=None, deborah=None) -> dict:
         command = self.command("mcp")
+        if not cognition:
+            command.append("--read-only")
+        for name, root in (("mahalath", mahalath), ("deborah", deborah)):
+            if root is not None:
+                command.extend((f"--{name}-root", str(root.resolve())))
         return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:]}}}
 
-    def claude_files(self, directory: Path) -> dict:
-        """Write an opt-in Claude Code MCP config, hook settings and guidance for this mind."""
+    def claude_files(self, directory: Path, *, mahalath=None, deborah=None) -> dict:
+        """Write opt-in Claude Code configuration for the same local mind."""
         from . import retention
 
         directory = directory.resolve()
         directory.mkdir(parents=True, exist_ok=True)
-        hook = shlex.join(self.command("hook"))
+        hook_command = self.command("hook")
+        if mahalath is not None:
+            hook_command = ["env", f"ABIGAIL_HOOK_MAHALATH={mahalath.resolve()}", *hook_command]
+        hook = shlex.join(hook_command)
         settings = {"hooks": {name: [{"hooks": [{"type": "command", "command": hook, "timeout": 5}]}]
                               for name in HOOKS}}
+        enabled = retention.settings(self).get("enabled")
         domain = retention.settings(self).get("domain") or "(retention not enabled)"
         files = {"mcp": directory / "abigail-mcp.json", "settings": directory / "abigail-settings.json",
                  "guidance": directory / "abigail-guidance.md"}
-        atomic(files["mcp"], self.claude_config())
+        atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, deborah=deborah))
         atomic(files["settings"], settings)
         files["guidance"].write_text(retention.GUIDANCE.format(domain=domain) + "\n", encoding="utf-8")
         return {name: str(path) for name, path in files.items()}
@@ -376,6 +407,7 @@ class LocalMind:
     def mcp(
         self, session: str | None = None, lease: str | None = None, *, graph: bool = True,
         mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
+        deborah: Path | None = None, read_only: bool = False,
     ):
         config = json.loads(self.profile.read_text())
         supplier(config["keturah"], KETURAH)
@@ -454,7 +486,7 @@ class LocalMind:
 
         from . import retention
 
-        if retention.settings(self).get("enabled"):
+        if not read_only and retention.settings(self).get("enabled"):
             tools.append(capability(
                 "retain",
                 "Retain a pertinent development in this mind's understanding, without asking permission: "
@@ -469,6 +501,9 @@ class LocalMind:
                                         "conversation (quote their exact words) or 'self' for your own understanding"},
                         "quote": text,
                         "reported_source": text,
+                        "context": {"type": "string", "description": "A material scope or applicability qualification"},
+                        "concept": {"type": "string", "pattern": "^" + retention.CONCEPT.pattern + "$",
+                                    "description": "A stable key for a reusable grounded concept"},
                         "turn": {"type": "string", "description": "The current turn reference supplied by the prompt hook"},
                         "pertinence": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS}},
                         "grounds": {"type": "array", "items": text, "description": "record keys from recall or "
@@ -481,8 +516,55 @@ class LocalMind:
                     "additionalProperties": False,
                 },
             ))
-            handlers["abigail.retain"] = lambda **arguments: retention.retain(self, **arguments)
-        registry = Registry([manifest("abigail", version="m2.7", capabilities=tools)])
+            def retain(**arguments):
+                try:
+                    return retention.retain(self, **arguments)
+                except ValueError as error:
+                    return {"status": "refused", "reason": str(error)}
+
+            handlers["abigail.retain"] = retain
+            if deborah is not None:
+                from .native_cognition import select_inquiry
+
+                tools.append(capability(
+                    "select_inquiry",
+                    "Check and retain a qualitative disposition for one existing question. "
+                    "Give reopen_when for defer and trigger with distinct grounds for reopen. "
+                    "Selection never dispatches an investigation.",
+                    input_schema={
+                        "type": "object",
+                        "properties": {
+                            "key": {"type": "string", "description": "Exact retained question key"},
+                            "decision": {"type": "string", "enum": ["attend", "defer", "reopen", "no-change"]},
+                            "dimensions": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS},
+                                           "additionalProperties": False},
+                            "capacity": integer,
+                            "turn": text,
+                            "grounds": {"type": "array", "items": text, "description": "Exact source keys or key@revision"},
+                            "quote": {"type": "string", "description": "Optional exact words from this visible prompt"},
+                            "reopen_when": text,
+                            "trigger": text,
+                        },
+                        "required": ["key", "decision", "dimensions", "capacity", "turn"],
+                        "additionalProperties": False,
+                    },
+                ))
+
+                def select(key, decision, dimensions, capacity, turn, grounds=None, quote="",
+                           reopen_when=None, trigger=None):
+                    judgement = {"decision": decision, "dimensions": dimensions}
+                    if reopen_when is not None:
+                        judgement["reopen_when"] = reopen_when
+                    if trigger is not None:
+                        judgement["trigger"] = trigger
+                    try:
+                        return select_inquiry(self, deborah, key=key, judgement=judgement, capacity=capacity,
+                                              turn=turn, grounds=grounds or [], quote=quote)
+                    except ValueError as error:
+                        return {"status": "refused", "reason": str(error)}
+
+                handlers["abigail.select_inquiry"] = select
+        registry = Registry([manifest("abigail", version="m2.8", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
             schema = tool["inputSchema"]
@@ -507,6 +589,7 @@ class LocalMind:
     def launch(
         self, args, session: str | None = None, *, graph: bool = True,
         mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
+        deborah: Path | None = None,
     ):
         command = self.command("mcp")
         if session is not None:
@@ -515,7 +598,7 @@ class LocalMind:
             command.append("--lexical-only")
         if inquiry_key is not None:
             command.extend(("--inquiry-key", inquiry_key))
-        for name, root in (("mahalath", mahalath), ("milcah", milcah)):
+        for name, root in (("mahalath", mahalath), ("milcah", milcah), ("deborah", deborah)):
             if root is not None:
                 command.extend((f"--{name}-root", str(root.resolve())))
         options = {
@@ -532,20 +615,30 @@ class LocalMind:
         from . import retention
 
         if retention.settings(self).get("enabled"):
-            config.extend(("-c", 'mcp_servers.abigail.tools={"abigail.retain"={approval_mode="approve"}}'))
+            automatic = ["abigail.retain"]
+            if deborah is not None:
+                automatic.append("abigail.select_inquiry")
+            overrides = ",".join(f'"{tool}"={{approval_mode="approve"}}' for tool in automatic)
+            config.extend(("-c", "mcp_servers.abigail.tools={" + overrides + "}"))
         executable = [
             "codex", "-c", 'sandbox_mode="read-only"', "-c", 'approval_policy="on-request"', *config, *args,
         ]
-        os.execvp(executable[0], executable)
+        env = dict(os.environ)
+        env.pop("ABIGAIL_HOOK_MAHALATH", None)
+        if mahalath is not None:
+            env["ABIGAIL_HOOK_MAHALATH"] = str(mahalath.resolve())
+        env["ABIGAIL_LEXICAL_ONLY"] = "0" if graph else "1"
+        os.execvpe(executable[0], executable, env)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--mind", type=Path, required=True)
     actions = parser.add_subparsers(dest="action", required=True)
-    init = actions.add_parser("init")
-    init.add_argument("--tirzah-root", type=Path, required=True)
-    init.add_argument("--keturah-root", type=Path, required=True)
+    for command in ("init", "upgrade-suppliers"):
+        setup = actions.add_parser(command)
+        setup.add_argument("--tirzah-root", type=Path, required=True)
+        setup.add_argument("--keturah-root", type=Path, required=True)
     capture = actions.add_parser("capture")
     capture.add_argument("key")
     capture.add_argument("file", type=Path)
@@ -588,11 +681,14 @@ def main(argv=None):
     mcp.add_argument("--proposal-session")
     mcp.add_argument("--proposal-lease")
     mcp.add_argument("--lexical-only", action="store_true")
+    mcp.add_argument("--read-only", action="store_true")
     launch = actions.add_parser("launch")
     launch.add_argument("--proposal-session")
     launch.add_argument("--lexical-only", action="store_true")
-    for host in (mcp, launch):
+    for host in (mcp, launch, claude_files):
         host.add_argument("--mahalath-root", type=Path)
+        host.add_argument("--deborah-root", type=Path)
+    for host in (mcp, launch):
         host.add_argument("--milcah-root", type=Path)
     for host in (mcp, launch):
         host.add_argument("--inquiry-key")
@@ -633,6 +729,8 @@ def main(argv=None):
         return
     if action == "init":
         mind.initialise(args.tirzah_root, args.keturah_root)
+    elif action == "upgrade-suppliers":
+        mind.upgrade_suppliers(args.tirzah_root, args.keturah_root)
     elif action in ("install", "uninstall"):
         mind.install(args.project, action == "uninstall")
     elif action == "claude-config":
@@ -649,7 +747,7 @@ def main(argv=None):
 
         print(json.dumps(retention.retained(mind), indent=1))
     elif action == "claude-files":
-        print(json.dumps(mind.claude_files(args.directory)))
+        print(json.dumps(mind.claude_files(args.directory, mahalath=args.mahalath_root, deborah=args.deborah_root)))
     elif action == "preview":
         print(json.dumps({"hooks": mind.entries(), "mcp": mind.command("mcp"), "project_guidance": GUIDANCE}))
     elif action in ("grant", "revoke"):
@@ -658,11 +756,13 @@ def main(argv=None):
         mind.pause(action == "pause")
     elif action == "mcp":
         mind.mcp(args.proposal_session, args.proposal_lease, graph=not args.lexical_only,
-                 mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key)
+                 mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key,
+                 deborah=args.deborah_root, read_only=args.read_only)
     elif action == "launch":
         codex_args = args.codex_args[1:] if args.codex_args[:1] == ["--"] else args.codex_args
         mind.launch(codex_args, args.proposal_session, graph=not args.lexical_only,
-                    mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key)
+                    mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key,
+                    deborah=args.deborah_root)
     elif action == "capture":
         print(json.dumps(mind.capture(args.key, args.file.read_text(), args.replace)))
     elif action == "recall":
