@@ -3264,6 +3264,45 @@
         "path": "evidence/2026-12-10-m26/recall-cases.json",
         "ref": "fe6c8721c5b047b64f932c9a53a351eefcf64887"
       }
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "abigail-product-ownership",
+        "path": "docs/ownership-boundary.md",
+        "ref": "9c286275642b01bf69abcdc900f61dec937498f2"
+      },
+      "content": "# Product boundary: Abigail and Ed\n\nThis note records owner direction. It does not approve an IOMR proposal.\n\n## Ownership\n\nAbigail owns the general-purpose digital mind. That includes perception, cognitive continuity, cognitive identity, pertinence, significance, autonomous cognitive development, future cognitive activity, asynchronous reflection, reconsideration of understanding, allocation of cognitive resources, and orchestration of the mind's supporting capabilities.\n\nEd owns biblical research and translation. Abigail may use Ed as an optional specialist for that research. Abigail does not require Ed for ordinary operation. Ed does not require Abigail for ordinary operation.\n\n## Separate knowledge\n\nAbigail's cognitive memory and evolving understanding are a separate instance from Ed's biblical evidence and biblical semantic lexicon. A change in Abigail's understanding does not replace Ed's biblical records. A change in Ed does not replace Abigail's understanding. Exchange is explicit and keeps provenance.\n\n## Not a prerequisite\n\nCompleting Abigail's mind is not a prerequisite for Ed. Completing Ed is not a prerequisite for Abigail. The optional specialist call is defined and is not implemented. Its absence does not block either product.\n"
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-optional-ed-specialist",
+        "type": "Requirement",
+        "name": "Ed is an optional biblical specialist",
+        "description": "Abigail SHALL own general-purpose cognitive orchestration, including pertinence, future cognitive activity, and reconsideration of understanding. Abigail SHALL NOT require Ed for ordinary operation. Abigail MAY invoke Ed as an optional specialist biblical research tool. A change in Abigail's understanding SHALL NOT replace Ed's biblical semantic records, and a change in Ed SHALL NOT replace Abigail's understanding.",
+        "status": "partial",
+        "metadata": {
+          "basis": "stated",
+          "inference": "The owner separated the products and allowed Abigail to consume Ed only as an optional specialist. The optional call is not implemented. This proposal is agent-authored and is not approval.",
+          "evidence": [
+            "abigail-product-ownership:knowledge/sources/abigail-product-ownership.md#L5-L17"
+          ],
+          "gaps": "The optional invocation is not implemented. Abigail does not yet keep a dedicated Mahalath lexicon separate from a future biblical lexicon. The local mind store is already separate from Ed's corpus.",
+          "acceptance": "Abigail's package declares no Ed dependency. Importing the mind and the quiet worker does not import Ed. No Abigail module writes Ed's biblical corpus. The absence of the optional call does not block Abigail.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-optional-ed-specialist-specifies-model-reflect-on-evidence",
+        "type": "specifies",
+        "from": "requirement-optional-ed-specialist",
+        "to": "model-reflect-on-evidence",
+        "rationale": "Reflection is Abigail's cognitive interaction. Ed is not a participant required for it."
+      }
     }
   ],
   "base_revision": "368fe1d43b961799cad531c0979fbfdb01bcd9eb28ecb40865365ad3c71e8357",

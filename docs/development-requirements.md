@@ -2,7 +2,7 @@
 
 These requirements belong to Abigail. They are not acceptance criteria for Ed's biblical research programme. Ed's completion does not wait for them. Abigail's completion does not wait for Ed's biblical corpus, concordance, or translation production.
 
-The authoritative statements remain in Abigail's unapproved proposal `proposal-028ef4af4248ea7e0ab80439`. This list records where the general-purpose cognitive work sits after it was distinguished from Ed. Nothing here is an approval.
+The authoritative statements remain in Abigail's unapproved proposal `proposal-028ef4af4248ea7e0ab80439`, candidate `15377964ef06feada385370e62c7b583b10356c5c914f847860c0f14440c6b90`. That candidate validated with no findings and was not approved. This list records where the general-purpose cognitive work sits after it was distinguished from Ed. Nothing here is an approval.
 
 ## Already represented in Abigail's model
 
@@ -15,7 +15,7 @@ The authoritative statements remain in Abigail's unapproved proposal `proposal-0
 
 ## Recorded and not a delivery blocker
 
-- Optional use of Ed as a specialist biblical research tool. The contract is `describe_boundary()` in Ed's `ed.corpus.specialist`. Abigail does not import Ed. Implementing the call is optional future integration.
+- Optional use of Ed as a specialist biblical research tool: `requirement-optional-ed-specialist`. The contract is `describe_boundary()` in Ed's `ed.corpus.specialist`. Abigail does not import Ed. Implementing the call is optional future integration.
 - A dedicated cognitive semantic knowledge base in Mahalath, distinct from Ed's biblical lexicon. Abigail's current mind does not write Ed's corpus. Wiring a Mahalath instance for Abigail's own evolving lexicon remains Abigail work.
 - Allocation of cognitive resources across competing enquiries beyond the single bounded quiet-period job.
 
