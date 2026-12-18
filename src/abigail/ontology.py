@@ -2,18 +2,14 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import time
 from pathlib import Path
 
-from . import discovery, maturation, optional, retention
+from . import discovery, maturation, optional, relations, retention
 from .interactive import ADMIN, MEMORY, READER, exclusive_lock
 from .quiet_worker import ClaudeRunner, CodexRunner, RateLimited
-
-
-def _digest(*items):
-    return hashlib.sha256(json.dumps(items, sort_keys=True).encode()).hexdigest()[:32]
+from .relations import digest as _digest
 
 
 def _scope(domain):
@@ -84,6 +80,8 @@ def _set_rule(tz, engine, scope, domain, args):
 
 
 def _identity(scope, decision):
+    if "relation_type" in decision:
+        return relations.identity(scope, decision)
     return "cuv-" + _digest(scope, sorted((decision["subject"], decision["object"])))
 
 
@@ -128,6 +126,9 @@ def _available(tz, engine, item, generation):
     try:
         engine.read_exact(READER, *(tz.Ref(*ref) for ref in item["inputs"]), scopes=(MEMORY,), current=True)
         engine.read_exact(ADMIN, tz.Ref(*item["assertion"]), current=True)
+        engine.read_exact(ADMIN, tz.Ref("entity", item["id"], item["revision"]), current=True)
+        for scheme in item.get("taxonomies", {}).values():
+            engine.read_exact(ADMIN, tz.Ref(*scheme["ref"]), current=True)
     except (tz.Unavailable, tz.Denied):
         return False
     return True
@@ -165,7 +166,19 @@ def _summary(item):
             "grounds",
             "coverage",
         )
-    } | ({"constraint": item["constraint"]} if item.get("constraint") else {})
+    } | {
+        key: item[key]
+        for key in (
+            "constraint",
+            "relation_type",
+            "subject_node",
+            "object_node",
+            "purpose",
+            "authority",
+            "taxonomies",
+        )
+        if item.get(key)
+    }
 
 
 def relevant(mind, keys, domain):
@@ -185,28 +198,69 @@ def relevant(mind, keys, domain):
             continue
         if _available(tz, engine, item, generation):
             views.append(_summary(item))
-        if len(views) == 2:
+        if len(views) == 4:
             break
     return views
 
 
 def _contract(tz, change, scope):
-    if change.adopted_contract(scope):
+    prior = change.adopted_contract(scope)
+    if prior and "assessment" in prior["rules"]:
         return
     text = {"type": "string", "required": True}
     contract = change.contract(
         "schema-" + scope,
         scope,
-        (tz.Rule("inferred", "concept", "concept"),),
+        (tz.Rule("inferred", "concept", "concept"), tz.Rule("assessment", "node", "node")),
+        prior=tz.Ref(*prior["ref"]) if prior else None,
         types={
             "concept": {"attributes": {"label": text, "anchor": text}},
-            "cuv": {"attributes": {"claim": text, "predicate": text, "state": text}},
+            "taxonomy": {
+                "attributes": {name: text for name in ("key", "label", "anchor", "purpose", "applicability")}
+            },
+            "node": {
+                "attributes": {
+                    name: text
+                    for name in (
+                        "kind",
+                        "label",
+                        "anchor",
+                        "key",
+                        "taxonomy",
+                        "taxonomy_id",
+                        "purpose",
+                        "applicability",
+                    )
+                }
+            },
+            "cuv": {
+                "attributes": {
+                    "claim": text,
+                    "predicate": text,
+                    "state": text,
+                    **{
+                        key: {"type": "string", "required": False}
+                        for key in ("relation_type", "standing", "purpose", "applicability")
+                    },
+                }
+            },
         },
     )
     change.adopt_contract(scope, contract)
 
 
-def _publish(tz, engine, change, scope, work, material, decision, grounds, scrutiny, route):
+def _unit(tz, engine, change, scope, identity, item):
+    attributes = {
+        key: item[key]
+        for key in ("claim", "predicate", "state", "relation_type", "standing", "purpose", "applicability")
+        if key in item
+    }
+    return change.entity(
+        identity, scope, "cuv", attributes=attributes, prior=_latest(tz, engine, scope, identity, "entity")
+    )
+
+
+def _publish(tz, engine, change, scope, work, material, decision, grounds, scrutiny, route, nodes):
     identity = _identity(scope, decision)
     prior = _latest(tz, engine, scope, identity)
     withdrawing = decision["action"] == "withdraw"
@@ -216,7 +270,20 @@ def _publish(tz, engine, change, scope, work, material, decision, grounds, scrut
         unit["id"] == identity and unit["state"] != "withdrawn" for unit in material["prior"]
     ):
         raise ValueError("Withdrawal requires an active prior reading in the disclosed evidence.")
-    _contract(tz, change, scope)
+    typed = "relation_type" in decision
+    if typed and prior:
+        earlier = retention._body(engine, ADMIN, prior)
+        if earlier["standing"] == "established" and _available(tz, engine, earlier, material["generation"]):
+            raise ValueError("An active operator decision cannot be replaced by model output.")
+        if earlier["standing"] == "contradicted":
+            current = {(tuple(row["ref"]), row["polarity"]) for row in grounds}
+            for row in earlier["grounds"]:
+                if row["polarity"] == "context":
+                    continue
+                previous = tz.Ref(*row["ref"])
+                if previous == retention._latest(tz, engine, READER, MEMORY, "source", previous.key):
+                    if (tuple(row["ref"]), row["polarity"]) not in current:
+                        raise ValueError("A revision cannot silently drop a still-current side of a dispute.")
     state = (
         "withdrawn"
         if withdrawing
@@ -224,39 +291,57 @@ def _publish(tz, engine, change, scope, work, material, decision, grounds, scrut
         if decision["consonance"] == "contested"
         else "provisional"
     )
+    taxonomies = {}
+    for key, definition in decision.get("taxonomies", {}).items():
+        if key not in nodes:
+            attributes = {name: value for name, value in definition.items() if name != "id"}
+            previous = _latest(tz, engine, scope, key, "entity")
+            if previous and engine.read(ADMIN, previous)["attributes"] == attributes:
+                nodes[key] = previous
+            else:
+                nodes[key] = change.entity(key, scope, "taxonomy", attributes=attributes, prior=previous)
+        taxonomies[key] = {**definition, "ref": nodes[key].data()}
     endpoints = []
     for side in ("subject", "object"):
-        anchor = decision[side]
-        key = "concept-" + _digest(identity, anchor)
+        if typed:
+            node = decision[side + "_node"]
+            key = node["id"]
+            attributes = {name: value for name, value in node.items() if name != "id"}
+        else:
+            anchor = decision[side]
+            key = "concept-" + _digest(identity, anchor)
+            attributes = {"label": decision[side + "_label"], "anchor": anchor}
+        if key in nodes:
+            endpoints.append(nodes[key])
+            continue
         previous = _latest(tz, engine, scope, key, "entity")
-        attributes = {"label": decision[side + "_label"], "anchor": anchor}
-        if previous and (withdrawing or engine.read(ADMIN, previous)["attributes"] == attributes):
+        if previous and (typed or withdrawing or engine.read(ADMIN, previous)["attributes"] == attributes):
             endpoint = previous
         else:
-            endpoint = change.entity(key, scope, "concept", attributes=attributes, prior=previous)
+            endpoint = change.entity(
+                key, scope, "node" if typed else "concept", attributes=attributes, prior=previous
+            )
+        nodes[key] = endpoint
         endpoints.append(endpoint)
     old_link = _latest(tz, engine, scope, identity, "assertion")
     if withdrawing:
         link = change.retire_assertion(old_link)
     else:
         spans = tuple(tz.Span(tz.Ref(*item["ref"]), item["start"], item["end"]) for item in grounds)
-        link = change.assertion(identity, scope, "inferred", *endpoints, (spans,), prior=old_link)
-    unit = change.entity(
-        identity,
-        scope,
-        "cuv",
-        attributes={"claim": decision["claim"], "predicate": decision["predicate"], "state": state},
-        prior=_latest(tz, engine, scope, identity, "entity"),
-    )
+        link = change.assertion(
+            identity, scope, "assessment" if typed else "inferred", *endpoints, (spans,), prior=old_link
+        )
+    unit = _unit(tz, engine, change, scope, identity, {**decision, "state": state})
     item = {
         **decision,
         "id": identity,
         "revision": unit.revision,
         "state": state,
-        "standing": "Abigail inference",
+        "standing": decision.get("standing", "Abigail inference"),
         "work": work.data(),
         "assertion": link.data(),
         "concepts": [ref.data() for ref in endpoints],
+        "taxonomies": taxonomies,
         "grounds": grounds,
         "scrutiny": scrutiny,
         "inputs": [entry["ref"] for entry in material["evidence"].values()],
@@ -270,11 +355,30 @@ def _publish(tz, engine, change, scope, work, material, decision, grounds, scrut
         },
     }
     _put(tz, engine, change, scope, identity, item)
-    for ground in grounds:
-        key = _index(scope, ground["key"])
-        existing = _linked(tz, engine, scope, [ground["key"]])
-        _put(tz, engine, change, scope, key, list(dict.fromkeys([identity, *existing]))[:8])
     return item
+
+
+def _publish_batch(tz, engine, change, scope, work, material, proposals, runner):
+    _contract(tz, change, scope)
+    nodes, indexes, units = {}, {}, []
+    for decision, grounds, scrutiny in proposals:
+        item = _publish(
+            tz, engine, change, scope, work, material, decision, grounds, scrutiny, runner.name, nodes
+        )
+        units.append([item["id"], item["revision"]])
+        for ground in grounds:
+            indexes.setdefault(ground["key"], []).append(item["id"])
+    for anchor, identities in indexes.items():
+        existing = _linked(tz, engine, scope, [anchor])
+        _put(
+            tz,
+            engine,
+            change,
+            scope,
+            _index(scope, anchor),
+            list(dict.fromkeys([*identities, *existing]))[:32],
+        )
+    return units
 
 
 def _material(tz, engine, domain, scope, generation, after, lexicon, cancelled):
@@ -344,7 +448,10 @@ def _material(tz, engine, domain, scope, generation, after, lexicon, cancelled):
 
 
 class Discovery:
-    def __init__(self, mahalath, milcah):
+    def __init__(self, mahalath, milcah, focus=""):
+        if len(focus) > 240:
+            raise ValueError("Supply an enquiry of at most 240 characters.")
+        self.focus = focus.strip()
         self.semantics = optional._load("mahalath.tirzah_intake", mahalath, optional.MAHALATH)
         self.milcah = milcah
         optional._load("milcah.consult", milcah, optional.MILCAH)
@@ -365,7 +472,8 @@ class Discovery:
         try:
             version = engine.revision(ADMIN, scope)
             generation = _generation(tz, engine, scope)
-            checkpoint = _latest(tz, engine, scope, "cursor-" + scope)
+            cursor_key = "cursor-" + _digest(scope, "assessments", self.focus)
+            checkpoint = _latest(tz, engine, scope, cursor_key)
             after = None
             if checkpoint:
                 cursor = retention._body(engine, ADMIN, checkpoint)
@@ -375,11 +483,13 @@ class Discovery:
                         return {"status": "idle"}
             lexicon = self.semantics.TirzahLexicon(engine, READER, optional.MEANINGS)
             material = _material(tz, engine, domain, scope, generation, after, lexicon, cancelled)
+            if self.focus:
+                material["focus"] = self.focus
             evidence = material["evidence"]
             if not evidence and not material["coverage"]["next"] and not after:
                 return {"status": "idle"}
             inputs = tuple(tz.Ref(*row["ref"]) for row in evidence.values())
-            key = "discover-" + _digest(scope, generation, after, [ref.data() for ref in inputs])
+            key = "discover-" + _digest(cursor_key, generation, after, [ref.data() for ref in inputs])
             work = _latest(tz, engine, scope, key, "work")
             if work and engine.read(ADMIN, work)["status"] == "done":
                 key = "discover-" + _digest(key, checkpoint.data())
@@ -393,22 +503,40 @@ class Discovery:
                         work = change.work(
                             key,
                             scope,
-                            {"coverage": material["coverage"], "inputs": [ref.data() for ref in inputs]},
+                            {
+                                "coverage": material["coverage"],
+                                "inputs": [ref.data() for ref in inputs],
+                                "focus": self.focus,
+                            },
                             trigger=inputs[0] if inputs else None,
                         )
                 version += 1
             if cancelled() or engine.revision(ADMIN, scope) != version:
                 raise InterruptedError
             try:
-                if len(inputs) < 2:
-                    decision = {"action": "abstain", "warrant": "Fewer than two records on this page."}
-                    grounds = []
+                proposals = []
+                if not inputs:
+                    decision = {"action": "abstain", "warrant": "No records on this page."}
                 else:
-                    decision = runner.structured(
-                        discovery.INSTRUCTIONS, material, discovery.schema(), cancelled
+                    response = runner.structured(
+                        relations.INSTRUCTIONS, material, relations.schema(), cancelled
                     )
-                    grounds = discovery.validate(decision, evidence)
-                scrutiny = discovery.scrutinise(self.milcah, key, decision, grounds) if grounds else None
+                    if isinstance(response, dict) and "assessments" in response:
+                        prepared = relations.prepare(scope, response, evidence)
+                        for item, grounds in prepared:
+                            scrutiny = relations.scrutinise(self.milcah, key, item, grounds)
+                            proposals.append((item, grounds, scrutiny))
+                        decision = {
+                            "action": "assess" if proposals else "abstain",
+                            "warrant": response["warrant"],
+                        }
+                    else:
+                        decision = response
+                        grounds = discovery.validate(decision, evidence)
+                        if grounds:
+                            proposals.append(
+                                (decision, grounds, discovery.scrutinise(self.milcah, key, decision, grounds))
+                            )
             except InterruptedError:
                 raise
             except (ValueError, OSError) as error:
@@ -432,27 +560,19 @@ class Discovery:
                         "coverage": material["coverage"],
                     }
                     claimed = change.claim(work)
-                    if grounds:
-                        item = _publish(
-                            tz,
-                            engine,
-                            change,
-                            scope,
-                            claimed,
-                            material,
-                            decision,
-                            grounds,
-                            scrutiny,
-                            runner.name,
+                    if proposals:
+                        units = _publish_batch(
+                            tz, engine, change, scope, claimed, material, proposals, runner
                         )
-                        result["unit"] = [item["id"], item["revision"]]
+                        result["units"] = units
+                        result["unit"] = units[0]
                     done = change.complete(claimed, result, expect_current=inputs)
                     _put(
                         tz,
                         engine,
                         change,
                         scope,
-                        "cursor-" + scope,
+                        cursor_key,
                         {"generation": generation, "next": material["coverage"]["next"]},
                     )
             return {"status": "done", "work": done.data(), **result}
@@ -476,7 +596,16 @@ def commands(actions):
     worker.add_argument("--seconds", type=int, default=90)
     worker.add_argument("--jobs", type=int, default=1)
     worker.add_argument("--watch", action="store_true")
-    actions.add_parser("ontology-list").add_argument("--after")
+    worker.add_argument("--focus", default="")
+    listing = actions.add_parser("ontology-list")
+    listing.add_argument("--after")
+    listing.add_argument("--relation-type")
+    listing.add_argument("--entity")
+    listing.add_argument("--taxonomy")
+    establish = actions.add_parser("ontology-establish")
+    establish.add_argument("key")
+    establish.add_argument("--revision", required=True, type=int)
+    establish.add_argument("--reason", required=True)
     actions.add_parser("ontology-history").add_argument("--after")
     inspect = actions.add_parser("ontology-inspect")
     inspect.add_argument("key")
@@ -488,10 +617,50 @@ def commands(actions):
     rule.add_argument("--clear", action="store_true")
 
 
+def _establish(tz, engine, scope, args):
+    version = engine.revision(ADMIN, scope)
+    try:
+        item = _read(tz, engine, scope, args.key)
+    except tz.Unavailable:
+        return {"status": "unavailable"}
+    if (
+        item["revision"] != args.revision
+        or item["standing"] != "inferred"
+        or not _available(tz, engine, item, _generation(tz, engine, scope))
+        or not 1 <= len(args.reason.strip()) <= 380
+    ):
+        return {"status": "refused"}
+    old = tz.Ref("source", args.key, args.revision)
+    approved = {
+        **item,
+        "standing": "established",
+        "state": "established",
+        "previous": old.data(),
+        "authority": {"by": "local operator", "reason": args.reason, "reviewed": old.data()},
+    }
+    with engine.edit(ADMIN, version) as change:
+        change.require_current(old, tz.Ref(*item["assertion"]))
+        approved["revision"] = _unit(tz, engine, change, scope, args.key, approved).revision
+        _put(tz, engine, change, scope, args.key, approved)
+    return {"status": "established", "unit": [args.key, approved["revision"]]}
+
+
+def _matches(item, args):
+    if args.relation_type and item.get("relation_type") != args.relation_type:
+        return False
+    if args.entity and not any(ref[1] == args.entity for ref in item["concepts"]):
+        return False
+    if args.taxonomy and not any(
+        item.get(side, {}).get("taxonomy_id") == args.taxonomy for side in ("subject_node", "object_node")
+    ):
+        return False
+    return True
+
+
 def execute(mind, args):
     if args.action == "ontology-run":
         runner = CodexRunner if args.provider == "codex" else ClaudeRunner
-        worker = Discovery(args.mahalath_root, args.milcah_root)
+        worker = Discovery(args.mahalath_root, args.milcah_root, args.focus)
         return maturation.run(
             mind,
             runner(args.model),
@@ -510,6 +679,8 @@ def execute(mind, args):
         tz, engine = mind.open()
         if args.action == "ontology-rule":
             return _set_rule(tz, engine, scope, domain, args)
+        if args.action == "ontology-establish":
+            return _establish(tz, engine, scope, args)
         if args.action == "ontology-history":
             page = engine.page_latest(ADMIN, scope, "work", limit=16, after=args.after)
             items = []
@@ -522,6 +693,7 @@ def execute(mind, args):
                         "coverage": work["payload"]["coverage"],
                         "action": outcome.get("action"),
                         "unit": outcome.get("unit"),
+                        "units": outcome.get("units", []),
                     }
                 )
             return {"items": items, "next": page["next"]}
@@ -540,8 +712,9 @@ def execute(mind, args):
             "items": [
                 {**_summary(item), "available": _available(tz, engine, item, generation)}
                 for item in items
-                if _disclosable(tz, engine, item)
+                if _matches(item, args) and _disclosable(tz, engine, item)
             ],
             "next": page["next"],
             "constraint": _constraint(tz, engine, scope),
+            "coverage": "Visible assessments on this page only. Missing entries leave the relationship open.",
         }

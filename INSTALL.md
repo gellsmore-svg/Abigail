@@ -13,6 +13,11 @@ Installation starts no worker. The [M3.0 guide](docs/m26-quickstart.md#optional-
 describes the provider disclosure, explicit authority controls and offline replay. Read the
 [collective report](evidence/2026-12-18-m30/COLLECTIVE-INTEGRATION-REPORT.md) for the tested limits.
 
+The [relational extension](evidence/2026-12-18-m30/relations/REPORT.md) uses the same pins.
+Verify `abigail --mind "$mind" ontology-establish --help` without establishing a relationship.
+The first successful assessment in a legacy mind adopts a compatible version of its local
+Tirzah contract. Installation itself performs no migration. Use a disposable mind for the trials.
+
 ## M2.9 development checkout
 
 For this isolated trial use the M2.9 working tree based on `22300211b432f09a9ece8620f4b4e10415b31818`

@@ -48,6 +48,49 @@ checkout. This executes the recorded proposals through fresh minds, suppliers an
 The separate `--live --provider codex --model gpt-6.3-astra` mode uses real provider
 capacity for both discovery and fresh answers. Both modes use temporary synthetic minds.
 
+### Typed relationships and overlapping taxonomies
+
+Each discovery call can return up to three assessments. Read every entry in `units`.
+The original `unit` field names the first result for earlier callers. Supply an optional
+`--focus "Which relationship remains unexamined?"` on `ontology-run` to consider another
+question against the same evidence. The focus goes to the provider and has its own work
+cursor. It supplies no grounds. Choose a new focus only when another enquiry is warranted.
+
+Inspect the relationship's standing before reading the claim. For example, a contradicted
+claim describes the proposition being challenged. Its wording can be affirmative.
+
+| Standing | Interpretation |
+| --- | --- |
+| `possible` | The question has been recorded for examination. |
+| `unsubstantiated` | Examination found insufficient grounds for this relationship. |
+| `inferred` | Abigail found support for this particular reading. |
+| `contradicted` | Explicit contrary evidence challenges the proposition. Check the alternatives and any supporting sources. |
+| `established` | A local operator explicitly confirmed this supported revision for the given purpose and scope. |
+
+Use the returned node and taxonomy identifiers to inspect overlapping memberships.
+Relationship types are open text. Filter names below illustrate values from the live trial.
+
+```bash
+abigail --mind "$mind" ontology-list --entity "$node"
+abigail --mind "$mind" ontology-list --taxonomy "$taxonomy"
+abigail --mind "$mind" ontology-list --relation-type "classification.overlaps"
+abigail --mind "$mind" ontology-inspect "$unit" --revision 1
+```
+
+Filters apply within each page. Follow `next` even when the page contains no matches.
+Missing results establish nothing about absence. A taxonomy supplies its own purpose
+and applicability. A classification can be an endpoint of any supported assessment.
+Neither overlap nor peer status transfers membership. A shared label does not establish
+identity, equivalence or causation.
+
+Only after reviewing the exact current inference, an authorised operator can use
+`abigail --mind "$mind" ontology-establish "$unit" --revision "$revision" --reason "$reason"`.
+This records a new historical revision. It grants no action authority and creates no governing
+constraint. The local CLI assumes a trusted operator. Do not give a model access to this command.
+
+Run `python scripts/evaluate-relations.py --replay` and then repeat with `--follow-up` to verify
+the [recorded cases](../evidence/2026-12-18-m30/relations/REPORT.md) without a provider call.
+
 ## Optional M2.9 quiet work
 
 Use the M2.9 development tree based on `22300211b432f09a9ece8620f4b4e10415b31818`.

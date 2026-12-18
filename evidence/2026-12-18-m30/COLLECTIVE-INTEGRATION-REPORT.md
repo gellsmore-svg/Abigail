@@ -2,6 +2,10 @@
 
 18 December 2026 · Isolated development trial as cello · Python 3.12.3 on WSL
 
+This report describes the original M3.0 trial at `8d4bfcb`. The subsequent
+[relational differentiation report](relations/REPORT.md) covers the replacement of the
+single-relationship limit, typed standing, overlapping taxonomies and updated validation.
+
 ## What changed in a subsequent session
 
 Before discovery, a fresh session knew that Finch drew 2.6 metres. It asked for the available depth.

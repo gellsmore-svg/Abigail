@@ -1,0 +1,99 @@
+{
+  "upgrade": {
+    "base": "8d4bfcb1f72ea75c0b6f4e21fa44e99d014af65a",
+    "old_unit_unchanged": true,
+    "both_current": true,
+    "assertion_contracts": [
+      [
+        "contract",
+        "schema-ontology-8e2275352da924c2e1ffba8cb00c6461",
+        2
+      ],
+      [
+        "contract",
+        "schema-ontology-8e2275352da924c2e1ffba8cb00c6461",
+        1
+      ]
+    ],
+    "units": [
+      "cuv-367e2f4f924adb6d89ad2eeb070fe4f7",
+      "cuv-fb94c37eabd13bbd83b93a14c5c0ec99"
+    ]
+  },
+  "precommit": "03e8057ae60421aca83708771600f0c580de4939",
+  "suppliers": {
+    "tirzah": "7c1a82c5535f7c15f08f74fa9bdca7e24492a74e",
+    "keturah": "5ccecc39c7fe5d367a8d7372d4c6603f321abe13",
+    "mahalath": "4b0a02c586c0512e3057bc537991e5de4e262a10",
+    "milcah": "a53992c33d3cabb5c374d509ac0dded362978833",
+    "deborah": "6a97049cdd7918a64d185d0aa1bd0d2a977366d2"
+  },
+  "abigail": [
+    "..........s............................................................. [ 78%]",
+    "....................                                                     [100%]",
+    "=========================== short test summary info ============================",
+    "SKIPPED [1] tests/test_fixture.py:204: set ABIGAIL_MODEL to run against a local Ollama model",
+    "91 passed, 1 skipped in 32.65s"
+  ],
+  "ed_archive": "b944939f9bcb4baf2e0af45c8f8507efe85f1c9b",
+  "ed_pins": {
+    "tirzah": "336521552b0f3c1a1d84f77cac415227b399f04b",
+    "mahalath": "0b03c97e2f42f5dc4446a4d3ac8cba64e9cd3598",
+    "milcah": "6844085107fedbe5bfa47bbe2cecc0b1f50285d4"
+  },
+  "ed_additional_sources": {
+    "keturah": "87fd0154aabd02a309aeb4ae4f25641e7d1de88c",
+    "deborah": "b18e3d6dd2e0928c55f39ec5596c723d0d116754"
+  },
+  "ed": [
+    "........................................................................ [ 27%]",
+    "........................................................................ [ 54%]",
+    "........................................................................ [ 81%]",
+    "................................................                         [100%]",
+    "=============================== warnings summary ===============================",
+    "../env/lib/python3.12/site-packages/fastapi/testclient.py:1",
+    "  /home/cello/m29-eval/env/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+    "    from starlette.testclient import TestClient as TestClient  # noqa",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "264 passed, 1 warning in 23.09s"
+  ],
+  "offline_replay": {
+    "namesakes": 3,
+    "shared-asset": 3,
+    "follow-up": 1
+  },
+  "sha256": {
+    "src/abigail/__init__.py": "8cfd78b31490b306adc5e94ed143377ec97a1a8bb2df3e3f046c1d85af46110f",
+    "src/abigail/discovery.py": "5db50e4ce10939e3bd6587d1186ef191d468ae23a577852d92ff1f40a6054680",
+    "src/abigail/gateway.py": "a6ee232fd585304f9c4cd0549706de51aa4899463f112d07a64809166415b130",
+    "src/abigail/harness.py": "176650aaa4d5f1800c31d1e77f86faa57870a1e2cec52efb566d72725902f801",
+    "src/abigail/inquiry.py": "e27c95b95d23d869ca190a385029083e47c99ad880fcb99511e612ef28e5efb0",
+    "src/abigail/interactive.py": "1af8c461762eda97ea8a73b885d967cad04a561c6b79bb39567c5383c2b57f22",
+    "src/abigail/manual_reflection.py": "d61b4a0d0cbbab01afd01f83e14eefe8ccd4a81fc6f2b9cea5d2f5a0cf62df3c",
+    "src/abigail/maturation.py": "2f0936620210447c6af9aae7a1159a7f0e61d285842d3897bd297f408ad84677",
+    "src/abigail/mind.py": "172f9f376982ab07713242052dd9bf18e6ca5a5113f644f802b43cc300d5935a",
+    "src/abigail/model_reasoner.py": "91193a6d7760182dcce2065ecd314b2e12e950fbf65c4b44f2d20ab163273087",
+    "src/abigail/native_cognition.py": "a8a4770e09d5c7fff1819953d7efca8336b7bc490f1eb46b2bbcbfc28959c104",
+    "src/abigail/ontology.py": "0dd839a99a0d3ad9f3dcff532dd59e902cbbd5d95c91f35a141aedff083516a1",
+    "src/abigail/optional.py": "b323f1961cf19ca6ff024f652558dd28f62485b81ee385d447f917a7523eb90e",
+    "src/abigail/participant.py": "7dfbe1e8a29c062642539a3bec4bb688e9dcc6c1b44a7077f310dc4d94508cc1",
+    "src/abigail/quiet_worker.py": "24fe5fb746cb88dde31249a1fa60fac6a7e56f66d68ac835201a7a9872af60fc",
+    "src/abigail/reflection.py": "f42d4a315940fc336fd0667ee488eaba67bb8756955d2d11cff12fe4a5423eab",
+    "src/abigail/relations.py": "9e4ed5403b56e17dd316368873897d1322d0c4435b8ccc73f533b424b0dd7a32",
+    "src/abigail/retention.py": "a27ae3d697e2d7c3e1346e5bfc902c8bd9ca1e4f7c58aea95807ca4616a592b3",
+    "src/abigail/retrieval.py": "31c733707c4d5bb662a5ace844159e13c8249a5d43cf74919de5b98de9bf0dcf",
+    "src/abigail/structural.py": "b38365a12f862e1911ad8166ecc5a1344f80edcf860fcfb3c15d73009d762321",
+    "src/abigail/tirzah_pin.py": "6e6c0ea6404a152a5ab43a6dbff85baf0318315672f803a0790c12aa18ecfd6e",
+    "src/abigail/vocabulary.py": "50d04c28a27f709f3774a0fe551886490984e6a5023f8a7cfabbe9b7555fd33a",
+    "tests/test_relations.py": "4bf330de9557358fe5b418c070ffdde535707fdc261b14b842e3318ad1b83994",
+    "scripts/evaluate-relations.py": "a6d902396388002fedce21a8ac48e3febad3a584cb99a34a5d37a34569decef0",
+    "scripts/evaluate-m30.py": "417d2b5c1a5226f28e45b71bbc34ed5953f48fc115c706aa35ba697023c08398",
+    "evidence/2026-12-18-m30/relations/first-shared-asset.json": "88494ff8251daacb18a44c3b8bae2a3022e154e3cc43cdbb37ca587b5ad2d411",
+    "evidence/2026-12-18-m30/relations/follow-up.json": "b261d0748da94a16989889959f803264d18578544dd8b7999e3b58b0417044b4",
+    "evidence/2026-12-18-m30/relations/namesakes.json": "0c22f76e87e4dbad31c3b3b57817d0f011cd8edaa053e532ef946976772011a7",
+    "evidence/2026-12-18-m30/relations/scenarios.json": "d0049c83a08d5396656322dbd931923c8f85e91556dd601bc645e66b1ddb8116",
+    "evidence/2026-12-18-m30/relations/scl-review.json": "b069ea09532083a1eddcf006c55b148600309fa32bc36203fe11cac786049fdc",
+    "evidence/2026-12-18-m30/relations/shared-asset.json": "f94d3a7c947f96dbb45feea42288f0529852a46ac6abcae134e885cc3e542dfd"
+  }
+}

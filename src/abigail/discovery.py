@@ -92,6 +92,10 @@ def validate(decision, evidence):
         return []
     if any(isinstance(value, str) and not value.strip() for value in decision.values()):
         raise ValueError("A discovery requires named concepts, a warrant, limits and applicability.")
+    return locate(decision, evidence)
+
+
+def locate(decision, evidence, *, differentiated=False):
     endpoints = {decision["subject"], decision["object"]}
     grounds = {}
     contrary = False
@@ -115,18 +119,22 @@ def validate(decision, evidence):
             "reported_source": record["reported_source"],
         }
         contrary |= citation["polarity"] == "undermines"
-    if len(endpoints) != 2 or not endpoints.issubset(grounds):
+    if (not differentiated and len(endpoints) != 2) or not endpoints.issubset(grounds):
         raise ValueError("Both distinct anchors need grounds.")
     for key, record in evidence.items():
         for relation, target in record.get("relationships", []):
             if relation != "contradicts" or target[1] not in evidence or evidence[target[1]]["ref"] != target:
                 continue
             affected = {key, target[1]}
-            if affected.intersection(grounds) and (
-                not affected.issubset(grounds) or decision["consonance"] != "contested"
+            if not affected.intersection(grounds):
+                continue
+            if not affected.issubset(grounds) or (
+                not differentiated and decision["consonance"] != "contested"
             ):
                 raise ValueError("Preserve both sides of a recorded contradiction.")
-    if not any(item["polarity"] == "supports" for item in grounds.values()):
+            if differentiated:
+                grounds[key].setdefault("source_contradicts", []).append(target)
+    if not differentiated and not any(item["polarity"] == "supports" for item in grounds.values()):
         raise ValueError("A proposed claim needs supporting evidence.")
     if any(not option.strip() for option in decision["alternatives"]):
         raise ValueError("Blank alternative.")
@@ -134,7 +142,7 @@ def validate(decision, evidence):
         raise ValueError("Contrary grounds require explicit dissonance.")
     if decision["consonance"] == "contested" and not decision["alternatives"]:
         raise ValueError("Preserve competing readings.")
-    if any(
+    if not differentiated and any(
         decision["claim"].casefold().strip() == item["statement"].casefold().strip()
         for item in evidence.values()
     ):

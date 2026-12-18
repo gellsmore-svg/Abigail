@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from abigail import maturation, ontology, optional, retention
+from abigail import discovery, maturation, ontology, optional, retention
 from abigail.interactive import ADMIN, READER, LocalMind
 
 HERE = Path(__file__).resolve()
@@ -74,6 +74,8 @@ def evaluate(home, case, args):
             raise RuntimeError(step)
         if "unit" in step:
             emit(stage + "-unit", command(mind, "ontology-inspect", step["unit"][0]))
+            for index, unit in enumerate(step.get("units", [])[1:], 2):
+                emit(f"{stage}-unit-{index}", command(mind, "ontology-inspect", unit[0]))
 
     emit("before-units", command(mind, "ontology-list"))
     answer("before")
@@ -95,6 +97,7 @@ class Replay:
         self.result = trial[stage]
 
     def structured(self, instructions, material, schema, cancelled):
+        schema = discovery.schema()
         if self.expected:
             assert self.expected["inputs"] == [row["ref"] for row in material["evidence"].values()]
             return {key: self.expected[key] for key in schema["properties"]}
