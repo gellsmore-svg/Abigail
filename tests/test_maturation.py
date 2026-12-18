@@ -124,6 +124,34 @@ def test_superseded_trigger_no_change_and_quiet_budget(mind):
             maturation.run(mind, runner, **option)
 
 
+def test_no_change_can_revalidate_a_previous_reading(mind):
+    old = save(mind, "Green means counted.", concept="green")
+    first = once(mind, Runner())
+    new = save(mind, "Green means counted at entry.", supersedes=old[1])
+    assert not maturation.current_readings(mind, [new], DOMAIN)
+    result = once(LocalMind(mind.home), Runner(disposition="no-change"))
+    assert result["result"]["revalidated"] == [first["work"]]
+    (current,) = maturation.current_readings(mind, [new], DOMAIN)
+    assert current["work"] == result["work"]
+    assert current["inputs"] == [new]
+
+
+def test_bounded_continuations_cover_large_reverse_fanout(mind):
+    root = save(mind, "Azure needs clearance.", concept="azure")
+    leaves = {
+        save(mind, f"Vehicle number {number} needs azure.", grounds=[root[1]])[1] for number in range(36)
+    }
+    runner = Runner(disposition="no-change")
+    for _ in range(8):
+        result = once(LocalMind(mind.home), runner)["result"]
+        assert result["partial"] and not result.get("revalidated")
+        assert 1 <= len(result["inputs"]) <= maturation.MAX_INPUTS
+        if not result["coverage"]["next"]:
+            break
+    assert not result["coverage"]["next"]
+    assert {key for page in runner.seen for key in page["evidence"]} == leaves | {root[1]}
+
+
 def test_shift_brings_both_attributed_revisions_to_fresh_hooks(mind, monkeypatch):
     old = save(mind, "Green once meant weighed.", concept="green")
     topic = save(mind, "Oriole follows the signal.", grounds=[old[1]])

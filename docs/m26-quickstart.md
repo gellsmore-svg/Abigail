@@ -2,6 +2,52 @@
 
 Install Abigail in a local virtual environment. The tested environment is Linux on WSL with Python 3.11/3.12, Codex 0.174.0 and the exact [supplier manifest](../design-work/initial-product-iomr/m2-supplier-pins.json). Keep the mind in an operator-controlled directory outside the project. Use existing Codex sign-in.
 
+## Optional M3.0 discovery
+
+Use the M3.0 checkout, an isolated mind, the pinned suppliers and a synthetic retention
+domain. Keep the same Python environment for the CLI and hooks. Set the two root variables
+below to the Mahalath and Milcah repository directories from bootstrap. Retain several
+attributed statements through the host. No concept name or prior relationship is required.
+
+The worker sends up to eight retained statements, attribution and excerpts, applicable
+meaning candidates, prior interpretations and any designated constraint to the chosen
+frontier CLI. Only run it with authority to disclose those inputs and use that provider.
+The following command authorises one bounded Codex discovery call. To select Claude
+explicitly use `--provider claude --model opus`. No automatic fallback occurs.
+
+```bash
+abigail --mind "$mind" ontology-run --provider codex --model gpt-6.3-astra \
+  --mahalath-root "$ABIGAIL_M2_MAHALATH_ROOT" --milcah-root "$ABIGAIL_M2_MILCAH_ROOT" \
+  --watch --idle 30 --seconds 120 --jobs 1
+abigail --mind "$mind" ontology-history
+abigail --mind "$mind" ontology-list
+abigail --mind "$mind" ontology-inspect "$unit" --revision 1
+```
+
+Set `unit` to a returned `cuv-` identifier. Use `--after` with the returned next key for
+another list or history page. Only available units participate in recall. Ask about an
+anchor in a new session or run ordinary quiet work. The two workers share the idle,
+pause, foreground and `quiet-stop` controls described below. A failure leaves the attempt
+pending with a reason. Rerun explicitly after resolving the problem. A different input
+generation starts new work. An obsolete pending attempt stays in history.
+
+Read coverage before relying on any interpretation. A missing meaning grant, truncated
+lexicon or partial page limits the evidence considered. Retention changes in the domain,
+rule changes or visible meaning revisions can suppress previous units until reconsidered.
+An abstention adds no unit. A withdrawn relationship remains inspectable by revision.
+
+Only an operator may explicitly designate a current retained statement for a particular
+purpose. Use `abigail --mind "$mind" ontology-rule --key "$source" --revision "$revision" --purpose "$purpose"`
+after verifying the exact source. Use `ontology-rule --clear` to remove that designation.
+The single local constraint expires on correction and grants no external action permissions.
+Never treat a model proposal as an owner decision.
+
+For offline evaluation export `ABIGAIL_M2_TIRZAH_ROOT`, `ABIGAIL_M2_KETURAH_ROOT` and
+the two supplier roots above. Run `python scripts/evaluate-m30.py --replay` from the
+checkout. This executes the recorded proposals through fresh minds, suppliers and hooks.
+The separate `--live --provider codex --model gpt-6.3-astra` mode uses real provider
+capacity for both discovery and fresh answers. Both modes use temporary synthetic minds.
+
 ## Optional M2.9 quiet work
 
 Use the M2.9 development tree based on `22300211b432f09a9ece8620f4b4e10415b31818`.
@@ -39,6 +85,9 @@ without invoking the model. Work that fails validation or encounters a provider 
 inspectable with `quiet-history --status failed`. Use `quiet-retry KEY` to return a failed item
 to pending after checking the reason. A reported rate limit requires waiting for provider capacity.
 Inspect a work revision with `quiet-inspect KEY REVISION`.
+In M3.0 a fully reconsidered no-change decision can refresh an earlier reading.
+A partial pass never does so. Follow queued continuation jobs across bounded pages.
+Each partial result describes its own limits even after another page completes.
 Use the history page's `next` value with `--after`. These commands all follow `abigail --mind "$mind"`.
 
 Ask about the affected subject in a fresh host session. Candidate readings appear with matching

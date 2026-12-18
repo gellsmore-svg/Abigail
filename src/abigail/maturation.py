@@ -13,6 +13,7 @@ from .interactive import ADMIN, MEMORY, READER, exclusive_lock
 from .quiet_worker import ClaudeRunner, CodexRunner, RateLimited
 
 MAX_INPUTS = 8
+MAX_VISITED = 64
 
 
 def _scope(domain):
@@ -39,19 +40,14 @@ def enqueue(tz, engine, change, source, record, sequence, dependencies):
         change.source(impact, scope, str(sequence), prior=prior)
 
 
-def _records(engine, domain, cancelled):
-    after = None
-    while True:
-        if cancelled():
-            raise InterruptedError
-        page = engine.page_latest(ADMIN, retention.UNDERSTANDING, "source", limit=32, after=after)
-        for row in engine.read_exact(ADMIN, *page["refs"], current=True):
-            record = json.loads(row["text"])
-            if record["domain"] == domain:
-                yield row["ref"][1].removesuffix("-record"), (row["ref"][2], record)
-        after = page["next"]
-        if after is None:
-            return
+def _page(engine, domain, after=None, limit=32):
+    page = engine.page_latest(ADMIN, retention.UNDERSTANDING, "source", limit=limit, after=after)
+    records = {}
+    for row in engine.read_exact(ADMIN, *page["refs"], current=True):
+        record = json.loads(row["text"])
+        if record["domain"] == domain:
+            records[row["ref"][1].removesuffix("-record")] = (row["ref"][2], record)
+    return records, page["next"]
 
 
 def _dependencies(record):
@@ -60,23 +56,56 @@ def _dependencies(record):
     yield from record["relates"]
 
 
-def _material(tz, engine, domain, trigger, cancelled):
-    records = dict(_records(engine, domain, cancelled))
+def _material(tz, engine, domain, trigger, cancelled, cursor=None):
+    from .ontology import still_current
+
+    cursor = cursor or {}
+    after = cursor.get("after")
+    offset = cursor.get("offset", 0)
+    records, following = _page(engine, domain, after)
     reverse = defaultdict(list)
     for key, (_, record) in records.items():
         for _, target in _dependencies(record):
             reverse[target[1]].append(key)
 
     pending = deque([trigger.key])
-    selected = {}
-    while pending and len(selected) < MAX_INPUTS:
+    visited = set()
+    ordered = []
+    missing = False
+    while pending and len(visited) < MAX_VISITED:
+        if cancelled():
+            raise InterruptedError
         key = pending.popleft()
-        if key in selected or key not in records:
+        if key in visited:
             continue
+        visited.add(key)
+        if key not in records:
+            ref = retention._latest(
+                tz, engine, ADMIN, retention.UNDERSTANDING, "source", retention._record_key(key)
+            )
+            if ref is None or (body := retention._body(engine, ADMIN, ref))["domain"] != domain:
+                missing = True
+                continue
+            records[key] = (ref.revision, body)
         revision, record = records[key]
-        selected[key] = tz.Ref("source", key, revision)
+        ordered.append(tz.Ref("source", key, revision))
         pending.extend(reverse[key])
         pending.extend(target[1] for _, target in _dependencies(record))
+    stop = offset + MAX_INPUTS - 1
+    selected = {ref.key: ref for ref in ordered[:1] + ordered[1 + offset : 1 + stop]}
+    continuation = None
+    if len(ordered) > stop + 1:
+        continuation = {"after": after, "offset": stop}
+    elif following:
+        continuation = {"after": following, "offset": 0}
+    coverage = {
+        "records_considered": len(ordered),
+        "after": after,
+        "offset": offset,
+        "unavailable_dependency": missing,
+        "visit_limit": any(key not in visited for key in pending),
+        "next": continuation,
+    }
     if selected.get(trigger.key) != trigger:
         raise tz.Unavailable("Trigger no longer matches its retained record.")
     rows = engine.read_exact(READER, *selected.values(), scopes=(MEMORY,), current=True)
@@ -121,7 +150,9 @@ def _material(tz, engine, domain, trigger, cancelled):
         if work.key in prior:
             continue
         result = engine.read(ADMIN, work)["result"]
-        if all(item[1] in selected for item in result["inputs"]):
+        if all(item[1] in selected for item in result["inputs"]) and still_current(
+            tz, engine, domain, result.get("ontology")
+        ):
             engine.read_exact(READER, *(tz.Ref(*ref) for ref in result["inputs"]), scopes=(MEMORY,))
             prior[work.key] = {
                 "work": work.data(),
@@ -136,7 +167,8 @@ def _material(tz, engine, domain, trigger, cancelled):
         "trigger": trigger.data(),
         "evidence": evidence,
         "conflicts": conflicts,
-        "partial": any(key not in selected for key in pending),
+        "partial": bool(after or offset or continuation or missing or coverage["visit_limit"]),
+        "coverage": coverage,
         "prior_readings": list(prior.values()),
     }
 
@@ -226,6 +258,8 @@ def _meaning_change(tz, engine, scope, domain, work, refs):
 
 
 def current_readings(mind, candidates, domain):
+    from .ontology import still_current
+
     if mind.paused.exists() or retention.settings(mind) != {"enabled": True, "domain": domain}:
         return []
     tz, engine = mind.open()
@@ -247,6 +281,8 @@ def current_readings(mind, candidates, domain):
             engine.read_exact(READER, *refs, scopes=(MEMORY,), current=True)
             if _new_dependencies(tz, engine, scope, refs, result["observed_version"]):
                 continue
+            if not still_current(tz, engine, domain, result.get("ontology")):
+                continue
             change = _meaning_change(tz, engine, scope, domain, row, refs)
         except tz.Unavailable:
             continue
@@ -267,7 +303,7 @@ def _activity(mind):
 
 def _busy(mind, activity, idle):
     now = time.time()
-    if mind.paused.exists() or _activity(mind) != activity or now - activity / 1e9 < idle:
+    if mind.paused.exists() or _activity(mind) != activity or (idle and now - activity / 1e9 < idle):
         return True
     try:
         return any(
@@ -295,14 +331,18 @@ def _step(mind, runner, idle, deadline, activity):
     if not page["refs"]:
         return {"status": "idle"}
     work = page["refs"][0]
-    trigger = tz.Ref(*engine.read(ADMIN, work)["trigger"])
+    job = engine.read(ADMIN, work)
+    trigger = tz.Ref(*job["trigger"])
     try:
         latest = engine.latest(READER, MEMORY, "source", trigger.key)
         if trigger != latest:
             result = {"disposition": "superseded", "successor": latest.data()}
             refs = [latest]
         else:
-            material = _material(tz, engine, domain, trigger, cancelled)
+            material = _material(tz, engine, domain, trigger, cancelled, job["payload"].get("cursor"))
+            from .ontology import relevant
+
+            material["ontology"] = relevant(mind, material["evidence"].keys(), domain)
             if cancelled() or engine.revision(ADMIN, scope) != version:
                 return {"status": "deferred"}
             try:
@@ -332,14 +372,29 @@ def _step(mind, runner, idle, deadline, activity):
                 ],
                 "conflicts": material["conflicts"],
                 "partial": material["partial"],
+                "coverage": material["coverage"],
+                "ontology": [[item["id"], item["revision"]] for item in material["ontology"]],
             }
+            if decision["disposition"] == "no-change" and not material["partial"] and result["reconsiders"]:
+                result["revalidated"] = result["reconsiders"]
         with exclusive_lock(mind.home / "authority.lock"):
             if cancelled():
                 return {"status": "deferred"}
             with engine.edit(ADMIN, version) as change:
                 change.require_current(*refs)
                 done = change.complete(change.claim(work), result, expect_current=tuple(refs))
-                if "decision" in result and result["decision"]["disposition"] != "no-change":
+                if cursor := result.get("coverage", {}).get("next"):
+                    suffix = hashlib.sha256(json.dumps([work.data(), cursor]).encode()).hexdigest()[:12]
+                    root = job["payload"].get("root", work.key)
+                    change.work(
+                        f"{root}-{suffix}",
+                        scope,
+                        {"kind": "reconsideration", "cursor": cursor, "root": root, "previous": done.data()},
+                        trigger=trigger,
+                    )
+                if "decision" in result and (
+                    result["decision"]["disposition"] != "no-change" or result.get("revalidated")
+                ):
                     for key in result["decision"]["citations"]:
                         index = _index(scope, key)
                         prior = retention._latest(tz, engine, ADMIN, scope, "source", index)
@@ -349,7 +404,7 @@ def _step(mind, runner, idle, deadline, activity):
         return {"status": "deferred"}
 
 
-def run(mind, runner, *, jobs=1, seconds=90, idle=30, watch=False):
+def run(mind, runner, *, jobs=1, seconds=90, idle=30, watch=False, step=_step):
     if not 1 <= jobs <= 8 or not 1 <= seconds <= 600 or not 0 <= idle <= 3600:
         raise ValueError("Use 1-8 jobs, 1-600 seconds and 0-3600 quiet seconds.")
     deadline = time.monotonic() + seconds
@@ -375,7 +430,7 @@ def run(mind, runner, *, jobs=1, seconds=90, idle=30, watch=False):
             if watch and _busy(mind, activity, idle):
                 time.sleep(0.2)
                 continue
-            outcome = _step(mind, runner, idle, deadline, activity)
+            outcome = step(mind, runner, idle, deadline, activity)
             if watch and outcome["status"] == "idle":
                 time.sleep(0.5)
                 continue

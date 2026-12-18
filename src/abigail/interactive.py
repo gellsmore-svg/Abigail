@@ -670,9 +670,10 @@ def main(argv=None):
     retain_cfg.add_argument("state", choices=("enable", "disable", "status"))
     retain_cfg.add_argument("--domain")
     actions.add_parser("retained")
-    from . import maturation
+    from . import maturation, ontology
 
     maturation.commands(actions)
+    ontology.commands(actions)
     claude_files = actions.add_parser("claude-files")
     claude_files.add_argument("directory", type=Path)
     for name in ("preview", "doctor", "status", "pending", "pause", "resume", "hook", "claude-config"):
@@ -716,6 +717,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     mind = LocalMind(args.mind)
     action = args.action
+    if action.startswith("ontology-"):
+        print(json.dumps(ontology.execute(mind, args), ensure_ascii=False, indent=2))
+        return
     if action.startswith("quiet-"):
         print(json.dumps(maturation.execute(mind, args), ensure_ascii=False, indent=2))
         return

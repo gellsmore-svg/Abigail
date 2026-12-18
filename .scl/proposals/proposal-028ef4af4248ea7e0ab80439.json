@@ -338,7 +338,7 @@
         "id": "model-establish-understanding",
         "type": "Model",
         "name": "Establish cross-document understanding",
-        "description": "The participant selects authorised documents and enquires about a subject; Abigail returns inspectable meaning, evidence, represented intentions and dissonance.",
+        "description": "The participant selects authorised documents and enquires about a subject; Abigail returns inspectable meaning, evidence, represented intentions and dissonance. In the M3.0 proposal Abigail can originate a provisional conceptual relationship from distinct reports, reconsider it against changed grounds and make alternatives available in later interactions.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -608,7 +608,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "acceptance": "After recording a revision and restarting the fixture, retrieve the current state and a supported earlier recorded time; missing earlier history is explicit, not invented. Demonstrate a portable state representation; no Git dependency.",
+          "acceptance": "After recording a revision and restarting the fixture, retrieve the current state and a supported earlier recorded time; missing earlier history is explicit, not invented. Demonstrate a portable state representation; no Git dependency. M3.0 proposal. Trace inferred concepts and their relationship through correction or withdrawal to exact source spans, opposing evidence, previous revisions and the responsible work.",
           "category": "governance"
         }
       }
@@ -756,7 +756,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "acceptance": "Given a document suggesting an action and a cognitive gap that could be addressed by a restricted resource, represent the intentions and any access limitations without executing the action, bypassing access or granting authority. Cognitive intent creation cannot rewrite the governing product intent. Explicit external action authorisation is outside the first slice.",
+          "acceptance": "Given a document suggesting an action and a cognitive gap that could be addressed by a restricted resource, represent the intentions and any access limitations without executing the action, bypassing access or granting authority. Cognitive intent creation cannot rewrite the governing product intent. Explicit external action authorisation is outside the first slice. M3.0 proposal. Only an explicit operator decision can establish a purpose-limited governing constraint against a current exact revision. Neither a report, an observation, a semantic candidate nor an inferred CUV can confer standing or access by itself.",
           "category": "governance"
         }
       }
@@ -1099,7 +1099,7 @@
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
           ],
           "category": "governance",
-          "acceptance": "Given the fixture with tension between two stated purposes, present the connection and grounds with uncertainty and offer a reflective question if it meets the very high pertinence threshold. A participant can explore, disagree or decline without losing access to understanding. Judge the relevance and evidential grounding of the interaction, not agreement or engagement. Given two participants with different known prerequisites, correct a mistaken role-based expectation through authorised dialogue and adapt the communication sequence. Demonstrate restraint for material already understood or premature, preserve consequential uncertainty, and give each participant the opportunity to reason independently, disagree or decline."
+          "acceptance": "Given the fixture with tension between two stated purposes, present the connection and grounds with uncertainty and offer a reflective question if it meets the very high pertinence threshold. A participant can explore, disagree or decline without losing access to understanding. Judge the relevance and evidential grounding of the interaction, not agreement or engagement. Given two participants with different known prerequisites, correct a mistaken role-based expectation through authorised dialogue and adapt the communication sequence. Demonstrate restraint for material already understood or premature, preserve consequential uncertainty, and give each participant the opportunity to reason independently, disagree or decline. M3.0 proposal. Require a new inspectable contribution beyond retrieval before crediting discovery. Compare fresh sessions before and after reflection with irrelevant, contradictory and ambiguous material."
         }
       }
     },
@@ -1673,7 +1673,7 @@
       "question": {
         "ID": "OQ-009",
         "Question": "Which conceptual contributions warrant an independently identifiable CUV, and when does identity persist through a change in meaning?",
-        "Context": "The fixture tests one shared conceptual contribution across views. General retention, derivation and identity continuity still need evidence, including how a CUV relates to underlying assertions and warrants and when a revision warrants a separate identity. Distinguish CUV sameness from sameness of lexical meaning, contextual use or recipient value; test material difference, overlap and revision rather than automatic merging.",
+        "Context": "The fixture tests one shared conceptual contribution across views. General retention, derivation and identity continuity still need evidence, including how a CUV relates to underlying assertions and warrants and when a revision warrants a separate identity. Distinguish CUV sameness from sameness of lexical meaning, contextual use or recipient value; test material difference, overlap and revision rather than automatic merging. M3.0 experiments with a scoped pair of anchors for one revisable relationship. When should distinct predicates, split senses or changed anchors require separate identities or explicit succession?",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -2205,7 +2205,7 @@
             "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
             "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#CUV system of record and configurable relational engine"
           ],
-          "acceptance": "Represent multiple meanings contributing to one CUV and one meaning contributing to multiple CUVs, an uncertain overlap and no adequate meaning. Inspect correspondence grounds, uncertainty and context; no automatic merge from similarity. Compare clustered conceptual contributions and cross-model contextual correspondence without inferring identity or authority from a shared term; test historical references and scope.",
+          "acceptance": "Represent multiple meanings contributing to one CUV and one meaning contributing to multiple CUVs, an uncertain overlap and no adequate meaning. Inspect correspondence grounds, uncertainty and context; no automatic merge from similarity. Compare clustered conceptual contributions and cross-model contextual correspondence without inferring identity or authority from a shared term; test historical references and scope. M3.0 proposal. Compare a novel relationship across differing expressions with a shared-word control. Require identifiable concepts, applicability, typed evidence and an independently inspectable warrant. Keep ambiguous correspondences open.",
           "category": "governance"
         }
       }
@@ -2461,7 +2461,7 @@
             "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
           ],
           "category": "governance",
-          "acceptance": "For each genuine semantic revision record a reconsideration trigger with exact revision and authorised context. Exercise a maturation, a shift, an unaffected CUV, no-change result, interruption and resume, and repeated processing without new semantic evolution. Verify affected interpretations can be reconsidered, foreground work is not blocked by unrelated jobs, and prior views and unresolved results remain inspectable. Coalescing shall not lose triggering events; no automatic adoption or endless feedback loop. M2.9 proposal. Exercise an exact correction that affects an inference via grounds alone. Inspect historical and current readings, explicit counterevidence and unrelated controls. A subsequent participant must be able to see what changed and what still requires evidence."
+          "acceptance": "For each genuine semantic revision record a reconsideration trigger with exact revision and authorised context. Exercise a maturation, a shift, an unaffected CUV, no-change result, interruption and resume, and repeated processing without new semantic evolution. Verify affected interpretations can be reconsidered, foreground work is not blocked by unrelated jobs, and prior views and unresolved results remain inspectable. Coalescing shall not lose triggering events; no automatic adoption or endless feedback loop. M2.9 proposal. Exercise an exact correction that affects an inference via grounds alone. Inspect historical and current readings, explicit counterevidence and unrelated controls. A subsequent participant must be able to see what changed and what still requires evidence. M3.0 proposal. Exercise a revised meaning without altering the reports and a corrected report without a lexical edit. Suppress obsolete current readings, retain the prior interpretation, and compare answers after restart."
         }
       }
     },
@@ -2857,7 +2857,7 @@
           "evidence": [
             "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
           ],
-          "acceptance": "Seed multiple exact evolution events and term enquiries, interrupt execution before/after publication, retry duplicate, revoke access and change state before result; observe retained or safely deferred work, no-change outcome and no duplicate adoption. No claim of exactly-once external execution. M2.9 proposal. Compare fresh interactions with and without completed quiet work. Suppress stale readings after an input revision or permission loss. Show exact citations, alternatives, no-change, failed attempts and safe retry. A failed or interrupted call cannot publish a candidate.",
+          "acceptance": "Seed multiple exact evolution events and term enquiries, interrupt execution before/after publication, retry duplicate, revoke access and change state before result; observe retained or safely deferred work, no-change outcome and no duplicate adoption. No claim of exactly-once external execution. M2.9 proposal. Compare fresh interactions with and without completed quiet work. Suppress stale readings after an input revision or permission loss. Show exact citations, alternatives, no-change, failed attempts and safe retry. A failed or interrupted call cannot publish a candidate. M3.0 proposal. Revalidate unchanged readings against fresh grounds, identify partial coverage and resume bounded traversal. Check interruption, isolated restart and provider-independent replay of precommitted scenarios.",
           "category": "governance"
         }
       }
@@ -3468,7 +3468,7 @@
       "op": "add_question",
       "question": {
         "Question": "Would contextual relational consonance add value beyond typed grounds and explicit disagreement?",
-        "Context": "Exploratory owner suggestion. Distinguish missing assessment, unknown, neutral and mixed evidence. Direction, scale and interpretation remain open. No score or admission rule is adopted.",
+        "Context": "Exploratory owner suggestion. Distinguish missing assessment, unknown, neutral and mixed evidence. Direction, scale and interpretation remain open. No score or admission rule is adopted. M3.0 compares conditional support with opposing soundings. Qualitative contestation requires explicit alternatives. Its additional value beyond the grounds themselves remains open.",
         "Raised by": "Owner discussion, M2.9 modelling review",
         "Date raised": "2026-12-11",
         "Status": "open",

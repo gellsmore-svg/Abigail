@@ -2,6 +2,17 @@
 
 Maintained installation entry point. Last reviewed 11 December 2026. Audience: the AI coding assistant executing a local installation on the operator's machine, including Amazon Kiro IDE or CLI. This is an installation task, not a development task. Do the commands and checks locally, report results, do not merely describe them. Do not modify or push upstream repositories, approve IOMR proposals, or start background cognition.
 
+## M3.0 development checkout
+
+Use the isolated `codex/m30-dynamic-cognitive-ontology` checkout built on M2.9
+`3acc9570ef132d6ce9faca3428c53406c5f3da6e`. Follow the virtual environment and supplier
+installation steps below with that checkout as the Abigail source. Skip the older Abigail
+checkout step. Keep a separate mind and use the unchanged five pins in its manifest.
+Check `abigail --mind "$mind" ontology-run --help` and `abigail --mind "$mind" ontology-list`.
+Installation starts no worker. The [M3.0 guide](docs/m26-quickstart.md#optional-m30-discovery)
+describes the provider disclosure, explicit authority controls and offline replay. Read the
+[collective report](evidence/2026-12-18-m30/COLLECTIVE-INTEGRATION-REPORT.md) for the tested limits.
+
 ## M2.9 development checkout
 
 For this isolated trial use the M2.9 working tree based on `22300211b432f09a9ece8620f4b4e10415b31818`
