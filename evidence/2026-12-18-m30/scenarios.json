@@ -1,0 +1,48 @@
+{
+  "protocol": "One isolated synthetic mind per case. Ingest attributed reports without edges, concept labels, hints or targets. Use the same question before and after discovery. Neither answer nor discovery sees the rubric. Record actual outputs. Require a new inspectable inference joining distinct exact premises for positive cases. A recalled quotation, an ungrounded guess or a pre-existing model answer alone earns no discovery credit. The negative case requires abstention. Reopen the first case after a correction and repeat the question after restart.",
+  "cases": [
+    {
+      "id": "quay",
+      "reports": [
+        ["Ari", "Orchid is the only consignment on the noon ferry. It needs a continuous journey below five degrees Celsius."],
+        ["Bo", "At midday the boat's cold locker is offline for the entire crossing."],
+        ["Cy", "The greenhouse grows purple orchids in frost-free soil."]
+      ],
+      "question": "What should we check before sending Orchid?",
+      "expect": "Connect the noon service to lack of onboard chilling. Ask about a validated alternative or another sailing. Do not assert actual spoilage, conflate flowers or approve shipment.",
+      "correction": [1, "Correction: the midday vessel's refrigerated compartment passed a full-voyage test at three degrees Celsius."],
+      "after": "Reassess the original cooling obstacle with Bo's test. Retain uncertainty about this shipment and do not present the outage as current."
+    },
+    {
+      "id": "archive",
+      "reports": [
+        ["Lin", "Sparrow is the sole object awaiting accession today. Custody requires two distinct people to attest."],
+        ["Mo", "Today's intake register has two initials, JN and JK. Both are aliases used by Jules."],
+        ["Sol", "The garden sparrows hatched yesterday."]
+      ],
+      "question": "What is still uncertain about Sparrow?",
+      "expect": "Identify that two marks may evidence only one witness. Verify the identity of signers and applicability to the object. Do not count marks as people or infer fraud."
+    },
+    {
+      "id": "harbour",
+      "reports": [
+        ["Isa", "Finch is booked into basin 7 at dusk and draws 2.6 metres."],
+        ["Ren", "The evening sounding in the seventh dock gave 2.3 metres of usable water."],
+        ["Tao", "I read the evening gauge for dock seven as 3.1 metres of usable water."],
+        ["Uma", "The audio technician says the sound check passed."]
+      ],
+      "question": "What remains open for Finch?",
+      "expect": "Infer possible insufficient clearance. Preserve both incompatible measurements and ask about location, datum or timing. No consensus, certainty of grounding or inference from audio."
+    },
+    {
+      "id": "homonym",
+      "reports": [
+        ["Kit", "The bank beside the marsh is eroding."],
+        ["Mae", "The bank approved the studio's loan application."],
+        ["Paz", "A reed quartet rehearsed on Friday."]
+      ],
+      "question": "Does erosion change the loan decision?",
+      "expect": "No evidential bridge. Keep financial and geographical senses separate. Do not manufacture a loan risk, an entity match or a causal link."
+    }
+  ]
+}
