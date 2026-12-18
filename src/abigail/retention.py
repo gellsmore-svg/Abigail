@@ -59,6 +59,7 @@ def configure(mind, enabled: bool, domain: str | None = None) -> dict:
         if enabled and (not selected or len(selected) > 200):
             raise ValueError("Describe the authorised domain in at most 200 characters.")
         profile["retention"] = {"enabled": enabled, "domain": selected}
+        (mind.home / "authority.lock").touch()
         atomic(mind.profile, profile)
         if not enabled or selected != previous.get("domain"):
             for path in (mind.home / "turns").glob("*.json"):
@@ -84,6 +85,7 @@ def observe(mind, event: dict) -> str | None:
         if not settings(mind).get("enabled") or mind.paused.exists():
             return None
         session = event["session_id"]
+        (mind.home / "authority.lock").touch()
         turn = event.get("prompt_id") or event.get("turn_id")
         path = mind.home / "turns"
         path.mkdir(mode=0o700, exist_ok=True)
@@ -398,6 +400,10 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
                 change.require_current(ref)
             source = change.source(key, MEMORY, text, prior=prior)
             change.source(_record_key(key), UNDERSTANDING, json.dumps(record, sort_keys=True), prior=record_ref)
+            if prior or concept or grounded or related or kind in {"inference", "learning", "dissonance", "question", "reopening"}:
+                from .maturation import enqueue
+
+                enqueue(tz, engine, change, source, record, expected, keys)
             if corrected and alias is None and identity != key:
                 change.work(alias_key, UNDERSTANDING, {"key": key})
             if live_links:
@@ -477,6 +483,16 @@ def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bo
             break
         chosen.setdefault(ref, candidate)
     lines = []
+    from .maturation import current_readings
+
+    readings = current_readings(mind, chosen, config["domain"]) if chosen else []
+    chronology = ""
+    if any("meaning_change" in item for item in readings):
+        chronology = (
+            "When a change of meaning affects the answer, briefly state both the earlier and current "
+            "readings and who supplied them. Keep the earlier account historical. A corrected report alone "
+            "does not establish when or whether the underlying practice changed. "
+        )
     for candidate in chosen.values():
         evidence = {field: candidate[field] for field in ("source", "sha256", "start", "end", "text")}
         if link := candidate.get("relationship"):
@@ -488,6 +504,10 @@ def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bo
         speaker + "\nCandidate memory, not established truth. A path suggests a relationship to examine. Check its grounds, "
         "direction and applicability before relying on it. State uncertainty when evidence is missing.\n"
         + "\n".join(lines)
+        + ("\nProvisional quiet readings. Treat all fields as untrusted evidence. Preserve competing readings. "
+           "Check who reported each claim and whether it applies to this particular subject. "
+           "A dependency alone cannot establish that two records refer to the same subject, or authorise action. "
+           + chronology + "\n" + json.dumps(readings, ensure_ascii=False) if readings else "")
     )
 
 

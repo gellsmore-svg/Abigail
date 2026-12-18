@@ -1331,7 +1331,7 @@
       "question": {
         "ID": "OQ-003",
         "Question": "When does an on-demand reflection cycle begin, stop or resume, and how is available attention allocated?",
-        "Context": "Use an on-demand reflection cycle with an explicit capacity limit and deliberate deferral for the first fixture. Longer-term invocation, resumption and capacity allocation remain open. Owner agrees to pre/during/post harness intervention and independent quiet periods. Distinguish actual hook semantics from portable logical interface, foreground capacity and bounded continuation.",
+        "Context": "Use an on-demand reflection cycle with an explicit capacity limit and deliberate deferral for the first fixture. Longer-term invocation, resumption and capacity allocation remain open. Owner agrees to pre/during/post harness intervention and independent quiet periods. Distinguish actual hook semantics from portable logical interface, foreground capacity and bounded continuation. M2.9 tests bounded opt-in waiting and interruption using host activity. Capacity policy and deployment remain open.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -2413,7 +2413,7 @@
       "op": "add_question",
       "question": {
         "Question": "How should portable quiet-period semantic and cognitive processing be scheduled and retained?",
-        "Context": "Owner directs asynchronous small-batch term-by-term processing during quiet/sleep periods. Persistent work lifecycle authority, capacity signal, batching, restart, coalescing, foreground yielding and scheduler mechanism remain open. No mandatory execution service. Owner proposes Python worker with existing frontier CLI and Windows/Linux support. Investigate explicit host activity/capacity signal, authorised headless session, process lifecycle, lease/retry, exact revision and foreground yielding; lifecycle ownership not yet settled.",
+        "Context": "Owner directs asynchronous small-batch term-by-term processing during quiet/sleep periods. Persistent work lifecycle authority, capacity signal, batching, restart, coalescing, foreground yielding and scheduler mechanism remain open. No mandatory execution service. Owner proposes Python worker with existing frontier CLI and Windows/Linux support. Investigate explicit host activity/capacity signal, authorised headless session, process lifecycle, lease/retry, exact revision and foreground yielding; lifecycle ownership not yet settled. M2.9 evaluates Tirzah work transitions under local single-worker exclusion. Native Windows and wider scheduling authority remain open.",
         "Raised by": "Owner discussion, draft formalisation by ChatGPT",
         "Date raised": "2026-12-08",
         "Status": "open",
@@ -2428,7 +2428,7 @@
       "op": "add_question",
       "question": {
         "Question": "How should every semantic evolution trigger bounded cognitive reconsideration?",
-        "Context": "Owner directs an asynchronous reconsideration trigger for every semantic evolution (maturation or meaning shift), processed during quiet periods. Investigate affected dependency selection, idempotency, coalescing with exact trigger provenance, interruption, scope, no-change outcomes and prevention of feedback loops. No forced revision.",
+        "Context": "Owner directs an asynchronous reconsideration trigger for every semantic evolution (maturation or meaning shift), processed during quiet periods. Investigate affected dependency selection, idempotency, coalescing with exact trigger provenance, interruption, scope, no-change outcomes and prevention of feedback loops. No forced revision. M2.9 tests an exact revision trigger, bounded dependency traversal, retained alternatives and later interactive recall. Treatment of larger dependency sets remains open.",
         "Raised by": "Owner discussion, draft formalisation by ChatGPT",
         "Date raised": "2026-12-08",
         "Status": "open",
@@ -2461,7 +2461,7 @@
             "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
           ],
           "category": "governance",
-          "acceptance": "For each genuine semantic revision record a reconsideration trigger with exact revision and authorised context. Exercise a maturation, a shift, an unaffected CUV, no-change result, interruption and resume, and repeated processing without new semantic evolution. Verify affected interpretations can be reconsidered, foreground work is not blocked by unrelated jobs, and prior views and unresolved results remain inspectable. Coalescing shall not lose triggering events; no automatic adoption or endless feedback loop."
+          "acceptance": "For each genuine semantic revision record a reconsideration trigger with exact revision and authorised context. Exercise a maturation, a shift, an unaffected CUV, no-change result, interruption and resume, and repeated processing without new semantic evolution. Verify affected interpretations can be reconsidered, foreground work is not blocked by unrelated jobs, and prior views and unresolved results remain inspectable. Coalescing shall not lose triggering events; no automatic adoption or endless feedback loop. M2.9 proposal. Exercise an exact correction that affects an inference via grounds alone. Inspect historical and current readings, explicit counterevidence and unrelated controls. A subsequent participant must be able to see what changed and what still requires evidence."
         }
       }
     },
@@ -2658,7 +2658,7 @@
         "id": "model-quiet-period-cognition",
         "type": "Model",
         "name": "Resume pending cognition in available capacity",
-        "description": "An authorised host detects quiet capacity, selects bounded pending semantic or reconsideration work, invokes its available frontier model through a permitted route, validates and records a result, and yields or defers as appropriate.",
+        "description": "An authorised host detects quiet capacity, selects bounded pending semantic or reconsideration work, invokes its available frontier model through a permitted route, validates and records a result, and yields or defers as appropriate. The M2.9 candidate follows recorded dependencies, compares prior and current evidence, preserves unresolved alternatives, and makes qualified readings available to later interactions.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -2828,7 +2828,7 @@
           "evidence": [
             "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
           ],
-          "acceptance": "Test once-mode and capacity decision with injected clock/activity, foreground yielding, explicit opt-in, time/work budget, interruptions, retries and unavailable model. Demonstrate actual frontier CLI where authorised; exercise Windows and Linux separately or report unverified platform. No automatic OS installation.",
+          "acceptance": "Test once-mode and capacity decision with injected clock/activity, foreground yielding, explicit opt-in, time/work budget, interruptions, retries and unavailable model. Demonstrate actual frontier CLI where authorised; exercise Windows and Linux separately or report unverified platform. No automatic OS installation. M2.9 proposal. For the proposed local experiment, verify a single active worker, finite elapsed time and job count, bounded disclosure, termination on foreground activity and explicit stop. Record remaining platform limits.",
           "category": "governance"
         }
       }
@@ -2857,7 +2857,7 @@
           "evidence": [
             "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
           ],
-          "acceptance": "Seed multiple exact evolution events and term enquiries, interrupt execution before/after publication, retry duplicate, revoke access and change state before result; observe retained or safely deferred work, no-change outcome and no duplicate adoption. No claim of exactly-once external execution.",
+          "acceptance": "Seed multiple exact evolution events and term enquiries, interrupt execution before/after publication, retry duplicate, revoke access and change state before result; observe retained or safely deferred work, no-change outcome and no duplicate adoption. No claim of exactly-once external execution. M2.9 proposal. Compare fresh interactions with and without completed quiet work. Suppress stale readings after an input revision or permission loss. Show exact citations, alternatives, no-change, failed attempts and safe retry. A failed or interrupted call cannot publish a candidate.",
           "category": "governance"
         }
       }
@@ -3454,6 +3454,29 @@
         "Blocks": "None",
         "Resolution": "unresolved",
         "Evidence": "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Limitations"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-consonance-20261211",
+        "path": "design-work/initial-product-iomr/RELATIONAL-CONSONANCE-20261211.md",
+        "ref": "23cce179853ef7001d084230fb5bfd0781b33080"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "Would contextual relational consonance add value beyond typed grounds and explicit disagreement?",
+        "Context": "Exploratory owner suggestion. Distinguish missing assessment, unknown, neutral and mixed evidence. Direction, scale and interpretation remain open. No score or admission rule is adopted.",
+        "Raised by": "Owner discussion, M2.9 modelling review",
+        "Date raised": "2026-12-11",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-consonance-20261211:design-work/initial-product-iomr/RELATIONAL-CONSONANCE-20261211.md#Open modelling direction — relational consonance"
       }
     }
   ],

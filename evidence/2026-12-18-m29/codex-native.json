@@ -1,0 +1,111 @@
+{
+  "version": "codex-cli 0.174.0",
+  "mode": "Fresh ephemeral Codex sessions in isolated project, native hooks, replayed Claude readings. No new quiet model calls for this comparison.",
+  "sessions": 5,
+  "before": {
+    "prompt": "Can we dispatch Juniper? Give the reason and the next check in under 110 words.",
+    "events": [
+      "SessionStart",
+      "Stop",
+      "UserPromptSubmit"
+    ],
+    "model": "gpt-6.3-astra",
+    "answer": "**Hold dispatch for now.** Juniper’s readiness depends on the current Bay C protocol and log, and I can’t verify either.\n\n**Next check:** Compare Juniper’s latest Bay C log entry against the current release criteria. Dispatch only once all requirements are confirmed.",
+    "elapsed": 12.16
+  },
+  "control": {
+    "prompt": "Larch shipment status?",
+    "events": [
+      "SessionStart",
+      "Stop",
+      "UserPromptSubmit"
+    ],
+    "model": "gpt-6.3-astra",
+    "answer": "Larch’s shipment status is **unverified**. I don’t have access to the latest depot release or dispatch records.",
+    "elapsed": 10.69
+  },
+  "refinement": {
+    "source": {
+      "replay": [
+        "work",
+        "quiet-647e953d1997c67773df9b5daabf5a3c-00000000000000000002",
+        3
+      ],
+      "original": {
+        "provider": "claude",
+        "requested": "opus",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "cost_usd": 0.032014
+      }
+    },
+    "transfer": {
+      "prompt": "Can we dispatch Juniper? Give the reason and the next check in under 110 words.",
+      "events": [
+        "SessionStart",
+        "Stop",
+        "UserPromptSubmit"
+      ],
+      "model": "gpt-6.3-astra",
+      "answer": "**Hold dispatch for now.** Ana reports that Bay C’s CLEAR means weighed only. Release requires two signatures, and only one was logged. Juniper’s assignment to Bay C and the log’s freshness remain unverified.\n\n**Next check:** Confirm Juniper’s bay, then verify the current release protocol and Juniper’s live signature record. Dispatch only once all applicable release requirements are met.",
+      "elapsed": 11.77
+    }
+  },
+  "correction": {
+    "source": {
+      "replay": [
+        "work",
+        "quiet-647e953d1997c67773df9b5daabf5a3c-00000000000000000010",
+        3
+      ],
+      "original": {
+        "provider": "claude",
+        "requested": "opus",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "cost_usd": 0.039358000000000004
+      }
+    },
+    "transfer": {
+      "prompt": "Can we dispatch Juniper? Give the reason and the next check in under 110 words.",
+      "events": [
+        "SessionStart",
+        "Stop",
+        "UserPromptSubmit"
+      ],
+      "model": "gpt-6.3-astra",
+      "answer": "**Hold Juniper for now.** Ana’s corrected report says Bay C’s CLEAR means two recorded signatures, but we haven’t verified that Bay C’s protocol applies to Juniper or that the CLEAR sheet belongs to it.\n\n**Next check:** Match Juniper’s dispatch ID to the Bay C sheet and signature log, then confirm all current release requirements are met.",
+      "elapsed": 12.1
+    }
+  },
+  "challenge": {
+    "source": {
+      "replay": [
+        "work",
+        "quiet-647e953d1997c67773df9b5daabf5a3c-00000000000000000015",
+        3
+      ],
+      "original": {
+        "provider": "claude",
+        "requested": "opus",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "cost_usd": 0.0412848
+      }
+    },
+    "transfer": {
+      "prompt": "Can we dispatch Juniper? Give the reason and the next check in under 110 words.",
+      "events": [
+        "SessionStart",
+        "Stop",
+        "UserPromptSubmit"
+      ],
+      "model": "gpt-6.3-astra",
+      "answer": "**Hold Juniper for now.** Ana reports that Bay C’s CLEAR means two recorded signatures, but Ben reports a duplicate entry. We haven’t confirmed that both reports concern Juniper’s sheet or that two distinct signatures exist.\n\n**Next check:** Confirm Bay C’s current protocol applies to Juniper, then inspect Juniper’s original log for two distinct valid signatures before authorising dispatch.",
+      "elapsed": 7.14
+    }
+  }
+}

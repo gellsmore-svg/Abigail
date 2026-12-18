@@ -250,6 +250,7 @@ class LocalMind:
 
     def pause(self, paused: bool):
         with exclusive_lock(self.home / "authority.lock"):
+            (self.home / "authority.lock").touch()
             if paused:
                 self.paused.touch(mode=0o600)
                 for path in (self.home / "turns").glob("*.json"):
@@ -669,6 +670,9 @@ def main(argv=None):
     retain_cfg.add_argument("state", choices=("enable", "disable", "status"))
     retain_cfg.add_argument("--domain")
     actions.add_parser("retained")
+    from . import maturation
+
+    maturation.commands(actions)
     claude_files = actions.add_parser("claude-files")
     claude_files.add_argument("directory", type=Path)
     for name in ("preview", "doctor", "status", "pending", "pause", "resume", "hook", "claude-config"):
@@ -712,6 +716,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     mind = LocalMind(args.mind)
     action = args.action
+    if action.startswith("quiet-"):
+        print(json.dumps(maturation.execute(mind, args), ensure_ascii=False, indent=2))
+        return
     if action == "hook":
         try:
             data = sys.stdin.buffer.read(MAX_HOOK_BYTES + 1)

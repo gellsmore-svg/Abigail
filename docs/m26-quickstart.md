@@ -2,6 +2,52 @@
 
 Install Abigail in a local virtual environment. The tested environment is Linux on WSL with Python 3.11/3.12, Codex 0.174.0 and the exact [supplier manifest](../design-work/initial-product-iomr/m2-supplier-pins.json). Keep the mind in an operator-controlled directory outside the project. Use existing Codex sign-in.
 
+## Optional M2.9 quiet work
+
+Use the M2.9 development tree based on `22300211b432f09a9ece8620f4b4e10415b31818`.
+The manifest remains unchanged. [Exact tested files and results](../evidence/2026-12-18-m29/compatibility.json)
+cover Python 3.12.3 on WSL. The worker supports Claude Code 2.1.348 and Codex 0.174.0.
+Use an authorised account with its CLI on PATH. The native host hook and background worker use separate processes.
+Native Windows and Kiro are untested.
+
+After setting up a disposable mind and enabling retention for a synthetic domain, use the normal
+host to retain a grounded inference, concept, linked report, correction or question.
+Inspect work locally with `abigail --mind "$mind" quiet-history --status pending`.
+The queue needs no model call. The next command authorises a **remote** model call with up to eight
+connected retained records, their quotes, applicable history and up to two earlier readings.
+Only run it with material permitted for that provider. The default Claude route requests a USD 1
+CLI budget per job. Codex uses time and job bounds and has no dollar cap. Actual billing
+and quota accounting depend on the provider. There is no automatic provider switch.
+
+```bash
+abigail --mind "$mind" quiet-run --model opus --watch --idle 30 --jobs 1 --seconds 120
+abigail --mind "$mind" quiet-history --status done
+```
+
+To use Codex instead, replace the worker invocation with
+`abigail --mind "$mind" quiet-run --provider codex --model gpt-6.3-astra --watch --idle 30 --jobs 1 --seconds 120`.
+This starts an ephemeral read-only process in a temporary directory with hooks, shell,
+web search, plugins and apps disabled. It uses existing Codex authentication and ignores
+user configuration for the isolated call. Use it only where that route is authorised.
+
+Run in a separate terminal to wait through foreground activity. Without `--watch` the command
+returns immediately if busy or empty. Use `quiet-stop` on the same mind to interrupt a batch,
+or `pause` to block subsequent work and recall until `resume`. A prompt during execution interrupts
+the call. Rerun the bounded command to resume pending work. There is no scheduled service.
+The options allow 1–8 jobs and 1–600 seconds per invocation. A job may record supersession
+without invoking the model. Work that fails validation or encounters a provider error is
+inspectable with `quiet-history --status failed`. Use `quiet-retry KEY` to return a failed item
+to pending after checking the reason. A reported rate limit requires waiting for provider capacity.
+Inspect a work revision with `quiet-inspect KEY REVISION`.
+Use the history page's `next` value with `--after`. These commands all follow `abigail --mind "$mind"`.
+
+Ask about the affected subject in a fresh host session. Candidate readings appear with matching
+memory, including exact references, competing accounts and uncertainty. A changed meaning
+can include the superseded and current statements side by side, with attribution and scope.
+Treat earlier wording as history. Verify the evidence
+before acting. Stale readings stay in history. The worker watches host turn files and recent
+activity within this mind. It cannot detect an unconnected application or a missing host hook.
+
 ## Try a disposable mind
 
 Run from the Abigail checkout.
