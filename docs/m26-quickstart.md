@@ -2,6 +2,56 @@
 
 Install Abigail in a local virtual environment. The tested environment is Linux on WSL with Python 3.11/3.12, Codex 0.174.0 and the exact [supplier manifest](../design-work/initial-product-iomr/m2-supplier-pins.json). Keep the mind in an operator-controlled directory outside the project. Use existing Codex sign-in.
 
+## Optional M3.1 consolidation
+
+Use the M3.1 checkout and the synthetic setup and supplier roots described below.
+The new `--consolidate` option enables conceptual discovery with a separate review.
+Each job may send up to **two** frontier requests. Both receive authorised reports.
+The first can include meaning candidates, earlier readings, constraints and existing concepts.
+The second receives proposed entities, source assignments, any previous descriptions and
+the propositions to check. Use only with permission for that disclosure and provider usage.
+The original M3.0 command remains available without this option.
+
+```bash
+abigail --mind "$mind" ontology-run --consolidate --provider codex --model gpt-6.3-astra \
+  --mahalath-root "$ABIGAIL_M2_MAHALATH_ROOT" --milcah-root "$ABIGAIL_M2_MILCAH_ROOT" \
+  --watch --idle 30 --jobs 1 --seconds 360
+abigail --mind "$mind" ontology-concepts
+abigail --mind "$mind" ontology-search "twin check"
+abigail --mind "$mind" ontology-concept "$idea"
+abigail --mind "$mind" ontology-review "$work"
+```
+
+For Claude use `--provider claude --model opus`. Set `idea` to the returned `idea-` identifier
+and `work` to the `discover-` key. Use `ontology-concept "$idea" --revision 1` for history.
+The concept view lists current incoming and outgoing relationships with exact opposite endpoints.
+Pass its relationships page's next key as `--after` to continue. Search checks labels, aliases
+and IDs. Related words identify candidates only. Review the actual evidence, purpose and dissent.
+In a new session, ask using an alias. Conceptual recall can succeed even if no retained source
+contains that expression.
+
+Only a trusted local operator should revise or split a concept. Inspect the current revision
+and source keys first. A split partitions current grounds. Repeat `--move` to assign additional
+grounds to the second child. Each child needs at least one. The original stays in history.
+
+```bash
+abigail --mind "$mind" ontology-revise "$idea" --revision "$revision" --label "$label" --reason "$reason"
+abigail --mind "$mind" ontology-split "$idea" --revision "$revision" --label "$first" \
+  --second-label "$second" --move "$source" --reason "$reason"
+```
+
+These are separate operations. Refresh the revision before another edit. Reconsider relationships
+in a subsequent authorised job. Old links do not automatically transfer to split children.
+Unrelated additions can enqueue work while earlier grounded readings remain current.
+Check partial coverage. Rerun a bounded job to advance its cursor. The busy, pause and stop
+controls in the M3.0 section still apply.
+
+With the four supplier roots exported, `python scripts/replay-m31.py` replays both providers'
+recorded judgements in disposable minds with no live calls. For a separately authorised live
+trial run `python scripts/evaluate-m31.py --live --phase baseline --provider codex --model gpt-6.3-astra`
+and repeat with `--phase persistent`. The two phases consume up to 20 model calls per provider
+across all cases. Use `--case continuity`, `--case classification` or `--case separation` for a subset.
+
 ## Optional M3.0 discovery
 
 Use the M3.0 checkout, an isolated mind, the pinned suppliers and a synthetic retention

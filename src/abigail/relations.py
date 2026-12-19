@@ -105,11 +105,18 @@ def node_identity(scope, node, taxonomies):
 
 def identity(scope, item):
     context = [_canonical(item[key]) for key in ("relation_type", "purpose", "applicability")]
+    if "variant" in item:
+        context.append(_canonical(item["variant"]))
     return "cuv-" + digest(scope, item["subject_node"]["id"], item["object_node"]["id"], context)
 
 
-def prepare(scope, response, evidence):
-    discovery._check(response, schema())
+def prepare(scope, response, evidence, *, consolidated=False):
+    specification = schema()
+    if consolidated:
+        items = specification["properties"]["assessments"]["items"]
+        items["properties"]["variant"] = {"type": "string", "maxLength": 120}
+        items["required"].append("variant")
+    discovery._check(response, specification)
     if not response["warrant"].strip():
         raise ValueError("Explain the coverage and selection.")
     prepared = []
@@ -124,7 +131,8 @@ def prepare(scope, response, evidence):
             or declaration["anchor"] not in evidence
         ):
             raise ValueError("Taxonomies need distinct scoped keys and disclosed definitions.")
-        taxonomies[key] = {**declaration, "id": "taxonomy-" + digest(scope, declaration["anchor"], key)}
+        basis = "conceptual" if consolidated else declaration["anchor"]
+        taxonomies[key] = {**declaration, "id": "taxonomy-" + digest(scope, basis, key)}
     used = set()
     for assessment in response["assessments"]:
         item = dict(assessment)

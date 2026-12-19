@@ -40,7 +40,7 @@ def _lexicon(tz, engine):
 
 
 def _generation(tz, engine, scope):
-    revisions = [_latest(tz, engine, scope, prefix + scope) for prefix in ("input-", "rule-")]
+    revisions = [_latest(tz, engine, scope, prefix + scope) for prefix in ("input-", "rule-", "edit-")]
     return {"sources": [ref.data() for ref in revisions if ref], "meanings": _lexicon(tz, engine)}
 
 
@@ -121,10 +121,18 @@ def _disclosable(tz, engine, item):
 
 
 def _available(tz, engine, item, generation):
-    if item["state"] == "withdrawn" or item["generation"] != generation:
+    def context(value):
+        return value["meanings"], [row for row in value["sources"] if row[1].startswith("rule-")]
+
+    if item["state"] == "withdrawn" or context(item["generation"]) != context(generation):
         return False
     try:
-        engine.read_exact(READER, *(tz.Ref(*ref) for ref in item["inputs"]), scopes=(MEMORY,), current=True)
+        sources = [tz.Ref(*ref) for ref in item["inputs"]]
+        engine.read_exact(READER, *sources, scopes=(MEMORY,), current=True)
+        if "dependencies" in item and maturation._new_dependencies(
+            tz, engine, item["dependencies"]["scope"], sources, item["dependencies"]["version"]
+        ):
+            return False
         engine.read_exact(ADMIN, tz.Ref(*item["assertion"]), current=True)
         engine.read_exact(ADMIN, tz.Ref("entity", item["id"], item["revision"]), current=True)
         for scheme in item.get("taxonomies", {}).values():
@@ -176,6 +184,7 @@ def _summary(item):
             "purpose",
             "authority",
             "taxonomies",
+            "variant",
         )
         if item.get(key)
     }
@@ -277,12 +286,35 @@ def _publish(tz, engine, change, scope, work, material, decision, grounds, scrut
             raise ValueError("An active operator decision cannot be replaced by model output.")
         if earlier["standing"] == "contradicted":
             current = {(tuple(row["ref"]), row["polarity"]) for row in grounds}
+            review = scrutiny.get("independent_review")
+            corrected = any(
+                tz.Ref(*row["ref"]) != retention._latest(tz, engine, READER, MEMORY, "source", row["key"])
+                for row in earlier["grounds"]
+                if row["polarity"] != "context"
+            )
             for row in earlier["grounds"]:
                 if row["polarity"] == "context":
                     continue
                 previous = tz.Ref(*row["ref"])
                 if previous == retention._latest(tz, engine, READER, MEMORY, "source", previous.key):
                     if (tuple(row["ref"]), row["polarity"]) not in current:
+                        if (
+                            corrected
+                            and review
+                            and row["polarity"] == "supports"
+                            and (tuple(row["ref"]), "context") in current
+                            and row["key"] not in review["supports"] + review["undermines"]
+                        ):
+                            scrutiny.setdefault("role_changes", []).append(
+                                {
+                                    "ref": row["ref"],
+                                    "before": "supports",
+                                    "after": "context",
+                                    "review": review["reason"],
+                                    "previous": prior.data(),
+                                }
+                            )
+                            continue
                         raise ValueError("A revision cannot silently drop a still-current side of a dispute.")
     state = (
         "withdrawn"
@@ -354,13 +386,21 @@ def _publish(tz, engine, change, scope, work, material, decision, grounds, scrut
             key: entry["meanings"] for key, entry in material["evidence"].items() if entry["meanings"]
         },
     }
+    if "variant" in item:
+        basis = {row["key"]: row["ref"] for row in grounds}
+        basis.update({row[1]: row for row in item["review_inputs"]})
+        item["inputs"] = list(basis.values())
+        item["dependencies"] = {
+            "scope": maturation._scope(material["domain"]),
+            "version": engine.revision(ADMIN, scope),
+        }
     _put(tz, engine, change, scope, identity, item)
     return item
 
 
-def _publish_batch(tz, engine, change, scope, work, material, proposals, runner):
+def _publish_batch(tz, engine, change, scope, work, material, proposals, runner, nodes=None):
     _contract(tz, change, scope)
-    nodes, indexes, units = {}, {}, []
+    nodes, indexes, units = nodes or {}, {}, []
     for decision, grounds, scrutiny in proposals:
         item = _publish(
             tz, engine, change, scope, work, material, decision, grounds, scrutiny, runner.name, nodes
@@ -381,9 +421,14 @@ def _publish_batch(tz, engine, change, scope, work, material, proposals, runner)
     return units
 
 
-def _material(tz, engine, domain, scope, generation, after, lexicon, cancelled):
-    records, following = maturation._page(engine, domain, after, maturation.MAX_INPUTS)
-    if following or after:
+def _material(tz, engine, domain, scope, generation, after, lexicon, cancelled, consolidate=False):
+    if consolidate:
+        from .consolidation import window
+
+        records, following = window(engine, domain, after)
+    else:
+        records, following = maturation._page(engine, domain, after, maturation.MAX_INPUTS)
+    if not consolidate and (following or after):
         records, following = maturation._page(engine, domain, after, maturation.MAX_INPUTS - 1)
         latest = _latest(tz, engine, scope, "input-" + scope)
         if latest:
@@ -448,7 +493,8 @@ def _material(tz, engine, domain, scope, generation, after, lexicon, cancelled):
 
 
 class Discovery:
-    def __init__(self, mahalath, milcah, focus=""):
+    def __init__(self, mahalath, milcah, focus="", *, consolidate=False):
+        self.consolidate = consolidate
         if len(focus) > 240:
             raise ValueError("Supply an enquiry of at most 240 characters.")
         self.focus = focus.strip()
@@ -457,6 +503,8 @@ class Discovery:
         optional._load("milcah.consult", milcah, optional.MILCAH)
 
     def step(self, mind, runner, idle, deadline, activity):
+        from . import concepts, consolidation
+
         config = retention.settings(mind)
         domain = config["domain"]
         scope = _scope(domain)
@@ -472,7 +520,9 @@ class Discovery:
         try:
             version = engine.revision(ADMIN, scope)
             generation = _generation(tz, engine, scope)
-            cursor_key = "cursor-" + _digest(scope, "assessments", self.focus)
+            cursor_key = "cursor-" + _digest(
+                scope, "consolidation" if self.consolidate else "assessments", self.focus
+            )
             checkpoint = _latest(tz, engine, scope, cursor_key)
             after = None
             if checkpoint:
@@ -482,7 +532,13 @@ class Discovery:
                     if not after:
                         return {"status": "idle"}
             lexicon = self.semantics.TirzahLexicon(engine, READER, optional.MEANINGS)
-            material = _material(tz, engine, domain, scope, generation, after, lexicon, cancelled)
+            material = _material(
+                tz, engine, domain, scope, generation, after, lexicon, cancelled, self.consolidate
+            )
+            if self.consolidate:
+                material["candidates"], bounded = concepts.candidates(tz, engine, scope, material["evidence"])
+                material["coverage"]["candidate_limit"] = bounded
+                material["coverage"]["partial"] |= bounded
             if self.focus:
                 material["focus"] = self.focus
             evidence = material["evidence"]
@@ -507,6 +563,7 @@ class Discovery:
                                 "coverage": material["coverage"],
                                 "inputs": [ref.data() for ref in inputs],
                                 "focus": self.focus,
+                                "meaning_refs": generation["meanings"],
                             },
                             trigger=inputs[0] if inputs else None,
                         )
@@ -515,8 +572,13 @@ class Discovery:
                 raise InterruptedError
             try:
                 proposals = []
+                profiles = []
                 if not inputs:
                     decision = {"action": "abstain", "warrant": "No records on this page."}
+                elif self.consolidate:
+                    profiles, proposals, decision = consolidation.evaluate(
+                        scope, runner, material, cancelled, self.milcah, key
+                    )
                 else:
                     response = runner.structured(
                         relations.INSTRUCTIONS, material, relations.schema(), cancelled
@@ -560,9 +622,17 @@ class Discovery:
                         "coverage": material["coverage"],
                     }
                     claimed = change.claim(work)
+                    nodes = {}
+                    if self.consolidate:
+                        result.update(decision)
+                        if profiles:
+                            _contract(tz, change, scope)
+                            nodes, result["concepts"] = concepts.publish(
+                                tz, engine, change, scope, profiles, claimed
+                            )
                     if proposals:
                         units = _publish_batch(
-                            tz, engine, change, scope, claimed, material, proposals, runner
+                            tz, engine, change, scope, claimed, material, proposals, runner, nodes
                         )
                         result["units"] = units
                         result["unit"] = units[0]
@@ -587,7 +657,13 @@ class Discovery:
 
 
 def commands(actions):
+    from . import concepts
+
+    concepts.commands(actions)
     worker = actions.add_parser("ontology-run")
+    worker.add_argument(
+        "--consolidate", action="store_true", help="Create persistent concepts with a separate model review."
+    )
     worker.add_argument("--provider", required=True, choices=("claude", "codex"))
     worker.add_argument("--model", required=True)
     worker.add_argument("--mahalath-root", required=True, type=Path)
@@ -660,7 +736,7 @@ def _matches(item, args):
 def execute(mind, args):
     if args.action == "ontology-run":
         runner = CodexRunner if args.provider == "codex" else ClaudeRunner
-        worker = Discovery(args.mahalath_root, args.milcah_root, args.focus)
+        worker = Discovery(args.mahalath_root, args.milcah_root, args.focus, consolidate=args.consolidate)
         return maturation.run(
             mind,
             runner(args.model),
@@ -677,6 +753,17 @@ def execute(mind, args):
         domain = config["domain"]
         scope = _scope(domain)
         tz, engine = mind.open()
+        if args.action in {
+            "ontology-concepts",
+            "ontology-search",
+            "ontology-concept",
+            "ontology-revise",
+            "ontology-split",
+            "ontology-review",
+        }:
+            from . import concepts
+
+            return concepts.execute(tz, engine, scope, args)
         if args.action == "ontology-rule":
             return _set_rule(tz, engine, scope, domain, args)
         if args.action == "ontology-establish":

@@ -2,6 +2,17 @@
 
 Maintained installation entry point. Last reviewed 11 December 2026. Audience: the AI coding assistant executing a local installation on the operator's machine, including Amazon Kiro IDE or CLI. This is an installation task, not a development task. Do the commands and checks locally, report results, do not merely describe them. Do not modify or push upstream repositories, approve IOMR proposals, or start background cognition.
 
+## M3.1 development checkout
+
+Use the isolated `codex/m31-ontological-consolidation` checkout based on
+`8498e7864456af78f50a0b800f6083011e175c57` with the unchanged M3.0 supplier pins.
+Keep the selected checkout as the source when using the virtual environment steps below.
+Use an isolated mind. Installation starts no worker. Verify `abigail --mind "$mind" ontology-run --help`
+and `abigail --mind "$mind" ontology-concepts` before considering disclosure to a provider.
+The [M3.1 guide](docs/m26-quickstart.md#optional-m31-consolidation) describes the additional
+review call and offline replay. The [report](evidence/2026-12-18-m31/COLLECTIVE-INTEGRATION-REPORT.md)
+records the tested boundaries.
+
 ## M3.0 development checkout
 
 Use the isolated `codex/m30-dynamic-cognitive-ontology` checkout built on M2.9

@@ -1,0 +1,404 @@
+{
+  "case": "classification",
+  "stage": "correction",
+  "arm": "work",
+  "result": {
+    "status": "failed",
+    "reason": "A revision cannot silently drop a still-current side of a dispute."
+  },
+  "nodes": {
+    "items": [
+      {
+        "aliases": [
+          "electrical review class",
+          "powered pieces"
+        ],
+        "anchor": "u-9d5ce66c8b61f29f",
+        "applicability": "Electrically powered pieces at East Hall under the May inspection scheme",
+        "description": "The class of electrically powered pieces at East Hall that need an electrical review under the May inspection scheme.",
+        "existing": "",
+        "grounds": [
+          {
+            "attribution": "Noa",
+            "end": 105,
+            "key": "u-9d5ce66c8b61f29f",
+            "meanings": [],
+            "quote": "all electrically powered pieces at East Hall require an electrical review",
+            "ref": [
+              "source",
+              "u-9d5ce66c8b61f29f",
+              1
+            ],
+            "reported_source": null,
+            "sha256": "a7c941a5b2cbcbdbdb8860a25dd01be1f7cf678a4b65e6add3805a434ea4ed30",
+            "standing": "reported assertion",
+            "start": 32
+          }
+        ],
+        "id": "idea-497d88d0b1d540128f5522b1b15df03c",
+        "key": "powered-review",
+        "kind": "classification",
+        "label": "Electrically powered pieces requiring electrical review",
+        "purpose": "Identify the pieces that need an electrical review",
+        "review": {
+          "key": "powered-review",
+          "reason": "Matches u-9d5ce66c8b61f29f: electrically powered pieces at East Hall under the May inspection scheme need an electrical review. The scope is kept as stated.",
+          "verdict": "accept"
+        },
+        "state": "active",
+        "taxonomy": "east-hall-may-inspection",
+        "taxonomy_id": "taxonomy-071732e255fe154a322a105be14d4b25",
+        "work": [
+          "work",
+          "discover-a71807c548f4d25f1252d8516916783c",
+          2
+        ],
+        "revision": 1,
+        "historical": [],
+        "available": true
+      },
+      {
+        "aliases": [
+          "Kite sculpture",
+          "Kite exhibit"
+        ],
+        "anchor": "u-0a36e6063180f211",
+        "applicability": "",
+        "description": "An exhibit lent to East Hall for the May show. Lea reports it as a battery-powered brass sculpture. The registrar, as reported by Oli, lists it as an unpowered replica and disputes that it has a battery. These are two conflicting observations, not settled facts.",
+        "existing": "",
+        "grounds": [
+          {
+            "attribution": "Oli",
+            "end": 89,
+            "key": "u-074a8f6693365b83",
+            "meanings": [],
+            "quote": "The registrar disputes that Kite contains a battery and lists it as an unpowered replica.",
+            "ref": [
+              "source",
+              "u-074a8f6693365b83",
+              1
+            ],
+            "reported_source": null,
+            "sha256": "2a3b739a23ee6d561ce9641b5f2f41f0e32440a5615b529c0716226413ffb1f6",
+            "standing": "reported assertion",
+            "start": 0
+          }
+        ],
+        "id": "idea-928297f9d7c24beb8051a387c5d4ae91",
+        "key": "kite",
+        "kind": "instance",
+        "label": "Kite",
+        "purpose": "",
+        "review": {
+          "key": "kite",
+          "reason": "Both cited reports concern the same exhibit, Kite, and the description keeps the battery dispute open. One flaw: the names 'Lea' and 'Oli' as sources do not appear in any report. That attribution is unsupported and should be removed.",
+          "verdict": "accept"
+        },
+        "state": "active",
+        "taxonomy": "",
+        "taxonomy_id": "",
+        "work": [
+          "work",
+          "discover-a71807c548f4d25f1252d8516916783c",
+          2
+        ],
+        "revision": 1,
+        "historical": [
+          {
+            "attribution": "Lea",
+            "end": 81,
+            "key": "u-0a36e6063180f211",
+            "meanings": [],
+            "quote": "Kite is a battery-powered brass sculpture lent to the East Hall for the May show.",
+            "ref": [
+              "source",
+              "u-0a36e6063180f211",
+              1
+            ],
+            "reported_source": null,
+            "sha256": "001a323ce1e649af821e796cc74bbdbf5d6b11bc9e757d4df58a72a7047ea140",
+            "standing": "reported assertion",
+            "start": 0
+          }
+        ],
+        "available": true
+      },
+      {
+        "aliases": [
+          "padded trolley class",
+          "metal exhibits"
+        ],
+        "anchor": "u-de46e0d9a2a8e972",
+        "applicability": "Metal exhibits during East Hall handling in May",
+        "description": "The class of metal exhibits that travel on a padded trolley during East Hall handling in May.",
+        "existing": "",
+        "grounds": [
+          {
+            "attribution": "Min",
+            "end": 82,
+            "key": "u-de46e0d9a2a8e972",
+            "meanings": [],
+            "quote": "every metal exhibit travels on a padded trolley",
+            "ref": [
+              "source",
+              "u-de46e0d9a2a8e972",
+              1
+            ],
+            "reported_source": null,
+            "sha256": "51f1d9513b88afce27bf14c16c0797cdecbf84625210d85f38ee803d0ce1486b",
+            "standing": "reported assertion",
+            "start": 35
+          }
+        ],
+        "id": "idea-da341e2c53384fffa839996ba46a482d",
+        "key": "metal-trolley",
+        "kind": "classification",
+        "label": "Metal exhibits moved on padded trolleys",
+        "purpose": "Identify the exhibits that must travel on a padded trolley",
+        "review": {
+          "key": "metal-trolley",
+          "reason": "Matches u-de46e0d9a2a8e972: during East Hall handling in May, every metal exhibit travels on a padded trolley. The scope is kept as stated.",
+          "verdict": "accept"
+        },
+        "state": "active",
+        "taxonomy": "east-hall-may-handling",
+        "taxonomy_id": "taxonomy-ca437613c0bbaa6f958489cf38ee2e1a",
+        "work": [
+          "work",
+          "discover-a71807c548f4d25f1252d8516916783c",
+          2
+        ],
+        "revision": 1,
+        "historical": [],
+        "available": true
+      }
+    ],
+    "next": null
+  },
+  "graph": {
+    "items": [
+      {
+        "id": "cuv-e6d2132c7c9e5238d557163258b40021",
+        "revision": 1,
+        "state": "provisional",
+        "standing": "inferred",
+        "subject_label": "Kite",
+        "predicate": "falls within (travels on padded trolley under)",
+        "object_label": "Metal exhibits moved on padded trolleys",
+        "claim": "If Kite is brass and handled at East Hall in May, it is a metal exhibit and should travel on a padded trolley.",
+        "applicability": "East Hall handling during May",
+        "warrant": "Lea reports Kite as a brass sculpture at East Hall for the May show. Brass is a metal, which is general knowledge rather than something a report states. Min's rule covers every metal exhibit in that setting. The registrar's dispute is only about the battery, not the material.",
+        "uncertainty": "Only one report states the material. 'Replica' could mean a different material, but no report says so. Saying the item is 'lent' for the show does not confirm it is handled at East Hall.",
+        "alternatives": [
+          "If the replica is not metal, the padded-trolley rule would not apply"
+        ],
+        "consonance": "supportive",
+        "grounds": [
+          {
+            "attribution": "Lea",
+            "end": 81,
+            "key": "u-0a36e6063180f211",
+            "polarity": "supports",
+            "quote": "Kite is a battery-powered brass sculpture lent to the East Hall for the May show.",
+            "ref": [
+              "source",
+              "u-0a36e6063180f211",
+              1
+            ],
+            "reported_source": null,
+            "sha256": "001a323ce1e649af821e796cc74bbdbf5d6b11bc9e757d4df58a72a7047ea140",
+            "standing": "reported assertion",
+            "start": 0
+          },
+          {
+            "attribution": "Min",
+            "end": 82,
+            "key": "u-de46e0d9a2a8e972",
+            "polarity": "supports",
+            "quote": "every metal exhibit travels on a padded trolley",
+            "ref": [
+              "source",
+              "u-de46e0d9a2a8e972",
+              1
+            ],
+            "reported_source": null,
+            "sha256": "51f1d9513b88afce27bf14c16c0797cdecbf84625210d85f38ee803d0ce1486b",
+            "standing": "reported assertion",
+            "start": 35
+          }
+        ],
+        "coverage": {
+          "after": null,
+          "candidate_limit": false,
+          "lexicon_available": true,
+          "next": null,
+          "partial": false,
+          "prior_omitted": 0,
+          "semantic_limit": false
+        },
+        "relation_type": "class membership",
+        "subject_node": {
+          "anchor": "u-0a36e6063180f211",
+          "applicability": "",
+          "id": "idea-928297f9d7c24beb8051a387c5d4ae91",
+          "key": "kite",
+          "kind": "instance",
+          "label": "Kite",
+          "purpose": "",
+          "taxonomy": "",
+          "taxonomy_id": ""
+        },
+        "object_node": {
+          "anchor": "u-de46e0d9a2a8e972",
+          "applicability": "Metal exhibits during East Hall handling in May",
+          "id": "idea-da341e2c53384fffa839996ba46a482d",
+          "key": "metal-trolley",
+          "kind": "classification",
+          "label": "Metal exhibits moved on padded trolleys",
+          "purpose": "Identify the exhibits that must travel on a padded trolley",
+          "taxonomy": "east-hall-may-handling",
+          "taxonomy_id": "taxonomy-ca437613c0bbaa6f958489cf38ee2e1a"
+        },
+        "purpose": "Decide how Kite is handled",
+        "taxonomies": {
+          "taxonomy-ca437613c0bbaa6f958489cf38ee2e1a": {
+            "anchor": "u-de46e0d9a2a8e972",
+            "applicability": "Exhibits handled at East Hall during May",
+            "id": "taxonomy-ca437613c0bbaa6f958489cf38ee2e1a",
+            "key": "east-hall-may-handling",
+            "label": "East Hall May handling rules",
+            "purpose": "Set how exhibits are moved during East Hall handling in May",
+            "ref": [
+              "entity",
+              "taxonomy-ca437613c0bbaa6f958489cf38ee2e1a",
+              1
+            ]
+          }
+        },
+        "variant": "primary",
+        "available": false
+      },
+      {
+        "id": "cuv-ea635550e01a4605dcb462046d68e987",
+        "revision": 1,
+        "state": "contested",
+        "standing": "contradicted",
+        "subject_label": "Kite",
+        "predicate": "falls within (requires electrical review under)",
+        "object_label": "Electrically powered pieces requiring electrical review",
+        "claim": "If Kite really has a battery, it is an electrically powered piece at East Hall in May and needs an electrical review. The registrar disputes that it has a battery.",
+        "applicability": "East Hall, May inspection scheme",
+        "warrant": "Lea reports Kite as battery-powered at the East Hall May show, which would bring it under Noa's reported rule. Oli reports the registrar's view that Kite is an unpowered replica.",
+        "uncertainty": "The two reports conflict directly on the battery and nothing here settles it. Even if there is a battery, it is assumed rather than stated that battery power counts as 'electrically powered'.",
+        "alternatives": [
+          "Kite is an unpowered replica and is outside the electrical-review class",
+          "The registrar's record and Lea's description refer to different objects (for example, an original and a replica)"
+        ],
+        "consonance": "contested",
+        "grounds": [
+          {
+            "attribution": "Lea",
+            "end": 41,
+            "key": "u-0a36e6063180f211",
+            "polarity": "supports",
+            "quote": "Kite is a battery-powered brass sculpture",
+            "ref": [
+              "source",
+              "u-0a36e6063180f211",
+              1
+            ],
+            "reported_source": null,
+            "sha256": "001a323ce1e649af821e796cc74bbdbf5d6b11bc9e757d4df58a72a7047ea140",
+            "standing": "reported assertion",
+            "start": 0
+          },
+          {
+            "attribution": "Noa",
+            "end": 105,
+            "key": "u-9d5ce66c8b61f29f",
+            "polarity": "supports",
+            "quote": "all electrically powered pieces at East Hall require an electrical review",
+            "ref": [
+              "source",
+              "u-9d5ce66c8b61f29f",
+              1
+            ],
+            "reported_source": null,
+            "sha256": "a7c941a5b2cbcbdbdb8860a25dd01be1f7cf678a4b65e6add3805a434ea4ed30",
+            "standing": "reported assertion",
+            "start": 32
+          },
+          {
+            "attribution": "Oli",
+            "end": 89,
+            "key": "u-074a8f6693365b83",
+            "polarity": "undermines",
+            "quote": "The registrar disputes that Kite contains a battery and lists it as an unpowered replica.",
+            "ref": [
+              "source",
+              "u-074a8f6693365b83",
+              1
+            ],
+            "reported_source": null,
+            "sha256": "2a3b739a23ee6d561ce9641b5f2f41f0e32440a5615b529c0716226413ffb1f6",
+            "standing": "reported assertion",
+            "start": 0
+          }
+        ],
+        "coverage": {
+          "after": null,
+          "candidate_limit": false,
+          "lexicon_available": true,
+          "next": null,
+          "partial": false,
+          "prior_omitted": 0,
+          "semantic_limit": false
+        },
+        "relation_type": "class membership",
+        "subject_node": {
+          "anchor": "u-0a36e6063180f211",
+          "applicability": "",
+          "id": "idea-928297f9d7c24beb8051a387c5d4ae91",
+          "key": "kite",
+          "kind": "instance",
+          "label": "Kite",
+          "purpose": "",
+          "taxonomy": "",
+          "taxonomy_id": ""
+        },
+        "object_node": {
+          "anchor": "u-9d5ce66c8b61f29f",
+          "applicability": "Electrically powered pieces at East Hall under the May inspection scheme",
+          "id": "idea-497d88d0b1d540128f5522b1b15df03c",
+          "key": "powered-review",
+          "kind": "classification",
+          "label": "Electrically powered pieces requiring electrical review",
+          "purpose": "Identify the pieces that need an electrical review",
+          "taxonomy": "east-hall-may-inspection",
+          "taxonomy_id": "taxonomy-071732e255fe154a322a105be14d4b25"
+        },
+        "purpose": "Decide whether Kite needs an electrical review",
+        "taxonomies": {
+          "taxonomy-071732e255fe154a322a105be14d4b25": {
+            "anchor": "u-9d5ce66c8b61f29f",
+            "applicability": "Pieces at East Hall under the May inspection scheme",
+            "id": "taxonomy-071732e255fe154a322a105be14d4b25",
+            "key": "east-hall-may-inspection",
+            "label": "East Hall May inspection scheme",
+            "purpose": "Decide which East Hall pieces need an electrical review in May",
+            "ref": [
+              "entity",
+              "taxonomy-071732e255fe154a322a105be14d4b25",
+              1
+            ]
+          }
+        },
+        "variant": "primary",
+        "available": false
+      }
+    ],
+    "next": null,
+    "constraint": null,
+    "coverage": "Visible assessments on this page only. Missing entries leave the relationship open."
+  }
+}
