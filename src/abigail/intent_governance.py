@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from .boundary import require
-from .intent_store import AUTHORITY, INDEX, SCOPE, TOKEN, prepare, publish
+from .intent_store import AUTHORITY, INDEX, SCOPE, TOKEN, prepare, proposed_roles, publish
 from .interactive import supplier
 from .relations import digest
 
@@ -177,6 +177,11 @@ def edit(store, key, revision, operation, reason, *, label=None, children=None, 
                     )
                 )
                 require(set.union(*(set(c["grounds"]) for c in children)) == set(prior["grounds"]))
+                inherited = {
+                    ground["key"]: ground["role"]
+                    for ground in prior.get("evidence") or []
+                    if isinstance(ground, dict) and ground.get("role")
+                }
                 for child in children:
                     candidate["nodes"].append(
                         {
@@ -185,6 +190,7 @@ def edit(store, key, revision, operation, reason, *, label=None, children=None, 
                             "term": "",
                             "scope": prior["scope"],
                             "uncertainty": prior["uncertainty"],
+                            "roles": proposed_roles(child["grounds"], inherited=inherited),
                         }
                     )
                 row["next_state"] = "split"
@@ -210,6 +216,7 @@ def edit(store, key, revision, operation, reason, *, label=None, children=None, 
                         standing="inferred",
                         polarity="positive",
                         uncertainty="Revocable operator reading",
+                        roles=proposed_roles(grounds, "inferred"),
                     )
                 )
                 rows = {}

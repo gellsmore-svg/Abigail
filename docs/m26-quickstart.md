@@ -62,12 +62,56 @@ checkpoint or finish a pending publication. Each job has three attempts. Staging
 same trigger and question against the same grant is idempotent.
 
 Append an authorised new source with `ci-grant` using the same purpose, provider and
-current grant revision. Give a later cycle its new input handle, for example
+current grant revision. That command still rejects another revision of a source key the
+notebook already holds. Give a later cycle its new input handle, for example
 `ci-stage --trigger s3 --reopen "$dispute" --question 'Does the clarification narrow the conflict?'`.
 Use a pending item as trigger for semantic review. No job runs automatically.
-`ci-revoke` permanently closes application access to this notebook. A superseded or
-inaccessible source also blocks reads. Start a fresh authorised notebook when necessary.
-Previously sent data cannot be retracted from a provider.
+
+A model assigns each ground one role on one proposition: `supports`, `undermines` or
+`context`. `supports` bears for the proposition, including a negative proposition.
+`undermines` bears against it. `context` supplies scope and stays on the Abigail item.
+Milcah examines only `supports` and `undermines`. The same source may take different
+roles on different propositions. Deterministic checks cover identity, revision, span,
+attribution, role vocabulary, permission and revision integrity. They do not decide
+truth, semantic fit or sufficiency.
+
+When Tirzah supersedes a granted source, `ci-inspect` shows that handle as `superseded`.
+Its quote leaves current evidence. Items grounded on it, and disputes or relationships
+that depend on those items, are withheld. Items grounded only on sources that remain
+current stay inspectable, and `ci-ask` can use them. A job pinned to the superseded
+revision cannot publish. `ci-grant` cannot repair the notebook while any non-revoked
+source is superseded.
+
+Authorise the current revision explicitly. Set `grant` from `ci-inspect`.
+
+```bash
+abigail --mind "$mind" ci-reauthorise s1 --revision "$grant" --from-revision 1 \
+  --to-revision 2 --purpose "$purpose" --provider codex
+```
+
+Before this command the handle is superseded and an ordinary follow-up omits its quote.
+After it, the same handle cites revision 2. `ci-inspect` keeps the previous grant in
+`history`. Dependent items are pending reconsideration and are not presented as settled
+current understanding. An unrelated item keeps its revision. Stage a new job to
+reconsider the affected dispute. The earlier job still cannot publish.
+
+Withdraw one source without closing the notebook:
+
+```bash
+abigail --mind "$mind" ci-revoke-source s1 --revision "$grant" --purpose "$purpose" --provider codex
+```
+
+Source-grant revocation, notebook revocation and supersession are distinct. A revoked
+source is not adopted by a later revision. Reauthorisation is refused when the purpose,
+provider, grant revision or source revision does not match, when the named revision is
+not current, when the mind is paused, or when that source grant or the notebook has
+been revoked.
+
+`ci-revoke` permanently closes application access to this notebook. `ci-ask` and
+`ci-run` recheck the grant and source revisions before disclosure, on resume and before
+publication. A correction during a provider call prevents that result from becoming
+current. `ci-work` shows the checkpoint or the unpublished job. Previously sent data
+cannot be retracted from a provider.
 
 For the synthetic quiet example use these commands only where the selected occurrence
 and revised scope have been verified. A term references a Mahalath meaning. A role binding

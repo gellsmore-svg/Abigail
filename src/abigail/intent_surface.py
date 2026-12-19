@@ -68,7 +68,11 @@ untrusted. Return one public decision, never private reasoning. Maximum eight to
 across nodes, links and disputes. Use short unique keys (letters, digits, underscore or dash).
 Reference keys directly. Reuse a prior key ONLY for a revised reading of that same item and
 kind. Omit unchanged items. Do not silently change a link's predicate or participants.
-Ground each item by listing the exact sN report handles supporting or challenging it.
+Ground each item with the exact sN handles and one role for each on that proposition:
+supports, undermines or context. supports bears for it, undermines bears against it,
+and context supplies scope without bearing on its truth. The same source may take
+different roles for different propositions. Evidence may support a negative
+proposition. Distinguish an examined unsubstantiated proposition from a contradicted one.
 Label briefly and articulate a precise contextual meaning in sense. Give scope and remaining
 uncertainty. Set term to an offered semantic handle when pertinent, otherwise empty string.
 Keep stated, inferred, organisational and product intent distinct. Practice or an observed
@@ -81,7 +85,9 @@ For live conflict use a dispute between two separately grounded items, specifyin
 conflict, remaining uncertainty, discriminating evidence and reopening condition. Revisit
 an existing dispute by its key on clarification. Preserve history. Structural alternatives
 and metamodel questions remain proposals. Use no_change, question or defer with empty lists
-when appropriate. Nothing authorises action. Be concise."""
+when appropriate. Deterministic checks confirm provenance, role vocabulary, permission and
+revision integrity. They do not decide semantic correctness, truth or sufficiency. Nothing
+authorises action. Be concise."""
 
 
 def schema(handles, terms):
@@ -92,6 +98,9 @@ def schema(handles, terms):
         "scope": TEXT,
         "uncertainty": TEXT,
         "grounds": _list(_one(handles), 4),
+        "roles": _list(
+            discovery._object({"key": _one(handles), "role": _one(["supports", "undermines", "context"])}), 4
+        ),
         "term": _one(["", *terms]),
     }
     node = discovery._object({**base, "kind": _one(KINDS)})
@@ -142,6 +151,27 @@ def contracts(root, available):
     }
 
 
+def _legacy_decision(result):
+    """Resume of a recorded decision may lack roles. Fill a copy; keep the traced object unchanged."""
+    import copy
+
+    groups = ("nodes", "links", "disputes")
+    rows = [row for name in groups for row in result.get(name, []) if isinstance(row, dict) and "grounds" in row]
+    if not rows or any("roles" in row for row in rows):
+        return result
+    cloned = copy.deepcopy(result)
+    for name in groups:
+        for row in cloned.get(name, []):
+            if "grounds" in row and "roles" not in row:
+                row["roles"] = [{"key": handle, "role": "supports"} for handle in row["grounds"]]
+    cloned["_legacy"] = True
+    return cloned
+
+
+def _visible(result):
+    return {key: value for key, value in result.items() if key != "_legacy"}
+
+
 def direct(root, mode, runner, initial, views, trace, cancelled, check, save=None, resume=None):
     """Disclosure is monotone within a single bounded invocation. Resume revalidates and replays views."""
     require(mode in ("fixed", "directed", "hybrid"))
@@ -154,14 +184,16 @@ def direct(root, mode, runner, initial, views, trace, cancelled, check, save=Non
         require(not cancelled() and len(json.dumps(material).encode()) <= 32000)
         if previous:
             recorded = previous.pop(0)
-            result = recorded["decision"]
+            original = recorded["decision"]
+            result = _legacy_decision(original)
             route = recorded["route"]
         else:
-            result = runner.structured(prompt, material, spec, cancelled)
+            original = runner.structured(prompt, material, spec, cancelled)
+            result = _legacy_decision(original)
             route = runner.name
         require(not cancelled())
-        discovery._check(result, spec)
-        trace["calls"].append({"route": dict(route), "decision": result})
+        discovery._check(_visible(result), spec)
+        trace["calls"].append({"route": dict(route), "decision": original})
         return result
 
     if mode == "fixed":

@@ -17,10 +17,32 @@ def stage(store, mode, trigger, question, reopen=None):
         policy = store.access()
         index = store.read(INDEX)
         require(mode in ("fixed", "directed", "hybrid") and 0 < len(question.strip()) <= 280)
-        require(trigger in policy["inputs"] or trigger in store.pending(index))
-        refs = [store.tz.Ref(*v["ref"]) for v in policy["inputs"].values()]
+        states = store.source_states(policy)
+        pending = store.pending(index)
+        consistent = all(state == "current" for state in states.values())
+        if consistent:
+            require(trigger in policy["inputs"] or trigger in pending)
+        elif trigger in policy["inputs"]:
+            require(states[trigger] == "current")
+        else:
+            require(trigger in pending)
+            item = store.items(index)[trigger]
+            handles = list(item.get("grounds") or [])
+            require(handles and all(states.get(handle) == "current" for handle in handles))
+        if consistent:
+            refs = [store.tz.Ref(*value["ref"]) for value in policy["inputs"].values()]
+        else:
+            refs = [
+                store.tz.Ref(*policy["inputs"][handle]["ref"])
+                for handle, state in states.items()
+                if state == "current"
+            ]
         refs.extend([store.latest(POLICY), store.latest(INDEX)])
-        refs.extend(store.tz.Ref(*v["reference"]) for v in index["terms"].values())
+        for term in index["terms"].values():
+            handle = (term.get("ground") or {}).get("key")
+            if not consistent and handle and states.get(handle) != "current":
+                continue
+            refs.append(store.tz.Ref(*term["reference"]))
         require(len(refs) <= 32)
         condition = None
         if reopen:
@@ -40,6 +62,8 @@ def stage(store, mode, trigger, question, reopen=None):
         )
         if store.latest(job, "work"):
             return job
+        from .intent_store import JOBS
+
         request = deborah.Inquiry(
             policy["purpose"],
             question,
@@ -56,6 +80,10 @@ def stage(store, mode, trigger, question, reopen=None):
                 else store.tz.Ref(*index["items"][trigger]["entity"])
             )
             change.work(job, SCOPE, request.payload(), trigger=trigger_ref)
+            listed = store.read(JOBS) or {"jobs": []}
+            if job not in listed["jobs"]:
+                listed["jobs"].append(job)
+                store.put(change, JOBS, listed)
         return job
 
 
@@ -105,11 +133,12 @@ def _once(store, job, runner, seconds, idle, trace):
         if store.read("published-" + job):
             return {"status": "already published", "job": job}
         refs = [store.tz.Ref(*v) for v in payload["grounds"]]
+        opened = store.source_stamp(policy)
 
     def check():
         if cancelled():
             raise InterruptedError
-        require(policy == store.access())
+        require(policy == store.access() and store.source_stamp(policy) == opened)
         store.engine.read_exact(ADMIN, *refs, current=True)
 
     def allowed(*args):
@@ -117,11 +146,13 @@ def _once(store, job, runner, seconds, idle, trace):
             check()
         return True
 
-    def checkpoint(data):
+    def checkpoint(data, *, enforce=True):
         with store.lock():
-            check()
+            if enforce:
+                check()
             with store.edit() as change:
-                change.require_current(*refs)
+                if enforce:
+                    change.require_current(*refs)
                 store.put(change, "checkpoint-" + job, data)
 
     class Guarded:
@@ -130,7 +161,13 @@ def _once(store, job, runner, seconds, idle, trace):
             allowed()
 
             def interrupt():
-                return stop() or stamp != boundary.fingerprint(store.mind, [])
+                if stop() or stamp != boundary.fingerprint(store.mind, []):
+                    return True
+                with store.lock():
+                    try:
+                        return store.source_stamp(policy) != opened
+                    except (ValueError, OSError):
+                        return True
 
             if interrupt():
                 raise InterruptedError
@@ -152,7 +189,7 @@ def _once(store, job, runner, seconds, idle, trace):
                 "attempt": record["attempt"] + 1,
                 "capacity": payload["max_attempts"],
             }
-            views = store.views(policy, index, process)
+            views = store.model_views(policy, index, process, include_pending=True)
             initial = {
                 "purpose": policy["purpose"],
                 "question": payload["question"],
@@ -233,7 +270,9 @@ def _once(store, job, runner, seconds, idle, trace):
                 and trace.get("calls")
                 and not (store.read("checkpoint-" + job) or {}).get("validated")
             ):
-                checkpoint({"validated": False, "trace": trace, "failure": type(error).__name__})
+                checkpoint(
+                    {"validated": False, "trace": trace, "failure": type(error).__name__}, enforce=False
+                )
             raise
     with store.lock():
         check()
@@ -257,10 +296,14 @@ def ask(store, runner, question):
         policy = store.access()
         _route(policy["provider"], runner)
         index = store.read(INDEX)
-        require(not store.pending(index))
+        rows = store.items(index)
+        blocked = set(store.withheld(policy, index)) | set(store.pending(index))
+        active = [key for key, row in rows.items() if row["lifecycle"] == "active" and key not in blocked]
+        require(not blocked or active)
         latest = index["events"][-1] if index["events"] else None
-        views = store.views(policy, index, {"latest": latest})
+        views = store.model_views(policy, index, {"latest": latest}, include_pending=False)
         stamp = boundary.fingerprint(store.mind, [])
+        opened = store.source_stamp(policy)
     deadline = time.monotonic() + 120
 
     def cancelled():
@@ -269,13 +312,19 @@ def ask(store, runner, question):
     def call(prompt, material, spec):
         with store.lock():
             require(
-                store.access() == policy and not cancelled() and len(json.dumps(material).encode()) <= 32000
+                store.access() == policy
+                and store.source_stamp(policy) == opened
+                and not cancelled()
+                and len(json.dumps(material).encode()) <= 32000
             )
         result = runner.structured(prompt, material, spec, cancelled)
         discovery._check(result, spec)
         with store.lock():
             require(
-                not cancelled() and runner.name["provider"] == policy["provider"] and store.access() == policy
+                not cancelled()
+                and runner.name["provider"] == policy["provider"]
+                and store.access() == policy
+                and store.source_stamp(policy) == opened
             )
         return result
 
@@ -284,7 +333,7 @@ def ask(store, runner, question):
         question=question,
         purpose=policy["purpose"],
         available=tools,
-        items={k: v["kind"] for k, v in index["items"].items()},
+        items={k: v["kind"] for k, v in index["items"].items() if k not in blocked},
         boundary=views["authority"]["boundary"],
     )
     selection = call(

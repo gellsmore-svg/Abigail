@@ -30,13 +30,15 @@ def trial(tmp_path, monkeypatch):
 
 
 def item(key, kind="participant-intent", grounds=("s1",), term=""):
+    grounds = list(grounds)
     return dict(
         key=key,
         kind=kind,
         label="Reading " + key,
         sense="Articulation of " + key,
         scope="Live takes",
-        grounds=list(grounds),
+        grounds=grounds,
+        roles=ci.proposed_roles(grounds),
         term=term,
         uncertainty="Timing unresolved",
     )
@@ -45,7 +47,7 @@ def item(key, kind="participant-intent", grounds=("s1",), term=""):
 def link(key, left, right, standing="inferred", predicate="corresponds", polarity="positive"):
     data = item(key)
     data.pop("kind")
-    return dict(
+    data = dict(
         data,
         left=left,
         right=right,
@@ -55,6 +57,8 @@ def link(key, left, right, standing="inferred", predicate="corresponds", polarit
         from_role="reading",
         to_role="target",
     )
+    data["roles"] = ci.proposed_roles(data["grounds"], standing)
+    return data
 
 
 def decision(nodes=(), links=(), disputes=()):

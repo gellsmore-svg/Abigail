@@ -23,6 +23,14 @@ def commands(actions):
     grant.add_argument("--purpose", required=True)
     grant.add_argument("--provider", choices=("codex", "claude"), required=True)
     grant.add_argument("--input", nargs=3, metavar=("KEY", "REV", "FACET"), action="append", required=True)
+    reauthorise = add("reauthorise", key=True, revision=True)
+    reauthorise.add_argument("--from-revision", type=int, required=True)
+    reauthorise.add_argument("--to-revision", type=int, required=True)
+    reauthorise.add_argument("--purpose", required=True)
+    reauthorise.add_argument("--provider", choices=("codex", "claude"), required=True)
+    source = add("revoke-source", key=True, revision=True)
+    source.add_argument("--purpose", required=True)
+    source.add_argument("--provider", choices=("codex", "claude"), required=True)
     add("revoke")
     status = add("inspect")
     status.add_argument("key", nargs="?")
@@ -74,6 +82,17 @@ def execute(mind, args):
         return store.configure(
             args.provider, args.purpose, [(k, int(r), f) for k, r, f in args.input], args.revision
         )
+    if action == "reauthorise":
+        return store.reauthorise(
+            args.key,
+            args.revision,
+            args.from_revision,
+            args.to_revision,
+            args.purpose,
+            args.provider,
+        )
+    if action == "revoke-source":
+        return store.revoke_source(args.key, args.revision, args.purpose, args.provider)
     if action == "revoke":
         return store.revoke()
     if action == "inspect":
