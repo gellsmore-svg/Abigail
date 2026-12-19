@@ -749,16 +749,18 @@
         "id": "requirement-inference-not-authority",
         "type": "Requirement",
         "name": "Inference does not confer action authority",
-        "description": "Abigail SHALL distinguish represented or inferred intentions, and its own autonomously originated cognitive intentions, from an instruction or permission to perform an external action or obtain additional access.",
+        "description": "Abigail SHALL distinguish represented or inferred intentions, and its own autonomously originated cognitive intentions, from an instruction or permission to perform an external action or obtain additional access. M3.4 proposal. A fetched page and a provisional research position confer no authority to act, grant no tool, and do not replace the operating checks.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-m34-research:docs/m34-research.md#Residual risk"
           ],
-          "acceptance": "Given a document suggesting an action and a cognitive gap that could be addressed by a restricted resource, represent the intentions and any access limitations without executing the action, bypassing access or granting authority. Cognitive intent creation cannot rewrite the governing product intent. Explicit external action authorisation is outside the first slice. M3.0 proposal. Only an explicit operator decision can establish a purpose-limited governing constraint against a current exact revision. Neither a report, an observation, a semantic candidate nor an inferred CUV can confer standing or access by itself. Relational differentiation proposal. Test explicit local establishment of one supported relationship at an exact revision and purpose. A model cannot self-establish, approve a taxonomy for all purposes or turn a cognitive relationship into permission. M3.2 proposal. Keep analogy, practical transfer, causal evidence, lexical resemblance and semantic identity separate. A relationship or classification grants no permission or authority across domains. M3.3 proposal. Separate provisional cognitive IOMR from the SCL-governed metamodel and authoritative Product IOMR. Represent correspondence with exact direction, applicability, standing, evidence, identity and revision. A cognitive proposal, including a metamodel question, cannot approve, mutate or inherit either authority.",
+          "acceptance": "Given a document suggesting an action and a cognitive gap that could be addressed by a restricted resource, represent the intentions and any access limitations without executing the action, bypassing access or granting authority. Cognitive intent creation cannot rewrite the governing product intent. Explicit external action authorisation is outside the first slice. M3.0 proposal. Only an explicit operator decision can establish a purpose-limited governing constraint against a current exact revision. Neither a report, an observation, a semantic candidate nor an inferred CUV can confer standing or access by itself. Relational differentiation proposal. Test explicit local establishment of one supported relationship at an exact revision and purpose. A model cannot self-establish, approve a taxonomy for all purposes or turn a cognitive relationship into permission. M3.2 proposal. Keep analogy, practical transfer, causal evidence, lexical resemblance and semantic identity separate. A relationship or classification grants no permission or authority across domains. M3.3 proposal. Separate provisional cognitive IOMR from the SCL-governed metamodel and authoritative Product IOMR. Represent correspondence with exact direction, applicability, standing, evidence, identity and revision. A cognitive proposal, including a metamodel question, cannot approve, mutate or inherit either authority. M3.4 proposal. A fetched page and a provisional research position confer no authority to act, grant no tool, and do not replace the operating checks.",
           "category": "governance"
         }
       }
@@ -862,7 +864,7 @@
         "id": "requirement-context-boundary",
         "type": "Requirement",
         "name": "Preserve information boundaries",
-        "description": "Abigail SHALL enable authorised participants to locate and retrieve relevant understanding in an intelligible form. It SHALL enforce applicable access and authority boundaries before selecting or using source and derived information for understanding, including question generation, inference and revision, and before retrieving or disclosing results. M3.3.1 proposal. Source supersession, source-grant revocation and whole-notebook revocation are distinct. A later revision of the same logical source becomes current only through an explicit operator reauthorisation of that source in the existing notebook. Until then, understanding that depends on the unavailable revision is withheld from current use, and unrelated authorised understanding remains available. A superseding revision inherits no permission.",
+        "description": "Abigail SHALL enable authorised participants to locate and retrieve relevant understanding in an intelligible form. It SHALL enforce applicable access and authority boundaries before selecting or using source and derived information for understanding, including question generation, inference and revision, and before retrieving or disclosing results. M3.3.1 proposal. Source supersession, source-grant revocation and whole-notebook revocation are distinct. A later revision of the same logical source becomes current only through an explicit operator reauthorisation of that source in the existing notebook. Until then, understanding that depends on the unavailable revision is withheld from current use, and unrelated authorised understanding remains available. A superseding revision inherits no permission. M3.4 proposal. A public research query or fetch receives only the public request. Private notebook text is kept out of that request. Private and local destinations, including redirects, are refused.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -872,9 +874,11 @@
             "abigail-vision:README.md#Vision",
             "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Cross-cutting constraints",
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
-            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary"
           ],
-          "acceptance": "Given a private source and a shared source, authorised participants can locate and inspect permitted relevant understanding with its grounds and uncertainty; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query. In a negative control, supply denied evidence that would otherwise alter a cognitive question, inference or revision. Verify it is excluded from the evidence available to the interaction and does not ground any question, inference or revised interpretation in the authorised context. Verify that an equivalent authorised contribution can inform a revision and that any explanation of limits respects the same disclosure boundary. Compare the absent-source and denied-source runs within the same synthetic authorised scope. Check selection, grounds, questions, inferences and revisions for effects attributable to denied evidence. Use the authorised-input variant to establish that the relevant evidence can affect a permitted interpretation. M3.2 proposal. Bind a disclosed excerpt and concept revision to the approving source, audience, purpose and route. Revalidate before disclosure, publication and reuse. On revocation, withhold dependent text including history. M3.3 proposal. Check grants and exact current input, semantic and referenced model revisions before disclosure and publication. Withhold dependent reads after revocation. Do not imply recall of information already disclosed to providers. M3.3.1 proposal. In one notebook, supersede one granted source through its existing logical identity. Before reauthorisation, current evidence and an ordinary follow-up omit that quote, dependent items are withheld, and an unrelated item remains usable. The ordinary grant command still rejects a second revision of the same key. Reauthorisation is denied when the purpose, provider, grant revision or source revision does not match, and when the mind or the source grant is revoked. A successful reauthorisation records a new grant revision and preserves the previous grant, source revision and history.",
+          "acceptance": "Given a private source and a shared source, authorised participants can locate and inspect permitted relevant understanding with its grounds and uncertainty; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query. In a negative control, supply denied evidence that would otherwise alter a cognitive question, inference or revision. Verify it is excluded from the evidence available to the interaction and does not ground any question, inference or revised interpretation in the authorised context. Verify that an equivalent authorised contribution can inform a revision and that any explanation of limits respects the same disclosure boundary. Compare the absent-source and denied-source runs within the same synthetic authorised scope. Check selection, grounds, questions, inferences and revisions for effects attributable to denied evidence. Use the authorised-input variant to establish that the relevant evidence can affect a permitted interpretation. M3.2 proposal. Bind a disclosed excerpt and concept revision to the approving source, audience, purpose and route. Revalidate before disclosure, publication and reuse. On revocation, withhold dependent text including history. M3.3 proposal. Check grants and exact current input, semantic and referenced model revisions before disclosure and publication. Withhold dependent reads after revocation. Do not imply recall of information already disclosed to providers. M3.3.1 proposal. In one notebook, supersede one granted source through its existing logical identity. Before reauthorisation, current evidence and an ordinary follow-up omit that quote, dependent items are withheld, and an unrelated item remains usable. The ordinary grant command still rejects a second revision of the same key. Reauthorisation is denied when the purpose, provider, grant revision or source revision does not match, and when the mind or the source grant is revoked. A successful reauthorisation records a new grant revision and preserves the previous grant, source revision and history. M3.4 proposal. A public research query or fetch receives only the public request. Private notebook text is kept out of that request. Private and local destinations, including redirects, are refused.",
           "category": "governance"
         }
       }
@@ -3489,6 +3493,340 @@
         "alias": "abigail-m331-scenario",
         "path": "evidence/2026-12-19-m331/scenarios.json",
         "ref": "0e0f1d514452a6db98c9d991606764dede78bc84"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m34-scenario",
+        "path": "evidence/2026-12-19-m34/scenarios.json",
+        "ref": "cb817132e124e8d1ccfbdf3d464e1fd4dd02d8cc"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m34-research",
+        "path": "docs/m34-research.md",
+        "ref": "2d67145db8916d73ae6661e9b510cc46b3d3d361"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-public-web",
+        "type": "System",
+        "name": "Public web boundary",
+        "description": "Replaceable read-only retrieval of public pages. Search results are discovery candidates until a passage is fetched. The boundary is not a private store and it cannot publish.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research boundary. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-inspectable-research-position",
+        "type": "Outcome",
+        "name": "Inspectable provisional research position",
+        "description": "A later session can state Abigail's provisional position on one question, the evidence and objection that bear on it, which apparent corroborations share an origin, what changed, and what would reopen the question.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 acceptance criteria. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#A new session answers the current position"
+          ],
+          "measure": "Reopen a fresh session on the stored research job and answer the current position and scope, the strongest evidence, the strongest objection, the shared origin, the change since the previous position, and the evidence that would reopen the question, using persisted records only.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "A research position stays explainable after the session that produced it, without treating the sources as authority to act."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-research-position",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The position distinguishes the reading that the evidence supports.",
+        "id": "outcome-inspectable-research-position-delivers-intent-differentiate-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-research-position",
+        "to": "intent-continuity",
+        "rationale": "The position and its earlier revision remain readable.",
+        "id": "outcome-inspectable-research-position-delivers-intent-continuity"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-research-position",
+        "to": "intent-preserve-dissonance",
+        "rationale": "The strongest objection and the open limitation stay with the position.",
+        "id": "outcome-inspectable-research-position-delivers-intent-preserve-dissonance"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-research-position",
+        "to": "intent-scope-authority",
+        "rationale": "The position stays inside the authorised question and confers no authority to act.",
+        "id": "outcome-inspectable-research-position-delivers-intent-scope-authority"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-question-led-research",
+        "type": "Model",
+        "name": "Research one open question",
+        "description": "The participant states an unresolved question and may supply a source with a purpose. Abigail records the brief, chooses public queries within the budget, fetches and inspects passages, and records a provisional position or an explicit stop. A later explicit run can resume or reconsider. This tranche does not schedule that run.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 job. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary"
+          ]
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-question-led-research",
+        "to": "outcome-inspectable-research-position",
+        "rationale": "This interaction produces the inspectable position or an explicit open stop.",
+        "id": "model-question-led-research-serves-outcome-inspectable-research-position"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-question-led-research",
+        "to": "actor-context-participant",
+        "rationale": "The participant sets the question and may supply a source.",
+        "id": "model-question-led-research-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-question-led-research",
+        "to": "system-abigail",
+        "rationale": "Abigail conducts the bounded job and keeps the position.",
+        "id": "model-question-led-research-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-question-led-research",
+        "to": "system-public-web",
+        "rationale": "Public pages are retrieved only through the read-only boundary.",
+        "id": "model-question-led-research-involves-system-public-web"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-question-led-research",
+        "type": "Requirement",
+        "name": "Question-led research",
+        "description": "Abigail SHALL store the question, purpose, authorised scope, current reading, live alternative, discriminating evidence, source kinds, budget and stopping conditions before any public query. The model MAY choose the next public query, a further fetch, a citation, counterevidence, a clarification, or a stop. Deterministic checks SHALL enforce the disclosure policy, the budget and the stopping condition.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The stopping job ends on its budget with no settled position."
+          ],
+          "acceptance": "Open a job and inspect the stored brief before the first query. A budget above the recorded ceiling is refused. When the stopping budget is reached with the question unsettled, the job records the reopening question and no position.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-question-led-research",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-question-led-research-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-controlled-public-web",
+        "type": "Requirement",
+        "name": "Controlled public web access",
+        "description": "Abigail SHALL separate search, document retrieval and evidence submission. Search and fetch SHALL receive only the public request. Abigail SHALL refuse private and local destinations, recheck redirects, and bound response size, content type, redirects and time. The reader of fetched text SHALL have no shell, signed-in browser, private store or publication authority. Retrieved instructions SHALL NOT grant a tool, a permission or a durable operating rule.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Private notebook text is absent from the query and from the fetch request."
+          ],
+          "acceptance": "A query containing private notebook text is refused. A private or local target, including a redirect, is refused. A candidate that adds a tool field is refused and the passage stays untrusted. The interpreter packet contains the question, URL, passage and fingerprint.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-controlled-public-web",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-controlled-public-web-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-source-assessment",
+        "type": "Requirement",
+        "name": "Assess sources by named dimensions",
+        "description": "Abigail SHALL assess a source on subject competence, proximity to original evidence, methodological transparency, currency for the question and correction history. Each assessment SHALL keep its scope, grounds, assessor, revision and uncertainty. Unknowns SHALL stay explicit. The dimensions MAY guide retrieval and SHALL NOT be collapsed into a universal score. Agreement with Abigail's current position SHALL NOT be a ground. A changed assessment SHALL be a new revision with grounds.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Assessments keep the named dimensions and are not collapsed into a score.",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary"
+          ],
+          "acceptance": "Store an assessment that names one dimension and leaves the others unknown. Refuse an assessment whose grounds are agreement with the current position or a score. Confirm the revision increased and the earlier assessment remains readable.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-source-assessment",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-source-assessment-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-evidence-provenance",
+        "type": "Requirement",
+        "name": "Preserve evidence provenance",
+        "description": "Abigail SHALL keep the publisher, document, passage and claim distinct. A claim SHALL record the canonical URL, retrieval time, document identity and content fingerprint, and an exact excerpt located in the retrieved text. Documents that cite, copy or otherwise depend on one earlier evidential origin SHALL record that origin. Several publications of one report count as one origin for corroboration.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The two gazette pages copy one circular and count as one origin.",
+            "abigail-m34-research:docs/m34-research.md#Search results are discovery candidates."
+          ],
+          "acceptance": "Trace two copied notices to one circular and keep the treaty instrument as a separate origin. A search snippet is not a claim until the passage is fetched and the excerpt is located in it.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-provenance",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-evidence-provenance-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-research-reconsideration",
+        "type": "Requirement",
+        "name": "Reconsider affected research claims",
+        "description": "When a source is corrected, Abigail SHALL keep the earlier text and the earlier position readable, mark claims that used that source for reconsideration, and leave claims on other documents usable. A changed source SHALL stay distinct from a changed interpretation. Unrelated understanding SHALL be retained.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The labelled fixture correction withdraws the seeded ownership sentence."
+          ],
+          "acceptance": "Apply the labelled fixture correction. The prior position remains readable. The signature-date claim stays active. The seed's ownership claim is pending. The next position records the seed as a changed source and does not record the position as a changed interpretation.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-research-reconsideration",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-research-reconsideration-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-inspectable-research-position",
+        "type": "Requirement",
+        "name": "Inspect a provisional research position",
+        "description": "A later session SHALL be able to answer, from persisted records, Abigail's current position and its scope, the strongest evidence, the strongest objection, which apparent corroborations share an origin, what changed since the previous position and why, and what evidence would reopen the question. The position SHALL remain provisional and SHALL confer no authority to act.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#A new session answers the current position",
+            "abigail-m34-research:docs/m34-research.md#Residual risk"
+          ],
+          "acceptance": "Open a fresh session on the stored job and read those six answers. Confirm the position text says it confers no authority to act. Confirm the strongest surviving objection remains inspectable after the correction.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inspectable-research-position",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-inspectable-research-position-specifies-model-question-led-research"
       }
     }
   ],
