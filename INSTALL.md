@@ -2,6 +2,15 @@
 
 Maintained installation entry point. Last reviewed 11 December 2026. Audience: the AI coding assistant executing a local installation on the operator's machine, including Amazon Kiro IDE or CLI. This is an installation task, not a development task. Do the commands and checks locally, report results, do not merely describe them. Do not modify or push upstream repositories, approve IOMR proposals, or start background cognition.
 
+## M3.2 development checkout
+
+The isolated `codex/m32-cross-domain-integration` branch builds on M3.1 commit
+`74671a00646078cd4fcc8fa3bbb45159d7384fce`. Keep the existing supplier manifest.
+The [optional integration guide](docs/m26-quickstart.md#optional-m32-cross-domain-integration)
+describes local source grants, a separate integration mind, offline replay and bounded model calls.
+The [M3.2 report](evidence/2026-12-19-m32/COLLECTIVE-INTEGRATION-REPORT.md)
+includes the failed first answer and the recovery. Installation grants no sharing permissions.
+
 ## M3.1 development checkout
 
 Use the isolated `codex/m31-ontological-consolidation` checkout based on

@@ -758,6 +758,9 @@ def execute(mind, args):
             "ontology-search",
             "ontology-concept",
             "ontology-revise",
+            "ontology-withdraw",
+            "ontology-contest",
+            "ontology-restore",
             "ontology-split",
             "ontology-review",
         }:

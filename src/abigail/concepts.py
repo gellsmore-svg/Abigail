@@ -197,12 +197,13 @@ def commands(actions):
     show.add_argument("key")
     show.add_argument("--revision", type=int)
     show.add_argument("--after")
-    for operation in ("revise", "split"):
+    for operation in ("revise", "split", "withdraw", "contest", "restore"):
         edit = actions.add_parser("ontology-" + operation)
         edit.add_argument("key")
         edit.add_argument("--revision", type=int, required=True)
         edit.add_argument("--reason", required=True)
-        edit.add_argument("--label", required=True)
+        if operation in ("revise", "split"):
+            edit.add_argument("--label", required=True)
         if operation == "split":
             edit.add_argument("--second-label", required=True)
             edit.add_argument("--move", required=True, action="append")
@@ -241,9 +242,17 @@ def execute(tz, engine, scope, args):
         item = _profile(tz, engine, scope, args.key)
     except (tz.Unavailable, tz.Denied):
         return {"status": "unavailable"}
-    if not item["available"] or item["revision"] != args.revision or not 1 <= len(args.reason.strip()) <= 380:
+    eligible = (
+        item["state"] in ("contested", "withdrawn") and item["grounds"]
+        if args.action == "ontology-restore"
+        else item["available"]
+    )
+    if not eligible or item["revision"] != args.revision or not 1 <= len(args.reason.strip()) <= 380:
         return {"status": "refused"}
-    labels = [args.label, *([args.second_label] if args.action == "ontology-split" else [])]
+    labels = [
+        getattr(args, "label", item["label"]),
+        *([args.second_label] if args.action == "ontology-split" else []),
+    ]
     if any(not 1 <= len(label.strip()) <= 120 for label in labels) or len(set(labels)) != len(labels):
         return {"status": "refused"}
     ref = tz.Ref("source", args.key, args.revision)
@@ -256,6 +265,15 @@ def execute(tz, engine, scope, args):
     with engine.edit(ADMIN, version) as change:
         change.require_current(ref, prior)
         ontology._put(tz, engine, change, scope, "edit-" + scope, ref.data())
+        states = {
+            "ontology-withdraw": "withdrawn",
+            "ontology-contest": "contested",
+            "ontology-restore": "active",
+        }
+        if args.action in states:
+            state = states[args.action]
+            _node(change, scope, item, prior)
+            return {"revision": _write(tz, engine, change, scope, {**common, "state": state}).data()}
         if args.action == "ontology-revise":
             amended = {**common, "label": args.label, "aliases": [item["label"], *item["aliases"]][:16]}
             _node(change, scope, amended, prior)

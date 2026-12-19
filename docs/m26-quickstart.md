@@ -2,6 +2,88 @@
 
 Install Abigail in a local virtual environment. The tested environment is Linux on WSL with Python 3.11/3.12, Codex 0.174.0 and the exact [supplier manifest](../design-work/initial-product-iomr/m2-supplier-pins.json). Keep the mind in an operator-controlled directory outside the project. Use existing Codex sign-in.
 
+## Optional M3.2 cross-domain integration
+
+Use a separate operator-controlled integration mind for each purpose. The local operator
+must be authorised for the source minds and the integration. This is a single-host trust
+model. Protect every directory, backup and command log. Anyone with filesystem access to
+the stores could read retained history outside the application. Keep the hub out of ordinary
+host installation. Do not use an Ed mind or an operational database for trials.
+
+Begin with two separately initialised M3.1 minds with retention enabled and distinct
+domain names. Set `left` and `right` to their directories. Inspect each contributor's
+`ontology-concepts` and `ontology-concept` output. Choose the current concept ID, revision
+and the key of a reviewed ground from each. For an identifiable taxonomy use its current
+entity revision and anchor key. Taxonomy sharing covers the complete anchor statement.
+Set the supplier variables to the corresponding directories from the pinned bootstrap.
+
+```bash
+hub=$(mktemp -d)
+purpose='Compare practices for a synthetic methods seminar'
+abigail --mind "$hub" init --tirzah-root "$ABIGAIL_M2_TIRZAH_ROOT" --keturah-root "$ABIGAIL_M2_KETURAH_ROOT"
+abigail --mind "$hub" retention enable --domain 'Methods seminar'
+abigail --mind "$hub" bridge-init --purpose "$purpose" --member "$left" --member "$right"
+abigail --mind "$left" bridge-share "$left_id" --revision "$left_revision" --ground "$left_ground" \
+  --hub "$hub" --purpose "$purpose" --authority 'Testing contributor' --applicability 'One run' --provider codex
+abigail --mind "$right" bridge-share "$right_id" --revision "$right_revision" --ground "$right_ground" \
+  --hub "$hub" --purpose "$purpose" --authority 'History contributor' --applicability 'One account' --provider codex
+abigail --mind "$hub" bridge-duplicates --provider codex
+```
+
+Each source approves disclosure to the hub of its domain, label, kind, selected excerpts,
+attribution, authority, applicability and local audit references. The model sees the
+descriptive fields and excerpts under opaque handles, the purpose and the hub's public
+relationship vocabulary. Review these fields first. Repeat `--ground` for up to four
+grounds. Repeat `--provider` only for explicitly authorised routes. A new grant replaces
+the old one. A second route requires a separate run and has its own history.
+
+The next block spends provider capacity. Run it only with permission. Discovery uses
+one call plus a separate review when links are proposed. A subsequent question makes one
+call. For Claude use `--provider claude --model opus` after authorising that route.
+
+```bash
+abigail --mind "$hub" bridge-run --provider codex --model gpt-6.3-astra --seconds 240
+abigail --mind "$hub" bridge-view --provider codex
+abigail --mind "$hub" bridge-ask --provider codex --model gpt-6.3-astra 'What is the limited correspondence?'
+```
+
+Use `bridge-view --provider codex --revision 1` for authorised history. A change to
+permissions, selected grounds, concept revision or active vocabulary can require a fresh run.
+An unavailable source blocks access. To stop sharing, run
+`abigail --mind "$left" bridge-revoke "$left_id" --hub "$hub"`. Revocation withholds
+dependent text on future reads, including history. It cannot recall material already sent.
+Pause a participant to interrupt a run. Use `ontology-contest`, `ontology-withdraw` or
+`ontology-restore` with the concept ID, `--revision` and `--reason` at the source.
+Restore requires current evidence. Renew the grant explicitly after a revision or split.
+
+For possible duplicates use the two handles from `bridge-duplicates`. Exact label matches
+are leads. An operator can also nominate differently named candidates of the same kind.
+Use the printed revision for each subsequent decision. Directional outcomes describe the
+left candidate relative to the right candidate.
+
+```bash
+abigail --mind "$hub" bridge-nominate "$a" "$b" --provider codex --revision 0 \
+  --reason 'Same spelling' --dissent 'Different domains'
+abigail --mind "$hub" bridge-examine "$a" "$b" --provider codex --revision 1 \
+  --outcome 'merge rejected' --reason 'Different senses' --dissent 'Lexical match remains'
+abigail --mind "$hub" bridge-hearing "$a" "$b" --provider codex
+abigail --mind "$hub" bridge-types
+abigail --mind "$hub" bridge-define nearby --revision 0 --definition 'Within one district' \
+  --classification spatial --classification contextual
+```
+
+An examined `same identity` outcome records a local alias. Reverse it using `bridge-reverse`
+with the same arguments as nomination and the current revision. Neither operation updates
+source concepts, permissions or Mahalath meanings. Use the current revision to redefine a
+type and `bridge-types --name nearby --revision 1` to inspect its earlier definition.
+
+For offline verification export the pinned M2 roots for Tirzah, Keturah and Mahalath
+and set `PYTHONPATH=src` in the checkout. Run `python scripts/replay-m32.py` and
+`python -m pytest tests/test_bridge.py -q`. For an authorised new synthetic trial use
+`python scripts/evaluate-m32.py --live --phase baseline --provider codex --model gpt-6.3-astra`
+then repeat with `--phase persistent`. Run the same pair with `--provider claude --model opus`.
+Save stdout separately for every attempt.
+
 ## Optional M3.1 consolidation
 
 Use the M3.1 checkout and the synthetic setup and supplier roots described below.
