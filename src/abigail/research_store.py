@@ -1,0 +1,584 @@
+"""Tirzah records for one question-led research job.
+
+The brief, charter, query, document, passage, claim, assessment and position are
+separate records. A position is not a source, and source text confers no
+authority to act. Earlier revisions stay readable.
+"""
+
+import hashlib
+import json
+
+from . import ontology, optional, retention
+from .boundary import require
+from .intent_store import module
+from .interactive import ADMIN, exclusive_lock
+from .relations import digest
+from .research_boundary import DIMENSIONS, HARD_LIMITS, STANCES, inspect_url, validate_assessment
+
+SCOPE = "research-rem"
+LEX = "research-articulations"
+JOBS = "rq-jobs"
+AUTHORITY = "Provisional reading only. Source content confers no authority to act."
+LABELS = ("fixture", "live", "replay")
+
+
+def _budget(value, ceiling):
+    require(isinstance(value, dict))
+    budget = {}
+    for name in ("queries", "fetches", "model_calls", "retries", "elapsed_seconds"):
+        number = value.get(name)
+        require(type(number) is int and 0 <= number <= ceiling[name])
+        budget[name] = number
+    require(budget["model_calls"] >= 1 and budget["elapsed_seconds"] >= 1)
+    return budget
+
+
+def validate_brief(brief, ceiling=None):
+    """Record the enquiry before any web query. Refuse a budget above the ceiling."""
+    ceiling = ceiling or HARD_LIMITS
+    require(isinstance(brief, dict))
+    fields = (
+        "question",
+        "purpose",
+        "scope",
+        "reading",
+        "alternative",
+        "discriminating",
+        "source_kinds",
+        "stopping",
+        "private_note",
+        "label",
+    )
+    require(set(fields) <= set(brief) and "budget" in brief)
+    question = brief["question"].strip()
+    purpose = brief["purpose"].strip()
+    scope = brief["scope"].strip()
+    reading = brief["reading"].strip()
+    alternative = brief["alternative"].strip()
+    discriminating = brief["discriminating"].strip()
+    kinds = brief["source_kinds"].strip()
+    note = brief["private_note"]
+    require(brief["label"] in LABELS)
+    require(0 < len(question) <= 280 and 0 < len(purpose) <= 240 and 0 < len(scope) <= 300)
+    require(0 < len(reading) <= 240 and 0 < len(alternative) <= 240 and reading != alternative)
+    require(0 < len(discriminating) <= 240 and 0 < len(kinds) <= 240)
+    require(isinstance(note, str) and len(note) <= 200)
+    require(isinstance(brief["stopping"], list) and 1 <= len(brief["stopping"]) <= 4)
+    require(all(isinstance(item, str) and 0 < len(item.strip()) <= 200 for item in brief["stopping"]))
+    return {
+        "question": question,
+        "purpose": purpose,
+        "scope": scope,
+        "reading": reading,
+        "alternative": alternative,
+        "discriminating": discriminating,
+        "source_kinds": kinds,
+        "stopping": [item.strip() for item in brief["stopping"]],
+        "private_note": note,
+        "label": brief["label"],
+        "budget": _budget(brief["budget"], ceiling),
+        "authority": AUTHORITY,
+    }
+
+
+class Notebook:
+    def __init__(self, mind):
+        self.mind = mind
+        self.tz, self.engine = mind.open()
+
+    def lock(self):
+        return exclusive_lock(self.mind.home / "authority.lock")
+
+    def edit(self):
+        return self.engine.edit(ADMIN, self.engine.revision(ADMIN, SCOPE))
+
+    def latest(self, key, kind="source"):
+        return ontology._latest(self.tz, self.engine, SCOPE, key, kind)
+
+    def read_json(self, key, revision=None):
+        latest = self.latest(key)
+        if not latest:
+            return None
+        require(revision is None or 1 <= revision <= latest.revision)
+        return retention._body(self.engine, ADMIN, self.tz.Ref("source", key, revision or latest.revision))
+
+    def read_text(self, key, revision=None):
+        latest = self.latest(key)
+        require(latest and (revision is None or 1 <= revision <= latest.revision))
+        ref = self.tz.Ref("source", key, revision or latest.revision)
+        record = self.engine.read(ADMIN, ref)
+        return {"text": record["text"], "sha256": record["sha256"], "ref": ref.data(), "revision": ref.revision}
+
+    def put_json(self, change, key, body):
+        return ontology._put(self.tz, self.engine, change, SCOPE, key, body)
+
+    def put_text(self, change, key, text):
+        prior = self.latest(key)
+        return change.source(key, SCOPE, text, prior=prior)
+
+    def _brief_key(self, job):
+        return job + "-brief"
+
+    def _charter_key(self, job):
+        return job + "-charter"
+
+    def _job_key(self, job):
+        return job + "-job"
+
+    def _text_key(self, document):
+        return document + "-text"
+
+    def _doc_key(self, document):
+        return document + "-doc"
+
+    def _claim_key(self, claim):
+        return claim + "-claim"
+
+    def _position_key(self, job):
+        return job + "-position"
+
+    def _assessment_key(self, document, dimension):
+        return document + "-" + dimension[:24]
+
+    def lexicon(self):
+        loaded = optional._load(
+            "mahalath.tirzah_intake",
+            __import__("pathlib").Path(__import__("os").environ["ABIGAIL_M2_MAHALATH_ROOT"]),
+            optional.MAHALATH,
+        )
+        return loaded.TirzahLexicon(self.engine, ADMIN, LEX)
+
+    def ensure_lexicon(self):
+        lex = self.lexicon()
+        if not ontology._latest(self.tz, self.engine, LEX, lex.key("meanings"), "contract"):
+            lex.configure()
+        return lex
+
+    def articulate(self, label, sense):
+        """Admit one Mahalath meaning when the label occurs in the sense."""
+        if label.casefold() not in sense.casefold():
+            return {"status": "not-articulated", "reason": "The sense does not contain the label."}
+        lex = self.ensure_lexicon()
+        name = "occ-" + digest(label, sense)[:20]
+        occurrence = ontology._latest(self.tz, self.engine, LEX, lex.key(name))
+        if not occurrence:
+            occurrence = lex.record_input(name, sense, speaker="Abigail")
+        grounds = lex.occurrences(occurrence, label, "research")
+        require(grounds)
+        definition = lex.admit(label, sense, grounds)
+        return {
+            "status": "articulated",
+            "reference": ["entity", definition.meaning_id, int(definition.revision)],
+            "label": label,
+        }
+
+    def open_brief(self, brief, ceiling=None):
+        checked = validate_brief(brief, ceiling)
+        job = "rq" + digest(checked["question"], checked["purpose"], checked["scope"])[:24]
+        with self.lock():
+            if self.read_json(self._job_key(job)):
+                return job
+            self.ensure_lexicon()
+            with self.edit() as change:
+                brief_ref = self.put_json(change, self._brief_key(job), checked)
+                charter = json.dumps(
+                    {
+                        "reading": checked["reading"],
+                        "alternative": checked["alternative"],
+                        "discriminating": checked["discriminating"],
+                    },
+                    sort_keys=True,
+                )
+                charter_ref = self.put_text(change, self._charter_key(job), charter)
+            work = self._stage(job, checked, brief_ref, charter_ref)
+            record = {
+                "id": job,
+                "status": "briefed",
+                "label": checked["label"],
+                "work": work.data(),
+                "brief": brief_ref.data(),
+                "charter": charter_ref.data(),
+                "budget": checked["budget"],
+                "spent": {"queries": 0, "fetches": 0, "model_calls": 0, "retries": 0},
+                "seeds": [],
+                "discovered": [],
+                "queries": [],
+                "documents": [],
+                "passages": [],
+                "claims": [],
+                "positions": [],
+                "events": [],
+                "corrections": [],
+                "reopening": "",
+                "boundary": AUTHORITY,
+                "checks": (
+                    "Deterministic checks confirm disclosure, destination, size, provenance, role vocabulary "
+                    "and revision identity. They do not decide whether a passage is true or whether the evidence "
+                    "is sufficient. Misleading public text can still influence a model's reading."
+                ),
+            }
+            with self.edit() as change:
+                self.put_json(change, self._job_key(job), record)
+                listed = self.read_json(JOBS) or {"jobs": []}
+                if job not in listed["jobs"]:
+                    listed["jobs"].append(job)
+                    self.put_json(change, JOBS, listed)
+        return job
+
+    def _stage(self, job, brief, brief_ref, charter_ref, *, context="initial"):
+        deborah = module("deborah")
+        request = deborah.Inquiry(
+            brief["purpose"],
+            brief["question"],
+            json.dumps({"job": job, "scope": brief["scope"], "phase": context}, sort_keys=True),
+            (brief["reading"], brief["alternative"]),
+            (brief_ref, charter_ref),
+            max_attempts=3,
+        )
+        key = job if context == "initial" else job + "r" + digest(context)[:8]
+        with self.edit() as change:
+            change.require_current(brief_ref, charter_ref)
+            return change.work(key, SCOPE, request.payload(), trigger=brief_ref)
+
+    def brief(self, job):
+        record = self.job(job)
+        return self.read_json(record["brief"][1], record["brief"][2])
+
+    def job(self, job):
+        record = self.read_json(self._job_key(job))
+        require(record and record["id"] == job)
+        return record
+
+    def _write(self, record):
+        with self.edit() as change:
+            self.put_json(change, self._job_key(record["id"]), record)
+
+    def save(self, record):
+        with self.lock():
+            self._write(record)
+        return self.job(record["id"])
+
+    def public_brief(self, job):
+        brief = self.brief(job)
+        return {key: value for key, value in brief.items() if key != "private_note"}
+
+    def seed(self, job, url, purpose, stance):
+        normalised = inspect_url(url)
+        require(stance in STANCES and 0 < len(purpose.strip()) <= 240)
+        with self.lock():
+            record = self.job(job)
+            require(record["status"] == "briefed")
+            require(all(row["url"] != normalised for row in record["seeds"]))
+            record["seeds"].append(
+                {
+                    "url": normalised,
+                    "purpose": purpose.strip(),
+                    "stance": stance,
+                    "fetch": "allowed",
+                    "supplied_by": "user",
+                }
+            )
+            record["events"].append({"event": "seed", "url": normalised, "stance": stance})
+            self._write(record)
+        return normalised
+
+    def _unknowns(self, document, scope):
+        rows = []
+        for dimension in DIMENSIONS:
+            rows.append(
+                {
+                    "document": document,
+                    "dimension": dimension,
+                    "band": "unknown",
+                    "grounds": "No assessment has been made.",
+                    "assessor": "unspecified",
+                    "revision": 1,
+                    "uncertainty": "unknown",
+                    "scope": scope,
+                }
+            )
+        return rows
+
+    def add_document(self, job, fetched, *, label, origin_url=None, relation="instrument", purpose=""):
+        """Store one retrieved or user-supplied document. Text stays untrusted."""
+        require(label in ("fetched", "user-supplied", "fixture", "live"))
+        url = fetched["canonical_url"]
+        document = "d" + digest(url)[:12]
+        text = fetched.get("text") or ""
+        with self.lock():
+            record = self.job(job)
+            require(document not in record["documents"])
+            with self.edit() as change:
+                text_ref = self.put_text(change, self._text_key(document), text or url)
+            body = {
+                "id": document,
+                "canonical_url": url,
+                "requested_url": fetched.get("requested_url", url),
+                "publisher": urlsplit_host(url),
+                "fingerprint": fetched["fingerprint"],
+                "retrieved_at": fetched["retrieved_at"],
+                "content_type": fetched["content_type"],
+                "text": text_ref.data(),
+                "text_revision": text_ref.revision,
+                "interpretable": bool(fetched.get("interpretable")),
+                "truncated": bool(fetched.get("truncated")),
+                "untrusted": True,
+                "label": label,
+                "origin": digest(origin_url or url),
+                "origin_url": origin_url or url,
+                "relation": relation,
+                "purpose": purpose,
+                "cites": list(fetched.get("cites") or []),
+                "assessments": self._unknowns(document, self.public_brief(job)["scope"][:120]),
+            }
+            with self.edit() as change:
+                self.put_json(change, self._doc_key(document), body)
+            record = self.job(job)
+            record["documents"].append(document)
+            record["events"].append({"event": "document", "id": document, "url": url, "label": label})
+            self._write(record)
+        return document
+
+    def document(self, document, revision=None):
+        return self.read_json(self._doc_key(document), revision)
+
+    def claims_for(self, job):
+        record = self.job(job)
+        return [self.read_json(self._claim_key(claim)) for claim in record["claims"]]
+
+    def add_claim(self, job, document, candidate, scrutiny):
+        doc = self.document(document)
+        require(doc and doc["interpretable"])
+        text = self.read_text(doc["text"][1], doc["text_revision"])
+        require(text["text"][candidate["start"]:candidate["end"]] == candidate["excerpt"])
+        with self.lock():
+            record = self.job(job)
+            claim = "c" + digest(document, candidate["excerpt"], candidate["assertion"], len(record["claims"]))[:10]
+            passage = "p" + claim[1:]
+            body = {
+                "id": claim,
+                "passage": passage,
+                "document": document,
+                "assertion": candidate["assertion"],
+                "role": candidate["role"],
+                "uncertainty": candidate["uncertainty"],
+                "status": "active",
+                "start": candidate["start"],
+                "end": candidate["end"],
+                "excerpt": candidate["excerpt"],
+                "text_revision": doc["text_revision"],
+                "fingerprint": doc["fingerprint"],
+                "canonical_url": doc["canonical_url"],
+                "publisher": doc["publisher"],
+                "origin": doc["origin"],
+                "untrusted": True,
+                "scrutiny": scrutiny,
+            }
+            passage_body = {
+                "id": passage,
+                "document": document,
+                "start": candidate["start"],
+                "end": candidate["end"],
+                "excerpt": candidate["excerpt"],
+                "text_revision": doc["text_revision"],
+                "untrusted": True,
+            }
+            with self.edit() as change:
+                self.put_json(change, self._claim_key(claim), body)
+                self.put_json(change, passage + "-passage", passage_body)
+            record = self.job(job)
+            record["claims"].append(claim)
+            record["passages"].append(passage)
+            record["events"].append({"event": "claim", "id": claim, "role": candidate["role"]})
+            self._write(record)
+        return claim
+
+    def revise_assessment(self, job, document, assessment, assessor):
+        checked = validate_assessment(assessment)
+        require(assessor in ("model", "operator", "fixture") and document in self.job(job)["documents"])
+        key = self._assessment_key(document, checked["dimension"])
+        with self.lock():
+            doc = self.document(document)
+            prior = next(row for row in doc["assessments"] if row["dimension"] == checked["dimension"])
+            revised = {
+                **checked,
+                "document": document,
+                "assessor": assessor,
+                "revision": prior["revision"] + 1,
+            }
+            require(revised["revision"] >= 2)
+            doc["assessments"] = [
+                revised if row["dimension"] == checked["dimension"] else row for row in doc["assessments"]
+            ]
+            with self.edit() as change:
+                self.put_json(change, self._doc_key(document), doc)
+            record = self.job(job)
+            record["events"].append(
+                {
+                    "event": "assessment",
+                    "document": document,
+                    "dimension": checked["dimension"],
+                    "revision": revised["revision"],
+                }
+            )
+            self._write(record)
+        return revised
+
+    def add_position(self, job, public, evidence, objection, reopening, uncertainty, because):
+        claims = {row["id"]: row for row in self.claims_for(job) if row["status"] == "active"}
+        require(evidence in claims and claims[evidence]["role"] == "supports")
+        require(objection in claims and claims[objection]["role"] in ("undermines", "context"))
+        require(0 < len(public.strip()) <= 240 and 0 < len(reopening.strip()) <= 240)
+        require(0 < len(uncertainty.strip()) <= 240 and 0 < len(because.strip()) <= 240)
+        with self.lock():
+            record = self.job(job)
+            previous = self.position(job) if record["positions"] else None
+            source_changed = []
+            interpretation_changed = []
+            if previous:
+                already = set(previous.get("source_changed") or [])
+                for item in record["corrections"]:
+                    if item["document"] not in already and item["document"] not in source_changed:
+                        source_changed.append(item["document"])
+                if previous["public"] != public.strip() and not source_changed:
+                    interpretation_changed = ["position"]
+            meaning = self.articulate("national appropriation", public.strip())
+            body = {
+                "public": public.strip(),
+                "scope": self.public_brief(job)["scope"],
+                "evidence": evidence,
+                "objection": objection,
+                "reopening": reopening.strip(),
+                "uncertainty": uncertainty.strip(),
+                "because": because.strip(),
+                "source_changed": source_changed,
+                "interpretation_changed": interpretation_changed,
+                "meaning": meaning,
+                "authority": AUTHORITY,
+                "revision": 1 if not previous else previous["revision"] + 1,
+            }
+            with self.edit() as change:
+                ref = self.put_json(change, self._position_key(job), body)
+            body["stored"] = ref.data()
+            record = self.job(job)
+            record["positions"].append(ref.revision)
+            record["reopening"] = body["reopening"]
+            record["events"].append({"event": "position", "revision": body["revision"]})
+            self._write(record)
+        return self.position(job)
+
+    def position(self, job, revision=None):
+        key = self._position_key(job)
+        latest = self.latest(key)
+        if not latest:
+            return None
+        return self.read_json(key, revision)
+
+    def correct(self, job, document, text, label):
+        """Revise one document. Dependent claims wait. Unrelated claims stay active."""
+        require(isinstance(label, str) and (label.startswith("fixture:") or label.startswith("live:")))
+        require(isinstance(text, str) and 0 < len(text) <= 16_000)
+        with self.lock():
+            record = self.job(job)
+            require(document in record["documents"])
+            doc = self.document(document)
+            previous = doc["fingerprint"]
+            with self.edit() as change:
+                text_ref = self.put_text(change, self._text_key(document), text)
+            doc["text"] = text_ref.data()
+            doc["text_revision"] = text_ref.revision
+            doc["fingerprint"] = hashlib.sha256(text.encode()).hexdigest()
+            doc["label"] = label
+            require(doc["fingerprint"] != previous)
+            with self.edit() as change:
+                self.put_json(change, self._doc_key(document), doc)
+            pending = []
+            for claim in list(record["claims"]):
+                body = self.read_json(self._claim_key(claim))
+                if body["document"] != document or body["status"] != "active":
+                    continue
+                body["status"] = "pending"
+                body["pending_reason"] = "source-corrected"
+                with self.edit() as change:
+                    self.put_json(change, self._claim_key(claim), body)
+                pending.append(claim)
+            record = self.job(job)
+            record["corrections"].append(
+                {"document": document, "label": label, "fingerprint": doc["fingerprint"], "pending": pending}
+            )
+            record["events"].append({"event": "correction", "document": document, "label": label})
+            self._write(record)
+        return {"document": document, "pending": pending, "label": label}
+
+    def reopen(self, job):
+        """A later explicit enquiry after a correction. The original work stays done."""
+        with self.lock():
+            record = self.job(job)
+            brief = self.brief(job)
+            brief_ref = self.tz.Ref(*record["brief"])
+            charter_ref = self.tz.Ref(*record["charter"])
+            phase = "reconsider-" + str(len(record["corrections"]))
+            work = self._stage(job, brief, brief_ref, charter_ref, context=phase)
+            record = self.job(job)
+            record["work"] = work.data()
+            record["status"] = "briefed"
+            record["spent"] = {"queries": 0, "fetches": 0, "model_calls": 0, "retries": 0}
+            self._write(record)
+        return work.data()
+
+    def shared_origins(self, job):
+        groups = {}
+        for document in self.job(job)["documents"]:
+            doc = self.document(document)
+            groups.setdefault(doc["origin"], {"origin": doc["origin"], "origin_url": doc["origin_url"], "relation": doc["relation"], "documents": []})
+            groups[doc["origin"]]["documents"].append(document)
+        return [row for row in groups.values() if len(row["documents"]) > 1]
+
+    def answers(self, job, revision=None):
+        """Read a later session's answers from persisted records only."""
+        record = self.job(job)
+        position = self.position(job, revision)
+        require(position)
+        claims = {row["id"]: row for row in self.claims_for(job)}
+        evidence = claims[position["evidence"]]
+        objection = claims[position["objection"]]
+        active = [row for row in claims.values() if row["status"] == "active"]
+        corrected = {item["document"] for item in record["corrections"]}
+        unaffected = [
+            row["id"] for row in active if row["document"] not in corrected and row["id"] != position["evidence"]
+        ]
+        return {
+            "position": position["public"],
+            "scope": position["scope"],
+            "revision": position["revision"],
+            "authority": position["authority"],
+            "strongest_evidence": {
+                "id": evidence["id"],
+                "assertion": evidence["assertion"],
+                "url": evidence["canonical_url"],
+                "role": evidence["role"],
+            },
+            "strongest_objection": {
+                "id": objection["id"],
+                "assertion": objection["assertion"],
+                "url": objection["canonical_url"],
+                "role": objection["role"],
+            },
+            "shared_origins": self.shared_origins(job),
+            "changed": {
+                "previous": position["revision"] - 1 or None,
+                "because": position["because"],
+                "source_changed": position["source_changed"],
+                "interpretation_changed": position["interpretation_changed"],
+            },
+            "reopen": position["reopening"],
+            "unaffected": unaffected,
+            "uncertainty": position["uncertainty"],
+            "meaning": position["meaning"],
+        }
+
+
+def urlsplit_host(url):
+    from urllib.parse import urlsplit
+
+    return urlsplit(url).hostname or ""

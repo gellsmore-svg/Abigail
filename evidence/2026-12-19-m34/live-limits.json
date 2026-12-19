@@ -1,0 +1,29 @@
+{
+  "label": "limits-recorded",
+  "recorded_before_live_call": true,
+  "limits": {
+    "queries": 3,
+    "fetches": 3,
+    "model_calls": 5,
+    "retries": 1,
+    "elapsed_seconds": 180,
+    "fetch_bytes": 200000,
+    "redirects": 2,
+    "timeout_seconds": 8,
+    "excerpt_chars": 500,
+    "content_types": [
+      "text/html",
+      "text/plain",
+      "application/xhtml+xml",
+      "application/pdf"
+    ]
+  },
+  "budget": {
+    "queries": 3,
+    "fetches": 3,
+    "model_calls": 5,
+    "retries": 1,
+    "elapsed_seconds": 180
+  },
+  "over_budget_refused": true
+}

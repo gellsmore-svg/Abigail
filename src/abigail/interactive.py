@@ -670,10 +670,11 @@ def main(argv=None):
     retain_cfg.add_argument("state", choices=("enable", "disable", "status"))
     retain_cfg.add_argument("--domain")
     actions.add_parser("retained")
-    from . import bridge_cli, intent_cli, maturation, ontology
+    from . import bridge_cli, intent_cli, maturation, ontology, research_cli
 
     bridge_cli.commands(actions)
     intent_cli.commands(actions)
+    research_cli.commands(actions)
     maturation.commands(actions)
     ontology.commands(actions)
     claude_files = actions.add_parser("claude-files")
@@ -722,6 +723,13 @@ def main(argv=None):
     if action.startswith("ci-"):
         try:
             result = intent_cli.execute(mind, args)
+        except (ValueError, KeyError, TypeError, OSError, InterruptedError):
+            result = {"status": "unavailable"}
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    if action.startswith("rq-"):
+        try:
+            result = research_cli.execute(mind, args)
         except (ValueError, KeyError, TypeError, OSError, InterruptedError):
             result = {"status": "unavailable"}
         print(json.dumps(result, ensure_ascii=False, indent=2))

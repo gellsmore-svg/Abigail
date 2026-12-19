@@ -505,3 +505,25 @@ The command verifies the new pins and a read of the existing memory scope
 before changing the profile. Preview and reinstall Codex hooks if the Abigail
 executable changed. Regenerate the temporary Claude files when moving to a new
 executable or new optional supplier pin.
+
+## Optional M3.4 research
+
+Use a disposable mind and the five pinned supplier roots. A research job is
+explicit. Nothing in this section runs on a schedule. The brief, including the
+question, the current reading, the alternative, the discriminating evidence and
+the budget, is stored before a search or a fetch. Search hits are not evidence
+until a passage is fetched and an excerpt is located in it.
+
+```bash
+abigail --mind "$mind" rq-open --brief "$brief"
+abigail --mind "$mind" rq-seed "$job" --url "$url" --purpose "$purpose" --stance contrasting
+abigail --mind "$mind" rq-inspect "$job"
+abigail --mind "$mind" rq-run "$job"
+abigail --mind "$mind" rq-answer "$job"
+```
+
+`rq-resume` repeats a job that stopped because the provider was unavailable or
+the call was interrupted. `rq-answer --revision 1` reads an earlier position.
+The enforced boundary and the remaining risk of misleading public text are
+described in [M3.4 research](m34-research.md). Offline replay is
+`python scripts/replay-m34.py`. It does not call a live search or a live model.

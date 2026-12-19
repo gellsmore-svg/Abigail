@@ -128,7 +128,8 @@ def invoke(command, prompt, cancelled):
                         continue
                     if process.returncode:
                         _check_limit(output + diagnostics)
-                        raise OSError("Frontier CLI failed.")
+                        detail = diagnostics.decode("utf-8", errors="replace").strip().replace("\n", " ")[:180]
+                        raise OSError("Frontier CLI failed." + (": " + detail if detail else ""))
                     return output
                 raise InterruptedError
             finally:
