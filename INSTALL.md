@@ -2,6 +2,13 @@
 
 Maintained installation entry point. Last reviewed 11 December 2026. Audience: the AI coding assistant executing a local installation on the operator's machine, including Amazon Kiro IDE or CLI. This is an installation task, not a development task. Do the commands and checks locally, report results, do not merely describe them. Do not modify or push upstream repositories, approve IOMR proposals, or start background cognition.
 
+## M3.3 development checkout
+
+Use `codex/m33-cognitive-iomr` based on M3.2 `d4f4e4fdd98f7d8db9994b053da0cca4dbfc8daa`.
+No supplier pin changed. See the [operator guide](docs/m26-quickstart.md#optional-m33-cognitive-iomr)
+and [collective report](evidence/2026-12-19-m33/COLLECTIVE-INTEGRATION-REPORT.md).
+Keep REM execution, provider disclosure and SCL references opt-in.
+
 ## M3.2 development checkout
 
 The isolated `codex/m32-cross-domain-integration` branch builds on M3.1 commit

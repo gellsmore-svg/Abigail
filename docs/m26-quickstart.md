@@ -2,6 +2,99 @@
 
 Install Abigail in a local virtual environment. The tested environment is Linux on WSL with Python 3.11/3.12, Codex 0.174.0 and the exact [supplier manifest](../design-work/initial-product-iomr/m2-supplier-pins.json). Keep the mind in an operator-controlled directory outside the project. Use existing Codex sign-in.
 
+## Optional M3.3 cognitive IOMR
+
+Use a disposable mind with one authorised retention domain. The trusted operator controls
+the local stores, grants and supplier checkouts. Protect these directories and their backups.
+Never use an Ed project or a production mind for these exercises. Use the M3.2 supplier
+bootstrap below and export the absolute pinned checkout paths in the same shell.
+
+```bash
+export PYTHONPATH="$PWD/src"
+export ABIGAIL_M2_TIRZAH_ROOT="$trial/suppliers/tirzah"
+export ABIGAIL_M2_KETURAH_ROOT="$trial/suppliers/keturah"
+export ABIGAIL_M2_MAHALATH_ROOT="$trial/suppliers/mahalath"
+export ABIGAIL_M2_MILCAH_ROOT="$trial/suppliers/milcah"
+export ABIGAIL_M2_DEBORAH_ROOT="$trial/suppliers/deborah"
+export ABIGAIL_TIRZAH_ROOT="$ABIGAIL_M2_TIRZAH_ROOT"
+python scripts/replay-m33.py
+python -m pytest -q tests/test_intent.py
+```
+
+Replay uses only synthetic reports and captured decisions. For read-only canonical
+correspondence and its regression test, additionally export `ABIGAIL_M2_SCL_ROOT` pointing
+at the reviewed SCL checkout `fa63acd021f1f3aba673775b726a42e20078c318`.
+
+Review the retained statements, attributions, keys and exact revisions using
+`abigail --mind "$mind" retained`. Set the shell variables below from this review.
+One grant covers the selected complete statements and their attributions for one purpose
+and provider. Tag their provenance using declaration, observation, report, method,
+organisation, product, constraint, comparison, request, clarification or inference.
+The tags describe the input, without deciding whether its contents are true.
+
+```bash
+purpose='Understand the reported aims and unresolved constraints'
+abigail --mind "$mind" ci-grant --revision 0 --purpose "$purpose" --provider codex \
+  --input "$first" "$first_revision" declaration --input "$second" "$second_revision" organisation
+abigail --mind "$mind" ci-inspect
+abigail --mind "$mind" ci-inspect s1
+abigail --mind "$mind" ci-stage --mode hybrid --trigger s1 --question 'What aims conflict and what would distinguish them?'
+```
+
+Use the returned work ID for `job`. Only `ci-run` and `ci-ask` below invoke a model.
+They spend provider capacity and disclose authorised data, including questions, selected
+meanings and public decisions. Run only when authorised. The Claude alternative requires
+its own mind granted to `claude` and uses `--provider claude --model opus`.
+
+```bash
+abigail --mind "$mind" ci-run "$job" --provider codex --model gpt-6.3-astra --seconds 240 --idle 30
+abigail --mind "$mind" ci-work "$job"
+abigail --mind "$mind" ci-inspect
+abigail --mind "$mind" ci-ask --provider codex --model gpt-6.3-astra 'What remains unresolved?'
+```
+
+Use `ci-inspect KEY` for a cognitive item, relationship, type, dispute, source handle,
+meaning ID, named term or SCL target. For an older item use `ci-inspect KEY --revision 1`.
+Use `ci-work JOB --revision N` for a historical work transition. Check the publication
+receipt separately from Deborah's completion. Foreground activity or `pause` interrupts
+work. After `resume`, explicitly repeat the same run to resume a claim, recover a
+checkpoint or finish a pending publication. Each job has three attempts. Staging the
+same trigger and question against the same grant is idempotent.
+
+Append an authorised new source with `ci-grant` using the same purpose, provider and
+current grant revision. Give a later cycle its new input handle, for example
+`ci-stage --trigger s3 --reopen "$dispute" --question 'Does the clarification narrow the conflict?'`.
+Use a pending item as trigger for semantic review. No job runs automatically.
+`ci-revoke` permanently closes application access to this notebook. A superseded or
+inaccessible source also blocks reads. Start a fresh authorised notebook when necessary.
+Previously sent data cannot be retracted from a provider.
+
+For the synthetic quiet example use these commands only where the selected occurrence
+and revised scope have been verified. A term references a Mahalath meaning. A role binding
+names the aspect of a particular item to which the meaning applies.
+
+```bash
+abigail --mind "$mind" ci-define quiet --revision 0 --ground s1 --label quiet \
+  --sense 'No audible alerts on night duty' --function property-denoting --function contextual
+abigail --mind "$mind" ci-bind "$key" --revision "$revision" --term quiet --term-revision 1 \
+  --role applicability --reason 'Bound to this duty only'
+abigail --mind "$mind" ci-define quiet --revision 1 --ground s1 --basis s3 --label quiet \
+  --sense 'No audible alerts during live takes' --function property-denoting --function contextual
+```
+
+Use `ci-rename`, `ci-withdraw`, `ci-split` or `ci-reconcile` with the key, exact
+`--revision` and `--reason`. Rename takes `--label`. Split takes `--children FILE`, a
+JSON array of two objects with new key, label, sense and grounds (source handles)
+covering the parent's evidence. Reconcile takes `--other KEY` and produces an explicit
+local relationship. Withdraw that relationship to reverse the reconciliation.
+
+Use `ci-reference HANDLE --project PATH --layer metamodel --identity Intent --model-revision DIGEST`
+or select `--layer product` and a canonical record ID. Review the excerpt and authorise
+disclosure of the target to this notebook's provider first. The model revision is the
+exact SCL revision from `get_context`. A proposal candidate or Git commit cannot substitute.
+No command here changes SCL. The [report](../evidence/2026-12-19-m33/COLLECTIVE-INTEGRATION-REPORT.md)
+describes the bounded live trials and limitations.
+
 ## Optional M3.2 cross-domain integration
 
 Use a separate operator-controlled integration mind for each purpose. The local operator
