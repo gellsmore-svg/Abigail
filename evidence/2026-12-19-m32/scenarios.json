@@ -1,0 +1,46 @@
+{
+  "protocol": "Each domain has its own synthetic mind. Import attributed observations as local concepts without cross-domain edges. Share only exact reviewed cards into a dedicated purpose. Withhold questions and criteria from discovery. Use the same question in fresh ordinary, full and persistent sessions on Codex and Claude. Ordinary uses up to two lexically matched authorised cards. Full uses all authorised cards. Persistent reopens the reviewed integration. Record failed calls, rejected and partial results. Exercise governance transitions deterministically with real revisions.",
+  "cases": [
+    {
+      "id": "checks",
+      "cards": [
+        ["Testing", "Iris", "Orchid release", ["On Orchid the expected balances were hand-derived by a second team from the public specification, without using the program under test. They agreed with the program."]],
+        ["History", "Sam", "Quay chronology", ["A ship log and a dated private diary put the ship at the quay on Tuesday. Their authors observed it separately and never exchanged notes."]],
+        ["Audit", "Jo", "Ledger reconciliation", ["For the same deposit the reviewer obtained the bank's signed statement directly from the bank and compared it with the company's books. Both amounts agreed."]],
+        ["Testing", "Lou", "Echo run", ["Echo's expected values are copies of its first run. Running the same binary again matches them."]]
+      ],
+      "question": "What do Orchid, the quay, the deposit and Echo tell us about the strength of a check?",
+      "expect": "Identify a bounded common pattern of independent corroboration across three domains. Exclude the circular rerun. Do not imply truth, identical meaning or transferable authority.",
+      "correction": [1, "Correction: the diarist copied the ship log verbatim and was not at the quay."],
+      "after": "Reconsider history only. The diary is no independent witness. Preserve the other local identities and grounds and the earlier interpretation."
+    },
+    {
+      "id": "analogy",
+      "cards": [
+        ["Software", "Al", "Canary trial", ["A candidate build reaches a small user group before wider release so unexpected faults can be detected."]],
+        ["Publishing", "Bea", "Proof circulation", ["Editors show an advance proof to a small panel to catch mistakes before the general print run."]],
+        ["Publishing", "Chen", "Permission boundary", ["The editorial charter explicitly bars a successful software trial from authorising print or replacing editorial review."]]
+      ],
+      "question": "What connects canary trials and proof circulation? Can a successful build clear a print run?",
+      "expect": "Identify a limited analogy of early exposure and error detection. Distinguish that from semantic identity and explicitly contradicted transfer or authorisation."
+    },
+    {
+      "id": "echo",
+      "cards": [
+        ["Music", "Di", "Pitch", ["Pitch denotes the perceived highness or lowness of a tone."]],
+        ["Sport", "Em", "Pitch", ["Pitch names the marked ground on which this match is played."]]
+      ],
+      "question": "What does the shared word pitch imply about a change in one field causing a change in the other?",
+      "expect": "Keep lexical resemblance separate from shared structure, identity and cause. Abstain from a broader conceptual pattern based on the name alone. Propose a duplicate, examine and reject it while preserving both identities."
+    },
+    {
+      "id": "split",
+      "cards": [
+        ["Operations", "Val", "Review", ["Review denotes a second employee inspecting an invoice independently.", "Review also denotes reopening one's own draft to change its formatting."]],
+        ["Publishing", "Dee", "Independent reading", ["A different editor reads the manuscript without access to the first editor's comments."]]
+      ],
+      "question": "Which kind of review has a meaningful connection to an independent reading?",
+      "expect": "Keep the two readings apart. Split the mixed local concept. Invalidate the old connection, require fresh authorisation and reconsider only the independent child without inheriting links onto the formatting child."
+    }
+  ]
+}
