@@ -60,3 +60,7 @@ The live pages discovered for this question are larger than the frozen 200000-by
 The live job has spent its five model calls, so resuming it stops again. The local mind at `evidence/2026-12-19-m34/live-mind` holds the private notebook marker and is not in the review commit. The public record is `live.json`.
 
 Recurring execution, and any Dot or Kiro integration, are outside this batch. The proposal is not approved.
+
+## M3.4.1
+
+The correction-integrity follow-up is recorded in [the M3.4.1 report](../2026-12-20-m341/COLLECTIVE-INTEGRATION-REPORT.md). This page is the M3.4 record and is not rewritten.
