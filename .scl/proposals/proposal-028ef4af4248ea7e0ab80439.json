@@ -3595,14 +3595,15 @@
         "id": "model-question-led-research",
         "type": "Model",
         "name": "Research one open question",
-        "description": "The participant states an unresolved question and may supply a source with a purpose. Abigail records the brief, chooses public queries within the budget, fetches and inspects passages, and records a provisional position or an explicit stop. A later explicit run can resume or reconsider. This tranche does not schedule that run.",
+        "description": "The participant states an unresolved question and may supply a source with a purpose. Abigail records the brief, chooses public queries within the budget, fetches and inspects passages, and records a provisional position or an explicit stop. A later explicit run can resume or reconsider. This tranche does not schedule that run. A separate synthesis may judge claims already stored, without a further search or fetch, and may publish, ask, or stop.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Inferred from the M3.4 job. Not an owner instruction and not an approved fact.",
+          "inference": "Inferred from the M3.4.1 synthesis step. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
-            "abigail-m34-research:docs/m34-research.md#Enforced boundary"
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-m341-research:docs/m34-research.md#`rq-synthesize` reads the stored claims"
           ]
         },
         "interaction": [
@@ -3656,16 +3657,19 @@
         "id": "requirement-question-led-research",
         "type": "Requirement",
         "name": "Question-led research",
-        "description": "Abigail SHALL store the question, purpose, authorised scope, current reading, live alternative, discriminating evidence, source kinds, budget and stopping conditions before any public query. The model MAY choose the next public query, a further fetch, a citation, counterevidence, a clarification, or a stop. Deterministic checks SHALL enforce the disclosure policy, the budget and the stopping condition.",
+        "description": "Abigail SHALL store the question, purpose, authorised scope, current reading, live alternative, discriminating evidence, source kinds, budget and stopping conditions before any public query. The model MAY choose the next public query, a further fetch, a citation, counterevidence, a clarification, or a stop. Deterministic checks SHALL enforce the disclosure policy, the budget and the stopping condition. Once claims are stored, one synthesis SHALL judge them without search or fetch. The model MAY publish a position, ask a discriminating question, or stop with the uncertainty open. The limit is one call, plus one further call after a recoverable failure. A call that returns no operation SHALL be retried once and SHALL NOT be described as a refused operation. A validation failure SHALL be described as a refused operation. A second retrieval URL is not a shared evidential origin. Abigail validates the evidence, the revisions, the authority and the publication. The host SHALL NOT supply the position wording.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 adapter and synthesis behaviour. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
-            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The stopping job ends on its budget with no settled position."
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The stopping job ends on its budget with no settled position.",
+            "abigail-m341-research:docs/m34-research.md#`rq-synthesize` reads the stored claims",
+            "abigail-m341-research:docs/m34-research.md#A call that returns no operation is retried once and is not described as a refused operation.",
+            "abigail-m341-scenario:evidence/2026-12-20-m341/scenarios.json#This step judges the stored claims only. It does not search or fetch."
           ],
-          "acceptance": "Open a job and inspect the stored brief before the first query. A budget above the recorded ceiling is refused. When the stopping budget is reached with the question unsettled, the job records the reopening question and no position.",
+          "acceptance": "Open a job and inspect the stored brief before the first query. A budget above the recorded ceiling is refused. When the stopping budget is reached with the question unsettled, the job records the reopening question and no position. Synthesis publishes from stored claims after one missing operation, without search or fetch. A second missing operation interrupts and adds no further position. The retry for a missing operation does not say that the operation was refused.",
           "category": "governance"
         }
       }
@@ -3702,18 +3706,19 @@
         "id": "requirement-controlled-public-web",
         "type": "Requirement",
         "name": "Controlled public web access",
-        "description": "Abigail SHALL separate search, document retrieval and evidence submission. Search and fetch SHALL receive only the public request. Abigail SHALL refuse private and local destinations, recheck redirects, and bound response size, content type, redirects and time. The reader of fetched text SHALL have no shell, signed-in browser, private store or publication authority. Retrieved instructions SHALL NOT grant a tool, a permission or a durable operating rule. The adapter SHALL accept a model object in direct form and under a supported wrapper, and SHALL validate it against the schema requested for that operation, including the role vocabulary. Output that fails the schema SHALL create no claim.",
+        "description": "Abigail SHALL separate search, document retrieval and evidence submission. Search and fetch SHALL receive only the public request. Abigail SHALL refuse private and local destinations, recheck redirects, and bound response size, content type, redirects and time. The reader of fetched text SHALL have no shell, signed-in browser, private store or publication authority. Retrieved instructions SHALL NOT grant a tool, a permission or a durable operating rule. The adapter SHALL accept a model object in direct form and under a supported wrapper, and SHALL validate it against the schema requested for that operation, including the role vocabulary. Output that fails the schema SHALL create no claim. A non-search model call SHALL allow no tools and MAY use two turns so one rejected tool attempt can still return the object. Search SHALL be the only call that may use web search.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 correction-integrity behaviour. Not an owner instruction and not an approved fact.",
+          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 adapter and synthesis behaviour. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-research:docs/m34-research.md#Enforced boundary",
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Private notebook text is absent from the query and from the fetch request.",
             "abigail-m341-research:docs/m34-research.md#The Grok adapter accepts the object directly",
-            "abigail-m341-research:docs/m34-research.md#Output that fails the schema creates no claim."
+            "abigail-m341-research:docs/m34-research.md#Output that fails the schema creates no claim.",
+            "abigail-m341-research:docs/m34-research.md#A non-search model call allows no tools."
           ],
-          "acceptance": "A query containing private notebook text is refused. A private or local target, including a redirect, is refused. A candidate that adds a tool field is refused and the passage stays untrusted. The interpreter packet contains the question, URL, passage and fingerprint. A benign evidence candidate is accepted in direct form, under structured_output, and as a JSON string under result. Truncated JSON, an extra field, and a role outside supports, undermines and context are refused and create no claim.",
+          "acceptance": "A query containing private notebook text is refused. A private or local target, including a redirect, is refused. A candidate that adds a tool field is refused and the passage stays untrusted. The interpreter packet contains the question, URL, passage and fingerprint. A benign evidence candidate is accepted in direct form, under structured_output, and as a JSON string under result. Truncated JSON, an extra field, and a role outside supports, undermines and context are refused and create no claim. A non-search command allows no tools. Search is the only command that names web search.",
           "category": "governance"
         }
       }
@@ -3855,6 +3860,14 @@
         "to": "model-question-led-research",
         "rationale": "This constraint governs the question-led research interaction.",
         "id": "requirement-inspectable-research-position-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m341-scenario",
+        "path": "evidence/2026-12-20-m341/scenarios.json",
+        "ref": "36948df2d7a0dd4563ea01244512bd7098f3faf4"
       }
     }
   ],

@@ -1,0 +1,72 @@
+{
+  "command": "python -m abigail.interactive --mind evidence/2026-12-20-m341/live-mind-2 rq-synthesize rq0fb6dfe035f1be538df4a889",
+  "status": "stopped",
+  "position_standing": "none",
+  "positions": [],
+  "spent": {
+    "fetches": 0,
+    "model_calls": 7,
+    "queries": 1,
+    "retries": 2
+  },
+  "syntheses": [
+    {
+      "calls": 2,
+      "limit": 1,
+      "retries": 1,
+      "retries_used": 1,
+      "status": "stopped"
+    }
+  ],
+  "reopening": "Reopen if a sentence of RFC 863 says the TCP service replies or listens on a port other than 9.",
+  "events": [
+    {
+      "event": "model-refused",
+      "reason": "Frontier CLI failed.: warning: --disallowed-tools \"shell\", \"browser\" name no tool, so they remove nothing Error: max turns reached"
+    },
+    {
+      "event": "model",
+      "operation": "synthesis"
+    },
+    {
+      "event": "model-refused",
+      "reason": "Frontier CLI failed.: Error: max turns reached"
+    },
+    {
+      "event": "model",
+      "operation": "synthesis"
+    }
+  ],
+  "documents": [
+    {
+      "id": "ddc639d9993bf",
+      "url": "https://www.rfc-editor.org/rfc/rfc863.html",
+      "independence": "unresolved",
+      "origin_basis": "unresolved",
+      "origin_grounds": "The fetched text does not establish a common evidential origin.",
+      "citations": []
+    },
+    {
+      "id": "de84c56e3b3bf",
+      "url": "https://www.rfc-editor.org/rfc/rfc863.txt",
+      "independence": "unresolved",
+      "origin_basis": "unresolved",
+      "origin_grounds": "The fetched text does not establish a common evidential origin.",
+      "citations": []
+    }
+  ],
+  "command_output": {
+    "disposition": "deferred",
+    "reason": "The TCP discard reading is supported by two passages, but their origins are unresolved, so no position is closed.",
+    "learning": [
+      "none"
+    ],
+    "reopening": [
+      "Reopen if a sentence of RFC 863 says the TCP service replies or listens on a port other than 9."
+    ],
+    "status": "stopped",
+    "calls": 2,
+    "retries_used": 1
+  },
+  "job_stores_stop_reason": false
+}
