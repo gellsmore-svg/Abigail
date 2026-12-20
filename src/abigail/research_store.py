@@ -31,6 +31,8 @@ BEYOND_PREMISE = (
     "A passage supports a reading of its own document. A claim beyond that document "
     "needs another document with a different established origin."
 )
+UNPINNED_CORROBORATION = "This position names a corroborating claim and does not pin its revision."
+UNRECORDED_CORROBORATION = "This position revision does not record whether a corroborating claim was pinned."
 LABELS = ("fixture", "live", "replay")
 _STOP = frozenset(
     """a an the of to and or in on for by is are was were be been being does do did
@@ -533,22 +535,24 @@ class Notebook:
     ):
         require(0 < len(public.strip()) <= 240 and 0 < len(reopening.strip()) <= 240)
         require(0 < len(uncertainty.strip()) <= 240 and 0 < len(because.strip()) <= 240)
+        corroboration = str(corroboration or "").strip()
+        corroboration_ground = None
         with self.lock():
             evidence_ground = self._bind_ground(evidence, ("supports",))
             if applicability == "named-document":
                 if evidence_ground["document"] != document:
                     raise Unavailable("The cited passage is not on the named document.")
-                if str(corroboration or "").strip():
+                if corroboration:
                     raise Unavailable(
                         "A named-document reading cites one document. Another document is not independent support."
                     )
             elif applicability == "beyond-document":
-                other = str(corroboration or "").strip()
-                if not other:
+                if not corroboration:
                     raise Unavailable(BEYOND_PREMISE)
-                other_ground = self._bind_ground(other, ("supports",))
-                if other_ground["document"] == evidence_ground["document"] or not self._distinct_origins(
-                    evidence_ground["document"], other_ground["document"]
+                corroboration_ground = self._bind_ground(corroboration, ("supports",))
+                if (
+                    corroboration_ground["document"] == evidence_ground["document"]
+                    or not self._distinct_origins(evidence_ground["document"], corroboration_ground["document"])
                 ):
                     raise Unavailable(BEYOND_PREMISE)
             elif applicability:
@@ -588,10 +592,14 @@ class Notebook:
                 "applicability": applicability or "brief",
                 "document": document,
                 "limit": limit.strip(),
-                "corroboration": str(corroboration or "").strip(),
+                "corroboration": corroboration,
                 "evidence": evidence,
                 "objection": objection,
-                "grounds": {"evidence": evidence_ground, "objection": objection_ground},
+                "grounds": {
+                    "evidence": evidence_ground,
+                    "objection": objection_ground,
+                    "corroboration": corroboration_ground,
+                },
                 "reopening": reopening.strip(),
                 "uncertainty": uncertainty.strip(),
                 "because": because.strip(),
@@ -649,8 +657,16 @@ class Notebook:
                 pending.append(claim)
             record = self.job(job)
             position = self.position(job)
-            objection_id = position.get("objection") if position else ""
-            if position and (position["evidence"] in pending or (objection_id and objection_id in pending)):
+            cited = []
+            if position:
+                for side in ("evidence", "objection", "corroboration"):
+                    pin = (position.get("grounds") or {}).get(side)
+                    if isinstance(pin, dict) and pin.get("id"):
+                        cited.append(pin["id"])
+                    named = position.get(side)
+                    if isinstance(named, str) and named.strip():
+                        cited.append(named.strip())
+            if any(item in pending for item in cited):
                 record["position_standing"] = "awaiting-reconsideration"
             record["corrections"].append(
                 {"document": document, "label": label, "fingerprint": doc["fingerprint"], "pending": pending}
@@ -698,6 +714,8 @@ class Notebook:
 
     def _ground_view(self, position, side, claims):
         stored = (position.get("grounds") or {}).get(side) or {}
+        if not isinstance(stored, dict):
+            stored = {}
         claim_id = stored.get("id") or position[side]
         claim_revision = stored.get("claim_revision")
         body = self.read_json(self._claim_key(claim_id), claim_revision) if claim_revision else claims[claim_id]
@@ -706,12 +724,41 @@ class Notebook:
             "id": claim_id,
             "assertion": body["assertion"],
             "url": body["canonical_url"],
-            "role": body["role"],
+            "role": stored.get("role") or body["role"],
             "claim_revision": claim_revision or self.latest(self._claim_key(claim_id)).revision,
             "text_revision": stored.get("text_revision", body["text_revision"]),
-            "document": body["document"],
+            "fingerprint": stored.get("fingerprint", body["fingerprint"]),
+            "document": stored.get("document", body["document"]),
             "standing": latest["status"],
+            "pinned": bool(stored.get("id")),
         }
+
+    def _corroboration_view(self, position, claims):
+        """Show a pinned corroborating ground, or say when the revision pin is absent.
+
+        An empty corroboration is explicit: this position does not cite one. A
+        named claim without a pin is not filled in from the claim's current text.
+        A revision that records neither the name nor the pin says so.
+        """
+        grounds = position.get("grounds") if isinstance(position.get("grounds"), dict) else {}
+        has_pin_key = "corroboration" in grounds
+        pin = grounds.get("corroboration")
+        has_name = "corroboration" in position
+        named = str(position.get("corroboration") or "").strip() if has_name else ""
+        if isinstance(pin, dict) and pin.get("id"):
+            holder = {"grounds": {"corroboration": pin}, "corroboration": pin["id"]}
+            return self._ground_view(holder, "corroboration", claims)
+        if named:
+            latest = claims.get(named)
+            return {
+                "id": named,
+                "pinned": False,
+                "reason": UNPINNED_CORROBORATION,
+                "standing": latest["status"] if latest else "unknown",
+            }
+        if not has_name and not has_pin_key:
+            return {"pinned": False, "reason": UNRECORDED_CORROBORATION}
+        return None
 
     def answers(self, job, revision=None):
         """Read a later session's answers from persisted records only.
@@ -736,17 +783,31 @@ class Notebook:
         standing = record.get("position_standing") or "current"
         claims = {row["id"]: row for row in self.claims_for(job)}
         evidence = self._ground_view(position, "evidence", claims)
-        objection = self._ground_view(position, "objection", claims) if position.get("objection") else None
+        slot = self._ground_view(position, "objection", claims) if position.get("objection") else None
+        objection = slot if slot and slot.get("role") == "undermines" else None
+        context = slot if slot and slot.get("role") == "context" else None
+        corroboration = self._corroboration_view(position, claims)
         active = [row for row in claims.values() if row["status"] == "active"]
         corrected = {item["document"] for item in record["corrections"]}
-        unaffected = [
-            row["id"] for row in active if row["document"] not in corrected and row["id"] != position["evidence"]
-        ]
-        pending = standing == "awaiting-reconsideration" and not historical
-        grounds = [evidence] + ([objection] if objection else [])
+        unaffected = [row["id"] for row in active if row["document"] not in corrected]
+        pending_ids = []
+        for item in (evidence, objection, context, corroboration):
+            if item and item.get("standing") == "pending" and item.get("id"):
+                pending_ids.append(item["id"])
+        pending_ids = list(dict.fromkeys(pending_ids))
+        awaiting = (not historical) and (standing == "awaiting-reconsideration" or bool(pending_ids))
+        if awaiting:
+            evidence_out = objection_out = context_out = corroboration_out = None
+        else:
+            evidence_out, objection_out, context_out, corroboration_out = (
+                evidence,
+                objection,
+                context,
+                corroboration,
+            )
         return {
             "read": "historical" if historical else "current",
-            "standing": "historical" if historical else standing,
+            "standing": "historical" if historical else ("awaiting-reconsideration" if awaiting else standing),
             "position": position["public"],
             "scope": position["scope"],
             "applicability": position.get("applicability") or "brief",
@@ -755,9 +816,11 @@ class Notebook:
             "revision": position["revision"],
             "outcome": None if historical else record.get("outcome"),
             "authority": position["authority"],
-            "strongest_evidence": None if pending else evidence,
-            "strongest_objection": None if pending else objection,
-            "pending_grounds": [item["id"] for item in grounds if item["standing"] == "pending"],
+            "strongest_evidence": evidence_out,
+            "strongest_objection": objection_out,
+            "context": context_out,
+            "corroboration": corroboration_out,
+            "pending_grounds": pending_ids,
             "shared_origins": self.shared_origins(job),
             "changed": {
                 "previous": position["revision"] - 1 or None,
@@ -770,7 +833,7 @@ class Notebook:
             "uncertainty": position["uncertainty"],
             "meaning": (
                 {"status": "withheld", "reason": "The position awaits reconsideration."}
-                if pending
+                if awaiting
                 else position["meaning"]
             ),
         }

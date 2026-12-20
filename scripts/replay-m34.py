@@ -194,7 +194,9 @@ def second_topic(notebook, limits):
     assert "Paris prototype remains the kilogram" not in json.dumps(state_for(fresh, job))
     past = fresh.answers(job, 1)
     assert past["read"] == "historical"
+    assert past["strongest_objection"]["role"] == "undermines"
     assert past["strongest_objection"]["standing"] == "pending"
+    assert past["context"] is None
     assert past["strongest_evidence"]["standing"] == "active"
     fresh.reopen(job)
     stopped = run(
@@ -284,6 +286,8 @@ def cycle(home):
     assert early["revision"] == 1
     assert early["strongest_evidence"]["url"] == TREATY_URL
     assert "owns the Moon" in early["strongest_objection"]["assertion"]
+    assert early["strongest_objection"]["role"] == "undermines"
+    assert early["context"] is None
     shared = early["shared_origins"]
     assert len(shared) == 1 and shared[0]["origin_url"] == CIRCULAR_URL
     assert shared[0]["basis"] == "supplied-fixture"
@@ -332,6 +336,8 @@ def cycle(home):
     assert historical["strongest_evidence"]["standing"] == "active"
     assert historical["strongest_evidence"]["text_revision"] >= 1
     assert historical["strongest_objection"]["standing"] == "pending"
+    assert historical["strongest_objection"]["role"] == "undermines"
+    assert historical["context"] is None
     assert "owns the Moon" in historical["strongest_objection"]["assertion"]
     withheld = state_for(fresh, job)
     assert "A secondary account claims" not in json.dumps(withheld["claims"])
@@ -379,7 +385,9 @@ def cycle(home):
     assert later["meaning"]["label"].casefold() in SCENARIO["question"].casefold()
     assert later["changed"]["source_changed"] == [seed_doc["id"]]
     assert later["changed"]["interpretation_changed"] == []
-    assert "commercial extraction" in later["strongest_objection"]["assertion"]
+    assert later["strongest_objection"] is None
+    assert later["context"]["role"] == "context"
+    assert "commercial extraction" in later["context"]["assertion"]
     assert chronology["id"] in later["unaffected"]
     assert Notebook(mind).position(job, 1)["public"] == POSITION
     assert fresh.latest(fresh._claim_key(chronology["id"])).revision == 1
@@ -470,7 +478,8 @@ def cycle(home):
         "position_after": POSITION_REVISED,
         "evidence": early["strongest_evidence"]["assertion"],
         "objection_before": early["strongest_objection"]["assertion"],
-        "objection_after": later["strongest_objection"]["assertion"],
+        "objection_after": None,
+        "context_after": later["context"]["assertion"],
         "shared_origin": CIRCULAR_URL,
         "unaffected": CHRONOLOGY,
         "stopping": STOP_REOPEN,

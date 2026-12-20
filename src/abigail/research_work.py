@@ -873,7 +873,7 @@ def _synthesis_prompt(view, refusal, *, missing=False):
         "Choose one operation. Search and fetch are not available. "
         "A named-document position reads one named document within one supports claim. "
         "Cite that claim id in evidence and its document id in document. "
-        "An objection is a separate undermines or context claim. "
+        "An objection is an undermines claim. A context claim is a limitation, not an objection. "
         "A limit is a contextual bound, including that the reviewed material identifies no opposing evidence. "
         "A beyond-document position needs two supports claims from documents with different established origins. "
         "Put the second claim id in corroboration. "

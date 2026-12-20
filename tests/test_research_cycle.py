@@ -11,7 +11,12 @@ import pytest
 
 from abigail.intent_surface import contracts as cognitive
 from abigail.research_fixture import SI_EAST, SI_EAST_URL, resolver
-from abigail.research_store import BEYOND_PREMISE, Notebook
+from abigail.research_store import (
+    BEYOND_PREMISE,
+    UNPINNED_CORROBORATION,
+    UNRECORDED_CORROBORATION,
+    Notebook,
+)
 from abigail.research_surface import contracts as research
 from abigail.research_work import (
     PUBLIC_BUDGET,
@@ -21,6 +26,7 @@ from abigail.research_work import (
     grok_command,
     reconsider_pending,
     run,
+    state_for,
     synthesis_schema,
     synthesize,
 )
@@ -40,8 +46,9 @@ def test_cycle_discovers_shares_an_origin_and_reopens(desk):
     assert desk["label"] == "replay"
     assert desk["discovered"] not in ("", desk["seed"])
     assert desk["shared_origin"].endswith("/circular/1967")
-    assert desk["objection_before"] != desk["objection_after"]
-    assert "commercial extraction" in desk["objection_after"]
+    assert "owns the Moon" in desk["objection_before"]
+    assert desk["objection_after"] is None
+    assert "commercial extraction" in desk["context_after"]
     assert desk["stopping"].startswith("Which sentence")
     assert desk["interrupted"] is True
     assert desk["position_before"] != desk["position_after"]
@@ -689,6 +696,351 @@ def test_document_reading_broader_claim_and_persisted_stop(tmp_path):
     assert reconsidered["strongest_evidence"] is None
     assert annex_claim in reconsidered["unaffected"]
     assert notebook.position(reading)["revision"] == 1
+
+
+def _refuse(call):
+    try:
+        call()
+    except Exception as error:
+        assert type(error).__name__ == "Unavailable"
+        return error
+    raise AssertionError("stale position published")
+
+
+def test_corroboration_correction_and_evidence_roles(tmp_path):
+    if not R["ready"]():
+        pytest.skip("Provide the five pinned products.")
+    mind = R["mind_at"](tmp_path)
+    notebook = Notebook(mind)
+    job = notebook.open_brief(
+        R["brief"](
+            "Do the east and west circulars describe a discard service?",
+            "The east and west circulars describe a discard service.",
+            "Only the east circular describes it.",
+            R["_budget"](R["SCENARIO"]["limits"], queries=0, fetches=0, model_calls=4, retries=0, elapsed_seconds=30),
+            "A third circular with another origin.",
+            purpose="Keep a second source pinned through correction.",
+            scope="Two public circulars and one annex.",
+        )
+    )
+    east_text = (
+        "This page copies the circular. The east circular describes a discard service. "
+        "The east note disputes a wider network claim."
+    )
+    east, east_claim = _page(
+        notebook,
+        job,
+        "https://fixture.invalid/roles/east.txt",
+        east_text,
+        "a discard service",
+        "The east circular describes a discard service.",
+        cites=["https://fixture.invalid/circular-east"],
+    )
+    dispute = "disputes a wider network claim"
+    objection = notebook.add_claim(
+        job,
+        east,
+        {
+            "excerpt": dispute,
+            "assertion": "The east note disputes a wider network claim.",
+            "role": "undermines",
+            "uncertainty": "The note disputes a wider claim.",
+            "start": east_text.index(dispute),
+            "end": east_text.index(dispute) + len(dispute),
+        },
+        {"status": "fixture"},
+    )
+    west_text = "This page copies the circular. The west circular describes a discard service."
+    west, west_claim = _page(
+        notebook,
+        job,
+        "https://fixture.invalid/roles/west.txt",
+        west_text,
+        "a discard service",
+        "The west circular describes a discard service.",
+        cites=["https://fixture.invalid/circular-west"],
+    )
+    annex_text = "The annex records the print date only."
+    annex, annex_claim = _page(
+        notebook,
+        job,
+        "https://fixture.invalid/roles/annex.txt",
+        annex_text,
+        "the print date",
+        "The annex records the print date only.",
+        role="context",
+    )
+    assert notebook._distinct_origins(east, west) is True
+    published = notebook.add_position(
+        job,
+        "The east and west circulars describe a discard service.",
+        east_claim,
+        objection,
+        "A third circular with another origin.",
+        "The annex does not describe the service.",
+        "Each circular establishes a different origin.",
+        applicability="beyond-document",
+        document=east,
+        limit="The annex records a print date and is not opposing evidence.",
+        corroboration=west_claim,
+    )
+    pin = published["grounds"]["corroboration"]
+    west_doc = notebook.document(west)
+    assert pin["id"] == west_claim
+    assert pin["role"] == "supports"
+    assert pin["claim_revision"] == notebook.latest(notebook._claim_key(west_claim)).revision
+    assert pin["text_revision"] == west_doc["text_revision"]
+    assert pin["fingerprint"] == west_doc["fingerprint"]
+    assert pin["document"] == west
+    current = notebook.answers(job)
+    assert current["standing"] == "current"
+    assert current["strongest_evidence"]["id"] == east_claim
+    assert current["strongest_objection"]["id"] == objection
+    assert current["strongest_objection"]["role"] == "undermines"
+    assert current["context"] is None
+    assert current["corroboration"]["pinned"] is True
+    assert current["corroboration"]["id"] == west_claim
+    assert current["corroboration"]["fingerprint"] == pin["fingerprint"]
+
+    corrected = "Labelled fixture correction. The west circular now describes a relay service."
+    notebook.correct(job, west, corrected, "fixture:west-relay")
+    assert notebook.job(job)["position_standing"] == "awaiting-reconsideration"
+    assert notebook.document(west)["fingerprint"] != pin["fingerprint"]
+    waiting = _cli_json(mind, "rq-answer", job)
+    assert waiting["standing"] == "awaiting-reconsideration"
+    assert waiting["position"] == published["public"]
+    assert waiting["strongest_evidence"] is None
+    assert waiting["strongest_objection"] is None
+    assert waiting["context"] is None
+    assert waiting["corroboration"] is None
+    assert waiting["pending_grounds"] == [west_claim]
+    assert east_claim in waiting["unaffected"]
+    assert objection in waiting["unaffected"]
+    assert annex_claim in waiting["unaffected"]
+    assert west_claim not in waiting["unaffected"]
+    visible = {row["id"] for row in state_for(notebook, job)["claims"]}
+    assert east_claim in visible and objection in visible and annex_claim in visible
+    assert west_claim not in visible
+    past = _cli_json(mind, "rq-answer", job, "--revision", "1")
+    assert past["read"] == "historical"
+    assert past["strongest_evidence"]["id"] == east_claim
+    assert past["strongest_evidence"]["standing"] == "active"
+    assert past["strongest_evidence"]["fingerprint"] == published["grounds"]["evidence"]["fingerprint"]
+    assert past["strongest_objection"]["id"] == objection
+    assert past["strongest_objection"]["role"] == "undermines"
+    assert past["strongest_objection"]["standing"] == "active"
+    assert past["context"] is None
+    assert past["corroboration"]["pinned"] is True
+    assert past["corroboration"]["id"] == west_claim
+    assert past["corroboration"]["standing"] == "pending"
+    assert past["corroboration"]["role"] == "supports"
+    assert past["corroboration"]["claim_revision"] == pin["claim_revision"]
+    assert past["corroboration"]["text_revision"] == pin["text_revision"]
+    assert past["corroboration"]["fingerprint"] == pin["fingerprint"]
+    assert "relay service" not in past["corroboration"]["assertion"]
+    _refuse(
+        lambda: notebook.add_position(
+            job,
+            published["public"],
+            east_claim,
+            objection,
+            published["reopening"],
+            "The old west passage is pending.",
+            "A pending corroborating claim cannot be published as current.",
+            applicability="beyond-document",
+            document=east,
+            limit=published["limit"],
+            corroboration=west_claim,
+        )
+    )
+    stale = notebook.read_json(notebook._claim_key(west_claim))
+    assert stale["status"] == "pending"
+    assert stale["fingerprint"] != notebook.document(west)["fingerprint"]
+    with notebook.edit() as change:
+        notebook.put_json(change, notebook._claim_key(west_claim), {**stale, "status": "active"})
+    _refuse(
+        lambda: notebook.add_position(
+            job,
+            published["public"],
+            east_claim,
+            objection,
+            published["reopening"],
+            "The old west fingerprint is superseded.",
+            "A superseded corroborating claim cannot be published as current.",
+            applicability="beyond-document",
+            document=east,
+            limit=published["limit"],
+            corroboration=west_claim,
+        )
+    )
+    with notebook.edit() as change:
+        notebook.put_json(
+            change,
+            notebook._claim_key(west_claim),
+            {**stale, "status": "pending", "pending_reason": "source-corrected"},
+        )
+    excerpt = "a relay service"
+    revised_claim = notebook.add_claim(
+        job,
+        west,
+        {
+            "excerpt": excerpt,
+            "assertion": "The west circular now describes a relay service.",
+            "role": "supports",
+            "uncertainty": "The corrected page replaces the discard sentence.",
+            "start": corrected.index(excerpt),
+            "end": corrected.index(excerpt) + len(excerpt),
+        },
+        {"status": "fixture"},
+    )
+    revised = notebook.add_position(
+        job,
+        "The east circular describes a discard service and the corrected west circular describes a relay.",
+        east_claim,
+        objection,
+        "A third circular with another origin.",
+        "The west page was corrected.",
+        "The new west passage is on the corrected text.",
+        applicability="beyond-document",
+        document=east,
+        limit=published["limit"],
+        corroboration=revised_claim,
+    )
+    assert revised["revision"] == 2
+    fresh_pin = revised["grounds"]["corroboration"]
+    fresh_claim = notebook.read_json(notebook._claim_key(revised_claim))
+    assert fresh_pin["id"] == revised_claim
+    assert fresh_pin["role"] == "supports"
+    assert fresh_pin["claim_revision"] == notebook.latest(notebook._claim_key(revised_claim)).revision
+    assert fresh_pin["text_revision"] == fresh_claim["text_revision"] == notebook.document(west)["text_revision"]
+    assert fresh_pin["fingerprint"] == fresh_claim["fingerprint"] == notebook.document(west)["fingerprint"]
+    renewed = notebook.answers(job)
+    assert renewed["standing"] == "current"
+    assert renewed["revision"] == 2
+    assert renewed["corroboration"]["pinned"] is True
+    assert renewed["corroboration"]["standing"] == "active"
+    assert renewed["corroboration"]["fingerprint"] == fresh_pin["fingerprint"]
+    assert renewed["strongest_objection"]["role"] == "undermines"
+    assert notebook.answers(job, 1)["corroboration"]["standing"] == "pending"
+
+    unpinned = json.loads(json.dumps(revised))
+    unpinned["revision"] = 3
+    unpinned["grounds"].pop("corroboration")
+    with notebook.edit() as change:
+        notebook.put_json(change, notebook._position_key(job), unpinned)
+    named_only = notebook.answers(job, 3)
+    assert named_only["read"] == "historical"
+    assert named_only["corroboration"]["pinned"] is False
+    assert named_only["corroboration"]["id"] == revised_claim
+    assert named_only["corroboration"]["reason"] == UNPINNED_CORROBORATION
+    assert "assertion" not in named_only["corroboration"]
+    assert fresh_claim["assertion"] not in json.dumps(named_only["corroboration"])
+    absent = json.loads(json.dumps(unpinned))
+    absent["revision"] = 4
+    absent.pop("corroboration")
+    with notebook.edit() as change:
+        notebook.put_json(change, notebook._position_key(job), absent)
+    unknown = notebook.answers(job, 4)
+    assert unknown["corroboration"] == {"pinned": False, "reason": UNRECORDED_CORROBORATION}
+
+    context_job = notebook.open_brief(
+        R["brief"](
+            "Does the notice describe a discard service?",
+            "The notice describes a discard service.",
+            "The notice stores what it receives.",
+            R["_budget"](R["SCENARIO"]["limits"], queries=0, fetches=0, model_calls=2, retries=0, elapsed_seconds=30),
+            "A sentence that says the service replies.",
+            purpose="Present context apart from an objection.",
+            scope="One named notice.",
+        )
+    )
+    document, support, context = _notice(notebook, context_job)
+    notebook.add_position(
+        context_job,
+        "The notice describes a discard service.",
+        support,
+        context,
+        "A sentence that says the service replies.",
+        "The notice does not identify opposing evidence.",
+        "The context claim limits the named notice.",
+        applicability="named-document",
+        document=document,
+        limit="The reviewed material identifies no opposing evidence.",
+    )
+    stored = notebook.position(context_job)
+    assert stored["objection"] == context
+    assert stored["grounds"]["objection"]["role"] == "context"
+    alone = notebook.answers(context_job)
+    assert alone["strongest_objection"] is None
+    assert alone["context"]["id"] == context
+    assert alone["context"]["role"] == "context"
+    assert alone["context"]["document"] == stored["grounds"]["objection"]["document"]
+    assert alone["context"]["url"] == notebook.read_json(notebook._claim_key(context))["canonical_url"]
+    assert alone["context"]["claim_revision"] == stored["grounds"]["objection"]["claim_revision"]
+    assert alone["context"]["text_revision"] == stored["grounds"]["objection"]["text_revision"]
+    assert alone["context"]["fingerprint"] == stored["grounds"]["objection"]["fingerprint"]
+    assert alone["corroboration"] is None
+    historic_context = notebook.answers(context_job, 1)
+    assert historic_context["strongest_objection"] is None
+    assert historic_context["context"]["role"] == "context"
+    assert historic_context["context"]["id"] == context
+    assert historic_context["context"]["assertion"] == notebook.read_json(notebook._claim_key(context))["assertion"]
+
+    opposed = notebook.open_brief(
+        R["brief"](
+            "Does the notice describe a discard service despite the dispute?",
+            "The notice describes a discard service.",
+            "The notice stores what it receives.",
+            R["_budget"](R["SCENARIO"]["limits"], queries=0, fetches=0, model_calls=2, retries=0, elapsed_seconds=30),
+            "A sentence that withdraws the dispute.",
+            purpose="Present a genuine objection apart from context.",
+            scope="One named notice and its dispute.",
+        )
+    )
+    opposed_text = "The notice describes a discard service. A later sentence disputes that description."
+    opposed_document, opposed_support = _page(
+        notebook,
+        opposed,
+        "https://fixture.invalid/roles/opposed.txt",
+        opposed_text,
+        "a discard service",
+        "The notice describes a discard service.",
+    )
+    dispute_excerpt = "disputes that description"
+    opposed_objection = notebook.add_claim(
+        opposed,
+        opposed_document,
+        {
+            "excerpt": dispute_excerpt,
+            "assertion": "A later sentence disputes that description.",
+            "role": "undermines",
+            "uncertainty": "The dispute is one sentence.",
+            "start": opposed_text.index(dispute_excerpt),
+            "end": opposed_text.index(dispute_excerpt) + len(dispute_excerpt),
+        },
+        {"status": "fixture"},
+    )
+    notebook.add_position(
+        opposed,
+        "The notice describes a discard service.",
+        opposed_support,
+        opposed_objection,
+        "A sentence that withdraws the dispute.",
+        "The dispute is a single sentence.",
+        "The undermines claim is opposing evidence.",
+        applicability="named-document",
+        document=opposed_document,
+        limit="The dispute is the opposing evidence.",
+    )
+    disagreement = notebook.answers(opposed)
+    assert disagreement["strongest_objection"]["id"] == opposed_objection
+    assert disagreement["strongest_objection"]["role"] == "undermines"
+    assert disagreement["context"] is None
+    historic_disagreement = notebook.answers(opposed, 1)
+    assert historic_disagreement["strongest_objection"]["role"] == "undermines"
+    assert historic_disagreement["strongest_objection"]["id"] == opposed_objection
+    assert historic_disagreement["context"] is None
+    assert historic_disagreement["corroboration"] is None
 
 
 def test_research_manifest_is_separate_from_m33(tmp_path):
