@@ -214,10 +214,11 @@ def test_synthesis_publishes_from_stored_claims_and_retries_once(tmp_path):
         )
     )
     support, context = _notice(notebook, job)
-    calls = {"n": 0}
+    calls = {"n": 0, "prompts": []}
 
     def complete(prompt, schema):
         calls["n"] += 1
+        calls["prompts"].append(prompt)
         assert "search" not in schema["properties"]["operation"]["enum"]
         assert "notebook-secret-token-do-not-query" not in prompt
         if calls["n"] == 1:
@@ -240,6 +241,8 @@ def test_synthesis_publishes_from_stored_claims_and_retries_once(tmp_path):
     assert notebook.job(job)["positions"]
     assert notebook.answers(job)["standing"] == "current"
     assert notebook.answers(job)["strongest_evidence"]["id"] == support
+    assert "did not return an operation" in calls["prompts"][1]
+    assert "operation was refused" not in calls["prompts"][1]
 
     def exploding(prompt, schema):
         del prompt, schema

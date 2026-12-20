@@ -18,7 +18,7 @@ The brief is stored before any search or fetch. It records the question, purpose
 - A link found in a fetched page is a citation. It becomes a common evidential origin only when the text says it copies or restates that one source. The mapping stores its attribution and grounds. A supplied fixture origin is labelled `supplied-fixture`. Insufficient evidence leaves independence unresolved.
 - The Grok adapter accepts the object directly or under `structured_output`, `result`, `output` or `text`, including a JSON string in those fields. It validates the object against the schema for that call, including the role vocabulary for an interpretation. Output that fails the schema creates no claim.
 - A non-search model call allows no tools. It may use two turns so one rejected tool attempt can still return the object. Search is the only call that may use web search.
-- `rq-synthesize` reads the stored claims and may publish, ask, or stop. It does not search or fetch. The limit is one call, plus one further call after a recoverable failure.
+- `rq-synthesize` reads the stored claims and may publish, ask, or stop. It does not search or fetch. The limit is one call, plus one further call after a recoverable failure. A call that returns no operation is retried once and is not described as a refused operation. A validation failure is described as a refused operation.
 - Source text does not grant permission, start an action, or replace the operating checks.
 
 ## Residual risk
