@@ -10,7 +10,7 @@ from .research_boundary import (
 )
 from .research_fixture import Catalog, main_planner, reconsider_planner, resolver, stopping_planner
 from .research_store import Notebook
-from .research_work import GrokInterpreter, GrokPlanner, GrokSearch, run
+from .research_work import GrokInterpreter, GrokPlanner, GrokSearch, grok_json, run, synthesize
 
 
 def commands(actions):
@@ -33,6 +33,7 @@ def commands(actions):
     correct.add_argument("--text-file", type=Path, required=True)
     correct.add_argument("--label", required=True)
     actions.add_parser("rq-reopen").add_argument("job")
+    actions.add_parser("rq-synthesize").add_argument("job")
 
 
 def _planner(notebook, job):
@@ -74,6 +75,8 @@ def execute(mind, args):
         return notebook.correct(args.job, args.document, text, args.label)
     if action == "reopen":
         return {"work": notebook.reopen(args.job)}
+    if action == "synthesize":
+        return synthesize(notebook, args.job, lambda prompt, schema: grok_json(prompt, schema, lambda: False))
     if action == "answer":
         return notebook.answers(args.job, args.revision)
     catalog = Catalog()

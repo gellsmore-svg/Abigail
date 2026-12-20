@@ -27,6 +27,8 @@ from abigail.research_work import (
     GrokSearch,
     _blank,
     _decode,
+    grok_command,
+    grok_json,
 )
 
 ROOT = Path(__file__).parents[1]
@@ -237,6 +239,39 @@ def test_grok_adapter_accepts_direct_and_wrapped_objects(monkeypatch):
             else:
                 assert adapter({"question": "RFC 863"}) == expected
             assert _decode(json.dumps(wrapped), schema) == payload
+    text_only = {"text": json.dumps(planner), "stopReason": "end_turn", "num_turns": 1}
+    assert _decode(json.dumps(text_only), SCHEMA) == planner
+
+
+def test_non_search_grok_command_allows_no_tools():
+    command = grok_command("/tmp/m341-command", SCHEMA, search=False)
+    assert command[command.index("--max-turns") + 1] == "2"
+    assert command[command.index("--tools") + 1] == ""
+    assert "--disable-web-search" in command
+    assert "shell" not in command and "browser" not in command
+    search = grok_command("/tmp/m341-command", SCHEMA, search=True)
+    assert search[search.index("--max-turns") + 1] == "3"
+    assert search[search.index("--tools") + 1] == "web_search"
+    assert "--disable-web-search" not in search
+
+
+def test_grok_json_reads_the_text_envelope(monkeypatch):
+    seen = {}
+
+    def fake_invoke(command, prompt, cancelled):
+        del prompt, cancelled
+        seen["command"] = command
+        return json.dumps({"text": json.dumps({"colour": "blue"}), "stopReason": "end_turn"}).encode()
+
+    monkeypatch.setattr("abigail.research_work.invoke", fake_invoke)
+    schema = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["colour"],
+        "properties": {"colour": {"type": "string", "enum": ["blue", "green"]}},
+    }
+    assert grok_json("Choose blue.", schema, lambda: False) == {"colour": "blue"}
+    assert seen["command"][seen["command"].index("--tools") + 1] == ""
 
 
 def test_rejected_model_output_does_not_decode():

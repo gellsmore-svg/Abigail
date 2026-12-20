@@ -12,7 +12,7 @@ from abigail.intent_surface import contracts as cognitive
 from abigail.research_fixture import SI_EAST, SI_EAST_URL, resolver
 from abigail.research_store import Notebook
 from abigail.research_surface import contracts as research
-from abigail.research_work import GrokInterpreter, run
+from abigail.research_work import GrokInterpreter, _blank, run, synthesize
 
 R = runpy.run_path(str(Path(__file__).parents[1] / "scripts/replay-m34.py"))
 
@@ -152,6 +152,105 @@ def test_spent_query_budget_names_the_ceiling_and_keeps_the_claim(tmp_path):
     assert outcome["result"]["learning"] == [claim]
     assert sentence not in outcome["result"]["reason"]
     assert notebook.job(job)["status"] == "stopped"
+
+
+def _notice(notebook, job):
+    text = "The notice describes a discard service and then stops."
+    document = notebook.add_document(
+        job,
+        {
+            "canonical_url": "https://fixture.invalid/notice.txt",
+            "requested_url": "https://fixture.invalid/notice.txt",
+            "fingerprint": hashlib.sha256(text.encode()).hexdigest(),
+            "retrieved_at": "2026-12-20T00:00:00Z",
+            "content_type": "text/plain",
+            "text": text,
+            "interpretable": True,
+        },
+        label="fixture",
+    )
+    support = notebook.add_claim(
+        job,
+        document,
+        {
+            "excerpt": "a discard service",
+            "assertion": "The notice describes a discard service.",
+            "role": "supports",
+            "uncertainty": "The sentence does not say what is discarded.",
+            "start": text.index("a discard service"),
+            "end": text.index("a discard service") + len("a discard service"),
+        },
+        {"status": "fixture"},
+    )
+    start = text.index("then stops")
+    context = notebook.add_claim(
+        job,
+        document,
+        {
+            "excerpt": "then stops",
+            "assertion": "The notice stops after describing the service.",
+            "role": "context",
+            "uncertainty": "The sentence does not name a reply.",
+            "start": start,
+            "end": start + len("then stops"),
+        },
+        {"status": "fixture"},
+    )
+    return support, context
+
+
+def test_synthesis_publishes_from_stored_claims_and_retries_once(tmp_path):
+    if not R["ready"]():
+        pytest.skip("Provide the five pinned products.")
+    mind = R["mind_at"](tmp_path)
+    notebook = Notebook(mind)
+    job = notebook.open_brief(
+        R["brief"](
+            "Does the notice describe a discard service?",
+            "The notice describes a discard service.",
+            "The notice stores what it receives.",
+            R["_budget"](R["SCENARIO"]["limits"], queries=0, fetches=0, model_calls=4, retries=0, elapsed_seconds=30),
+            "A sentence that says the service replies.",
+        )
+    )
+    support, context = _notice(notebook, job)
+    calls = {"n": 0}
+
+    def complete(prompt, schema):
+        calls["n"] += 1
+        assert "search" not in schema["properties"]["operation"]["enum"]
+        assert "notebook-secret-token-do-not-query" not in prompt
+        if calls["n"] == 1:
+            raise OSError("Frontier CLI failed.: Error: max turns reached")
+        return _blank(
+            operation="position",
+            public="The notice describes a discard service and then stops.",
+            evidence=support,
+            objection=context,
+            reopening="A sentence that says the service replies.",
+            uncertainty="The notice does not say the service stores data.",
+            grounds="The supports claim states the service, and the context claim limits it.",
+        )
+
+    outcome = synthesize(notebook, job, complete)
+    assert calls["n"] == 2
+    assert outcome["status"] == "published"
+    assert outcome["calls"] == 2
+    assert outcome["retries_used"] == 1
+    assert notebook.job(job)["positions"]
+    assert notebook.answers(job)["standing"] == "current"
+    assert notebook.answers(job)["strongest_evidence"]["id"] == support
+
+    def exploding(prompt, schema):
+        del prompt, schema
+        calls["n"] += 1
+        raise OSError("Frontier CLI failed.: Error: max turns reached")
+
+    calls["n"] = 0
+    again = synthesize(notebook, job, exploding)
+    assert calls["n"] == 2
+    assert again["status"] == "interrupted"
+    assert len(notebook.job(job)["positions"]) == 1
 
 
 def test_research_manifest_is_separate_from_m33(tmp_path):

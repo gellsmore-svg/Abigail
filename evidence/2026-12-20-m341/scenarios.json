@@ -54,6 +54,14 @@
     "live_erratum": "No documented live revision of RFC 863 was used. This correction is a labelled fixture applied to the live notebook after a live position, if one is published.",
     "text": "Labelled fixture correction. This is not a live erratum of RFC 863. The fetched sentences about the TCP discard service are withdrawn from this copy."
   },
+  "synthesis": {
+    "calls": 1,
+    "recoverable_retries": 1,
+    "operations": ["position", "ask", "stop"],
+    "search": false,
+    "fetch": false,
+    "reason": "The continuation interrupted because the Grok CLI returned max turns reached. Thirteen model calls, two queries and four fetches were still unused, and the retry counter was then exhausted. This step judges the stored claims only. It does not search or fetch."
+  },
   "acceptance": [
     "The brief is stored before any search or fetch, and the private note is absent from queries and fetch URLs.",
     "One source is seeded for the stated purpose. Another source is discovered through search and was not seeded.",
