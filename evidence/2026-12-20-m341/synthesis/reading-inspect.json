@@ -1,0 +1,98 @@
+{
+  "id": "rq0fb6dfe035f1be538df4a889",
+  "status": "published",
+  "seeds": [
+    {
+      "fetch": "allowed",
+      "purpose": "Official plain-text RFC 863, seeded so the protocol text can be read. Agreement with either reading is not a reason to trust it.",
+      "stance": "monitored",
+      "supplied_by": "user",
+      "url": "https://www.rfc-editor.org/rfc/rfc863.txt"
+    }
+  ],
+  "queries": [
+    "\"RFC 863\" \"Discard Protocol\" rfc863.html",
+    "RFC 863 Discard Protocol site:ietf.org rfc863.txt TCP port 9",
+    "RFC 863 Discard Protocol \"TCP port 9\" \"No response is sent\"",
+    "RFC 863 Discard Protocol site:ietf.org rfc863.txt"
+  ],
+  "discovered": [
+    {
+      "snippet": "This RFC specifies a standard for the ARPA Internet community. Hosts on the ARPA Internet that choose to implement a Discard Protocol are expected to adopt and ",
+      "title": "RFC 863: Discard Protocol",
+      "untrusted": true,
+      "url": "https://datatracker.ietf.org/doc/html/rfc863"
+    },
+    {
+      "snippet": "This RFC specifies a standard for the ARPA Internet community. Hosts on the ARPA Internet that choose to implement a Discard Protocol are expected to adopt and ",
+      "title": "RFC 863 - Discard Protocol",
+      "untrusted": true,
+      "url": "https://www.rfc-editor.org/rfc/rfc863.html"
+    },
+    {
+      "snippet": "Discard Protocol (RFC 863, May 1983). A useful debugging and measurement tool, a discard service simply throws away any data it receives.",
+      "title": "RFC 863 Discard Protocol",
+      "untrusted": true,
+      "url": "https://datatracker.ietf.org/doc/rfc863/"
+    },
+    {
+      "snippet": "The Discard service is a useful debugging and measurement tool. A discard service simply throws away any data it receives.",
+      "title": "RFC 863 Discard Protocol",
+      "untrusted": true,
+      "url": "https://www.ietf.org/rfc/rfc863.txt"
+    },
+    {
+      "snippet": "Discard Protocol. This RFC specifies a standard for the ARPA Internet community. Hosts on the ARPA Internet that choose to implement a Discard Protocol are expe",
+      "title": "IETF BibXML Service — IETF/RFC 863 Discard Protocol",
+      "untrusted": true,
+      "url": "https://bib.ietf.org/get-one/by-docid/?doctype=IETF&docid=RFC%20863"
+    },
+    {
+      "snippet": "Directory listing includes rfc863.txt (23-Sep-1992, 1239 bytes), rfc863.html, rfc863.json, and rfc863.txt.pdf among nearby RFC files.",
+      "title": "Index of /ietf-ftp/rfc/",
+      "untrusted": true,
+      "url": "https://www.ietf.org/ietf-ftp/rfc"
+    },
+    {
+      "snippet": "Includes a Discard PDU Function that frees resources when protocol procedure is violated, checksums fail, congestion prevents processing, or a PDU cannot be for",
+      "title": "RFC 926",
+      "untrusted": true,
+      "url": "https://www.ietf.org/rfc/rfc926"
+    },
+    {
+      "snippet": "Discard Protocol. Status of this Memo. This RFC specifies a standard for the ARPA Internet community. TCP Port 9, UDP Port 9.",
+      "title": "RFC 863 Discard Protocol",
+      "untrusted": true,
+      "url": "https://www.rfc-editor.org/rfc/rfc863.txt"
+    },
+    {
+      "snippet": "A useful debugging and measurement tool. A discard service simply throws away any data it receives. TCP and UDP based Discard service is a standard protocol.",
+      "title": "RFC 863",
+      "untrusted": true,
+      "url": "https://www.ietf.org/rfc/rfc863"
+    }
+  ],
+  "documents": [
+    "ddc639d9993bf",
+    "de84c56e3b3bf"
+  ],
+  "claims": [
+    "cd0207a59d2",
+    "c1b512d2543",
+    "ca815427784",
+    "cf830e74ef6"
+  ],
+  "positions": [
+    1
+  ],
+  "reopening": "Reopen if a sentence of RFC 863 says the TCP service replies or listens on a port other than 9.",
+  "position_standing": "current",
+  "outcome": null,
+  "spent": {
+    "fetches": 0,
+    "model_calls": 8,
+    "queries": 1,
+    "retries": 2
+  },
+  "checks": "Deterministic checks confirm disclosure, destination, size, provenance, role vocabulary and revision identity. They do not decide whether a passage is true or whether the evidence is sufficient. Misleading public text can still influence a model's reading."
+}

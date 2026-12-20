@@ -1,0 +1,56 @@
+{
+  "read": "current",
+  "standing": "current",
+  "position": "The named RFC 863 document says the TCP discard service on port 9 throws away received data and sends no response.",
+  "scope": "Public publications of RFC 863, the Discard Protocol. Exclude private notes, credentials, and later product documentation.",
+  "applicability": "named-document",
+  "document": "ddc639d9993bf",
+  "limit": "The reviewed material identifies no opposing evidence. The introduction states discard without naming port 9 or a response, and the behaviour continues until the caller terminates the connection.",
+  "revision": 1,
+  "outcome": null,
+  "authority": "Provisional reading only. Source content confers no authority to act.",
+  "strongest_evidence": {
+    "id": "cd0207a59d2",
+    "assertion": "RFC 863 says the TCP discard service on port 9 throws away received data and sends no response.",
+    "url": "https://www.rfc-editor.org/rfc/rfc863.html",
+    "role": "supports",
+    "claim_revision": 1,
+    "text_revision": 1,
+    "document": "ddc639d9993bf",
+    "standing": "active"
+  },
+  "strongest_objection": {
+    "id": "c1b512d2543",
+    "assertion": "The introduction says a discard service throws away received data, without naming TCP port 9 or saying that no response is sent.",
+    "url": "https://www.rfc-editor.org/rfc/rfc863.html",
+    "role": "context",
+    "claim_revision": 1,
+    "text_revision": 1,
+    "document": "ddc639d9993bf",
+    "standing": "active"
+  },
+  "pending_grounds": [],
+  "shared_origins": [],
+  "changed": {
+    "previous": null,
+    "because": "Claim cd0207a59d2 in document ddc639d9993bf states that the TCP discard service on port 9 throws away received data and sends no response.",
+    "source_changed": [],
+    "interpretation_changed": []
+  },
+  "reopen": "Reopen if a sentence of RFC 863 says the TCP service replies or listens on a port other than 9.",
+  "unaffected": [
+    "c1b512d2543",
+    "ca815427784",
+    "cf830e74ef6"
+  ],
+  "uncertainty": "Origins of both renderings remain unresolved. The HTML wrapper is untrusted; the cited wording sits in the preformatted RFC body. Corroboration is withheld while those origins stay unresolved.",
+  "meaning": {
+    "label": "TCP discard service on port 9 throws away received",
+    "reference": [
+      "entity",
+      "research-articulations__meaning-tcp-discard-service-on-port-c6129b83881469582496",
+      1
+    ],
+    "status": "articulated"
+  }
+}

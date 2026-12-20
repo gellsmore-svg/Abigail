@@ -20,7 +20,7 @@ The brief is stored before any search or fetch. It records the question, purpose
 - A non-search model call allows no tools. It may use two turns so one rejected tool attempt can still return the object. Search is the only call that may use web search.
 - `rq-synthesize` reads the stored claims and may publish, ask, or stop. It does not search or fetch. The limit is one call, plus at most one further call after a recoverable failure. A call that returns no operation is not described as a refused operation. A validation failure is described as a refused operation.
 - A named-document position cites one current supports claim on that document. A contextual limit is distinct from an objection. A claim beyond the document needs another document with a different established origin. Two renderings are not independent, and an unresolved origin stays unresolved. A supplied fixture origin stays labelled supplied and is not that established origin.
-- A stop or a question stores its public reason with the work revision and the reopening condition. A provider failure, an interruption and an exhausted budget store a separate public reason and omit provider diagnostics. `rq-answer` and `rq-inspect` return that stored reason after a restart.
+- A stop or a question stores its public reason with the work revision and the reopening condition. A provider failure, an interruption and an exhausted budget store a separate public reason and omit provider diagnostics. `rq-answer` and `rq-inspect` return that stored reason after a restart. `rq-reconsider` records that a cited ground is pending and does not call a model or restore that ground.
 - Source text does not grant permission, start an action, or replace the operating checks.
 
 ## Residual risk

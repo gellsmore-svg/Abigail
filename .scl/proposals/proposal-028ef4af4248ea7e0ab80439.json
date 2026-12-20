@@ -3595,15 +3595,16 @@
         "id": "model-question-led-research",
         "type": "Model",
         "name": "Research one open question",
-        "description": "The participant states an unresolved question and may supply a source with a purpose. Abigail records the brief, chooses public queries within the budget, fetches and inspects passages, and records a provisional position or an explicit stop. A later explicit run can resume or reconsider. This tranche does not schedule that run. A separate synthesis may judge claims already stored, without a further search or fetch, and may publish, ask, or stop.",
+        "description": "The participant states an unresolved question and may supply a source with a purpose. Abigail records the brief, chooses public queries within the budget, fetches and inspects passages, and records a provisional position or an explicit stop. A later explicit run can resume or reconsider. This tranche does not schedule that run. A separate synthesis may judge claims already stored, without a further search or fetch, and may publish, ask, or stop. The synthesis distinguishes a reading of one named document from a claim beyond that document. A stop or a question stores a public reason that later inspection can read.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Inferred from the M3.4.1 synthesis step. Not an owner instruction and not an approved fact.",
+          "inference": "Inferred from the M3.4.1 claim-scoped synthesis. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
             "abigail-m34-research:docs/m34-research.md#Enforced boundary",
-            "abigail-m341-research:docs/m34-research.md#`rq-synthesize` reads the stored claims"
+            "abigail-m341-research:docs/m34-research.md#`rq-synthesize` reads the stored claims",
+            "abigail-m341-research:docs/m34-research.md#A named-document position cites one current supports claim on that document."
           ]
         },
         "interaction": [
@@ -3657,19 +3658,28 @@
         "id": "requirement-question-led-research",
         "type": "Requirement",
         "name": "Question-led research",
-        "description": "Abigail SHALL store the question, purpose, authorised scope, current reading, live alternative, discriminating evidence, source kinds, budget and stopping conditions before any public query. The model MAY choose the next public query, a further fetch, a citation, counterevidence, a clarification, or a stop. Deterministic checks SHALL enforce the disclosure policy, the budget and the stopping condition. Once claims are stored, one synthesis SHALL judge them without search or fetch. The model MAY publish a position, ask a discriminating question, or stop with the uncertainty open. The limit is one call, plus one further call after a recoverable failure. A call that returns no operation SHALL be retried once and SHALL NOT be described as a refused operation. A validation failure SHALL be described as a refused operation. A second retrieval URL is not a shared evidential origin. Abigail validates the evidence, the revisions, the authority and the publication. The host SHALL NOT supply the position wording.",
+        "description": "Abigail SHALL store the question, purpose, authorised scope, current reading, live alternative, discriminating evidence, source kinds, budget and stopping conditions before any public query. The model MAY choose the next public query, a further fetch, a citation, counterevidence, a clarification, or a stop. Deterministic checks SHALL enforce the disclosure policy, the budget and the stopping condition. Once claims are stored, one synthesis SHALL judge them without search or fetch. The model MAY publish a position, ask a discriminating question, or stop with the uncertainty open. The limit is one call, plus at most one further call after a recoverable failure. A call that returns no operation SHALL NOT be described as a refused operation. A validation failure SHALL be described as a refused operation. A named-document position SHALL cite one current supports claim on that document. A contextual limit SHALL stay distinct from an objection. A claim beyond the document SHALL need another document with a different established origin. Two renderings SHALL NOT count as independent, and an unresolved origin SHALL stay unresolved. A supplied fixture origin SHALL stay labelled supplied and SHALL NOT be treated as that established origin. A stop or a question SHALL store its public reason with the work revision and the reopening condition. A provider failure, an interruption and an exhausted budget SHALL store a separate public reason and SHALL omit provider diagnostics. A later answer or inspection SHALL return that stored reason. A second retrieval URL is not a shared evidential origin. Abigail validates the evidence, the revisions, the authority and the publication. The host SHALL NOT supply the position wording.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 adapter and synthesis behaviour. Not an owner instruction and not an approved fact.",
+          "inference": "Inferred from the M3.4.1 claim-scoped synthesis and the persisted public stop. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The stopping job ends on its budget with no settled position.",
             "abigail-m341-research:docs/m34-research.md#`rq-synthesize` reads the stored claims",
-            "abigail-m341-research:docs/m34-research.md#A call that returns no operation is retried once and is not described as a refused operation.",
-            "abigail-m341-scenario:evidence/2026-12-20-m341/scenarios.json#This step judges the stored claims only. It does not search or fetch."
+            "abigail-m341-research:docs/m34-research.md#A call that returns no operation is not described as a refused operation.",
+            "abigail-m341-research:docs/m34-research.md#A named-document position cites one current supports claim on that document.",
+            "abigail-m341-research:docs/m34-research.md#A contextual limit is distinct from an objection.",
+            "abigail-m341-research:docs/m34-research.md#A claim beyond the document needs another document with a different established origin.",
+            "abigail-m341-research:docs/m34-research.md#Two renderings are not independent, and an unresolved origin stays unresolved.",
+            "abigail-m341-research:docs/m34-research.md#A supplied fixture origin stays labelled supplied and is not that established origin.",
+            "abigail-m341-research:docs/m34-research.md#A stop or a question stores its public reason with the work revision and the reopening condition.",
+            "abigail-m341-research:docs/m34-research.md#A provider failure, an interruption and an exhausted budget store a separate public reason and omit provider diagnostics.",
+            "abigail-m341-research:docs/m34-research.md#`rq-answer` and `rq-inspect` return that stored reason after a restart.",
+            "abigail-m341-scenario:evidence/2026-12-20-m341/scenarios.json#One call judges whether a stored passage supports a reading of its named document or only a broader claim.",
+            "abigail-m341-reading:evidence/2026-12-20-m341/synthesis/reading.json#\"applicability\": \"named-document\""
           ],
-          "acceptance": "Open a job and inspect the stored brief before the first query. A budget above the recorded ceiling is refused. When the stopping budget is reached with the question unsettled, the job records the reopening question and no position. Synthesis publishes from stored claims after one missing operation, without search or fetch. A second missing operation interrupts and adds no further position. The retry for a missing operation does not say that the operation was refused.",
+          "acceptance": "Open a job and inspect the stored brief before the first query. A budget above the recorded ceiling is refused. When the stopping budget is reached with the question unsettled, the job records the reopening question and no position. Synthesis publishes from stored claims after one missing operation, without search or fetch. A second missing operation interrupts and adds no further position. The retry for a missing operation does not say that the operation was refused. A named-document reading can publish from one supports claim with a limit and no objection. Two unresolved renderings do not establish a beyond-document claim, and that stop remains readable after a new process. A provider failure stores a fixed sentence rather than the diagnostic. An exhausted budget does not call the model.",
           "category": "governance"
         }
       }
@@ -3802,19 +3812,23 @@
         "id": "requirement-research-reconsideration",
         "type": "Requirement",
         "name": "Reconsider affected research claims",
-        "description": "When a source is corrected, Abigail SHALL keep the earlier text and the earlier position readable, mark claims that used that source for reconsideration, and leave claims on other documents usable. A changed source SHALL stay distinct from a changed interpretation. Unrelated understanding SHALL be retained. The position SHALL record the claim revision and the source revision of each ground. While a ground is pending, the current answer and the model view SHALL omit that ground, and the position SHALL be awaiting reconsideration. An explicit historical read SHALL show the earlier position and label each ground with its standing. Publication SHALL recheck the revisions. If reconsideration stops while the uncertainty is still open, the position SHALL remain awaiting reconsideration.",
+        "description": "When a source is corrected, Abigail SHALL keep the earlier text and the earlier position readable, mark claims that used that source for reconsideration, and leave claims on other documents usable. A changed source SHALL stay distinct from a changed interpretation. Unrelated understanding SHALL be retained. The position SHALL record the claim revision and the source revision of each ground. While a ground is pending, the current answer and the model view SHALL omit that ground, and the position SHALL be awaiting reconsideration. An explicit historical read SHALL show the earlier position and label each ground with its standing. Publication SHALL recheck the revisions. If reconsideration stops while the uncertainty is still open, the position SHALL remain awaiting reconsideration. A deterministic reconsideration SHALL record that a cited ground is pending, SHALL NOT call a model, and SHALL NOT restore that ground.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 correction-integrity behaviour. Not an owner instruction and not an approved fact.",
+          "inference": "Inferred from the M3.4.1 correction lifecycle, including one deterministic reconsideration. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The labelled fixture correction withdraws the seeded ownership sentence.",
             "abigail-m341-research:docs/m34-research.md#When one of those grounds is pending, the current answer says the position awaits reconsideration",
             "abigail-m341-research:docs/m34-research.md#Publication rechecks the revisions",
             "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#awaiting-reconsideration",
-            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#Reopen if the SI brochure states that the 2019 revision retains the Paris prototype."
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#Reopen if the SI brochure states that the 2019 revision retains the Paris prototype.",
+            "abigail-m341-research:docs/m34-research.md#`rq-reconsider` records that a cited ground is pending and does not call a model or restore that ground.",
+            "abigail-m341-correction:evidence/2026-12-20-m341/synthesis/correction.json#\"kind\": \"reconsideration\"",
+            "abigail-m341-correction:evidence/2026-12-20-m341/synthesis/correction.json#\"historical_claim_status\": \"active\"",
+            "abigail-m341-correction:evidence/2026-12-20-m341/synthesis/correction.json#\"unaffected_status\": \"active\""
           ],
-          "acceptance": "Apply the labelled fixture correction. The prior position remains readable. The signature-date claim stays active. The seed's ownership claim is pending. The next position records the seed as a changed source and does not record the position as a changed interpretation. After the labelled correction and before reconsideration, the current answer withholds the strongest evidence and the strongest objection and records standing awaiting-reconsideration. The historical read labels the pending ground. A stop that leaves the question open does not restore that ground as current evidence.",
+          "acceptance": "Apply the labelled fixture correction. The prior position remains readable. The signature-date claim stays active. The seed's ownership claim is pending. The next position records the seed as a changed source and does not record the position as a changed interpretation. After the labelled correction and before reconsideration, the current answer withholds the strongest evidence and the strongest objection and records standing awaiting-reconsideration. The historical read labels the pending ground. A stop that leaves the question open does not restore that ground as current evidence. The deterministic reconsideration keeps the standing awaiting reconsideration and does not restore the pending ground. The historical claim revision stays active while the current claim is pending. A claim on another document remains usable.",
           "category": "governance"
         }
       }
@@ -3835,19 +3849,20 @@
         "id": "requirement-inspectable-research-position",
         "type": "Requirement",
         "name": "Inspect a provisional research position",
-        "description": "A later session SHALL be able to answer, from persisted records, Abigail's current position and its scope, the strongest evidence, the strongest objection, which apparent corroborations share an origin, what changed since the previous position and why, and what evidence would reopen the question. The position SHALL remain provisional and SHALL confer no authority to act. While the position awaits reconsideration, the current read SHALL keep the position text and the reopening condition, and SHALL withhold a pending ground from the strongest evidence and the strongest objection. The articulated label SHALL be a phrase from the question that also occurs in the position.",
+        "description": "A later session SHALL be able to answer, from persisted records, Abigail's current position and its scope, the strongest evidence, the strongest objection, which apparent corroborations share an origin, what changed since the previous position and why, and what evidence would reopen the question. The position SHALL remain provisional and SHALL confer no authority to act. While the position awaits reconsideration, the current read SHALL keep the position text and the reopening condition, and SHALL withhold a pending ground from the strongest evidence and the strongest objection. The articulated label SHALL be a phrase from the question that also occurs in the position. When no position is stored, the same surfaces SHALL return the stored outcome, its public reason, its work revision and its reopening condition.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
-          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 correction-integrity behaviour. Not an owner instruction and not an approved fact.",
+          "inference": "Inferred from the M3.4.1 persisted public stop and the correction-integrity behaviour. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#A new session answers the current position",
             "abigail-m34-research:docs/m34-research.md#Residual risk",
             "abigail-m341-research:docs/m34-research.md#The label of an articulation is a phrase from the question that also occurs in the position.",
             "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#kilogram by the Planck constant",
-            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#awaiting-reconsideration"
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#awaiting-reconsideration",
+            "abigail-m341-research:docs/m34-research.md#`rq-answer` and `rq-inspect` return that stored reason after a restart."
           ],
-          "acceptance": "Open a fresh session on the stored job and read those six answers. Confirm the position text says it confers no authority to act. Confirm the strongest surviving objection remains inspectable after the correction. While reconsideration is pending, the strongest evidence and the strongest objection are withheld. On a second topic the articulated label occurs in that question.",
+          "acceptance": "Open a fresh session on the stored job and read those six answers. Confirm the position text says it confers no authority to act. Confirm the strongest surviving objection remains inspectable after the correction. While reconsideration is pending, the strongest evidence and the strongest objection are withheld. On a second topic the articulated label occurs in that question. A stored stop is readable from rq-answer and rq-inspect in a fresh process, including its work revision.",
           "category": "governance"
         }
       }
@@ -3868,6 +3883,22 @@
         "alias": "abigail-m341-scenario",
         "path": "evidence/2026-12-20-m341/scenarios.json",
         "ref": "36948df2d7a0dd4563ea01244512bd7098f3faf4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m341-reading",
+        "path": "evidence/2026-12-20-m341/synthesis/reading.json",
+        "ref": "a8a403172b401a66eee8400e37ec16019cfd7664"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m341-correction",
+        "path": "evidence/2026-12-20-m341/synthesis/correction.json",
+        "ref": "a8a403172b401a66eee8400e37ec16019cfd7664"
       }
     }
   ],
