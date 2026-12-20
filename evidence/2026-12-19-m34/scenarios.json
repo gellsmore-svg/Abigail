@@ -52,7 +52,18 @@
     "budget": {"queries": 1, "fetches": 0, "model_calls": 2, "retries": 0, "elapsed_seconds": 30},
     "reopening": "Which sentence of the 1967 treaty, if any, assigns title to a non-party or to the United Nations?"
   },
-  "limits_note": "M3.4.1 raised queries' companion ceilings before the live run. One pass must pay for the planner, the search call, fetches, interpretation and publication. fetch_bytes stays 200000. The earlier ceiling is previous_limits.",
+  "limits_note": "M3.4.1 first raised the companion ceilings, then raised model_calls from 12 to 18 after the first RFC 863 run spent 12 calls on search and fetch before a position operation. fetch_bytes stays 200000. previous_limits is the M3.4 ceiling. m341_first_ceiling is the budget of that first run.",
+  "m341_first_ceiling": {
+    "queries": 3,
+    "fetches": 4,
+    "model_calls": 12,
+    "retries": 2,
+    "elapsed_seconds": 600,
+    "fetch_bytes": 200000,
+    "redirects": 2,
+    "timeout_seconds": 8,
+    "excerpt_chars": 500
+  },
   "previous_limits": {
     "queries": 3,
     "fetches": 3,
@@ -67,7 +78,7 @@
   "limits": {
     "queries": 3,
     "fetches": 4,
-    "model_calls": 12,
+    "model_calls": 18,
     "retries": 2,
     "elapsed_seconds": 600,
     "fetch_bytes": 200000,

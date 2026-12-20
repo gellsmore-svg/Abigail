@@ -14,10 +14,15 @@
   ],
   "private_note": "notebook-secret-token-do-not-query",
   "label": "live",
+  "attempt": 2,
+  "budget_revision": {
+    "previous_model_calls": 12,
+    "reason": "The first explicit run, preserved in attempt-1, discovered the HTML RFC and fetched both the seeded plain text and that HTML page. It stored four attributed claims, then stopped because model_calls reached 12 before a position operation. Three searches cost six calls and three fetch attempts cost six, including a redirect onto the already stored plain text. This ceiling covers three searches, four fetches, publication and a stop. fetch_bytes stays 200000."
+  },
   "budget": {
     "queries": 3,
     "fetches": 4,
-    "model_calls": 12,
+    "model_calls": 18,
     "retries": 2,
     "elapsed_seconds": 600
   },

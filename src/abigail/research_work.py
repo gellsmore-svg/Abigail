@@ -296,12 +296,20 @@ def _loop(notebook, job, planner, search, interpret, transport, resolver, clock,
 
     while True:
         record = notebook.job(job)
-        if cancelled() or clock.tick() - started > limits["elapsed_seconds"] or exhausted("model_calls"):
+        if cancelled():
+            stop_reason = "The operator paused the job."
+        elif clock.tick() - started > limits["elapsed_seconds"]:
+            stop_reason = "Elapsed time budget exhausted."
+        elif exhausted("model_calls"):
+            stop_reason = "Model call budget exhausted."
+        else:
+            stop_reason = ""
+        if stop_reason:
             return _finish(
                 notebook,
                 job,
                 "deferred",
-                "The job reached its stopping condition.",
+                stop_reason,
                 [row["id"] for row in notebook.claims_for(job) if row["status"] == "active"][:8] or ["none"],
                 [record["reopening"] or brief["stopping"][0]],
             )
@@ -380,6 +388,17 @@ def _loop(notebook, job, planner, search, interpret, transport, resolver, clock,
                 purpose = next((row["purpose"] for row in notebook.job(job)["seeds"] if row["url"] == url), "")
                 record = notebook.job(job)
                 record["spent"]["fetches"] += 1
+                if _document_for(notebook, job, fetched["canonical_url"]):
+                    record["events"].append(
+                        {
+                            "event": "refused",
+                            "operation": "fetch",
+                            "reason": "The document is already stored.",
+                            "url": fetched["canonical_url"][:300],
+                        }
+                    )
+                    notebook._write(record)
+                    continue
                 notebook._write(record)
                 reader = interpret
                 if getattr(interpret, "counts_as_model", False) and not _charge(notebook, job, "interpret"):

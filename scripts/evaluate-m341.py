@@ -20,7 +20,9 @@ from abigail.research_store import Notebook, validate_brief
 ROOT = Path(__file__).parents[1]
 EVIDENCE = ROOT / "evidence/2026-12-20-m341"
 SCENARIO = json.loads((EVIDENCE / "scenarios.json").read_text(encoding="utf-8"))
-STEPS = EVIDENCE / "steps"
+ATTEMPT = int(SCENARIO.get("attempt", 1))
+RUN_DIR = EVIDENCE if ATTEMPT == 1 else EVIDENCE / f"attempt-{ATTEMPT}"
+STEPS = RUN_DIR / "steps"
 RUN_TIMEOUT = SCENARIO["budget"]["elapsed_seconds"] + 120
 
 
@@ -135,6 +137,7 @@ def main():
         if value > HARD_LIMITS[name]:
             raise SystemExit(f"Scenario budget {name}={value} exceeds the frozen ceiling.")
     scenario_bytes = (EVIDENCE / "scenarios.json").read_bytes()
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
     over = dict(_brief())
     over["budget"] = {**limits, "model_calls": limits["model_calls"] + 1}
     try:
@@ -151,13 +154,12 @@ def main():
         "over_budget_refused": refused,
         "fetch_bytes": HARD_LIMITS["fetch_bytes"],
     }
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
-    (EVIDENCE / "live-limits.json").write_text(json.dumps(recorded, indent=2) + "\n", encoding="utf-8")
+    (RUN_DIR / "live-limits.json").write_text(json.dumps(recorded, indent=2) + "\n", encoding="utf-8")
     if not refused:
         raise SystemExit("An over-budget brief was accepted.")
     validate_brief(_brief(), HARD_LIMITS)
 
-    home = EVIDENCE / "live-mind"
+    home = EVIDENCE / "live-mind" if ATTEMPT == 1 else EVIDENCE / f"live-mind-{ATTEMPT}"
     mind = LocalMind(home)
     pins = _cli(
         mind,
@@ -172,9 +174,9 @@ def main():
     if pins["returncode"] not in (0, None):
         raise SystemExit("Mind initialisation failed.")
 
-    brief_path = EVIDENCE / "brief.json"
+    brief_path = RUN_DIR / "brief.json"
     brief_path.write_text(json.dumps(_brief(), indent=2) + "\n", encoding="utf-8")
-    job_path = EVIDENCE / "job.json"
+    job_path = RUN_DIR / "job.json"
     if job_path.exists():
         job = json.loads(job_path.read_text(encoding="utf-8"))["job"]
     else:
@@ -229,7 +231,7 @@ def main():
             evidence = (answer["result"].get("strongest_evidence") or {}).get("document")
             objection = (answer["result"].get("strongest_objection") or {}).get("document")
             document = evidence or objection
-            text_path = EVIDENCE / "fixture-correction.txt"
+            text_path = RUN_DIR / "fixture-correction.txt"
             text_path.write_text(SCENARIO["correction"]["text"] + "\n", encoding="utf-8")
             corrected = _cli(
                 mind,
@@ -273,7 +275,7 @@ def main():
                 report["store"] = _export(Notebook(mind), job)
             except (OSError, ValueError, KeyError, TypeError) as late:
                 report["store_error"] = type(late).__name__
-    (EVIDENCE / "live.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (RUN_DIR / "live.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"label": report["label"], "job": job, "steps": report["steps"], "stopped_at": report.get("stopped_at")}, indent=2))
 
 

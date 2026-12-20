@@ -23,7 +23,7 @@ from .boundary import Unavailable
 HARD_LIMITS = {
     "queries": 3,
     "fetches": 4,
-    "model_calls": 12,
+    "model_calls": 18,
     "retries": 2,
     "elapsed_seconds": 600,
     "fetch_bytes": 200_000,
