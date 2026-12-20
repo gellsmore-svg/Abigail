@@ -513,6 +513,20 @@ def _loop(notebook, job, planner, search, interpret, transport, resolver, clock,
                 }
             )
             notebook._write(record)
+        except (ValueError, KeyError, TypeError) as error:
+            record = notebook.job(job)
+            record["events"].append(
+                {
+                    "event": "refused",
+                    "operation": operation,
+                    "reason": f"{type(error).__name__}: {error}"[:200],
+                    "fields": {
+                        key: str(choice.get(key, ""))[:80]
+                        for key in ("public", "evidence", "objection", "reopening", "uncertainty", "grounds")
+                    },
+                }
+            )
+            notebook._write(record)
 
 
 def run(notebook, job, planner, search, interpret, *, transport, resolver, clock=None, origin_of=None):

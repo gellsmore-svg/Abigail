@@ -512,7 +512,10 @@ class Notebook:
                     interpretation_changed = ["position"]
             label = articulation_label(self.public_brief(job)["question"], public.strip())
             if label:
-                meaning = self.articulate(label, public.strip())
+                try:
+                    meaning = self.articulate(label, public.strip())
+                except ValueError as error:
+                    meaning = {"status": "not-articulated", "reason": str(error)[:200]}
             else:
                 meaning = {
                     "status": "not-articulated",
