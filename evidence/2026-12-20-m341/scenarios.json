@@ -15,6 +15,7 @@
   "private_note": "notebook-secret-token-do-not-query",
   "label": "live",
   "attempt": 2,
+  "continuation": "Attempt 2 stored the seeded plain text and the discovered HTML page, with supports and context claims for each, then stopped when a further search met the spent query budget. One explicit reopen uses the same ceiling. The planner is told to publish or stop once those two roles are stored. That instruction does not supply the position wording.",
   "budget_revision": {
     "previous_model_calls": 12,
     "reason": "The first explicit run, preserved in attempt-1, discovered the HTML RFC and fetched both the seeded plain text and that HTML page. It stored four attributed claims, then stopped because model_calls reached 12 before a position operation. Three searches cost six calls and three fetch attempts cost six, including a redirect onto the already stored plain text. This ceiling covers three searches, four fetches, publication and a stop. fetch_bytes stays 200000."

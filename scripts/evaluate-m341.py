@@ -206,6 +206,41 @@ def main():
             raise SystemExit("A query was stored before the run.")
 
     report = {"job": job, "steps": [], "label": "live"}
+    continuation_path = RUN_DIR / "continuation.json"
+    if job_path.exists() and not continuation_path.exists():
+        prior = _cli(mind, "rq-inspect", job, timeout=60)
+        prior_result = prior.get("result") or {}
+        if (
+            prior_result.get("status") == "stopped"
+            and not prior_result.get("positions")
+            and prior_result.get("claims")
+        ):
+            reopened = _cli(mind, "rq-reopen", job, timeout=60)
+            _save("03b-continuation-reopen.json", reopened)
+            work = (reopened.get("result") or {}).get("work")
+            if reopened.get("returncode") != 0 or not work:
+                report["label"] = "live-partial"
+                report["stopped_at"] = "rq-reopen before the continuation run"
+                report["reason"] = "The explicit continuation reopen did not stage work."
+                (RUN_DIR / "live.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+                print(json.dumps({"label": report["label"], "job": job, "steps": report["steps"], "stopped_at": report.get("stopped_at")}, indent=2))
+                return
+            continuation_path.write_text(
+                json.dumps(
+                    {
+                        "explicit": True,
+                        "ceiling": "same stored budget",
+                        "reason": "The previous run stopped when a further search met the spent query budget. This is the one continuation.",
+                        "claims": prior_result.get("claims"),
+                        "positions": prior_result.get("positions"),
+                    },
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            report["steps"].append("rq-reopen-continuation")
+            report["continuation"] = "one explicit reopen under the same ceiling"
     try:
         first = _cli(mind, "rq-run", job, timeout=RUN_TIMEOUT)
         _save("04-run.json", first)
@@ -224,7 +259,11 @@ def main():
         position = (answer.get("result") or {}).get("position")
         if not position or (answer.get("result") or {}).get("status") == "unavailable":
             report["label"] = "live-partial"
-            report["stopped_at"] = "rq-answer after the first run"
+            report["stopped_at"] = (
+                "rq-answer after the continuation run"
+                if report.get("continuation")
+                else "rq-answer after the first run"
+            )
             report["reason"] = "No inspectable position was published."
         else:
             report["steps"].append("rq-answer-before-correction")

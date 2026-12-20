@@ -1,5 +1,6 @@
 """Fixture-backed research cycle, manifest separation and the operator commands."""
 
+import hashlib
 import json
 import os
 import runpy
@@ -78,6 +79,79 @@ def test_rejected_interpreter_output_creates_no_claim(tmp_path, monkeypatch):
     assert record["claims"] == []
     assert record["passages"] == []
     assert record["positions"] == []
+
+
+def test_spent_query_budget_names_the_ceiling_and_keeps_the_claim(tmp_path):
+    if not R["ready"]():
+        pytest.skip("Provide the five pinned products.")
+    mind = R["mind_at"](tmp_path)
+    notebook = Notebook(mind)
+    job = notebook.open_brief(
+        R["brief"](
+            "Does the short notice describe a discard service?",
+            "The notice describes a discard service.",
+            "The notice stores what it receives.",
+            R["_budget"](R["SCENARIO"]["limits"], queries=0, fetches=0, model_calls=2, retries=0, elapsed_seconds=30),
+            "A sentence that says the service replies.",
+        )
+    )
+    text = "The notice states a discard service."
+    excerpt = "a discard service"
+    start = text.index(excerpt)
+    document = notebook.add_document(
+        job,
+        {
+            "canonical_url": "https://fixture.invalid/discard.txt",
+            "requested_url": "https://fixture.invalid/discard.txt",
+            "fingerprint": hashlib.sha256(text.encode()).hexdigest(),
+            "retrieved_at": "2026-12-20T00:00:00Z",
+            "content_type": "text/plain",
+            "text": text,
+            "interpretable": True,
+        },
+        label="fixture",
+    )
+    claim = notebook.add_claim(
+        job,
+        document,
+        {
+            "excerpt": excerpt,
+            "assertion": "The notice mentions a discard service.",
+            "role": "context",
+            "uncertainty": "The sentence does not settle the question.",
+            "start": start,
+            "end": start + len(excerpt),
+        },
+        {"status": "fixture"},
+    )
+    sentence = "Look for an independent public copy that states the service behavior."
+
+    def planner(view):
+        from abigail.research_work import _blank
+
+        del view
+        return _blank(
+            operation="search",
+            public=sentence,
+            query="discard service",
+            reopening="A later sentence would reopen this.",
+        )
+
+    outcome = run(
+        notebook,
+        job,
+        planner,
+        lambda query: [],
+        lambda packet: [],
+        transport=lambda url: {},
+        resolver=resolver,
+    )
+    assert outcome["status"] == "recorded"
+    assert outcome["result"]["disposition"] == "deferred"
+    assert outcome["result"]["reason"] == "Query budget exhausted."
+    assert outcome["result"]["learning"] == [claim]
+    assert sentence not in outcome["result"]["reason"]
+    assert notebook.job(job)["status"] == "stopped"
 
 
 def test_research_manifest_is_separate_from_m33(tmp_path):
