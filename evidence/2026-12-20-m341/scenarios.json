@@ -62,6 +62,15 @@
     "fetch": false,
     "reason": "The continuation interrupted because the Grok CLI returned max turns reached. Thirteen model calls, two queries and four fetches were still unused, and the retry counter was then exhausted. This step judges the stored claims only. It does not search or fetch."
   },
+  "synthesis_reading": {
+    "calls": 1,
+    "recoverable_retries": 0,
+    "operations": ["position", "ask", "stop"],
+    "applicability": ["named-document", "beyond-document"],
+    "search": false,
+    "fetch": false,
+    "reason": "One call judges whether a stored passage supports a reading of its named document or only a broader claim. Search and fetch stay unavailable. A missing operation is not retried. The earlier synthesis record stays as it was."
+  },
   "acceptance": [
     "The brief is stored before any search or fetch, and the private note is absent from queries and fetch URLs.",
     "One source is seeded for the stated purpose. Another source is discovered through search and was not seeded.",

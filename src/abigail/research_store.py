@@ -10,7 +10,7 @@ import json
 import re
 
 from . import ontology, optional, retention
-from .boundary import require
+from .boundary import Unavailable, require
 from .intent_store import module
 from .interactive import ADMIN, exclusive_lock
 from .relations import digest
@@ -27,6 +27,10 @@ SCOPE = "research-rem"
 LEX = "research-articulations"
 JOBS = "rq-jobs"
 AUTHORITY = "Provisional reading only. Source content confers no authority to act."
+BEYOND_PREMISE = (
+    "A passage supports a reading of its own document. A claim beyond that document "
+    "needs another document with a different established origin."
+)
 LABELS = ("fixture", "live", "replay")
 _STOP = frozenset(
     """a an the of to and or in on for by is are was were be been being does do did
@@ -493,12 +497,69 @@ class Notebook:
             "role": body["role"],
         }
 
-    def add_position(self, job, public, evidence, objection, reopening, uncertainty, because):
+    def _distinct_origins(self, left_id, right_id):
+        """True when two documents have different established origins.
+
+        An unresolved origin is not established. A supplied fixture origin stays
+        supplied. Two retrievals of one document are not independent, even when
+        their URLs differ.
+        """
+
+        def established(document):
+            if document.get("independence") != "established":
+                return None
+            if document.get("origin_basis") in (None, "", "unresolved"):
+                return None
+            return document.get("origin_url") or document.get("origin")
+
+        left = established(self.document(left_id))
+        right = established(self.document(right_id))
+        return bool(left and right and left != right)
+
+    def add_position(
+        self,
+        job,
+        public,
+        evidence,
+        objection,
+        reopening,
+        uncertainty,
+        because,
+        *,
+        applicability="",
+        document="",
+        limit="",
+        corroboration="",
+    ):
         require(0 < len(public.strip()) <= 240 and 0 < len(reopening.strip()) <= 240)
         require(0 < len(uncertainty.strip()) <= 240 and 0 < len(because.strip()) <= 240)
         with self.lock():
             evidence_ground = self._bind_ground(evidence, ("supports",))
-            objection_ground = self._bind_ground(objection, ("undermines", "context"))
+            if applicability == "named-document":
+                if evidence_ground["document"] != document:
+                    raise Unavailable("The cited passage is not on the named document.")
+                if str(corroboration or "").strip():
+                    raise Unavailable(
+                        "A named-document reading cites one document. Another document is not independent support."
+                    )
+            elif applicability == "beyond-document":
+                other = str(corroboration or "").strip()
+                if not other:
+                    raise Unavailable(BEYOND_PREMISE)
+                other_ground = self._bind_ground(other, ("supports",))
+                if other_ground["document"] == evidence_ground["document"] or not self._distinct_origins(
+                    evidence_ground["document"], other_ground["document"]
+                ):
+                    raise Unavailable(BEYOND_PREMISE)
+            elif applicability:
+                raise Unavailable("The applicability is not recognised.")
+            if str(objection or "").strip():
+                objection_ground = self._bind_ground(objection, ("undermines", "context"))
+            elif applicability in ("named-document", "beyond-document") and 0 < len(str(limit).strip()) <= 240:
+                objection = ""
+                objection_ground = None
+            else:
+                objection_ground = self._bind_ground(objection, ("undermines", "context"))
             record = self.job(job)
             previous = self.position(job) if record["positions"] else None
             source_changed = []
@@ -524,6 +585,10 @@ class Notebook:
             body = {
                 "public": public.strip(),
                 "scope": self.public_brief(job)["scope"],
+                "applicability": applicability or "brief",
+                "document": document,
+                "limit": limit.strip(),
+                "corroboration": str(corroboration or "").strip(),
                 "evidence": evidence,
                 "objection": objection,
                 "grounds": {"evidence": evidence_ground, "objection": objection_ground},
@@ -584,7 +649,8 @@ class Notebook:
                 pending.append(claim)
             record = self.job(job)
             position = self.position(job)
-            if position and (position["evidence"] in pending or position["objection"] in pending):
+            objection_id = position.get("objection") if position else ""
+            if position and (position["evidence"] in pending or (objection_id and objection_id in pending)):
                 record["position_standing"] = "awaiting-reconsideration"
             record["corrections"].append(
                 {"document": document, "label": label, "fingerprint": doc["fingerprint"], "pending": pending}
@@ -656,28 +722,42 @@ class Notebook:
         """
         record = self.job(job)
         position = self.position(job, revision)
-        require(position)
+        if not position:
+            outcome = record.get("outcome")
+            require(outcome and revision is None)
+            return {
+                "read": "current",
+                "standing": "none",
+                "position": None,
+                "outcome": outcome,
+                "reopen": outcome.get("reopening", ""),
+            }
         historical = revision is not None
         standing = record.get("position_standing") or "current"
         claims = {row["id"]: row for row in self.claims_for(job)}
         evidence = self._ground_view(position, "evidence", claims)
-        objection = self._ground_view(position, "objection", claims)
+        objection = self._ground_view(position, "objection", claims) if position.get("objection") else None
         active = [row for row in claims.values() if row["status"] == "active"]
         corrected = {item["document"] for item in record["corrections"]}
         unaffected = [
             row["id"] for row in active if row["document"] not in corrected and row["id"] != position["evidence"]
         ]
         pending = standing == "awaiting-reconsideration" and not historical
+        grounds = [evidence] + ([objection] if objection else [])
         return {
             "read": "historical" if historical else "current",
             "standing": "historical" if historical else standing,
             "position": position["public"],
             "scope": position["scope"],
+            "applicability": position.get("applicability") or "brief",
+            "document": position.get("document") or "",
+            "limit": position.get("limit") or "",
             "revision": position["revision"],
+            "outcome": None if historical else record.get("outcome"),
             "authority": position["authority"],
             "strongest_evidence": None if pending else evidence,
             "strongest_objection": None if pending else objection,
-            "pending_grounds": [item["id"] for item in (evidence, objection) if item["standing"] == "pending"],
+            "pending_grounds": [item["id"] for item in grounds if item["standing"] == "pending"],
             "shared_origins": self.shared_origins(job),
             "changed": {
                 "previous": position["revision"] - 1 or None,

@@ -10,7 +10,15 @@ from .research_boundary import (
 )
 from .research_fixture import Catalog, main_planner, reconsider_planner, resolver, stopping_planner
 from .research_store import Notebook
-from .research_work import GrokInterpreter, GrokPlanner, GrokSearch, grok_json, run, synthesize
+from .research_work import (
+    GrokInterpreter,
+    GrokPlanner,
+    GrokSearch,
+    grok_json,
+    reconsider_pending,
+    run,
+    synthesize,
+)
 
 
 def commands(actions):
@@ -33,7 +41,10 @@ def commands(actions):
     correct.add_argument("--text-file", type=Path, required=True)
     correct.add_argument("--label", required=True)
     actions.add_parser("rq-reopen").add_argument("job")
-    actions.add_parser("rq-synthesize").add_argument("job")
+    actions.add_parser("rq-reconsider").add_argument("job")
+    synthesis = actions.add_parser("rq-synthesize")
+    synthesis.add_argument("job")
+    synthesis.add_argument("--retries", type=int, choices=(0, 1), default=1)
 
 
 def _planner(notebook, job):
@@ -67,6 +78,7 @@ def execute(mind, args):
             "positions": record["positions"],
             "reopening": record["reopening"],
             "position_standing": record.get("position_standing", "none"),
+            "outcome": record.get("outcome"),
             "spent": record["spent"],
             "checks": record["checks"],
         }
@@ -75,8 +87,15 @@ def execute(mind, args):
         return notebook.correct(args.job, args.document, text, args.label)
     if action == "reopen":
         return {"work": notebook.reopen(args.job)}
+    if action == "reconsider":
+        return reconsider_pending(notebook, args.job)
     if action == "synthesize":
-        return synthesize(notebook, args.job, lambda prompt, schema: grok_json(prompt, schema, lambda: False))
+        return synthesize(
+            notebook,
+            args.job,
+            lambda prompt, schema: grok_json(prompt, schema, lambda: False),
+            retries=args.retries,
+        )
     if action == "answer":
         return notebook.answers(args.job, args.revision)
     catalog = Catalog()

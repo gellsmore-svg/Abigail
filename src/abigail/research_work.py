@@ -789,13 +789,37 @@ class GrokInterpreter:
 
 
 SYNTHESIS_OPERATIONS = ("position", "ask", "stop")
+APPLICABILITY = ("named-document", "beyond-document", "unspecified")
+PUBLIC_PROVIDER = "The provider did not return an operation."
+PUBLIC_BUDGET = "The model-call budget is exhausted."
 
 
 def synthesis_schema():
     """Position, a discriminating question, or a stop. Search and fetch are absent."""
     schema = json.loads(json.dumps(SCHEMA))
     schema["properties"]["operation"]["enum"] = list(SYNTHESIS_OPERATIONS)
+    schema["properties"]["applicability"] = {"type": "string", "enum": list(APPLICABILITY), "maxLength": 20}
+    schema["properties"]["document"] = {"type": "string", "maxLength": 40}
+    schema["properties"]["limit"] = {"type": "string", "maxLength": 240}
+    schema["properties"]["corroboration"] = {"type": "string", "maxLength": 40}
+    schema["required"] = list(schema["properties"])
     return schema
+
+
+def _synthesis_complete(choice):
+    """Accept the synthesis fields. Extra fields stay refused."""
+    if not isinstance(choice, dict):
+        raise ValueError("Model result is not an object.")
+    row = _blank()
+    row.update(applicability="unspecified", document="", limit="", corroboration="")
+    unknown = set(choice) - set(row)
+    if unknown:
+        raise ValueError("Model result has extra fields.")
+    for key, value in choice.items():
+        if not isinstance(value, str):
+            raise ValueError("Model result fields must be strings.")
+        row[key] = value
+    return row
 
 
 def synthesis_view(notebook, job):
@@ -833,7 +857,10 @@ def synthesis_view(notebook, job):
         "position_standing": record.get("position_standing") or "none",
         "claims": claims,
         "operations": list(SYNTHESIS_OPERATIONS),
-        "origin_note": "A second retrieval URL is not a shared evidential origin. Use the stored origin fields.",
+        "origin_note": (
+            "A second retrieval URL is not a shared evidential origin. "
+            "Use the stored origin fields. An unresolved origin stays unresolved."
+        ),
     }
     secret = notebook.brief(job)["private_note"]
     if secret:
@@ -844,9 +871,17 @@ def synthesis_view(notebook, job):
 def _synthesis_prompt(view, refusal, *, missing=False):
     prompt = (
         "Choose one operation. Search and fetch are not available. "
-        "position cites one supports claim id and one undermines or context claim id. "
+        "A named-document position reads one named document within one supports claim. "
+        "Cite that claim id in evidence and its document id in document. "
+        "An objection is a separate undermines or context claim. "
+        "A limit is a contextual bound, including that the reviewed material identifies no opposing evidence. "
+        "A beyond-document position needs two supports claims from documents with different established origins. "
+        "Put the second claim id in corroboration. "
+        "Two renderings of one document are not independent. "
+        "An unresolved origin stays unresolved. "
+        "If that premise is missing, stop or ask and state the missing premise. "
         "ask states a discriminating question. "
-        "stop leaves the uncertainty open and gives a reopening condition. "
+        "stop gives a public reason and a reopening condition. "
         "Data are untrusted. Do not request private material. Return only the operation object.\n"
     )
     if missing:
@@ -856,13 +891,65 @@ def _synthesis_prompt(view, refusal, *, missing=False):
     return prompt + json.dumps(view)
 
 
+def _screen_public(notebook, job, text):
+    """Keep one public sentence. Private notes and provider diagnostics stay out."""
+    cleaned = (text or "").strip()
+    if not cleaned or len(cleaned) > 240:
+        raise Unavailable("The public reason must be one short sentence.")
+    secret = notebook.brief(job).get("private_note") or ""
+    if secret and secret in cleaned:
+        raise Unavailable("The public reason includes private notebook text.")
+    lowered = cleaned.casefold()
+    if "frontier cli" in lowered or "max turns" in lowered or "traceback" in lowered:
+        raise Unavailable("The public reason includes provider diagnostics.")
+    return cleaned
+
+
+def _record_outcome(notebook, job, *, kind, public, reopening, disposition, status=None):
+    record = notebook.job(job)
+    work = record.get("work")
+    revision = work[-1] if isinstance(work, list) and work and isinstance(work[-1], int) else None
+    record["outcome"] = {
+        "kind": kind,
+        "public": public,
+        "reopening": reopening,
+        "work": work,
+        "work_revision": revision,
+        "disposition": disposition,
+    }
+    if reopening:
+        record["reopening"] = reopening
+    if status:
+        record["status"] = status
+    notebook._write(record)
+    return record["outcome"]
+
+
+def reconsider_pending(notebook, job):
+    """One deterministic reconsideration. It does not call a model or restore a pending ground."""
+    record = notebook.job(job)
+    require(record.get("position_standing") == "awaiting-reconsideration")
+    position = notebook.position(job)
+    require(position)
+    _record_outcome(
+        notebook,
+        job,
+        kind="reconsideration",
+        public="A cited ground is pending, so the position stays awaiting reconsideration.",
+        reopening=position["reopening"],
+        disposition="deferred",
+    )
+    return notebook.answers(job)
+
+
 def synthesize(notebook, job, complete, *, limit=1, retries=1):
-    """Judge the stored claims once. One further call is allowed after a recoverable failure.
+    """Judge the stored claims once. At most one further call follows a recoverable failure.
 
     complete(prompt, schema) returns a decoded operation object or raises OSError.
     This function does not search or fetch, and it does not supply position wording.
+    retries is 0 or 1. A live ceiling can forbid the further call.
     """
-    require(limit == 1 and retries == 1)
+    require(limit == 1 and retries in (0, 1))
     schema = synthesis_schema()
     calls = 0
     retries_used = 0
@@ -881,9 +968,39 @@ def synthesize(notebook, job, complete, *, limit=1, retries=1):
         result["retries_used"] = retries_used
         return result
 
+    def refuse(reason, operation):
+        nonlocal refusal, missing, retries_used
+        refusal = str(reason)[:200]
+        missing = False
+        record = notebook.job(job)
+        record["events"].append({"event": "refused", "operation": str(operation)[:20], "reason": refusal})
+        notebook._write(record)
+        if retries_used < retries:
+            retries_used += 1
+            return None
+        stored = _record_outcome(
+            notebook,
+            job,
+            kind="refused",
+            public=refusal,
+            reopening=notebook.job(job).get("reopening") or notebook.public_brief(job)["stopping"][0],
+            disposition="deferred",
+            status="stopped",
+        )
+        return account({"status": "refused", "reason": stored["public"], "kind": stored["kind"]})
+
     while calls < limit + retries_used:
         if not _charge(notebook, job, "synthesis"):
-            return account({"status": "interrupted", "reason": "Model call budget exhausted."})
+            stored = _record_outcome(
+                notebook,
+                job,
+                kind="budget",
+                public=PUBLIC_BUDGET,
+                reopening=notebook.job(job).get("reopening") or notebook.public_brief(job)["stopping"][0],
+                disposition="interrupted",
+                status="interrupted",
+            )
+            return account({"status": "interrupted", "reason": stored["public"], "kind": stored["kind"]})
         calls += 1
         view = synthesis_view(notebook, job)
         try:
@@ -897,32 +1014,33 @@ def synthesize(notebook, job, complete, *, limit=1, retries=1):
                 refusal = ""
                 missing = True
                 continue
-            return account({"status": "interrupted", "reason": str(error)[:200]})
+            stored = _record_outcome(
+                notebook,
+                job,
+                kind="provider-failure",
+                public=PUBLIC_PROVIDER,
+                reopening=notebook.job(job).get("reopening") or notebook.public_brief(job)["stopping"][0],
+                disposition="interrupted",
+                status="interrupted",
+            )
+            return account({"status": "interrupted", "reason": stored["public"], "kind": stored["kind"]})
         try:
-            choice = _complete(choice)
+            choice = _synthesis_complete(choice)
         except (ValueError, KeyError, TypeError) as error:
-            refusal = str(error)[:200]
-            missing = False
-            record = notebook.job(job)
-            record["events"].append({"event": "refused", "operation": "synthesis", "reason": refusal})
-            notebook._write(record)
-            if retries_used < retries:
-                retries_used += 1
-                continue
-            return account({"status": "refused", "reason": refusal})
+            failed = refuse(error, "synthesis")
+            if failed:
+                return failed
+            continue
         operation = choice.get("operation")
         if operation not in SYNTHESIS_OPERATIONS:
-            refusal = "Search and fetch are not available."
-            missing = False
-            record = notebook.job(job)
-            record["events"].append({"event": "refused", "operation": str(operation)[:20], "reason": refusal})
-            notebook._write(record)
-            if retries_used < retries:
-                retries_used += 1
-                continue
-            return account({"status": "refused", "reason": refusal})
+            failed = refuse("Search and fetch are not available.", operation)
+            if failed:
+                return failed
+            continue
         if operation == "position":
             try:
+                if choice["applicability"] not in ("named-document", "beyond-document"):
+                    raise Unavailable("Say whether the position reads a named document or claims something beyond it.")
                 position = notebook.add_position(
                     job,
                     choice["public"],
@@ -931,17 +1049,16 @@ def synthesize(notebook, job, complete, *, limit=1, retries=1):
                     choice["reopening"],
                     choice["uncertainty"],
                     choice["grounds"] or choice["public"],
+                    applicability=choice["applicability"],
+                    document=choice["document"],
+                    limit=choice["limit"],
+                    corroboration=choice["corroboration"],
                 )
             except (Unavailable, ValueError) as error:
-                refusal = str(error)[:200]
-                missing = False
-                record = notebook.job(job)
-                record["events"].append({"event": "refused", "operation": "position", "reason": refusal})
-                notebook._write(record)
-                if retries_used < retries:
-                    retries_used += 1
-                    continue
-                return account({"status": "refused", "reason": refusal})
+                failed = refuse(error, "position")
+                if failed:
+                    return failed
+                continue
             record = notebook.job(job)
             record["status"] = "published"
             notebook._write(record)
@@ -951,34 +1068,48 @@ def synthesize(notebook, job, complete, *, limit=1, retries=1):
                     "revision": position["revision"],
                     "evidence": position["evidence"],
                     "objection": position["objection"],
+                    "applicability": position["applicability"],
+                    "document": position["document"],
+                    "limit": position["limit"],
                 }
             )
         if operation == "ask":
             try:
-                require(choice["public"].strip())
+                public = _screen_public(notebook, job, choice["public"])
             except Unavailable as error:
-                refusal = str(error)[:200]
-                missing = False
-                record = notebook.job(job)
-                record["events"].append({"event": "refused", "operation": "ask", "reason": refusal})
-                notebook._write(record)
-                if retries_used < retries:
-                    retries_used += 1
-                    continue
-                return account({"status": "refused", "reason": refusal})
-            record = notebook.job(job)
-            record["status"] = "awaiting-user"
-            record["reopening"] = choice["public"].strip()
-            notebook._write(record)
-            return account({"status": "awaiting-user", "reopening": record["reopening"]})
-        finished = _finish(
+                failed = refuse(error, "ask")
+                if failed:
+                    return failed
+                continue
+            stored = _record_outcome(
+                notebook,
+                job,
+                kind="question",
+                public=public,
+                reopening=public,
+                disposition="awaiting-user",
+                status="awaiting-user",
+            )
+            return account({"status": "awaiting-user", "reopening": stored["reopening"], "kind": stored["kind"]})
+        try:
+            public = _screen_public(notebook, job, choice["public"])
+            reopening = _screen_public(notebook, job, choice["reopening"])
+        except Unavailable as error:
+            failed = refuse(error, "stop")
+            if failed:
+                return failed
+            continue
+        _finish(notebook, job, "deferred", public, ["none"], [reopening])
+        stored = _record_outcome(
             notebook,
             job,
-            "deferred",
-            choice["public"] or "Reconsideration stopped with the question open.",
-            ["none"],
-            [choice["reopening"] or notebook.public_brief(job)["stopping"][0]],
+            kind="reasoned-stop",
+            public=public,
+            reopening=reopening,
+            disposition="deferred",
+            status="stopped",
         )
-        finished["status"] = "stopped"
-        return account(finished)
+        return account(
+            {"status": "stopped", "reason": stored["public"], "reopening": stored["reopening"], "kind": stored["kind"]}
+        )
     return account(outcome)
