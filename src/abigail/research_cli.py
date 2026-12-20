@@ -27,6 +27,12 @@ def commands(actions):
     answer.add_argument("--revision", type=int)
     actions.add_parser("rq-run").add_argument("job")
     actions.add_parser("rq-resume").add_argument("job")
+    correct = actions.add_parser("rq-correct")
+    correct.add_argument("job")
+    correct.add_argument("--document", required=True)
+    correct.add_argument("--text-file", type=Path, required=True)
+    correct.add_argument("--label", required=True)
+    actions.add_parser("rq-reopen").add_argument("job")
 
 
 def _planner(notebook, job):
@@ -59,9 +65,15 @@ def execute(mind, args):
             "claims": record["claims"],
             "positions": record["positions"],
             "reopening": record["reopening"],
+            "position_standing": record.get("position_standing", "none"),
             "spent": record["spent"],
             "checks": record["checks"],
         }
+    if action == "correct":
+        text = args.text_file.read_text(encoding="utf-8")
+        return notebook.correct(args.job, args.document, text, args.label)
+    if action == "reopen":
+        return {"work": notebook.reopen(args.job)}
     if action == "answer":
         return notebook.answers(args.job, args.revision)
     catalog = Catalog()

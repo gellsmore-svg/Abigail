@@ -7,19 +7,64 @@ authority to act. Earlier revisions stay readable.
 
 import hashlib
 import json
+import re
 
 from . import ontology, optional, retention
 from .boundary import require
 from .intent_store import module
 from .interactive import ADMIN, exclusive_lock
 from .relations import digest
-from .research_boundary import DIMENSIONS, HARD_LIMITS, STANCES, inspect_url, validate_assessment
+from .research_boundary import (
+    DIMENSIONS,
+    HARD_LIMITS,
+    STANCES,
+    inspect_url,
+    resolve_origin,
+    validate_assessment,
+)
 
 SCOPE = "research-rem"
 LEX = "research-articulations"
 JOBS = "rq-jobs"
 AUTHORITY = "Provisional reading only. Source content confers no authority to act."
 LABELS = ("fixture", "live", "replay")
+_STOP = frozenset(
+    """a an the of to and or in on for by is are was were be been being does do did
+    that this with from as at into over under than then not no any some such
+    it its if when what which who whom how would could should may might
+    give assign other another same""".split()
+)
+
+
+def articulation_label(question, public):
+    """A phrase of the question that also occurs in the proposed position."""
+    tokens = re.findall(r"[A-Za-z0-9]+", question or "")
+    public = public or ""
+    best = ()
+    for length in range(min(len(tokens), 10), 0, -1):
+        if best:
+            break
+        for start in range(0, len(tokens) - length + 1):
+            words = tokens[start : start + length]
+            if not any(word.casefold() not in _STOP and len(word) >= 2 for word in words):
+                continue
+            phrase = " ".join(words)
+            if re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", public, re.I):
+                best = tuple(words)
+                break
+    if not best:
+        return ""
+    start, end = 0, len(best)
+    while start < end and best[start].casefold() in _STOP:
+        start += 1
+    while end > start and best[end - 1].casefold() in _STOP:
+        end -= 1
+    trimmed = best[start:end]
+    if trimmed and any(word.casefold() not in _STOP for word in trimmed):
+        phrase = " ".join(trimmed)
+        if re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", public, re.I):
+            return phrase
+    return " ".join(best)
 
 
 def _budget(value, ceiling):
@@ -209,6 +254,7 @@ class Notebook:
                 "positions": [],
                 "events": [],
                 "corrections": [],
+                "position_standing": "none",
                 "reopening": "",
                 "boundary": AUTHORITY,
                 "checks": (
@@ -305,6 +351,8 @@ class Notebook:
         url = fetched["canonical_url"]
         document = "d" + digest(url)[:12]
         text = fetched.get("text") or ""
+        decision = resolve_origin(text, fetched.get("cites") or [], supplied_origin=origin_url)
+        resolved_url = decision["origin_url"] or url
         with self.lock():
             record = self.job(job)
             require(document not in record["documents"])
@@ -324,11 +372,16 @@ class Notebook:
                 "truncated": bool(fetched.get("truncated")),
                 "untrusted": True,
                 "label": label,
-                "origin": digest(origin_url or url),
-                "origin_url": origin_url or url,
-                "relation": relation,
+                "origin": digest(resolved_url),
+                "origin_url": resolved_url,
+                "relation": decision["relation"] if decision["origin_url"] else relation,
+                "origin_basis": decision["basis"],
+                "origin_attribution": decision["attribution"],
+                "origin_grounds": decision["grounds"],
+                "independence": decision["independence"],
+                "citations": decision["citations"],
                 "purpose": purpose,
-                "cites": list(fetched.get("cites") or []),
+                "cites": list(decision["citations"]),
                 "assessments": self._unknowns(document, self.public_brief(job)["scope"][:120]),
             }
             with self.edit() as change:
@@ -424,13 +477,28 @@ class Notebook:
             self._write(record)
         return revised
 
+    def _bind_ground(self, claim_id, roles):
+        """Recheck one claim against the source revision visible at publication."""
+        body = self.read_json(self._claim_key(claim_id))
+        require(body and body["status"] == "active" and body["role"] in roles)
+        document = self.document(body["document"])
+        require(document["text_revision"] == body["text_revision"])
+        require(document["fingerprint"] == body["fingerprint"])
+        return {
+            "id": claim_id,
+            "claim_revision": self.latest(self._claim_key(claim_id)).revision,
+            "document": body["document"],
+            "text_revision": body["text_revision"],
+            "fingerprint": body["fingerprint"],
+            "role": body["role"],
+        }
+
     def add_position(self, job, public, evidence, objection, reopening, uncertainty, because):
-        claims = {row["id"]: row for row in self.claims_for(job) if row["status"] == "active"}
-        require(evidence in claims and claims[evidence]["role"] == "supports")
-        require(objection in claims and claims[objection]["role"] in ("undermines", "context"))
         require(0 < len(public.strip()) <= 240 and 0 < len(reopening.strip()) <= 240)
         require(0 < len(uncertainty.strip()) <= 240 and 0 < len(because.strip()) <= 240)
         with self.lock():
+            evidence_ground = self._bind_ground(evidence, ("supports",))
+            objection_ground = self._bind_ground(objection, ("undermines", "context"))
             record = self.job(job)
             previous = self.position(job) if record["positions"] else None
             source_changed = []
@@ -442,12 +510,20 @@ class Notebook:
                         source_changed.append(item["document"])
                 if previous["public"] != public.strip() and not source_changed:
                     interpretation_changed = ["position"]
-            meaning = self.articulate("national appropriation", public.strip())
+            label = articulation_label(self.public_brief(job)["question"], public.strip())
+            if label:
+                meaning = self.articulate(label, public.strip())
+            else:
+                meaning = {
+                    "status": "not-articulated",
+                    "reason": "No phrase from the question occurs in the position.",
+                }
             body = {
                 "public": public.strip(),
                 "scope": self.public_brief(job)["scope"],
                 "evidence": evidence,
                 "objection": objection,
+                "grounds": {"evidence": evidence_ground, "objection": objection_ground},
                 "reopening": reopening.strip(),
                 "uncertainty": uncertainty.strip(),
                 "because": because.strip(),
@@ -462,6 +538,7 @@ class Notebook:
             body["stored"] = ref.data()
             record = self.job(job)
             record["positions"].append(ref.revision)
+            record["position_standing"] = "current"
             record["reopening"] = body["reopening"]
             record["events"].append({"event": "position", "revision": body["revision"]})
             self._write(record)
@@ -503,6 +580,9 @@ class Notebook:
                     self.put_json(change, self._claim_key(claim), body)
                 pending.append(claim)
             record = self.job(job)
+            position = self.position(job)
+            if position and (position["evidence"] in pending or position["objection"] in pending):
+                record["position_standing"] = "awaiting-reconsideration"
             record["corrections"].append(
                 {"document": document, "label": label, "fingerprint": doc["fingerprint"], "pending": pending}
             )
@@ -530,40 +610,71 @@ class Notebook:
         groups = {}
         for document in self.job(job)["documents"]:
             doc = self.document(document)
-            groups.setdefault(doc["origin"], {"origin": doc["origin"], "origin_url": doc["origin_url"], "relation": doc["relation"], "documents": []})
-            groups[doc["origin"]]["documents"].append(document)
+            if doc.get("independence") == "unresolved":
+                continue
+            row = groups.setdefault(
+                doc["origin"],
+                {
+                    "origin": doc["origin"],
+                    "origin_url": doc["origin_url"],
+                    "relation": doc["relation"],
+                    "basis": doc.get("origin_basis", ""),
+                    "attribution": doc.get("origin_attribution", ""),
+                    "grounds": doc.get("origin_grounds", ""),
+                    "documents": [],
+                },
+            )
+            row["documents"].append(document)
         return [row for row in groups.values() if len(row["documents"]) > 1]
 
+    def _ground_view(self, position, side, claims):
+        stored = (position.get("grounds") or {}).get(side) or {}
+        claim_id = stored.get("id") or position[side]
+        claim_revision = stored.get("claim_revision")
+        body = self.read_json(self._claim_key(claim_id), claim_revision) if claim_revision else claims[claim_id]
+        latest = claims[claim_id]
+        return {
+            "id": claim_id,
+            "assertion": body["assertion"],
+            "url": body["canonical_url"],
+            "role": body["role"],
+            "claim_revision": claim_revision or self.latest(self._claim_key(claim_id)).revision,
+            "text_revision": stored.get("text_revision", body["text_revision"]),
+            "document": body["document"],
+            "standing": latest["status"],
+        }
+
     def answers(self, job, revision=None):
-        """Read a later session's answers from persisted records only."""
+        """Read a later session's answers from persisted records only.
+
+        An explicit revision is a historical read and keeps its grounds, labelled
+        with their current standing. The current read withholds grounds that are
+        pending reconsideration.
+        """
         record = self.job(job)
         position = self.position(job, revision)
         require(position)
+        historical = revision is not None
+        standing = record.get("position_standing") or "current"
         claims = {row["id"]: row for row in self.claims_for(job)}
-        evidence = claims[position["evidence"]]
-        objection = claims[position["objection"]]
+        evidence = self._ground_view(position, "evidence", claims)
+        objection = self._ground_view(position, "objection", claims)
         active = [row for row in claims.values() if row["status"] == "active"]
         corrected = {item["document"] for item in record["corrections"]}
         unaffected = [
             row["id"] for row in active if row["document"] not in corrected and row["id"] != position["evidence"]
         ]
+        pending = standing == "awaiting-reconsideration" and not historical
         return {
+            "read": "historical" if historical else "current",
+            "standing": "historical" if historical else standing,
             "position": position["public"],
             "scope": position["scope"],
             "revision": position["revision"],
             "authority": position["authority"],
-            "strongest_evidence": {
-                "id": evidence["id"],
-                "assertion": evidence["assertion"],
-                "url": evidence["canonical_url"],
-                "role": evidence["role"],
-            },
-            "strongest_objection": {
-                "id": objection["id"],
-                "assertion": objection["assertion"],
-                "url": objection["canonical_url"],
-                "role": objection["role"],
-            },
+            "strongest_evidence": None if pending else evidence,
+            "strongest_objection": None if pending else objection,
+            "pending_grounds": [item["id"] for item in (evidence, objection) if item["standing"] == "pending"],
             "shared_origins": self.shared_origins(job),
             "changed": {
                 "previous": position["revision"] - 1 or None,
@@ -574,7 +685,11 @@ class Notebook:
             "reopen": position["reopening"],
             "unaffected": unaffected,
             "uncertainty": position["uncertainty"],
-            "meaning": position["meaning"],
+            "meaning": (
+                {"status": "withheld", "reason": "The position awaits reconsideration."}
+                if pending
+                else position["meaning"]
+            ),
         }
 
 

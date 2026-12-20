@@ -13,8 +13,20 @@ from abigail.research_boundary import (
     fetch_public,
     inspect_url,
     public_request,
+    resolve_origin,
     validate_assessment,
     validate_candidate,
+)
+from abigail.research_fixture import SI_POSITION, SI_QUESTION
+from abigail.research_store import articulation_label
+from abigail.research_surface import SCHEMA
+from abigail.research_work import (
+    INTERPRET_SCHEMA,
+    GrokInterpreter,
+    GrokPlanner,
+    GrokSearch,
+    _blank,
+    _decode,
 )
 
 ROOT = Path(__file__).parents[1]
@@ -113,6 +125,134 @@ def test_malformed_and_instruction_candidates_are_refused():
             },
             500,
         )
+
+
+def test_a_citation_is_not_an_established_origin():
+    cited = "https://fixture.invalid/si/circular"
+    copied = resolve_origin(
+        'The note restates the circular. <a href="https://fixture.invalid/si/circular">circular</a>',
+        [cited],
+    )
+    assert copied["independence"] == "established"
+    assert copied["origin_url"] == cited
+    assert copied["basis"] == "fetched-text"
+    assert copied["attribution"] == "origin-resolver"
+    bare = resolve_origin(f'See <a href="{cited}">the circular</a>.', [cited])
+    assert bare["independence"] == "unresolved"
+    assert bare["origin_url"] is None
+    assert cited in bare["citations"]
+    supplied = resolve_origin("A fixture page.", [], supplied_origin="https://fixture.invalid/si/supplied-origin")
+    assert supplied["basis"] == "supplied-fixture"
+    assert supplied["attribution"] == "supplied-fixture"
+    assert supplied["independence"] == "supplied"
+
+
+def test_articulation_follows_the_question_on_a_second_topic():
+    lunar = articulation_label(
+        "Does the 1967 Outer Space Treaty give any state title to the Moon, or assign that title to the United Nations?",
+        "No state obtains title to the Moon under the 1967 treaty.",
+    )
+    assert lunar.casefold() != "national appropriation"
+    assert lunar.casefold() in "title to the moon"
+    label = articulation_label(SI_QUESTION, SI_POSITION)
+    assert label.casefold() != "national appropriation"
+    assert label.casefold() in SI_QUESTION.casefold()
+    assert label.casefold() in SI_POSITION.casefold()
+    assert "planck" in label.casefold()
+
+
+def _candidate():
+    return {
+        "excerpt": "throws away any data it receives",
+        "assertion": "A discard service throws away received data.",
+        "role": "context",
+        "uncertainty": "The sentence does not name a port.",
+    }
+
+
+def test_grok_adapter_accepts_direct_and_wrapped_objects(monkeypatch):
+    candidate = _candidate()
+    planner = _blank(operation="search", public="Look up the protocol.", query="RFC 863 discard")
+    search = {"results": [{"url": "https://www.rfc-editor.org/rfc/rfc863.txt", "title": "RFC 863", "snippet": "throws away"}]}
+    cases = {
+        "planner": (GrokPlanner(), SCHEMA, planner, planner),
+        "search": (
+            GrokSearch(),
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["results"],
+                "properties": {
+                    "results": {
+                        "type": "array",
+                        "maxItems": 4,
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": False,
+                            "required": ["url", "title", "snippet"],
+                            "properties": {
+                                "url": {"type": "string"},
+                                "title": {"type": "string"},
+                                "snippet": {"type": "string"},
+                            },
+                        },
+                    }
+                },
+            },
+            search,
+            search["results"],
+        ),
+        "interpret": (
+            GrokInterpreter(),
+            INTERPRET_SCHEMA,
+            {"candidates": [candidate]},
+            [candidate],
+        ),
+    }
+    outputs = []
+
+    def fake_invoke(command, prompt, cancelled):
+        del command, prompt, cancelled
+        return outputs.pop(0)
+
+    monkeypatch.setattr("abigail.research_work.invoke", fake_invoke)
+    packet = {
+        "question": "Does RFC 863 throw away received data?",
+        "url": "https://www.rfc-editor.org/rfc/rfc863.txt",
+        "text": "A discard service simply throws away any data it receives.",
+        "fingerprint": "abc",
+    }
+    for name, (adapter, schema, payload, expected) in cases.items():
+        for wrapped in (
+            payload,
+            {"structured_output": payload},
+            {"result": json.dumps(payload)},
+            {"output": payload, "type": "result"},
+        ):
+            outputs.append(json.dumps(wrapped).encode())
+            if name == "interpret":
+                assert adapter(packet) == expected
+            elif name == "search":
+                assert adapter("RFC 863 discard") == expected
+            else:
+                assert adapter({"question": "RFC 863"}) == expected
+            assert _decode(json.dumps(wrapped), schema) == payload
+
+
+def test_rejected_model_output_does_not_decode():
+    schema = INTERPRET_SCHEMA
+    candidate = _candidate()
+    with pytest.raises(OSError):
+        _decode(b"not json", schema)
+    with pytest.raises(OSError):
+        _decode(json.dumps({"structured_output": {"candidates": [{"excerpt": "only"}]}}), schema)
+    with pytest.raises(OSError):
+        _decode(json.dumps({"candidates": [{**candidate, "tool": "shell"}]}), schema)
+    with pytest.raises(OSError):
+        _decode(json.dumps(["not", "an", "object"]), schema)
+    wrong_role = {**candidate, "role": "tool"}
+    with pytest.raises(OSError):
+        _decode(json.dumps({"candidates": [wrong_role]}), schema)
 
 
 def test_assessments_keep_dimensions_and_reject_agreement_and_scores():

@@ -187,6 +187,120 @@ def stopping_planner(view):
     )
 
 
+SI_QUESTION = "Did the 2019 SI revision define the kilogram by the Planck constant?"
+SI_READING = "The 2019 SI revision defined the kilogram by fixing the Planck constant."
+SI_ALTERNATIVE = "The 2019 SI revision kept the Paris prototype as the kilogram."
+SI_POSITION = "The 2019 SI revision defined the kilogram by the Planck constant."
+SI_REOPEN = "Reopen if the SI brochure states that the 2019 revision retains the Paris prototype."
+SI_UNCERTAINTY = "The museum note is not the SI brochure."
+SI_BECAUSE = "The notice states that the 2019 revision defined the kilogram by the Planck constant."
+SI_SUPPORT = "The 2019 SI revision defined the kilogram by the Planck constant."
+SI_OBJECTION = "The Paris prototype remains the kilogram."
+SI_NOTE_REVISED = "The museum note withdraws the prototype sentence. This labelled fixture is not a live correction."
+SI_EAST_URL = "https://fixture.invalid/si/east"
+SI_WEST_URL = "https://fixture.invalid/si/west"
+SI_NOTE_URL = "https://fixture.invalid/si/note"
+SI_CIRCULAR_URL = "https://fixture.invalid/si/circular"
+SI_SUPPLIED_URL = "https://fixture.invalid/si/supplied"
+SI_SUPPLIED_ORIGIN = "https://fixture.invalid/si/supplied-origin"
+SI_EAST = (
+    "The 2019 SI revision defined the kilogram by the Planck constant. "
+    'The note restates the circular. <a href="https://fixture.invalid/si/circular">circular</a>'
+)
+SI_WEST = (
+    "A later notice copies the circular. "
+    "The 2019 SI revision defined the kilogram by the Planck constant. "
+    '<a href="https://fixture.invalid/si/circular">circular</a>'
+)
+SI_NOTE = (
+    "The Paris prototype remains the kilogram. "
+    'See <a href="https://fixture.invalid/si/circular">the circular</a>.'
+)
+SI_SUPPLIED = "A supplied fixture page names an origin the fetched text does not establish."
+
+
+class SecondTopic:
+    """A non-lunar fixture. Origins are resolved from the fetched text."""
+
+    def __init__(self):
+        self.pages = {
+            SI_EAST_URL: SI_EAST,
+            SI_WEST_URL: SI_WEST,
+            SI_NOTE_URL: SI_NOTE,
+            SI_SUPPLIED_URL: SI_SUPPLIED,
+        }
+        self.packets = []
+        self.queries = []
+
+    def search(self, query):
+        if not isinstance(query, str):
+            raise TypeError("Search receives only the public query.")
+        self.queries.append(query)
+        return []
+
+    def transport(self, url):
+        body = self.pages[url].encode()
+        return {"status": 200, "location": "", "content_type": "text/html", "body": body}
+
+    def interpret(self, packet):
+        self.packets.append(dict(packet))
+        text = packet["text"]
+        if text.startswith("The 2019 SI revision defined the kilogram"):
+            return {
+                "excerpt": SI_SUPPORT,
+                "assertion": SI_BECAUSE,
+                "role": "supports",
+                "uncertainty": SI_UNCERTAINTY,
+            }
+        if "copies the circular" in text:
+            return {
+                "excerpt": "copies the circular",
+                "assertion": "A later notice copies one circular.",
+                "role": "supports",
+                "uncertainty": "The notice says it copies an earlier circular.",
+            }
+        if "Paris prototype" in text:
+            return {
+                "excerpt": SI_OBJECTION,
+                "assertion": "A museum note says the Paris prototype remains the kilogram.",
+                "role": "undermines",
+                "uncertainty": SI_UNCERTAINTY,
+            }
+        return []
+
+
+def second_planner(view):
+    urls = {row["url"] for row in view["documents"]}
+    if SI_EAST_URL not in urls:
+        return _blank(operation="fetch", public="Read the first notice.", url=SI_EAST_URL)
+    if SI_WEST_URL not in urls:
+        return _blank(operation="fetch", public="Read the copied notice.", url=SI_WEST_URL)
+    if SI_NOTE_URL not in urls:
+        return _blank(operation="fetch", public="Read the museum note.", url=SI_NOTE_URL)
+    if not view["positions"]:
+        evidence = next(row["id"] for row in view["claims"] if row["role"] == "supports" and row["url"] == SI_EAST_URL)
+        objection = next(row["id"] for row in view["claims"] if row["role"] == "undermines")
+        return _blank(
+            operation="position",
+            public=SI_POSITION,
+            evidence=evidence,
+            objection=objection,
+            reopening=SI_REOPEN,
+            uncertainty=SI_UNCERTAINTY,
+            grounds=SI_BECAUSE,
+        )
+    return _blank(operation="stop", public="The second topic position is recorded.", reopening=SI_REOPEN)
+
+
+def uncertain_planner(view):
+    del view
+    return _blank(
+        operation="stop",
+        public="The corrected note leaves the kilogram definition unsettled.",
+        reopening=SI_REOPEN,
+    )
+
+
 def interrupt_planner(view):
     if not view["queries"]:
         return _blank(operation="search", public="Find the opening-date notice.", query="treaty opened for signature")

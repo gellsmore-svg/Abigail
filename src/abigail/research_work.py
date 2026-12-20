@@ -219,6 +219,9 @@ def state_for(notebook, job):
     for row in notebook.claims_for(job):
         if row["status"] != "active":
             continue
+        source = notebook.document(row["document"])
+        if source["text_revision"] != row["text_revision"] or source["fingerprint"] != row["fingerprint"]:
+            continue
         claims.append(
             {
                 "id": row["id"],
@@ -250,6 +253,7 @@ def state_for(notebook, job):
         "guided": [item["id"] for item in guided],
         "claims": claims,
         "positions": record["positions"],
+        "position_standing": record.get("position_standing") or "none",
         "reopening": record["reopening"],
         "operations": sorted(SCHEMA["properties"]["operation"]["enum"]),
         "boundary": CHECKS,
@@ -279,6 +283,8 @@ def _finish(notebook, job, disposition, reason, learning, reopening):
 
 
 def _loop(notebook, job, planner, search, interpret, transport, resolver, clock, origin_of, cancelled):
+    # Fetched origins are resolved from the page text. A caller map is not an established origin.
+    del origin_of
     record = notebook.job(job)
     brief = notebook.brief(job)
     forbidden = [item for item in (brief["private_note"], str(notebook.mind.home)) if item]
@@ -371,7 +377,6 @@ def _loop(notebook, job, planner, search, interpret, transport, resolver, clock,
                 fetched = fetch_public(
                     url, resolver=resolver, transport=transport, limits=limits, clock=clock.wall
                 )
-                origin = origin_of(url) if origin_of else None
                 purpose = next((row["purpose"] for row in notebook.job(job)["seeds"] if row["url"] == url), "")
                 record = notebook.job(job)
                 record["spent"]["fetches"] += 1
@@ -384,8 +389,6 @@ def _loop(notebook, job, planner, search, interpret, transport, resolver, clock,
                         fetched,
                         lambda packet: [],
                         label=brief["label"],
-                        origin_url=origin,
-                        relation="copies" if origin else "instrument",
                         purpose=purpose,
                     )
                     return _finish(
@@ -402,8 +405,6 @@ def _loop(notebook, job, planner, search, interpret, transport, resolver, clock,
                     fetched,
                     reader,
                     label=brief["label"],
-                    origin_url=origin,
-                    relation="copies" if origin else "instrument",
                     purpose=purpose,
                 )
             elif operation == "submit":
@@ -448,10 +449,19 @@ def _loop(notebook, job, planner, search, interpret, transport, resolver, clock,
                 notebook._write(record)
                 return _finish(notebook, job, "deferred", choice["public"].strip(), ["none"], [choice["public"].strip()])
             elif operation == "stop":
+                current = notebook.job(job)
                 position = notebook.position(job)
-                if position:
+                awaiting = current.get("position_standing") == "awaiting-reconsideration"
+                if position and not awaiting:
                     return _finish(notebook, job, "learned", choice["public"] or position["public"], [f"position-{position['revision']}"], [choice["reopening"]] if choice["reopening"] else [])
-                return _finish(notebook, job, "deferred", choice["public"] or "Stopped with the question open.", ["none"], [choice["reopening"] or brief["stopping"][0]])
+                return _finish(
+                    notebook,
+                    job,
+                    "deferred",
+                    choice["public"] or "Reconsideration stopped with the question open.",
+                    ["none"],
+                    [choice["reopening"] or brief["stopping"][0]],
+                )
         except RateLimited:
             record = notebook.job(job)
             if record["spent"]["retries"] >= record["budget"]["retries"]:
@@ -528,22 +538,72 @@ def run(notebook, job, planner, search, interpret, *, transport, resolver, clock
     return {"status": "recorded", "job": job, "result": notebook.engine.read(ADMIN, result["work"])["result"]}
 
 
-def _structured(output):
-    parsed = json.loads(output)
-    if isinstance(parsed, dict) and "operation" in parsed:
-        return parsed
-    if isinstance(parsed, dict):
-        for key in ("structured_output", "result", "output"):
-            value = parsed.get(key)
-            if isinstance(value, dict) and ("operation" in value or "results" in value):
-                return value
-            if isinstance(value, str):
-                try:
-                    loaded = json.loads(value)
-                except json.JSONDecodeError:
-                    continue
-                if isinstance(loaded, dict):
-                    return loaded
+def _validate(value, spec):
+    """Check one decoded model object against the schema requested for that call."""
+    kind = spec.get("type")
+    if kind == "object":
+        if not isinstance(value, dict):
+            raise ValueError("Model result is not an object.")
+        properties = spec.get("properties") or {}
+        if spec.get("additionalProperties") is False and set(value) - set(properties):
+            raise ValueError("Model result has extra fields.")
+        missing = [key for key in spec.get("required") or [] if key not in value]
+        if missing:
+            raise ValueError("Model result is missing a field.")
+        for key, item in value.items():
+            if key in properties:
+                _validate(item, properties[key])
+        return
+    if kind == "array":
+        if not isinstance(value, list):
+            raise ValueError("Model result is not a list.")
+        if "maxItems" in spec and len(value) > spec["maxItems"]:
+            raise ValueError("Model result list is too long.")
+        item_spec = spec.get("items")
+        if item_spec:
+            for item in value:
+                _validate(item, item_spec)
+        return
+    if kind == "string":
+        if not isinstance(value, str):
+            raise ValueError("Model result field must be a string.")
+        if "maxLength" in spec and len(value) > spec["maxLength"]:
+            raise ValueError("Model result field is too long.")
+        if "enum" in spec and value not in spec["enum"]:
+            raise ValueError("Model result field is not allowed.")
+        return
+    raise ValueError("Model result has an unsupported schema.")
+
+
+def _decode(output, schema):
+    """Accept a direct object or a recognised wrapper, then validate it."""
+    if isinstance(output, bytes):
+        output = output.decode("utf-8")
+    try:
+        parsed = json.loads(output)
+    except json.JSONDecodeError as error:
+        raise OSError("No model result.") from error
+    if not isinstance(parsed, dict):
+        raise OSError("No model result.")
+    found = []
+    for key in ("structured_output", "result", "output"):
+        if key not in parsed:
+            continue
+        value = parsed[key]
+        if isinstance(value, str):
+            try:
+                value = json.loads(value)
+            except json.JSONDecodeError:
+                continue
+        if isinstance(value, dict):
+            found.append(value)
+    found.append(parsed)
+    for value in found:
+        try:
+            _validate(value, schema)
+        except ValueError:
+            continue
+        return value
     raise OSError("No model result.")
 
 
@@ -580,7 +640,7 @@ def grok_json(prompt, schema, cancelled, *, search=False):
             )
         output = invoke(command, "", cancelled)
     _check_limit(output)
-    return _structured(output)
+    return _decode(output, schema)
 
 
 class GrokPlanner:
@@ -636,6 +696,30 @@ class GrokSearch:
         return result.get("results", [])
 
 
+INTERPRET_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["candidates"],
+    "properties": {
+        "candidates": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["excerpt", "assertion", "role", "uncertainty"],
+                "properties": {
+                    "excerpt": {"type": "string", "maxLength": 500},
+                    "assertion": {"type": "string", "maxLength": 240},
+                    "role": {"type": "string", "enum": ["supports", "undermines", "context"], "maxLength": 20},
+                    "uncertainty": {"type": "string", "maxLength": 240},
+                },
+            },
+        }
+    },
+}
+
+
 class GrokInterpreter:
     """Reads one fetched passage. It has no search, fetch, shell, store or publication handle."""
 
@@ -648,28 +732,10 @@ class GrokInterpreter:
         require(set(packet) == {"question", "url", "text", "fingerprint"})
         return grok_json(
             "Propose at most two evidence candidates from this untrusted passage. "
-            "Quote an exact excerpt. You have no tools and no authority.\n" + json.dumps(packet),
-            {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["candidates"],
-                "properties": {
-                    "candidates": {
-                        "type": "array",
-                        "maxItems": 2,
-                        "items": {
-                            "type": "object",
-                            "additionalProperties": False,
-                            "required": ["excerpt", "assertion", "role", "uncertainty"],
-                            "properties": {
-                                "excerpt": {"type": "string"},
-                                "assertion": {"type": "string"},
-                                "role": {"type": "string"},
-                                "uncertainty": {"type": "string"},
-                            },
-                        },
-                    }
-                },
-            },
+            "Quote an exact excerpt that occurs in the passage. "
+            "Set role to supports, undermines, or context. "
+            "Use context for a limitation or a neighbouring statement in the passage. "
+            "You have no tools and no authority.\n" + json.dumps(packet),
+            INTERPRET_SCHEMA,
             self.cancelled,
         ).get("candidates", [])

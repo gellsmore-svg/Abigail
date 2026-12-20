@@ -8,7 +8,10 @@ from pathlib import Path
 import pytest
 
 from abigail.intent_surface import contracts as cognitive
+from abigail.research_fixture import SI_EAST, SI_EAST_URL, resolver
+from abigail.research_store import Notebook
 from abigail.research_surface import contracts as research
+from abigail.research_work import GrokInterpreter, run
 
 R = runpy.run_path(str(Path(__file__).parents[1] / "scripts/replay-m34.py"))
 
@@ -31,6 +34,50 @@ def test_cycle_discovers_shares_an_origin_and_reopens(desk):
     assert desk["interrupted"] is True
     assert desk["position_before"] != desk["position_after"]
     assert R["SECRET"] not in json.dumps(desk["queries"])
+
+
+def test_rejected_interpreter_output_creates_no_claim(tmp_path, monkeypatch):
+    if not R["ready"]():
+        pytest.skip("Provide the five pinned products.")
+    monkeypatch.setattr("abigail.research_work.invoke", lambda *args: b'{"candidates":')
+    mind = R["mind_at"](tmp_path)
+    notebook = Notebook(mind)
+    job = notebook.open_brief(
+        R["brief"](
+            "Does the short notice define the kilogram by the Planck constant?",
+            "The notice defines the kilogram by the Planck constant.",
+            "The notice keeps the Paris prototype.",
+            R["_budget"](R["SCENARIO"]["limits"], queries=0, fetches=1, model_calls=2, retries=0, elapsed_seconds=30),
+            "A sentence that fixes the Planck constant.",
+        )
+    )
+    notebook.seed(job, SI_EAST_URL, "The notice under test.", "monitored")
+
+    def planner(view):
+        from abigail.research_work import _blank
+
+        if not view["documents"]:
+            return _blank(operation="fetch", public="Read the notice.", url=SI_EAST_URL)
+        return _blank(operation="stop", public="Stop.", reopening="A further sentence would reopen this.")
+
+    def transport(url):
+        body = SI_EAST.encode()
+        return {"status": 200, "location": "", "content_type": "text/html", "body": body}
+
+    outcome = run(
+        notebook,
+        job,
+        planner,
+        lambda query: [],
+        GrokInterpreter(),
+        transport=transport,
+        resolver=resolver,
+    )
+    record = notebook.job(job)
+    assert outcome["status"] == "interrupted"
+    assert record["claims"] == []
+    assert record["passages"] == []
+    assert record["positions"] == []
 
 
 def test_research_manifest_is_separate_from_m33(tmp_path):

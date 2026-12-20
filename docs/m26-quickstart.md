@@ -523,7 +523,11 @@ abigail --mind "$mind" rq-answer "$job"
 ```
 
 `rq-resume` repeats a job that stopped because the provider was unavailable or
-the call was interrupted. `rq-answer --revision 1` reads an earlier position.
+the call was interrupted. `rq-answer` reads the current position. When a ground
+is pending, that read says the position awaits reconsideration and omits the
+stale ground. `rq-answer --revision 1` reads an earlier position and labels
+each ground with its standing. `rq-correct` replaces one document and
+`rq-reopen` starts the explicit reconsideration job.
 The enforced boundary and the remaining risk of misleading public text are
 described in [M3.4 research](m34-research.md). Offline replay is
 `python scripts/replay-m34.py`. It does not call a live search or a live model.

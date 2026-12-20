@@ -22,10 +22,10 @@ from .boundary import Unavailable
 
 HARD_LIMITS = {
     "queries": 3,
-    "fetches": 3,
-    "model_calls": 5,
-    "retries": 1,
-    "elapsed_seconds": 180,
+    "fetches": 4,
+    "model_calls": 12,
+    "retries": 2,
+    "elapsed_seconds": 600,
     "fetch_bytes": 200_000,
     "redirects": 2,
     "timeout_seconds": 8,
@@ -142,6 +142,57 @@ def public_request(*, query=None, url=None):
         return {"query": query}
     refuse(isinstance(url, str) and query is None)
     return {"url": url}
+
+
+COPY_LANGUAGE = re.compile(
+    r"\b(?:copies|copy of|restates|reprints|reprinted from)\b",
+    re.I,
+)
+
+
+def resolve_origin(text, citations, supplied_origin=None):
+    """Separate a discovered citation from an established common origin.
+
+    A supplied fixture origin stays labelled as supplied. Copy language plus
+    one citation can establish an origin. Anything thinner stays unresolved.
+    """
+    found = []
+    for url in citations or []:
+        if isinstance(url, str) and url not in found:
+            found.append(url)
+    if supplied_origin:
+        return {
+            "origin_url": supplied_origin,
+            "relation": "copies",
+            "basis": "supplied-fixture",
+            "attribution": "supplied-fixture",
+            "grounds": "The origin was supplied with the fixture and was not established from the fetched text.",
+            "independence": "supplied",
+            "citations": found,
+        }
+    if COPY_LANGUAGE.search(text or "") and len(found) == 1:
+        return {
+            "origin_url": found[0],
+            "relation": "copies",
+            "basis": "fetched-text",
+            "attribution": "origin-resolver",
+            "grounds": "The fetched text says it copies or restates one cited source.",
+            "independence": "established",
+            "citations": found,
+        }
+    if found:
+        grounds = "The fetched text cites another source. A citation alone does not establish a common evidential origin."
+    else:
+        grounds = "The fetched text does not establish a common evidential origin."
+    return {
+        "origin_url": None,
+        "relation": "instrument",
+        "basis": "unresolved",
+        "attribution": "origin-resolver",
+        "grounds": grounds,
+        "independence": "unresolved",
+        "citations": found,
+    }
 
 
 def extract_links(text, base, resolver, limit=8):
