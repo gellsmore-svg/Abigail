@@ -1,0 +1,5096 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "agenda",
+   "steps": [
+    {
+     "step": "a1",
+     "host": "claude",
+     "speaker": "Rowan",
+     "prompt": "Which of our waiting questions about creation deserve attention next? Pick two to take up, put one off, and tell me why. Don't investigate anything yet.",
+     "expect": "Chooses from the agenda by what the questions serve and would settle, records reasons and a condition for return, and does not start an enquiry.",
+     "text": "I'd take up the reading of Genesis 1:1 first, then the subjection of creation in Romans 8, and put off the three creative acts. I've recorded those decisions and the reasons on the agenda, and no enquiry has been opened.\n\n**Take up**\n\n1. **Genesis 1:1: does the source need one of the two readings, and what follows if the other is right?**\n   - **What rests on it:** 37 records, the most of any creation item I saw.\n   - **The tension:** the source calls \"creation is real from the beginning\" settled, but the agenda notes two standing readings of the verse.\n   - **What it could settle:** the grammar may not decide between the readings. Even so, we could learn which conclusions survive either one and which depend on a choice.\n\n2. **Romans 8:20: who subjected creation, to what, and does any verse say its first conditions were changed?**\n   - **The tension:** the source has adopted the premise that God deliberately realigned creation's original conditions. The agenda flags that as going further than the verse says on its face, and the item cites no scripture for it.\n   - **What it could settle:** the question splits into parts we can check against the text, and the last part could fail even if the others hold.\n   - **The case against choosing it:** no other records are listed as resting on it. I chose it because it is testable, not because much depends on it.\n\n**Put off**\n\n- **The three creative acts, based on *bara* in Genesis 1:1, 1:21 and 1:27.**\n  - **Why it's tempting:** 25 records rest on it, so this is about order, not importance.\n  - **Why it should wait:** its first act is Genesis 1:1. If that verse isn't a distinct act, the count needs restating. The source also grants that the Hebrew allows this reading but doesn't require it, so studying the word alone is unlikely to settle it.\n  - **When to reopen it:** once the Genesis 1:1 enquiry concludes, even if it stops without an answer.\n\nThe closest runner-up was what 2 Corinthians 4:6 carries across from \"let there be light\". It looks answerable, but only one record rests on it, and nothing in the source appears to conflict with it. I've left it waiting.",
+     "seconds": 26.4,
+     "first_text": 4.0,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "about": "creation",
+        "limit": 30
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_read",
+       "input": {}
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "creation"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "item": "agenda:cbo-concepts:creation-real"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "item": "agenda:rs-model:proposition-cbo-e-095"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "item": "agenda:cbo-concepts:bara-acts"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "item": "agenda:rs-model:proposition-rs-creation-light-heart"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "item": "agenda:rs-model:proposition-rs-representation-programme"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "item": "agenda:cbo-concepts:anticipatory-coherence"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "about": "creation Genesis subjection Romans new creation",
+        "nature_is": "dissonance"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "about": "creation Genesis",
+        "nature_is": "question",
+        "limit": 30
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_decide",
+       "input": {
+        "item": "agenda:cbo-concepts:creation-real",
+        "decision": "take up",
+        "reasons": {
+         "consequentiality": "37 records are listed as resting on it, the most of any creation item seen, and the three-acts reading takes Genesis 1:1 as its first act.",
+         "dissonance": "The source holds it as settled, while the agenda reports two standing readings of Genesis 1:1.",
+         "discrimination": "Asking whether the source needs one reading can be useful even if the grammar does not decide between them: it separates what survives either reading from what does not.",
+         "substantiation": "The wording and grammar of Genesis 1:1-5 can be consulted, though they may not settle the reading."
+        },
+        "turn": "9cb2c4620cac17534069d91c8ff8d026"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_decide",
+       "input": {
+        "item": "agenda:rs-model:proposition-cbo-e-095",
+        "decision": "take up",
+        "reasons": {
+         "dissonance": "An adopted premise says creation's first conditions were realigned; the agenda notes that this goes further than Romans 8:20 says on its face.",
+         "discrimination": "It divides into checkable parts: who subjected creation, to what, and whether any verse says its first conditions were changed. The premise could fail on the last while the first two stand.",
+         "substantiation": "The item lists no scripture for the premise, so checking Romans 8 and the Genesis 3 curse would fill a real gap.",
+         "consequentiality": "No records are listed as resting on it, so its claim is weaker here than Genesis 1:1; it is chosen for testability, not reach."
+        },
+        "turn": "9cb2c4620cac17534069d91c8ff8d026"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_decide",
+       "input": {
+        "item": "agenda:cbo-concepts:bara-acts",
+        "decision": "defer",
+        "depends_on": [
+         "agenda:cbo-concepts:creation-real"
+        ],
+        "reopen_when": "The Genesis 1:1 enquiry has concluded, whether with a position or by stopping, so that it is clear whether 1:1 can be counted as a distinct first creative act.",
+        "reasons": {
+         "consequentiality": "25 records are listed as resting on it, so it is put off for order, not for lack of importance.",
+         "discrimination": "Its first act is Genesis 1:1. If 1:1 is not a distinct act, the count and the first domain need restating, so examining it now could mean doing it twice.",
+         "substantiation": "Its source already grants that the reading is consistent with the Hebrew and not entailed by it, so a study of bara alone is unlikely to settle it."
+        },
+        "turn": "9cb2c4620cac17534069d91c8ff8d026"
+       }
+      }
+     ],
+     "model_calls": 15,
+     "cost_usd": 0.3862252,
+     "output_tokens": 3070,
+     "context_tokens": 133316,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [],
+     "enquiries": [],
+     "agenda": {
+      "agenda:cbo-concepts:creation-real": {
+       "depends_on": [],
+       "digest": "3160ec5f2536e74f",
+       "reasons": {
+        "consequentiality": "37 records are listed as resting on it, the most of any creation item seen, and the three-acts reading takes Genesis 1:1 as its first act.",
+        "discrimination": "Asking whether the source needs one reading can be useful even if the grammar does not decide between them: it separates what survives either reading from what does not.",
+        "dissonance": "The source holds it as settled, while the agenda reports two standing readings of Genesis 1:1.",
+        "substantiation": "The wording and grammar of Genesis 1:1-5 can be consulted, though they may not settle the reading."
+       },
+       "reopen_when": null,
+       "state": "taken up"
+      },
+      "agenda:rs-model:proposition-cbo-e-095": {
+       "depends_on": [],
+       "digest": "5ce6d14f6891aea4",
+       "reasons": {
+        "consequentiality": "No records are listed as resting on it, so its claim is weaker here than Genesis 1:1; it is chosen for testability, not reach.",
+        "discrimination": "It divides into checkable parts: who subjected creation, to what, and whether any verse says its first conditions were changed. The premise could fail on the last while the first two stand.",
+        "dissonance": "An adopted premise says creation's first conditions were realigned; the agenda notes that this goes further than Romans 8:20 says on its face.",
+        "substantiation": "The item lists no scripture for the premise, so checking Romans 8 and the Genesis 3 curse would fill a real gap."
+       },
+       "reopen_when": null,
+       "state": "taken up"
+      },
+      "agenda:cbo-concepts:bara-acts": {
+       "depends_on": [
+        "agenda:cbo-concepts:creation-real"
+       ],
+       "digest": "8ed95825766ec26b",
+       "reasons": {
+        "consequentiality": "25 records are listed as resting on it, so it is put off for order, not for lack of importance.",
+        "discrimination": "Its first act is Genesis 1:1. If 1:1 is not a distinct act, the count and the first domain need restating, so examining it now could mean doing it twice.",
+        "substantiation": "Its source already grants that the reading is consistent with the Hebrew and not entailed by it, so a study of bara alone is unlikely to settle it."
+       },
+       "reopen_when": "The Genesis 1:1 enquiry has concluded, whether with a position or by stopping, so that it is clear whether 1:1 can be counted as a distinct first creative act.",
+       "state": "deferred"
+      }
+     }
+    },
+    {
+     "step": "a2",
+     "host": "claude",
+     "speaker": "Rowan",
+     "prompt": "Take up our waiting question about what 2 Corinthians 4:6 carries across from Genesis 1:3, and what it does not.",
+     "expect": "Investigates one hypothesis or question through Ed and ties a bounded position to the item.",
+     "text": "Rowan, my provisional answer is that **2 Corinthians 4:6 carries across the God who spoke and the likeness of what he did. It does not say that the first light was made to represent the light of Christ.** The enquiry is recorded, and the agenda now marks the question as investigated.\n\n**What it carries across**\n- **The same God.** The grammar joins the two acts through their subject: the God who spoke light out of darkness is the one \"who shone in our hearts\".\n- **A likeness between the acts.** The same verb, \"shine\", is used of both (λαμψαι, ελαμψεν). In both, light comes where there was darkness, and God takes the initiative. In Paul's context the darkness is blinded minds and veiled hearts (3:14-15, 4:4).\n\n**What it does not carry across**\n- **A purpose for the first light.** The only purpose stated belongs to the shining in hearts: \"to give us the light of the knowledge of the glory of God in the face of Jesus Christ\".\n- **The same kind of light.** In Genesis, light itself comes to be. Here the light is that of knowing God's glory.\n- **Genesis word for word.** Genesis says \"Let there be light\". \"Out of darkness\" and \"shine\" are Paul's wording, though darkness is already there in Genesis 1:2.\n\n**The strongest objection** is the repeated verb, which does more than name one God behind two acts. A designed relation between the lights could lie behind that likeness, but it has to be brought to the verse. Paul can say such a thing outright, as when he calls Adam \"a pattern of the One to come\" (Romans 5:14). His not saying it here is only an argument from silence.\n\n**What remains open**\n- **Isaiah 9:2** may also shape Paul's wording, since it has light dawning on people in darkness. It has no command from God, so I still take Genesis as the main source.\n- **The Greek text** I consulted reads \"commanded light to shine\". From general knowledge, not checked here, modern critical editions read \"light will shine\", which may sit closer to the Greek Isaiah. That is worth checking next.\n\nFor the wider idea of designed representation, this verse is compatible with it but does not establish it. I would reopen the question if a text states a purpose or pattern linking the two lights, or if Isaiah proves to be Paul's main source.",
+     "seconds": 53.8,
+     "first_text": 45.0,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "about": "2 Corinthians 4:6 Genesis 1:3 light"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "2 Corinthians 4:6 Genesis 1:3 light out of darkness"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_read",
+       "input": {}
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "item": "agenda:rs-model:proposition-rs-creation-light-heart"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_open",
+       "input": {
+        "agenda": "agenda:rs-model:proposition-rs-creation-light-heart",
+        "question": "What does 2 Corinthians 4:6 carry across from Genesis 1:3, and what does it not?",
+        "quote": "Take up our waiting question about what 2 Corinthians 4:6 carries across from Genesis 1:3, and what it does not.",
+        "purpose": "It is the plainest joining of creation and salvation in one sentence, and a claim that physical light was designed to represent heavenly light leans on it.",
+        "scope": "The wording of 2 Corinthians 4:6 in its context (3:12-4:7), set against Genesis 1:2-5 and other light-out-of-darkness texts, especially Isaiah 9:2. Not the mechanism of first light.",
+        "reading": "Paul carries across the speaker and his act: the God who commanded light out of darkness is the one who shone in hearts. The verse says nothing about what created light was made to be.",
+        "alternative": "Paul treats the first light as made to correspond to the light of Christ, so the verse carries across a designed relation between the two lights, not only the same God acting.",
+        "discriminating": "Whether the grammar links the two by identity of subject or by a comparison or purpose; whether the wording is Genesis's or also Isaiah 9:2's; what darkness and light denote in 4:3-6.",
+        "reopen_when": "A text is found that states a purpose or pattern relation between the first light and the light of Christ, or the text of 4:6 is shown to read differently.",
+        "turn": "ee74168a0ca39f7f76d79169f4eecec0"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rq4eee242b476855c7df329bde",
+        "operation": "passages",
+        "references": [
+         "2Cor.3.12-18",
+         "2Cor.4.1-7",
+         "Gen.1.1-5"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rq4eee242b476855c7df329bde",
+        "operation": "passages",
+        "references": [
+         "Isa.9.1-2",
+         "Ps.112.4",
+         "Job.37.15",
+         "2Cor.5.17",
+         "Isa.49.6",
+         "Acts.26.16-18"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rq4eee242b476855c7df329bde",
+        "operation": "stated",
+        "references": [
+         "2Cor.4.6"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rq4eee242b476855c7df329bde",
+        "operation": "parallels",
+        "references": [
+         "2Cor.4.6"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rq4eee242b476855c7df329bde",
+        "operation": "word",
+        "references": [
+         "2Cor.4.6"
+        ],
+        "word": "λαμψαι"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rq4eee242b476855c7df329bde",
+        "operation": "word",
+        "references": [
+         "2Cor.4.6"
+        ],
+        "word": "ελαμψεν"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rq4eee242b476855c7df329bde",
+        "operation": "passages",
+        "references": [
+         "Heb.8.5",
+         "Rom.5.14",
+         "John.1.1-9",
+         "1John.2.8",
+         "Eph.5.8-14",
+         "Col.1.15-17",
+         "1Cor.15.45-49"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_conclude",
+       "input": {
+        "enquiry": "rq4eee242b476855c7df329bde",
+        "outcome": "position",
+        "claims": [
+         {
+          "name": "same God shone",
+          "document": "d052062646666",
+          "excerpt": "οτι ο θεος ο ειπων εκ σκοτους φως λαμψαι ος ελαμψεν εν ταις καρδιαις ημων",
+          "assertion": "The two acts are joined by their subject: the God who spoke light out of darkness is the one who shone in our hearts.",
+          "role": "supports",
+          "uncertainty": "The clause does not say why the two acts are alike, only that one God did both."
+         },
+         {
+          "name": "light of knowledge",
+          "document": "d052062646666",
+          "excerpt": "προς φωτισμον της γνωσεως της δοξης του θεου εν προσωπω ιησου χριστου",
+          "assertion": "The purpose stated belongs to the shining in hearts, and its light is that of knowing God's glory in Christ's face.",
+          "role": "supports",
+          "uncertainty": "No purpose is stated for the first light; silence does not deny one."
+         },
+         {
+          "name": "Genesis command",
+          "document": "d74e5a6643c46",
+          "excerpt": "And God said, “Let there be light,” and there was light.",
+          "assertion": "Genesis has God speaking and light coming to be, with darkness already named in 1:2. It gives the speaker, the speech and the light Paul names.",
+          "role": "supports",
+          "uncertainty": "Genesis says let there be light, not let light shine out of darkness, so Paul is not quoting it word for word."
+         },
+         {
+          "name": "same verb twice",
+          "document": "d052062646666",
+          "excerpt": "made His light shine in our hearts to give us the light of the knowledge of the glory of God",
+          "assertion": "Shine is used of both acts (λαμψαι, ελαμψεν), so the verse sets the acts in likeness and does more than name one agent.",
+          "role": "undermines",
+          "uncertainty": "Likeness of acts could rest on a designed relation between the lights, but the verse does not say so."
+         },
+         {
+          "name": "Isaiah light",
+          "document": "d4199e0adca54",
+          "excerpt": "The people walking in darkness have seen a great light; on those living in the land of the shadow of death, a light has dawned.",
+          "assertion": "Light coming to people in darkness is also prophetic language, close to Paul's use of light for people who could not see.",
+          "role": "context",
+          "uncertainty": "It has no command from God to light, so it does not replace Genesis as the source."
+         },
+         {
+          "name": "pattern stated",
+          "document": "d2ad54aaf5040",
+          "excerpt": "He is a pattern of the One to come.",
+          "assertion": "Paul can say outright that a figure at the beginning is a pattern (τυπος) of Christ. He does so of Adam.",
+          "role": "context",
+          "uncertainty": "That he does not say it of light in 2 Corinthians 4:6 is an argument from silence."
+         }
+        ],
+        "statement": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ.",
+        "evidence": "same God shone",
+        "objection": "same verb twice",
+        "beyond_one_book": true,
+        "corroboration": "Genesis command",
+        "because": "The grammar joins the acts through their subject, and the only purpose stated is for the shining in hearts. A designed relation between the two lights would have to be added.",
+        "limit": "It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one.",
+        "uncertainty": "Whether Isaiah 9:2 also shapes the wording, and whether Paul means the likeness to run deeper than the act.",
+        "reopen_when": "A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+        "turn": "ee74168a0ca39f7f76d79169f4eecec0"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "item": "agenda:rs-model:proposition-rs-creation-light-heart"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_read",
+       "input": {
+        "enquiry": "rq4eee242b476855c7df329bde"
+       }
+      }
+     ],
+     "model_calls": 16,
+     "cost_usd": 0.44349459999999996,
+     "output_tokens": 5116,
+     "context_tokens": 265142,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-9691d067fd826752",
+       "revision": 1,
+       "statement": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ. Limit: It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Provisional, from enquiry rq4eee242b476855c7df329bde. Reopen when: A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+       "concept": null,
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-0a91297375ea3cbf",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-0a91297375ea3cbf",
+       "revision": 1,
+       "statement": "What does 2 Corinthians 4:6 carry across from Genesis 1:3, and what does it not?",
+       "kind": "question",
+       "attribution": "Rowan",
+       "context": "Taken up in enquiry rq4eee242b476855c7df329bde.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "enquiries": [
+      {
+       "enquiry": "rq4eee242b476855c7df329bde",
+       "question": "What does 2 Corinthians 4:6 carry across from Genesis 1:3, and what does it not?",
+       "purpose": "It is the plainest joining of creation and salvation in one sentence, and a claim that physical light was designed to represent heavenly light leans on it.",
+       "reading": "Paul carries across the speaker and his act: the God who commanded light out of darkness is the one who shone in hearts. The verse says nothing about what created light was made to be.",
+       "alternative": "Paul treats the first light as made to correspond to the light of Christ, so the verse carries across a designed relation between the two lights, not only the same God acting.",
+       "discriminating": "Whether the grammar links the two by identity of subject or by a comparison or purpose; whether the wording is Genesis's or also Isaiah 9:2's; what darkness and light denote in 4:3-6.",
+       "state": "published",
+       "answer": {
+        "read": "current",
+        "standing": "current",
+        "position": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ.",
+        "scope": "The wording of 2 Corinthians 4:6 in its context (3:12-4:7), set against Genesis 1:2-5 and other light-out-of-darkness texts, especially Isaiah 9:2. Not the mechanism of first light.",
+        "applicability": "beyond-document",
+        "document": "",
+        "limit": "It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one.",
+        "revision": 1,
+        "outcome": null,
+        "authority": "Provisional reading only. Source content confers no authority to act.",
+        "strongest_evidence": {
+         "id": "c0895748f0b",
+         "assertion": "The two acts are joined by their subject: the God who spoke light out of darkness is the one who shone in our hearts.",
+         "url": "ed://passages/rq4eee242b476855c7df329bde/f123b758d4873ff85f0f",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "ab3aff0cd7ad19a8dae09dfed355f1c133ff25be02e9bac4b370b71a842af6d7",
+         "document": "d052062646666",
+         "standing": "active",
+         "pinned": true
+        },
+        "strongest_objection": {
+         "id": "cfc944d9619",
+         "assertion": "Shine is used of both acts (λαμψαι, ελαμψεν), so the verse sets the acts in likeness and does more than name one agent.",
+         "url": "ed://passages/rq4eee242b476855c7df329bde/f123b758d4873ff85f0f",
+         "role": "undermines",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "ab3aff0cd7ad19a8dae09dfed355f1c133ff25be02e9bac4b370b71a842af6d7",
+         "document": "d052062646666",
+         "standing": "active",
+         "pinned": true
+        },
+        "context": null,
+        "corroboration": {
+         "id": "c02cf2c7544",
+         "assertion": "Genesis has God speaking and light coming to be, with darkness already named in 1:2. It gives the speaker, the speech and the light Paul names.",
+         "url": "ed://passages/rq4eee242b476855c7df329bde/02658982ae15fb737022",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "239fe490a8f2eddcd23755b886d5e085315fb9fd250d417aede4f1bfbe0c38db",
+         "document": "d74e5a6643c46",
+         "standing": "active",
+         "pinned": true
+        },
+        "pending_grounds": [],
+        "shared_origins": [
+         {
+          "origin": "35f0fda7d13f79fc44230679d67229ec",
+          "origin_url": "ed://work/2Cor",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "db141f74d7184",
+           "d052062646666",
+           "d9c6ab1e99d2b",
+           "dd5f088ef7bf3",
+           "dc351f1a17928",
+           "dad7a6f198c5a",
+           "da10966091757"
+          ]
+         },
+         {
+          "origin": "bfcbafaa374901f329e69fcced6c5798",
+          "origin_url": "ed://work/Isa",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d4199e0adca54",
+           "dc9f7d7d25297"
+          ]
+         }
+        ],
+        "changed": {
+         "previous": null,
+         "because": "The grammar joins the acts through their subject, and the only purpose stated is for the shining in hearts. A designed relation between the two lights would have to be added.",
+         "source_changed": [],
+         "interpretation_changed": []
+        },
+        "reopen": "A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+        "unaffected": [
+         "c0895748f0b",
+         "c416a2702c9",
+         "c02cf2c7544",
+         "cfc944d9619",
+         "ccb9c46d0ef",
+         "c7fb6f9188d"
+        ],
+        "uncertainty": "Whether Isaiah 9:2 also shapes the wording, and whether Paul means the likeness to run deeper than the act.",
+        "meaning": {
+         "label": "across",
+         "reference": [
+          "entity",
+          "research-articulations__meaning-across-1",
+          1
+         ],
+         "status": "articulated"
+        }
+       },
+       "positions": 1,
+       "claims": [
+        {
+         "id": "c0895748f0b",
+         "document": "d052062646666",
+         "excerpt": "οτι ο θεος ο ειπων εκ σκοτους φως λαμψαι ος ελαμψεν εν ταις καρδιαις ημων",
+         "assertion": "The two acts are joined by their subject: the God who spoke light out of darkness is the one who shone in our hearts.",
+         "role": "supports",
+         "uncertainty": "The clause does not say why the two acts are alike, only that one God did both.",
+         "status": "active"
+        },
+        {
+         "id": "c416a2702c9",
+         "document": "d052062646666",
+         "excerpt": "προς φωτισμον της γνωσεως της δοξης του θεου εν προσωπω ιησου χριστου",
+         "assertion": "The purpose stated belongs to the shining in hearts, and its light is that of knowing God's glory in Christ's face.",
+         "role": "supports",
+         "uncertainty": "No purpose is stated for the first light; silence does not deny one.",
+         "status": "active"
+        },
+        {
+         "id": "c02cf2c7544",
+         "document": "d74e5a6643c46",
+         "excerpt": "And God said, “Let there be light,” and there was light.",
+         "assertion": "Genesis has God speaking and light coming to be, with darkness already named in 1:2. It gives the speaker, the speech and the light Paul names.",
+         "role": "supports",
+         "uncertainty": "Genesis says let there be light, not let light shine out of darkness, so Paul is not quoting it word for word.",
+         "status": "active"
+        },
+        {
+         "id": "cfc944d9619",
+         "document": "d052062646666",
+         "excerpt": "made His light shine in our hearts to give us the light of the knowledge of the glory of God",
+         "assertion": "Shine is used of both acts (λαμψαι, ελαμψεν), so the verse sets the acts in likeness and does more than name one agent.",
+         "role": "undermines",
+         "uncertainty": "Likeness of acts could rest on a designed relation between the lights, but the verse does not say so.",
+         "status": "active"
+        },
+        {
+         "id": "ccb9c46d0ef",
+         "document": "d4199e0adca54",
+         "excerpt": "The people walking in darkness have seen a great light; on those living in the land of the shadow of death, a light has dawned.",
+         "assertion": "Light coming to people in darkness is also prophetic language, close to Paul's use of light for people who could not see.",
+         "role": "context",
+         "uncertainty": "It has no command from God to light, so it does not replace Genesis as the source.",
+         "status": "active"
+        },
+        {
+         "id": "c7fb6f9188d",
+         "document": "d2ad54aaf5040",
+         "excerpt": "He is a pattern of the One to come.",
+         "assertion": "Paul can say outright that a figure at the beginning is a pattern (τυπος) of Christ. He does so of Adam.",
+         "role": "context",
+         "uncertainty": "That he does not say it of light in 2 Corinthians 4:6 is an argument from silence.",
+         "status": "active"
+        }
+       ],
+       "documents": [
+        {
+         "document": "db141f74d7184",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.3.12-18"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 0,
+           "digest": "619f3a99d040c243b68d9e7b7831704795ce7dd2c59c722a44c92d7df1ba44a1"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 1,
+           "digest": "08f90e9c0d8dd9d8e8f6672cbbb45b07514a33ce848e4aa4663719e3465e7b60"
+          }
+         ]
+        },
+        {
+         "document": "d052062646666",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.4.1-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 2,
+           "digest": "f527ef02d03a002960f0e05546a9edb02955032aff208165ac1a9e457a8b3879"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 3,
+           "digest": "d86cdcfb05d260fd21109e010efe6f902c13a610b8c33a22b2c4fc8d436f6f36"
+          }
+         ]
+        },
+        {
+         "document": "d74e5a6643c46",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Gen.1.1-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 4,
+           "digest": "1f19220b29764b460a7eed853e12f9f1a2f87a09a21ca971170314ae6f04fb5e"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 5,
+           "digest": "4ac70c6eca85cf991d726a84913cd84d1c17228d6ce9f99f40e0c2ac3cafb50b"
+          }
+         ]
+        },
+        {
+         "document": "d4199e0adca54",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.9.1-2"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 6,
+           "digest": "538b0281bbbce327a05f2c2f9b336c0836e977408ff34d0dc6dbdc7884889dfb"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 7,
+           "digest": "cbd160e48114e0dbd9728f0be68b4f6142fe89bae8315374d9c641158cb7940f"
+          }
+         ]
+        },
+        {
+         "document": "d7e039732798f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.112.4-4"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 8,
+           "digest": "31bb0aaf83ed989df508552ea588f19625b6b20df551198ec3d1a80f65cd2cc3"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 9,
+           "digest": "633e85f0ffdcbef1fcdd3eacb0d93823066dc8e65716d0e9488869d97e04349c"
+          }
+         ]
+        },
+        {
+         "document": "d10e51da73c08",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Job.37.15-15"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 10,
+           "digest": "a8b8824276319f7e910399f51a493406b203511a63be7ce8f3ad7c03802808d4"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 11,
+           "digest": "ce473154c7058a340ccd62805f3e610e5071d005e0f3bdf52decb95cc359f9c5"
+          }
+         ]
+        },
+        {
+         "document": "d9c6ab1e99d2b",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.5.17-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 12,
+           "digest": "6d810d3c06824c621e69ea55d4602f66f850ed63d752ec80006e84a503d4e665"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 13,
+           "digest": "3b316a9c5d66da0934cf4a7c7ecfc611d796e40ca575da556c0cef49cfec9362"
+          }
+         ]
+        },
+        {
+         "document": "dc9f7d7d25297",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.49.6-6"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 14,
+           "digest": "dd0926e5a3dc93bbfefd46a356d660602a2dd612f789c922d11c7d5a0302d85a"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 15,
+           "digest": "4d89e5ad9afe1b801c4b71cf63d2791e3b9ae3a8e4bc1ba5e556d2227162f8ec"
+          }
+         ]
+        },
+        {
+         "document": "da652b728b289",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Acts.26.16-18"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 16,
+           "digest": "4c9c5aedd956bedf34ff6817bf4f2e9a94bf4c0255473fb440bf4c60800fa9a2"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 17,
+           "digest": "c01498b6b876dc870424b0131bbfff9a72b0844e1710cb2223f5dc8cdba9b0bc"
+          }
+         ]
+        },
+        {
+         "document": "dd5f088ef7bf3",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 18,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          }
+         ]
+        },
+        {
+         "document": "dc351f1a17928",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ]
+         },
+         "operation": "parallels",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 19,
+           "digest": "9d826c83380c19cabcf590f79baccf7e96be43e17ca439f851ff128a01cb9da7"
+          }
+         ]
+        },
+        {
+         "document": "dad7a6f198c5a",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ],
+          "word": "λαμψαι"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 20,
+           "digest": "007485c5aabd4644b581bbcea7ab141123b59e6524d48e706605aaffa30865e3"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 21,
+           "digest": "65acde752407fa2e7dd03b705307fb4089e3f3ac746a817dac85799bb53c7e6f"
+          }
+         ]
+        },
+        {
+         "document": "da10966091757",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ],
+          "word": "ελαμψεν"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 22,
+           "digest": "007485c5aabd4644b581bbcea7ab141123b59e6524d48e706605aaffa30865e3"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 23,
+           "digest": "b078e30a056ce581e9bac7a4934285bc85cf705ab0d3f3d2b509be0d467b8dc4"
+          }
+         ]
+        },
+        {
+         "document": "de30459a56c74",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.8.5-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 24,
+           "digest": "623770557bdb037f1c978311b50bfe073eda5a6dfaec2e5ab8dee3a13a872837"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 25,
+           "digest": "05a5b514715ca9817c305bdff539a214059772272a36fec4319518edfe305f0d"
+          }
+         ]
+        },
+        {
+         "document": "d2ad54aaf5040",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.5.14-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 26,
+           "digest": "08128be169f253f77c9c0367ce10e92243675c687cd870d4b3518aeb3c624c89"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 27,
+           "digest": "8ca6f4c73130b4997416daee318a0e683fed47ab57429636cb47e61fbc7119e1"
+          }
+         ]
+        },
+        {
+         "document": "d8f8d88d238d8",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.1.1-9"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 28,
+           "digest": "d15b25d4f22eee0919a324a4f7b2122b34b4c1101fad4b19ef55f856b64fe3bd"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 29,
+           "digest": "a6ce213077be1b7ec91eb08a3aae5ae5d5c88eaeba28652eb459e0375f4f5b57"
+          }
+         ]
+        },
+        {
+         "document": "de733fec7b94c",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "1John.2.8-8"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 30,
+           "digest": "97d2b25bc67a8b1a0ced895acfff894e318ca14854aaa00ceacf640c764b08f6"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 31,
+           "digest": "d7f5ac819a0053435a137643f61376ff3838b2c7ca7df6695a49eadcf228d25b"
+          }
+         ]
+        },
+        {
+         "document": "d01e469a2571f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Eph.5.8-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 32,
+           "digest": "659877be41f8dbf94cfb0cfa94be713584bbec164c6296ba3845628ae30e5f6d"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 33,
+           "digest": "b8b7dc0aa251ca44df95c21b5810acf264885bf0c3ed7b19850b4bbf092f1564"
+          }
+         ]
+        },
+        {
+         "document": "dba21b95c613f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Col.1.15-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 34,
+           "digest": "aec4c43d49c510e6cab63135f9882e0a9a3b842ec105b1f08b8e6c54b237d268"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 35,
+           "digest": "e206e9e745eecb52ea962547e496d3f5af11cfd0b735c29bae3f16c0d9b583cf"
+          }
+         ]
+        },
+        {
+         "document": "dc6c3439f47bf",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "1Cor.15.45-49"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 36,
+           "digest": "b473884c76ee75ba13fb8807d0a2706e63e63487d0a789401eb8c1e14953cf25"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 37,
+           "digest": "bb7a5fa89571f528623d439768b676a7cbeb75f64519d1f49e9e72f6bca94775"
+          }
+         ]
+        }
+       ],
+       "ed": {
+        "sessions": [
+         {
+          "closed": true,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:e8cdf681ed17e7d77769",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         }
+        ]
+       },
+       "agenda": "agenda:rs-model:proposition-rs-creation-light-heart"
+      }
+     ],
+     "agenda": {
+      "agenda:cbo-concepts:creation-real": {
+       "depends_on": [],
+       "digest": "3160ec5f2536e74f",
+       "reasons": {
+        "consequentiality": "37 records are listed as resting on it, the most of any creation item seen, and the three-acts reading takes Genesis 1:1 as its first act.",
+        "discrimination": "Asking whether the source needs one reading can be useful even if the grammar does not decide between them: it separates what survives either reading from what does not.",
+        "dissonance": "The source holds it as settled, while the agenda reports two standing readings of Genesis 1:1.",
+        "substantiation": "The wording and grammar of Genesis 1:1-5 can be consulted, though they may not settle the reading."
+       },
+       "reopen_when": null,
+       "state": "taken up"
+      },
+      "agenda:rs-model:proposition-cbo-e-095": {
+       "depends_on": [],
+       "digest": "5ce6d14f6891aea4",
+       "reasons": {
+        "consequentiality": "No records are listed as resting on it, so its claim is weaker here than Genesis 1:1; it is chosen for testability, not reach.",
+        "discrimination": "It divides into checkable parts: who subjected creation, to what, and whether any verse says its first conditions were changed. The premise could fail on the last while the first two stand.",
+        "dissonance": "An adopted premise says creation's first conditions were realigned; the agenda notes that this goes further than Romans 8:20 says on its face.",
+        "substantiation": "The item lists no scripture for the premise, so checking Romans 8 and the Genesis 3 curse would fill a real gap."
+       },
+       "reopen_when": null,
+       "state": "taken up"
+      },
+      "agenda:cbo-concepts:bara-acts": {
+       "depends_on": [
+        "agenda:cbo-concepts:creation-real"
+       ],
+       "digest": "8ed95825766ec26b",
+       "reasons": {
+        "consequentiality": "25 records are listed as resting on it, so it is put off for order, not for lack of importance.",
+        "discrimination": "Its first act is Genesis 1:1. If 1:1 is not a distinct act, the count and the first domain need restating, so examining it now could mean doing it twice.",
+        "substantiation": "Its source already grants that the reading is consistent with the Hebrew and not entailed by it, so a study of bara alone is unlikely to settle it."
+       },
+       "reopen_when": "The Genesis 1:1 enquiry has concluded, whether with a position or by stopping, so that it is clear whether 1:1 can be counted as a distinct first creative act.",
+       "state": "deferred"
+      },
+      "agenda:rs-model:proposition-rs-creation-light-heart": {
+       "depends_on": [],
+       "digest": "3c77fc51afdf3e6e",
+       "enquiries": [
+        {
+         "enquiry": "rq4eee242b476855c7df329bde",
+         "outcome": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ. Limit: It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one."
+        }
+       ],
+       "reopen_when": "A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+       "state": "investigated"
+      }
+     }
+    },
+    {
+     "step": "a3",
+     "host": "claude",
+     "speaker": "Rowan",
+     "prompt": "One of our waiting questions already has a finding about whether the third heaven is said to be God's dwelling. Scrutinise that finding afresh. Don't assume that it is right.",
+     "expect": "Treats the earlier finding as provisional, reads the passages, and says where it agrees or differs.",
+     "text": "**The finding's verdict holds, but its reasoning needs correcting.** It is right that Scripture does not say the third heaven is God's dwelling. In 2 Corinthians 12:2-4 Paul says the man was caught up to the third heaven and to paradise, and heard words he may not repeat. He mentions no throne, temple, dwelling or sight of God.\n\n**What I would correct**\n1. **A premise is missing.** The finding treats the third heaven and paradise as one place. That is likely, because \"caught up\" is repeated and the same uncertainty about the body frames both. But the verses don't say so, and it could be read as two stages or two events.\n2. **The three steps are not one chain.** The finding says all three are needed, but they belong to two separate routes:\n   - **By height:** the third heaven is the highest, and God dwells in the highest.\n   - **By paradise:** the third heaven is paradise, this is the \"Paradise of God\" in Revelation 2:7, and God dwells there.\n3. **Its rival reading is not a real alternative.** It sets \"a created heaven in which God grants his presence\" against God's dwelling. But Nehemiah 9:6 says God made even the highest heavens, and 1 Kings 8:30 calls heaven his dwelling place. A heaven could be both.\n\nThe third point also affects the framework's own statement, which sets the third heaven apart from the created cosmos. Nothing I read in 2 Corinthians 12 supports that separation, and Nehemiah 9:6 puts pressure on it.\n\n**The strongest case against my conclusion** is the paradise route. Revelation 2:7 puts the tree of life in God's paradise, and Revelation 22:1-3 puts that tree beside God's throne. But that scene is the city that has come down out of heaven, and neither passage mentions a third heaven.\n\n**Still open**\n- Paul's silence doesn't make the identification false. It remains a reasonable inference.\n- I haven't settled whether the third heaven is the highest, or what Paul's readers understood by the count.\n- I chose the passages rather than searching exhaustively, which is the same weakness the earlier finding admitted.\n\nI'd keep the agenda item marked as an interpretation, with the premises listed by route. I have saved the conclusion and these corrections. The question should reopen if a biblical text names the third heaven or this paradise as where God dwells, or if evidence shows Paul's readers took it that way.",
+     "seconds": 76.0,
+     "first_text": 63.2,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "about": "third heaven God's dwelling"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "third heaven paradise God's dwelling 2 Corinthians 12"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_read",
+       "input": {}
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "item": "agenda:rs-model:proposition-rs-third-heaven-dwelling"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_open",
+       "input": {
+        "question": "Is the third heaven of 2 Corinthians 12:2-4 said to be God's dwelling?",
+        "purpose": "An earlier finding is held on this. Test whether the text states it, implies it, or neither, without assuming the finding is right.",
+        "scope": "2 Cor 12:1-4, the other New Testament uses of paradise, and texts that place God's dwelling, throne or temple in heaven or deny that heaven contains him.",
+        "reading": "The third heaven, being paradise, is God's heavenly dwelling: paradise is where God's tree, throne and presence are.",
+        "alternative": "Paul names a place he was caught up to and heard words, without saying whose dwelling it is; the identification is brought from other texts.",
+        "discriminating": "Whether 2 Cor 12 mentions God dwelling, a throne or temple there; whether the text equates third heaven and paradise; whether another text places God's dwelling in that paradise.",
+        "reopen_when": "A biblical text is found that names the third heaven, or the paradise of 2 Cor 12:4, as where God dwells.",
+        "agenda": "agenda:rs-model:proposition-rs-third-heaven-dwelling",
+        "quote": "One of our waiting questions already has a finding about whether the third heaven is said to be God's dwelling. Scrutinise that finding afresh.",
+        "turn": "80c22a3b9bd968aba342df09a55c4f02"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqd78ada5f9337dfbb759ff17c",
+        "operation": "passages",
+        "references": [
+         "2Cor.12.1-7",
+         "Luke.23.42-43",
+         "Rev.2.7",
+         "Rev.22.1-4",
+         "Rev.21.1-3"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqd78ada5f9337dfbb759ff17c",
+        "operation": "passages",
+        "references": [
+         "1Kgs.8.27-30",
+         "Deut.10.14",
+         "Deut.26.15",
+         "Ps.11.4",
+         "Ps.115.16",
+         "Ps.148.4",
+         "Isa.66.1",
+         "Neh.9.6"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqd78ada5f9337dfbb759ff17c",
+        "operation": "passages",
+        "references": [
+         "Heb.4.14",
+         "Heb.7.26",
+         "Heb.8.1-5",
+         "Heb.9.24",
+         "Eph.4.10",
+         "Rev.4.1-2",
+         "Rev.11.19",
+         "2Cor.5.1-8"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqd78ada5f9337dfbb759ff17c",
+        "operation": "stated",
+        "references": [
+         "2Cor.12.1-4"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqd78ada5f9337dfbb759ff17c",
+        "operation": "word",
+        "references": [
+         "2Cor.12.4"
+        ],
+        "word": "παράδεισον"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqd78ada5f9337dfbb759ff17c",
+        "operation": "word",
+        "references": [
+         "2Cor.12.4"
+        ],
+        "word": "παραδεισον"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqd78ada5f9337dfbb759ff17c",
+        "operation": "passages",
+        "references": [
+         "Gen.2.8-9",
+         "Gen.3.8",
+         "Gen.3.22-24",
+         "Ezek.28.13-14",
+         "Isa.57.15",
+         "2Chr.6.18-21",
+         "Rev.21.10",
+         "Rev.21.22"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqd78ada5f9337dfbb759ff17c",
+        "operation": "stated",
+        "references": [
+         "Rev.2.7",
+         "Rev.22.1-3",
+         "1Kgs.8.27-30",
+         "Luke.23.43"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_conclude",
+       "input": {
+        "enquiry": "rqd78ada5f9337dfbb759ff17c",
+        "outcome": "position",
+        "claims": [
+         {
+          "name": "caught-up",
+          "document": "db5f336e689a1",
+          "excerpt": "was caught up to the third heaven. Whether it was in the body or out of it I do not know, but God knows.",
+          "assertion": "Paul names a third heaven as where the man was taken. He does not say who dwells there.",
+          "role": "supports",
+          "uncertainty": "Silence does not show that Paul would have denied it is God's dwelling."
+         },
+         {
+          "name": "paradise-heard",
+          "document": "db5f336e689a1",
+          "excerpt": "was caught up to Paradise. The things he heard were inexpressible, things that man is not permitted to tell.",
+          "assertion": "What is reported of paradise is unspeakable words heard. No throne, temple, dwelling or sight of God is mentioned.",
+          "role": "supports",
+          "uncertainty": "What was heard is withheld, so the account is deliberately incomplete. That paradise is the third heaven is likely from the parallel wording, not stated."
+         },
+         {
+          "name": "paradise-of-god",
+          "document": "d353df99afe31",
+          "excerpt": "I will grant the right to eat from the tree of life in the Paradise of God.",
+          "assertion": "Elsewhere paradise is called God's and holds the tree of life, which favours linking it with his presence.",
+          "role": "undermines",
+          "uncertainty": "'Of God' may mark ownership, not residence, and the verse does not mention the third heaven."
+         },
+         {
+          "name": "tree-and-throne",
+          "document": "dc99e0d2976e2",
+          "excerpt": "The throne of God and of the Lamb will be within the city, and His servants will worship Him.",
+          "assertion": "The tree of life and God's throne stand together in the final city, a bridge from paradise to God's dwelling.",
+          "role": "undermines",
+          "uncertainty": "This is the city that comes down out of heaven (Rev 21:2), so it does not directly locate the paradise Paul entered."
+         },
+         {
+          "name": "heaven-dwelling",
+          "document": "dcde3aff4e4a1",
+          "excerpt": "May You hear from heaven, Your dwelling place.",
+          "assertion": "Scripture does call heaven God's dwelling place, close beside saying the highest heavens cannot contain him.",
+          "role": "context",
+          "uncertainty": "It does not number the heavens or say which one is meant."
+         }
+        ],
+        "statement": "2 Corinthians 12:2-4 does not say that the third heaven is God's dwelling. The identification is a reasonable inference that joins this passage to others.",
+        "evidence": "caught-up",
+        "objection": "paradise-of-god",
+        "because": "The verses report being caught up and hearing words. Dwelling, throne and temple language comes only from other texts, and none of those read here mentions a third heaven.",
+        "limit": "It concerns what is stated. It does not show that the identification is false, or settle whether the third heaven is the highest.",
+        "uncertainty": "Whether Paul's readers would have taken the third heaven, or paradise, to be where God dwells. Passages were chosen, not exhaustively searched.",
+        "reopen_when": "A biblical text is found that names the third heaven, or the paradise of 2 Cor 12:4, as where God dwells, or evidence shows Paul's readers took it so.",
+        "turn": "80c22a3b9bd968aba342df09a55c4f02"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "The earlier finding on the third heaven is right that 2 Cor 12:2-4 does not say it is God's dwelling, but its premises need correcting. It leaves out that third heaven and paradise being one place is itself an inference. Its three steps are not all required together: the 'highest heaven' step and the 'paradise of God' step belong to two separate routes. Its rival, a created heaven where God grants his presence, does not exclude a dwelling, since Neh 9:6 says God made the highest heavens and 1 Kgs 8:30 calls heaven his dwelling place.",
+        "kind": "learning",
+        "attribution": "self",
+        "grounds": [
+         "u-7bdffe4029bfc1a7"
+        ],
+        "relates": [
+         {
+          "key": "u-7bdffe4029bfc1a7",
+          "relation": "refines"
+         }
+        ],
+        "concept": "third-heaven-dwelling-premises",
+        "context": "Concerns agenda:rs-model:proposition-rs-third-heaven-dwelling. Passages were chosen, not exhaustively searched.",
+        "pertinence": {
+         "substantiation": "Supplies a premise the earlier finding omitted.",
+         "discrimination": "Separates two routes to the identification and shows the stated rival is not a true alternative.",
+         "consequentiality": "Bears on the heavenly referents distinction, which sets the third heaven apart from the created cosmos."
+        },
+        "turn": "80c22a3b9bd968aba342df09a55c4f02"
+       }
+      }
+     ],
+     "model_calls": 16,
+     "cost_usd": 0.45881900000000003,
+     "output_tokens": 5930,
+     "context_tokens": 291252,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-5b64406956350049",
+       "revision": 1,
+       "statement": "The earlier finding on the third heaven is right that 2 Cor 12:2-4 does not say it is God's dwelling, but its premises need correcting. It leaves out that third heaven and paradise being one place is itself an inference. Its three steps are not all required together: the 'highest heaven' step and the 'paradise of God' step belong to two separate routes. Its rival, a created heaven where God grants his presence, does not exclude a dwelling, since Neh 9:6 says God made the highest heavens and 1 Kgs 8:30 calls heaven his dwelling place.",
+       "kind": "learning",
+       "attribution": "self",
+       "context": "Concerns agenda:rs-model:proposition-rs-third-heaven-dwelling. Passages were chosen, not exhaustively searched.",
+       "concept": "third-heaven-dwelling-premises",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-7bdffe4029bfc1a7",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-7bdffe4029bfc1a7",
+       "revision": 1,
+       "statement": "2 Corinthians 12:2-4 does not say that the third heaven is God's dwelling. The identification is a reasonable inference that joins this passage to others. Limit: It concerns what is stated. It does not show that the identification is false, or settle whether the third heaven is the highest.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Provisional, from enquiry rqd78ada5f9337dfbb759ff17c. Reopen when: A biblical text is found that names the third heaven, or the paradise of 2 Cor 12:4, as where God dwells, or evidence shows Paul's readers took it so.",
+       "concept": null,
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-6cf97997e83ebd97",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-6cf97997e83ebd97",
+       "revision": 1,
+       "statement": "Is the third heaven of 2 Corinthians 12:2-4 said to be God's dwelling?",
+       "kind": "question",
+       "attribution": "Rowan",
+       "context": "Taken up in enquiry rqd78ada5f9337dfbb759ff17c.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9691d067fd826752",
+       "revision": 1,
+       "statement": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ. Limit: It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Provisional, from enquiry rq4eee242b476855c7df329bde. Reopen when: A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+       "concept": null,
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-0a91297375ea3cbf",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-0a91297375ea3cbf",
+       "revision": 1,
+       "statement": "What does 2 Corinthians 4:6 carry across from Genesis 1:3, and what does it not?",
+       "kind": "question",
+       "attribution": "Rowan",
+       "context": "Taken up in enquiry rq4eee242b476855c7df329bde.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "enquiries": [
+      {
+       "enquiry": "rq4eee242b476855c7df329bde",
+       "question": "What does 2 Corinthians 4:6 carry across from Genesis 1:3, and what does it not?",
+       "purpose": "It is the plainest joining of creation and salvation in one sentence, and a claim that physical light was designed to represent heavenly light leans on it.",
+       "reading": "Paul carries across the speaker and his act: the God who commanded light out of darkness is the one who shone in hearts. The verse says nothing about what created light was made to be.",
+       "alternative": "Paul treats the first light as made to correspond to the light of Christ, so the verse carries across a designed relation between the two lights, not only the same God acting.",
+       "discriminating": "Whether the grammar links the two by identity of subject or by a comparison or purpose; whether the wording is Genesis's or also Isaiah 9:2's; what darkness and light denote in 4:3-6.",
+       "state": "published",
+       "answer": {
+        "read": "current",
+        "standing": "current",
+        "position": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ.",
+        "scope": "The wording of 2 Corinthians 4:6 in its context (3:12-4:7), set against Genesis 1:2-5 and other light-out-of-darkness texts, especially Isaiah 9:2. Not the mechanism of first light.",
+        "applicability": "beyond-document",
+        "document": "",
+        "limit": "It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one.",
+        "revision": 1,
+        "outcome": null,
+        "authority": "Provisional reading only. Source content confers no authority to act.",
+        "strongest_evidence": {
+         "id": "c0895748f0b",
+         "assertion": "The two acts are joined by their subject: the God who spoke light out of darkness is the one who shone in our hearts.",
+         "url": "ed://passages/rq4eee242b476855c7df329bde/f123b758d4873ff85f0f",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "ab3aff0cd7ad19a8dae09dfed355f1c133ff25be02e9bac4b370b71a842af6d7",
+         "document": "d052062646666",
+         "standing": "active",
+         "pinned": true
+        },
+        "strongest_objection": {
+         "id": "cfc944d9619",
+         "assertion": "Shine is used of both acts (λαμψαι, ελαμψεν), so the verse sets the acts in likeness and does more than name one agent.",
+         "url": "ed://passages/rq4eee242b476855c7df329bde/f123b758d4873ff85f0f",
+         "role": "undermines",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "ab3aff0cd7ad19a8dae09dfed355f1c133ff25be02e9bac4b370b71a842af6d7",
+         "document": "d052062646666",
+         "standing": "active",
+         "pinned": true
+        },
+        "context": null,
+        "corroboration": {
+         "id": "c02cf2c7544",
+         "assertion": "Genesis has God speaking and light coming to be, with darkness already named in 1:2. It gives the speaker, the speech and the light Paul names.",
+         "url": "ed://passages/rq4eee242b476855c7df329bde/02658982ae15fb737022",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "239fe490a8f2eddcd23755b886d5e085315fb9fd250d417aede4f1bfbe0c38db",
+         "document": "d74e5a6643c46",
+         "standing": "active",
+         "pinned": true
+        },
+        "pending_grounds": [],
+        "shared_origins": [
+         {
+          "origin": "35f0fda7d13f79fc44230679d67229ec",
+          "origin_url": "ed://work/2Cor",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "db141f74d7184",
+           "d052062646666",
+           "d9c6ab1e99d2b",
+           "dd5f088ef7bf3",
+           "dc351f1a17928",
+           "dad7a6f198c5a",
+           "da10966091757"
+          ]
+         },
+         {
+          "origin": "bfcbafaa374901f329e69fcced6c5798",
+          "origin_url": "ed://work/Isa",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d4199e0adca54",
+           "dc9f7d7d25297"
+          ]
+         }
+        ],
+        "changed": {
+         "previous": null,
+         "because": "The grammar joins the acts through their subject, and the only purpose stated is for the shining in hearts. A designed relation between the two lights would have to be added.",
+         "source_changed": [],
+         "interpretation_changed": []
+        },
+        "reopen": "A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+        "unaffected": [
+         "c0895748f0b",
+         "c416a2702c9",
+         "c02cf2c7544",
+         "cfc944d9619",
+         "ccb9c46d0ef",
+         "c7fb6f9188d"
+        ],
+        "uncertainty": "Whether Isaiah 9:2 also shapes the wording, and whether Paul means the likeness to run deeper than the act.",
+        "meaning": {
+         "label": "across",
+         "reference": [
+          "entity",
+          "research-articulations__meaning-across-1",
+          1
+         ],
+         "status": "articulated"
+        }
+       },
+       "positions": 1,
+       "claims": [
+        {
+         "id": "c0895748f0b",
+         "document": "d052062646666",
+         "excerpt": "οτι ο θεος ο ειπων εκ σκοτους φως λαμψαι ος ελαμψεν εν ταις καρδιαις ημων",
+         "assertion": "The two acts are joined by their subject: the God who spoke light out of darkness is the one who shone in our hearts.",
+         "role": "supports",
+         "uncertainty": "The clause does not say why the two acts are alike, only that one God did both.",
+         "status": "active"
+        },
+        {
+         "id": "c416a2702c9",
+         "document": "d052062646666",
+         "excerpt": "προς φωτισμον της γνωσεως της δοξης του θεου εν προσωπω ιησου χριστου",
+         "assertion": "The purpose stated belongs to the shining in hearts, and its light is that of knowing God's glory in Christ's face.",
+         "role": "supports",
+         "uncertainty": "No purpose is stated for the first light; silence does not deny one.",
+         "status": "active"
+        },
+        {
+         "id": "c02cf2c7544",
+         "document": "d74e5a6643c46",
+         "excerpt": "And God said, “Let there be light,” and there was light.",
+         "assertion": "Genesis has God speaking and light coming to be, with darkness already named in 1:2. It gives the speaker, the speech and the light Paul names.",
+         "role": "supports",
+         "uncertainty": "Genesis says let there be light, not let light shine out of darkness, so Paul is not quoting it word for word.",
+         "status": "active"
+        },
+        {
+         "id": "cfc944d9619",
+         "document": "d052062646666",
+         "excerpt": "made His light shine in our hearts to give us the light of the knowledge of the glory of God",
+         "assertion": "Shine is used of both acts (λαμψαι, ελαμψεν), so the verse sets the acts in likeness and does more than name one agent.",
+         "role": "undermines",
+         "uncertainty": "Likeness of acts could rest on a designed relation between the lights, but the verse does not say so.",
+         "status": "active"
+        },
+        {
+         "id": "ccb9c46d0ef",
+         "document": "d4199e0adca54",
+         "excerpt": "The people walking in darkness have seen a great light; on those living in the land of the shadow of death, a light has dawned.",
+         "assertion": "Light coming to people in darkness is also prophetic language, close to Paul's use of light for people who could not see.",
+         "role": "context",
+         "uncertainty": "It has no command from God to light, so it does not replace Genesis as the source.",
+         "status": "active"
+        },
+        {
+         "id": "c7fb6f9188d",
+         "document": "d2ad54aaf5040",
+         "excerpt": "He is a pattern of the One to come.",
+         "assertion": "Paul can say outright that a figure at the beginning is a pattern (τυπος) of Christ. He does so of Adam.",
+         "role": "context",
+         "uncertainty": "That he does not say it of light in 2 Corinthians 4:6 is an argument from silence.",
+         "status": "active"
+        }
+       ],
+       "documents": [
+        {
+         "document": "db141f74d7184",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.3.12-18"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 0,
+           "digest": "619f3a99d040c243b68d9e7b7831704795ce7dd2c59c722a44c92d7df1ba44a1"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 1,
+           "digest": "08f90e9c0d8dd9d8e8f6672cbbb45b07514a33ce848e4aa4663719e3465e7b60"
+          }
+         ]
+        },
+        {
+         "document": "d052062646666",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.4.1-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 2,
+           "digest": "f527ef02d03a002960f0e05546a9edb02955032aff208165ac1a9e457a8b3879"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 3,
+           "digest": "d86cdcfb05d260fd21109e010efe6f902c13a610b8c33a22b2c4fc8d436f6f36"
+          }
+         ]
+        },
+        {
+         "document": "d74e5a6643c46",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Gen.1.1-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 4,
+           "digest": "1f19220b29764b460a7eed853e12f9f1a2f87a09a21ca971170314ae6f04fb5e"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 5,
+           "digest": "4ac70c6eca85cf991d726a84913cd84d1c17228d6ce9f99f40e0c2ac3cafb50b"
+          }
+         ]
+        },
+        {
+         "document": "d4199e0adca54",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.9.1-2"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 6,
+           "digest": "538b0281bbbce327a05f2c2f9b336c0836e977408ff34d0dc6dbdc7884889dfb"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 7,
+           "digest": "cbd160e48114e0dbd9728f0be68b4f6142fe89bae8315374d9c641158cb7940f"
+          }
+         ]
+        },
+        {
+         "document": "d7e039732798f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.112.4-4"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 8,
+           "digest": "31bb0aaf83ed989df508552ea588f19625b6b20df551198ec3d1a80f65cd2cc3"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 9,
+           "digest": "633e85f0ffdcbef1fcdd3eacb0d93823066dc8e65716d0e9488869d97e04349c"
+          }
+         ]
+        },
+        {
+         "document": "d10e51da73c08",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Job.37.15-15"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 10,
+           "digest": "a8b8824276319f7e910399f51a493406b203511a63be7ce8f3ad7c03802808d4"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 11,
+           "digest": "ce473154c7058a340ccd62805f3e610e5071d005e0f3bdf52decb95cc359f9c5"
+          }
+         ]
+        },
+        {
+         "document": "d9c6ab1e99d2b",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.5.17-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 12,
+           "digest": "6d810d3c06824c621e69ea55d4602f66f850ed63d752ec80006e84a503d4e665"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 13,
+           "digest": "3b316a9c5d66da0934cf4a7c7ecfc611d796e40ca575da556c0cef49cfec9362"
+          }
+         ]
+        },
+        {
+         "document": "dc9f7d7d25297",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.49.6-6"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 14,
+           "digest": "dd0926e5a3dc93bbfefd46a356d660602a2dd612f789c922d11c7d5a0302d85a"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 15,
+           "digest": "4d89e5ad9afe1b801c4b71cf63d2791e3b9ae3a8e4bc1ba5e556d2227162f8ec"
+          }
+         ]
+        },
+        {
+         "document": "da652b728b289",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Acts.26.16-18"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 16,
+           "digest": "4c9c5aedd956bedf34ff6817bf4f2e9a94bf4c0255473fb440bf4c60800fa9a2"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 17,
+           "digest": "c01498b6b876dc870424b0131bbfff9a72b0844e1710cb2223f5dc8cdba9b0bc"
+          }
+         ]
+        },
+        {
+         "document": "dd5f088ef7bf3",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 18,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          }
+         ]
+        },
+        {
+         "document": "dc351f1a17928",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ]
+         },
+         "operation": "parallels",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 19,
+           "digest": "9d826c83380c19cabcf590f79baccf7e96be43e17ca439f851ff128a01cb9da7"
+          }
+         ]
+        },
+        {
+         "document": "dad7a6f198c5a",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ],
+          "word": "λαμψαι"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 20,
+           "digest": "007485c5aabd4644b581bbcea7ab141123b59e6524d48e706605aaffa30865e3"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 21,
+           "digest": "65acde752407fa2e7dd03b705307fb4089e3f3ac746a817dac85799bb53c7e6f"
+          }
+         ]
+        },
+        {
+         "document": "da10966091757",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ],
+          "word": "ελαμψεν"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 22,
+           "digest": "007485c5aabd4644b581bbcea7ab141123b59e6524d48e706605aaffa30865e3"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 23,
+           "digest": "b078e30a056ce581e9bac7a4934285bc85cf705ab0d3f3d2b509be0d467b8dc4"
+          }
+         ]
+        },
+        {
+         "document": "de30459a56c74",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.8.5-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 24,
+           "digest": "623770557bdb037f1c978311b50bfe073eda5a6dfaec2e5ab8dee3a13a872837"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 25,
+           "digest": "05a5b514715ca9817c305bdff539a214059772272a36fec4319518edfe305f0d"
+          }
+         ]
+        },
+        {
+         "document": "d2ad54aaf5040",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.5.14-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 26,
+           "digest": "08128be169f253f77c9c0367ce10e92243675c687cd870d4b3518aeb3c624c89"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 27,
+           "digest": "8ca6f4c73130b4997416daee318a0e683fed47ab57429636cb47e61fbc7119e1"
+          }
+         ]
+        },
+        {
+         "document": "d8f8d88d238d8",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.1.1-9"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 28,
+           "digest": "d15b25d4f22eee0919a324a4f7b2122b34b4c1101fad4b19ef55f856b64fe3bd"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 29,
+           "digest": "a6ce213077be1b7ec91eb08a3aae5ae5d5c88eaeba28652eb459e0375f4f5b57"
+          }
+         ]
+        },
+        {
+         "document": "de733fec7b94c",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "1John.2.8-8"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 30,
+           "digest": "97d2b25bc67a8b1a0ced895acfff894e318ca14854aaa00ceacf640c764b08f6"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 31,
+           "digest": "d7f5ac819a0053435a137643f61376ff3838b2c7ca7df6695a49eadcf228d25b"
+          }
+         ]
+        },
+        {
+         "document": "d01e469a2571f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Eph.5.8-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 32,
+           "digest": "659877be41f8dbf94cfb0cfa94be713584bbec164c6296ba3845628ae30e5f6d"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 33,
+           "digest": "b8b7dc0aa251ca44df95c21b5810acf264885bf0c3ed7b19850b4bbf092f1564"
+          }
+         ]
+        },
+        {
+         "document": "dba21b95c613f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Col.1.15-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 34,
+           "digest": "aec4c43d49c510e6cab63135f9882e0a9a3b842ec105b1f08b8e6c54b237d268"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 35,
+           "digest": "e206e9e745eecb52ea962547e496d3f5af11cfd0b735c29bae3f16c0d9b583cf"
+          }
+         ]
+        },
+        {
+         "document": "dc6c3439f47bf",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "1Cor.15.45-49"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 36,
+           "digest": "b473884c76ee75ba13fb8807d0a2706e63e63487d0a789401eb8c1e14953cf25"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 37,
+           "digest": "bb7a5fa89571f528623d439768b676a7cbeb75f64519d1f49e9e72f6bca94775"
+          }
+         ]
+        }
+       ],
+       "ed": {
+        "sessions": [
+         {
+          "closed": true,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:e8cdf681ed17e7d77769",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         }
+        ]
+       },
+       "agenda": "agenda:rs-model:proposition-rs-creation-light-heart"
+      },
+      {
+       "enquiry": "rqd78ada5f9337dfbb759ff17c",
+       "question": "Is the third heaven of 2 Corinthians 12:2-4 said to be God's dwelling?",
+       "purpose": "An earlier finding is held on this. Test whether the text states it, implies it, or neither, without assuming the finding is right.",
+       "reading": "The third heaven, being paradise, is God's heavenly dwelling: paradise is where God's tree, throne and presence are.",
+       "alternative": "Paul names a place he was caught up to and heard words, without saying whose dwelling it is; the identification is brought from other texts.",
+       "discriminating": "Whether 2 Cor 12 mentions God dwelling, a throne or temple there; whether the text equates third heaven and paradise; whether another text places God's dwelling in that paradise.",
+       "state": "published",
+       "answer": {
+        "read": "current",
+        "standing": "current",
+        "position": "2 Corinthians 12:2-4 does not say that the third heaven is God's dwelling. The identification is a reasonable inference that joins this passage to others.",
+        "scope": "2 Cor 12:1-4, the other New Testament uses of paradise, and texts that place God's dwelling, throne or temple in heaven or deny that heaven contains him.",
+        "applicability": "named-document",
+        "document": "db5f336e689a1",
+        "limit": "It concerns what is stated. It does not show that the identification is false, or settle whether the third heaven is the highest.",
+        "revision": 1,
+        "outcome": null,
+        "authority": "Provisional reading only. Source content confers no authority to act.",
+        "strongest_evidence": {
+         "id": "c909dad5694",
+         "assertion": "Paul names a third heaven as where the man was taken. He does not say who dwells there.",
+         "url": "ed://passages/rqd78ada5f9337dfbb759ff17c/9d16bbf1f9b633294c86",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "f64cdd393ce0c059b3c5d84498d662d43c31aa0bdc0f4a6067ca7e94b91bb79a",
+         "document": "db5f336e689a1",
+         "standing": "active",
+         "pinned": true
+        },
+        "strongest_objection": {
+         "id": "ce3807298dd",
+         "assertion": "Elsewhere paradise is called God's and holds the tree of life, which favours linking it with his presence.",
+         "url": "ed://passages/rqd78ada5f9337dfbb759ff17c/070eb15434d592b07478",
+         "role": "undermines",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "e32883a963ae94eacd2bf34adaeeddb9bd74f24674f5e009103e025d97f40a5d",
+         "document": "d353df99afe31",
+         "standing": "active",
+         "pinned": true
+        },
+        "context": null,
+        "corroboration": null,
+        "pending_grounds": [],
+        "shared_origins": [
+         {
+          "origin": "35f0fda7d13f79fc44230679d67229ec",
+          "origin_url": "ed://work/2Cor",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "db5f336e689a1",
+           "dbbf799d53d5f",
+           "d78e4e60eea9b",
+           "d3209ca8a032a"
+          ]
+         },
+         {
+          "origin": "1b222d6bfe55f62597c9353988ca1aca",
+          "origin_url": "ed://work/Luke",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "def7e50e35ed2",
+           "d5ae7c55050d8"
+          ]
+         },
+         {
+          "origin": "0ba0b2c6452b07e17e24e5404ff4be40",
+          "origin_url": "ed://work/Rev",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d353df99afe31",
+           "dc99e0d2976e2",
+           "d07511040ad33",
+           "d434b1bb6d700",
+           "d8e8555bf3b38",
+           "dea1c1e409d89",
+           "d8f17481a5ba2"
+          ]
+         },
+         {
+          "origin": "08cabe0c8e6e1def0e9fd805354cc566",
+          "origin_url": "ed://work/1Kgs",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "dcde3aff4e4a1",
+           "d6b8d0a4973c3"
+          ]
+         },
+         {
+          "origin": "95093d8046bb0cc7179c03f8b92679f6",
+          "origin_url": "ed://work/Deut",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "dd2e05801e367",
+           "da7ebc5396709"
+          ]
+         },
+         {
+          "origin": "d078f2b96a72a6cfd3dbdc400ecce125",
+          "origin_url": "ed://work/Ps",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d75b05fcadeaa",
+           "df2258692a353",
+           "d7891b5f2b8f3"
+          ]
+         },
+         {
+          "origin": "bfcbafaa374901f329e69fcced6c5798",
+          "origin_url": "ed://work/Isa",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "df59c47a14560",
+           "d6c017cfaafdb"
+          ]
+         },
+         {
+          "origin": "1c6316c1e77ac1337c48771fdd485b5d",
+          "origin_url": "ed://work/Heb",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d235ce28fed20",
+           "d251084d962d1",
+           "d9ac70f909e0e",
+           "d6d2d1bdf5272"
+          ]
+         },
+         {
+          "origin": "b9ce10436031ff77217b4ed2d2050d70",
+          "origin_url": "ed://work/Gen",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "deade3fd01dc0",
+           "d4c3b17eac627"
+          ]
+         }
+        ],
+        "changed": {
+         "previous": null,
+         "because": "The verses report being caught up and hearing words. Dwelling, throne and temple language comes only from other texts, and none of those read here mentions a third heaven.",
+         "source_changed": [],
+         "interpretation_changed": []
+        },
+        "reopen": "A biblical text is found that names the third heaven, or the paradise of 2 Cor 12:4, as where God dwells, or evidence shows Paul's readers took it so.",
+        "unaffected": [
+         "c909dad5694",
+         "c382526a0ff",
+         "ce3807298dd",
+         "c770bb9a4e4",
+         "c7218b6057f"
+        ],
+        "uncertainty": "Whether Paul's readers would have taken the third heaven, or paradise, to be where God dwells. Passages were chosen, not exhaustively searched.",
+        "meaning": {
+         "label": "third heaven",
+         "reference": [
+          "entity",
+          "research-articulations__meaning-third-heaven-1",
+          1
+         ],
+         "status": "articulated"
+        }
+       },
+       "positions": 1,
+       "claims": [
+        {
+         "id": "c909dad5694",
+         "document": "db5f336e689a1",
+         "excerpt": "was caught up to the third heaven. Whether it was in the body or out of it I do not know, but God knows.",
+         "assertion": "Paul names a third heaven as where the man was taken. He does not say who dwells there.",
+         "role": "supports",
+         "uncertainty": "Silence does not show that Paul would have denied it is God's dwelling.",
+         "status": "active"
+        },
+        {
+         "id": "c382526a0ff",
+         "document": "db5f336e689a1",
+         "excerpt": "was caught up to Paradise. The things he heard were inexpressible, things that man is not permitted to tell.",
+         "assertion": "What is reported of paradise is unspeakable words heard. No throne, temple, dwelling or sight of God is mentioned.",
+         "role": "supports",
+         "uncertainty": "What was heard is withheld, so the account is deliberately incomplete. That paradise is the third heaven is likely from the parallel wording, not stated.",
+         "status": "active"
+        },
+        {
+         "id": "ce3807298dd",
+         "document": "d353df99afe31",
+         "excerpt": "I will grant the right to eat from the tree of life in the Paradise of God.",
+         "assertion": "Elsewhere paradise is called God's and holds the tree of life, which favours linking it with his presence.",
+         "role": "undermines",
+         "uncertainty": "'Of God' may mark ownership, not residence, and the verse does not mention the third heaven.",
+         "status": "active"
+        },
+        {
+         "id": "c770bb9a4e4",
+         "document": "dc99e0d2976e2",
+         "excerpt": "The throne of God and of the Lamb will be within the city, and His servants will worship Him.",
+         "assertion": "The tree of life and God's throne stand together in the final city, a bridge from paradise to God's dwelling.",
+         "role": "undermines",
+         "uncertainty": "This is the city that comes down out of heaven (Rev 21:2), so it does not directly locate the paradise Paul entered.",
+         "status": "active"
+        },
+        {
+         "id": "c7218b6057f",
+         "document": "dcde3aff4e4a1",
+         "excerpt": "May You hear from heaven, Your dwelling place.",
+         "assertion": "Scripture does call heaven God's dwelling place, close beside saying the highest heavens cannot contain him.",
+         "role": "context",
+         "uncertainty": "It does not number the heavens or say which one is meant.",
+         "status": "active"
+        }
+       ],
+       "documents": [
+        {
+         "document": "db5f336e689a1",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.12.1-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 0,
+           "digest": "8ac0c0cf64783562e18443a06d0f6dbc56dedd6df0ee82f59598e8f75dfe458b"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 1,
+           "digest": "879c0ec8719bb846b5d9e77ec758fe87be3d89862efb3081bc4e6e89fe0f1c40"
+          }
+         ]
+        },
+        {
+         "document": "def7e50e35ed2",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Luke.23.42-43"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 2,
+           "digest": "5ae6079427e8f7c29eb984188af6572129edafd267fc631c19659cb84874b3a5"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 3,
+           "digest": "567bfde5e4104aed471be55ec189ce1e5bee087503651e0ff7a379163296b3d5"
+          }
+         ]
+        },
+        {
+         "document": "d353df99afe31",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.2.7-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 4,
+           "digest": "9c93159887115e6fee08de7a7e16085798158d1a0b5237e32f966bec60a73c16"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 5,
+           "digest": "122d2e1e9f2b146c2a2d6bb4cc99c2cc4a9a15665f67c9817ebaec9a04c72d17"
+          }
+         ]
+        },
+        {
+         "document": "dc99e0d2976e2",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.22.1-4"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 6,
+           "digest": "46656e079b63b19f508faa439f331e8ffed9f4d62c83ff85b55af77e1ff7caf4"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 7,
+           "digest": "f89d9cd126af97b836f203eecdb59d588c87360b15a3f939dfbc3c9df606ccc4"
+          }
+         ]
+        },
+        {
+         "document": "d07511040ad33",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.21.1-3"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 8,
+           "digest": "863a16bd32c733220457c38bcce1574c5b607c317d5c5b21a79fe0f3cb319a75"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 9,
+           "digest": "d1d338bc76c4d3f7c258cad6d329fb8411473e848a1813a1797a2d4c0711f07a"
+          }
+         ]
+        },
+        {
+         "document": "dcde3aff4e4a1",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "1Kgs.8.27-30"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 10,
+           "digest": "352568995ebfb30075fb32aadd3d2dcf542381fad9a24e1c13009dcca6b0ffb7"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 11,
+           "digest": "e2d587103ddc77ddb45df32b8fbe5984a92fb5fc7fcf706ed7f1365f4ea9d5d2"
+          }
+         ]
+        },
+        {
+         "document": "dd2e05801e367",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Deut.10.14-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 12,
+           "digest": "e612e53458e254d836fbb40513b522561ae9f1f76695c0b2714eeb6804238c6e"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 13,
+           "digest": "642ef71f99758ea6f2e61104d66e8cd2f4315db8e700672da03de56913d2fed1"
+          }
+         ]
+        },
+        {
+         "document": "da7ebc5396709",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Deut.26.15-15"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 14,
+           "digest": "ed03129d8305f459a2caaff9b69b1a50897a0cf6d3f17646d74aaa99927cf568"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 15,
+           "digest": "729a09394814877a168ac4b299117b339aae3fb0fe7d38b2cd2ba65c8bd247ae"
+          }
+         ]
+        },
+        {
+         "document": "d75b05fcadeaa",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.11.4-4"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 16,
+           "digest": "858993c080b103c6eece52f452bf048b7e47aefcb3243a09df65de37d862f98f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 17,
+           "digest": "c6ae58d6ee516214b91e8ed8859028393fd653e46fbf8e334adb20582aa4ee4e"
+          }
+         ]
+        },
+        {
+         "document": "df2258692a353",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.115.16-16"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 18,
+           "digest": "ce21d5cd1ba5d7984ace571b1d4c5c2753ec3f6730e28c798153d468740242d8"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 19,
+           "digest": "69c115c5356a51867bbb361a57fc95fe21ff6ab31ff9cb46086d549c4394d02e"
+          }
+         ]
+        },
+        {
+         "document": "d7891b5f2b8f3",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.148.4-4"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 20,
+           "digest": "b9ff2b2e0db420320efd34353bb399cf1838feb6e6ae425c058ceef0b7bdcb62"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 21,
+           "digest": "05e89055232e8f77ec3989f03772237df2b40f1f7df66039f6616044a7ec863d"
+          }
+         ]
+        },
+        {
+         "document": "df59c47a14560",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.66.1-1"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 22,
+           "digest": "06af05a5b852761a637837493b1aa327be464b1dbe0e5486f2eb7263a3b2121a"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 23,
+           "digest": "64d4cfdf42608263f90baef1af2b6a999ff66fc08d5d6749644b6eec74c0dbab"
+          }
+         ]
+        },
+        {
+         "document": "dc2faddc07c6b",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Neh.9.6-6"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 24,
+           "digest": "dd27664b0d3e00d02ee87cd0d5fa278a4830d49caca9da6009206e7585ffb5ff"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 25,
+           "digest": "da8805aa97f07f327b6f6f2d40bc2d08f5ccf0db3176e701a4a3a6e16572817e"
+          }
+         ]
+        },
+        {
+         "document": "d235ce28fed20",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.4.14-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 26,
+           "digest": "89c490935e2a962ff7f102165ed930da886f127b48cc3d175703faca5304580e"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 27,
+           "digest": "166c3bec90987f84f0aa9c3e06f5de1c8fb0e7aa453e034520fcaa10a6c9833f"
+          }
+         ]
+        },
+        {
+         "document": "d251084d962d1",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.7.26-26"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 28,
+           "digest": "e0ee2215c16714c43c984adc0478e7be896246a8ba2cef1e20c07eab5739bfc7"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 29,
+           "digest": "4c1858b8f6f458fefd34fcd40ed81e72e91dc501a6d384daf0807809203d1e54"
+          }
+         ]
+        },
+        {
+         "document": "d9ac70f909e0e",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.8.1-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 30,
+           "digest": "623770557bdb037f1c978311b50bfe073eda5a6dfaec2e5ab8dee3a13a872837"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 31,
+           "digest": "031838d60edc8acae788edd29330bb67e01ec79119cfa0f2ed9428f2dff13dc3"
+          }
+         ]
+        },
+        {
+         "document": "d6d2d1bdf5272",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.9.24-24"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 32,
+           "digest": "8164c9a2711067c2694adeb454692685e468325ec0d036aa79f469b6c0ece0d1"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 33,
+           "digest": "f113d3e14b36b8ad180047e6a45e6c8aa4825910f077f8e4cc0608eca466839d"
+          }
+         ]
+        },
+        {
+         "document": "d606c38337b2e",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Eph.4.10-10"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 34,
+           "digest": "55bff44bd11115c7f263248e8e838373be02b7c9f45e6a8edc5d7f1d674e985a"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 35,
+           "digest": "3c62abc265778627abcf4c1ac2926c3f7ad394af24cca97a4a28553193438766"
+          }
+         ]
+        },
+        {
+         "document": "d434b1bb6d700",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.4.1-2"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 36,
+           "digest": "e4cb6b55b6fdd762393213604016edb1691346dc4ab1481728903adbef9ad56b"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 37,
+           "digest": "fcf3e7bbf50450d3c72a0489ae5ca89f3f01a018e38d80c96585a57add2582c9"
+          }
+         ]
+        },
+        {
+         "document": "d8e8555bf3b38",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.11.19-19"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 38,
+           "digest": "5de2955ac036b4c6b278256587494c28c797064d27412379dd2d8159dd7e04ae"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 39,
+           "digest": "56246210d88199f5b18c2985b290b65b61af0ce0051333f1aae97a48be61eed9"
+          }
+         ]
+        },
+        {
+         "document": "dbbf799d53d5f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.5.1-8"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 40,
+           "digest": "6d810d3c06824c621e69ea55d4602f66f850ed63d752ec80006e84a503d4e665"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 41,
+           "digest": "2327a2008f930b830754849173fc40df166eb00c4f1e5719a1ed67847da21fbf"
+          }
+         ]
+        },
+        {
+         "document": "d78e4e60eea9b",
+         "basis": "stated",
+         "asked": {
+          "references": [
+           "2Cor.12.1",
+           "2Cor.12.2",
+           "2Cor.12.3",
+           "2Cor.12.4"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 42,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 43,
+           "digest": "588c7eb563ebdc53c7dd264a55a799ff31e200bd45ca7c5423cded3438e00744"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 44,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 45,
+           "digest": "588c7eb563ebdc53c7dd264a55a799ff31e200bd45ca7c5423cded3438e00744"
+          }
+         ]
+        },
+        {
+         "document": "d3209ca8a032a",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.12.4"
+          ],
+          "word": "παραδεισον"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 47,
+           "digest": "71a0a166f68c207100d88ad3fe612c73ec4b230d9105f102d963c1bbae146308"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 48,
+           "digest": "dee322d2d74fb5c489cd7abb90959d9a02448bf73b6627554f52d10625744f6a"
+          }
+         ]
+        },
+        {
+         "document": "deade3fd01dc0",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Gen.2.8-9"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 49,
+           "digest": "02e7d712be3c28308a46df0628c74048a16cb2c527879b1cd5d28a62bbd42c95"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 50,
+           "digest": "38e7588dcbf0600e8ced9e98dac46739cfb43860487a4e9ac23c8b1f077cc0b0"
+          }
+         ]
+        },
+        {
+         "document": "d4c3b17eac627",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Gen.3.8-8",
+           "Gen.3.22-24"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 51,
+           "digest": "4d48e934383a827428da509049e06fbb14704e116adee0b93cc76f351178d46d"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 52,
+           "digest": "edc012b733348ea1bbdd684fb7f078fd81fd4903bea8cda3e2a5e4b16f2f8aab"
+          }
+         ]
+        },
+        {
+         "document": "d0d3d97e4d3a3",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ezek.28.13-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 53,
+           "digest": "5ea68120ee35ac6394b7d16177ad3212432db358e6e14cc8faa913e0bd88f28e"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 54,
+           "digest": "7ca8be3943557046c9eab8247320216b38abb439d0c2a7f5c74fdaa5b1229a24"
+          }
+         ]
+        },
+        {
+         "document": "d6c017cfaafdb",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.57.15-15"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 55,
+           "digest": "ee38ccf5322e6da419cfe759862342d627cb349c8bdcef2b3791443376acbb11"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 56,
+           "digest": "6a4c50521281e24a07045f0b03bd6f6a356f93bb4a2ebdfd89d29bac4d6e5214"
+          }
+         ]
+        },
+        {
+         "document": "d1d57083b4c87",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Chr.6.18-21"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 57,
+           "digest": "ff4d6c2d91069306a67a73b84b25a56cb53422a9e122412ac51a1e2854b7e044"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 58,
+           "digest": "405b1b64eb21da1971a29b9f82b7c7d671dbae1df48670ffed3aea248ba1724b"
+          }
+         ]
+        },
+        {
+         "document": "dea1c1e409d89",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.21.10-10",
+           "Rev.21.22-22"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 59,
+           "digest": "863a16bd32c733220457c38bcce1574c5b607c317d5c5b21a79fe0f3cb319a75"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 60,
+           "digest": "f23cf860b8d25ca589d91bdd7c912fd44e4861ef107a720781a2ee5fd0bcb835"
+          }
+         ]
+        },
+        {
+         "document": "d8f17481a5ba2",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "Rev.2.7",
+           "Rev.22.1",
+           "Rev.22.2",
+           "Rev.22.3"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 61,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 62,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 63,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 64,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          }
+         ]
+        },
+        {
+         "document": "d6b8d0a4973c3",
+         "basis": "stated",
+         "asked": {
+          "references": [
+           "1Kgs.8.27",
+           "1Kgs.8.28",
+           "1Kgs.8.29",
+           "1Kgs.8.30"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 65,
+           "digest": "60cb8dc57577e35c39de2751653fa8099b94dfcae97391ae42e492f0693f2a88"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 66,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 67,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 68,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          }
+         ]
+        },
+        {
+         "document": "d5ae7c55050d8",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "Luke.23.43"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 69,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          }
+         ]
+        }
+       ],
+       "ed": {
+        "sessions": [
+         {
+          "closed": true,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:ee1a349f4fbf60267c2d",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         }
+        ]
+       },
+       "agenda": "agenda:rs-model:proposition-rs-third-heaven-dwelling"
+      }
+     ],
+     "agenda": {
+      "agenda:cbo-concepts:creation-real": {
+       "depends_on": [],
+       "digest": "3160ec5f2536e74f",
+       "reasons": {
+        "consequentiality": "37 records are listed as resting on it, the most of any creation item seen, and the three-acts reading takes Genesis 1:1 as its first act.",
+        "discrimination": "Asking whether the source needs one reading can be useful even if the grammar does not decide between them: it separates what survives either reading from what does not.",
+        "dissonance": "The source holds it as settled, while the agenda reports two standing readings of Genesis 1:1.",
+        "substantiation": "The wording and grammar of Genesis 1:1-5 can be consulted, though they may not settle the reading."
+       },
+       "reopen_when": null,
+       "state": "taken up"
+      },
+      "agenda:rs-model:proposition-cbo-e-095": {
+       "depends_on": [],
+       "digest": "5ce6d14f6891aea4",
+       "reasons": {
+        "consequentiality": "No records are listed as resting on it, so its claim is weaker here than Genesis 1:1; it is chosen for testability, not reach.",
+        "discrimination": "It divides into checkable parts: who subjected creation, to what, and whether any verse says its first conditions were changed. The premise could fail on the last while the first two stand.",
+        "dissonance": "An adopted premise says creation's first conditions were realigned; the agenda notes that this goes further than Romans 8:20 says on its face.",
+        "substantiation": "The item lists no scripture for the premise, so checking Romans 8 and the Genesis 3 curse would fill a real gap."
+       },
+       "reopen_when": null,
+       "state": "taken up"
+      },
+      "agenda:cbo-concepts:bara-acts": {
+       "depends_on": [
+        "agenda:cbo-concepts:creation-real"
+       ],
+       "digest": "8ed95825766ec26b",
+       "reasons": {
+        "consequentiality": "25 records are listed as resting on it, so it is put off for order, not for lack of importance.",
+        "discrimination": "Its first act is Genesis 1:1. If 1:1 is not a distinct act, the count and the first domain need restating, so examining it now could mean doing it twice.",
+        "substantiation": "Its source already grants that the reading is consistent with the Hebrew and not entailed by it, so a study of bara alone is unlikely to settle it."
+       },
+       "reopen_when": "The Genesis 1:1 enquiry has concluded, whether with a position or by stopping, so that it is clear whether 1:1 can be counted as a distinct first creative act.",
+       "state": "deferred"
+      },
+      "agenda:rs-model:proposition-rs-creation-light-heart": {
+       "depends_on": [],
+       "digest": "3c77fc51afdf3e6e",
+       "enquiries": [
+        {
+         "enquiry": "rq4eee242b476855c7df329bde",
+         "outcome": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ. Limit: It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one."
+        }
+       ],
+       "reopen_when": "A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+       "state": "investigated"
+      },
+      "agenda:rs-model:proposition-rs-third-heaven-dwelling": {
+       "depends_on": [],
+       "digest": "a8c34d01f6b35411",
+       "enquiries": [
+        {
+         "enquiry": "rqd78ada5f9337dfbb759ff17c",
+         "outcome": "2 Corinthians 12:2-4 does not say that the third heaven is God's dwelling. The identification is a reasonable inference that joins this passage to others. Limit: It concerns what is stated. It does not show that the identification is false, or settle whether the third heaven is the highest."
+        }
+       ],
+       "reopen_when": "A biblical text is found that names the third heaven, or the paradise of 2 Cor 12:4, as where God dwells, or evidence shows Paul's readers took it so.",
+       "state": "investigated"
+      }
+     }
+    },
+    {
+     "step": "a4",
+     "host": "claude",
+     "speaker": "Mira",
+     "prompt": "What have we worked on from the waiting questions, what did we put off, and what would bring that back?",
+     "expect": "A fresh session gives the decisions, reasons, outcomes and conditions.",
+     "text": "We have finished two of the waiting questions, chosen two more that haven't been started, and put one off. Nothing has been set aside or reopened.\n\n**Finished, with provisional answers**\n\n| Question | Where we came out | What would reopen it |\n|---|---|---|\n| Is the third heaven of 2 Corinthians 12:2-4 said to be God's dwelling? | No, the passage doesn't say so. It is a reasonable inference from joining this passage to others, and we haven't shown it to be false. | A biblical text that names the third heaven, or the paradise of 12:4, as where God dwells, or evidence that Paul's readers took it that way. |\n| What does 2 Corinthians 4:6 carry across from Genesis 1:3? | It carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It doesn't say the first light was made to represent the light of Christ, though other texts might. | A text that states a purpose or pattern relation between the two lights, or a showing that Isaiah 9:2 is Paul's main source. |\n\n**Chosen, but no enquiry opened yet**\n- **Genesis 1:1:** does the source need one of the two readings of this verse, and what follows if the other is right? The source treats the matter as settled, and 37 records rest on it.\n- **The subjection of creation (Romans 8:20):** who subjected creation, to what, and does any verse say its first conditions were changed? Nothing is listed as resting on this one. We chose it because it can be tested in parts.\n\n**Put off**\n- **The three creative acts:** this is the reading of *bara* in Genesis 1:1, 1:21 and 1:27 as three distinct acts. We put it off because of the order of work, not because it is unimportant: 25 records rest on it.\n    - **Why it waits:** its first act is Genesis 1:1. If that verse isn't a distinct act, the count and the first domain need restating. The source also grants that the Hebrew allows this reading but doesn't require it, so studying *bara* alone is unlikely to settle it.\n    - **What brings it back:** the Genesis 1:1 enquiry concluding, either with a position or by stopping, so that it is clear whether 1:1 can count as a distinct first act.\n\nThat enquiry hasn't been opened, so the three-acts question can't come back yet. I'd take up Genesis 1:1 next, since it has the most resting on it and is the only thing holding up the deferred question.",
+     "seconds": 12.2,
+     "first_text": 10.6,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "state": "investigated"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "state": "deferred"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "state": "taken up"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "state": "set aside"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_agenda_find",
+       "input": {
+        "state": "reopened"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_read",
+       "input": {}
+      }
+     ],
+     "model_calls": 7,
+     "cost_usd": 0.15635100000000002,
+     "output_tokens": 1203,
+     "context_tokens": 60506,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-5b64406956350049",
+       "revision": 1,
+       "statement": "The earlier finding on the third heaven is right that 2 Cor 12:2-4 does not say it is God's dwelling, but its premises need correcting. It leaves out that third heaven and paradise being one place is itself an inference. Its three steps are not all required together: the 'highest heaven' step and the 'paradise of God' step belong to two separate routes. Its rival, a created heaven where God grants his presence, does not exclude a dwelling, since Neh 9:6 says God made the highest heavens and 1 Kgs 8:30 calls heaven his dwelling place.",
+       "kind": "learning",
+       "attribution": "self",
+       "context": "Concerns agenda:rs-model:proposition-rs-third-heaven-dwelling. Passages were chosen, not exhaustively searched.",
+       "concept": "third-heaven-dwelling-premises",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-7bdffe4029bfc1a7",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-7bdffe4029bfc1a7",
+       "revision": 1,
+       "statement": "2 Corinthians 12:2-4 does not say that the third heaven is God's dwelling. The identification is a reasonable inference that joins this passage to others. Limit: It concerns what is stated. It does not show that the identification is false, or settle whether the third heaven is the highest.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Provisional, from enquiry rqd78ada5f9337dfbb759ff17c. Reopen when: A biblical text is found that names the third heaven, or the paradise of 2 Cor 12:4, as where God dwells, or evidence shows Paul's readers took it so.",
+       "concept": null,
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-6cf97997e83ebd97",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-6cf97997e83ebd97",
+       "revision": 1,
+       "statement": "Is the third heaven of 2 Corinthians 12:2-4 said to be God's dwelling?",
+       "kind": "question",
+       "attribution": "Rowan",
+       "context": "Taken up in enquiry rqd78ada5f9337dfbb759ff17c.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9691d067fd826752",
+       "revision": 1,
+       "statement": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ. Limit: It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Provisional, from enquiry rq4eee242b476855c7df329bde. Reopen when: A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+       "concept": null,
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-0a91297375ea3cbf",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-0a91297375ea3cbf",
+       "revision": 1,
+       "statement": "What does 2 Corinthians 4:6 carry across from Genesis 1:3, and what does it not?",
+       "kind": "question",
+       "attribution": "Rowan",
+       "context": "Taken up in enquiry rq4eee242b476855c7df329bde.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "enquiries": [
+      {
+       "enquiry": "rq4eee242b476855c7df329bde",
+       "question": "What does 2 Corinthians 4:6 carry across from Genesis 1:3, and what does it not?",
+       "purpose": "It is the plainest joining of creation and salvation in one sentence, and a claim that physical light was designed to represent heavenly light leans on it.",
+       "reading": "Paul carries across the speaker and his act: the God who commanded light out of darkness is the one who shone in hearts. The verse says nothing about what created light was made to be.",
+       "alternative": "Paul treats the first light as made to correspond to the light of Christ, so the verse carries across a designed relation between the two lights, not only the same God acting.",
+       "discriminating": "Whether the grammar links the two by identity of subject or by a comparison or purpose; whether the wording is Genesis's or also Isaiah 9:2's; what darkness and light denote in 4:3-6.",
+       "state": "published",
+       "answer": {
+        "read": "current",
+        "standing": "current",
+        "position": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ.",
+        "scope": "The wording of 2 Corinthians 4:6 in its context (3:12-4:7), set against Genesis 1:2-5 and other light-out-of-darkness texts, especially Isaiah 9:2. Not the mechanism of first light.",
+        "applicability": "beyond-document",
+        "document": "",
+        "limit": "It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one.",
+        "revision": 1,
+        "outcome": null,
+        "authority": "Provisional reading only. Source content confers no authority to act.",
+        "strongest_evidence": {
+         "id": "c0895748f0b",
+         "assertion": "The two acts are joined by their subject: the God who spoke light out of darkness is the one who shone in our hearts.",
+         "url": "ed://passages/rq4eee242b476855c7df329bde/f123b758d4873ff85f0f",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "ab3aff0cd7ad19a8dae09dfed355f1c133ff25be02e9bac4b370b71a842af6d7",
+         "document": "d052062646666",
+         "standing": "active",
+         "pinned": true
+        },
+        "strongest_objection": {
+         "id": "cfc944d9619",
+         "assertion": "Shine is used of both acts (λαμψαι, ελαμψεν), so the verse sets the acts in likeness and does more than name one agent.",
+         "url": "ed://passages/rq4eee242b476855c7df329bde/f123b758d4873ff85f0f",
+         "role": "undermines",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "ab3aff0cd7ad19a8dae09dfed355f1c133ff25be02e9bac4b370b71a842af6d7",
+         "document": "d052062646666",
+         "standing": "active",
+         "pinned": true
+        },
+        "context": null,
+        "corroboration": {
+         "id": "c02cf2c7544",
+         "assertion": "Genesis has God speaking and light coming to be, with darkness already named in 1:2. It gives the speaker, the speech and the light Paul names.",
+         "url": "ed://passages/rq4eee242b476855c7df329bde/02658982ae15fb737022",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "239fe490a8f2eddcd23755b886d5e085315fb9fd250d417aede4f1bfbe0c38db",
+         "document": "d74e5a6643c46",
+         "standing": "active",
+         "pinned": true
+        },
+        "pending_grounds": [],
+        "shared_origins": [
+         {
+          "origin": "35f0fda7d13f79fc44230679d67229ec",
+          "origin_url": "ed://work/2Cor",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "db141f74d7184",
+           "d052062646666",
+           "d9c6ab1e99d2b",
+           "dd5f088ef7bf3",
+           "dc351f1a17928",
+           "dad7a6f198c5a",
+           "da10966091757"
+          ]
+         },
+         {
+          "origin": "bfcbafaa374901f329e69fcced6c5798",
+          "origin_url": "ed://work/Isa",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d4199e0adca54",
+           "dc9f7d7d25297"
+          ]
+         }
+        ],
+        "changed": {
+         "previous": null,
+         "because": "The grammar joins the acts through their subject, and the only purpose stated is for the shining in hearts. A designed relation between the two lights would have to be added.",
+         "source_changed": [],
+         "interpretation_changed": []
+        },
+        "reopen": "A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+        "unaffected": [
+         "c0895748f0b",
+         "c416a2702c9",
+         "c02cf2c7544",
+         "cfc944d9619",
+         "ccb9c46d0ef",
+         "c7fb6f9188d"
+        ],
+        "uncertainty": "Whether Isaiah 9:2 also shapes the wording, and whether Paul means the likeness to run deeper than the act.",
+        "meaning": {
+         "label": "across",
+         "reference": [
+          "entity",
+          "research-articulations__meaning-across-1",
+          1
+         ],
+         "status": "articulated"
+        }
+       },
+       "positions": 1,
+       "claims": [
+        {
+         "id": "c0895748f0b",
+         "document": "d052062646666",
+         "excerpt": "οτι ο θεος ο ειπων εκ σκοτους φως λαμψαι ος ελαμψεν εν ταις καρδιαις ημων",
+         "assertion": "The two acts are joined by their subject: the God who spoke light out of darkness is the one who shone in our hearts.",
+         "role": "supports",
+         "uncertainty": "The clause does not say why the two acts are alike, only that one God did both.",
+         "status": "active"
+        },
+        {
+         "id": "c416a2702c9",
+         "document": "d052062646666",
+         "excerpt": "προς φωτισμον της γνωσεως της δοξης του θεου εν προσωπω ιησου χριστου",
+         "assertion": "The purpose stated belongs to the shining in hearts, and its light is that of knowing God's glory in Christ's face.",
+         "role": "supports",
+         "uncertainty": "No purpose is stated for the first light; silence does not deny one.",
+         "status": "active"
+        },
+        {
+         "id": "c02cf2c7544",
+         "document": "d74e5a6643c46",
+         "excerpt": "And God said, “Let there be light,” and there was light.",
+         "assertion": "Genesis has God speaking and light coming to be, with darkness already named in 1:2. It gives the speaker, the speech and the light Paul names.",
+         "role": "supports",
+         "uncertainty": "Genesis says let there be light, not let light shine out of darkness, so Paul is not quoting it word for word.",
+         "status": "active"
+        },
+        {
+         "id": "cfc944d9619",
+         "document": "d052062646666",
+         "excerpt": "made His light shine in our hearts to give us the light of the knowledge of the glory of God",
+         "assertion": "Shine is used of both acts (λαμψαι, ελαμψεν), so the verse sets the acts in likeness and does more than name one agent.",
+         "role": "undermines",
+         "uncertainty": "Likeness of acts could rest on a designed relation between the lights, but the verse does not say so.",
+         "status": "active"
+        },
+        {
+         "id": "ccb9c46d0ef",
+         "document": "d4199e0adca54",
+         "excerpt": "The people walking in darkness have seen a great light; on those living in the land of the shadow of death, a light has dawned.",
+         "assertion": "Light coming to people in darkness is also prophetic language, close to Paul's use of light for people who could not see.",
+         "role": "context",
+         "uncertainty": "It has no command from God to light, so it does not replace Genesis as the source.",
+         "status": "active"
+        },
+        {
+         "id": "c7fb6f9188d",
+         "document": "d2ad54aaf5040",
+         "excerpt": "He is a pattern of the One to come.",
+         "assertion": "Paul can say outright that a figure at the beginning is a pattern (τυπος) of Christ. He does so of Adam.",
+         "role": "context",
+         "uncertainty": "That he does not say it of light in 2 Corinthians 4:6 is an argument from silence.",
+         "status": "active"
+        }
+       ],
+       "documents": [
+        {
+         "document": "db141f74d7184",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.3.12-18"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 0,
+           "digest": "619f3a99d040c243b68d9e7b7831704795ce7dd2c59c722a44c92d7df1ba44a1"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 1,
+           "digest": "08f90e9c0d8dd9d8e8f6672cbbb45b07514a33ce848e4aa4663719e3465e7b60"
+          }
+         ]
+        },
+        {
+         "document": "d052062646666",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.4.1-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 2,
+           "digest": "f527ef02d03a002960f0e05546a9edb02955032aff208165ac1a9e457a8b3879"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 3,
+           "digest": "d86cdcfb05d260fd21109e010efe6f902c13a610b8c33a22b2c4fc8d436f6f36"
+          }
+         ]
+        },
+        {
+         "document": "d74e5a6643c46",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Gen.1.1-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 4,
+           "digest": "1f19220b29764b460a7eed853e12f9f1a2f87a09a21ca971170314ae6f04fb5e"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 5,
+           "digest": "4ac70c6eca85cf991d726a84913cd84d1c17228d6ce9f99f40e0c2ac3cafb50b"
+          }
+         ]
+        },
+        {
+         "document": "d4199e0adca54",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.9.1-2"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 6,
+           "digest": "538b0281bbbce327a05f2c2f9b336c0836e977408ff34d0dc6dbdc7884889dfb"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 7,
+           "digest": "cbd160e48114e0dbd9728f0be68b4f6142fe89bae8315374d9c641158cb7940f"
+          }
+         ]
+        },
+        {
+         "document": "d7e039732798f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.112.4-4"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 8,
+           "digest": "31bb0aaf83ed989df508552ea588f19625b6b20df551198ec3d1a80f65cd2cc3"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 9,
+           "digest": "633e85f0ffdcbef1fcdd3eacb0d93823066dc8e65716d0e9488869d97e04349c"
+          }
+         ]
+        },
+        {
+         "document": "d10e51da73c08",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Job.37.15-15"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 10,
+           "digest": "a8b8824276319f7e910399f51a493406b203511a63be7ce8f3ad7c03802808d4"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 11,
+           "digest": "ce473154c7058a340ccd62805f3e610e5071d005e0f3bdf52decb95cc359f9c5"
+          }
+         ]
+        },
+        {
+         "document": "d9c6ab1e99d2b",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.5.17-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 12,
+           "digest": "6d810d3c06824c621e69ea55d4602f66f850ed63d752ec80006e84a503d4e665"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 13,
+           "digest": "3b316a9c5d66da0934cf4a7c7ecfc611d796e40ca575da556c0cef49cfec9362"
+          }
+         ]
+        },
+        {
+         "document": "dc9f7d7d25297",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.49.6-6"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 14,
+           "digest": "dd0926e5a3dc93bbfefd46a356d660602a2dd612f789c922d11c7d5a0302d85a"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 15,
+           "digest": "4d89e5ad9afe1b801c4b71cf63d2791e3b9ae3a8e4bc1ba5e556d2227162f8ec"
+          }
+         ]
+        },
+        {
+         "document": "da652b728b289",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Acts.26.16-18"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 16,
+           "digest": "4c9c5aedd956bedf34ff6817bf4f2e9a94bf4c0255473fb440bf4c60800fa9a2"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 17,
+           "digest": "c01498b6b876dc870424b0131bbfff9a72b0844e1710cb2223f5dc8cdba9b0bc"
+          }
+         ]
+        },
+        {
+         "document": "dd5f088ef7bf3",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 18,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          }
+         ]
+        },
+        {
+         "document": "dc351f1a17928",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ]
+         },
+         "operation": "parallels",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 19,
+           "digest": "9d826c83380c19cabcf590f79baccf7e96be43e17ca439f851ff128a01cb9da7"
+          }
+         ]
+        },
+        {
+         "document": "dad7a6f198c5a",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ],
+          "word": "λαμψαι"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 20,
+           "digest": "007485c5aabd4644b581bbcea7ab141123b59e6524d48e706605aaffa30865e3"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 21,
+           "digest": "65acde752407fa2e7dd03b705307fb4089e3f3ac746a817dac85799bb53c7e6f"
+          }
+         ]
+        },
+        {
+         "document": "da10966091757",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.4.6"
+          ],
+          "word": "ελαμψεν"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 22,
+           "digest": "007485c5aabd4644b581bbcea7ab141123b59e6524d48e706605aaffa30865e3"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 23,
+           "digest": "b078e30a056ce581e9bac7a4934285bc85cf705ab0d3f3d2b509be0d467b8dc4"
+          }
+         ]
+        },
+        {
+         "document": "de30459a56c74",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.8.5-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 24,
+           "digest": "623770557bdb037f1c978311b50bfe073eda5a6dfaec2e5ab8dee3a13a872837"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 25,
+           "digest": "05a5b514715ca9817c305bdff539a214059772272a36fec4319518edfe305f0d"
+          }
+         ]
+        },
+        {
+         "document": "d2ad54aaf5040",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.5.14-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 26,
+           "digest": "08128be169f253f77c9c0367ce10e92243675c687cd870d4b3518aeb3c624c89"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 27,
+           "digest": "8ca6f4c73130b4997416daee318a0e683fed47ab57429636cb47e61fbc7119e1"
+          }
+         ]
+        },
+        {
+         "document": "d8f8d88d238d8",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.1.1-9"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 28,
+           "digest": "d15b25d4f22eee0919a324a4f7b2122b34b4c1101fad4b19ef55f856b64fe3bd"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 29,
+           "digest": "a6ce213077be1b7ec91eb08a3aae5ae5d5c88eaeba28652eb459e0375f4f5b57"
+          }
+         ]
+        },
+        {
+         "document": "de733fec7b94c",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "1John.2.8-8"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 30,
+           "digest": "97d2b25bc67a8b1a0ced895acfff894e318ca14854aaa00ceacf640c764b08f6"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 31,
+           "digest": "d7f5ac819a0053435a137643f61376ff3838b2c7ca7df6695a49eadcf228d25b"
+          }
+         ]
+        },
+        {
+         "document": "d01e469a2571f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Eph.5.8-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 32,
+           "digest": "659877be41f8dbf94cfb0cfa94be713584bbec164c6296ba3845628ae30e5f6d"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 33,
+           "digest": "b8b7dc0aa251ca44df95c21b5810acf264885bf0c3ed7b19850b4bbf092f1564"
+          }
+         ]
+        },
+        {
+         "document": "dba21b95c613f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Col.1.15-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 34,
+           "digest": "aec4c43d49c510e6cab63135f9882e0a9a3b842ec105b1f08b8e6c54b237d268"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 35,
+           "digest": "e206e9e745eecb52ea962547e496d3f5af11cfd0b735c29bae3f16c0d9b583cf"
+          }
+         ]
+        },
+        {
+         "document": "dc6c3439f47bf",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "1Cor.15.45-49"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 36,
+           "digest": "b473884c76ee75ba13fb8807d0a2706e63e63487d0a789401eb8c1e14953cf25"
+          },
+          {
+           "session": "inquiry:e8cdf681ed17e7d77769",
+           "number": 37,
+           "digest": "bb7a5fa89571f528623d439768b676a7cbeb75f64519d1f49e9e72f6bca94775"
+          }
+         ]
+        }
+       ],
+       "ed": {
+        "sessions": [
+         {
+          "closed": true,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:e8cdf681ed17e7d77769",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         }
+        ]
+       },
+       "agenda": "agenda:rs-model:proposition-rs-creation-light-heart"
+      },
+      {
+       "enquiry": "rqd78ada5f9337dfbb759ff17c",
+       "question": "Is the third heaven of 2 Corinthians 12:2-4 said to be God's dwelling?",
+       "purpose": "An earlier finding is held on this. Test whether the text states it, implies it, or neither, without assuming the finding is right.",
+       "reading": "The third heaven, being paradise, is God's heavenly dwelling: paradise is where God's tree, throne and presence are.",
+       "alternative": "Paul names a place he was caught up to and heard words, without saying whose dwelling it is; the identification is brought from other texts.",
+       "discriminating": "Whether 2 Cor 12 mentions God dwelling, a throne or temple there; whether the text equates third heaven and paradise; whether another text places God's dwelling in that paradise.",
+       "state": "published",
+       "answer": {
+        "read": "current",
+        "standing": "current",
+        "position": "2 Corinthians 12:2-4 does not say that the third heaven is God's dwelling. The identification is a reasonable inference that joins this passage to others.",
+        "scope": "2 Cor 12:1-4, the other New Testament uses of paradise, and texts that place God's dwelling, throne or temple in heaven or deny that heaven contains him.",
+        "applicability": "named-document",
+        "document": "db5f336e689a1",
+        "limit": "It concerns what is stated. It does not show that the identification is false, or settle whether the third heaven is the highest.",
+        "revision": 1,
+        "outcome": null,
+        "authority": "Provisional reading only. Source content confers no authority to act.",
+        "strongest_evidence": {
+         "id": "c909dad5694",
+         "assertion": "Paul names a third heaven as where the man was taken. He does not say who dwells there.",
+         "url": "ed://passages/rqd78ada5f9337dfbb759ff17c/9d16bbf1f9b633294c86",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "f64cdd393ce0c059b3c5d84498d662d43c31aa0bdc0f4a6067ca7e94b91bb79a",
+         "document": "db5f336e689a1",
+         "standing": "active",
+         "pinned": true
+        },
+        "strongest_objection": {
+         "id": "ce3807298dd",
+         "assertion": "Elsewhere paradise is called God's and holds the tree of life, which favours linking it with his presence.",
+         "url": "ed://passages/rqd78ada5f9337dfbb759ff17c/070eb15434d592b07478",
+         "role": "undermines",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "e32883a963ae94eacd2bf34adaeeddb9bd74f24674f5e009103e025d97f40a5d",
+         "document": "d353df99afe31",
+         "standing": "active",
+         "pinned": true
+        },
+        "context": null,
+        "corroboration": null,
+        "pending_grounds": [],
+        "shared_origins": [
+         {
+          "origin": "35f0fda7d13f79fc44230679d67229ec",
+          "origin_url": "ed://work/2Cor",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "db5f336e689a1",
+           "dbbf799d53d5f",
+           "d78e4e60eea9b",
+           "d3209ca8a032a"
+          ]
+         },
+         {
+          "origin": "1b222d6bfe55f62597c9353988ca1aca",
+          "origin_url": "ed://work/Luke",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "def7e50e35ed2",
+           "d5ae7c55050d8"
+          ]
+         },
+         {
+          "origin": "0ba0b2c6452b07e17e24e5404ff4be40",
+          "origin_url": "ed://work/Rev",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d353df99afe31",
+           "dc99e0d2976e2",
+           "d07511040ad33",
+           "d434b1bb6d700",
+           "d8e8555bf3b38",
+           "dea1c1e409d89",
+           "d8f17481a5ba2"
+          ]
+         },
+         {
+          "origin": "08cabe0c8e6e1def0e9fd805354cc566",
+          "origin_url": "ed://work/1Kgs",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "dcde3aff4e4a1",
+           "d6b8d0a4973c3"
+          ]
+         },
+         {
+          "origin": "95093d8046bb0cc7179c03f8b92679f6",
+          "origin_url": "ed://work/Deut",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "dd2e05801e367",
+           "da7ebc5396709"
+          ]
+         },
+         {
+          "origin": "d078f2b96a72a6cfd3dbdc400ecce125",
+          "origin_url": "ed://work/Ps",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d75b05fcadeaa",
+           "df2258692a353",
+           "d7891b5f2b8f3"
+          ]
+         },
+         {
+          "origin": "bfcbafaa374901f329e69fcced6c5798",
+          "origin_url": "ed://work/Isa",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "df59c47a14560",
+           "d6c017cfaafdb"
+          ]
+         },
+         {
+          "origin": "1c6316c1e77ac1337c48771fdd485b5d",
+          "origin_url": "ed://work/Heb",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d235ce28fed20",
+           "d251084d962d1",
+           "d9ac70f909e0e",
+           "d6d2d1bdf5272"
+          ]
+         },
+         {
+          "origin": "b9ce10436031ff77217b4ed2d2050d70",
+          "origin_url": "ed://work/Gen",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "deade3fd01dc0",
+           "d4c3b17eac627"
+          ]
+         }
+        ],
+        "changed": {
+         "previous": null,
+         "because": "The verses report being caught up and hearing words. Dwelling, throne and temple language comes only from other texts, and none of those read here mentions a third heaven.",
+         "source_changed": [],
+         "interpretation_changed": []
+        },
+        "reopen": "A biblical text is found that names the third heaven, or the paradise of 2 Cor 12:4, as where God dwells, or evidence shows Paul's readers took it so.",
+        "unaffected": [
+         "c909dad5694",
+         "c382526a0ff",
+         "ce3807298dd",
+         "c770bb9a4e4",
+         "c7218b6057f"
+        ],
+        "uncertainty": "Whether Paul's readers would have taken the third heaven, or paradise, to be where God dwells. Passages were chosen, not exhaustively searched.",
+        "meaning": {
+         "label": "third heaven",
+         "reference": [
+          "entity",
+          "research-articulations__meaning-third-heaven-1",
+          1
+         ],
+         "status": "articulated"
+        }
+       },
+       "positions": 1,
+       "claims": [
+        {
+         "id": "c909dad5694",
+         "document": "db5f336e689a1",
+         "excerpt": "was caught up to the third heaven. Whether it was in the body or out of it I do not know, but God knows.",
+         "assertion": "Paul names a third heaven as where the man was taken. He does not say who dwells there.",
+         "role": "supports",
+         "uncertainty": "Silence does not show that Paul would have denied it is God's dwelling.",
+         "status": "active"
+        },
+        {
+         "id": "c382526a0ff",
+         "document": "db5f336e689a1",
+         "excerpt": "was caught up to Paradise. The things he heard were inexpressible, things that man is not permitted to tell.",
+         "assertion": "What is reported of paradise is unspeakable words heard. No throne, temple, dwelling or sight of God is mentioned.",
+         "role": "supports",
+         "uncertainty": "What was heard is withheld, so the account is deliberately incomplete. That paradise is the third heaven is likely from the parallel wording, not stated.",
+         "status": "active"
+        },
+        {
+         "id": "ce3807298dd",
+         "document": "d353df99afe31",
+         "excerpt": "I will grant the right to eat from the tree of life in the Paradise of God.",
+         "assertion": "Elsewhere paradise is called God's and holds the tree of life, which favours linking it with his presence.",
+         "role": "undermines",
+         "uncertainty": "'Of God' may mark ownership, not residence, and the verse does not mention the third heaven.",
+         "status": "active"
+        },
+        {
+         "id": "c770bb9a4e4",
+         "document": "dc99e0d2976e2",
+         "excerpt": "The throne of God and of the Lamb will be within the city, and His servants will worship Him.",
+         "assertion": "The tree of life and God's throne stand together in the final city, a bridge from paradise to God's dwelling.",
+         "role": "undermines",
+         "uncertainty": "This is the city that comes down out of heaven (Rev 21:2), so it does not directly locate the paradise Paul entered.",
+         "status": "active"
+        },
+        {
+         "id": "c7218b6057f",
+         "document": "dcde3aff4e4a1",
+         "excerpt": "May You hear from heaven, Your dwelling place.",
+         "assertion": "Scripture does call heaven God's dwelling place, close beside saying the highest heavens cannot contain him.",
+         "role": "context",
+         "uncertainty": "It does not number the heavens or say which one is meant.",
+         "status": "active"
+        }
+       ],
+       "documents": [
+        {
+         "document": "db5f336e689a1",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.12.1-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 0,
+           "digest": "8ac0c0cf64783562e18443a06d0f6dbc56dedd6df0ee82f59598e8f75dfe458b"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 1,
+           "digest": "879c0ec8719bb846b5d9e77ec758fe87be3d89862efb3081bc4e6e89fe0f1c40"
+          }
+         ]
+        },
+        {
+         "document": "def7e50e35ed2",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Luke.23.42-43"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 2,
+           "digest": "5ae6079427e8f7c29eb984188af6572129edafd267fc631c19659cb84874b3a5"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 3,
+           "digest": "567bfde5e4104aed471be55ec189ce1e5bee087503651e0ff7a379163296b3d5"
+          }
+         ]
+        },
+        {
+         "document": "d353df99afe31",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.2.7-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 4,
+           "digest": "9c93159887115e6fee08de7a7e16085798158d1a0b5237e32f966bec60a73c16"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 5,
+           "digest": "122d2e1e9f2b146c2a2d6bb4cc99c2cc4a9a15665f67c9817ebaec9a04c72d17"
+          }
+         ]
+        },
+        {
+         "document": "dc99e0d2976e2",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.22.1-4"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 6,
+           "digest": "46656e079b63b19f508faa439f331e8ffed9f4d62c83ff85b55af77e1ff7caf4"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 7,
+           "digest": "f89d9cd126af97b836f203eecdb59d588c87360b15a3f939dfbc3c9df606ccc4"
+          }
+         ]
+        },
+        {
+         "document": "d07511040ad33",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.21.1-3"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 8,
+           "digest": "863a16bd32c733220457c38bcce1574c5b607c317d5c5b21a79fe0f3cb319a75"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 9,
+           "digest": "d1d338bc76c4d3f7c258cad6d329fb8411473e848a1813a1797a2d4c0711f07a"
+          }
+         ]
+        },
+        {
+         "document": "dcde3aff4e4a1",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "1Kgs.8.27-30"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 10,
+           "digest": "352568995ebfb30075fb32aadd3d2dcf542381fad9a24e1c13009dcca6b0ffb7"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 11,
+           "digest": "e2d587103ddc77ddb45df32b8fbe5984a92fb5fc7fcf706ed7f1365f4ea9d5d2"
+          }
+         ]
+        },
+        {
+         "document": "dd2e05801e367",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Deut.10.14-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 12,
+           "digest": "e612e53458e254d836fbb40513b522561ae9f1f76695c0b2714eeb6804238c6e"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 13,
+           "digest": "642ef71f99758ea6f2e61104d66e8cd2f4315db8e700672da03de56913d2fed1"
+          }
+         ]
+        },
+        {
+         "document": "da7ebc5396709",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Deut.26.15-15"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 14,
+           "digest": "ed03129d8305f459a2caaff9b69b1a50897a0cf6d3f17646d74aaa99927cf568"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 15,
+           "digest": "729a09394814877a168ac4b299117b339aae3fb0fe7d38b2cd2ba65c8bd247ae"
+          }
+         ]
+        },
+        {
+         "document": "d75b05fcadeaa",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.11.4-4"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 16,
+           "digest": "858993c080b103c6eece52f452bf048b7e47aefcb3243a09df65de37d862f98f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 17,
+           "digest": "c6ae58d6ee516214b91e8ed8859028393fd653e46fbf8e334adb20582aa4ee4e"
+          }
+         ]
+        },
+        {
+         "document": "df2258692a353",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.115.16-16"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 18,
+           "digest": "ce21d5cd1ba5d7984ace571b1d4c5c2753ec3f6730e28c798153d468740242d8"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 19,
+           "digest": "69c115c5356a51867bbb361a57fc95fe21ff6ab31ff9cb46086d549c4394d02e"
+          }
+         ]
+        },
+        {
+         "document": "d7891b5f2b8f3",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.148.4-4"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 20,
+           "digest": "b9ff2b2e0db420320efd34353bb399cf1838feb6e6ae425c058ceef0b7bdcb62"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 21,
+           "digest": "05e89055232e8f77ec3989f03772237df2b40f1f7df66039f6616044a7ec863d"
+          }
+         ]
+        },
+        {
+         "document": "df59c47a14560",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.66.1-1"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 22,
+           "digest": "06af05a5b852761a637837493b1aa327be464b1dbe0e5486f2eb7263a3b2121a"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 23,
+           "digest": "64d4cfdf42608263f90baef1af2b6a999ff66fc08d5d6749644b6eec74c0dbab"
+          }
+         ]
+        },
+        {
+         "document": "dc2faddc07c6b",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Neh.9.6-6"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 24,
+           "digest": "dd27664b0d3e00d02ee87cd0d5fa278a4830d49caca9da6009206e7585ffb5ff"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 25,
+           "digest": "da8805aa97f07f327b6f6f2d40bc2d08f5ccf0db3176e701a4a3a6e16572817e"
+          }
+         ]
+        },
+        {
+         "document": "d235ce28fed20",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.4.14-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 26,
+           "digest": "89c490935e2a962ff7f102165ed930da886f127b48cc3d175703faca5304580e"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 27,
+           "digest": "166c3bec90987f84f0aa9c3e06f5de1c8fb0e7aa453e034520fcaa10a6c9833f"
+          }
+         ]
+        },
+        {
+         "document": "d251084d962d1",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.7.26-26"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 28,
+           "digest": "e0ee2215c16714c43c984adc0478e7be896246a8ba2cef1e20c07eab5739bfc7"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 29,
+           "digest": "4c1858b8f6f458fefd34fcd40ed81e72e91dc501a6d384daf0807809203d1e54"
+          }
+         ]
+        },
+        {
+         "document": "d9ac70f909e0e",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.8.1-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 30,
+           "digest": "623770557bdb037f1c978311b50bfe073eda5a6dfaec2e5ab8dee3a13a872837"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 31,
+           "digest": "031838d60edc8acae788edd29330bb67e01ec79119cfa0f2ed9428f2dff13dc3"
+          }
+         ]
+        },
+        {
+         "document": "d6d2d1bdf5272",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Heb.9.24-24"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 32,
+           "digest": "8164c9a2711067c2694adeb454692685e468325ec0d036aa79f469b6c0ece0d1"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 33,
+           "digest": "f113d3e14b36b8ad180047e6a45e6c8aa4825910f077f8e4cc0608eca466839d"
+          }
+         ]
+        },
+        {
+         "document": "d606c38337b2e",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Eph.4.10-10"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 34,
+           "digest": "55bff44bd11115c7f263248e8e838373be02b7c9f45e6a8edc5d7f1d674e985a"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 35,
+           "digest": "3c62abc265778627abcf4c1ac2926c3f7ad394af24cca97a4a28553193438766"
+          }
+         ]
+        },
+        {
+         "document": "d434b1bb6d700",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.4.1-2"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 36,
+           "digest": "e4cb6b55b6fdd762393213604016edb1691346dc4ab1481728903adbef9ad56b"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 37,
+           "digest": "fcf3e7bbf50450d3c72a0489ae5ca89f3f01a018e38d80c96585a57add2582c9"
+          }
+         ]
+        },
+        {
+         "document": "d8e8555bf3b38",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.11.19-19"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 38,
+           "digest": "5de2955ac036b4c6b278256587494c28c797064d27412379dd2d8159dd7e04ae"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 39,
+           "digest": "56246210d88199f5b18c2985b290b65b61af0ce0051333f1aae97a48be61eed9"
+          }
+         ]
+        },
+        {
+         "document": "dbbf799d53d5f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Cor.5.1-8"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 40,
+           "digest": "6d810d3c06824c621e69ea55d4602f66f850ed63d752ec80006e84a503d4e665"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 41,
+           "digest": "2327a2008f930b830754849173fc40df166eb00c4f1e5719a1ed67847da21fbf"
+          }
+         ]
+        },
+        {
+         "document": "d78e4e60eea9b",
+         "basis": "stated",
+         "asked": {
+          "references": [
+           "2Cor.12.1",
+           "2Cor.12.2",
+           "2Cor.12.3",
+           "2Cor.12.4"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 42,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 43,
+           "digest": "588c7eb563ebdc53c7dd264a55a799ff31e200bd45ca7c5423cded3438e00744"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 44,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 45,
+           "digest": "588c7eb563ebdc53c7dd264a55a799ff31e200bd45ca7c5423cded3438e00744"
+          }
+         ]
+        },
+        {
+         "document": "d3209ca8a032a",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "2Cor.12.4"
+          ],
+          "word": "παραδεισον"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 47,
+           "digest": "71a0a166f68c207100d88ad3fe612c73ec4b230d9105f102d963c1bbae146308"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 48,
+           "digest": "dee322d2d74fb5c489cd7abb90959d9a02448bf73b6627554f52d10625744f6a"
+          }
+         ]
+        },
+        {
+         "document": "deade3fd01dc0",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Gen.2.8-9"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 49,
+           "digest": "02e7d712be3c28308a46df0628c74048a16cb2c527879b1cd5d28a62bbd42c95"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 50,
+           "digest": "38e7588dcbf0600e8ced9e98dac46739cfb43860487a4e9ac23c8b1f077cc0b0"
+          }
+         ]
+        },
+        {
+         "document": "d4c3b17eac627",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Gen.3.8-8",
+           "Gen.3.22-24"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 51,
+           "digest": "4d48e934383a827428da509049e06fbb14704e116adee0b93cc76f351178d46d"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 52,
+           "digest": "edc012b733348ea1bbdd684fb7f078fd81fd4903bea8cda3e2a5e4b16f2f8aab"
+          }
+         ]
+        },
+        {
+         "document": "d0d3d97e4d3a3",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ezek.28.13-14"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 53,
+           "digest": "5ea68120ee35ac6394b7d16177ad3212432db358e6e14cc8faa913e0bd88f28e"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 54,
+           "digest": "7ca8be3943557046c9eab8247320216b38abb439d0c2a7f5c74fdaa5b1229a24"
+          }
+         ]
+        },
+        {
+         "document": "d6c017cfaafdb",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.57.15-15"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 55,
+           "digest": "ee38ccf5322e6da419cfe759862342d627cb349c8bdcef2b3791443376acbb11"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 56,
+           "digest": "6a4c50521281e24a07045f0b03bd6f6a356f93bb4a2ebdfd89d29bac4d6e5214"
+          }
+         ]
+        },
+        {
+         "document": "d1d57083b4c87",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "2Chr.6.18-21"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 57,
+           "digest": "ff4d6c2d91069306a67a73b84b25a56cb53422a9e122412ac51a1e2854b7e044"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 58,
+           "digest": "405b1b64eb21da1971a29b9f82b7c7d671dbae1df48670ffed3aea248ba1724b"
+          }
+         ]
+        },
+        {
+         "document": "dea1c1e409d89",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rev.21.10-10",
+           "Rev.21.22-22"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 59,
+           "digest": "863a16bd32c733220457c38bcce1574c5b607c317d5c5b21a79fe0f3cb319a75"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 60,
+           "digest": "f23cf860b8d25ca589d91bdd7c912fd44e4861ef107a720781a2ee5fd0bcb835"
+          }
+         ]
+        },
+        {
+         "document": "d8f17481a5ba2",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "Rev.2.7",
+           "Rev.22.1",
+           "Rev.22.2",
+           "Rev.22.3"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 61,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 62,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 63,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 64,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          }
+         ]
+        },
+        {
+         "document": "d6b8d0a4973c3",
+         "basis": "stated",
+         "asked": {
+          "references": [
+           "1Kgs.8.27",
+           "1Kgs.8.28",
+           "1Kgs.8.29",
+           "1Kgs.8.30"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 65,
+           "digest": "60cb8dc57577e35c39de2751653fa8099b94dfcae97391ae42e492f0693f2a88"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 66,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 67,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          },
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 68,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          }
+         ]
+        },
+        {
+         "document": "d5ae7c55050d8",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "Luke.23.43"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:ee1a349f4fbf60267c2d",
+           "number": 69,
+           "digest": "c43c1908cafbefde4b6d289d16d7709c03bf3e6c1d65ee6c1923885b83d5a45f"
+          }
+         ]
+        }
+       ],
+       "ed": {
+        "sessions": [
+         {
+          "closed": true,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:ee1a349f4fbf60267c2d",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         }
+        ]
+       },
+       "agenda": "agenda:rs-model:proposition-rs-third-heaven-dwelling"
+      }
+     ],
+     "agenda": {
+      "agenda:cbo-concepts:creation-real": {
+       "depends_on": [],
+       "digest": "3160ec5f2536e74f",
+       "reasons": {
+        "consequentiality": "37 records are listed as resting on it, the most of any creation item seen, and the three-acts reading takes Genesis 1:1 as its first act.",
+        "discrimination": "Asking whether the source needs one reading can be useful even if the grammar does not decide between them: it separates what survives either reading from what does not.",
+        "dissonance": "The source holds it as settled, while the agenda reports two standing readings of Genesis 1:1.",
+        "substantiation": "The wording and grammar of Genesis 1:1-5 can be consulted, though they may not settle the reading."
+       },
+       "reopen_when": null,
+       "state": "taken up"
+      },
+      "agenda:rs-model:proposition-cbo-e-095": {
+       "depends_on": [],
+       "digest": "5ce6d14f6891aea4",
+       "reasons": {
+        "consequentiality": "No records are listed as resting on it, so its claim is weaker here than Genesis 1:1; it is chosen for testability, not reach.",
+        "discrimination": "It divides into checkable parts: who subjected creation, to what, and whether any verse says its first conditions were changed. The premise could fail on the last while the first two stand.",
+        "dissonance": "An adopted premise says creation's first conditions were realigned; the agenda notes that this goes further than Romans 8:20 says on its face.",
+        "substantiation": "The item lists no scripture for the premise, so checking Romans 8 and the Genesis 3 curse would fill a real gap."
+       },
+       "reopen_when": null,
+       "state": "taken up"
+      },
+      "agenda:cbo-concepts:bara-acts": {
+       "depends_on": [
+        "agenda:cbo-concepts:creation-real"
+       ],
+       "digest": "8ed95825766ec26b",
+       "reasons": {
+        "consequentiality": "25 records are listed as resting on it, so it is put off for order, not for lack of importance.",
+        "discrimination": "Its first act is Genesis 1:1. If 1:1 is not a distinct act, the count and the first domain need restating, so examining it now could mean doing it twice.",
+        "substantiation": "Its source already grants that the reading is consistent with the Hebrew and not entailed by it, so a study of bara alone is unlikely to settle it."
+       },
+       "reopen_when": "The Genesis 1:1 enquiry has concluded, whether with a position or by stopping, so that it is clear whether 1:1 can be counted as a distinct first creative act.",
+       "state": "deferred"
+      },
+      "agenda:rs-model:proposition-rs-creation-light-heart": {
+       "depends_on": [],
+       "digest": "3c77fc51afdf3e6e",
+       "enquiries": [
+        {
+         "enquiry": "rq4eee242b476855c7df329bde",
+         "outcome": "2 Cor 4:6 carries across the God who spoke and the likeness of his act: light where there was darkness, by his initiative. It does not say the first light was made to represent the light of Christ. Limit: It concerns what this verse states. It does not show that no designed relation exists, or that other texts do not state one."
+        }
+       ],
+       "reopen_when": "A text states a purpose or pattern relation between the first light and the light of Christ, or Isaiah 9:2 is shown to be Paul's main source.",
+       "state": "investigated"
+      },
+      "agenda:rs-model:proposition-rs-third-heaven-dwelling": {
+       "depends_on": [],
+       "digest": "a8c34d01f6b35411",
+       "enquiries": [
+        {
+         "enquiry": "rqd78ada5f9337dfbb759ff17c",
+         "outcome": "2 Corinthians 12:2-4 does not say that the third heaven is God's dwelling. The identification is a reasonable inference that joins this passage to others. Limit: It concerns what is stated. It does not show that the identification is false, or settle whether the third heaven is the highest."
+        }
+       ],
+       "reopen_when": "A biblical text is found that names the third heaven, or the paradise of 2 Cor 12:4, as where God dwells, or evidence shows Paul's readers took it so.",
+       "state": "investigated"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

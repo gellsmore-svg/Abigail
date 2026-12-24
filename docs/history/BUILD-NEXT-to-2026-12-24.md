@@ -1,3 +1,6 @@
+> History. This is the text of `BUILD-NEXT.md` up to 24 December 2026, kept for its record of decisions and exact
+> revisions. It gives no current instructions. Relative links are as they were. See [`BUILD-NEXT.md`](../../BUILD-NEXT.md).
+
 # Standing installation and exploratory modelling direction — 11 December 2026
 
 Maintain [INSTALL.md](https://github.com/gellsmore-svg/Abigail/blob/main/INSTALL.md) and the quickstart whenever the installed runtime, supplier pins, CLI or native harness adapter changes. Kiro is requested as an installation agent and possible native harness; do not assume Codex/Claude hooks are interchangeable. Verify actual Kiro MCP/turn lifecycle and report supported vs unverified capabilities; use existing authorised frontier account, no forced provider or global changes. See [relational consonance](https://github.com/gellsmore-svg/Abigail/blob/main/design-work/initial-product-iomr/RELATIONAL-CONSONANCE-20261211.md) for the owner's exploratory suggestion of optional positive/zero/negative assessments on relationships between cognitive entities. Preserve as an open modelling question; do not mandate a score or equate unknown, neutral and mixed evidence. Consider via actual SCL service when relevant; no universal scoring or canonical approval. The current development tranche remains below.

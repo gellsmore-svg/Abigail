@@ -211,7 +211,7 @@ def tools(capability, mind) -> tuple[list, dict]:
                 [], about={"type": "string", "description": "Words for what it should bear on"}, nature_is=kinds,
                 state={"type": "string", "enum": ["waiting", *STATE.values(), "investigated"]}, item=text, limit={"type": "integer"})),
         capability("agenda_decide", "Decide about one waiting question and keep the reasons. defer needs reopen_when. "
-                   "depends_on names items that have to come first. Correct nature_is if the first reading was wrong. "
+                   "When it waits for another item, name that item in depends_on as well as in the reasons. Correct nature_is if the first reading was wrong. "
                    "This starts nothing. Pass the item to enquiry_open to investigate it.", input_schema=schema(
                        ["item", "decision", "reasons", "turn"], item=text, decision={"type": "string", "enum": list(DECISIONS)},
                        reasons={"type": "object", "properties": {name: text for name in retention.DIMENSIONS},

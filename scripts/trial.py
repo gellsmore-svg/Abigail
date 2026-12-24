@@ -102,6 +102,7 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=Non
         if waiting:
             agenda.Agenda.receive(mind, waiting)
     records = []
+    project = home
     for step in case["steps"]:
         project = project if step.get("same_session") else home / step["id"]
         project.mkdir(exist_ok=True)
