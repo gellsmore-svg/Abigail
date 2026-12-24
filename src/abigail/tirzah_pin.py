@@ -6,7 +6,7 @@ commit and refuses any other revision or API version, so a contract change
 is noticed rather than silently absorbed.
 
 Locate the checkout with ``ABIGAIL_TIRZAH_ROOT`` or, by default,
-``<repo>/.deps/tirzah`` (populate it with ``scripts/fetch-tirzah-pin.sh``).
+``<repo>/.deps/tirzah`` (populate it with ``scripts/bootstrap.py .deps``).
 """
 
 from __future__ import annotations
@@ -18,7 +18,9 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
-TIRZAH_PIN = "7c1a82c5535f7c15f08f74fa9bdca7e24492a74e"
+from . import suppliers
+
+TIRZAH_PIN = suppliers.revision("tirzah")
 TIRZAH_API_VERSION = 1
 TIRZAH_CONTRACT = "design-work/semantic-engine-iomr/CONSUMER-CONTRACT.md"
 

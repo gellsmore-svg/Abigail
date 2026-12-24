@@ -268,7 +268,7 @@ def _read_bounded(stream, limit):
     while total <= limit:
         try:
             block = stream.recv(8192)
-        except socket.timeout as error:
+        except TimeoutError as error:
             raise TimeoutError("Fetch timed out.") from error
         if not block:
             break

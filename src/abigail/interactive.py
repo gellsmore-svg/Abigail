@@ -17,10 +17,11 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
+from . import suppliers
 from .tirzah_pin import TIRZAH_PIN as TIRZAH
 from .tirzah_pin import load_consumer
 
-KETURAH = "5ccecc39c7fe5d367a8d7372d4c6603f321abe13"
+KETURAH = suppliers.revision("keturah")
 ADMIN = "host"
 READER = "interactive"
 MEMORY = "memory"

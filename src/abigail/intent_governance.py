@@ -6,12 +6,13 @@ import os
 import sys
 from pathlib import Path
 
+from . import suppliers
 from .boundary import require
 from .intent_store import AUTHORITY, INDEX, SCOPE, TOKEN, prepare, proposed_roles, publish
 from .interactive import supplier
 from .relations import digest
 
-SCL = "fa63acd021f1f3aba673775b726a42e20078c318"
+SCL = suppliers.revision("scl")
 
 
 def service(project):

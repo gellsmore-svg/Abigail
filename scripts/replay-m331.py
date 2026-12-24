@@ -11,11 +11,9 @@ import runpy
 import tempfile
 from pathlib import Path
 
-from abigail import intent_governance as governance
 from abigail import intent_store as ci
-from abigail import intent_surface
+from abigail import intent_surface, retention
 from abigail import intent_work as rem
-from abigail import retention
 from abigail.boundary import Unavailable
 from abigail.interactive import LocalMind
 

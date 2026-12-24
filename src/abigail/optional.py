@@ -6,10 +6,13 @@ from dataclasses import asdict
 from importlib import import_module
 from pathlib import Path
 
+from . import suppliers
 from .interactive import ADMIN, MEMORY, READER, LocalMind, supplier
 
-MAHALATH = "4b0a02c586c0512e3057bc537991e5de4e262a10"
-MILCAH = "a53992c33d3cabb5c374d509ac0dded362978833"
+MAHALATH = suppliers.revision("mahalath")
+MILCAH = suppliers.revision("milcah")
+DEBORAH = suppliers.revision("deborah")
+REFLECTIONS = "reflections"
 MEANINGS = "meanings"
 
 
@@ -69,10 +72,6 @@ def consult(mind: LocalMind, root: Path, request: dict, spans: dict, transition_
     ]
     return {"supplier": MILCAH, "evidence": evidence, "consultation": result, "scrutiny": view}
 
-
-
-DEBORAH = "6a97049cdd7918a64d185d0aa1bd0d2a977366d2"
-REFLECTIONS = "reflections"
 
 
 def _disclosed_sources(engine, grounds):

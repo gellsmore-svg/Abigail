@@ -10,8 +10,8 @@ from .boundary import Unavailable, require
 from .discovery import _check
 from .intent_store import module
 from .interactive import ADMIN
-from .relations import digest
 from .quiet_worker import RateLimited, _check_limit, invoke
+from .relations import digest
 from .research_boundary import (
     CONTENT_TYPES,
     HARD_LIMITS,

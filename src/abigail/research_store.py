@@ -188,9 +188,6 @@ class Notebook:
     def _position_key(self, job):
         return job + "-position"
 
-    def _assessment_key(self, document, dimension):
-        return document + "-" + dimension[:24]
-
     def lexicon(self):
         loaded = optional._load(
             "mahalath.tirzah_intake",
@@ -455,7 +452,6 @@ class Notebook:
     def revise_assessment(self, job, document, assessment, assessor):
         checked = validate_assessment(assessment)
         require(assessor in ("model", "operator", "fixture") and document in self.job(job)["documents"])
-        key = self._assessment_key(document, checked["dimension"])
         with self.lock():
             doc = self.document(document)
             prior = next(row for row in doc["assessments"] if row["dimension"] == checked["dimension"])

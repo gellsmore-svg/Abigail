@@ -1,44 +1,35 @@
-"""Fetch exact reviewed suppliers into an explicit isolated directory."""
+"""Fetch the exact reviewed suppliers into an explicit directory, for development and CI.
+
+    python scripts/bootstrap-m2.py DIRECTORY [--tools] [--env]
+
+``--env`` prints the ABIGAIL_M2_*_ROOT assignments the tests read. An ordinary
+installation uses ``abigail setup`` instead.
+"""
 
 import argparse
-import json
-import subprocess
-import tempfile
+import sys
 from pathlib import Path
 
-MANIFEST = Path(__file__).resolve().parents[1] / "design-work" / "initial-product-iomr" / "m2-supplier-pins.json"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-
-def git(*arguments):
-    return subprocess.check_output(["git", *arguments], text=True, timeout=120).strip()
+from abigail import installer, suppliers  # noqa: E402
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--tools", action="store_true", help="also fetch SCL, used only by modelling checks")
+    parser.add_argument("--env", action="store_true")
     args = parser.parse_args()
     destination = args.destination.resolve()
-    destination.mkdir(parents=True, exist_ok=True)
-    for name, pin in json.loads(MANIFEST.read_text()).items():
-        checkout = destination / name
-        revision = pin["revision"]
-        if checkout.exists() or checkout.is_symlink():
-            if checkout.is_symlink() or git("-C", checkout, "rev-parse", "HEAD") != revision:
-                raise ValueError(f"Use a new destination for {name} at {revision}.")
-            if git("-C", checkout, "status", "--porcelain", "--", "src"):
-                raise ValueError(f"Use a clean destination for {name}.")
+    names = suppliers.MANIFEST if args.tools else suppliers.RUNTIME
+    for name, checkout in installer.fetch_all(names, lambda name: destination / name).items():
+        if args.env:
+            print(f"ABIGAIL_M2_{name.upper()}_ROOT={checkout}")
+            if name == "tirzah":
+                print(f"ABIGAIL_TIRZAH_ROOT={checkout}")
         else:
-            with tempfile.TemporaryDirectory(prefix=f".{name}-", dir=destination) as temporary:
-                staged = Path(temporary) / "checkout"
-                staged.mkdir()
-                git("-C", staged, "init", "--quiet")
-                url = f"https://github.com/{pin['repository']}.git"
-                git("-C", staged, "fetch", "--depth=1", url, revision)
-                git("-C", staged, "checkout", "--quiet", "--detach", "FETCH_HEAD")
-                if git("-C", staged, "rev-parse", "HEAD") != revision:
-                    raise ValueError(f"Fetched revision differs for {name}.")
-                staged.rename(checkout)
-        print(f"{name} {revision} {checkout}")
+            print(f"{name} {suppliers.revision(name)} {checkout}")
 
 
 if __name__ == "__main__":

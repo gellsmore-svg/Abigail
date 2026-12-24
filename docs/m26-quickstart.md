@@ -23,7 +23,7 @@ python -m pytest -q tests/test_intent.py
 
 Replay uses only synthetic reports and captured decisions. For read-only canonical
 correspondence and its regression test, additionally export `ABIGAIL_M2_SCL_ROOT` pointing
-at the reviewed SCL checkout `fa63acd021f1f3aba673775b726a42e20078c318`.
+at the SCL checkout that `scripts/bootstrap-m2.py --tools` fetches.
 
 Review the retained statements, attributions, keys and exact revisions using
 `abigail --mind "$mind" retained`. Set the shell variables below from this review.
