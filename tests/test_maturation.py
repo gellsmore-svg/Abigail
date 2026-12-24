@@ -6,6 +6,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -310,9 +311,11 @@ def test_watch_waits_for_quiet_and_respects_stop(mind, monkeypatch):
         assert not runner.seen
         retention.observe(mind, {**event, "hook_event_name": "Stop"})
 
-    monkeypatch.setattr(maturation.time, "sleep", finish_turn)
+    # Replace the module's own clock, and not time.sleep itself, which libraries call while a step runs.
+    clock = SimpleNamespace(monotonic=time.monotonic, time=time.time, sleep=finish_turn)
+    monkeypatch.setattr(maturation, "time", clock)
     assert maturation.run(mind, runner, watch=True, idle=0, seconds=5)[0]["status"] == "done"
-    monkeypatch.setattr(maturation.time, "sleep", lambda delay: cli(mind, "quiet-stop"))
+    clock.sleep = lambda delay: cli(mind, "quiet-stop")
     assert maturation.run(mind, runner, watch=True, idle=0, seconds=5)[0]["status"] == "deferred"
     assert len(runner.seen) == 1
 
