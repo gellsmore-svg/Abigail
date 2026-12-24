@@ -174,7 +174,7 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=Non
             row["retained"] = [
                 {name: item[name] for name in ("key", "revision", "statement", "kind", "attribution", "context",
                                                "concept", "relates", "corrects")}
-                for item in retention.retained(mind, 40)]
+                for item in retention.retained(mind, 400)]
             if ed:
                 desk = enquiry.Enquiry(mind, enquiry.Ed(**enquiry.configured(mind)))
                 row["enquiries"] = [desk.read(item["enquiry"]) for item in desk.listing()]

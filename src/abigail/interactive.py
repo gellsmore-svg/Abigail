@@ -309,17 +309,42 @@ class LocalMind:
                     semantic = visible_meanings(self, Path(root), event["prompt"], turn)
                     if semantic:
                         context += "\n" + semantic
-        tz, engine = self.open()
-        data = {"event": name, "session": session, "turn": turn if name != "SessionStart" else None}
-        identity = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
-        for attempt in range(3):
-            try:
-                with engine.edit(ADMIN, engine.revision(ADMIN, EVENTS)) as change:
-                    change.work("event-" + identity, EVENTS, data)
-                return context
-            except tz.Conflict:
-                if attempt == 2:
-                    raise
+        self.note({"event": name, "session": session, "turn": turn if name != "SessionStart" else None})
+        return context
+
+    def note(self, event: dict) -> None:
+        """Log a lifecycle event once, beside the mind and not in it. It records operation, not understanding."""
+        path = self.home / "events.jsonl"
+        if event not in self.events(64):
+            with path.open("a", encoding="utf-8") as log:
+                log.write(json.dumps({**event, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
+
+    def events(self, limit: int = 16) -> list[dict]:
+        """The latest lifecycle events, oldest first."""
+        path = self.home / "events.jsonl"
+        if not path.exists():
+            return []
+        with path.open("rb") as log:
+            log.seek(max(0, path.stat().st_size - 400 * limit))
+            lines = log.read().decode(errors="ignore").splitlines()[-limit:]
+        kept = [json.loads(line) for line in lines if line.startswith("{") and line.endswith("}")]
+        return [{name: row[name] for name in ("event", "session", "turn")} for row in kept]
+
+    def capacity(self) -> dict:
+        """How much of the store's present limit is used. Tirzah sets the limit, and a later version may lift it."""
+        self.open()
+        store = sys.modules.get("tirzah.experimental.semantic_store")
+        limit = getattr(store, "MAX_STORE_BYTES", None) or getattr(store, "MAX_STATE_BYTES", None)
+        used = (self.home / "mind.json").stat().st_size if (self.home / "mind.json").exists() else 0
+        return {"used": used, "limit": limit, "full": round(used / limit, 3) if limit else 0.0}
+
+    def nearly_full(self) -> str:
+        """What a session has to know when little room is left. Empty until then."""
+        full = self.capacity()["full"]
+        if full < 0.8:
+            return ""
+        return (f" This mind's store is {full:.0%} full. At 100% it can recall but keep nothing new. "
+                "Tell the person so once in this session, briefly, and say that `abigail doctor` explains it.")
 
     def claude_config(self, *, cognition=False, mahalath=None, milcah=None, deborah=None) -> dict:
         command = self.command("mcp")
@@ -511,6 +536,8 @@ class LocalMind:
                         "quote": text,
                         "reported_source": text,
                         "context": {"type": "string", "description": "A material scope or applicability qualification"},
+                        "useful_when": {"type": "string", "description": "A later situation that would call for this, "
+                                        "in the words someone might use then"},
                         "concept": {"type": "string", "pattern": "^" + retention.CONCEPT.pattern + "$",
                                     "description": "A stable key for a reusable grounded concept"},
                         "turn": {"type": "string", "description": "The current turn reference supplied by the prompt hook"},
@@ -532,6 +559,21 @@ class LocalMind:
                     return {"status": "refused", "reason": str(error)}
 
             handlers["abigail.retain"] = retain
+            tools.append(capability(
+                "withdraw", "Stop using a memory when the person who said it, or whom your own conclusion concerns, asks "
+                "you to forget it. To put something right, use retain with supersedes instead.",
+                input_schema={"type": "object", "properties": {"key": text, "turn": text}, "required": ["key", "turn"],
+                              "additionalProperties": False}))
+
+            def withdraw(**arguments):
+                from . import controls
+
+                try:
+                    return controls.withdraw_said(self, **arguments)
+                except ValueError as error:
+                    return {"status": "refused", "reason": str(error)}
+
+            handlers["abigail.withdraw"] = withdraw
             if mahalath is not None:
                 from .native_cognition import define
 
@@ -806,10 +848,14 @@ def main(argv=None):
             data = sys.stdin.buffer.read(MAX_HOOK_BYTES + 1)
             if len(data) > MAX_HOOK_BYTES:
                 raise ValueError("Lifecycle event exceeds its size limit.")
-            context = mind.event(json.loads(data))
-        except Exception:
+            event = json.loads(data)
+            context = mind.event(event)
+        except Exception as error:
             context = None
             print("Abigail did not record this lifecycle event.", file=sys.stderr)
+            if isinstance(locals().get("event"), dict) and event.get("hook_event_name") == "UserPromptSubmit":
+                context = (f"Abigail's memory could not be read for this message ({type(error).__name__}). Tell the person so, "
+                           "briefly, and answer without it. 'abigail doctor' may show why.")
         if context:
             print(json.dumps({"continue": True, "hookSpecificOutput": {
                 "hookEventName": "UserPromptSubmit", "additionalContext": context}}))
@@ -897,10 +943,10 @@ def main(argv=None):
                 "paused": mind.paused.exists(),
                 "tirzah": TIRZAH,
                 "keturah": KETURAH,
-                "events": [
-                    engine.read(ADMIN, r)["payload"]
-                    for r in engine.list_latest(ADMIN, EVENTS, "work", limit=16)
-                ],
+                "retention": retention.settings(mind),
+                "store": {**mind.capacity(), "note": "A supplier limit. When it is full, recall still works and nothing "
+                          "new is kept. Back up the mind, and start another for a new subject."},
+                "events": mind.events(),
             }
             if action == "doctor":
                 supplier(json.loads(mind.profile.read_text())["keturah"], KETURAH)

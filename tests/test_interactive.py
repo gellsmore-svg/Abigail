@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from abigail.interactive import ADMIN, EVENTS, MEMORY, READER, LocalMind
+from abigail.interactive import ADMIN, MEMORY, READER, LocalMind
 
 
 def test_install_is_repeatable_and_removes_only_its_entries(tmp_path):
@@ -59,13 +59,7 @@ def test_scoped_continuity_and_lifecycle(tmp_path):
     event = dict(hook_event_name="UserPromptSubmit", session_id="one", turn_id="two", prompt="not retained")
     mind.event(event)
     fresh.event(event)
-    _, engine = fresh.open()
-    (ref,) = engine.list_latest(ADMIN, EVENTS, "work")
-    assert engine.read(ADMIN, ref)["payload"] == {
-        "event": "UserPromptSubmit",
-        "session": "one",
-        "turn": "two",
-    }
+    assert fresh.events() == [{"event": "UserPromptSubmit", "session": "one", "turn": "two"}]
     with pytest.raises(ValueError):
         fresh.event({"hook_event_name": "Stop", "session_id": "one"})
     fresh.paused.touch()

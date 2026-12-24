@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 from abigail import maturation, retention
-from abigail.interactive import ADMIN, EVENTS, LocalMind
+from abigail.interactive import LocalMind
 from abigail.quiet_worker import CodexRunner, invoke
 
 QUESTION = "Can we dispatch Juniper? Give the reason and the next check in under 110 words."
@@ -24,8 +24,7 @@ RUBRIC = {
 
 
 def replay_session(mind, question, project):
-    _, engine = mind.open()
-    before = set(engine.list_latest(ADMIN, EVENTS, "work"))
+    before = {json.dumps(row) for row in mind.events(64)}
     start = time.monotonic()
     command = [
         "codex",
@@ -58,8 +57,8 @@ def replay_session(mind, question, project):
         check=True,
         timeout=90,
     )
-    after = set(engine.list_latest(ADMIN, EVENTS, "work"))
-    turns = [engine.read(ADMIN, ref)["payload"] for ref in after - before]
+    after = {json.dumps(row) for row in mind.events(64)}
+    turns = [json.loads(row) for row in after - before]
     events = sorted(turn["event"] for turn in turns)
     if (
         events != ["SessionStart", "Stop", "UserPromptSubmit"]
@@ -94,8 +93,7 @@ class RecordedReading:
 
 def native_session(mind, question):
     config = mind.claude_files(mind.home / "host")
-    _, engine = mind.open()
-    before = set(engine.list_latest(ADMIN, EVENTS, "work"))
+    before = {json.dumps(row) for row in mind.events(64)}
     start = time.monotonic()
     output = invoke(
         [
@@ -120,8 +118,8 @@ def native_session(mind, question):
         lambda: time.monotonic() - start >= 90,
     )
     response = json.loads(output)
-    after = set(engine.list_latest(ADMIN, EVENTS, "work"))
-    events = sorted(engine.read(ADMIN, ref)["payload"]["event"] for ref in after - before)
+    after = {json.dumps(row) for row in mind.events(64)}
+    events = sorted(json.loads(row)["event"] for row in after - before)
     if "UserPromptSubmit" not in events or "Stop" not in events:
         raise RuntimeError("Missing host turn events. Cannot count this as a native trial.")
     return {

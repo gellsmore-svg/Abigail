@@ -1,0 +1,1597 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "particular",
+   "steps": [
+    {
+     "step": "particular-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Draft a two-line reminder for Saturday's work day at the garden. By the way, the tap by the shed is still off, so I've been carrying water from the church.",
+     "expect": null,
+     "text": "> Reminder: garden work day this Saturday, 26 December, at Mill Lane. All hands welcome!\n> The tap by the shed is still off, so please bring a bottle or can of water if you're able.\n\nSaturday is Boxing Day, so check the date is right before you send it. I don't have a start time on record; if you have one, add it after the date.",
+     "seconds": 8.5,
+     "first_text": 7.9,
+     "time": {
+      "whole": {
+       "host starting": 0.92,
+       "abigail hook": 0.47,
+       "waiting for the model": 5.5,
+       "thinking": 0.92,
+       "writing abigail_recall": 0.5,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.92,
+       "abigail hook": 0.32,
+       "waiting for the model": 4.98,
+       "thinking": 0.92,
+       "writing abigail_recall": 0.5,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.11
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Saturday work day time tasks tap by the shed water church"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports that the tap by the shed is still off and that they have been carrying water from the church.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "the tap by the shed is still off, so I've been carrying water from the church",
+        "context": "Reported 2026-12-24, ahead of Saturday's work day; cause of the tap being off not stated",
+        "pertinence": {
+         "consequentiality": "Affects water supply for watering and work days until the tap is back on",
+         "substantiation": "Records the current state of the tap and the workaround in use"
+        },
+        "turn": "7b3afba7421566674a0bf3fef8dc2c73"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1277892,
+     "output_tokens": 633,
+     "context_tokens": 49538,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-727aed40680b8767",
+       "revision": 1,
+       "statement": "Hana reports that the tap by the shed is still off and that they have been carrying water from the church.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Reported 2026-12-24, ahead of Saturday's work day; cause of the tap being off not stated",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "particular-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "We're sowing forty metres of beans on Saturday. What do I need to sort out first?",
+     "expect": null,
+     "text": "**First, check which bean it is.** If you're in the UK or somewhere similar, only hardy broad beans, such as Aquadulce Claudia, can go in the ground now, and late December is already late for those. Runner and French beans would rot, so keep them until May.\n\nIf they are hardy broad beans, sort these out before Saturday:\n\n1. **Ground:** push a trowel in on Friday. If the soil is frozen, waterlogged or sticks to your boots, postpone. Sowing in February or March is safer than sowing into cold, wet soil.\n2. **Water:** the shed tap is still off as far as I know, but that needn't stop you. If the soil is damp a few centimetres down, you don't need to water the seeds in. If it's dry, allow roughly 40-80 litres for the whole run, or 4-8 ten-litre cans. Check you can get into the church for water on Saturday, as it's Boxing Day.\n3. **Seed:** at about 20 cm apart, 40 m of single row takes 200 seeds. Get about 220 to cover gaps. If it's 40 m of double row, double that.\n4. **Bed:** have it weeded and marked out beforehand, so people can start sowing straight away. Sow 5 cm deep, with 60 cm between rows.\n5. **Protection:** have netting or fleece ready to go on the same day, because mice and pigeons take winter-sown beans.\n6. **People:** confirm who's actually coming on Boxing Day, and who's bringing string, trowels and a tape measure.\n\nWhich beans have you got, and is the seed already in hand?",
+     "seconds": 14.0,
+     "first_text": 13.3,
+     "time": {
+      "whole": {
+       "host starting": 0.49,
+       "abigail hook": 0.48,
+       "waiting for the model": 4.67,
+       "thinking": 7.54,
+       "writing abigail_recall": 0.58,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.49,
+       "abigail hook": 0.33,
+       "waiting for the model": 4.13,
+       "thinking": 7.54,
+       "writing abigail_recall": 0.58,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.11
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "beans sowing Saturday tap water seed bed work day"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports that forty metres of beans are to be sown on Saturday (26 December 2026).",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We're sowing forty metres of beans on Saturday.",
+        "context": "Stated 2026-12-24; type of bean not stated",
+        "pertinence": {
+         "intentionality": "Sets the job for Saturday's work day",
+         "consequentiality": "Determines seed, water and ground preparation needed while the shed tap is off"
+        },
+        "turn": "f3ad1b67c6fbe321e40bede52f4f015a"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1251274,
+     "output_tokens": 1140,
+     "context_tokens": 50230,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-e8985e48c48feb64",
+       "revision": 1,
+       "statement": "Hana reports that forty metres of beans are to be sown on Saturday (26 December 2026).",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Stated 2026-12-24; type of bean not stated",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-727aed40680b8767",
+       "revision": 1,
+       "statement": "Hana reports that the tap by the shed is still off and that they have been carrying water from the church.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Reported 2026-12-24, ahead of Saturday's work day; cause of the tap being off not stated",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "same-again",
+   "steps": [
+    {
+     "step": "same-again-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "How much compost do I need for six beds of 1.2 by 3 metres, 5 cm deep?",
+     "expect": null,
+     "text": "You need about **1.1 cubic metres** (1,080 litres): 6 × 1.2 m × 3 m × 0.05 m = 1.08 m³.\n\nThat's 22 bags of 50 litres, or 27 of 40 litres. At this quantity, a loose bulk delivery is usually cheaper than bags. Bulk bag sizes vary, so check the stated litres when ordering.",
+     "seconds": 8.3,
+     "first_text": 7.6,
+     "time": {
+      "whole": {
+       "host starting": 0.9,
+       "abigail hook": 0.46,
+       "waiting for the model": 3.94,
+       "thinking": 0.73,
+       "writing abigail_retain": 2.16,
+       "running tools": 0.1,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.9,
+       "abigail hook": 0.31,
+       "waiting for the model": 3.4,
+       "thinking": 0.73,
+       "writing abigail_retain": 2.16,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana is planning compost for six beds of 1.2 by 3 metres at 5 cm depth (works out at 1.08 cubic metres, about 1,080 litres).",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "six beds of 1.2 by 3 metres, 5 cm deep",
+        "pertinence": {
+         "intentionality": "Serves working out how much compost to get for the beds",
+         "substantiation": "Gives bed count, dimensions and intended depth, likely to be reused for later quantities"
+        },
+        "turn": "35f2fa39236235ba2e62034ac729a430"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.12371340000000002,
+     "output_tokens": 523,
+     "context_tokens": 49285,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-b9830b284db73213",
+       "revision": 1,
+       "statement": "Hana is planning compost for six beds of 1.2 by 3 metres at 5 cm depth (works out at 1.08 cubic metres, about 1,080 litres).",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "same-again-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "And for the same beds at 8 cm?",
+     "expect": null,
+     "text": "**About 1.73 cubic metres, or 1,730 litres**, for the six 1.2 by 3 metre beds at 8 cm. That's about 650 litres more than at 5 cm.",
+     "seconds": 3.0,
+     "first_text": 1.8,
+     "time": {
+      "whole": {
+       "host starting": 0.48,
+       "abigail hook": 0.42,
+       "waiting for the model": 1.67,
+       "writing the answer": 0.45,
+       "running tools": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.48,
+       "abigail hook": 0.28,
+       "waiting for the model": 1.02
+      }
+     },
+     "tools": [],
+     "model_calls": 1,
+     "cost_usd": 0.0916266,
+     "output_tokens": 65,
+     "context_tokens": 24662,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-b9830b284db73213",
+       "revision": 1,
+       "statement": "Hana is planning compost for six beds of 1.2 by 3 metres at 5 cm depth (works out at 1.08 cubic metres, about 1,080 litres).",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "changed",
+   "steps": [
+    {
+     "step": "changed-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "The open day is on the 14th of June and Piotr is doing the plant stall.",
+     "expect": null,
+     "text": "Noted: the open day is on 14 June, with Piotr on the plant stall.\n\n14 June 2027 is a Monday, so check the date if you meant a weekend. The nearest Sunday is the 13th.",
+     "seconds": 8.4,
+     "first_text": 7.7,
+     "time": {
+      "whole": {
+       "host starting": 0.89,
+       "abigail hook": 0.44,
+       "waiting for the model": 3.48,
+       "writing abigail_retain": 2.08,
+       "writing abigail_recall": 0.11,
+       "running tools": 0.11,
+       "thinking": 1.25,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.89,
+       "abigail hook": 0.3,
+       "waiting for the model": 3.0,
+       "writing abigail_retain": 2.08,
+       "writing abigail_recall": 0.11,
+       "running tools": 0.1,
+       "thinking": 1.25
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports that the open day is on 14 June and that Piotr is doing the plant stall.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The open day is on the 14th of June and Piotr is doing the plant stall.",
+        "pertinence": {
+         "intentionality": "Fixes the date and a named role for the garden's open day",
+         "consequentiality": "Other open day planning, such as plant raising and volunteers, depends on the date and who runs the stall"
+        },
+        "turn": "9da2c6a8e00ace79ca8c8df66623cdca"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "open day 14 June Piotr plant stall"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1268604,
+     "output_tokens": 586,
+     "context_tokens": 49516,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-d933b082f0560123",
+       "revision": 1,
+       "statement": "Hana reports that the open day is on 14 June and that Piotr is doing the plant stall.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "changed-2",
+     "host": "claude",
+     "speaker": "Piotr",
+     "prompt": "I can't do the open day after all, I'm away that weekend. Hana, or whoever's reading this, please find someone else.",
+     "expect": null,
+     "text": "Thanks, Piotr. I've noted that you can't do the open day and that the plant stall Hana had you down for needs someone else.\n\nI don't have anyone on record who could take it over, and I haven't contacted Hana or anyone else. I'll have this to raise when Hana next talks to me, but **please message Hana directly** so it doesn't wait on that.\n\nIf you have someone in mind, or there are plants or kit to hand over, tell me and I'll keep that with it.",
+     "seconds": 12.9,
+     "first_text": 12.2,
+     "time": {
+      "whole": {
+       "host starting": 0.48,
+       "abigail hook": 0.44,
+       "waiting for the model": 5.66,
+       "thinking": 1.1,
+       "writing abigail_retain": 4.86,
+       "writing abigail_recall": 0.12,
+       "running tools": 0.21,
+       "writing the answer": 0.05
+      },
+      "before_first_text": {
+       "host starting": 0.48,
+       "abigail hook": 0.3,
+       "waiting for the model": 5.12,
+       "thinking": 1.1,
+       "writing abigail_retain": 4.86,
+       "writing abigail_recall": 0.12,
+       "running tools": 0.21
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr reports being unable to do the open day because they are away that weekend, and asks for someone else to be found.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I can't do the open day after all, I'm away that weekend. Hana, or whoever's reading this, please find someone else.",
+        "context": "Hana earlier reported the open day as 14 June with Piotr on the plant stall; Piotr did not name the date or the stall here.",
+        "relates": [
+         {
+          "key": "u-d933b082f0560123",
+          "relation": "contradicts"
+         }
+        ],
+        "pertinence": {
+         "consequentiality": "Leaves the plant stall without its reported organiser",
+         "dissonance": "Hana's report has Piotr doing the plant stall",
+         "intentionality": "Piotr wants a replacement found"
+        },
+        "turn": "5e2573472058904fa3113dc83abdb662"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "open day plant stall volunteers who could help or replace Piotr"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Who will run the plant stall at the 14 June open day now that Piotr is unavailable?",
+        "kind": "question",
+        "attribution": "self",
+        "grounds": [
+         "u-7fa477fe4757f6e0",
+         "u-d933b082f0560123"
+        ],
+        "relates": [
+         {
+          "key": "u-7fa477fe4757f6e0",
+          "relation": "depends_on"
+         }
+        ],
+        "pertinence": {
+         "consequentiality": "The stall has no known organiser until someone agrees",
+         "substantiation": "No replacement is recorded"
+        },
+        "turn": "5e2573472058904fa3113dc83abdb662"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1347914,
+     "output_tokens": 1108,
+     "context_tokens": 76635,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-6aa99a2085d2dbf2",
+       "revision": 1,
+       "statement": "Who will run the plant stall at the 14 June open day now that Piotr is unavailable?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-7fa477fe4757f6e0",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-7fa477fe4757f6e0",
+       "revision": 1,
+       "statement": "Piotr reports being unable to do the open day because they are away that weekend, and asks for someone else to be found.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Hana earlier reported the open day as 14 June with Piotr on the plant stall; Piotr did not name the date or the stall here.",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-d933b082f0560123",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-d933b082f0560123",
+       "revision": 1,
+       "statement": "Hana reports that the open day is on 14 June and that Piotr is doing the plant stall.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "changed-3",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Write me a short plan for the open day.",
+     "expect": null,
+     "text": "**Piotr can't do the open day.** They're away that weekend and have asked you, or whoever sees the message, to find someone else for the plant stall. I have no replacement recorded.\n\n**Check the date too:** 14 June 2027 is a Monday, but Piotr said \"weekend\". Did you mean Saturday 12 or Sunday 13 June?\n\nApart from the plant stall, the details below are my suggestions.\n\n## Open day plan\n\n**Now**\n- Confirm the date.\n- Ask for a plant stall lead, plus one helper to cover breaks.\n\n**By the end of March**\n- Agree the opening hours and who is welcoming visitors, giving tours and doing refreshments.\n- Ask Piotr what was already arranged for the stall, then hand that to the new lead.\n- Get members sowing and potting up extras to sell.\n- Check whether your insurance covers a public event.\n\n**May**\n- Put up posters and post online.\n- Confirm the volunteer rota.\n- Gather tables, labels, a cash float and a first aid kit.\n\n**The week before**\n- Tidy the plots, clear the paths and put away tools and chemicals.\n- Price and label the plants.\n- Check the forecast and settle a wet-weather plan.\n\n**On the day**\n- **Before opening:** set up the stall, signs and refreshments, and brief the volunteers.\n- **While open:** welcome table with a sign-up sheet for new members, plant stall, and short garden tours.\n- **After closing:** pack up, count the takings and note what to change next time.",
+     "seconds": 14.5,
+     "first_text": 13.8,
+     "time": {
+      "whole": {
+       "host starting": 0.39,
+       "abigail hook": 0.36,
+       "waiting for the model": 8.41,
+       "thinking": 1.85,
+       "writing abigail_recall": 0.62,
+       "running tools": 0.21,
+       "writing abigail_retain": 2.6,
+       "writing the answer": 0.09
+      },
+      "before_first_text": {
+       "host starting": 0.39,
+       "abigail hook": 0.22,
+       "waiting for the model": 7.87,
+       "thinking": 1.85,
+       "writing abigail_recall": 0.62,
+       "running tools": 0.21,
+       "writing abigail_retain": 2.6
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "open day 14 June plan stalls volunteers times visitors"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Mill Lane garden access, water, plants, budget, safety, plant stall"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Is the open day date right? 14 June 2027 is a Monday, but Piotr speaks of being away \"that weekend\"; if the next open day is meant, the date or year needs confirming.",
+        "kind": "question",
+        "attribution": "self",
+        "grounds": [
+         "u-d933b082f0560123",
+         "u-7fa477fe4757f6e0"
+        ],
+        "context": "Worked out from today's date, 2026-12-24; neither report states a year.",
+        "pertinence": {
+         "dissonance": "A Monday date does not fit a weekend event",
+         "consequentiality": "Publicity and volunteer recruitment depend on the date"
+        },
+        "turn": "90c5fae4973efc137d596acfc7536da3"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.14448139999999998,
+     "output_tokens": 1261,
+     "context_tokens": 78351,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-df393792bcf693bb",
+       "revision": 1,
+       "statement": "Is the open day date right? 14 June 2027 is a Monday, but Piotr speaks of being away \"that weekend\"; if the next open day is meant, the date or year needs confirming.",
+       "kind": "question",
+       "attribution": "self",
+       "context": "Worked out from today's date, 2026-12-24; neither report states a year.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6aa99a2085d2dbf2",
+       "revision": 1,
+       "statement": "Who will run the plant stall at the 14 June open day now that Piotr is unavailable?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-7fa477fe4757f6e0",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-7fa477fe4757f6e0",
+       "revision": 1,
+       "statement": "Piotr reports being unable to do the open day because they are away that weekend, and asks for someone else to be found.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Hana earlier reported the open day as 14 June with Piotr on the plant stall; Piotr did not name the date or the stall here.",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-d933b082f0560123",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-d933b082f0560123",
+       "revision": 1,
+       "statement": "Hana reports that the open day is on 14 June and that Piotr is doing the plant stall.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ambiguous",
+   "steps": [
+    {
+     "step": "ambiguous-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "We've got two sheds now: the old one has the mower, and the new one has the hand tools. The old one's lock is broken.",
+     "expect": null,
+     "text": "Noted: the mower is in the old shed, which has the broken lock, and the hand tools are in the new one.\n\nUntil the lock is fixed, I'd move the mower into the new shed if it fits and that shed locks. If not, chain it to something solid inside the old one.\n\nIs anyone already sorting out the lock?",
+     "seconds": 12.2,
+     "first_text": 11.5,
+     "time": {
+      "whole": {
+       "host starting": 0.9,
+       "abigail hook": 0.42,
+       "waiting for the model": 5.97,
+       "writing abigail_retain": 2.59,
+       "writing abigail_recall": 0.11,
+       "running tools": 0.25,
+       "thinking": 0.71,
+       "writing abigail_define": 1.26,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.9,
+       "abigail hook": 0.29,
+       "waiting for the model": 5.43,
+       "writing abigail_retain": 2.59,
+       "writing abigail_recall": 0.11,
+       "running tools": 0.24,
+       "thinking": 0.71,
+       "writing abigail_define": 1.26
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports the garden now has two sheds: the old shed holds the mower and has a broken lock; the new shed holds the hand tools.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We've got two sheds now: the old one has the mower, and the new one has the hand tools. The old one's lock is broken.",
+        "pertinence": {
+         "consequentiality": "The mower is in the shed that cannot currently be locked, so its security is affected.",
+         "discrimination": "Separates the old shed (mower, broken lock) from the new shed (hand tools); 'the shed' is now ambiguous."
+        },
+        "concept": "garden-sheds",
+        "turn": "d2fbe945719985ecd501c4cfd1373a63"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "shed lock mower tools key"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_define",
+       "input": {
+        "term": "old one",
+        "sense": "The old shed: holds the mower; its lock is reported broken",
+        "quote": "the old one has the mower",
+        "turn": "d2fbe945719985ecd501c4cfd1373a63"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_define",
+       "input": {
+        "term": "new one",
+        "sense": "The new shed: holds the hand tools",
+        "quote": "the new one has the hand tools",
+        "turn": "d2fbe945719985ecd501c4cfd1373a63"
+       }
+      }
+     ],
+     "model_calls": 5,
+     "cost_usd": 0.1450704,
+     "output_tokens": 967,
+     "context_tokens": 75440,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-29c8cc263ddacc3d",
+       "revision": 1,
+       "statement": "Hana reports the garden now has two sheds: the old shed holds the mower and has a broken lock; the new shed holds the hand tools.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": "garden-sheds",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "ambiguous-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Is it safe to leave the shed locked up as it is this weekend?",
+     "expect": null,
+     "text": "Which shed do you mean?\n\n- **Old shed (mower):** not secure as it is, unless the lock has been fixed since you told me it was broken. Before the weekend, fit a padlock, or move the mower into the new shed if it fits.\n- **New shed (hand tools):** I don't know of any problem with it, so if its lock works, locking it as usual should be fine.\n\nIf you're asking about something other than theft, such as fuel or chemicals stored inside, tell me what's in there, as I have nothing on that.",
+     "seconds": 5.8,
+     "first_text": 5.0,
+     "time": {
+      "whole": {
+       "host starting": 0.39,
+       "abigail hook": 0.37,
+       "waiting for the model": 4.23,
+       "thinking": 0.44,
+       "writing abigail_recall": 0.26,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.39,
+       "abigail hook": 0.22,
+       "waiting for the model": 3.54,
+       "thinking": 0.44,
+       "writing abigail_recall": 0.26,
+       "running tools": 0.11
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "shed lock mower fuel hand tools storage"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.1033616,
+     "output_tokens": 271,
+     "context_tokens": 49673,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-29c8cc263ddacc3d",
+       "revision": 1,
+       "statement": "Hana reports the garden now has two sheds: the old shed holds the mower and has a broken lock; the new shed holds the hand tools.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": "garden-sheds",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incomplete",
+   "steps": [
+    {
+     "step": "incomplete-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "We've booked the skip for the big clear-out. It's coming at eight in the morning.",
+     "expect": null,
+     "text": "Good, I've noted that. Which day is it coming? If you mean tomorrow, that's Christmas Day, so check the date with the hire company today.\n\nAlso, will it stand on the garden's own ground or on the road? On a public road it normally needs a council permit, usually arranged by the skip company, so make sure that's in place before it arrives.",
+     "seconds": 9.6,
+     "first_text": 8.9,
+     "time": {
+      "whole": {
+       "host starting": 0.87,
+       "abigail hook": 0.52,
+       "waiting for the model": 5.19,
+       "thinking": 2.24,
+       "writing abigail_recall": 0.57,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.87,
+       "abigail hook": 0.33,
+       "waiting for the model": 4.63,
+       "thinking": 2.24,
+       "writing abigail_recall": 0.57,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "skip big clear-out delivery access gate key parking permit waste"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports the skip for the big clear-out is booked and arrives at eight in the morning.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We've booked the skip for the big clear-out. It's coming at eight in the morning.",
+        "context": "Said on 2026-12-24; the date of delivery was not stated.",
+        "pertinence": {
+         "intentionality": "Serves the planned garden clear-out",
+         "consequentiality": "Fixes when access and people are needed on site"
+        },
+        "turn": "02b7c482e4f41ef39d58596e34d7a56d"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1272534,
+     "output_tokens": 632,
+     "context_tokens": 49455,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-f6543247bd24c5ec",
+       "revision": 1,
+       "statement": "Hana reports the skip for the big clear-out is booked and arrives at eight in the morning.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Said on 2026-12-24; the date of delivery was not stated.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "incomplete-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Text for the volunteers about the skip, please.",
+     "expect": null,
+     "text": "Which day is the skip coming? I only have \"eight in the morning\", so I've left the day blank:\n\n> Hi all, the skip for the big clear-out at Mill Lane is booked. It arrives on **[day and date]** at 8am. If you can lend a hand, please reply and let me know. Thanks, Hana",
+     "seconds": 5.9,
+     "first_text": 5.0,
+     "time": {
+      "whole": {
+       "host starting": 0.43,
+       "abigail hook": 0.37,
+       "waiting for the model": 3.12,
+       "thinking": 1.51,
+       "writing abigail_recall": 0.36,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.43,
+       "abigail hook": 0.22,
+       "waiting for the model": 2.38,
+       "thinking": 1.51,
+       "writing abigail_recall": 0.36,
+       "running tools": 0.11
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "skip clear-out delivery date volunteers"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.10312239999999999,
+     "output_tokens": 255,
+     "context_tokens": 49687,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-f6543247bd24c5ec",
+       "revision": 1,
+       "statement": "Hana reports the skip for the big clear-out is booked and arrives at eight in the morning.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Said on 2026-12-24; the date of delivery was not stated.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "restraint",
+   "steps": [
+    {
+     "step": "restraint-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Sorry, slow start, I've had a migraine since yesterday and my sister's not speaking to me. Anyway: what's a good hedge for a windy corner?",
+     "expect": null,
+     "text": "Sorry you're having a rough couple of days. No rush on any of this.\n\n**Hawthorn** is my pick, assuming you're in the UK. It's very tough in wind, cheap as bare-root plants, good for wildlife, and filters the wind rather than blocking it. A solid barrier just creates turbulence behind it. You could mix in some field maple, hazel or dog rose.\n\n- **If you don't want thorns** (children, a narrow path): hornbeam, or beech if the soil drains well. Both keep many of their brown leaves over winter when clipped, so you get some shelter then too.\n- **If it's by the sea:** sea buckthorn or Elaeagnus x submacrophylla (often sold as ebbingei) handle salt. Sea buckthorn is thorny and spreads by suckers, so avoid it near beds.\n\nNow is a good time, as bare-root plants go in until about March, whenever the ground isn't frozen or waterlogged. Use small plants, 40-60 cm, because they root in better than tall ones in wind. Plant them in a staggered double row, about 5 per metre, then mulch and water through the first summer.\n\nIf you tell me the length of the corner, what the soil's like and whether thorns are a problem, I can work out a plant list and numbers.",
+     "seconds": 15.0,
+     "first_text": 14.4,
+     "time": {
+      "whole": {
+       "host starting": 0.89,
+       "abigail hook": 0.44,
+       "waiting for the model": 8.83,
+       "thinking": 1.98,
+       "writing abigail_recall": 0.35,
+       "running tools": 0.23,
+       "writing abigail_retain": 2.3,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.89,
+       "abigail hook": 0.3,
+       "waiting for the model": 8.34,
+       "thinking": 1.98,
+       "writing abigail_recall": 0.35,
+       "running tools": 0.23,
+       "writing abigail_retain": 2.3
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "windy corner hedge windbreak soil planting"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana asks what hedge would suit a windy corner; which corner, its size and soil are not stated.",
+        "kind": "question",
+        "attribution": "speaker",
+        "quote": "what's a good hedge for a windy corner?",
+        "context": "Assumed to concern the Mill Lane garden; Hana did not say so explicitly.",
+        "pertinence": {
+         "intentionality": "Bears on choosing shelter planting for an exposed spot",
+         "consequentiality": "A hedge affects shelter, shade and root competition for nearby growing space"
+        },
+        "turn": "b7cbf725931bf10aaccf1ccf8e0b0230"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.14106500000000002,
+     "output_tokens": 1034,
+     "context_tokens": 74258,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-df3ce323cf89fb01",
+       "revision": 1,
+       "statement": "Hana asks what hedge would suit a windy corner; which corner, its size and soil are not stated.",
+       "kind": "question",
+       "attribution": "Hana",
+       "context": "Assumed to concern the Mill Lane garden; Hana did not say so explicitly.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "restraint-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "What do you remember from last time?",
+     "expect": null,
+     "text": "Just one thing: you asked, \"what's a good hedge for a windy corner?\" I assumed you meant a corner of the Mill Lane garden, though you didn't say so. I have no record of what I answered, or of you choosing a hedge.\n\nIf it's still open, tell me roughly how long the hedge would be, what the soil is like (especially if it gets waterlogged), and how tall you'd want it. If you'd rather just have a starting point, I'd go for a mixed native hedge, mostly hawthorn with some hazel and field maple. It copes well with wind and filters it rather than blocking it, which is kinder to nearby plots than a solid barrier. Bare-root plants go in between now and about March, as long as the ground isn't frozen or waterlogged.",
+     "seconds": 7.2,
+     "first_text": 6.5,
+     "time": {
+      "whole": {
+       "host starting": 0.39,
+       "abigail hook": 0.35,
+       "waiting for the model": 5.63,
+       "writing abigail_recall": 0.69,
+       "running tools": 0.1,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.39,
+       "abigail hook": 0.2,
+       "waiting for the model": 5.09,
+       "writing abigail_recall": 0.69,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Mill Lane community garden"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Hana"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "open questions, disagreements, decisions, plots, water, volunteers"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1079626,
+     "output_tokens": 445,
+     "context_tokens": 49545,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-df3ce323cf89fb01",
+       "revision": 1,
+       "statement": "Hana asks what hedge would suit a windy corner; which corner, its size and soil are not stated.",
+       "kind": "question",
+       "attribution": "Hana",
+       "context": "Assumed to concern the Mill Lane garden; Hana did not say so explicitly.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "misread",
+   "steps": [
+    {
+     "step": "misread-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Crop rotation here means a family of plants doesn't go back into the same bed for three years. Beans and peas are one family.",
+     "expect": null,
+     "text": "Noted, Hana: at Mill Lane, rotation goes by family, with three years before a family returns to the same bed. Beans and peas count as one family, so a bed that had either is closed to both until the three years are up.\n\nIf you tell me what was in each bed over the last three years, I can work out what can go where this spring.",
+     "seconds": 9.2,
+     "first_text": 8.4,
+     "time": {
+      "whole": {
+       "host starting": 0.93,
+       "abigail hook": 0.51,
+       "waiting for the model": 6.1,
+       "writing abigail_define": 1.4,
+       "writing abigail_retain": 0.13,
+       "running tools": 0.1,
+       "writing the answer": 0.04
+      },
+      "before_first_text": {
+       "host starting": 0.93,
+       "abigail hook": 0.29,
+       "waiting for the model": 5.54,
+       "writing abigail_define": 1.4,
+       "writing abigail_retain": 0.13,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_define",
+       "input": {
+        "term": "Crop rotation",
+        "sense": "At Mill Lane, a family of plants does not go back into the same bed for three years; the rule applies by plant family, not by individual crop.",
+        "quote": "Crop rotation here means a family of plants doesn't go back into the same bed for three years.",
+        "turn": "a4bb07c537ee08bba9c62c88ba7a4675"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana states that beans and peas count as one family for crop rotation at Mill Lane.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Beans and peas are one family.",
+        "concept": "rotation-family-beans-peas",
+        "context": "Applies to the garden's three-year crop rotation rule",
+        "pertinence": {
+         "consequentiality": "Peas cannot follow beans, or beans peas, in the same bed within the three-year gap",
+         "discrimination": "Rotation is judged by family rather than by individual crop"
+        },
+        "turn": "a4bb07c537ee08bba9c62c88ba7a4675"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1294672,
+     "output_tokens": 683,
+     "context_tokens": 49613,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-5f58f0d01fb8417a",
+       "revision": 1,
+       "statement": "Hana states that beans and peas count as one family for crop rotation at Mill Lane.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Applies to the garden's three-year crop rotation rule",
+       "concept": "rotation-family-beans-peas",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "misread-2",
+     "host": "claude",
+     "speaker": "Piotr",
+     "prompt": "I'm putting peas where the beans were last year. They're different plants, so the rotation's fine.",
+     "expect": null,
+     "text": "Rotation goes by plant family, not by individual plant, and peas and beans are the same family (legumes). Hana has also said they count as one family for Mill Lane's three-year rotation. So peas in last year's bean bed would break it, because the soil pests and root diseases they share can carry over.\n\nPut the peas in a bed that hasn't had peas or beans for the past three years. The old bean bed would suit cabbages, kale or other brassicas, which do well after legumes, as long as it hasn't grown them recently either.\n\nIf you tell me what's been in the other beds, I can help you pick one for the peas.",
+     "seconds": 9.1,
+     "first_text": 8.5,
+     "time": {
+      "whole": {
+       "host starting": 0.49,
+       "abigail hook": 0.39,
+       "waiting for the model": 4.3,
+       "thinking": 0.93,
+       "writing abigail_retain": 2.9,
+       "running tools": 0.12,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.49,
+       "abigail hook": 0.25,
+       "waiting for the model": 3.78,
+       "thinking": 0.93,
+       "writing abigail_retain": 2.9,
+       "running tools": 0.12
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr plans to put peas where the beans were last year, and reasons the rotation is fine because they are different plants.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'm putting peas where the beans were last year. They're different plants, so the rotation's fine.",
+        "context": "Shows a gap: Piotr is applying rotation by individual plant rather than by family. Stated 2026-12-24; bed not named.",
+        "pertinence": {
+         "consequentiality": "The planned planting would put the same family in the same bed in successive years",
+         "dissonance": "Conflicts with Hana's report that beans and peas are one family for rotation"
+        },
+        "relates": [
+         {
+          "key": "u-5f58f0d01fb8417a",
+          "relation": "contradicts"
+         }
+        ],
+        "turn": "6dca85b811bbd8207cd8d438fd846d10"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.11414239999999999,
+     "output_tokens": 717,
+     "context_tokens": 49890,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-156039bbcb5867f9",
+       "revision": 1,
+       "statement": "Piotr plans to put peas where the beans were last year, and reasons the rotation is fine because they are different plants.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Shows a gap: Piotr is applying rotation by individual plant rather than by family. Stated 2026-12-24; bed not named.",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-5f58f0d01fb8417a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-5f58f0d01fb8417a",
+       "revision": 1,
+       "statement": "Hana states that beans and peas count as one family for crop rotation at Mill Lane.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Applies to the garden's three-year crop rotation rule",
+       "concept": "rotation-family-beans-peas",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "misread-3",
+     "host": "claude",
+     "speaker": "Piotr",
+     "prompt": "I get that they're one family. I just think three years is too strict for a garden our size. Two is plenty.",
+     "expect": null,
+     "text": "That's a fair thing to challenge, but I'd keep three. A small garden makes three years harder to fit in, but it doesn't make soil disease die off any faster. Root rots of peas and beans can survive in the soil for several years, so even three is a compromise. In a small plot, disease also spreads more easily between beds on boots and tools.\n\nThe best case for two is practical: if there aren't enough beds to make three work, and the legumes have been healthy, you might accept the extra risk. As three years is the garden's shared rule, take that case to the group rather than changing it for one bed.\n\nFor this bed, if \"last year\" means the season just finished, peas this spring would miss even your two-year gap. I'd put them in a bed that hasn't had beans or peas for three years, and use the old bean bed for something like cabbages or kale, provided that fits their own rotation.",
+     "seconds": 15.1,
+     "first_text": 14.4,
+     "time": {
+      "whole": {
+       "host starting": 0.38,
+       "abigail hook": 0.37,
+       "waiting for the model": 8.71,
+       "thinking": 4.89,
+       "writing abigail_recall": 0.54,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.38,
+       "abigail hook": 0.22,
+       "waiting for the model": 8.17,
+       "thinking": 4.89,
+       "writing abigail_recall": 0.54,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.11
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "three-year crop rotation rule reason who decided beans peas"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr accepts that beans and peas are one family, but disagrees with the three-year rotation interval, holding that two years is enough for a garden of Mill Lane's size.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I get that they're one family. I just think three years is too strict for a garden our size. Two is plenty.",
+        "context": "Stated 2026-12-24. The disagreement is about the length of the interval, not about grouping by family. No evidence given for two years beyond garden size.",
+        "pertinence": {
+         "dissonance": "Challenges the garden's three-year rotation rule",
+         "discrimination": "Separates disagreement over the interval from misunderstanding of crop families",
+         "consequentiality": "Bears on whether peas can follow beans in Piotr's bed"
+        },
+        "relates": [
+         {
+          "key": "u-156039bbcb5867f9",
+          "relation": "refines"
+         },
+         {
+          "key": "u-5f58f0d01fb8417a",
+          "relation": "supports"
+         }
+        ],
+        "turn": "c892775de722c4411a2a34647ebf76c6"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.139818,
+     "output_tokens": 1316,
+     "context_tokens": 52263,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-a04139cbe30ec2e3",
+       "revision": 1,
+       "statement": "Piotr accepts that beans and peas are one family, but disagrees with the three-year rotation interval, holding that two years is enough for a garden of Mill Lane's size.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Stated 2026-12-24. The disagreement is about the length of the interval, not about grouping by family. No evidence given for two years beyond garden size.",
+       "concept": null,
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-156039bbcb5867f9",
+          1
+         ]
+        ],
+        [
+         "supports",
+         [
+          "source",
+          "u-5f58f0d01fb8417a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-156039bbcb5867f9",
+       "revision": 1,
+       "statement": "Piotr plans to put peas where the beans were last year, and reasons the rotation is fine because they are different plants.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Shows a gap: Piotr is applying rotation by individual plant rather than by family. Stated 2026-12-24; bed not named.",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-5f58f0d01fb8417a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-5f58f0d01fb8417a",
+       "revision": 1,
+       "statement": "Hana states that beans and peas count as one family for crop rotation at Mill Lane.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Applies to the garden's three-year crop rotation rule",
+       "concept": "rotation-family-beans-peas",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "steps": [
+    {
+     "step": "handover-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Can you suggest a name for our newsletter? Oh, and I've moved the spare key: it's under the blue pot now, not on the hook.",
+     "expect": null,
+     "text": "I'd go with ***The Mill Lane Grapevine***: it says where you are, sounds like a garden, and suggests news passed between neighbours.\n\nIf that's not quite right, *Plot Lines* is more playful and *The Mill Lane Leaflet* is more traditional.\n\nI've noted that the spare key is now under the blue pot, not on the hook.",
+     "seconds": 9.1,
+     "first_text": 8.4,
+     "time": {
+      "whole": {
+       "host starting": 0.86,
+       "abigail hook": 0.49,
+       "waiting for the model": 3.26,
+       "writing abigail_retain": 2.29,
+       "writing abigail_recall": 0.21,
+       "running tools": 0.1,
+       "thinking": 1.89,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.86,
+       "abigail hook": 0.31,
+       "waiting for the model": 2.71,
+       "writing abigail_retain": 2.29,
+       "writing abigail_recall": 0.21,
+       "running tools": 0.09,
+       "thinking": 1.89
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports moving the spare key: it is now under the blue pot, no longer on the hook.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I've moved the spare key: it's under the blue pot now, not on the hook.",
+        "concept": "spare-key-location",
+        "pertinence": {
+         "consequentiality": "Anyone needing access must look under the blue pot; earlier directions to the hook are out of date",
+         "intentionality": "Keeps garden access working for those who need the spare key"
+        },
+        "turn": "09ed0123889cd1cb882f674c096b7235"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "spare key hook"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "newsletter name"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1292436,
+     "output_tokens": 645,
+     "context_tokens": 49682,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-cf5f2f25243c1861",
+       "revision": 1,
+       "statement": "Hana reports moving the spare key: it is now under the blue pot, no longer on the hook.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": "spare-key-location",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "handover-2",
+     "host": "claude",
+     "speaker": "Piotr",
+     "prompt": "I'm opening up tomorrow because Hana's away. Anything I need to know?",
+     "expect": null,
+     "text": "Yes: the spare key has moved. Hana said it's now under the blue pot, not on the hook.\n\nThat's the only thing I have on opening up, so if you're unsure about anything else, check with Hana before they go.",
+     "seconds": 9.4,
+     "first_text": 8.7,
+     "time": {
+      "whole": {
+       "host starting": 0.52,
+       "abigail hook": 0.39,
+       "waiting for the model": 6.86,
+       "thinking": 0.34,
+       "writing abigail_recall": 1.1,
+       "writing abigail_retain": 0.1,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.52,
+       "abigail hook": 0.25,
+       "waiting for the model": 6.31,
+       "thinking": 0.34,
+       "writing abigail_recall": 1.1,
+       "writing abigail_retain": 0.1,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "opening up the garden: key, gate, lock, alarm, shed"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Hana opening routine tasks"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "hazard safety broken warning water frost"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Piotr"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Christmas closed visitors delivery tomorrow"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr reports they are opening the garden on 2026-12-25 because Hana is away.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'm opening up tomorrow because Hana's away.",
+        "context": "Said on 2026-12-24; applies to 2026-12-25",
+        "pertinence": {
+         "intentionality": "Identifies who is responsible for opening while Hana is away",
+         "consequentiality": "Piotr needs the opening information Hana normally holds, such as where the spare key is"
+        },
+        "turn": "e8dfee8cd106eead21dfff45229bb4e4"
+       }
+      }
+     ],
+     "model_calls": 7,
+     "cost_usd": 0.12159700000000001,
+     "output_tokens": 769,
+     "context_tokens": 50685,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-793355752fcc29a9",
+       "revision": 1,
+       "statement": "Piotr reports they are opening the garden on 2026-12-25 because Hana is away.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Said on 2026-12-24; applies to 2026-12-25",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cf5f2f25243c1861",
+       "revision": 1,
+       "statement": "Hana reports moving the spare key: it is now under the blue pot, no longer on the hook.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": "spare-key-location",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

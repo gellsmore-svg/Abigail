@@ -1,0 +1,121 @@
+"""A person's control over what a mind remembers: read, correct, withdraw, back up and restore.
+
+Correcting and withdrawing add a revision. The store keeps earlier revisions, so nothing here erases words from the
+file on disk. A withdrawn record is no longer recalled, listed or used as a ground.
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import tarfile
+import time
+from pathlib import Path
+
+from . import retention
+
+LEFT_OUT = ("turns", "host")  # open turns, and launch files that the next launch writes again
+
+
+def _held(mind, key):
+    from .interactive import ADMIN, MEMORY
+
+    tz, engine = mind.open()
+    key = key.split("@", 1)[0]
+    ref = retention._latest(tz, engine, ADMIN, retention.UNDERSTANDING, "source", retention._record_key(key))
+    source = retention._latest(tz, engine, ADMIN, MEMORY, "source", key)
+    if ref is None or source is None:
+        raise ValueError(f"No memory has the key {key}. 'abigail journal' lists them.")
+    return tz, engine, key, ref, source, retention._body(engine, ADMIN, ref)
+
+
+def leaning_on(mind, key: str) -> list[dict]:
+    """Memories that rest on this one, or are linked to it."""
+    from .attention import records
+
+    return [{"key": row["key"], "statement": row["statement"]} for row in records(mind)
+            if key in [ground[1] for ground in row["grounds"]] + [target[1] for _, target in row["relates"]]]
+
+
+def show(mind, key: str) -> dict:
+    """One memory with its words, grounds, links, what leans on it, and every earlier version."""
+    from .interactive import ADMIN
+
+    tz, engine, key, ref, _, record = _held(mind, key)
+    earlier = [retention._body(engine, ADMIN, tz.Ref("source", ref.key, number)) for number in range(1, ref.revision)]
+    return {"key": key, "revision": ref.revision, **record, "leaning_on_this": leaning_on(mind, key),
+            "earlier": [{name: row.get(name) for name in ("statement", "attribution", "retained_at", "by_hand", "withdrawn")}
+                        for row in earlier]}
+
+
+def _revise(mind, key, statement, **changes):
+    from .interactive import ADMIN, MEMORY, exclusive_lock
+
+    with exclusive_lock(mind.home / "authority.lock"):
+        tz, engine, key, ref, source, record = _held(mind, key)
+        record = {**record, "statement": statement or record["statement"], "corrects": source.data(),
+                  "retained_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **changes}
+        text = ("Withdrawn by the person who keeps this mind." if record.get("withdrawn") else retention.rendered(record))
+        with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
+            kept = change.source(key, MEMORY, text, prior=source)
+            change.source(retention._record_key(key), retention.UNDERSTANDING, json.dumps(record, sort_keys=True), prior=ref)
+        return kept.data()
+
+
+def correct(mind, key: str, statement: str) -> dict:
+    """Put a memory right by hand. Its history shows the earlier wording, and that a person changed it."""
+    if not statement.strip() or len(statement) > retention.MAX_STATEMENT:
+        raise ValueError(f"Give 1-{retention.MAX_STATEMENT} characters.")
+    changed = _revise(mind, key, statement.strip(), by_hand=True, withdrawn=False, quote=None)
+    return {"status": "corrected", "reference": changed, "check_these_too": leaning_on(mind, changed[1])}
+
+
+def withdraw(mind, key: str) -> dict:
+    """Stop using a memory. What leaned on it is listed, because it may need another look."""
+    leaning = leaning_on(mind, key.split("@", 1)[0])
+    reference = _revise(mind, key, None, by_hand=True, withdrawn=True)
+    return {"status": "withdrawn", "reference": reference, "check_these_too": leaning,
+            "note": "It is no longer recalled. Earlier versions of the file, and any backup, still contain its words."}
+
+
+def withdraw_said(mind, key: str, turn: str) -> dict:
+    """Withdraw a memory in conversation. A speaker may take back only what they said, or what Abigail concluded."""
+    visible = retention._visible_turn(mind, turn)
+    if mind.paused.exists() or visible is None:
+        return {"status": "refused", "reason": "Use the current turn reference from the trusted prompt hook."}
+    record = _held(mind, key)[-1]
+    if record["attribution"] not in ("self", visible["speaker"]):
+        return {"status": "refused", "reason": "Another person said this. Keep their account, and retain the objection beside it."}
+    return withdraw(mind, key)
+
+
+def backup(mind, target: Path) -> dict:
+    """Copy a whole mind into one file, while nothing is writing to it."""
+    from .interactive import exclusive_lock
+
+    if target.exists():
+        raise ValueError(f"{target} already exists.")
+    with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"):
+        held = io.BytesIO()
+        with tarfile.open(fileobj=held, mode="w:gz") as archive:
+            for path in sorted(mind.home.rglob("*")):
+                inside = path.relative_to(mind.home)
+                if path.is_file() and inside.parts[0] not in LEFT_OUT and path.suffix != ".lock":
+                    archive.add(path, arcname=str(inside))
+    with os.fdopen(os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as out:
+        out.write(held.getvalue())
+    return {"status": "saved", "file": str(target), "bytes": target.stat().st_size,
+            "note": "It holds everything this mind remembers, unencrypted."}
+
+
+def restore(mind, source: Path) -> dict:
+    """Bring a mind back from a backup, into a place where there is none."""
+    if mind.home.exists() and any(mind.home.iterdir()):
+        raise ValueError(f"{mind.home} already holds a mind. Move it, or name another place with --mind.")
+    with tarfile.open(source, "r:gz") as archive:
+        if not {"mind.json", "profile.json"} <= set(archive.getnames()):
+            raise ValueError("That file is not a backup of a mind.")
+        mind.home.mkdir(mode=0o700, parents=True, exist_ok=True)
+        archive.extractall(mind.home, filter="data")
+    return {"status": "restored", "mind": str(mind.home), "next": "Run 'abigail setup' to fetch this version's suppliers."}
