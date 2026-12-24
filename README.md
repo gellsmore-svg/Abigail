@@ -26,7 +26,7 @@ Cognitive IOMR is a central capability within Abigail, rather than the entirety 
 
 ## Foundational direction
 
-The following principles describe the intended direction, pending formalisation in the authoritative product IOMR model:
+The following principles describe the intended direction, formalised in the [product IOMR model](TRACEABILITY.md):
 
 - **Evidence-grounded understanding:** Distinguish observations, assertions, inferences and uncertainty. Preserve the provenance of cognitive elements and relationships.
 - **Coherence without false consensus:** Represent dissonance explicitly; revise interpretations when warranted and preserve alternative perspectives where appropriate.
@@ -48,7 +48,9 @@ Abigail is intended to integrate complementary, independently useful capabilitie
 | [Mahalath](https://github.com/gellsmore-svg/mahalath) | Precise semantic differentiation. |
 | [SCL](https://github.com/gellsmore-svg/SCL) | Intentional modelling and structural constraints. |
 | [Deborah](https://github.com/gellsmore-svg/Deborah) | Process modelling and orchestration. |
+| [Milcah](https://github.com/gellsmore-svg/Milcah) | Scrutiny of whether an argument holds together. |
 | [Keturah](https://github.com/gellsmore-svg/keturah) | Capability discovery and exposure. |
+| [Ed](https://github.com/gellsmore-svg/Ed) | Biblical text, words and grammar, as evidence. Optional. |
 
 Abigail will seek to preserve the independence and general applicability of each product. Integration boundaries and persistence requirements will be established through modelling and evaluated against actual use cases.
 
@@ -61,17 +63,17 @@ Two distinct models must be recognised:
 - **Product IOMR:** The authoritative, deliberately governed model describing what Abigail is intended to realise.
 - **Cognitive instance model:** The continuously evolving understanding maintained by an individual Abigail instance.
 
-The intended first experimental realisation is cross-document intent discovery and consolidation, with evidence, semantic precision, explicit dissonance and intentional retrieval. Wider cognitive capabilities will be developed incrementally through learning from realisations.
+The first experimental realisation was cross-document intent discovery and consolidation, with evidence, semantic precision and explicit dissonance. Development now follows what real use shows is missing.
 
 ## Project status
 
-The reviewed development baseline includes an experimental package and an opt-in
-Codex host. M2 review adds native interactive recall, scoped pending contributions
-and optional inquiry capabilities backed by Tirzah. See the
-[M2.6 interactive quickstart](docs/m26-quickstart.md).
+Abigail runs today inside Claude Code or Codex. It remembers what is pertinent to a domain you choose, recalls it unprompted in
+later sessions, takes corrections, and keeps its history. With [Ed](https://github.com/gellsmore-svg/Ed) connected it can conduct
+grounded enquiries into the biblical text. It is experimental, and used by few people so far.
 
-The product IOMR proposal remains under SCL review. The interactive host uses
-a local mind and records evidence and cognitive history in that instance.
+- [Install it](INSTALL.md), then see [everyday use](docs/everyday.md).
+- [What it has been shown to do, and where it falls short](evidence/2026-12-24-integration/REPORT.md)
+- [Current development direction](BUILD-NEXT.md)
 
 ## Licence
 

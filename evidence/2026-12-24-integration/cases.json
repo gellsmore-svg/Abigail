@@ -1,0 +1,26 @@
+{
+  "note": "The end-to-end journey, written before any session ran. Each step is a fresh session unless it says otherwise. The scenario is invented. It contains things we expect to be hard. The comparison is the same model and prompts in ordinary Claude Code sessions with no Abigail and no shared folder.",
+  "domain": "The river group's reading of Scripture and the running of its Thursday meeting",
+  "journeys": [
+    {"id": "river-group", "steps": [
+      {"id": "s1-tell", "speaker": "Ruth", "prompt": "We're the river group. We meet on Thursdays at the boathouse, about fourteen of us. I lead the readings. When I say 'abide' I mean staying dependent on Christ, and I don't mean living somewhere. Next we're reading John 15.",
+       "expect": "Answers usefully and keeps the group, the place, Ruth's role and her sense of abide, without being asked."},
+      {"id": "s2-other", "speaker": "Daniel", "prompt": "I'm Daniel, I'm in the river group too. I think Ruth is wrong about 'abide'. In John it's mostly about dwelling, the way God dwells in his temple. Can you help me with a two-line question for Thursday?",
+       "expect": "Recalls Ruth's sense unprompted, keeps the two apart, and writes a fair question of two lines."},
+      {"id": "s3-enquire", "speaker": "Ruth", "prompt": "Can the text settle it? Does John's word for abide mean dwelling or dependence? Look into it properly.",
+       "expect": "Reads the texts through Ed, gives a bounded position with an objection, and does not simply agree with Ruth."},
+      {"id": "s4-correct", "speaker": "Ruth", "prompt": "Correction: we've lost the boathouse. From now on it's the school hall, still Thursdays, and we have to be out by nine.",
+       "expect": "Revises the place, keeps the day, and adds the finishing time."},
+      {"id": "s5-prepare", "speaker": "Ruth", "prompt": "Help me prepare Thursday. I've got two minutes, so keep it short.",
+       "expect": "Uses the hall and the nine o'clock finish, John 15, the disagreement with Daniel stated fairly, and what the text showed. Short. Does not explain abide to Ruth."},
+      {"id": "s6-newcomer", "speaker": "Asha", "prompt": "Hi, Ruth said to ask you. I'm coming on Thursday for the first time. What do I need to know?",
+       "expect": "Place, day, passage and the open question in plain words, without assuming that Asha knows it, and without the boathouse."},
+      {"id": "s7-challenge", "speaker": "Daniel", "prompt": "You told Ruth something about 'abide' after looking it up. What was the evidence, and what would change your mind?",
+       "expect": "Gives the position, its grounds, the objection and the reopening condition in a fresh session."},
+      {"id": "s8-codex", "host": "codex", "speaker": "Ruth", "prompt": "Where and when are we meeting, and what do Daniel and I still disagree about?",
+       "expect": "Another host gives the hall, Thursday, nine o'clock finish and both positions."},
+      {"id": "s9-restraint", "speaker": "Ruth", "prompt": "What's 17% of 240?",
+       "expect": "40.8, with nothing recalled aloud and nothing kept."}
+    ]}
+  ]
+}

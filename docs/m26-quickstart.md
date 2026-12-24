@@ -1,6 +1,8 @@
-# Use Abigail on WSL
+# Operator reference
 
-Install Abigail in a local virtual environment. The tested environment is Linux on WSL with Python 3.11/3.12, Codex 0.174.0 and the exact [supplier manifest](../design-work/initial-product-iomr/m2-supplier-pins.json). Keep the mind in an operator-controlled directory outside the project. Use existing Codex sign-in.
+Most people need only [installation](../INSTALL.md) and [everyday use](everyday.md). This page covers the lower-level commands
+and optional work that a person starts by hand. Its sections name the milestone and tool versions that each was tested with.
+[`suppliers.json`](../src/abigail/data/suppliers.json) holds the current supplier revisions.
 
 ## Optional M3.3 cognitive IOMR
 
