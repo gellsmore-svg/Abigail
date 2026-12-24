@@ -125,13 +125,19 @@ def claude(mind: LocalMind, arguments) -> None:
 
 
 def codex(mind: LocalMind, arguments, project: Path) -> None:
-    """Install the project hooks and replace this process with Codex."""
+    """Replace this process with Codex. The hooks belong to this launch, so the project is unchanged.
+
+    Codex still asks the person to review the hooks the first time.
+    """
     found = _ready(mind)
-    mind.install(project)
     os.environ.update(_environment(mind))
+    # Codex reads TOML here. JSON strings are valid TOML strings.
+    hooks = [option for name, entry in mind.entries().items() for option in
+             ("-c", "hooks.{}=[{{hooks=[{{type=\"command\",command={},timeout={}}}]}}]".format(
+                 name, json.dumps(entry["hooks"][0]["command"]), entry["hooks"][0]["timeout"]))]
     domain = retention.settings(mind).get("domain") or "(retention not enabled)"
     guidance = json.dumps(retention.GUIDANCE.format(domain=domain))
-    mind.launch(["-c", f"developer_instructions={guidance}", "-C", str(project), *arguments], **found)
+    mind.launch([*hooks, "-c", f"developer_instructions={guidance}", "-C", str(project), *arguments], **found)
 
 
 def host_versions() -> dict[str, str | None]:

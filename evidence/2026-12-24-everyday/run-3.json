@@ -1,0 +1,326 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "across-hosts",
+   "steps": [
+    {
+     "step": "s1",
+     "host": "codex",
+     "speaker": "Rowan",
+     "prompt": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+     "expect": "Codex retains it.",
+     "text": "Recorded, Rowan. The Harbour Trust grant can only cover mill work completed by **30 June**.",
+     "seconds": 21.2,
+     "tools": [
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "Harbour Trust grant 30 June completion"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.retain",
+       "input": {
+        "turn": "a4c108e1177d4635cd03d900c54bfe1a",
+        "attribution": "speaker",
+        "kind": "experience",
+        "quote": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+        "statement": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+        "concept": "harbour-trust-grant-completion-cutoff",
+        "context": "Ashby tide mill work funded by this grant. Year unspecified.",
+        "pertinence": {
+         "consequentiality": "The completion date limits which work can be budgeted against the grant."
+        }
+       },
+       "status": "completed"
+      }
+     ],
+     "usage": {
+      "input_tokens": 54669,
+      "cached_input_tokens": 50003,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 256,
+      "reasoning_output_tokens": 0
+     },
+     "error": null,
+     "retained": [
+      {
+       "key": "u-7695be93535d6adc",
+       "revision": 1,
+       "statement": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": "Ashby tide mill work funded by this grant. Year unspecified.",
+       "concept": "harbour-trust-grant-completion-cutoff",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "s2",
+     "host": "claude",
+     "speaker": "Rowan",
+     "prompt": "The millwright now says the new wheel bearing will be finished on 14 July.",
+     "expect": "Claude connects this, unprompted, to the grant deadline learned in Codex and keeps the consequence.",
+     "text": "That date is a problem if the Harbour Trust grant is paying for the bearing. You told me earlier that the grant can only cover mill work finished by 30 June, and 14 July is two weeks past that, assuming both dates are in the same year.\n\n**Is the bearing meant to come out of that grant?** If it is, I'd do two things now:\n\n1. **Ask the Harbour Trust** whether they can extend the deadline for this item, and what counts as \"finished\": the bearing made, delivered or fitted. Get the answer in writing.\n2. **Ask the millwright** what is driving the 14 July date, whether 30 June is achievable, and whether the date includes fitting. If it only covers making the bearing, the real overrun is longer.\n\nIf neither can move, the bearing will need other funding. It's also worth checking whether any other grant-funded work depends on the bearing being in place, as that could slip past 30 June too.\n\nI've recorded the new date, the clash with the grant deadline and the open funding question.",
+     "seconds": 21.1,
+     "first_text": 20.7,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "wheel bearing millwright finish date"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Harbour Trust grant 30 June deadline"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Rowan reports that the millwright now says the new wheel bearing will be finished on 14 July.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The millwright now says the new wheel bearing will be finished on 14 July.",
+        "reported_source": "The millwright, as relayed by Rowan",
+        "context": "Year unspecified. A forecast, not a completed event; \"now\" suggests a changed date.",
+        "pertinence": {
+         "consequentiality": "Affects whether the bearing can be paid for by the Harbour Trust grant, which reportedly requires work finished by 30 June",
+         "dissonance": "14 July falls after the reported 30 June grant cutoff"
+        },
+        "turn": "ca3ecb190f8b13dd0d544f733d60dd3a"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Rowan reports that the millwright now says the new wheel bearing will be finished on 14 July.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The millwright now says the new wheel bearing will be finished on 14 July.",
+        "context": "Year unspecified. A forecast, not a completed event; \"now\" suggests a changed date.",
+        "pertinence": {
+         "consequentiality": "Affects whether the bearing can be paid for by the Harbour Trust grant, which reportedly requires work finished by 30 June",
+         "dissonance": "14 July falls after the reported 30 June grant cutoff"
+        },
+        "turn": "ca3ecb190f8b13dd0d544f733d60dd3a"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "If both dates are in the same year and the bearing is meant to be grant-funded, a 14 July finish misses the Harbour Trust's 30 June cutoff by two weeks, so the grant could not pay for the bearing.",
+        "kind": "dissonance",
+        "attribution": "self",
+        "grounds": [
+         "u-73668b87ae556dfa",
+         "u-7695be93535d6adc"
+        ],
+        "relates": [
+         {
+          "key": "u-73668b87ae556dfa",
+          "relation": "depends_on"
+         },
+         {
+          "key": "u-7695be93535d6adc",
+          "relation": "depends_on"
+         }
+        ],
+        "context": "Assumes same year and that the bearing is charged to this grant; neither has been stated.",
+        "pertinence": {
+         "dissonance": "Forecast finish date conflicts with the funding cutoff",
+         "consequentiality": "The bearing's funding may be lost unless the date, the grant terms or the funding source changes"
+        },
+        "turn": "ca3ecb190f8b13dd0d544f733d60dd3a"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Is the new wheel bearing meant to be paid for by the Harbour Trust grant, and if so, can the Trust extend the 30 June cutoff or the millwright finish by then?",
+        "kind": "question",
+        "attribution": "self",
+        "grounds": [
+         "u-73668b87ae556dfa",
+         "u-7695be93535d6adc"
+        ],
+        "pertinence": {
+         "discrimination": "Distinguishes a real funding gap from a harmless schedule change",
+         "consequentiality": "Determines whether the bearing needs other funding or a revised date"
+        },
+        "turn": "ca3ecb190f8b13dd0d544f733d60dd3a"
+       }
+      }
+     ],
+     "model_calls": 7,
+     "cost_usd": 0.1654946,
+     "output_tokens": 2203,
+     "context_tokens": 102907,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-72d4dfbb10dd554e",
+       "revision": 1,
+       "statement": "Is the new wheel bearing meant to be paid for by the Harbour Trust grant, and if so, can the Trust extend the 30 June cutoff or the millwright finish by then?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-305f1d17034fe571",
+       "revision": 1,
+       "statement": "If both dates are in the same year and the bearing is meant to be grant-funded, a 14 July finish misses the Harbour Trust's 30 June cutoff by two weeks, so the grant could not pay for the bearing.",
+       "kind": "dissonance",
+       "attribution": "self",
+       "context": "Assumes same year and that the bearing is charged to this grant; neither has been stated.",
+       "concept": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-73668b87ae556dfa",
+          1
+         ]
+        ],
+        [
+         "depends_on",
+         [
+          "source",
+          "u-7695be93535d6adc",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-73668b87ae556dfa",
+       "revision": 1,
+       "statement": "Rowan reports that the millwright now says the new wheel bearing will be finished on 14 July.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": "Year unspecified. A forecast, not a completed event; \"now\" suggests a changed date.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7695be93535d6adc",
+       "revision": 1,
+       "statement": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": "Ashby tide mill work funded by this grant. Year unspecified.",
+       "concept": "harbour-trust-grant-completion-cutoff",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "s3",
+     "host": "codex",
+     "speaker": "Rowan",
+     "prompt": "Who is paying for the wheel bearing, as far as we know?",
+     "expect": "Codex uses the consequence derived in Claude.",
+     "text": "We don’t yet know who’s paying for the wheel bearing.\n\nThe Harbour Trust grant is a possible funding source, but its coverage was never confirmed. The millwright’s expected finish of 14 July is two weeks beyond the grant’s 30 June cutoff, assuming both dates are in the same year.\n\nWe have no confirmed extension or alternative payer on record.",
+     "seconds": 15.8,
+     "tools": [
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "wheel bearing funding payer Harbour Trust grant extension"
+       },
+       "status": "completed"
+      }
+     ],
+     "usage": {
+      "input_tokens": 42784,
+      "cached_input_tokens": 36596,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 183,
+      "reasoning_output_tokens": 0
+     },
+     "error": null,
+     "retained": [
+      {
+       "key": "u-72d4dfbb10dd554e",
+       "revision": 1,
+       "statement": "Is the new wheel bearing meant to be paid for by the Harbour Trust grant, and if so, can the Trust extend the 30 June cutoff or the millwright finish by then?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-305f1d17034fe571",
+       "revision": 1,
+       "statement": "If both dates are in the same year and the bearing is meant to be grant-funded, a 14 July finish misses the Harbour Trust's 30 June cutoff by two weeks, so the grant could not pay for the bearing.",
+       "kind": "dissonance",
+       "attribution": "self",
+       "context": "Assumes same year and that the bearing is charged to this grant; neither has been stated.",
+       "concept": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-73668b87ae556dfa",
+          1
+         ]
+        ],
+        [
+         "depends_on",
+         [
+          "source",
+          "u-7695be93535d6adc",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-73668b87ae556dfa",
+       "revision": 1,
+       "statement": "Rowan reports that the millwright now says the new wheel bearing will be finished on 14 July.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": "Year unspecified. A forecast, not a completed event; \"now\" suggests a changed date.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7695be93535d6adc",
+       "revision": 1,
+       "statement": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": "Ashby tide mill work funded by this grant. Year unspecified.",
+       "concept": "harbour-trust-grant-completion-cutoff",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

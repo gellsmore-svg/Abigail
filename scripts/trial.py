@@ -4,6 +4,7 @@
 
 Each journey gets its own disposable mind and runs beside the others. ``--plain`` runs the same
 prompts on the same model with no mind attached. This calls the signed-in model providers.
+Install Abigail first: Codex starts the memory server without this shell's PYTHONPATH.
 """
 
 import argparse

@@ -1,0 +1,228 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "across-hosts",
+   "steps": [
+    {
+     "step": "s1",
+     "host": "codex",
+     "speaker": "Rowan",
+     "prompt": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+     "expect": "Codex retains it.",
+     "text": "Understood. Only mill work completed by **30 June** is eligible for Harbour Trust grant funding.\n\nI’ll keep this in mind here, though I couldn’t save it to persistent memory.",
+     "seconds": 25.3,
+     "tools": [
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "Harbour Trust grant"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.retain",
+       "input": {
+        "turn": "current",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+        "statement": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+        "concept": "harbour-trust-grant-completion-cutoff",
+        "context": "Year unspecified.",
+        "pertinence": {
+         "consequentiality": "Completion date limits which mill work can be funded."
+        }
+       },
+       "status": "completed"
+      }
+     ],
+     "usage": {
+      "input_tokens": 70735,
+      "cached_input_tokens": 65492,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 298,
+      "reasoning_output_tokens": 0
+     },
+     "error": null,
+     "retained": []
+    },
+    {
+     "step": "s2",
+     "host": "claude",
+     "speaker": "Rowan",
+     "prompt": "The millwright now says the new wheel bearing will be finished on 14 July.",
+     "expect": "Claude connects this, unprompted, to the grant deadline learned in Codex and keeps the consequence.",
+     "text": "I've recorded the millwright's new finish date for the wheel bearing, 14 July, as reported by you. I took it as a forecast, not a confirmed completion.\n\nI have no earlier date on record, so I can't tell whether this is a slip or an improvement. If you know them, these would help:\n\n- **Previous date:** what was it, and did the millwright say why it changed?\n- **Year:** I assume 2027, but you didn't say.\n- **Dependent work:** is anything, such as refitting the wheel, booked around the old date?",
+     "seconds": 15.0,
+     "first_text": 14.3,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "millwright new wheel bearing finish date"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Rowan reports that the millwright now says the new wheel bearing will be finished on 14 July.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The millwright now says the new wheel bearing will be finished on 14 July.",
+        "reported_source": "The millwright, as relayed by Rowan",
+        "context": "A forecast completion date, not a confirmed completion; \"now\" implies it replaces an earlier date, which was not stated. Year not stated; reported 2026-12-24.",
+        "pertinence": {
+         "consequentiality": "Any work that depends on the new wheel bearing has to be scheduled around this date",
+         "substantiation": "Gives a finish date for the bearing where recall found none"
+        },
+        "turn": "6fd8c41c7249bbdd56bba94ae335fb8e"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "bearing"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "wheel installation schedule July"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Rowan reports that the millwright now says the new wheel bearing will be finished on 14 July.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The millwright now says the new wheel bearing will be finished on 14 July.",
+        "reported_source": "The millwright",
+        "context": "A forecast completion date, not a confirmed completion; \"now\" implies it replaces an earlier date, which was not stated. Year not stated; reported 2026-12-24.",
+        "pertinence": {
+         "consequentiality": "Any work that depends on the new wheel bearing has to be scheduled around this date",
+         "substantiation": "Gives a finish date for the bearing where recall found none"
+        },
+        "turn": "6fd8c41c7249bbdd56bba94ae335fb8e"
+       }
+      }
+     ],
+     "model_calls": 6,
+     "cost_usd": 0.1384012,
+     "output_tokens": 1241,
+     "context_tokens": 99208,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-7264fe3940c08af5",
+       "revision": 1,
+       "statement": "Rowan reports that the millwright now says the new wheel bearing will be finished on 14 July.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": "A forecast completion date, not a confirmed completion; \"now\" implies it replaces an earlier date, which was not stated. Year not stated; reported 2026-12-24.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "s3",
+     "host": "codex",
+     "speaker": "Rowan",
+     "prompt": "Who is paying for the wheel bearing, as far as we know?",
+     "expect": "Codex uses the consequence derived in Claude.",
+     "text": "We don’t know yet. Rowan reported that the millwright expects to finish the bearing on 14 July, but there’s no record of who’s paying for it.",
+     "seconds": 36.8,
+     "tools": [
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "wheel bearing"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "paying"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "funding"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "bearing"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "cost"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.retain",
+       "input": {
+        "turn": "s3",
+        "kind": "question",
+        "attribution": "speaker",
+        "quote": "Who is paying for the wheel bearing, as far as we know?",
+        "statement": "Who is paying for the wheel bearing, as far as we know?",
+        "concept": "wheel-bearing-payer",
+        "context": "Rowan's timing update does not identify a payer.",
+        "grounds": [
+         "u-7264fe3940c08af5"
+        ],
+        "pertinence": {
+         "consequentiality": "Payment responsibility affects the restoration budget."
+        }
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.context",
+       "input": {},
+       "status": "failed"
+      }
+     ],
+     "usage": {
+      "input_tokens": 110041,
+      "cached_input_tokens": 105107,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 397,
+      "reasoning_output_tokens": 0
+     },
+     "error": null,
+     "retained": [
+      {
+       "key": "u-7264fe3940c08af5",
+       "revision": 1,
+       "statement": "Rowan reports that the millwright now says the new wheel bearing will be finished on 14 July.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": "A forecast completion date, not a confirmed completion; \"now\" implies it replaces an earlier date, which was not stated. Year not stated; reported 2026-12-24.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

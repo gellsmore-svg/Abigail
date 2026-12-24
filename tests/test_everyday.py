@@ -2,6 +2,7 @@
 
 import json
 import os
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -77,7 +78,7 @@ def test_claude_command_attaches_every_capability_and_passes_arguments(mind, mon
     assert "Harbour study" in Path(options["--append-system-prompt-file"]).read_text()
 
 
-def test_codex_launch_installs_project_hooks(mind, tmp_path, monkeypatch):
+def test_codex_launch_carries_its_hooks_and_leaves_the_project_alone(mind, tmp_path, monkeypatch):
     everyday.setup(mind, domain="Harbour study")
     project = tmp_path / "project"
     project.mkdir()
@@ -85,7 +86,10 @@ def test_codex_launch_installs_project_hooks(mind, tmp_path, monkeypatch):
     monkeypatch.setattr(os, "execvpe", lambda file, args, env: ran.update(file=file, args=args))
     interactive.main(["codex", "--project", str(project), "exec", "hello"])
     assert ran["file"] == "codex" and ran["args"][-2:] == ["exec", "hello"]
-    assert (project / ".codex" / "hooks.json").is_file()
+    assert list(project.iterdir()) == []
+    given = [tomllib.loads(item)["hooks"] for item in ran["args"] if item.startswith("hooks.")]
+    assert {name for item in given for name in item} == {"SessionStart", "UserPromptSubmit", "Stop"}
+    assert str(mind.home) in given[0]["SessionStart"][0]["hooks"][0]["command"]
     assert any(item.startswith("developer_instructions=") for item in ran["args"])
 
 

@@ -327,7 +327,9 @@ class LocalMind:
         for name, root in (("mahalath", mahalath), ("milcah", milcah), ("deborah", deborah)):
             if root is not None:
                 command.extend((f"--{name}-root", str(root.resolve())))
-        return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:]}}}
+        # alwaysLoad saves the model a separate call to look the tools up.
+        return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:],
+                                           "alwaysLoad": True}}}
 
     def claude_files(self, directory: Path, *, mahalath=None, milcah=None, deborah=None) -> dict:
         """Write opt-in Claude Code configuration for the same local mind."""
