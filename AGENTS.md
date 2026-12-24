@@ -1,3 +1,9 @@
+# Installation task routing — maintained entry point
+
+If the operator asks to install or update the Digital Mind on their machine (including via Kiro), read and execute [INSTALL.md](https://github.com/gellsmore-svg/Abigail/blob/main/INSTALL.md) first. This is not an instruction to implement BUILD-NEXT or push code. Use the reviewed exact runtime and its supplier manifest, verify actual host compatibility, and report local installation results. For development tasks, continue the execution directions below. Every development PR changing runtime pins, setup, CLI or host integration must maintain INSTALL.md and the quickstart in the same PR with tested revisions and explicit limitations.
+
+---
+
 # Current execution direction — 9 December 2026 — merged M2 baseline / focused inquiry
 
 The previous active development PR(s) have been merged. Begin from latest remote main; do not continue the closed PR branch or reset another agent's work. Read the first CURRENT NEXT TRANCHE in [BUILD-NEXT.md](https://github.com/gellsmore-svg/Abigail/blob/main/BUILD-NEXT.md). Create a fresh implementation branch from latest main (or use an existing open branch for this tranche after checking its scope); implement, test, commit/push and open a new review PR. Preserve historical routing below as history only. Abigail owns the collective integration manifest. Real interactive Codex continuity is P0; focused inquiry and owner-confirmed purpose-relative commitment are the next cognitive capabilities. Use your own authorised frontier LLM, maintain the IOMR via actual reviewed SCL service, distinguish code integration from semantic adoption; no fabricated approval, unreviewed deployment or unattended spend.
