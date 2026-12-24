@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import enquiry, installer, optional, retention, suppliers
+from . import agenda, enquiry, installer, optional, retention, suppliers
 from .interactive import ADMIN, MEMORY, READER, LocalMind, atomic, exclusive_lock
 
 COGNITION = ("mahalath", "milcah", "deborah")
@@ -124,7 +124,7 @@ def claude_command(mind: LocalMind, arguments=()) -> list[str]:
     files = mind.claude_files(mind.home / "host" / "claude", **_ready(mind))
     allowed = ",".join("mcp__abigail__abigail_" + name for name in
                        ("recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny",
-                        "finish_scrutiny", *(f"enquiry_{name}" for name in enquiry.ACTIONS)))
+                        "finish_scrutiny", *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide"))
     # The = forms matter: the host reads a separate word after these options as another value.
     return ["claude", f"--mcp-config={files['mcp']}", f"--settings={files['settings']}",
             f"--append-system-prompt-file={files['guidance']}", f"--allowedTools={allowed}", *arguments]
@@ -190,9 +190,10 @@ def commands(actions) -> None:
     second.add_argument("--project", type=Path, default=Path.cwd())
     actions.add_parser("journal", help="Read what this mind retained lately.").add_argument(
         "--limit", type=int, default=20)
+    agenda.commands(actions)
 
 
-ACTIONS = ("setup", "claude", "codex", "journal")
+ACTIONS = ("setup", "claude", "codex", "journal", "agenda")
 
 
 def execute(mind: LocalMind, args, rest) -> None:
@@ -201,6 +202,8 @@ def execute(mind: LocalMind, args, rest) -> None:
         if args.action == "setup":
             print(json.dumps(setup(mind, domain=args.domain, participant=args.participant,
                                    directory=args.suppliers, ed=args.ed, corpus=args.ed_corpus), indent=2, ensure_ascii=False))
+        elif args.action == "agenda":
+            print(json.dumps(agenda.execute(mind, args), indent=2, ensure_ascii=False))
         elif args.action == "claude":
             claude(mind, rest)
         elif args.action == "codex":

@@ -17,7 +17,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from abigail import enquiry, everyday, retention
+from abigail import agenda, enquiry, everyday, retention
 from abigail.interactive import LocalMind
 
 
@@ -72,13 +72,15 @@ def _codex(command, cwd, env, seconds):
             "error": None if text else done.stderr[-600:]}
 
 
-def journey(case, domain, work, plain, guidance, seconds, model, ed):
+def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=None):
     """Run one journey's steps in order on one mind."""
     home = work / case["id"]
     home.mkdir(exist_ok=True)
     mind = LocalMind(home / "mind")
     if not plain and not mind.profile.exists():
         everyday.setup(mind, domain=case.get("domain", domain), directory=work / "suppliers", **ed)
+        if waiting:
+            agenda.Agenda.receive(mind, waiting)
     records = []
     for step in case["steps"]:
         project = home / step["id"]
@@ -111,6 +113,8 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed):
             if ed:
                 desk = enquiry.Enquiry(mind, enquiry.Ed(**enquiry.configured(mind)))
                 row["enquiries"] = [desk.read(item["enquiry"]) for item in desk.listing()]
+            if waiting:
+                row["agenda"] = agenda.Agenda(mind)._decided()
         records.append(row)
         print(f"{case['id']} {step['id']} {host} {row['seconds']}s", file=sys.stderr, flush=True)
     return {"id": case["id"], "steps": records}
@@ -140,7 +144,8 @@ def main():
             everyday.setup(LocalMind(work / "first"), domain="setup" if not (work / "first").exists() else None,
                            directory=work / "suppliers")
         done = list(pool.map(lambda case: journey(case, cases["domain"], work, args.plain, args.guidance,
-                                                  args.seconds, args.model, ed), chosen))
+                                                  args.seconds, args.model, ed,
+                                                  Path(cases["agenda"]) if "agenda" in cases else None), chosen))
         text = json.dumps({"condition": "plain" if args.plain else "abigail",
                            "guidance": str(args.guidance) if args.guidance else None, "journeys": done},
                           indent=1, ensure_ascii=False)

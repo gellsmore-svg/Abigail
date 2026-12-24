@@ -556,7 +556,8 @@ and never take an external action because something was retained. Use recall whe
 
 def guidance(mind) -> str:
     """The standing guidance for a host session with this mind."""
-    from . import enquiry
+    from . import agenda, enquiry
 
     domain = settings(mind).get("domain") or "(retention not enabled)"
-    return GUIDANCE.format(domain=domain) + (enquiry.GUIDANCE if enquiry.configured(mind) else "")
+    return GUIDANCE.format(domain=domain) + (
+        enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "")

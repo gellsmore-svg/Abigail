@@ -201,7 +201,7 @@ class LocalMind:
                 engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
             if (name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}
-                    or name.startswith("abigail.enquiry_")):
+                    or name.startswith(("abigail.enquiry_", "abigail.agenda_"))):
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 
@@ -596,8 +596,12 @@ class LocalMind:
                         return {"status": "refused", "reason": str(error)}
 
                 handlers["abigail.select_inquiry"] = select
-        from . import enquiry, everyday
+        from . import agenda, enquiry, everyday
 
+        if not read_only and retention.settings(self).get("enabled") and agenda.received(self):
+            declared, handled = agenda.tools(capability, self)
+            tools.extend(declared)
+            handlers.update(handled)
         if not read_only and retention.settings(self).get("enabled") and enquiry.configured(self):
             everyday.export_roots(self, replace=True)
             declared, handled = enquiry.tools(capability, self)
@@ -663,6 +667,7 @@ class LocalMind:
                 automatic.append("abigail.select_inquiry")
             if enquiry.configured(self):
                 automatic.extend(f"abigail.enquiry_{name}" for name in enquiry.ACTIONS)
+            automatic.extend(("abigail.agenda_find", "abigail.agenda_decide"))
             overrides = ",".join(f'"{tool}"={{approval_mode="approve"}}' for tool in automatic)
             config.extend(("-c", "mcp_servers.abigail.tools={" + overrides + "}"))
         executable = [

@@ -18,6 +18,7 @@ import subprocess
 from datetime import UTC, datetime
 
 from . import retention
+from .agenda import Agenda, received
 from .boundary import Unavailable, require
 from .intent_store import module
 from .interactive import ADMIN
@@ -100,6 +101,8 @@ class Enquiry:
             "discriminating": discriminating, "source_kinds": "The biblical text, its wording and grammar, from Ed",
             "stopping": [reopen_when], "private_note": "", "label": "live", "budget": budget,
         }, {**HARD_LIMITS, "queries": CONSULTATIONS})
+        if agenda is not None:
+            agenda = Agenda(self.mind)._known(agenda) if received(self.mind) else None
         record = self.notebook.job(job)
         if "ed" in record:
             return {"status": "already open", "enquiry": job, **self._summary(record)}
@@ -110,6 +113,7 @@ class Enquiry:
         record["agenda"] = agenda
         record["memory"] = {"question": kept["reference"][1] if "reference" in kept else None}
         self.notebook.save(record)
+        self._tell_agenda(record, "taken up", "in progress", reopen_when)
         return {"status": "open", "enquiry": job, "question_in_memory": kept,
                 "next": "Consult Ed for the passages that bear on each reading, including what could count against yours."}
 
@@ -341,6 +345,7 @@ class Enquiry:
             disposition, kept = "deferred", f"No position yet. {public}"
         self.notebook.save(record)
         self._finish(record, disposition, statement, reopen_when)
+        self._tell_agenda(record, "investigated" if outcome == "position" else "deferred", kept, reopen_when)
         result["claims"] = named
         result["memory"] = self._remember(enquiry, kept, reopen_when, turn)
         return result
@@ -391,6 +396,10 @@ class Enquiry:
     def _reopen(self, record):
         self.notebook.reopen(record["id"], phase=f"again-{len(record['positions'])}-{len(record['corrections'])}")
         return self.notebook.job(record["id"])
+
+    def _tell_agenda(self, record, state, outcome, reopen_when):
+        if record.get("agenda"):
+            Agenda(self.mind).enquired(record["agenda"], record["id"], state, outcome, reopen_when)
 
     def _remember(self, enquiry, statement, reopen_when, turn):
         """Keep the outcome in ordinary memory, so that a fresh session finds it unprompted."""
@@ -473,6 +482,7 @@ class Enquiry:
         record = self.notebook.job(enquiry)
         if pending and record["position_standing"] == "awaiting-reconsideration":
             self._reopen(record)
+            self._tell_agenda(record, "reopened", "Awaiting reconsideration, because its evidence changed.", record["reopening"])
             if turn:
                 position = self.notebook.position(enquiry)["public"]
                 self._remember(enquiry, "Awaiting reconsideration, because evidence it cited has changed in Ed. "
