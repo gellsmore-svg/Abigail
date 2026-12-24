@@ -29,6 +29,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `outcome-reciprocal-reflection` (planned) Mutual clarification and reflective understanding
 - `outcome-semantic-intake` (planned) Captured semantic enquiries
 - `outcome-understanding-evolves` (planned) Revisable and recoverable understanding
+- `outcome-useful-to-recipient` (planned) An answer the recipient can use
 
 ## Model
 
@@ -36,6 +37,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `model-harness-cognitive-intervention` (planned) Extend the existing frontier interaction
 - `model-inspect-cuv-correspondence` (planned) Develop and revisit semantic correspondence
 - `model-negotiate-meaning` (planned) Resolve and evolve contextual meaning
+- `model-prepare-response` (planned) Prepare an answer for this person
 - `model-query-authorised-understanding` (planned) Query authorised understanding
 - `model-question-led-research` (planned) Research one open question
 - `model-quiet-period-cognition` (planned) Resume pending cognition in available capacity
@@ -46,43 +48,47 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 
 ## Requirement
 
-- `requirement-automatic-pertinent-retention` (planned) Automatic pertinent retention
+- `requirement-answer-adds-what-is-needed` (partial) Add what the recipient needs and lacks
+- `requirement-automatic-pertinent-retention` (partial) Automatic pertinent retention
 - `requirement-autonomous-cognition` (planned) Automatic cognitive retention and progress
+- `requirement-bounded-response-preparation` (implemented) Prepare within the ordinary turn
 - `requirement-cognitive-chronology` (planned) Preserve cognitive journey
 - `requirement-cognitive-purpose-coherence` (planned) Cognitive intent coherence with product purpose
-- `requirement-concordance-and-substantiation` (planned) Independent concordance and substantiation
+- `requirement-concordance-and-substantiation` (partial) Independent concordance and substantiation
 - `requirement-context-boundary` (planned) Preserve information boundaries
 - `requirement-contextual-semantic-recognition` (planned) Recognise applicable meaning
 - `requirement-controlled-public-web` (planned) Controlled public web access
 - `requirement-cuv-semantic-correspondence` (planned) Preserve non-neat semantic correspondence
 - `requirement-deferred-semantic-resolution` (planned) Support deferred semantic work
 - `requirement-dialogic-pertinence` (planned) Explore pertinence through dialogue
-- `requirement-dissonance-and-gap-enquiry` (planned) Dissonance and substantiation driven enquiry
-- `requirement-distinct-contexts` (planned) One mind, distinct attributed perspectives
+- `requirement-dissonance-and-gap-enquiry` (partial) Dissonance and substantiation driven enquiry
+- `requirement-distinct-contexts` (partial) One mind, distinct attributed perspectives
 - `requirement-evidence-grounding` (planned) Ground and distinguish meaning
 - `requirement-evidence-provenance` (planned) Preserve evidence provenance
-- `requirement-explicit-dissonance` (planned) Preserve explicit dissonance
-- `requirement-focused-inquiry-learning-and-deferral` (planned) Focused inquiry, learning and deferral
-- `requirement-frontier-harness-execution` (planned) Use active authorised frontier model
+- `requirement-explicit-dissonance` (partial) Preserve explicit dissonance
+- `requirement-focused-inquiry-learning-and-deferral` (partial) Focused inquiry, learning and deferral
+- `requirement-frontier-harness-execution` (partial) Use active authorised frontier model
+- `requirement-grounded-biblical-enquiry` (partial) Ground biblical enquiries in the text
 - `requirement-harness-during-intervention` (planned) Cognitive capabilities during reasoning
 - `requirement-harness-post-intervention` (planned) Completion consolidation
-- `requirement-harness-pre-intervention` (planned) Pre-processing cognitive context
+- `requirement-harness-pre-intervention` (partial) Pre-processing cognitive context
 - `requirement-high-pertinence-human-enquiry` (planned) Initiate only very highly pertinent human enquiries
 - `requirement-independent-pertinence` (planned) Independently assess cognitive pertinence
 - `requirement-inference-not-authority` (planned) Inference does not confer action authority
-- `requirement-inspectable-research-position` (planned) Inspect a provisional research position
+- `requirement-inspectable-research-position` (partial) Inspect a provisional research position
 - `requirement-intention-ownership` (planned) Preserve intention ownership
-- `requirement-one-mind` (planned) One mind across participants
+- `requirement-one-mind` (partial) One mind across participants
 - `requirement-portable-quiet-worker` (planned) Bounded portable quiet-period execution
-- `requirement-position-as-evolving-reasoning` (planned) Position as evolving reasoning
+- `requirement-position-as-evolving-reasoning` (partial) Position as evolving reasoning
 - `requirement-position-commitment-authority-separation` (planned) Separate position, commitment and governing authority
 - `requirement-qualitative-pertinence` (planned) Qualitative five-dimensional pertinence
-- `requirement-question-led-research` (planned) Question-led research
+- `requirement-question-led-research` (partial) Question-led research
 - `requirement-quiet-work-integrity` (planned) Retain and resume quiet cognitive work
+- `requirement-recipient-understanding-evidence` (partial) Ground judgements about a recipient
 - `requirement-reciprocal-correction` (planned) Learn from clarification without overriding agency
 - `requirement-reflective-contribution` (planned) Support reflective understanding
-- `requirement-research-reconsideration` (planned) Reconsider affected research claims
-- `requirement-revisable-understanding` (planned) Revise understanding with evidence
+- `requirement-research-reconsideration` (partial) Reconsider affected research claims
+- `requirement-revisable-understanding` (partial) Revise understanding with evidence
 - `requirement-semantic-evolution` (planned) Propose governed semantic evolution
 - `requirement-semantic-evolution-reconsideration` (planned) Trigger cognitive reconsideration on semantic evolution
 - `requirement-semantic-intake` (planned) Scan every input
@@ -90,6 +96,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-semantic-negotiation` (planned) Negotiate consequential distinctions
 - `requirement-semantic-revision-continuity` (planned) Preserve semantic chronology
 - `requirement-source-assessment` (planned) Assess sources by named dimensions
+- `requirement-waiting-questions` (partial) Choose among waiting questions by pertinence
 
 ## Actor
 
@@ -99,6 +106,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 
 - `system-abigail` (planned) Abigail
 - `system-authorised-evidence` (planned) Authorised evidence interface
+- `system-ed-evidence` (planned) Ed biblical evidence interface
 - `system-frontier-harness` (planned) Authorised frontier harness
 - `system-public-web` (planned) Public web boundary
 - `system-semantic-differentiation` (planned) Governed semantic differentiation interface
@@ -125,11 +133,16 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `model-negotiate-meaning-involves-system-abigail` involves: `model-negotiate-meaning` → `system-abigail`
 - `model-negotiate-meaning-involves-system-semantic-differentiation` involves: `model-negotiate-meaning` → `system-semantic-differentiation`
 - `model-negotiate-meaning-serves-outcome-contextual-semantic-resolution` serves: `model-negotiate-meaning` → `outcome-contextual-semantic-resolution`
+- `model-prepare-response-involves-actor-context-participant` involves: `model-prepare-response` → `actor-context-participant`
+- `model-prepare-response-involves-system-abigail` involves: `model-prepare-response` → `system-abigail`
+- `model-prepare-response-involves-system-frontier-harness` involves: `model-prepare-response` → `system-frontier-harness`
+- `model-prepare-response-serves-outcome-useful-to-recipient` serves: `model-prepare-response` → `outcome-useful-to-recipient`
 - `model-query-authorised-understanding-involves-actor-context-participant` involves: `model-query-authorised-understanding` → `actor-context-participant`
 - `model-query-authorised-understanding-involves-system-abigail` involves: `model-query-authorised-understanding` → `system-abigail`
 - `model-query-authorised-understanding-serves-outcome-bounded-understanding` serves: `model-query-authorised-understanding` → `outcome-bounded-understanding`
 - `model-question-led-research-involves-actor-context-participant` involves: `model-question-led-research` → `actor-context-participant`
 - `model-question-led-research-involves-system-abigail` involves: `model-question-led-research` → `system-abigail`
+- `model-question-led-research-involves-system-ed-evidence` involves: `model-question-led-research` → `system-ed-evidence`
 - `model-question-led-research-involves-system-public-web` involves: `model-question-led-research` → `system-public-web`
 - `model-question-led-research-serves-outcome-inspectable-research-position` serves: `model-question-led-research` → `outcome-inspectable-research-position`
 - `model-quiet-period-cognition-involves-system-abigail` involves: `model-quiet-period-cognition` → `system-abigail`
@@ -174,11 +187,14 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `outcome-semantic-intake-delivers-intent-autonomous-understanding` delivers: `outcome-semantic-intake` → `intent-autonomous-understanding`
 - `outcome-semantic-intake-delivers-intent-differentiate-meaning` delivers: `outcome-semantic-intake` → `intent-differentiate-meaning`
 - `outcome-understanding-evolves-delivers-intent-continuity` delivers: `outcome-understanding-evolves` → `intent-continuity`
+- `outcome-useful-to-recipient-delivers-intent-reciprocal-understanding` delivers: `outcome-useful-to-recipient` → `intent-reciprocal-understanding`
+- `requirement-answer-adds-what-is-needed-specifies-model-prepare-response` specifies: `requirement-answer-adds-what-is-needed` → `model-prepare-response`
 - `requirement-automatic-pertinent-retention-specifies-model-reflect-on-evidence` specifies: `requirement-automatic-pertinent-retention` → `model-reflect-on-evidence`
 - `requirement-automatic-pertinent-retention-specifies-model-revisit-understanding` specifies: `requirement-automatic-pertinent-retention` → `model-revisit-understanding`
 - `requirement-autonomous-cognition-specifies-model-inspect-cuv-correspondence` specifies: `requirement-autonomous-cognition` → `model-inspect-cuv-correspondence`
 - `requirement-autonomous-cognition-specifies-model-quiet-period-cognition` specifies: `requirement-autonomous-cognition` → `model-quiet-period-cognition`
 - `requirement-autonomous-cognition-specifies-model-reflect-on-evidence` specifies: `requirement-autonomous-cognition` → `model-reflect-on-evidence`
+- `requirement-bounded-response-preparation-specifies-model-prepare-response` specifies: `requirement-bounded-response-preparation` → `model-prepare-response`
 - `requirement-cognitive-chronology-specifies-model-establish-understanding` specifies: `requirement-cognitive-chronology` → `model-establish-understanding`
 - `requirement-cognitive-chronology-specifies-model-harness-cognitive-intervention` specifies: `requirement-cognitive-chronology` → `model-harness-cognitive-intervention`
 - `requirement-cognitive-chronology-specifies-model-inspect-cuv-correspondence` specifies: `requirement-cognitive-chronology` → `model-inspect-cuv-correspondence`
@@ -230,6 +246,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-focused-inquiry-learning-and-deferral-specifies-model-revisit-understanding` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-revisit-understanding`
 - `requirement-frontier-harness-execution-specifies-model-harness-cognitive-intervention` specifies: `requirement-frontier-harness-execution` → `model-harness-cognitive-intervention`
 - `requirement-frontier-harness-execution-specifies-model-quiet-period-cognition` specifies: `requirement-frontier-harness-execution` → `model-quiet-period-cognition`
+- `requirement-grounded-biblical-enquiry-specifies-model-question-led-research` specifies: `requirement-grounded-biblical-enquiry` → `model-question-led-research`
 - `requirement-harness-during-intervention-specifies-model-harness-cognitive-intervention` specifies: `requirement-harness-during-intervention` → `model-harness-cognitive-intervention`
 - `requirement-harness-post-intervention-specifies-model-harness-cognitive-intervention` specifies: `requirement-harness-post-intervention` → `model-harness-cognitive-intervention`
 - `requirement-harness-pre-intervention-specifies-model-harness-cognitive-intervention` specifies: `requirement-harness-pre-intervention` → `model-harness-cognitive-intervention`
@@ -259,6 +276,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-qualitative-pertinence-specifies-model-reflect-on-evidence` specifies: `requirement-qualitative-pertinence` → `model-reflect-on-evidence`
 - `requirement-question-led-research-specifies-model-question-led-research` specifies: `requirement-question-led-research` → `model-question-led-research`
 - `requirement-quiet-work-integrity-specifies-model-quiet-period-cognition` specifies: `requirement-quiet-work-integrity` → `model-quiet-period-cognition`
+- `requirement-recipient-understanding-evidence-specifies-model-prepare-response` specifies: `requirement-recipient-understanding-evidence` → `model-prepare-response`
 - `requirement-reciprocal-correction-specifies-model-reflect-together` specifies: `requirement-reciprocal-correction` → `model-reflect-together`
 - `requirement-reflective-contribution-specifies-model-reflect-together` specifies: `requirement-reflective-contribution` → `model-reflect-together`
 - `requirement-research-reconsideration-specifies-model-question-led-research` specifies: `requirement-research-reconsideration` → `model-question-led-research`
@@ -273,3 +291,4 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-semantic-negotiation-specifies-model-negotiate-meaning` specifies: `requirement-semantic-negotiation` → `model-negotiate-meaning`
 - `requirement-semantic-revision-continuity-specifies-model-inspect-cuv-correspondence` specifies: `requirement-semantic-revision-continuity` → `model-inspect-cuv-correspondence`
 - `requirement-source-assessment-specifies-model-question-led-research` specifies: `requirement-source-assessment` → `model-question-led-research`
+- `requirement-waiting-questions-specifies-model-question-led-research` specifies: `requirement-waiting-questions` → `model-question-led-research`

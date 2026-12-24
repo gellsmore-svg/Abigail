@@ -295,3 +295,17 @@ This is the only independent list. Refer to a question by its ID.
 - Blocks: None
 - Resolution: unresolved
 - Evidence: abigail-consonance-20261211:design-work/initial-product-iomr/RELATIONAL-CONSONANCE-20261211.md#Open modelling direction — relational consonance
+
+## OQ-022
+
+- ID: OQ-022
+- Question: Should Abigail keep particulars a person mentions in passing, so that a later session can continue from them?
+- Context: In trials a person gave a pond level in one session and expected it in the next. Abigail had not kept it. Keeping more would help continuity. It would also store more of what people say, including things that are not pertinent to the domain.
+- Raised by: Claude Opus 5.6
+- Date raised: 2026-12-24
+- Status: open
+- Risk Level: Medium
+- Owner: Graham
+- Blocks: requirement-automatic-pertinent-retention
+- Resolution: unresolved
+- Evidence: abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Limits

@@ -1174,5 +1174,82 @@
     "to": "model-question-led-research",
     "rationale": "This constraint governs the question-led research interaction.",
     "id": "requirement-inspectable-research-position-specifies-model-question-led-research"
+  },
+  {
+    "type": "delivers",
+    "from": "outcome-useful-to-recipient",
+    "to": "intent-reciprocal-understanding",
+    "rationale": "An answer shaped to what a person understands helps them develop their own understanding.",
+    "id": "outcome-useful-to-recipient-delivers-intent-reciprocal-understanding"
+  },
+  {
+    "type": "serves",
+    "from": "model-prepare-response",
+    "to": "outcome-useful-to-recipient",
+    "rationale": "Settling wants, shared understanding and additions first yields a usable answer.",
+    "id": "model-prepare-response-serves-outcome-useful-to-recipient"
+  },
+  {
+    "type": "involves",
+    "from": "model-prepare-response",
+    "to": "actor-context-participant",
+    "rationale": "Takes part in preparing and receiving the answer.",
+    "id": "model-prepare-response-involves-actor-context-participant"
+  },
+  {
+    "type": "involves",
+    "from": "model-prepare-response",
+    "to": "system-abigail",
+    "rationale": "Takes part in preparing and receiving the answer.",
+    "id": "model-prepare-response-involves-system-abigail"
+  },
+  {
+    "type": "involves",
+    "from": "model-prepare-response",
+    "to": "system-frontier-harness",
+    "rationale": "Takes part in preparing and receiving the answer.",
+    "id": "model-prepare-response-involves-system-frontier-harness"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-recipient-understanding-evidence",
+    "to": "model-prepare-response",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-recipient-understanding-evidence-specifies-model-prepare-response"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-answer-adds-what-is-needed",
+    "to": "model-prepare-response",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-answer-adds-what-is-needed-specifies-model-prepare-response"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-bounded-response-preparation",
+    "to": "model-prepare-response",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-bounded-response-preparation-specifies-model-prepare-response"
+  },
+  {
+    "type": "involves",
+    "from": "model-question-led-research",
+    "to": "system-ed-evidence",
+    "rationale": "A biblical question is investigated through Ed when a person has connected it.",
+    "id": "model-question-led-research-involves-system-ed-evidence"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-grounded-biblical-enquiry",
+    "to": "model-question-led-research",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-grounded-biblical-enquiry-specifies-model-question-led-research"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-waiting-questions",
+    "to": "model-question-led-research",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-waiting-questions-specifies-model-question-led-research"
   }
 ]

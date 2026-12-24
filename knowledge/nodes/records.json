@@ -498,7 +498,7 @@
     "type": "Requirement",
     "name": "Preserve explicit dissonance",
     "description": "Abigail SHALL expose conflicting claims and intentions with their relevant context and grounds, without manufacturing agreement or assuming which is true. Abigail SHALL distinguish disputes about premises or values, meaning, grounds, warrants, applicability, conclusions or intentions. Record the locus as uncertain when evidence is insufficient and retain distinct attribution, including for any reconstructed premise.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
@@ -506,30 +506,33 @@
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
         "abigail-vision:README.md#Vision",
         "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
-        "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
+        "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+        "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
       ],
       "acceptance": "Given two incompatible assertions and different levels of grounds, retain both and explain the dissonance; unresolved conflict is inspectable and is not silently collapsed into a consensus. Given one participant who shares the premise but contests the warrant and another who contests the premise, identify the difference and preserve conditional or competing understandings. In an ambiguous case record uncertainty and keep a reconstructed premise distinct from a participant's statement or adoption. M3.3 proposal. Record competing readings by identity with grounds, scope, precise incompatibility, uncertainty, discriminating evidence and reopening condition. Revisit the same dispute on clarification. Preserve typed negative propositions separately from absent and unexamined links. M3.3.1 proposal. A source correction does not delete the earlier dispute revision. Both sides, the opposing ground recorded on that revision, contextual evidence and the reopening condition remain inspectable. A later proposal may narrow the dispute or assign a different role. It does not rewrite the earlier revision, and it does not have to settle the dispute.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
-            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "f73778bb8706f78960aca630becb4916ed48ace7d9e119eb51d5cc938f8e55fd"
         }
-      ]
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
     }
   },
   {
@@ -612,7 +615,7 @@
     "type": "Requirement",
     "name": "Revise understanding with evidence",
     "description": "Abigail SHALL update relevant understanding when evidence warrants change, retain identity where meaning persists and preserve earlier interpretations, grounds and uncertainty. Preserve earlier semantic interpretations of the same evidence and make current applicable understanding explicit, retaining meaningful contextual alternatives and unresolved dissonance. Abigail SHALL preserve the identity, references to underlying entities, assertions and relationships, grounds, uncertainty and dependencies of persistent CUVs across contextual uses. A change in contextual value, selection or presentation leaves the underlying contribution intact. Track a change in conceptual meaning explicitly in recorded history.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
@@ -621,31 +624,34 @@
         "abigail-vision:README.md#Vision",
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Evolving semantic understanding",
         "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
-        "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls"
+        "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls",
+        "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
       ],
       "acceptance": "Given a correction and an unrelated assertion, revise or qualify the affected interpretation, preserve unrelated meaning, show why it changed and distinguish unresolved conflicting evidence. Given an initial inferred relationship and later information that changes its interpretation, preserve the original source and earlier interpretation with grounds, expose the applicable revised view and any unresolved alternative, and leave unrelated meaning intact. A later interpretation is not automatically authoritative. Reuse one grounded CUV in two authorised contexts and derive a second contribution that depends on it. Preserve shared meaning and uncertainty across both views. Show a newly grounded relationship over unchanged source evidence that qualifies a prior inference, and inspect both recorded interpretations. A repeat with unchanged grounds supplies no additional information. Use distinct evaluator controls for acquisition with integration, grounded discovery over already assimilated facts, an attributable correction, and repetition with unchanged grounds. Verify changed applicable inference and chronological visibility where warranted. Assess these controls qualitatively for the first fixture. Relational differentiation proposal. Keep simultaneous relationship assessments separate by direction, extensible type, purpose and applicability. Inspect establishment, inference, an unexamined possibility, examination without substantiation and explicit contradiction. Preserve each earlier reading and its sources. M3.1 proposal. Trace a cognitive identity through changing labels, independently acquired grounds, re-attribution of an original source and a deliberate split. Require explicit lineage, correct isolation of child grounds and direct concept-centred navigation after restart. M3.2 proposal. Invalidate affected contributions after correction, contest, withdrawal or split. Require fresh grounds and permission before reusing a child. Preserve exact protected lineage and independent sources.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The learning-slice wording and evaluation are inferred from the 7 December owner discussion and issue #2.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Evolving semantic understanding",
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
-            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls"
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls",
+            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "d11af370a5e7c2c3de09ab7630f763be34753fa2e7513b5688e4799725661771"
         }
-      ]
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
     }
   },
   {
@@ -964,7 +970,7 @@
     "type": "Requirement",
     "name": "One mind, distinct attributed perspectives",
     "description": "Abigail SHALL operate as one individual AI mind whether interacting with one person or several. It SHALL distinguish its own evolving understanding from the statements, positions and intentions of other contributors, retaining differences and unresolved dissonance within the same mind. Contextual applicability and genuinely required information boundaries are distinct from the identity of the mind. It SHALL NOT require separate cognitive worlds for individual participants.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
@@ -972,31 +978,34 @@
         "abigail-vision:README.md#Vision",
         "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Organisational attribution and consequential dissonance",
         "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
-        "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
+        "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
+        "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
       ],
       "acceptance": "Given two people who provide conflicting accounts and one whose identity is unknown, retain the accounts and their attribution where available within one mind. Develop a revisable understanding without manufacturing agreement, separate worlds or a fabricated source identity. Fresh-session recall preserves the relevant distinctions. M3.2 proposal. Compare independently governed concepts without relocating their authority, meaning, provenance or applicability. Demonstrate several contributors per pattern and several patterns per contributor.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": null,
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
             "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Organisational attribution and consequential dissonance",
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
-            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
+            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "89132872f4170b4677976ab23eebb3449317467668e964401e8f994505cbfb51"
         }
-      ]
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
     }
   },
   {
@@ -2108,31 +2117,34 @@
     "type": "Requirement",
     "name": "Pre-processing cognitive context",
     "description": "Abigail SHALL support pre-processing of authorised input at the frontier harness submission boundary, registering input and semantic candidates and supplying relevant prior understanding and cognitive instructions before the model processes it.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
-        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points",
+        "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
       ],
       "acceptance": "Exercise actual submission adapter with applicable and irrelevant prior CUVs, exact input reference, unavailable service, and absent versus denied evidence. No requirement to resolve every term before replying.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": null,
           "evidence": [
-            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points",
+            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "ffe3f9c9ec928c86cd91ecc9278696ea1358fbc2e5ded56379e82c22202f733e"
         }
-      ]
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
     }
   },
   {
@@ -2204,31 +2216,34 @@
     "type": "Requirement",
     "name": "Use active authorised frontier model",
     "description": "For model-dependent cognitive work Abigail SHALL use the actual authorised frontier model of the executing harness as the primary reasoning path, without a compulsory local-model dependency or automatic downgrade to a smaller model. Model/provider binding remains configurable.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
-        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Frontier execution contract"
+        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Frontier execution contract",
+        "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
       ],
       "acceptance": "Run independent synthetic cases through a real authorised frontier harness, record actual route, model, input and output, and distinguish deterministic tests from live evidence. Demonstrate unavailable route remains explicit and pending work survives without fabricated or fallback output.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": null,
           "evidence": [
-            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Frontier execution contract"
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Frontier execution contract",
+            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "48a2f1c861d7775a2fa00cebe303e4222561ee6324e135962735f3788894c06c"
         }
-      ]
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
     }
   },
   {
@@ -2304,34 +2319,36 @@
     "type": "Requirement",
     "name": "Position as evolving reasoning",
     "description": "Abigail SHALL represent its own current orientation of understanding as a revisable reasoning structure within one mind, distinguishing its own position from expressed or inferred positions of others, including uncertain attribution. Retain available grounds, warrants, applicability, uncertainty and chronology. Holding, developing and retaining pertinent understanding within an authorised domain SHALL NOT require individual approval.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
         "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Position is inherent",
         "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Optional personal attribution — owner clarification",
-        "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
+        "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
+        "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
       ],
       "acceptance": "Given conflicting attributed and unattributed input, preserve alternative expressed positions, provenance and dissonance within one mind; develop and revise its own position on grounded relationships without overwriting prior evidence or attributing its conclusions to another contributor.",
       "category": "governance",
-      "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview.",
+      "gaps": "Shown in a few enquiries. Shown in a few live sessions with invented material. How reliably it happens is not known.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": null,
           "evidence": [
             "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Position is inherent",
             "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Optional personal attribution — owner clarification",
-            "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
+            "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
+            "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "10fe48a471bc2e5dfc9156c5c8c55601beede02f7899a014be1a8585ad7487e0"
         }
       ]
     }
@@ -2341,30 +2358,32 @@
     "type": "Requirement",
     "name": "Independent concordance and substantiation",
     "description": "Abigail SHALL independently represent identified dissonance and substantiation of consequential reasoning transitions, distinguishing discordant, speculative concordant and substantively concordant positions within assessed scope, and unknown or incomplete assessment. Absence of identified contradiction SHALL NOT establish substantive support or truth; substantiation SHALL NOT be reduced to waypoint count or confidence.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
-        "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Concordance and substantiation"
+        "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Concordance and substantiation",
+        "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
       ],
       "acceptance": "Inspect a well-supported but discordant case, a concordant case with a material unsupported transition, a substantially supported concordant case, and an incompletely examined case. Preserve gaps and dissonance independently and their exact grounds, and revise assessment when factors change. M3.1 proposal. Evaluate proposals in a separate review of the evidence without the proposer's justification or polarity assignments. Preserve a review challenge, including grounds, without publishing the disputed inference as supported.",
       "category": "governance",
-      "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview.",
+      "gaps": "Shown in a few enquiries. Shown in a few live sessions with invented material. How reliably it happens is not known.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": null,
           "evidence": [
-            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Concordance and substantiation"
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Concordance and substantiation",
+            "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "af7df7fb8e4455c9caa669e459a1efe243806a782a4eb42e41e54b73e48af15d"
         }
       ]
     }
@@ -2374,30 +2393,32 @@
     "type": "Requirement",
     "name": "Dissonance and substantiation driven enquiry",
     "description": "Abigail SHALL be capable of originating pertinent cognitive enquiries from either unresolved dissonance or insufficient substantive grounds along a material reasoning transition. It SHALL preserve enquiry locus, rationale, scope, evidence and deferral, with no forced closure or compulsory approval of each cognitive thought; execution remains subject to authorised access and resource boundaries.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
-        "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Cognitive consequences"
+        "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Cognitive consequences",
+        "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
       ],
       "acceptance": "Given no known contradiction but an unsupported important transition, originate or justify deferring an enquiry without specific human instruction; given independent dissonance and gap, preserve both and show resolution of one need not resolve the other. Do not equate repeated processing or model confidence with progress. Relational differentiation proposal. Preserve a positive report and its explicit challenger together. A lexical match or spatial association alone cannot establish semantic identity, equivalence or cause. Missing evidence for one relationship leaves other types and contexts open.",
       "category": "governance",
-      "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview.",
+      "gaps": "Shown in a few enquiries. Shown in a few live sessions with invented material. How reliably it happens is not known.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": null,
           "evidence": [
-            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Cognitive consequences"
+            "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Cognitive consequences",
+            "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "9d76c937bf4271b15eea209895b04079c0d2422834075b56ace0f203d50a635a"
         }
       ]
     }
@@ -2416,23 +2437,23 @@
       ],
       "acceptance": "Develop a candidate position without per-thought approval; demonstrate the candidate remains separate from the human's or organisation's governing position, and attempts to alter authoritative records or act without authority fail. A commitment may be qualified or revisited without erasing prior records. Distinguish inquiry-worthiness from publication-worthiness and authority to act for the same speculative position.",
       "category": "governance",
-      "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview.",
+      "gaps": "No live evidence yet that a commitment is kept apart from a position.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": null,
           "evidence": [
             "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Commitment and authority",
             "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Owner clarification"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "926f919c21e8b39a38759ed89c13a034c7abbb8a4f746abaddd14ff1584f2881"
         }
       ]
     }
@@ -2442,30 +2463,32 @@
     "type": "Requirement",
     "name": "Focused inquiry, learning and deferral",
     "description": "Abigail SHALL use applicable coherence factors and meaningful substantiation gaps or dissonance to identify bounded, pertinent inquiries capable of discriminating alternatives or clarifying limits. It SHALL retain useful learning, model-scoped findings, historical hypotheses, reasons to stop or defer and evidence or capability that could make renewed inquiry pertinent, even where an explanation is not adopted. It SHALL NOT equate concordance with sufficient focus, repeated effort with progress, or deferral with falsity.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
-        "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Learning, stopping and resumption"
+        "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Learning, stopping and resumption",
+        "abigail-agenda-results-20261224:evidence/2026-12-24-agenda/RESULTS.md#Limits"
       ],
       "acceptance": "Given a speculative concordant candidate, targeted investigation produces model-scoped learning but no warrant for adopting the mechanism. Preserve the rationale and learning across restart, record reason to defer and a potential discriminating reopening condition; test unchanged evidence, non-progress, contrary evidence and inaccessible prerequisites. No automatic monitoring or resource permission. Record an operator-started exact work revision, its non-progress outcome, and what evidence would materially change that outcome. A retained opening condition carries no dispatch authority.",
       "category": "governance",
-      "gaps": "Owner direction formalised for review; assessment criteria and live implementation remain open.",
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": null,
           "evidence": [
-            "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Learning, stopping and resumption"
+            "abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Learning, stopping and resumption",
+            "abigail-agenda-results-20261224:evidence/2026-12-24-agenda/RESULTS.md#Limits"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "49725fb50202375fc870d8429834549688ee09478c34b42490554806396c7279"
         }
       ]
     }
@@ -2475,7 +2498,7 @@
     "type": "Requirement",
     "name": "Automatic pertinent retention",
     "description": "Within an authorised domain, Abigail SHALL automatically retain pertinent experience, its own derived understanding, conceptual units of value, unresolved questions and dissonance, historical learning and reopening conditions, without approval of each cognitive contribution. It SHALL retain known attribution and available exact grounds, preserve unknown attribution, distinguish observation from inference, and SHALL NOT indiscriminately archive input, store redundant records, treat retention as truth, or take or imply external action because something was retained.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken. Repeated wording with distinct grounds, grounded relationships or changed applicability can develop the same understanding. Check old wording after correction, distinguish independent reports from repetition, and preserve contextual recall with exact link candidates without implying warrant.",
@@ -2483,29 +2506,32 @@
         "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
         "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
         "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1",
-        "m28-abigail-verified:tests/test_retention.py#L240"
+        "m28-abigail-verified:tests/test_retention.py#L240",
+        "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
       ],
       "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement.",
           "evidence": [
             "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
             "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
             "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1",
-            "m28-abigail-verified:tests/test_retention.py#L240"
+            "m28-abigail-verified:tests/test_retention.py#L240",
+            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "44bbd7e4fc233aed044305dc94e51a441c770931b4a0d84fd113c5e5cac88c61"
         }
-      ]
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
     }
   },
   {
@@ -2513,35 +2539,38 @@
     "type": "Requirement",
     "name": "One mind across participants",
     "description": "Abigail SHALL operate as one individual mind across interactions with one or more people and preserve distinct perspectives and unresolved dissonance. Personal attribution is optional. When the grounds support it, preserve the distinction between the person relaying a statement and its original source, and distinguish both from Abigail's own understanding.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "acceptance": "Retain two conflicting reports and an unattributed report in the same mind. Preserve known and unknown attribution, grounds and applicable information boundaries, including when a fresh session retrieves the reports.",
       "evidence": [
         "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
         "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
-        "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
+        "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
+        "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
       ],
       "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement.",
           "evidence": [
             "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
             "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
-            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind",
+            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "277255b73ae0eea7e340043e5d3939aa069cace75827f7dd8ff7193990fe7cc1"
         }
-      ]
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
     }
   },
   {
@@ -2693,7 +2722,7 @@
     "type": "Requirement",
     "name": "Question-led research",
     "description": "Abigail SHALL store the question, purpose, authorised scope, current reading, live alternative, discriminating evidence, source kinds, budget and stopping conditions before any public query. The model MAY choose the next public query, a further fetch, a citation, counterevidence, a clarification, or a stop. Deterministic checks SHALL enforce the disclosure policy, the budget and the stopping condition. Once claims are stored, one synthesis SHALL judge them without search or fetch. The model MAY publish a position, ask a discriminating question, or stop with the uncertainty open. The limit is one call, plus at most one further call after a recoverable failure. A call that returns no operation SHALL NOT be described as a refused operation. A validation failure SHALL be described as a refused operation. A named-document position SHALL cite one current supports claim on that document. A contextual limit SHALL stay distinct from an objection. A claim beyond the document SHALL need another document with a different established origin. Two renderings SHALL NOT count as independent, and an unresolved origin SHALL stay unresolved. A supplied fixture origin SHALL stay labelled supplied and SHALL NOT be treated as that established origin. A stop or a question SHALL store its public reason with the work revision and the reopening condition. A provider failure, an interruption and an exhausted budget SHALL store a separate public reason and SHALL omit provider diagnostics. A later answer or inspection SHALL return that stored reason. A second retrieval URL is not a shared evidential origin. Abigail validates the evidence, the revisions, the authority and the publication. The host SHALL NOT supply the position wording. An answer SHALL present an undermines claim as the objection and a context claim as context. When no claim has the role undermines, the objection SHALL be empty.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "inference": "Inferred from the M3.4.1 claim-scoped synthesis, the persisted public stop, and the evidence-role presentation. Not an owner instruction and not an approved fact.",
@@ -2713,19 +2742,20 @@
         "abigail-m341-scenario:evidence/2026-12-20-m341/scenarios.json#One call judges whether a stored passage supports a reading of its named document or only a broader claim.",
         "abigail-m341-reading:evidence/2026-12-20-m341/synthesis/reading.json#\"applicability\": \"named-document\"",
         "abigail-m341-research:docs/m34-research.md#An answer presents an undermines claim as the objection and a context claim as context.",
-        "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty."
+        "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty.",
+        "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
       ],
       "acceptance": "Open a job and inspect the stored brief before the first query. A budget above the recorded ceiling is refused. When the stopping budget is reached with the question unsettled, the job records the reopening question and no position. Synthesis publishes from stored claims after one missing operation, without search or fetch. A second missing operation interrupts and adds no further position. The retry for a missing operation does not say that the operation was refused. A named-document reading can publish from one supports claim with a limit and no objection. Two unresolved renderings do not establish a beyond-document claim, and that stop remains readable after a new process. A provider failure stores a fixed sentence rather than the diagnostic. An exhausted budget does not call the model. A context claim stored in the objection slot is presented as context, and the objection is empty when no undermines claim is cited.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": "Inferred from the M3.4.1 claim-scoped synthesis, the persisted public stop, and the evidence-role presentation. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
@@ -2743,12 +2773,14 @@
             "abigail-m341-scenario:evidence/2026-12-20-m341/scenarios.json#One call judges whether a stored passage supports a reading of its named document or only a broader claim.",
             "abigail-m341-reading:evidence/2026-12-20-m341/synthesis/reading.json#\"applicability\": \"named-document\"",
             "abigail-m341-research:docs/m34-research.md#An answer presents an undermines claim as the objection and a context claim as context.",
-            "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty."
+            "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty.",
+            "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "d31771ded4d6b8c3dcbda3399af3cb6fc0c092feff29ad79e18a1147fd4e9977"
         }
-      ]
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
     }
   },
   {
@@ -2873,7 +2905,7 @@
     "type": "Requirement",
     "name": "Reconsider affected research claims",
     "description": "When a source is corrected, Abigail SHALL keep the earlier text and the earlier position readable, mark claims that used that source for reconsideration, and leave claims on other documents usable. A changed source SHALL stay distinct from a changed interpretation. Unrelated understanding SHALL be retained. The position SHALL record the claim revision and the source revision of each ground. While a ground is pending, the current answer and the model view SHALL omit that ground, and the position SHALL be awaiting reconsideration. An explicit historical read SHALL show the earlier position and label each ground with its standing. Publication SHALL recheck the revisions. If reconsideration stops while the uncertainty is still open, the position SHALL remain awaiting reconsideration. A deterministic reconsideration SHALL record that a cited ground is pending, SHALL NOT call a model, and SHALL NOT restore that ground. A required corroborating claim SHALL be pinned with its claim revision, document revision, fingerprint and role. Correcting that corroborating source SHALL put the dependent position into awaiting reconsideration even when the other grounds stay active. A pending or superseded corroborating claim SHALL be refused at publication. A later position SHALL pin the exact revisions of the newly valid grounds. A historical read of a position that names a corroborating claim without a revision pin SHALL say that the pin is absent.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "inference": "Inferred from the M3.4.1 correction lifecycle and the corroboration pin. Not an owner instruction and not an approved fact.",
@@ -2889,19 +2921,20 @@
         "abigail-m341-correction:evidence/2026-12-20-m341/synthesis/correction.json#\"unaffected_status\": \"active\"",
         "abigail-m341-research:docs/m34-research.md#A corroborating claim is pinned with its claim revision, document revision, fingerprint and role.",
         "abigail-m341-research:docs/m34-research.md#Correcting that corroborating source puts the dependent position into awaiting reconsideration even when the other grounds stay active.",
-        "abigail-m341-research:docs/m34-research.md#A historical read of a position that names a corroborating claim without a revision pin says that the pin is absent."
+        "abigail-m341-research:docs/m34-research.md#A historical read of a position that names a corroborating claim without a revision pin says that the pin is absent.",
+        "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
       ],
       "acceptance": "Apply the labelled fixture correction. The prior position remains readable. The signature-date claim stays active. The seed's ownership claim is pending. The next position records the seed as a changed source and does not record the position as a changed interpretation. After the labelled correction and before reconsideration, the current answer withholds the strongest evidence and the strongest objection and records standing awaiting-reconsideration. The historical read labels the pending ground. A stop that leaves the question open does not restore that ground as current evidence. The deterministic reconsideration keeps the standing awaiting reconsideration and does not restore the pending ground. The historical claim revision stays active while the current claim is pending. A claim on another document remains usable. Correcting only a corroborating source leaves the primary evidence and the objection active, withholds the current evidence presentation, and lists that corroborating claim as pending. The historical read keeps the pinned grounds and labels the corroborating claim pending. Publishing the pending or superseded corroborating claim is refused. A revised position pins the new claim revision, document revision, fingerprint and role.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": "Inferred from the M3.4.1 correction lifecycle and the corroboration pin. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The labelled fixture correction withdraws the seeded ownership sentence.",
@@ -2915,12 +2948,14 @@
             "abigail-m341-correction:evidence/2026-12-20-m341/synthesis/correction.json#\"unaffected_status\": \"active\"",
             "abigail-m341-research:docs/m34-research.md#A corroborating claim is pinned with its claim revision, document revision, fingerprint and role.",
             "abigail-m341-research:docs/m34-research.md#Correcting that corroborating source puts the dependent position into awaiting reconsideration even when the other grounds stay active.",
-            "abigail-m341-research:docs/m34-research.md#A historical read of a position that names a corroborating claim without a revision pin says that the pin is absent."
+            "abigail-m341-research:docs/m34-research.md#A historical read of a position that names a corroborating claim without a revision pin says that the pin is absent.",
+            "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "previous_record_digest": "b1074ebad5dd021505dce80730577cb9fd39351790857f4618c5387f7dcce6a4"
         }
-      ]
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
     }
   },
   {
@@ -2928,7 +2963,7 @@
     "type": "Requirement",
     "name": "Inspect a provisional research position",
     "description": "A later session SHALL be able to answer, from persisted records, Abigail's current position and its scope, the strongest evidence, the strongest objection, which apparent corroborations share an origin, what changed since the previous position and why, and what evidence would reopen the question. The position SHALL remain provisional and SHALL confer no authority to act. While the position awaits reconsideration, the current read SHALL keep the position text and the reopening condition, and SHALL withhold a pending ground from the strongest evidence and the strongest objection. The articulated label SHALL be a phrase from the question that also occurs in the position. When no position is stored, the same surfaces SHALL return the stored outcome, its public reason, its work revision and its reopening condition. An answer SHALL present a ground with role undermines as the objection and a ground with role context as context. When no ground has role undermines, the objection SHALL be empty. A stored position that placed a context claim in the objection slot SHALL be presented by that recorded role.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "inference": "Inferred from the M3.4.1 persisted public stop, the correction lifecycle, and the evidence-role presentation. Not an owner instruction and not an approved fact.",
@@ -2940,19 +2975,20 @@
         "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#awaiting-reconsideration",
         "abigail-m341-research:docs/m34-research.md#`rq-answer` and `rq-inspect` return that stored reason after a restart.",
         "abigail-m341-research:docs/m34-research.md#An answer presents an undermines claim as the objection and a context claim as context.",
-        "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty."
+        "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty.",
+        "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
       ],
       "acceptance": "Open a fresh session on the stored job and read those six answers. Confirm the position text says it confers no authority to act. After the correction, a context limitation remains inspectable as context and is not presented as an objection. While reconsideration is pending, the strongest evidence and the strongest objection are withheld. On a second topic the articulated label occurs in that question. A stored stop is readable from rq-answer and rq-inspect in a fresh process, including its work revision. An answer whose only extra ground has role context leaves the objection empty and presents that claim as context. An answer with an undermines claim presents that claim as the objection. A historical read keeps the same distinction.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": "Inferred from the M3.4.1 persisted public stop, the correction lifecycle, and the evidence-role presentation. Not an owner instruction and not an approved fact.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#A new session answers the current position",
@@ -2962,7 +2998,303 @@
             "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#awaiting-reconsideration",
             "abigail-m341-research:docs/m34-research.md#`rq-answer` and `rq-inspect` return that stored reason after a restart.",
             "abigail-m341-research:docs/m34-research.md#An answer presents an undermines claim as the objection and a context claim as context.",
-            "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty."
+            "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty.",
+            "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
+          "previous_record_digest": "e05a0d5bd25163ab8d801957929a832ac5237076d4f5806b58e71fe2647bc2db"
+        }
+      ],
+      "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
+    }
+  },
+  {
+    "id": "outcome-useful-to-recipient",
+    "type": "Outcome",
+    "name": "An answer the recipient can use",
+    "description": "The person gets what serves their next step early, with what they lack and without what they have shown they know. Qualifications that would change what they do are kept.",
+    "status": "planned",
+    "metadata": {
+      "basis": "derived",
+      "measure": "In blind comparison on held-out cases, replies are at least as accurate and complete as before, and shorter or less padded, with no added model call.",
+      "measurement": "judgement",
+      "evaluation": "comparison",
+      "businessConsequence": "People get a usable answer quickly and do not miss something they needed.",
+      "evidence": [
+        "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#Proposed product IOMR",
+        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "evidence": [
+            "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#Proposed product IOMR",
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "model-prepare-response",
+    "type": "Model",
+    "name": "Prepare an answer for this person",
+    "description": "Within the ordinary turn, Abigail settles what the person wants now, what they have shown they understand and what the answer has to add. It answers, and uses the next turn to correct its estimate.",
+    "status": "planned",
+    "metadata": {
+      "basis": "derived",
+      "evidence": [
+        "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#How to prepare without slowing ordinary turns"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "evidence": [
+            "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#How to prepare without slowing ordinary turns"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    },
+    "interaction": [
+      "human-system"
+    ],
+    "steps": [
+      {
+        "from": "actor-context-participant",
+        "to": "system-abigail",
+        "message": "State a request"
+      },
+      {
+        "from": "system-abigail",
+        "to": "system-frontier-harness",
+        "message": "Supply pertinent memory, including what this person has shown they understand"
+      },
+      {
+        "from": "system-abigail",
+        "to": "actor-context-participant",
+        "message": "Answer, adding what is needed and lacking"
+      },
+      {
+        "from": "actor-context-participant",
+        "to": "system-abigail",
+        "message": "Use, question or correct it"
+      }
+    ]
+  },
+  {
+    "id": "requirement-recipient-understanding-evidence",
+    "type": "Requirement",
+    "name": "Ground judgements about a recipient",
+    "description": "Abigail SHALL distinguish understanding a person has demonstrated from familiarity they state, earlier exposure, inference from a role, and agreement or silence. It SHALL keep such a judgement scoped to that person and topic, with its grounds, and SHALL revise it when the person shows it to be wrong.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "Given one person who applied an idea correctly and another who was only told it, the first is not given an explanation and the second gets a brief cue. When a person corrects an assumption about their experience, the next session follows the correction.",
+      "evidence": [
+        "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#Understanding the recipient and preparing a response",
+        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+      "gaps": "Shown on a few invented cases, judged by the same model that answered.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "evidence": [
+            "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#Understanding the recipient and preparing a response",
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-answer-adds-what-is-needed",
+    "type": "Requirement",
+    "name": "Add what the recipient needs and lacks",
+    "description": "Abigail SHALL lead with what serves the current request, omit what the person has shown they know, and supply a missing prerequisite. It SHALL keep a qualification that would change what the person does, however brief the answer. When an idea is misapplied, it SHALL correct that point and return to the request.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "A newcomer about to act is told the safety prerequisite first. A misapplied idea gets a targeted correction. A one-line answer keeps the qualification that decides the matter.",
+      "evidence": [
+        "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#What Abigail needs to understand",
+        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Limits"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+      "gaps": "Once put a safety warning ahead of the answer for an experienced person.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "evidence": [
+            "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#What Abigail needs to understand",
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Limits"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-bounded-response-preparation",
+    "type": "Requirement",
+    "name": "Prepare within the ordinary turn",
+    "description": "Preparation for a recipient SHALL happen within the ordinary model call. Abigail SHALL NOT add a separate model call or rehearsal unless the person asks for it or the consequence warrants it.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "Median model calls and time do not rise compared with the earlier behaviour on the same cases.",
+      "evidence": [
+        "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#How to prepare without slowing ordinary turns",
+        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "evidence": [
+            "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#How to prepare without slowing ordinary turns",
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "system-ed-evidence",
+    "type": "System",
+    "name": "Ed biblical evidence interface",
+    "description": "Ed, a separate product, supplies biblical text, words, grammar and parallels with exact references. It owns no theological conclusion. Abigail works without it.",
+    "status": "planned",
+    "metadata": {
+      "basis": "derived",
+      "evidence": [
+        "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "derived",
+          "original_status": "planned",
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "evidence": [
+            "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-grounded-biblical-enquiry",
+    "type": "Requirement",
+    "name": "Ground biblical enquiries in the text",
+    "description": "For a question about the biblical text, Abigail SHALL state rival readings before it consults Ed, ground each claim in an exact passage, and distinguish what a passage states from what words merely share. Shared vocabulary alone SHALL NOT support a position. The position SHALL be provisional, name its strongest objection, and be marked for reconsideration when a passage it rests on changes. Ed SHALL own no theological conclusion.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "An enquiry into the vine and the olive tree reaches a bounded position without being given one. A fresh session recovers its evidence. A changed passage in a copy of the corpus marks only the claims that rest on it. A position resting only on a shared word is refused.",
+      "evidence": [
+        "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+      "gaps": "Few enquiries have been run. The passages are chosen by the model and not searched exhaustively.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "evidence": [
+            "abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-waiting-questions",
+    "type": "Requirement",
+    "name": "Choose among waiting questions by pertinence",
+    "description": "Abigail SHALL keep waiting questions exactly as received, with its own decisions held separately. It SHALL choose among them by stated reasons under the five dimensions of pertinence and not by a combined score. It SHALL preserve reasons and history for taking up, deferring, setting aside and reopening, and SHALL NOT begin an investigation that nobody asked for. An existing finding SHALL be open to fresh scrutiny.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "With 438 items loaded, a person asks what deserves attention. Abigail takes up a few, defers one with a reopening condition, and starts nothing. A second person in a fresh session gets those decisions back. The received file is unchanged byte for byte.",
+      "evidence": [
+        "abigail-agenda-results-20261224:evidence/2026-12-24-agenda/RESULTS.md#The waiting questions: results"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+      "gaps": "One live run. The first sorting of items by kind is mechanical and unchecked.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
+          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "evidence": [
+            "abigail-agenda-results-20261224:evidence/2026-12-24-agenda/RESULTS.md#The waiting questions: results"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
           "previous_record_digest": null
