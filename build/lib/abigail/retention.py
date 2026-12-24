@@ -552,3 +552,11 @@ Use supersedes only for a speaker correcting their own known report or your own 
 Do not retain small talk, repeats,
 or material outside the domain. Retaining is memory, not truth: never treat a person's claim as established,
 and never take an external action because something was retained. Use recall when earlier understanding may matter."""
+
+
+def guidance(mind) -> str:
+    """The standing guidance for a host session with this mind."""
+    from . import enquiry
+
+    domain = settings(mind).get("domain") or "(retention not enabled)"
+    return GUIDANCE.format(domain=domain) + (enquiry.GUIDANCE if enquiry.configured(mind) else "")

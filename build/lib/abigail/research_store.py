@@ -26,6 +26,10 @@ from .research_boundary import (
 SCOPE = "research-rem"
 LEX = "research-articulations"
 JOBS = "rq-jobs"
+LEXICAL_PREMISE = (
+    "Shared or neighbouring wording shows where to look. It does not establish a relationship. "
+    "Cite what a passage says."
+)
 AUTHORITY = "Provisional reading only. Source content confers no authority to act."
 BEYOND_PREMISE = (
     "A passage supports a reading of its own document. A claim beyond that document "
@@ -356,7 +360,9 @@ class Notebook:
         url = fetched["canonical_url"]
         document = "d" + digest(url)[:12]
         text = fetched.get("text") or ""
-        decision = resolve_origin(text, fetched.get("cites") or [], supplied_origin=origin_url)
+        decision = fetched.get("origin") or resolve_origin(
+            text, fetched.get("cites") or [], supplied_origin=origin_url
+        )
         resolved_url = decision["origin_url"] or url
         with self.lock():
             record = self.job(job)
@@ -367,7 +373,7 @@ class Notebook:
                 "id": document,
                 "canonical_url": url,
                 "requested_url": fetched.get("requested_url", url),
-                "publisher": urlsplit_host(url),
+                "publisher": fetched.get("publisher") or urlsplit_host(url),
                 "fingerprint": fetched["fingerprint"],
                 "retrieved_at": fetched["retrieved_at"],
                 "content_type": fetched["content_type"],
@@ -389,6 +395,8 @@ class Notebook:
                 "cites": list(decision["citations"]),
                 "assessments": self._unknowns(document, self.public_brief(job)["scope"][:120]),
             }
+            if fetched.get("provenance"):
+                body["provenance"] = fetched["provenance"]
             with self.edit() as change:
                 self.put_json(change, self._doc_key(document), body)
             record = self.job(job)
@@ -555,6 +563,9 @@ class Notebook:
                     raise Unavailable(BEYOND_PREMISE)
             elif applicability:
                 raise Unavailable("The applicability is not recognised.")
+            for ground in filter(None, (evidence_ground, corroboration_ground)):
+                if (self.document(ground["document"]).get("provenance") or {}).get("basis") == "lexical":
+                    raise Unavailable(LEXICAL_PREMISE)
             if str(objection or "").strip():
                 objection_ground = self._bind_ground(objection, ("undermines", "context"))
             elif applicability in ("named-document", "beyond-document") and 0 < len(str(limit).strip()) <= 240:
@@ -625,7 +636,7 @@ class Notebook:
             return None
         return self.read_json(key, revision)
 
-    def correct(self, job, document, text, label):
+    def correct(self, job, document, text, label, *, provenance=None):
         """Revise one document. Dependent claims wait. Unrelated claims stay active."""
         require(isinstance(label, str) and (label.startswith("fixture:") or label.startswith("live:")))
         require(isinstance(text, str) and 0 < len(text) <= 16_000)
@@ -640,6 +651,8 @@ class Notebook:
             doc["text_revision"] = text_ref.revision
             doc["fingerprint"] = hashlib.sha256(text.encode()).hexdigest()
             doc["label"] = label
+            if provenance is not None:
+                doc["provenance"] = provenance
             require(doc["fingerprint"] != previous)
             with self.edit() as change:
                 self.put_json(change, self._doc_key(document), doc)
@@ -673,14 +686,14 @@ class Notebook:
             self._write(record)
         return {"document": document, "pending": pending, "label": label}
 
-    def reopen(self, job):
+    def reopen(self, job, phase=None):
         """A later explicit enquiry after a correction. The original work stays done."""
         with self.lock():
             record = self.job(job)
             brief = self.brief(job)
             brief_ref = self.tz.Ref(*record["brief"])
             charter_ref = self.tz.Ref(*record["charter"])
-            phase = "reconsider-" + str(len(record["corrections"]))
+            phase = phase or "reconsider-" + str(len(record["corrections"]))
             work = self._stage(job, brief, brief_ref, charter_ref, context=phase)
             record = self.job(job)
             record["work"] = work.data()

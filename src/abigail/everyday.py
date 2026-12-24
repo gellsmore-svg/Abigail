@@ -35,10 +35,16 @@ def roots(mind: LocalMind) -> dict[str, Path]:
     return {name: Path(path) for name, path in json.loads(mind.profile.read_text()).get("suppliers", {}).items()}
 
 
-def export_roots(mind: LocalMind) -> None:
-    """Let the research commands find the recorded suppliers. An explicit variable wins."""
+def export_roots(mind: LocalMind, *, replace: bool = False) -> None:
+    """Let the research commands find the recorded suppliers.
+
+    An explicit variable wins at the command line. A mind's own tool server replaces it, because
+    it has already loaded the recorded suppliers.
+    """
     for name, path in roots(mind).items():
-        os.environ.setdefault(f"ABIGAIL_M2_{name.upper()}_ROOT", str(path))
+        variable = f"ABIGAIL_M2_{name.upper()}_ROOT"
+        if replace or variable not in os.environ:
+            os.environ[variable] = str(path)
 
 
 def open_meanings(mind: LocalMind, mahalath: Path) -> None:

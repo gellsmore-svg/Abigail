@@ -57,6 +57,15 @@ def test_setup_then_update_keeps_memory_domain_and_name(mind, monkeypatch, capsy
     assert "experience, Rowan" in shown and "silts up every March" in shown
 
 
+def test_a_minds_own_suppliers_win_inside_its_tool_server(mind, monkeypatch):
+    everyday.setup(mind, domain="Harbour study")
+    monkeypatch.setenv("ABIGAIL_M2_MILCAH_ROOT", "/elsewhere")
+    everyday.export_roots(mind)
+    assert os.environ["ABIGAIL_M2_MILCAH_ROOT"] == "/elsewhere"
+    everyday.export_roots(mind, replace=True)
+    assert os.environ["ABIGAIL_M2_MILCAH_ROOT"] == ROOTS["milcah"]
+
+
 def test_update_does_not_turn_retention_back_on(mind):
     everyday.setup(mind, domain="Harbour study")
     retention.configure(mind, False)

@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import json
 
+WHOLE = 1500  # a record this short is returned entire, so that no qualification is cut off
+
 
 def _result(span, record):
+    start, end = (0, len(record["text"])) if len(record["text"]) <= WHOLE else (span.start, span.end)
     return {
         "source": span.source.data(), "sha256": record["sha256"],
-        "start": span.start, "end": span.end, "text": record["text"][span.start:span.end],
+        "start": start, "end": end, "text": record["text"][start:end],
     }
 
 
@@ -80,7 +83,7 @@ def recall(tz, engine, principal, scope, query, *, graph=True, context=()):
                 for assertion in grounds
             ],
         }
-        if len(json.dumps([*found, result]).encode()) <= 4800:
+        if len(json.dumps([*found, result]).encode()) <= 9600:
             found.append(result)
             added += 1
     return {"status": "available", "candidates": found}

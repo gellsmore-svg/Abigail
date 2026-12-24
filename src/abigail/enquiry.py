@@ -168,7 +168,7 @@ class Enquiry:
             for item in references:
                 for verse in _verses(item):
                     books.setdefault(verse.split(".")[0], []).append(verse)
-            require(books and sum(map(len, books.values())) <= 12)
+            require(books and sum(map(len, books.values())) <= 30)
             for verses in books.values():
                 yield self._stated(session, verses)
         elif operation == "word":

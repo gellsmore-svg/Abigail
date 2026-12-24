@@ -10,12 +10,23 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-from abigail import concepts, maturation, ontology
+from abigail import concepts, maturation, ontology, retrieval
 from abigail.interactive import LocalMind
 from abigail.quiet_worker import ClaudeRunner
 
 HARNESS = runpy.run_path(str(Path(__file__).with_name("evaluate-m31.py")))
 BASE = HARNESS["BASE"]
+# These runs predate whole-record recall. The recorded prompts held excerpts of up to 280 characters.
+retrieval.WHOLE = 0
+
+
+def hook(mind, question, session):
+    """The prompt hook, run here rather than in a new process so that the limit above applies."""
+    os.environ["ABIGAIL_PARTICIPANT"] = "Cara"
+    event = {"session_id": str(session), "turn_id": str(session), "prompt": question}
+    context = mind.event({**event, "hook_event_name": "UserPromptSubmit"})
+    mind.event({**event, "hook_event_name": "Stop"})
+    return context
 
 
 class Recorded:
@@ -50,7 +61,7 @@ def replay(home, case, events, recover):
             raise ValueError(result)
         graph = BASE["command"](mind, "ontology-list")
         nodes = BASE["command"](mind, "ontology-concepts")
-        context = BASE["hook"](LocalMind(home), case["question"], stage)
+        context = hook(LocalMind(home), case["question"], stage)
         context = re.sub(r"pass turn '[a-f0-9]+'", "pass turn '[redacted]'", context)
         if recover and output["result"]["status"] == "failed":
             HARNESS["emit"](case, stage, "work", result=result, nodes=nodes, graph=graph)

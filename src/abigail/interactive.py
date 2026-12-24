@@ -200,7 +200,8 @@ class LocalMind:
             if name == "abigail.context":
                 engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
-            if name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}:
+            if (name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}
+                    or name.startswith("abigail.enquiry_")):
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 
@@ -598,7 +599,7 @@ class LocalMind:
         from . import enquiry, everyday
 
         if not read_only and retention.settings(self).get("enabled") and enquiry.configured(self):
-            everyday.export_roots(self)
+            everyday.export_roots(self, replace=True)
             declared, handled = enquiry.tools(capability, self)
             tools.extend(declared)
             handlers.update(handled)
@@ -620,7 +621,7 @@ class LocalMind:
                 and self.allows_mcp(name, session, lease)
             ),
             server_name="abigail-mind",
-            max_result_bytes=64000 if enquiry.configured(self) else 18000 if milcah is not None else 8192,
+            max_result_bytes=64000 if enquiry.configured(self) else 18000,
             validate_arguments=arguments_match,
         )
 

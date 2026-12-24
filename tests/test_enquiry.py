@@ -5,6 +5,7 @@ The passages are real. What the assertions say is only as much as each test need
 
 import json
 import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -169,9 +170,29 @@ def test_the_words_must_be_there(mind):
     assert work(mind).read(job)["claims"] == []
 
 
+def listed(mind):
+    """Ask the real tool server, as a host does."""
+    messages = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+        "protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}},
+        {"jsonrpc": "2.0", "method": "notifications/initialized"}, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}]
+    done = subprocess.run(mind.command("mcp"), input="".join(json.dumps(item) + "\n" for item in messages),
+                          capture_output=True, text=True, timeout=30, check=True)
+    return {tool["name"] for line in done.stdout.splitlines() for tool in json.loads(line)["result"].get("tools", [])}
+
+
 def test_tools_are_offered_only_with_ed(mind):
+    offered = {f"abigail.enquiry_{name}" for name in enquiry.ACTIONS}
+    assert offered <= listed(mind)
     assert "Ed, a reference system" in retention.guidance(mind)
     profile = json.loads(mind.profile.read_text())
     del profile["ed"]
     mind.profile.write_text(json.dumps(profile))
     assert "Ed, a reference system" not in retention.guidance(mind)
+    assert not offered & listed(mind)
+
+
+def test_recall_returns_a_whole_record(mind):
+    handle = turn(mind)
+    statement = "The olive tree passage concerns two peoples. " * 10 + "It does not name the root."
+    retention.retain(mind, statement, "question", "self", {"intentionality": "Reading."}, turn=handle)
+    assert "It does not name the root." in mind.recall("olive")["candidates"][0]["text"]
