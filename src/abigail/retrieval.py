@@ -13,6 +13,7 @@ def _result(span, record):
 
 
 def recall(tz, engine, principal, scope, query, *, graph=True, context=()):
+    """Lexical matches plus a few related records, each with its exact source and grounds."""
     lexical = engine.search_sources(principal, scope, query, limit=4)
     if len(context) > 2:
         raise ValueError("Recall accepts at most two exact contextual entities.")

@@ -42,6 +42,7 @@ def desk(tmp_path):
     return R["cycle"](tmp_path)
 
 
+@pytest.mark.slow
 def test_cycle_discovers_shares_an_origin_and_reopens(desk):
     assert desk["label"] == "replay"
     assert desk["discovered"] not in ("", desk["seed"])
@@ -318,6 +319,7 @@ def test_synthesis_publishes_from_stored_claims_and_retries_once(tmp_path):
     assert len(notebook.job(job)["positions"]) == 1
 
 
+@pytest.mark.slow
 def test_document_reading_broader_claim_and_persisted_stop(tmp_path):
     if not R["ready"]():
         pytest.skip("Provide the five pinned products.")

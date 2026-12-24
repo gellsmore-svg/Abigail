@@ -50,6 +50,7 @@ def settings(mind) -> dict:
 
 
 def configure(mind, enabled: bool, domain: str | None = None) -> dict:
+    """Turn retention on for one described domain, or off. Changing it closes open turns."""
     from .interactive import atomic, exclusive_lock
 
     with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"):
@@ -68,6 +69,7 @@ def configure(mind, enabled: bool, domain: str | None = None) -> dict:
 
 
 def participant() -> str | None:
+    """The current speaker, as named by the launch configuration and never by a model."""
     name = os.environ.get("ABIGAIL_PARTICIPANT", "").strip()
     if name and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}", name):
         raise ValueError("ABIGAIL_PARTICIPANT must be a short plain name.")
@@ -222,6 +224,7 @@ def retain(mind, statement: str, kind: str, attribution: str, pertinence: dict, 
            turn: str, quote: str | None = None, grounds: list | None = None, relates: list | None = None,
            supersedes: str | None = None, reported_source: str | None = None,
            context: str | None = None, concept: str | None = None) -> dict:
+    """Check and store one development in understanding. Returns the outcome with its reason."""
     from .interactive import exclusive_lock
 
     with exclusive_lock(mind.home / "authority.lock"):

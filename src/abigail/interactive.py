@@ -40,12 +40,14 @@ MAX_HOOK_BYTES = 65536
 
 @contextmanager
 def exclusive_lock(path: Path):
+    """Hold an inter-process lock on a local file, refusing a symlink."""
     with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         yield
 
 
 def atomic(path: Path, data: dict) -> None:
+    """Replace a JSON file whole, so a reader never sees a partial write."""
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as out:
         temporary = Path(out.name)
         try:
@@ -59,6 +61,7 @@ def atomic(path: Path, data: dict) -> None:
 
 
 def supplier(path: str, expected: str) -> None:
+    """Verify a supplier checkout and make its source importable."""
     root = Path(path)
     revision = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True, timeout=5).strip()
     modified = subprocess.check_output(
@@ -72,6 +75,8 @@ def supplier(path: str, expected: str) -> None:
 
 
 class LocalMind:
+    """One persistent mind in one local directory."""
+
     def __init__(self, home: Path):
         self.home = home.resolve()
         self.profile = self.home / "profile.json"

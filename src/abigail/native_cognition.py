@@ -9,6 +9,8 @@ from .optional import MAHALATH, MEANINGS, MILCAH, _load
 
 
 class NativeCognition:
+    """Optional meaning and scrutiny tools used inside the host's own model session."""
+
     def __init__(self, mind, mahalath_root=None, milcah_root=None):
         self.mind = mind
         self.mahalath_root = mahalath_root

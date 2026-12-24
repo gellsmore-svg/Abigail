@@ -11,6 +11,7 @@ from . import suppliers
 
 
 def git(*arguments, timeout=180) -> str:
+    """Run one git command without prompting."""
     return subprocess.check_output(["git", *map(str, arguments)], text=True, timeout=timeout,
                                    stdin=subprocess.DEVNULL).strip()
 

@@ -41,6 +41,7 @@ def _type(tz, engine, change, name, definition, classes, revision):
 
 
 def initialise(hub, purpose, members):
+    """Create a hub agreement with its own relationship vocabulary."""
     def install(tz, engine, change):
         contract = change.contract(
             "schema-types",
@@ -63,6 +64,7 @@ def initialise(hub, purpose, members):
 
 
 def define(hub, name, definition, classes, revision):
+    """Add or revise one relationship type in the hub vocabulary."""
     with exclusive_lock(hub.home / "authority.lock"):
         boundary.configuration(hub)
         tz, engine = hub.open()
@@ -72,6 +74,7 @@ def define(hub, name, definition, classes, revision):
 
 
 def catalogue(hub, name=None, revision=None):
+    """The hub's relationship types, or one type at a chosen revision."""
     tz, engine = hub.open()
     if name:
         key = "type-" + digest(name)
@@ -226,6 +229,7 @@ def _read(hub, key, revision):
 
 
 def view(hub, provider, revision=None):
+    """The published integration, marked for reconsideration when any grant or type has changed."""
     require(provider in ("codex", "claude"))
     with boundary.locked(hub) as (config, members):
         cards = boundary.snapshot(config, members, provider)
@@ -240,6 +244,7 @@ def view(hub, provider, revision=None):
 
 
 def context(hub, provider):
+    """A current integration as a model may see it, labelled as hypotheses."""
     frame = view(hub, provider)
     require(frame["status"] == "current")
     return {
@@ -288,6 +293,7 @@ def ask(hub, provider, runner, question):
 
 
 def run(hub, provider, runner, seconds=240):
+    """Compare the shared cards with one bounded provider run and publish if nothing changed meanwhile."""
     _route(provider, runner)
     require(provider in ("codex", "claude") and 1 <= seconds <= 300)
     with boundary.locked(hub) as (config, members):

@@ -188,6 +188,7 @@ def _indexed(rows, expected):
 
 
 def evaluate(scope, runner, material, cancelled, root, work):
+    """Propose entities and links in one call, then have a second call review them before use."""
     response = runner.structured(INSTRUCTIONS, material, schema(), cancelled)
     entities, prepared = _prepare(scope, response, material)
     if not entities:

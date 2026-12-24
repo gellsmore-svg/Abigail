@@ -75,12 +75,15 @@ def _grant(policy, inputs, revision, enabled, event=None):
 
 
 def module(name):
+    """Load a pinned supplier module named by the environment."""
     root = Path(os.environ["ABIGAIL_M2_" + name.upper() + "_ROOT"])
     path = {"mahalath": "mahalath.tirzah_intake", "deborah": "deborah.runtime.inquiry"}[name]
     return optional._load(path, root, getattr(optional, name.upper()))
 
 
 class Store:
+    """The records of one cognitive IOMR notebook in a mind."""
+
     def __init__(self, mind):
         self.mind = mind
         self.tz, self.engine = mind.open()
@@ -826,6 +829,7 @@ def _publication_current(store, policy, prepared, job):
 
 
 def publish(store, index, prepared, policy, job, route, cancelled):
+    """Publish prepared items atomically, reusing a meaning only when its sense is unchanged."""
     # New semantic candidates are private staging records until the atomic graph publication.
     old = store.items(index)
     for key, row in prepared.items():

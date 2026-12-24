@@ -405,6 +405,7 @@ def test_rate_limit_is_inspectable_without_disclosing_diagnostics(mind, monkeypa
     assert once(mind, Runner())["status"] == "idle"
 
 
+@pytest.mark.slow
 def test_expired_job_leaves_work_pending(mind):
     save(mind, "Held.", concept="hold")
     runner = Runner(lambda: time.sleep(1.05))

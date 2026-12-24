@@ -147,6 +147,7 @@ def test_concurrent_revocation_stops_review_and_commit(trial):
     assert len(model.calls) == 1 and bridge.view(item.hub, "codex") == {"status": "empty"}
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("action", ["contest", "withdraw", "revise"])
 def test_lifecycle(trial, action):
     item = trial()
@@ -167,6 +168,7 @@ def test_lifecycle(trial, action):
         )
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("scenario,stage,count", [("checks", "corrected", 3), ("split", "split", 1)])
 def test_reauthorised_revision_keeps_other_sources(trial, scenario, stage, count):
     item = trial(scenario)

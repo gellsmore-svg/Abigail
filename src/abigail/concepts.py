@@ -8,6 +8,7 @@ from .interactive import ADMIN, MEMORY, READER
 
 
 def allocate():
+    """A new concept identity, independent of its label and wording."""
     return "idea-" + uuid4().hex
 
 
@@ -123,6 +124,7 @@ def _terms(text):
 
 
 def search(tz, engine, scope, text, *, limit=4):
+    """Current concepts whose label or alias overlaps the text. Word overlap is a lead only."""
     terms = _terms(text)
     if not terms:
         return []
@@ -141,6 +143,7 @@ def search(tz, engine, scope, text, *, limit=4):
 
 
 def candidates(tz, engine, scope, evidence):
+    """Existing concepts a discovery job should consider reusing, and whether the list was cut."""
     refs = engine.page_latest(ADMIN, catalog(scope), "source", limit=12)
     matches = search(tz, engine, scope, " ".join(row["statement"] for row in evidence.values()))
     known = {item["id"]: item for item in matches}
@@ -155,6 +158,7 @@ def candidates(tz, engine, scope, evidence):
 
 
 def neighbours(tz, engine, scope, key, *, after=None):
+    """Current relationships touching one concept, one page at a time."""
     page = engine.page_latest(ADMIN, scope, "assertion", after=after, limit=16)
     generation = ontology._generation(tz, engine, scope)
     items = []
@@ -168,6 +172,7 @@ def neighbours(tz, engine, scope, key, *, after=None):
 
 
 def recall(mind, text, domain):
+    """Concept cards for a visible prompt, with their grounds and relationships."""
     if mind.paused.exists() or retention.settings(mind) != {"enabled": True, "domain": domain}:
         return []
     tz, engine = mind.open()

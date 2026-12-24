@@ -12,6 +12,7 @@ from .relations import digest
 
 
 def stage(store, mode, trigger, question, reopen=None):
+    """Record one question as pending work against the current grant. No model is called."""
     deborah = module("deborah")
     with store.lock():
         policy = store.access()
@@ -88,6 +89,7 @@ def stage(store, mode, trigger, question, reopen=None):
 
 
 def inspect(store, job, revision=None):
+    """One job with its checkpoint and publication receipt."""
     with store.lock():
         store.access()
         require(job.startswith("rem-"))
@@ -105,6 +107,7 @@ def inspect(store, job, revision=None):
 
 
 def run(store, job, runner, *, seconds=240, idle=30, trace=None):
+    """Run one staged job, refusing a second worker on the same mind."""
     require(1 <= seconds <= 300 and 0 <= idle <= 3600 and job.startswith("rem-"))
     with (store.mind.home / "ci-worker.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

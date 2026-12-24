@@ -88,6 +88,7 @@ def _canonical(text):
 
 
 def node_identity(scope, node, taxonomies):
+    """A stable identity for one endpoint. A classification is identified within its taxonomy."""
     if not all(node[key].strip() for key in ("label", "key", "anchor")):
         raise ValueError("Every endpoint needs a name, stable key and anchor.")
     scheme = [_canonical(node[key]) for key in ("taxonomy", "purpose", "applicability")]
@@ -104,6 +105,7 @@ def node_identity(scope, node, taxonomies):
 
 
 def identity(scope, item):
+    """A stable identity for one typed relationship in one purpose and scope."""
     context = [_canonical(item[key]) for key in ("relation_type", "purpose", "applicability")]
     if "variant" in item:
         context.append(_canonical(item["variant"]))
@@ -111,6 +113,7 @@ def identity(scope, item):
 
 
 def prepare(scope, response, evidence, *, consolidated=False):
+    """Check a whole response and locate the grounds of every assessment before any is kept."""
     specification = schema()
     if consolidated:
         items = specification["properties"]["assessments"]["items"]
@@ -177,6 +180,7 @@ def prepare(scope, response, evidence, *, consolidated=False):
 
 
 def scrutinise(root, work, decision, grounds):
+    """Ask Milcah about grounds that claim to bear on the proposition."""
     bearing = [row for row in grounds if row["polarity"] != "context"]
     if not bearing:
         return {"status": "no bearing claimed", "adopted": False}

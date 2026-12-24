@@ -21,6 +21,7 @@ def _scope(domain):
 
 
 def enqueue(tz, engine, change, source, record, sequence, dependencies):
+    """Queue reconsideration for a changed record and for everything that depends on it."""
     scope = _scope(record["domain"])
     change.work(
         f"{scope}-{sequence:020d}",
@@ -258,6 +259,7 @@ def _meaning_change(tz, engine, scope, domain, work, refs):
 
 
 def current_readings(mind, candidates, domain):
+    """Quiet readings of the recalled records that are still based on current evidence."""
     from .ontology import still_current
 
     if mind.paused.exists() or retention.settings(mind) != {"enabled": True, "domain": domain}:
@@ -405,6 +407,7 @@ def _step(mind, runner, idle, deadline, activity):
 
 
 def run(mind, runner, *, jobs=1, seconds=90, idle=30, watch=False, step=_step):
+    """Run a few bounded jobs while the mind is quiet, and stop when someone uses it."""
     if not 1 <= jobs <= 8 or not 1 <= seconds <= 600 or not 0 <= idle <= 3600:
         raise ValueError("Use 1-8 jobs, 1-600 seconds and 0-3600 quiet seconds.")
     deadline = time.monotonic() + seconds

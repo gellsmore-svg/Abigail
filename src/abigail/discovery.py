@@ -83,6 +83,7 @@ def _check(value, spec):
 
 
 def validate(decision, evidence):
+    """Check a decision and return its located grounds. An abstention must claim nothing."""
     _check(decision, schema())
     if not decision["warrant"].strip():
         raise ValueError("Explain the decision.")
@@ -96,6 +97,7 @@ def validate(decision, evidence):
 
 
 def locate(decision, evidence, *, differentiated=False):
+    """Match each citation to one exact, unambiguous quote in the supplied evidence."""
     endpoints = {decision["subject"], decision["object"]}
     grounds = {}
     contrary = False

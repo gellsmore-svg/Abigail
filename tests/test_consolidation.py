@@ -295,6 +295,7 @@ def test_direct_concept_navigation_keeps_kinds_of_relationship_distinct(mind, wo
     assert len(cli(mind, "ontology-concepts")["items"]) == 2
 
 
+@pytest.mark.slow
 def test_replay_both_provider_records_without_network(mind, worker):
     script = Path(__file__).resolve().parents[1] / "scripts/replay-m31.py"
     output = subprocess.check_output([sys.executable, str(script)], text=True)

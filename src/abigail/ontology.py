@@ -26,6 +26,7 @@ def _put(tz, engine, change, scope, key, body):
 
 
 def changed(tz, engine, change, source, domain):
+    """Record that a domain's evidence changed, so earlier readings are re-examined."""
     scope = _scope(domain)
     _put(tz, engine, change, scope, "input-" + scope, source.data())
 
@@ -143,6 +144,7 @@ def _available(tz, engine, item, generation):
 
 
 def still_current(tz, engine, domain, units):
+    """True when every cited unit is at that revision and its evidence is unchanged."""
     if not units:
         return True
     scope = _scope(domain)
@@ -191,6 +193,7 @@ def _summary(item):
 
 
 def relevant(mind, keys, domain):
+    """Current units grounded on the recalled records."""
     if mind.paused.exists() or retention.settings(mind) != {"enabled": True, "domain": domain}:
         return []
     tz, engine = mind.open()
@@ -493,6 +496,8 @@ def _material(tz, engine, domain, scope, generation, after, lexicon, cancelled, 
 
 
 class Discovery:
+    """A bounded worker that proposes grounded relationships from retained evidence."""
+
     def __init__(self, mahalath, milcah, focus="", *, consolidate=False):
         self.consolidate = consolidate
         if len(focus) > 240:
@@ -503,11 +508,12 @@ class Discovery:
         optional._load("milcah.consult", milcah, optional.MILCAH)
 
     def step(self, mind, runner, idle, deadline, activity):
-        from . import concepts, consolidation
+        """Run one bounded discovery job: gather material, stage work, ask the model, publish.
 
+        The model is called outside every store transaction. Foreground activity, a pause or a
+        changed store revision stops the job, and its work stays pending for an explicit rerun.
+        """
         config = retention.settings(mind)
-        domain = config["domain"]
-        scope = _scope(domain)
 
         def cancelled():
             return (
@@ -518,134 +524,19 @@ class Discovery:
 
         tz, engine = mind.open()
         try:
-            version = engine.revision(ADMIN, scope)
-            generation = _generation(tz, engine, scope)
-            cursor_key = "cursor-" + _digest(
-                scope, "consolidation" if self.consolidate else "assessments", self.focus
-            )
-            checkpoint = _latest(tz, engine, scope, cursor_key)
-            after = None
-            if checkpoint:
-                cursor = retention._body(engine, ADMIN, checkpoint)
-                if cursor["generation"] == generation:
-                    after = cursor["next"]
-                    if not after:
-                        return {"status": "idle"}
-            lexicon = self.semantics.TirzahLexicon(engine, READER, optional.MEANINGS)
-            material = _material(
-                tz, engine, domain, scope, generation, after, lexicon, cancelled, self.consolidate
-            )
-            if self.consolidate:
-                material["candidates"], bounded = concepts.candidates(tz, engine, scope, material["evidence"])
-                material["coverage"]["candidate_limit"] = bounded
-                material["coverage"]["partial"] |= bounded
-            if self.focus:
-                material["focus"] = self.focus
-            evidence = material["evidence"]
-            if not evidence and not material["coverage"]["next"] and not after:
+            job = self._gather(tz, engine, config["domain"], cancelled)
+            if job is None:
                 return {"status": "idle"}
-            inputs = tuple(tz.Ref(*row["ref"]) for row in evidence.values())
-            key = "discover-" + _digest(cursor_key, generation, after, [ref.data() for ref in inputs])
-            work = _latest(tz, engine, scope, key, "work")
-            if work and engine.read(ADMIN, work)["status"] == "done":
-                key = "discover-" + _digest(key, checkpoint.data())
-                work = _latest(tz, engine, scope, key, "work")
-            if not work:
-                with exclusive_lock(mind.home / "authority.lock"):
-                    if cancelled():
-                        raise InterruptedError
-                    with engine.edit(ADMIN, version) as change:
-                        change.require_current(*inputs)
-                        work = change.work(
-                            key,
-                            scope,
-                            {
-                                "coverage": material["coverage"],
-                                "inputs": [ref.data() for ref in inputs],
-                                "focus": self.focus,
-                                "meaning_refs": generation["meanings"],
-                            },
-                            trigger=inputs[0] if inputs else None,
-                        )
-                version += 1
-            if cancelled() or engine.revision(ADMIN, scope) != version:
+            self._stage(mind, tz, engine, job, cancelled)
+            if cancelled() or engine.revision(ADMIN, job["scope"]) != job["version"]:
                 raise InterruptedError
             try:
-                proposals = []
-                profiles = []
-                if not inputs:
-                    decision = {"action": "abstain", "warrant": "No records on this page."}
-                elif self.consolidate:
-                    profiles, proposals, decision = consolidation.evaluate(
-                        scope, runner, material, cancelled, self.milcah, key
-                    )
-                else:
-                    response = runner.structured(
-                        relations.INSTRUCTIONS, material, relations.schema(), cancelled
-                    )
-                    if isinstance(response, dict) and "assessments" in response:
-                        prepared = relations.prepare(scope, response, evidence)
-                        for item, grounds in prepared:
-                            scrutiny = relations.scrutinise(self.milcah, key, item, grounds)
-                            proposals.append((item, grounds, scrutiny))
-                        decision = {
-                            "action": "assess" if proposals else "abstain",
-                            "warrant": response["warrant"],
-                        }
-                    else:
-                        decision = response
-                        grounds = discovery.validate(decision, evidence)
-                        if grounds:
-                            proposals.append(
-                                (decision, grounds, discovery.scrutinise(self.milcah, key, decision, grounds))
-                            )
+                decision, proposals, profiles = self._judge(runner, job, cancelled)
             except InterruptedError:
                 raise
             except (ValueError, OSError) as error:
-                reason = "invalid result" if isinstance(error, ValueError) else "provider unavailable"
-                if isinstance(error, RateLimited):
-                    reason = "provider rate limit"
-                with exclusive_lock(mind.home / "authority.lock"):
-                    if cancelled():
-                        raise InterruptedError from error
-                    with engine.edit(ADMIN, version) as change:
-                        pending = change.release(change.claim(work), reason)
-                return {"status": "failed", "work": pending.data(), "reason": reason}
-            with exclusive_lock(mind.home / "authority.lock"):
-                if cancelled():
-                    raise InterruptedError
-                with engine.edit(ADMIN, version) as change:
-                    change.require_current(*inputs)
-                    result = {
-                        "action": decision["action"],
-                        "warrant": decision["warrant"],
-                        "coverage": material["coverage"],
-                    }
-                    claimed = change.claim(work)
-                    nodes = {}
-                    if self.consolidate:
-                        result.update(decision)
-                        if profiles:
-                            _contract(tz, change, scope)
-                            nodes, result["concepts"] = concepts.publish(
-                                tz, engine, change, scope, profiles, claimed
-                            )
-                    if proposals:
-                        units = _publish_batch(
-                            tz, engine, change, scope, claimed, material, proposals, runner, nodes
-                        )
-                        result["units"] = units
-                        result["unit"] = units[0]
-                    done = change.complete(claimed, result, expect_current=inputs)
-                    _put(
-                        tz,
-                        engine,
-                        change,
-                        scope,
-                        cursor_key,
-                        {"generation": generation, "next": material["coverage"]["next"]},
-                    )
-            return {"status": "done", "work": done.data(), **result}
+                return self._release(mind, engine, job, error, cancelled)
+            return self._complete(mind, tz, engine, job, runner, decision, proposals, profiles, cancelled)
         except (InterruptedError, tz.Conflict, tz.Unavailable, tz.Denied):
             return {"status": "deferred"}
         except RateLimited:
@@ -654,6 +545,137 @@ class Discovery:
             return {"status": "failed", "reason": "provider unavailable"}
         except ValueError as error:
             return {"status": "failed", "reason": str(error)[:150]}
+
+    def _gather(self, tz, engine, domain, cancelled):
+        """Read the next page of current evidence. Return None when nothing is left to examine."""
+        from . import concepts
+
+        scope = _scope(domain)
+        version = engine.revision(ADMIN, scope)
+        generation = _generation(tz, engine, scope)
+        cursor_key = "cursor-" + _digest(
+            scope, "consolidation" if self.consolidate else "assessments", self.focus
+        )
+        checkpoint = _latest(tz, engine, scope, cursor_key)
+        after = None
+        if checkpoint:
+            cursor = retention._body(engine, ADMIN, checkpoint)
+            if cursor["generation"] == generation:
+                after = cursor["next"]
+                if not after:
+                    return None
+        lexicon = self.semantics.TirzahLexicon(engine, READER, optional.MEANINGS)
+        material = _material(tz, engine, domain, scope, generation, after, lexicon, cancelled, self.consolidate)
+        if self.consolidate:
+            material["candidates"], bounded = concepts.candidates(tz, engine, scope, material["evidence"])
+            material["coverage"]["candidate_limit"] = bounded
+            material["coverage"]["partial"] |= bounded
+        if self.focus:
+            material["focus"] = self.focus
+        if not material["evidence"] and not material["coverage"]["next"] and not after:
+            return None
+        return {
+            "scope": scope, "version": version, "generation": generation, "cursor": cursor_key,
+            "checkpoint": checkpoint, "after": after, "material": material,
+            "inputs": tuple(tz.Ref(*row["ref"]) for row in material["evidence"].values()),
+        }
+
+    def _stage(self, mind, tz, engine, job, cancelled):
+        """Find or record the durable work item for exactly these inputs."""
+        scope, inputs = job["scope"], job["inputs"]
+        key = "discover-" + _digest(job["cursor"], job["generation"], job["after"], [ref.data() for ref in inputs])
+        work = _latest(tz, engine, scope, key, "work")
+        if work and engine.read(ADMIN, work)["status"] == "done":
+            key = "discover-" + _digest(key, job["checkpoint"].data())
+            work = _latest(tz, engine, scope, key, "work")
+        if not work:
+            with exclusive_lock(mind.home / "authority.lock"):
+                if cancelled():
+                    raise InterruptedError
+                with engine.edit(ADMIN, job["version"]) as change:
+                    change.require_current(*inputs)
+                    work = change.work(
+                        key,
+                        scope,
+                        {
+                            "coverage": job["material"]["coverage"],
+                            "inputs": [ref.data() for ref in inputs],
+                            "focus": self.focus,
+                            "meaning_refs": job["generation"]["meanings"],
+                        },
+                        trigger=inputs[0] if inputs else None,
+                    )
+            job["version"] += 1
+        job["key"], job["work"] = key, work
+
+    def _judge(self, runner, job, cancelled):
+        """Ask the model once, then check its grounds and have Milcah scrutinise each proposal."""
+        from . import consolidation
+
+        material, key, evidence = job["material"], job["key"], job["material"]["evidence"]
+        if not job["inputs"]:
+            return {"action": "abstain", "warrant": "No records on this page."}, [], []
+        if self.consolidate:
+            profiles, proposals, decision = consolidation.evaluate(
+                job["scope"], runner, material, cancelled, self.milcah, key
+            )
+            return decision, proposals, profiles
+        response = runner.structured(relations.INSTRUCTIONS, material, relations.schema(), cancelled)
+        if isinstance(response, dict) and "assessments" in response:
+            proposals = [
+                (item, grounds, relations.scrutinise(self.milcah, key, item, grounds))
+                for item, grounds in relations.prepare(job["scope"], response, evidence)
+            ]
+            return {"action": "assess" if proposals else "abstain", "warrant": response["warrant"]}, proposals, []
+        grounds = discovery.validate(response, evidence)
+        if not grounds:
+            return response, [], []
+        return response, [(response, grounds, discovery.scrutinise(self.milcah, key, response, grounds))], []
+
+    @staticmethod
+    def _release(mind, engine, job, error, cancelled):
+        """Leave failed work pending, with a reason an operator can act on."""
+        reason = "invalid result" if isinstance(error, ValueError) else "provider unavailable"
+        if isinstance(error, RateLimited):
+            reason = "provider rate limit"
+        with exclusive_lock(mind.home / "authority.lock"):
+            if cancelled():
+                raise InterruptedError from error
+            with engine.edit(ADMIN, job["version"]) as change:
+                pending = change.release(change.claim(job["work"]), reason)
+        return {"status": "failed", "work": pending.data(), "reason": reason}
+
+    def _complete(self, mind, tz, engine, job, runner, decision, proposals, profiles, cancelled):
+        """Publish the result and advance the cursor in one transaction over still-current inputs."""
+        from . import concepts
+
+        scope, material, inputs = job["scope"], job["material"], job["inputs"]
+        with exclusive_lock(mind.home / "authority.lock"):
+            if cancelled():
+                raise InterruptedError
+            with engine.edit(ADMIN, job["version"]) as change:
+                change.require_current(*inputs)
+                result = {
+                    "action": decision["action"],
+                    "warrant": decision["warrant"],
+                    "coverage": material["coverage"],
+                }
+                claimed = change.claim(job["work"])
+                nodes = {}
+                if self.consolidate:
+                    result.update(decision)
+                    if profiles:
+                        _contract(tz, change, scope)
+                        nodes, result["concepts"] = concepts.publish(tz, engine, change, scope, profiles, claimed)
+                if proposals:
+                    result["units"] = _publish_batch(
+                        tz, engine, change, scope, claimed, material, proposals, runner, nodes
+                    )
+                    result["unit"] = result["units"][0]
+                done = change.complete(claimed, result, expect_current=inputs)
+                _put(tz, engine, change, scope, job["cursor"],
+                     {"generation": job["generation"], "next": material["coverage"]["next"]})
+        return {"status": "done", "work": done.data(), **result}
 
 
 def commands(actions):

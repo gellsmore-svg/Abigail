@@ -16,6 +16,7 @@ SCL = suppliers.revision("scl")
 
 
 def service(project):
+    """Open a project's SCL model through the pinned service, for reading."""
     root = Path(os.environ["ABIGAIL_M2_SCL_ROOT"]).resolve()
     supplier(str(root), SCL)
     runtime = root / "src/tooling"
@@ -30,6 +31,7 @@ def service(project):
 
 
 def reference(project, layer, identity, revision):
+    """Read one SCL entity at an exact model revision."""
     api = service(project)
     context = api.execute("get_context")
     require(context["status"] == "ok" and context["model_revision"] == revision)
@@ -68,6 +70,7 @@ def reference(project, layer, identity, revision):
 
 
 def attach(store, key, project, layer, identity, revision):
+    """Cite an SCL entity from a notebook. The product model itself is not changed."""
     with store.lock():
         policy = store.access()
         index = store.read(INDEX)
@@ -129,6 +132,7 @@ def bind(store, key, revision, term, term_revision, role, reason):
 
 
 def verify(store, index):
+    """Refuse a notebook whose cited SCL entities no longer match their source."""
     for key, target in index["references"].items():
         project = store.read("ci-origin-" + digest(key))["path"]
         fresh = reference(project, target["layer"], target["identity"], target["revision"])

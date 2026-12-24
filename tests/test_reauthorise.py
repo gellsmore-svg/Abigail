@@ -24,6 +24,7 @@ def desk(tmp_path):
     return built
 
 
+@pytest.mark.slow
 def test_correction_cycle_keeps_the_unrelated_item(tmp_path):
     if not R["ready"]():
         pytest.skip("Provide the five pinned products.")

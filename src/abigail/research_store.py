@@ -133,6 +133,8 @@ def validate_brief(brief, ceiling=None):
 
 
 class Notebook:
+    """The durable records of question-led research in one mind."""
+
     def __init__(self, mind):
         self.mind = mind
         self.tz, self.engine = mind.open()

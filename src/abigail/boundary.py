@@ -13,6 +13,8 @@ CONFIG = "integration-config"
 
 
 class Unavailable(ValueError):
+    """Material that is absent, withdrawn or outside the agreed scope. The reason is never disclosed."""
+
     pass
 
 
@@ -22,12 +24,14 @@ def require(condition):
 
 
 def domain(mind):
+    """This mind's retention domain, refused while the mind is paused or retention is off."""
     config = retention.settings(mind)
     require(config["enabled"] and not mind.paused.exists())
     return config["domain"]
 
 
 def configuration(hub):
+    """The integration agreement held by a hub, refused if the hub or its domain has changed."""
     tz, engine = hub.open()
     ref = ontology._latest(tz, engine, SCOPE, CONFIG)
     require(ref)
@@ -37,6 +41,7 @@ def configuration(hub):
 
 
 def initialise(hub, purpose, members, install):
+    """Agree one purpose between two to eight minds with distinct domains."""
     require(2 <= len(members) <= 8 and 1 <= len(purpose.strip()) <= 240)
     names = {str(member.home): domain(member) for member in members}
     require(str(hub.home) not in names and len(names) == len(members) == len(set(names.values())))
@@ -59,6 +64,7 @@ def initialise(hub, purpose, members, install):
 
 @contextmanager
 def locked(hub):
+    """Hold the hub and every member in one fixed lock order for a consistent read."""
     config = configuration(hub)
     members = [LocalMind(Path(home)) for home in config["members"]]
     require([str(member.home) for member in members] == list(config["members"]))
@@ -127,6 +133,7 @@ def _project(mind, key, revision, selection):
 
 
 def share(mind, hub, key, revision, selection, authority, applicability, providers, purpose):
+    """Grant a hub exact, current excerpts of one concept for a stated purpose and providers."""
     config = configuration(hub)
     require(purpose == config["purpose"] and providers and set(providers) <= {"claude", "codex"})
     require(all(1 <= len(value.strip()) <= 240 for value in (authority, applicability)))
@@ -150,6 +157,7 @@ def share(mind, hub, key, revision, selection, authority, applicability, provide
 
 
 def revoke(mind, hub, key):
+    """Withdraw a grant. This works even while either mind is paused."""
     # Revocation must still be possible while either participant is paused.
     tz, engine = hub.open()
     config = retention._body(engine, ADMIN, engine.latest(ADMIN, SCOPE, "source", CONFIG))
@@ -163,6 +171,7 @@ def revoke(mind, hub, key):
 
 
 def snapshot(config, members, provider=None):
+    """The grants that still match their live sources. Changed or withdrawn sources drop out."""
     require(provider in ("codex", "claude"))
     cards = {}
     for mind in members:
@@ -199,6 +208,7 @@ def _grants(engine, scope):
 
 
 def disclose(cards):
+    """The descriptive fields and excerpts a model may see, without local references."""
     return {
         key: {name: card[name] for name in ("domain", "label", "kind", "authority", "applicability")}
         | {"evidence": [dict(quote=row["quote"], attribution=row["attribution"]) for row in card["grounds"]]}
@@ -207,6 +217,7 @@ def disclose(cards):
 
 
 def fingerprint(hub, members):
+    """File identity of every participant, used to notice a change during a model call."""
     def signature(path):
         try:
             info = path.stat()

@@ -225,6 +225,7 @@ def test_recorded_contradiction_cannot_be_silently_discarded(mind, worker):
     assert run(mind, worker, Proposal())["status"] == "done"
 
 
+@pytest.mark.slow
 def test_twelve_monthly_revisions_with_simulated_store_clock(mind, worker, monkeypatch):
     original = LocalMind.open
     start = datetime.now(UTC)
@@ -254,6 +255,7 @@ def test_twelve_monthly_revisions_with_simulated_store_clock(mind, worker, monke
         assert next(ref[2] for ref in unit["inputs"] if ref[1] == hold[1]) == number + 1
 
 
+@pytest.mark.slow
 def test_replay_all_precommitted_cases_without_a_provider(mind, worker):
     script = Path(__file__).resolve().parents[1] / "scripts/evaluate-m30.py"
     output = subprocess.check_output([sys.executable, str(script), "--replay", "--sessions", "2"], text=True)

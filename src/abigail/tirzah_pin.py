@@ -36,6 +36,7 @@ def tirzah_root() -> Path:
 
 
 def checkout_revision(root: Path) -> str:
+    """The commit a supplier checkout is at."""
     try:
         result = subprocess.run(
             ["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True

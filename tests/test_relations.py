@@ -285,6 +285,7 @@ def test_multiple_taxonomies_and_nonhierarchical_class_relationship(mind, roots,
     }
 
 
+@pytest.mark.slow
 def test_replay_relational_cases(mind, roots):
     script = Path(__file__).resolve().parents[1] / "scripts/evaluate-relations.py"
     subprocess.run([sys.executable, str(script), "--replay"], check=True)
