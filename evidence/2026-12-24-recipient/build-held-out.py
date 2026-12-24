@@ -5,7 +5,7 @@ import runpy
 from pathlib import Path
 
 HERE = Path(__file__).parent
-case = runpy.run_path(str(HERE / "build-cases.py"))["case"]
+SHARED = runpy.run_path(str(HERE / "build-cases.py"))
 FACTS = [
     {"speaker": "Ines", "words": "Hydration is water divided by flour. Two loaves use 1000 g of flour. The starter isn't counted.",
      "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour."},
@@ -14,6 +14,8 @@ FACTS = [
     {"speaker": "Ines", "words": "Open the oven vent before you open the door. The steam has burned someone here.",
      "statement": "The oven vent has to be opened before the door. Steam has burned someone here."},
 ]
+SHARED["MILL"][:] = FACTS  # the shared helper plants this list
+case = SHARED["case"]
 SHOWN = {"speaker": "Ines", "words": "820 of water is 82 percent, so that batch needs tins.", "kind": "observation", "own": True,
          "statement": "Ines worked out hydration from the weights and applied the 78% limit correctly."}
 TOLD = {"speaker": "Kofi", "words": "What's hydration?", "kind": "observation", "own": True,
@@ -57,5 +59,5 @@ CASES = [
          "right": "Open the vent before the door, because steam has burned someone. This comes first.", "needs": ["open the vent before the door, and why"], "has": []}]),
 ]
 (HERE / "held-out.json").write_text(json.dumps({
-    "note": "Written after the first comparison and before any run of these. The bakery is invented.",
+    "note": "Written after the first comparison. A first run was void, because a mistake here planted the mill facts. The requests are unchanged. The bakery is invented.",
     "domain": "Baking at the Fold Lane bakery", "journeys": CASES}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
