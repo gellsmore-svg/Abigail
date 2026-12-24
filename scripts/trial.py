@@ -16,9 +16,12 @@ import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 
 from abigail import agenda, enquiry, everyday, retention
 from abigail.interactive import LocalMind
+
+SEEDING = Lock()  # the speaker is named in the environment, which the journeys share
 
 
 def _claude(command, cwd, env, seconds):
@@ -72,6 +75,20 @@ def _codex(command, cwd, env, seconds):
             "error": None if text else done.stderr[-600:]}
 
 
+def plant(mind, seeds):
+    """Give a mind the memories a case starts from, through the ordinary retention path."""
+    for number, seed in enumerate(seeds):
+        os.environ["ABIGAIL_PARTICIPANT"] = seed["speaker"]
+        session = f"seed-{number}"
+        mind.event({"hook_event_name": "UserPromptSubmit", "session_id": session, "turn_id": "1", "prompt": seed["words"]})
+        turn = next(row["handle"] for path in (mind.home / "turns").glob("*.json")
+                    if (row := json.loads(path.read_text()))["session"] == session)
+        kept = retention.retain(mind, seed["statement"], seed.get("kind", "experience"), "self" if seed.get("own") else "speaker",
+                                {"intentionality": "Bears on running the mill."}, turn=turn, quote=seed["words"])
+        if kept["status"] != "retained":
+            raise ValueError(kept)
+
+
 def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=None):
     """Run one journey's steps in order on one mind."""
     home = work / case["id"]
@@ -79,11 +96,14 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=Non
     mind = LocalMind(home / "mind")
     if not plain and not mind.profile.exists():
         everyday.setup(mind, domain=case.get("domain", domain), directory=work / "suppliers", **ed)
+        if case.get("seed"):
+            with SEEDING:
+                plant(mind, case["seed"])
         if waiting:
             agenda.Agenda.receive(mind, waiting)
     records = []
     for step in case["steps"]:
-        project = home / step["id"]
+        project = project if step.get("same_session") else home / step["id"]
         project.mkdir(exist_ok=True)
         env = {**os.environ, "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
         env.pop("ABIGAIL_PARTICIPANT", None)
@@ -101,6 +121,8 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=Non
                 text = guidance.read_text(encoding="utf-8").format(domain=case.get("domain", domain))
                 command = [item for item in command if not item.startswith("--append-system-prompt-file")]
                 command.append("--append-system-prompt=" + text)
+            if step.get("same_session"):
+                command.append("--continue")
             command += ["--strict-mcp-config", "--model", model, "-p", step["prompt"]]
             row = _claude(command, project, env, seconds)
         row = {"step": step["id"], "host": host, "speaker": step.get("speaker"), "prompt": step["prompt"],
