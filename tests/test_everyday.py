@@ -1,0 +1,118 @@
+"""The short path a person actually uses: set up, open a host, read back, update."""
+
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+from abigail import everyday, installer, interactive, native_cognition, retention, suppliers
+from abigail.interactive import LocalMind
+
+ROOTS = {name: os.environ.get(f"ABIGAIL_M2_{name.upper()}_ROOT") for name in suppliers.RUNTIME}
+pytestmark = pytest.mark.skipif(not all(ROOTS.values()), reason="set the five ABIGAIL_M2_*_ROOT variables")
+
+
+@pytest.fixture
+def mind(tmp_path, monkeypatch):
+    fetched = []
+
+    def fetch_all(names, place):
+        fetched.extend(place(name).name for name in names)
+        return {name: Path(ROOTS[name]) for name in names}
+
+    monkeypatch.setattr(installer, "fetch_all", fetch_all)
+    monkeypatch.setenv("ABIGAIL_HOME", str(tmp_path / "home"))
+    monkeypatch.delenv("ABIGAIL_MIND", raising=False)
+    monkeypatch.delenv("ABIGAIL_PARTICIPANT", raising=False)
+    local = LocalMind(everyday.default_mind())
+    local.fetched = fetched
+    return local
+
+
+def say(mind, prompt, session="s", turn="t"):
+    mind.event({"hook_event_name": "UserPromptSubmit", "session_id": session, "turn_id": turn, "prompt": prompt})
+    (path,) = [p for p in (mind.home / "turns").glob("*.json") if json.loads(p.read_text())["session"] == session]
+    return json.loads(path.read_text())["handle"]
+
+
+def test_setup_then_update_keeps_memory_domain_and_name(mind, monkeypatch, capsys):
+    with pytest.raises(ValueError, match="--domain"):
+        everyday.setup(mind)
+    assert not mind.profile.exists()
+    first = everyday.setup(mind, domain="Harbour study", participant="Rowan")
+    assert (first["status"], first["retention"], first["participant"]) == ("created", True, "Rowan")
+    assert set(mind.fetched) == {f"{name}-{suppliers.revision(name)[:12]}" for name in suppliers.RUNTIME}
+    monkeypatch.setenv("ABIGAIL_PARTICIPANT", "Rowan")
+    turn = say(mind, "The east berth silts up every March.")
+    kept = retention.retain(mind, "The east berth silts up every March.", "experience", "speaker",
+                            {"consequentiality": "Limits spring access."}, turn=turn,
+                            quote="The east berth silts up every March.")
+    assert kept["status"] == "retained"
+    second = everyday.setup(mind)
+    assert (second["status"], second["domain"], second["participant"]) == ("updated", "Harbour study", "Rowan")
+    interactive.main(["journal"])
+    shown = capsys.readouterr().out
+    assert "experience, Rowan" in shown and "silts up every March" in shown
+
+
+def test_update_does_not_turn_retention_back_on(mind):
+    everyday.setup(mind, domain="Harbour study")
+    retention.configure(mind, False)
+    assert everyday.setup(mind)["retention"] is False
+
+
+def test_claude_command_attaches_every_capability_and_passes_arguments(mind, monkeypatch):
+    with pytest.raises(ValueError, match="abigail setup"):
+        everyday.claude_command(mind) if mind.profile.exists() else everyday._ready(mind)
+    everyday.setup(mind, domain="Harbour study", participant="Rowan")
+    ran = {}
+    monkeypatch.setattr(os, "execvpe", lambda file, args, env: ran.update(file=file, args=args, env=env))
+    interactive.main(["claude", "-p", "What limits spring access?", "--model", "opus"])
+    assert ran["file"] == "claude" and ran["args"][-4:] == ["-p", "What limits spring access?", "--model", "opus"]
+    assert ran["env"]["ABIGAIL_PARTICIPANT"] == "Rowan"
+    options = dict(item.split("=", 1) for item in ran["args"][1:-4])
+    server = json.loads(Path(options["--mcp-config"]).read_text())["mcpServers"]["abigail"]
+    assert {"--mahalath-root", "--milcah-root", "--deborah-root"} <= set(server["args"])
+    assert "Harbour study" in Path(options["--append-system-prompt-file"]).read_text()
+
+
+def test_codex_launch_installs_project_hooks(mind, tmp_path, monkeypatch):
+    everyday.setup(mind, domain="Harbour study")
+    project = tmp_path / "project"
+    project.mkdir()
+    ran = {}
+    monkeypatch.setattr(os, "execvpe", lambda file, args, env: ran.update(file=file, args=args))
+    interactive.main(["codex", "--project", str(project), "exec", "hello"])
+    assert ran["file"] == "codex" and ran["args"][-2:] == ["exec", "hello"]
+    assert (project / ".codex" / "hooks.json").is_file()
+    assert any(item.startswith("developer_instructions=") for item in ran["args"])
+
+
+def test_a_meaning_given_in_conversation_is_offered_when_the_term_returns(mind, monkeypatch):
+    everyday.setup(mind, domain="Harbour study")
+    root = Path(ROOTS["mahalath"])
+    monkeypatch.setenv("ABIGAIL_HOOK_MAHALATH", str(root))
+    quote = "By draught I mean the depth of the keel, not a current of air."
+    turn = say(mind, quote)
+    made = native_cognition.define(mind, root, "draught", "Depth of a vessel's keel below the waterline", quote, turn)
+    assert made["status"] == "defined" and made["other_senses"] == 0
+    again = native_cognition.define(mind, root, "Draught", "depth of a vessel's keel below the waterline.", quote, turn)
+    assert again["status"] == "unchanged"
+    context = mind.event({"hook_event_name": "UserPromptSubmit", "session_id": "later", "turn_id": "9",
+                          "prompt": "Is the draught a problem at low tide?"})
+    assert "Depth of a vessel's keel" in context
+    turn = say(mind, "The draught under the shed door chills the ropes.", turn="u")
+    other = native_cognition.define(mind, root, "draught", "A current of air",
+                                    "The draught under the shed door", turn)
+    assert other["status"] == "defined" and other["other_senses"] == 1
+    assert native_cognition.define(mind, root, "keel", "Spine of a hull", "The draught under", turn)["status"] == "refused"
+    refined = native_cognition.define(mind, root, "draught", "Depth of the keel when laden", "The draught under",
+                                      turn, refines=made["reference"][0])
+    assert refined == {"status": "refined", "reference": [made["reference"][0], 2], "other_senses": 1}
+
+
+def test_unknown_arguments_are_refused_for_ordinary_commands(mind, capsys):
+    with pytest.raises(SystemExit):
+        interactive.main(["status", "--nonsense"])
+    assert "unrecognised" in capsys.readouterr().err

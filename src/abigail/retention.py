@@ -68,12 +68,17 @@ def configure(mind, enabled: bool, domain: str | None = None) -> dict:
     return profile["retention"]
 
 
+def checked_name(name: str) -> str:
+    """A participant's name, short and plain enough to appear in a prompt."""
+    name = name.strip()
+    if name and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}", name):
+        raise ValueError("A participant needs a short plain name.")
+    return name
+
+
 def participant() -> str | None:
     """The current speaker, as named by the launch configuration and never by a model."""
-    name = os.environ.get("ABIGAIL_PARTICIPANT", "").strip()
-    if name and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}", name):
-        raise ValueError("ABIGAIL_PARTICIPANT must be a short plain name.")
-    return name or None
+    return checked_name(os.environ.get("ABIGAIL_PARTICIPANT", "")) or None
 
 
 def observe(mind, event: dict) -> str | None:

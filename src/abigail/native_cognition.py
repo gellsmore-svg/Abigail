@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from secrets import token_hex
 
 from .interactive import MEMORY, READER
@@ -88,7 +89,6 @@ class NativeCognition:
 
 def visible_meanings(mind, root, text, turn):
     """Show scoped candidate definitions without persisting the visible prompt."""
-    import json
     import subprocess
 
     from .retention import MAX_TEXT
@@ -112,6 +112,45 @@ def visible_meanings(mind, root, text, turn):
         return ("Visible-turn semantic candidates. Check contextual applicability. Keep a grounded interpretation "
                 "or unresolved ambiguity only when pertinent, quoting the visible occurrence.\n" + "\n".join(lines))
     return None
+
+
+def define(mind, root, term, sense, quote, turn, refines=None):
+    """Keep one sense of a term in Mahalath, grounded in words the person just used."""
+    import hashlib
+
+    from . import retention
+    from .interactive import ADMIN, exclusive_lock
+
+    term, sense = term.strip(), sense.strip()
+    if not 1 <= len(term) <= 80 or not 1 <= len(sense) <= 400:
+        raise ValueError("Give a term of at most 80 characters and a sense of at most 400.")
+    with exclusive_lock(mind.home / "authority.lock"):
+        visible = retention._visible_turn(mind, turn)
+        if mind.paused.exists() or visible is None:
+            return {"status": "refused", "reason": "Use the current turn reference from the trusted prompt hook."}
+        if quote not in visible["text"] or term.casefold() not in quote.casefold():
+            return {"status": "refused", "reason": "Quote the exact words of this prompt that contain the term."}
+        tz, engine = mind.open()
+        lexicon = _load("mahalath.tirzah_intake", root, MAHALATH).TirzahLexicon(engine, ADMIN, MEANINGS)
+        known = lexicon.meanings_for(term)
+        for meaning in known:
+            if retention.normalise(lexicon.sense(meaning)["sense"]) == retention.normalise(sense):
+                return {"status": "unchanged", "reference": [meaning.meaning_id, int(meaning.revision)]}
+        current = next((item for item in known if item.meaning_id == refines), None)
+        if refines is not None and current is None:
+            return {"status": "refused", "reason": "That is not a current meaning of this term."}
+        name = "said-" + hashlib.sha256(json.dumps([quote, visible["session"], visible["turn"]]).encode()).hexdigest()[:16]
+        source = retention._latest(tz, engine, ADMIN, MEANINGS, "source", lexicon.key(name))
+        source = source or lexicon.record_input(name, quote, speaker=visible["speaker"])
+        grounds = lexicon.occurrences(source, term, "conversation")
+        if current is None:
+            meaning = lexicon.admit(term, sense, grounds)
+        else:
+            event = lexicon.mature(current, sense, grounds)
+            lexicon.request_reconsideration(event)
+            meaning = event.current
+    return {"status": "refined" if current else "defined", "reference": [meaning.meaning_id, int(meaning.revision)],
+            "other_senses": len(known) - bool(current)}
 
 
 def select_inquiry(mind, root, *, key, judgement, capacity, turn, grounds, quote):

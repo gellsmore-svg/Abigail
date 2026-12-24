@@ -17,7 +17,7 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import suppliers
+from . import installer, suppliers
 from .tirzah_pin import TIRZAH_PIN as TIRZAH
 from .tirzah_pin import load_consumer
 
@@ -200,7 +200,7 @@ class LocalMind:
             if name == "abigail.context":
                 engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
-            if name in {"abigail.retain", "abigail.select_inquiry"}:
+            if name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}:
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 
@@ -320,16 +320,16 @@ class LocalMind:
                 if attempt == 2:
                     raise
 
-    def claude_config(self, *, cognition=False, mahalath=None, deborah=None) -> dict:
+    def claude_config(self, *, cognition=False, mahalath=None, milcah=None, deborah=None) -> dict:
         command = self.command("mcp")
         if not cognition:
             command.append("--read-only")
-        for name, root in (("mahalath", mahalath), ("deborah", deborah)):
+        for name, root in (("mahalath", mahalath), ("milcah", milcah), ("deborah", deborah)):
             if root is not None:
                 command.extend((f"--{name}-root", str(root.resolve())))
         return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:]}}}
 
-    def claude_files(self, directory: Path, *, mahalath=None, deborah=None) -> dict:
+    def claude_files(self, directory: Path, *, mahalath=None, milcah=None, deborah=None) -> dict:
         """Write opt-in Claude Code configuration for the same local mind."""
         from . import retention
 
@@ -345,7 +345,7 @@ class LocalMind:
         domain = retention.settings(self).get("domain") or "(retention not enabled)"
         files = {"mcp": directory / "abigail-mcp.json", "settings": directory / "abigail-settings.json",
                  "guidance": directory / "abigail-guidance.md"}
-        atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, deborah=deborah))
+        atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, milcah=milcah, deborah=deborah))
         atomic(files["settings"], settings)
         files["guidance"].write_text(retention.GUIDANCE.format(domain=domain) + "\n", encoding="utf-8")
         return {name: str(path) for name, path in files.items()}
@@ -530,6 +530,29 @@ class LocalMind:
                     return {"status": "refused", "reason": str(error)}
 
             handlers["abigail.retain"] = retain
+            if mahalath is not None:
+                from .native_cognition import define
+
+                tools.append(capability(
+                    "define",
+                    "Keep the meaning a term has here, when someone defines it or distinguishes it from another "
+                    "sense. Quote their exact words containing the term. Existing senses are kept. If this refines "
+                    "one of them, give its reference. The meaning is then offered whenever the term appears.",
+                    input_schema={
+                        "type": "object",
+                        "properties": {"term": text, "sense": text, "quote": text, "turn": text,
+                                       "refines": {"type": "string", "description": "An existing meaning reference"}},
+                        "required": ["term", "sense", "quote", "turn"], "additionalProperties": False,
+                    },
+                ))
+
+                def define_term(**arguments):
+                    try:
+                        return define(self, mahalath, **arguments)
+                    except ValueError as error:
+                        return {"status": "refused", "reason": str(error)}
+
+                handlers["abigail.define"] = define_term
             if deborah is not None:
                 from .native_cognition import select_inquiry
 
@@ -571,7 +594,7 @@ class LocalMind:
                         return {"status": "refused", "reason": str(error)}
 
                 handlers["abigail.select_inquiry"] = select
-        registry = Registry([manifest("abigail", version="m2.8", capabilities=tools)])
+        registry = Registry([manifest("abigail", version="m3.5", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
             schema = tool["inputSchema"]
@@ -622,7 +645,9 @@ class LocalMind:
         from . import retention
 
         if retention.settings(self).get("enabled"):
-            automatic = ["abigail.retain"]
+            automatic = ["abigail.retain", "abigail.recall"]
+            if mahalath is not None:
+                automatic.append("abigail.define")
             if deborah is not None:
                 automatic.append("abigail.select_inquiry")
             overrides = ",".join(f'"{tool}"={{approval_mode="approve"}}' for tool in automatic)
@@ -640,7 +665,7 @@ class LocalMind:
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mind", type=Path, required=True)
+    parser.add_argument("--mind", type=Path, help="Defaults to $ABIGAIL_MIND, then ~/.abigail/mind.")
     actions = parser.add_subparsers(dest="action", required=True)
     for command in ("init", "upgrade-suppliers"):
         setup = actions.add_parser(command)
@@ -676,8 +701,9 @@ def main(argv=None):
     retain_cfg.add_argument("state", choices=("enable", "disable", "status"))
     retain_cfg.add_argument("--domain")
     actions.add_parser("retained")
-    from . import bridge_cli, intent_cli, maturation, ontology, research_cli
+    from . import bridge_cli, everyday, intent_cli, maturation, ontology, research_cli
 
+    everyday.commands(actions)
     bridge_cli.commands(actions)
     intent_cli.commands(actions)
     research_cli.commands(actions)
@@ -702,7 +728,6 @@ def main(argv=None):
     for host in (mcp, launch, claude_files):
         host.add_argument("--mahalath-root", type=Path)
         host.add_argument("--deborah-root", type=Path)
-    for host in (mcp, launch):
         host.add_argument("--milcah-root", type=Path)
     for host in (mcp, launch):
         host.add_argument("--inquiry-key")
@@ -723,9 +748,14 @@ def main(argv=None):
     recover.add_argument("revision", type=int)
     recover.add_argument("reason")
     recover.add_argument("--deborah-root", type=Path, required=True)
-    args = parser.parse_args(argv)
-    mind = LocalMind(args.mind)
+    args, rest = parser.parse_known_args(argv)
+    if rest and args.action not in ("claude", "codex"):
+        parser.error("unrecognised arguments: " + " ".join(rest))
+    mind = LocalMind(args.mind or everyday.default_mind())
     action = args.action
+    if action in everyday.ACTIONS:
+        return everyday.execute(mind, args, rest[1:] if rest[:1] == ["--"] else rest)
+    everyday.export_roots(mind)
     if action.startswith("ci-"):
         try:
             result = intent_cli.execute(mind, args)
@@ -788,7 +818,8 @@ def main(argv=None):
 
         print(json.dumps(retention.retained(mind), indent=1))
     elif action == "claude-files":
-        print(json.dumps(mind.claude_files(args.directory, mahalath=args.mahalath_root, deborah=args.deborah_root)))
+        print(json.dumps(mind.claude_files(
+            args.directory, mahalath=args.mahalath_root, milcah=args.milcah_root, deborah=args.deborah_root)))
     elif action == "preview":
         print(json.dumps({"hooks": mind.entries(), "mcp": mind.command("mcp"), "project_guidance": GUIDANCE}))
     elif action in ("grant", "revoke"):
@@ -855,7 +886,9 @@ def main(argv=None):
             }
             if action == "doctor":
                 supplier(json.loads(mind.profile.read_text())["keturah"], KETURAH)
-                data["codex"] = subprocess.check_output(["codex", "--version"], text=True, timeout=5).strip()
+                data["hosts"] = everyday.host_versions()
+                data["suppliers"] = {name: str(installer.verify(name, path))
+                                     for name, path in everyday.roots(mind).items()}
         print(json.dumps(data))
 
 
