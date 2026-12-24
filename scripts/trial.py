@@ -1,0 +1,141 @@
+"""Run written cases through real hosts, one fresh session per step, and keep what happened.
+
+    python scripts/trial.py CASES OUTPUT [--plain] [--guidance FILE] [--only ID ...]
+
+Each journey gets its own disposable mind and runs beside the others. ``--plain`` runs the same
+prompts on the same model with no mind attached. This calls the signed-in model providers.
+"""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from abigail import everyday, retention
+from abigail.interactive import LocalMind
+
+
+def _claude(command, cwd, env, seconds):
+    """Run one headless Claude Code turn, noting when readable text first appears."""
+    command = [*command, "--output-format", "stream-json", "--verbose", "--include-partial-messages"]
+    started = time.monotonic()
+    process = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, text=True)
+    first, tools, result = None, [], {}
+    for line in process.stdout:
+        event = json.loads(line)
+        delta = event.get("event", {}).get("delta", {})
+        if first is None and delta.get("type") == "text_delta" and delta.get("text", "").strip():
+            first = round(time.monotonic() - started, 1)
+        if event["type"] == "assistant":
+            tools += [{"tool": part["name"], "input": part["input"]} for part in event["message"]["content"]
+                      if part["type"] == "tool_use"]
+        if event["type"] == "result":
+            result = event
+        if time.monotonic() - started > seconds:
+            process.kill()
+            break
+    process.wait(timeout=30)
+    usage = result.get("usage", {})
+    return {
+        "text": result.get("result"), "seconds": round(time.monotonic() - started, 1), "first_text": first,
+        "tools": tools, "model_calls": result.get("num_turns"), "cost_usd": result.get("total_cost_usd"),
+        "output_tokens": usage.get("output_tokens"),
+        "context_tokens": sum(usage.get(name, 0) for name in
+                              ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")),
+        "models": list(result.get("modelUsage", {})), "error": None if result else process.stderr.read()[-600:],
+    }
+
+
+def _codex(command, cwd, env, seconds):
+    started = time.monotonic()
+    done = subprocess.run(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                          timeout=seconds)
+    text, tools, usage = None, [], {}
+    for line in done.stdout.splitlines():
+        if not line.startswith("{"):
+            continue
+        event = json.loads(line)
+        item = event.get("item", {})
+        if event.get("type") == "item.completed" and item.get("type") == "agent_message":
+            text = item["text"]
+        elif event.get("type") == "item.completed" and item.get("type") == "mcp_tool_call":
+            tools.append({"tool": item.get("tool"), "input": item.get("arguments"), "status": item.get("status")})
+        usage = event.get("usage", usage)
+    return {"text": text, "seconds": round(time.monotonic() - started, 1), "tools": tools, "usage": usage,
+            "error": None if text else done.stderr[-600:]}
+
+
+def journey(case, domain, work, plain, guidance, seconds, model):
+    """Run one journey's steps in order on one mind."""
+    home = work / case["id"]
+    home.mkdir()
+    mind = LocalMind(home / "mind")
+    if not plain:
+        everyday.setup(mind, domain=case.get("domain", domain), directory=work / "suppliers")
+    records = []
+    for step in case["steps"]:
+        project = home / step["id"]
+        project.mkdir()
+        env = {**os.environ, "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
+        env.pop("ABIGAIL_PARTICIPANT", None)
+        if step.get("speaker"):
+            env["ABIGAIL_PARTICIPANT"] = step["speaker"]
+        host = "claude" if plain else step.get("host", "claude")
+        if host == "codex":
+            subprocess.run(["git", "init", "-q", str(project)], check=True)
+            command = [sys.executable, "-m", "abigail.interactive", "--mind", str(mind.home), "codex", "--project",
+                       str(project), "exec", "--json", "--dangerously-bypass-hook-trust", step["prompt"]]
+            row = _codex(command, project, env, seconds)
+        else:
+            command = ["claude"] if plain else everyday.claude_command(mind)
+            if guidance and not plain:
+                text = guidance.read_text(encoding="utf-8").format(domain=case.get("domain", domain))
+                command = [item for item in command if not item.startswith("--append-system-prompt-file")]
+                command.append("--append-system-prompt=" + text)
+            command += ["--strict-mcp-config", "--model", model, "-p", step["prompt"]]
+            row = _claude(command, project, env, seconds)
+        row = {"step": step["id"], "host": host, "speaker": step.get("speaker"), "prompt": step["prompt"],
+               "expect": step.get("expect"), **row}
+        if not plain:
+            row["retained"] = [
+                {name: item[name] for name in ("key", "revision", "statement", "kind", "attribution", "context",
+                                               "concept", "relates", "corrects")}
+                for item in retention.retained(mind, 40)]
+        records.append(row)
+        print(f"{case['id']} {step['id']} {host} {row['seconds']}s", file=sys.stderr, flush=True)
+    return {"id": case["id"], "steps": records}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("cases", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--plain", action="store_true")
+    parser.add_argument("--guidance", type=Path)
+    parser.add_argument("--only", nargs="*")
+    parser.add_argument("--model", default="opus")
+    parser.add_argument("--seconds", type=int, default=150, help="limit for one session")
+    parser.add_argument("--workers", type=int, default=4)
+    args = parser.parse_args()
+    cases = json.loads(args.cases.read_text(encoding="utf-8"))
+    chosen = [case for case in cases["journeys"] if not args.only or case["id"] in args.only]
+    with tempfile.TemporaryDirectory(prefix="abigail-trial-") as directory, ThreadPoolExecutor(args.workers) as pool:
+        work = Path(directory)
+        if not args.plain:  # fetch once, before the journeys share the directory
+            everyday.setup(LocalMind(work / "first"), domain="setup", directory=work / "suppliers")
+        done = list(pool.map(lambda case: journey(case, cases["domain"], work, args.plain, args.guidance,
+                                                  args.seconds, args.model), chosen))
+        text = json.dumps({"condition": "plain" if args.plain else "abigail",
+                           "guidance": str(args.guidance) if args.guidance else None, "journeys": done},
+                          indent=1, ensure_ascii=False)
+        args.output.write_text(text.replace(str(work), "<trial>") + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
