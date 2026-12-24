@@ -84,7 +84,7 @@ def plant(mind, seeds):
         turn = next(row["handle"] for path in (mind.home / "turns").glob("*.json")
                     if (row := json.loads(path.read_text()))["session"] == session)
         kept = retention.retain(mind, seed["statement"], seed.get("kind", "experience"), "self" if seed.get("own") else "speaker",
-                                {"intentionality": "Bears on running the mill."}, turn=turn, quote=seed["words"])
+                                {"intentionality": "Bears on the work here."}, turn=turn, quote=seed["words"])
         if kept["status"] != "retained":
             raise ValueError(kept)
 

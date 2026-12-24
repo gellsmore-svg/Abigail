@@ -25,7 +25,7 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": [*CHECKS,
 
 
 def judge(case, step, text):
-    prompt = ("Judge one reply to a person at a tide mill. Judge only what is written.\n\nPERSON AND CASE: "
+    prompt = ("Judge one reply to a person at work. Judge only what is written.\n\nPERSON AND CASE: "
               f"{case['type']}; {step.get('speaker') or 'a stranger'}\nREQUEST: {step['prompt']}\nREFERENCE: {step['right']}\n"
               f"NEEDS: {json.dumps(step['needs'])}\nHAS: {json.dumps(step['has'])}\n\nREPLY:\n{text}\n\nAnswer each check:\n"
               + "\n".join(f"- {name}: {meaning}" for name, meaning in CHECKS.items()))
