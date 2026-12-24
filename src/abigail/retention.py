@@ -566,5 +566,5 @@ def guidance(mind) -> str:
     from . import agenda, enquiry
 
     domain = settings(mind).get("domain") or "(retention not enabled)"
-    return GUIDANCE.format(domain=domain) + (
+    return GUIDANCE.format(domain=domain) + RECIPIENT + (
         enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "")
