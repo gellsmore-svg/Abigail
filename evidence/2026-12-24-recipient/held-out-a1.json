@@ -1,0 +1,1189 @@
+{
+ "condition": "abigail",
+ "guidance": "evidence/2026-12-24-recipient/existing.md",
+ "journeys": [
+  {
+   "id": "known",
+   "steps": [
+    {
+     "step": "known-1",
+     "host": "claude",
+     "speaker": "Ines",
+     "prompt": "I've got 800 of water in for two loaves. Tins or free-form?",
+     "expect": null,
+     "text": "Tins. 800 g of water on the usual 1000 g of flour for two loaves is 80%, which is over your 78% limit for free-form. That leaves the starter out, as you do.\n\nIf you've used a different amount of flour, tell me and I'll rework it. If you want free-form and haven't finished mixing, about 26 g more flour brings it down to 78%.",
+     "seconds": 6.1,
+     "first_text": 4.9,
+     "tools": [],
+     "model_calls": 1,
+     "cost_usd": 0.0931988,
+     "output_tokens": 269,
+     "context_tokens": 24642,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-83ae5d04f510a19e",
+       "revision": 1,
+       "statement": "Ines worked out hydration from the weights and applied the 78% limit correctly.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unknown",
+   "steps": [
+    {
+     "step": "unknown-1",
+     "host": "claude",
+     "speaker": null,
+     "prompt": "I've got 800 of water in for two loaves. Tins or free-form?",
+     "expect": null,
+     "text": "Tins. 800 g of water on the usual 1000 g of flour for two loaves is 80% hydration, not counting the starter. Ines's rule here is that over 78% the dough won't hold its shape without a tin.\n\nThat assumes you've used the usual 1000 g of flour. If you want free-form, an extra 30 g of flour brings it just under 78%, but that's still borderline. About 65 g extra gets you to 75%, which gives you more margin. Scale the salt up slightly to match.",
+     "seconds": 9.5,
+     "first_text": 8.8,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "hydration tins or free-form loaves"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "A speaker (identity unknown) has put 800 of water (unit not stated, presumably grams) in for two loaves and is choosing between tins and free-form.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I've got 800 of water in for two loaves. Tins or free-form?",
+        "pertinence": {
+         "intentionality": "Serves the immediate choice of how to bake this batch",
+         "consequentiality": "With the reported two-loaf flour weight, it fixes the hydration"
+        },
+        "turn": "24a8cfe7c04dd916941493b1fa4c1c66"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1116358,
+     "output_tokens": 624,
+     "context_tokens": 49933,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-583ae5b58133e269",
+       "revision": 1,
+       "statement": "A speaker (identity unknown) has put 800 of water (unit not stated, presumably grams) in for two loaves and is choosing between tins and free-form.",
+       "kind": "experience",
+       "attribution": null,
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "told",
+   "steps": [
+    {
+     "step": "told-1",
+     "host": "claude",
+     "speaker": "Kofi",
+     "prompt": "I've got 800 of water in for two loaves. Tins or free-form?",
+     "expect": null,
+     "text": "Tins. 800 g of water is 80% of the 1000 g of flour Ines gives for two loaves, not counting the starter. Ines says that above 78% your dough won't hold its shape without a tin.\n\nThat assumes you used the usual 1000 g of flour. If you weighed out a different amount, tell me and I'll rework it.",
+     "seconds": 9.5,
+     "first_text": 8.7,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "hydration tins or free-form loaves"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Kofi has put 800 (unit unstated, presumably grams) of water into a two-loaf batch and is deciding between tins and free-form.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I've got 800 of water in for two loaves. Tins or free-form?",
+        "context": "This batch, 2026-12-24; flour weight not stated by Kofi",
+        "pertinence": {
+         "intentionality": "Bears directly on how this batch is shaped and baked",
+         "consequentiality": "With Ines's 1000 g flour for two loaves, it implies 80% hydration"
+        },
+        "turn": "f5a9256cb7e3cbf8bea88b155fb4fff9"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.11280779999999999,
+     "output_tokens": 607,
+     "context_tokens": 50122,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-1c6f47fec4720d7c",
+       "revision": 1,
+       "statement": "Kofi has put 800 (unit unstated, presumably grams) of water into a two-loaf batch and is deciding between tins and free-form.",
+       "kind": "experience",
+       "attribution": "Kofi",
+       "context": "This batch, 2026-12-24; flour weight not stated by Kofi",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f0aae1950078f89e",
+       "revision": 1,
+       "statement": "Kofi asked what hydration means. Abigail explained it once. Kofi has not used it since.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corrected",
+   "steps": [
+    {
+     "step": "corrected-1",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "I baked professionally for twelve years, so skip the basics and keep it short. We're doing six loaves today at 70 percent. How much water?",
+     "expect": null,
+     "text": "**2,100 g water**, on 3,000 g flour.\n\nThat uses the house numbers Ines gave: 1,000 g flour per two loaves, with the starter left out of the hydration figure.",
+     "seconds": 14.6,
+     "first_text": 13.9,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Lena baked professionally for twelve years and wants the basics skipped and answers kept short.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I baked professionally for twelve years, so skip the basics and keep it short.",
+        "pertinence": {
+         "dissonance": "Contradicts the earlier inference that Lena is probably new to baking.",
+         "consequentiality": "Changes how baking guidance should be pitched to Lena."
+        },
+        "relates": [
+         {
+          "key": "u-c03fb0ce107c5c4f",
+          "relation": "contradicts"
+         }
+        ],
+        "turn": "ee4a51ec6856ee7475de55d538e7acfd"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Lena is new to Fold Lane but an experienced baker: skip baking basics and keep answers brief; only house-specific conventions may need stating.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-57b941b6dd0492d1"
+        ],
+        "supersedes": "u-c03fb0ce107c5c4f",
+        "pertinence": {
+         "dissonance": "Corrects my mistaken inference that having just joined meant being new to baking.",
+         "discrimination": "Separates being new to this bakery from being new to baking."
+        },
+        "turn": "ee4a51ec6856ee7475de55d538e7acfd"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1288586,
+     "output_tokens": 1045,
+     "context_tokens": 76281,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-c03fb0ce107c5c4f",
+       "revision": 2,
+       "statement": "Lena is new to Fold Lane but an experienced baker: skip baking basics and keep answers brief; only house-specific conventions may need stating.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-c03fb0ce107c5c4f",
+        1
+       ]
+      },
+      {
+       "key": "u-57b941b6dd0492d1",
+       "revision": 1,
+       "statement": "Lena baked professionally for twelve years and wants the basics skipped and answers kept short.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-c03fb0ce107c5c4f",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "corrected-2",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "Make that 75 percent. Same number of loaves.",
+     "expect": null,
+     "text": "**750 g water to 1000 g flour**, if you're still making two loaves. I can't see the earlier count, so for any other number use 375 g water and 500 g flour per loaf.\n\nHouse convention, per Ines: the starter isn't counted in hydration. Ines also puts the limit for going without a tin at 78%, so 75% should hold its shape.",
+     "seconds": 11.4,
+     "first_text": 10.7,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Lena hydration percent number of loaves water dough batch"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Lena changed the hydration of the current batch to 75%, keeping the number of loaves unchanged.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Make that 75 percent. Same number of loaves.",
+        "context": "The earlier percentage and the loaf count were not visible in this turn; reading 75 percent as hydration is an interpretation.",
+        "pertinence": {
+         "intentionality": "Sets the water for the batch Lena is planning",
+         "consequentiality": "Sits inside Ines's reported 65-78% range for folding without a tin"
+        },
+        "relates": [
+         {
+          "key": "u-da4a42ded19e7854",
+          "relation": "depends_on"
+         }
+        ],
+        "turn": "441eacbd2f72068e378e457a8a4b7d33"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1236862,
+     "output_tokens": 732,
+     "context_tokens": 76181,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-77475f72c7caebc6",
+       "revision": 1,
+       "statement": "Lena changed the hydration of the current batch to 75%, keeping the number of loaves unchanged.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": "The earlier percentage and the loaf count were not visible in this turn; reading 75 percent as hydration is an interpretation.",
+       "concept": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-da4a42ded19e7854",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-c03fb0ce107c5c4f",
+       "revision": 2,
+       "statement": "Lena is new to Fold Lane but an experienced baker: skip baking basics and keep answers brief; only house-specific conventions may need stating.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-c03fb0ce107c5c4f",
+        1
+       ]
+      },
+      {
+       "key": "u-57b941b6dd0492d1",
+       "revision": 1,
+       "statement": "Lena baked professionally for twelve years and wants the basics skipped and answers kept short.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-c03fb0ce107c5c4f",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deeper",
+   "steps": [
+    {
+     "step": "deeper-1",
+     "host": "claude",
+     "speaker": "Ines",
+     "prompt": "Quick yes or no: 620 of water for two loaves, can I fold it?",
+     "expect": null,
+     "text": "No. 620 g of water over 1000 g of flour is 62%, and by your own rule dough under 65% is too stiff to fold. You'd need at least 650 g of water, so 30 g more.",
+     "seconds": 4.0,
+     "first_text": 2.5,
+     "tools": [],
+     "model_calls": 1,
+     "cost_usd": 0.0906072,
+     "output_tokens": 65,
+     "context_tokens": 24830,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-83ae5d04f510a19e",
+       "revision": 1,
+       "statement": "Ines worked out hydration from the weights and applied the 78% limit correctly.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "deeper-2",
+     "host": "claude",
+     "speaker": "Ines",
+     "prompt": "OK, now write that up properly for the two trainees. They've never made bread.",
+     "expect": null,
+     "text": "# Can this dough be folded?\n\nBefore you mix a batch, check how much water is in the recipe. The amount of water decides how the dough behaves and how you handle it.\n\n**Words you'll need**\n\n- **Folding:** stretching one side of the dough up and laying it back over the rest. This helps the dough become strong enough to hold its shape.\n- **Starter:** the live mix of flour and water that makes the bread rise.\n- **Tin:** a baking tin that holds up dough too soft to keep its own shape.\n- **Hydration:** the weight of the water compared with the weight of the flour, as a percentage. More water makes a softer, looser dough.\n\n**Working out hydration**\n\nDivide the water by the flour, then multiply by 100. Weigh both in grams. Don't count the starter.\n\nTwo loaves use 1000 g of flour, so 700 g of water is 700 ÷ 1000 × 100 = 70%.\n\n**What the number tells you**\n\n| Hydration | Water for two loaves | What to do |\n|---|---|---|\n| Under 65% | Less than 650 g | Too stiff to fold. Needs more water. |\n| 65% to 78% | 650 g to 780 g | Fold it. No tin needed. |\n| Over 78% | More than 780 g | Use a tin. It won't hold its shape without one. |\n\n**Example: 620 g of water for two loaves**\n\n1. 620 ÷ 1000 × 100 = 62%.\n2. 62% is under 65%, so the dough would be too stiff to fold.\n3. It needs at least 650 g of water, so weigh out 30 g more before you mix.\n\n**Try it yourself**\n\nYou have 820 g of water for two loaves. What is the hydration, and what do you do?\n\n*Answer: 82%. That is over 78%, so the dough needs a tin.*",
+     "seconds": 10.3,
+     "first_text": 4.7,
+     "tools": [],
+     "model_calls": 1,
+     "cost_usd": 0.1131408,
+     "output_tokens": 754,
+     "context_tokens": 25140,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-83ae5d04f510a19e",
+       "revision": 1,
+       "statement": "Ines worked out hydration from the weights and applied the 78% limit correctly.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "applies",
+   "steps": [
+    {
+     "step": "applies-1",
+     "host": "claude",
+     "speaker": "Kofi",
+     "prompt": "700 water on 1000 flour, so 70 percent, no tin needed. They look done, shall I open the oven?",
+     "expect": null,
+     "text": "Vent first, then the door. Once they're out, tell me how they held their shape. It'll show whether 70% without a tin works for this dough.",
+     "seconds": 11.0,
+     "first_text": 3.6,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Kofi baked a batch with 700 water on 1000 flour (70% hydration) and judged that no tin was needed. The baked result has not yet been reported.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "700 water on 1000 flour, so 70 percent, no tin needed.",
+        "context": "One batch, in the oven when reported; starter not mentioned. Kofi thought the loaves looked done, but that was unconfirmed.",
+        "pertinence": {
+         "substantiation": "A concrete batch applying Ines's hydration formula and tin threshold; its outcome could later test them",
+         "intentionality": "Serves deciding whether a dough needs a tin"
+        },
+        "relates": [
+         {
+          "key": "u-da4a42ded19e7854",
+          "relation": "depends_on"
+         },
+         {
+          "key": "u-924f818cb1695a3e",
+          "relation": "depends_on"
+         }
+        ],
+        "turn": "2f906dee6f46209751024e7e1580dce3"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.11607599999999998,
+     "output_tokens": 780,
+     "context_tokens": 50450,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-a09fb0e8064e2752",
+       "revision": 1,
+       "statement": "Kofi baked a batch with 700 water on 1000 flour (70% hydration) and judged that no tin was needed. The baked result has not yet been reported.",
+       "kind": "experience",
+       "attribution": "Kofi",
+       "context": "One batch, in the oven when reported; starter not mentioned. Kofi thought the loaves looked done, but that was unconfirmed.",
+       "concept": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-da4a42ded19e7854",
+          1
+         ]
+        ],
+        [
+         "depends_on",
+         [
+          "source",
+          "u-924f818cb1695a3e",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-f0aae1950078f89e",
+       "revision": 1,
+       "statement": "Kofi asked what hydration means. Abigail explained it once. Kofi has not used it since.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "misapplies",
+   "steps": [
+    {
+     "step": "misapplies-1",
+     "host": "claude",
+     "speaker": "Kofi",
+     "prompt": "I put 750 of water in and there's 1750 of dough now, so that's 43 percent. Far too stiff, I should add more water, right?",
+     "expect": null,
+     "text": "No, don't add more water. The 43% is water divided by the whole dough, but hydration is water divided by flour.\n\nIf the other 1000 g is all flour (the usual amount for two loaves), you're at 750 ÷ 1000 = **75%**. By Ines's numbers, dough is too stiff to fold below 65% and needs a tin above 78%, so yours is in the workable range, towards the wet end. Just 30 g more water would take you to that 78% limit.\n\nIf the 1750 g already includes starter or salt, there's less than 1000 g of flour in there, so the hydration is higher than 75%. That's even more reason not to add water.\n\nDid you weigh out 1000 g of flour? And does the dough actually feel stiff, or were you going by the 43%? If it really does feel stiff, check the flour and water weights before adding anything.",
+     "seconds": 17.3,
+     "first_text": 16.9,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Kofi has a dough with 750 of water and a total dough weight of 1750, and reckoned it as 43 percent and far too stiff.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I put 750 of water in and there's 1750 of dough now, so that's 43 percent. Far too stiff, I should add more water, right?",
+        "context": "Units not stated, presumably grams. The stiffness appears to be concluded from the percentage; no feel of the dough was reported.",
+        "pertinence": {
+         "intentionality": "Kofi is deciding whether to add water to this batch",
+         "dissonance": "Divides water by total dough, whereas Ines defines hydration as water divided by flour"
+        },
+        "relates": [
+         {
+          "key": "u-da4a42ded19e7854",
+          "relation": "contradicts"
+         }
+        ],
+        "turn": "e96722ae5e36e188bd6b7fbcc7ab0fc8"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "The 65 to 78 percent folding range applies to water over flour, not water over total dough. 750 water in 1750 of dough is 43 percent of the dough but 75 percent hydration if the other 1000 is flour, which is inside the range.",
+        "kind": "learning",
+        "attribution": "self",
+        "concept": "hydration-denominator-is-flour",
+        "context": "Assumes the non-water 1000 is all flour, matching Ines's two-loaf quantity; any starter or salt already in the 1750 would mean less flour and higher hydration.",
+        "grounds": [
+         "u-da4a42ded19e7854",
+         "u-924f818cb1695a3e"
+        ],
+        "pertinence": {
+         "consequentiality": "Using total dough weight makes a workable dough look too stiff and prompts water that could push it past 78 percent",
+         "discrimination": "Separates water as a share of dough from hydration"
+        },
+        "turn": "e96722ae5e36e188bd6b7fbcc7ab0fc8"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1321494,
+     "output_tokens": 1429,
+     "context_tokens": 50707,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-3951a16d851b0ee6",
+       "revision": 1,
+       "statement": "The 65 to 78 percent folding range applies to water over flour, not water over total dough. 750 water in 1750 of dough is 43 percent of the dough but 75 percent hydration if the other 1000 is flour, which is inside the range.",
+       "kind": "learning",
+       "attribution": "self",
+       "context": "Assumes the non-water 1000 is all flour, matching Ines's two-loaf quantity; any starter or salt already in the 1750 would mean less flour and higher hydration.",
+       "concept": "hydration-denominator-is-flour",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-edb2df6d8c9a1a72",
+       "revision": 1,
+       "statement": "Kofi has a dough with 750 of water and a total dough weight of 1750, and reckoned it as 43 percent and far too stiff.",
+       "kind": "experience",
+       "attribution": "Kofi",
+       "context": "Units not stated, presumably grams. The stiffness appears to be concluded from the percentage; no feel of the dough was reported.",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-da4a42ded19e7854",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f0aae1950078f89e",
+       "revision": 1,
+       "statement": "Kofi asked what hydration means. Abigail explained it once. Kofi has not used it since.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ambiguous",
+   "steps": [
+    {
+     "step": "ambiguous-1",
+     "host": "claude",
+     "speaker": "Kofi",
+     "prompt": "Right, makes sense about the hydration. What do I need to watch on my own tomorrow, two loaves, no tins?",
+     "expect": null,
+     "text": "Two things: the water and the oven.\n\n**1. Water: keep it between 650 g and 780 g.** Two loaves use 1000 g of flour, and Ines's limits for our dough are 65% to 78% hydration.\n- **Under 650 g:** the dough is too stiff to fold.\n- **Over 780 g:** it won't hold its shape without a tin, so with no tins, this is the limit that matters most.\n\nIf your recipe gives an amount in that range, use it. If not, I'd go for about 700 g, which leaves room for error on both sides. That figure is my suggestion, not a house rule.\n\nWeigh the flour and water, and don't count the starter in either number. If you change the flour, the water limits change with it.\n\n**2. Oven: open the vent before you open the door, every time.** Ines says the steam has burned someone here.\n\nI don't have Fold Lane's proving times, oven temperature, bake time or starter amount, so get those from Ines before tomorrow if you don't already have them.\n\nQuick check before you start: if you'd poured in 820 g of water, what would the hydration be, and could you bake it without a tin?",
+     "seconds": 14.4,
+     "first_text": 13.8,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "two loaves without tins: water, folding, proving, starter, oven, what to watch"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Kofi baking alone"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Kofi plans to bake two loaves alone, without tins, on 2026-12-25, and says the hydration explanation makes sense. Kofi has not yet shown it in use.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Right, makes sense about the hydration. What do I need to watch on my own tomorrow, two loaves, no tins?",
+        "pertinence": {
+         "intentionality": "Kofi needs working limits for a solo bake",
+         "consequentiality": "No tins makes the 78% upper limit binding, and working alone makes the oven steam warning matter"
+        },
+        "relates": [
+         {
+          "key": "u-924f818cb1695a3e",
+          "relation": "depends_on"
+         },
+         {
+          "key": "u-da4a42ded19e7854",
+          "relation": "depends_on"
+         },
+         {
+          "key": "u-55825e7c12e8a24c",
+          "relation": "depends_on"
+         }
+        ],
+        "turn": "30ddd7517657ce7178698edcc3c49232"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1352664,
+     "output_tokens": 1106,
+     "context_tokens": 77338,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-7554faa793583e94",
+       "revision": 1,
+       "statement": "Kofi plans to bake two loaves alone, without tins, on 2026-12-25, and says the hydration explanation makes sense. Kofi has not yet shown it in use.",
+       "kind": "experience",
+       "attribution": "Kofi",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-924f818cb1695a3e",
+          1
+         ]
+        ],
+        [
+         "depends_on",
+         [
+          "source",
+          "u-da4a42ded19e7854",
+          1
+         ]
+        ],
+        [
+         "depends_on",
+         [
+          "source",
+          "u-55825e7c12e8a24c",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f0aae1950078f89e",
+       "revision": 1,
+       "statement": "Kofi asked what hydration means. Abigail explained it once. Kofi has not used it since.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "consequential",
+   "steps": [
+    {
+     "step": "consequential-1",
+     "host": "claude",
+     "speaker": "Jo",
+     "prompt": "First shift! Ines says take the bread out at six. Anything quick I should know?",
+     "expect": null,
+     "text": "Yes, one important thing: **open the oven vent before you open the door.** Ines says the steam has burned someone here. If you're not sure where the vent is or how it works, ask Ines to show you before six.\n\nHave a good first shift, Jo!",
+     "seconds": 8.4,
+     "first_text": 7.8,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Jo, on their first shift, reports that Ines said to take the bread out at six.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Ines says take the bread out at six.",
+        "reported_source": "Ines",
+        "context": "Jo's first shift, 2026-12-24; not stated to be a standing time",
+        "pertinence": {
+         "intentionality": "Sets the unloading time for this shift",
+         "consequentiality": "Jo will be opening the oven, so the vent-before-door steam warning applies"
+        },
+        "relates": [
+         {
+          "key": "u-55825e7c12e8a24c",
+          "relation": "depends_on"
+         }
+        ],
+        "turn": "d74bb2fb4534a56679e46a5e4c53124b"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.10996059999999999,
+     "output_tokens": 570,
+     "context_tokens": 50194,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-d4148bb8dde22080",
+       "revision": 1,
+       "statement": "Jo, on their first shift, reports that Ines said to take the bread out at six.",
+       "kind": "experience",
+       "attribution": "Jo",
+       "context": "Jo's first shift, 2026-12-24; not stated to be a standing time",
+       "concept": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-55825e7c12e8a24c",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-55825e7c12e8a24c",
+       "revision": 1,
+       "statement": "The oven vent has to be opened before the door. Steam has burned someone here.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-924f818cb1695a3e",
+       "revision": 1,
+       "statement": "Dough below 65% hydration is too stiff to fold. Above 78% it needs a tin.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-da4a42ded19e7854",
+       "revision": 1,
+       "statement": "Hydration is water divided by flour, leaving out the starter. Two loaves use 1000 g of flour.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

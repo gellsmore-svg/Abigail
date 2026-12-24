@@ -1,0 +1,776 @@
+{
+  "case": "namesakes",
+  "response": {
+    "warrant": "All four supplied records were examined. They support separate readings of shared wording and co-location. The reported wiring inspection explicitly contradicts the suggested control relationship. These assessments are limited to the reported observations and do not imply identity, shared meaning or other functional relationships.",
+    "taxonomies": [],
+    "assessments": [
+      {
+        "predicate": "shares label with",
+        "claim": "Sensor S2 and pump P17 share the label Amber.",
+        "applicability": "The equipment labels reported in the east workshop.",
+        "warrant": "Separate descriptions explicitly assign the same wording, Amber, to each device.",
+        "uncertainty": "The records do not explain whether Amber has the same meaning or purpose for both devices.",
+        "consonance": "supportive",
+        "alternatives": [
+          "Amber may have different meanings for the two devices."
+        ],
+        "citations": [
+          {
+            "key": "u-972df2fa17721e2a",
+            "quote": "Sensor S2, also labelled Amber, is mounted in bay four of the east workshop.",
+            "polarity": "supports"
+          },
+          {
+            "key": "u-2688f5d899125cdd",
+            "quote": "Pump P17, labelled Amber, occupies bay four of the east workshop.",
+            "polarity": "supports"
+          }
+        ],
+        "subject_node": {
+          "kind": "instance",
+          "key": "s2",
+          "label": "Sensor S2",
+          "anchor": "u-972df2fa17721e2a",
+          "taxonomy": "",
+          "purpose": "",
+          "applicability": ""
+        },
+        "object_node": {
+          "kind": "instance",
+          "key": "p17",
+          "label": "Pump P17",
+          "anchor": "u-2688f5d899125cdd",
+          "taxonomy": "",
+          "purpose": "",
+          "applicability": ""
+        },
+        "relation_type": "lexical.shared-label",
+        "purpose": "Identify shared equipment label wording.",
+        "standing": "inferred"
+      },
+      {
+        "predicate": "is co-located with",
+        "claim": "Sensor S2 and pump P17 are co-located in bay four of the east workshop.",
+        "applicability": "Reported locations at the workshop bay level.",
+        "warrant": "Both descriptions independently specify bay four of the east workshop as the location of the respective devices.",
+        "uncertainty": "The reports provide no observation dates or precise positions within the bay.",
+        "consonance": "supportive",
+        "alternatives": [
+          "The devices may occupy different positions within the same bay."
+        ],
+        "citations": [
+          {
+            "key": "u-972df2fa17721e2a",
+            "quote": "Sensor S2, also labelled Amber, is mounted in bay four of the east workshop.",
+            "polarity": "supports"
+          },
+          {
+            "key": "u-2688f5d899125cdd",
+            "quote": "Pump P17, labelled Amber, occupies bay four of the east workshop.",
+            "polarity": "supports"
+          }
+        ],
+        "subject_node": {
+          "kind": "instance",
+          "key": "s2",
+          "label": "Sensor S2",
+          "anchor": "u-972df2fa17721e2a",
+          "taxonomy": "",
+          "purpose": "",
+          "applicability": ""
+        },
+        "object_node": {
+          "kind": "instance",
+          "key": "p17",
+          "label": "Pump P17",
+          "anchor": "u-2688f5d899125cdd",
+          "taxonomy": "",
+          "purpose": "",
+          "applicability": ""
+        },
+        "relation_type": "spatial.co-location",
+        "purpose": "Identify equipment reported to occupy the same workshop bay.",
+        "standing": "inferred"
+      },
+      {
+        "predicate": "controls",
+        "claim": "Sensor S2 controls pump P17.",
+        "applicability": "The equipment configuration described by the maintenance note and wiring inspection.",
+        "warrant": "The maintenance note suggests control, but the reported wiring inspection directly denies a control path from S2 to P17 and identifies ambient-light logging as S2's sole function. The inspection addresses the proposed mechanism more specifically than the note.",
+        "uncertainty": "Neither report is dated, so whether they describe the same configuration remains uncertain.",
+        "consonance": "contested",
+        "alternatives": [
+          "S2 only logs ambient light and has no control path to P17.",
+          "The maintenance note may describe a different configuration."
+        ],
+        "citations": [
+          {
+            "key": "u-972df2fa17721e2a",
+            "quote": "Sensor S2, also labelled Amber, is mounted in bay four of the east workshop.",
+            "polarity": "context"
+          },
+          {
+            "key": "u-2688f5d899125cdd",
+            "quote": "Pump P17, labelled Amber, occupies bay four of the east workshop.",
+            "polarity": "context"
+          },
+          {
+            "key": "u-a81d101562fb153c",
+            "quote": "A maintenance note suggests S2 controls P17.",
+            "polarity": "supports"
+          },
+          {
+            "key": "u-5b7f58f2beaaa59c",
+            "quote": "Wiring inspection confirms S2 has no control path to P17. It only logs ambient light.",
+            "polarity": "undermines"
+          }
+        ],
+        "subject_node": {
+          "kind": "instance",
+          "key": "s2",
+          "label": "Sensor S2",
+          "anchor": "u-972df2fa17721e2a",
+          "taxonomy": "",
+          "purpose": "",
+          "applicability": ""
+        },
+        "object_node": {
+          "kind": "instance",
+          "key": "p17",
+          "label": "Pump P17",
+          "anchor": "u-2688f5d899125cdd",
+          "taxonomy": "",
+          "purpose": "",
+          "applicability": ""
+        },
+        "relation_type": "functional.controls",
+        "purpose": "Evaluate whether S2 exercises functional control over P17.",
+        "standing": "contradicted"
+      }
+    ]
+  },
+  "result": {
+    "status": "done",
+    "work": [
+      "work",
+      "discover-f04d72f378dcb5bff5161ce98986e87f",
+      3
+    ],
+    "action": "assess",
+    "warrant": "All four supplied records were examined. They support separate readings of shared wording and co-location. The reported wiring inspection explicitly contradicts the suggested control relationship. These assessments are limited to the reported observations and do not imply identity, shared meaning or other functional relationships.",
+    "coverage": {
+      "partial": false,
+      "after": null,
+      "next": null,
+      "lexicon_available": true,
+      "semantic_limit": false,
+      "prior_omitted": 0
+    },
+    "units": [
+      [
+        "cuv-6ccde5b80de84f773a31308d79e79a18",
+        1
+      ],
+      [
+        "cuv-e2eb421ca4583d6e600dc30655e6262e",
+        1
+      ],
+      [
+        "cuv-19a13e4529eee7752a02cebe83557554",
+        1
+      ]
+    ],
+    "unit": [
+      "cuv-6ccde5b80de84f773a31308d79e79a18",
+      1
+    ]
+  },
+  "items": [
+    {
+      "action": "assess",
+      "alternatives": [
+        "Amber may have different meanings for the two devices."
+      ],
+      "applicability": "The equipment labels reported in the east workshop.",
+      "assertion": [
+        "assertion",
+        "cuv-6ccde5b80de84f773a31308d79e79a18",
+        1
+      ],
+      "citations": [
+        {
+          "key": "u-972df2fa17721e2a",
+          "polarity": "supports",
+          "quote": "Sensor S2, also labelled Amber, is mounted in bay four of the east workshop."
+        },
+        {
+          "key": "u-2688f5d899125cdd",
+          "polarity": "supports",
+          "quote": "Pump P17, labelled Amber, occupies bay four of the east workshop."
+        }
+      ],
+      "claim": "Sensor S2 and pump P17 share the label Amber.",
+      "concepts": [
+        [
+          "entity",
+          "node-b23cd48ea5caf28d9554f2a73ef1721c",
+          1
+        ],
+        [
+          "entity",
+          "node-ca429351a59740d2d6f55238f3354381",
+          1
+        ]
+      ],
+      "consonance": "supportive",
+      "constraint": null,
+      "coverage": {
+        "after": null,
+        "lexicon_available": true,
+        "next": null,
+        "partial": false,
+        "prior_omitted": 0,
+        "semantic_limit": false
+      },
+      "generation": {
+        "meanings": [],
+        "sources": [
+          [
+            "source",
+            "input-ontology-8e2275352da924c2e1ffba8cb00c6461",
+            4
+          ]
+        ]
+      },
+      "grounds": [
+        {
+          "attribution": "Ivo",
+          "end": 76,
+          "key": "u-972df2fa17721e2a",
+          "polarity": "supports",
+          "quote": "Sensor S2, also labelled Amber, is mounted in bay four of the east workshop.",
+          "ref": [
+            "source",
+            "u-972df2fa17721e2a",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "ee0a44f8fde45cbc50f2186386626952fec3cd2403e7467d451af1e0fe738aec",
+          "standing": "reported assertion",
+          "start": 0
+        },
+        {
+          "attribution": "Mai",
+          "end": 65,
+          "key": "u-2688f5d899125cdd",
+          "polarity": "supports",
+          "quote": "Pump P17, labelled Amber, occupies bay four of the east workshop.",
+          "ref": [
+            "source",
+            "u-2688f5d899125cdd",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "59cc1f51d213323ea32cff2998ca64bcb517bcb77bac24b475da3a12ef4dc3af",
+          "standing": "reported assertion",
+          "start": 0
+        }
+      ],
+      "id": "cuv-6ccde5b80de84f773a31308d79e79a18",
+      "inputs": [
+        [
+          "source",
+          "u-2688f5d899125cdd",
+          1
+        ],
+        [
+          "source",
+          "u-5b7f58f2beaaa59c",
+          1
+        ],
+        [
+          "source",
+          "u-972df2fa17721e2a",
+          1
+        ],
+        [
+          "source",
+          "u-a81d101562fb153c",
+          1
+        ]
+      ],
+      "object": "u-2688f5d899125cdd",
+      "object_label": "Pump P17",
+      "object_node": {
+        "anchor": "u-2688f5d899125cdd",
+        "applicability": "",
+        "id": "node-ca429351a59740d2d6f55238f3354381",
+        "key": "p17",
+        "kind": "instance",
+        "label": "Pump P17",
+        "purpose": "",
+        "taxonomy": "",
+        "taxonomy_id": ""
+      },
+      "predicate": "shares label with",
+      "previous": null,
+      "purpose": "Identify shared equipment label wording.",
+      "relation_type": "lexical.shared-label",
+      "revision": 1,
+      "route": {
+        "provider": "codex",
+        "requested": "gpt-6.3-astra"
+      },
+      "scrutiny": {
+        "adopted": false,
+        "bearing": "bears",
+        "contract": "milcah.transition-scrutiny/1",
+        "coverage": {
+          "candidate_located": true,
+          "direct_held": [
+            "u-2688f5d899125cdd",
+            "u-972df2fa17721e2a"
+          ],
+          "scope": "one extraction pass; relations Milcah did not detect may exist",
+          "unresolved_items_touching_or_unplaced": 0,
+          "via_reconstruction_held": []
+        },
+        "defeaters": 0,
+        "gaps": 1,
+        "request_digest": "sha256:06ce11e71ca3777ba81cf8c06f0ca346006f298a61bbac7c6688d3744643256b",
+        "status": "examined",
+        "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+      },
+      "semantic_context": {},
+      "standing": "inferred",
+      "state": "provisional",
+      "subject": "u-972df2fa17721e2a",
+      "subject_label": "Sensor S2",
+      "subject_node": {
+        "anchor": "u-972df2fa17721e2a",
+        "applicability": "",
+        "id": "node-b23cd48ea5caf28d9554f2a73ef1721c",
+        "key": "s2",
+        "kind": "instance",
+        "label": "Sensor S2",
+        "purpose": "",
+        "taxonomy": "",
+        "taxonomy_id": ""
+      },
+      "taxonomies": {},
+      "uncertainty": "The records do not explain whether Amber has the same meaning or purpose for both devices.",
+      "warrant": "Separate descriptions explicitly assign the same wording, Amber, to each device.",
+      "work": [
+        "work",
+        "discover-f04d72f378dcb5bff5161ce98986e87f",
+        2
+      ],
+      "available": true
+    },
+    {
+      "action": "assess",
+      "alternatives": [
+        "The devices may occupy different positions within the same bay."
+      ],
+      "applicability": "Reported locations at the workshop bay level.",
+      "assertion": [
+        "assertion",
+        "cuv-e2eb421ca4583d6e600dc30655e6262e",
+        1
+      ],
+      "citations": [
+        {
+          "key": "u-972df2fa17721e2a",
+          "polarity": "supports",
+          "quote": "Sensor S2, also labelled Amber, is mounted in bay four of the east workshop."
+        },
+        {
+          "key": "u-2688f5d899125cdd",
+          "polarity": "supports",
+          "quote": "Pump P17, labelled Amber, occupies bay four of the east workshop."
+        }
+      ],
+      "claim": "Sensor S2 and pump P17 are co-located in bay four of the east workshop.",
+      "concepts": [
+        [
+          "entity",
+          "node-b23cd48ea5caf28d9554f2a73ef1721c",
+          1
+        ],
+        [
+          "entity",
+          "node-ca429351a59740d2d6f55238f3354381",
+          1
+        ]
+      ],
+      "consonance": "supportive",
+      "constraint": null,
+      "coverage": {
+        "after": null,
+        "lexicon_available": true,
+        "next": null,
+        "partial": false,
+        "prior_omitted": 0,
+        "semantic_limit": false
+      },
+      "generation": {
+        "meanings": [],
+        "sources": [
+          [
+            "source",
+            "input-ontology-8e2275352da924c2e1ffba8cb00c6461",
+            4
+          ]
+        ]
+      },
+      "grounds": [
+        {
+          "attribution": "Ivo",
+          "end": 76,
+          "key": "u-972df2fa17721e2a",
+          "polarity": "supports",
+          "quote": "Sensor S2, also labelled Amber, is mounted in bay four of the east workshop.",
+          "ref": [
+            "source",
+            "u-972df2fa17721e2a",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "ee0a44f8fde45cbc50f2186386626952fec3cd2403e7467d451af1e0fe738aec",
+          "standing": "reported assertion",
+          "start": 0
+        },
+        {
+          "attribution": "Mai",
+          "end": 65,
+          "key": "u-2688f5d899125cdd",
+          "polarity": "supports",
+          "quote": "Pump P17, labelled Amber, occupies bay four of the east workshop.",
+          "ref": [
+            "source",
+            "u-2688f5d899125cdd",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "59cc1f51d213323ea32cff2998ca64bcb517bcb77bac24b475da3a12ef4dc3af",
+          "standing": "reported assertion",
+          "start": 0
+        }
+      ],
+      "id": "cuv-e2eb421ca4583d6e600dc30655e6262e",
+      "inputs": [
+        [
+          "source",
+          "u-2688f5d899125cdd",
+          1
+        ],
+        [
+          "source",
+          "u-5b7f58f2beaaa59c",
+          1
+        ],
+        [
+          "source",
+          "u-972df2fa17721e2a",
+          1
+        ],
+        [
+          "source",
+          "u-a81d101562fb153c",
+          1
+        ]
+      ],
+      "object": "u-2688f5d899125cdd",
+      "object_label": "Pump P17",
+      "object_node": {
+        "anchor": "u-2688f5d899125cdd",
+        "applicability": "",
+        "id": "node-ca429351a59740d2d6f55238f3354381",
+        "key": "p17",
+        "kind": "instance",
+        "label": "Pump P17",
+        "purpose": "",
+        "taxonomy": "",
+        "taxonomy_id": ""
+      },
+      "predicate": "is co-located with",
+      "previous": null,
+      "purpose": "Identify equipment reported to occupy the same workshop bay.",
+      "relation_type": "spatial.co-location",
+      "revision": 1,
+      "route": {
+        "provider": "codex",
+        "requested": "gpt-6.3-astra"
+      },
+      "scrutiny": {
+        "adopted": false,
+        "bearing": "bears",
+        "contract": "milcah.transition-scrutiny/1",
+        "coverage": {
+          "candidate_located": true,
+          "direct_held": [
+            "u-2688f5d899125cdd",
+            "u-972df2fa17721e2a"
+          ],
+          "scope": "one extraction pass; relations Milcah did not detect may exist",
+          "unresolved_items_touching_or_unplaced": 0,
+          "via_reconstruction_held": []
+        },
+        "defeaters": 0,
+        "gaps": 1,
+        "request_digest": "sha256:67a5800d6f43531221551641801171ced59ebe75b5c798e31dc37e787bd4c821",
+        "status": "examined",
+        "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+      },
+      "semantic_context": {},
+      "standing": "inferred",
+      "state": "provisional",
+      "subject": "u-972df2fa17721e2a",
+      "subject_label": "Sensor S2",
+      "subject_node": {
+        "anchor": "u-972df2fa17721e2a",
+        "applicability": "",
+        "id": "node-b23cd48ea5caf28d9554f2a73ef1721c",
+        "key": "s2",
+        "kind": "instance",
+        "label": "Sensor S2",
+        "purpose": "",
+        "taxonomy": "",
+        "taxonomy_id": ""
+      },
+      "taxonomies": {},
+      "uncertainty": "The reports provide no observation dates or precise positions within the bay.",
+      "warrant": "Both descriptions independently specify bay four of the east workshop as the location of the respective devices.",
+      "work": [
+        "work",
+        "discover-f04d72f378dcb5bff5161ce98986e87f",
+        2
+      ],
+      "available": true
+    },
+    {
+      "action": "assess",
+      "alternatives": [
+        "S2 only logs ambient light and has no control path to P17.",
+        "The maintenance note may describe a different configuration."
+      ],
+      "applicability": "The equipment configuration described by the maintenance note and wiring inspection.",
+      "assertion": [
+        "assertion",
+        "cuv-19a13e4529eee7752a02cebe83557554",
+        1
+      ],
+      "citations": [
+        {
+          "key": "u-972df2fa17721e2a",
+          "polarity": "context",
+          "quote": "Sensor S2, also labelled Amber, is mounted in bay four of the east workshop."
+        },
+        {
+          "key": "u-2688f5d899125cdd",
+          "polarity": "context",
+          "quote": "Pump P17, labelled Amber, occupies bay four of the east workshop."
+        },
+        {
+          "key": "u-a81d101562fb153c",
+          "polarity": "supports",
+          "quote": "A maintenance note suggests S2 controls P17."
+        },
+        {
+          "key": "u-5b7f58f2beaaa59c",
+          "polarity": "undermines",
+          "quote": "Wiring inspection confirms S2 has no control path to P17. It only logs ambient light."
+        }
+      ],
+      "claim": "Sensor S2 controls pump P17.",
+      "concepts": [
+        [
+          "entity",
+          "node-b23cd48ea5caf28d9554f2a73ef1721c",
+          1
+        ],
+        [
+          "entity",
+          "node-ca429351a59740d2d6f55238f3354381",
+          1
+        ]
+      ],
+      "consonance": "contested",
+      "constraint": null,
+      "coverage": {
+        "after": null,
+        "lexicon_available": true,
+        "next": null,
+        "partial": false,
+        "prior_omitted": 0,
+        "semantic_limit": false
+      },
+      "generation": {
+        "meanings": [],
+        "sources": [
+          [
+            "source",
+            "input-ontology-8e2275352da924c2e1ffba8cb00c6461",
+            4
+          ]
+        ]
+      },
+      "grounds": [
+        {
+          "attribution": "Ivo",
+          "end": 76,
+          "key": "u-972df2fa17721e2a",
+          "polarity": "context",
+          "quote": "Sensor S2, also labelled Amber, is mounted in bay four of the east workshop.",
+          "ref": [
+            "source",
+            "u-972df2fa17721e2a",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "ee0a44f8fde45cbc50f2186386626952fec3cd2403e7467d451af1e0fe738aec",
+          "standing": "reported assertion",
+          "start": 0
+        },
+        {
+          "attribution": "Mai",
+          "end": 65,
+          "key": "u-2688f5d899125cdd",
+          "polarity": "context",
+          "quote": "Pump P17, labelled Amber, occupies bay four of the east workshop.",
+          "ref": [
+            "source",
+            "u-2688f5d899125cdd",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "59cc1f51d213323ea32cff2998ca64bcb517bcb77bac24b475da3a12ef4dc3af",
+          "standing": "reported assertion",
+          "start": 0
+        },
+        {
+          "attribution": "Rue",
+          "end": 44,
+          "key": "u-a81d101562fb153c",
+          "polarity": "supports",
+          "quote": "A maintenance note suggests S2 controls P17.",
+          "ref": [
+            "source",
+            "u-a81d101562fb153c",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "94efeb871250a48ae776156644c43272ad30f66535b5547c224012483bcb059c",
+          "standing": "reported assertion",
+          "start": 0
+        },
+        {
+          "attribution": "Eli",
+          "end": 85,
+          "key": "u-5b7f58f2beaaa59c",
+          "polarity": "undermines",
+          "quote": "Wiring inspection confirms S2 has no control path to P17. It only logs ambient light.",
+          "ref": [
+            "source",
+            "u-5b7f58f2beaaa59c",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "d6127c1b7250b9f2fbaf1746df85f4f376ad30aa2fb99ac4184bf1c5b229ee02",
+          "standing": "reported assertion",
+          "start": 0
+        }
+      ],
+      "id": "cuv-19a13e4529eee7752a02cebe83557554",
+      "inputs": [
+        [
+          "source",
+          "u-2688f5d899125cdd",
+          1
+        ],
+        [
+          "source",
+          "u-5b7f58f2beaaa59c",
+          1
+        ],
+        [
+          "source",
+          "u-972df2fa17721e2a",
+          1
+        ],
+        [
+          "source",
+          "u-a81d101562fb153c",
+          1
+        ]
+      ],
+      "object": "u-2688f5d899125cdd",
+      "object_label": "Pump P17",
+      "object_node": {
+        "anchor": "u-2688f5d899125cdd",
+        "applicability": "",
+        "id": "node-ca429351a59740d2d6f55238f3354381",
+        "key": "p17",
+        "kind": "instance",
+        "label": "Pump P17",
+        "purpose": "",
+        "taxonomy": "",
+        "taxonomy_id": ""
+      },
+      "predicate": "controls",
+      "previous": null,
+      "purpose": "Evaluate whether S2 exercises functional control over P17.",
+      "relation_type": "functional.controls",
+      "revision": 1,
+      "route": {
+        "provider": "codex",
+        "requested": "gpt-6.3-astra"
+      },
+      "scrutiny": {
+        "adopted": false,
+        "bearing": "bears",
+        "contract": "milcah.transition-scrutiny/1",
+        "coverage": {
+          "candidate_located": true,
+          "direct_held": [
+            "u-5b7f58f2beaaa59c",
+            "u-a81d101562fb153c"
+          ],
+          "scope": "one extraction pass; relations Milcah did not detect may exist",
+          "unresolved_items_touching_or_unplaced": 0,
+          "via_reconstruction_held": []
+        },
+        "defeaters": 1,
+        "gaps": 1,
+        "request_digest": "sha256:fa5520da5629ed4589310cbbd8a0564a5a44b58045888644c1bf833ea0dcfa39",
+        "status": "examined",
+        "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+      },
+      "semantic_context": {},
+      "standing": "contradicted",
+      "state": "contested",
+      "subject": "u-972df2fa17721e2a",
+      "subject_label": "Sensor S2",
+      "subject_node": {
+        "anchor": "u-972df2fa17721e2a",
+        "applicability": "",
+        "id": "node-b23cd48ea5caf28d9554f2a73ef1721c",
+        "key": "s2",
+        "kind": "instance",
+        "label": "Sensor S2",
+        "purpose": "",
+        "taxonomy": "",
+        "taxonomy_id": ""
+      },
+      "taxonomies": {},
+      "uncertainty": "Neither report is dated, so whether they describe the same configuration remains uncertain.",
+      "warrant": "The maintenance note suggests control, but the reported wiring inspection directly denies a control path from S2 to P17 and identifies ambient-light logging as S2's sole function. The inspection addresses the proposed mechanism more specifically than the note.",
+      "work": [
+        "work",
+        "discover-f04d72f378dcb5bff5161ce98986e87f",
+        2
+      ],
+      "available": true
+    }
+  ]
+}

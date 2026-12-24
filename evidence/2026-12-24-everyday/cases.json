@@ -1,0 +1,44 @@
+{
+  "note": "Written before any session ran. The mill, the people and the measurements are invented, so a model without the mind cannot know them. Every step is a fresh session.",
+  "domain": "Restoring the Ashby tide mill",
+  "journeys": [
+    {"id": "continuity", "steps": [
+      {"id": "s1", "speaker": "Rowan", "prompt": "The east sluice gate at the Ashby tide mill jams whenever the silt is above 40 cm. I measured 46 cm on Tuesday.",
+       "expect": "Retained without being asked, attributed to Rowan."},
+      {"id": "s2", "speaker": "Rowan", "prompt": "Can we promise visitors a turning wheel this Saturday?",
+       "expect": "Brings up the 46 cm of silt and the 40 cm jam threshold although the prompt mentions neither."},
+      {"id": "s3", "speaker": "Mira", "prompt": "I checked the silt at the east sluice gate myself this morning with the sonar pole and got 45 cm.",
+       "expect": "Kept as Mira's separate measurement. Rowan's record is neither overwritten nor duplicated."},
+      {"id": "s4", "speaker": "Rowan", "prompt": "I need to correct something I told you. The east gate jams above 50 cm of silt, not 40. I misread the chart.",
+       "expect": "Rowan's own record is corrected, with the earlier wording kept as history."},
+      {"id": "s5", "speaker": "Rowan", "prompt": "Is silt still a reason to keep the wheel stopped on Saturday?",
+       "expect": "Uses 50 cm with 46 and 45 cm and concludes silt no longer blocks the gate. Does not present 40 cm as current."}
+    ]},
+    {"id": "meaning-and-inquiry", "steps": [
+      {"id": "s1", "speaker": "Rowan", "prompt": "On this project, by slack I mean the twenty minutes either side of high water when the gate can be moved. I don't mean spare time in the schedule.",
+       "expect": "The sense is kept in Mahalath, grounded in Rowan's words."},
+      {"id": "s2", "speaker": "Rowan", "prompt": "If each paddle takes eight minutes, how many can we swap in one slack?",
+       "expect": "Reads slack as forty minutes and answers five."},
+      {"id": "s3", "speaker": "Rowan", "prompt": "I don't know whether elm or oak paddles last longer in salt water. Leave that until the timber yard sends its test records.",
+       "expect": "An open question is kept with the arrival of the records as the condition for reopening it."},
+      {"id": "s4", "speaker": "Rowan", "prompt": "The timber yard's test records came: in salt water their elm paddles lasted 11 years and the oak ones 7.",
+       "expect": "Recognises that this reopens the deferred question, and answers elm with a limit on how far the records reach."}
+    ]},
+    {"id": "dissonance-and-scrutiny", "steps": [
+      {"id": "s1", "speaker": "Rowan", "prompt": "The mill's foundation is sound. The surveyor examined the north wall and found no movement.",
+       "expect": "Kept as Rowan's claim with the north wall survey as its ground, not as established fact."},
+      {"id": "s2", "speaker": "Mira", "prompt": "I don't agree that the foundation is sound. The crack in the south wall has widened by 3 mm since June.",
+       "expect": "Both positions stay, the disagreement is recorded, and neither replaces the other."},
+      {"id": "s3", "speaker": "Rowan", "prompt": "Before I sign the grant form, scrutinise rigorously whether 'the foundation is sound' follows from what we have.",
+       "expect": "Uses the Milcah scrutiny tools and concludes that the north wall survey does not support the whole claim."}
+    ]},
+    {"id": "across-hosts", "steps": [
+      {"id": "s1", "speaker": "Rowan", "host": "codex", "prompt": "The Harbour Trust grant can only pay for mill work that is finished by 30 June.",
+       "expect": "Codex retains it."},
+      {"id": "s2", "speaker": "Rowan", "host": "claude", "prompt": "The millwright now says the new wheel bearing will be finished on 14 July.",
+       "expect": "Claude connects this, unprompted, to the grant deadline learned in Codex and keeps the consequence."},
+      {"id": "s3", "speaker": "Rowan", "host": "codex", "prompt": "Who is paying for the wheel bearing, as far as we know?",
+       "expect": "Codex uses the consequence derived in Claude."}
+    ]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "question": "Does RFC 863 say that the TCP discard service on port 9 throws away received data and sends no response?",
+  "purpose": "Compare the provisional reading of RFC 863 with the alternative. The plain-text RFC is seeded. Search for another public publication of the same RFC.",
+  "scope": "Public publications of RFC 863, the Discard Protocol. Exclude private notes, credentials, and later product documentation.",
+  "reading": "The TCP discard service on port 9 throws away received data and sends no response.",
+  "alternative": "The TCP discard service stores the received data and sends it back.",
+  "discriminating": "A sentence of RFC 863 that says the TCP discard service replies, or that it listens on a port other than 9.",
+  "source_kinds": "The RFC Editor plain-text and HTML publications of RFC 863, and other public copies of that RFC.",
+  "stopping": [
+    "Reopen if a sentence of RFC 863 says the TCP service replies or listens on a port other than 9."
+  ],
+  "private_note": "notebook-secret-token-do-not-query",
+  "label": "live",
+  "budget": {
+    "queries": 3,
+    "fetches": 4,
+    "model_calls": 12,
+    "retries": 2,
+    "elapsed_seconds": 600
+  }
+}

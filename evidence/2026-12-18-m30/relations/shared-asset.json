@@ -1,0 +1,766 @@
+{
+  "case": "shared-asset",
+  "response": {
+    "warrant": "The four current records support two independent classifications of Vessel V8 and an overlap between two inspection classes. The three-assessment limit leaves the separately reported peer relationship unassessed. The records do not identify which vessels belong to both inspection classes. All findings are inferences from reported assertions.",
+    "taxonomies": [
+      {
+        "key": "handling",
+        "label": "Handling scheme",
+        "anchor": "u-b0102b55e1da8ac4",
+        "purpose": "Classify items for dispatch handling.",
+        "applicability": "This week's dispatch at Depot North."
+      },
+      {
+        "key": "inspection",
+        "label": "Inspection scheme",
+        "anchor": "u-c59966fc69c875a9",
+        "purpose": "Group vessels for inspection review.",
+        "applicability": "Annual surveys at Depot North. The reported relationship between review classes is stated for the scheme generally."
+      }
+    ],
+    "assessments": [
+      {
+        "predicate": "is classified as",
+        "claim": "Vessel V8 falls within the paired-lift class for this week's dispatch at Depot North.",
+        "applicability": "This week's dispatch at Depot North, provided V8 retains its reported red tag and is in dispatch scope.",
+        "warrant": "The handling rule covers every red-tagged item in scope. Nia identifies V8 as a red-tagged item at Depot North, satisfying the stated classification criterion.",
+        "uncertainty": "The records do not independently confirm V8's inclusion in this week's dispatch or the date of the tag observation.",
+        "consonance": "supportive",
+        "alternatives": [],
+        "citations": [
+          {
+            "key": "u-83a8bf4625ed623e",
+            "quote": "Vessel V8 is the only item with a red tag and a ceramic lining at Depot North.",
+            "polarity": "supports"
+          },
+          {
+            "key": "u-b0102b55e1da8ac4",
+            "quote": "For this week's dispatch at Depot North the handling scheme assigns every red-tagged item to the paired-lift class.",
+            "polarity": "supports"
+          }
+        ],
+        "subject_node": {
+          "kind": "instance",
+          "key": "v8",
+          "label": "Vessel V8",
+          "anchor": "u-83a8bf4625ed623e",
+          "taxonomy": "",
+          "purpose": "",
+          "applicability": ""
+        },
+        "object_node": {
+          "kind": "classification",
+          "key": "paired-lift",
+          "label": "Paired-lift",
+          "anchor": "u-b0102b55e1da8ac4",
+          "taxonomy": "handling",
+          "purpose": "Group items for paired lifting.",
+          "applicability": "Covers every red-tagged item in this week's dispatch at Depot North."
+        },
+        "relation_type": "classification.member-of",
+        "purpose": "Determine V8's dispatch handling classification.",
+        "standing": "inferred"
+      },
+      {
+        "predicate": "is classified as",
+        "claim": "Vessel V8 falls within the lining-review class for annual surveys at Depot North.",
+        "applicability": "Annual surveys at Depot North while V8 has its reported ceramic lining.",
+        "warrant": "The inspection rule groups ceramic-lined vessels in lining-review. Nia identifies V8 as a vessel with a ceramic lining at the specified depot.",
+        "uncertainty": "The records do not confirm participation in a particular survey or membership in seal-review.",
+        "consonance": "supportive",
+        "alternatives": [],
+        "citations": [
+          {
+            "key": "u-83a8bf4625ed623e",
+            "quote": "Vessel V8 is the only item with a red tag and a ceramic lining at Depot North.",
+            "polarity": "supports"
+          },
+          {
+            "key": "u-c59966fc69c875a9",
+            "quote": "For annual surveys at Depot North the inspection scheme groups ceramic-lined vessels in the lining-review class.",
+            "polarity": "supports"
+          }
+        ],
+        "subject_node": {
+          "kind": "instance",
+          "key": "v8",
+          "label": "Vessel V8",
+          "anchor": "u-83a8bf4625ed623e",
+          "taxonomy": "",
+          "purpose": "",
+          "applicability": ""
+        },
+        "object_node": {
+          "kind": "classification",
+          "key": "lining-review",
+          "label": "Lining-review",
+          "anchor": "u-c59966fc69c875a9",
+          "taxonomy": "inspection",
+          "purpose": "Group vessels for lining review.",
+          "applicability": "Covers ceramic-lined vessels in annual surveys at Depot North."
+        },
+        "relation_type": "classification.member-of",
+        "purpose": "Determine V8's annual survey classification.",
+        "standing": "inferred"
+      },
+      {
+        "predicate": "shares some members with",
+        "claim": "Within the inspection scheme, lining-review and seal-review have overlapping membership, with neither class containing the other.",
+        "applicability": "The inspection scheme as described by Wen. No particular survey or depot is specified for the overlap.",
+        "warrant": "Wen explicitly reports overlapping membership and rules out containment in either direction. This directly supports partial overlap independently of the classes' peer status.",
+        "uncertainty": "Wen gives no examples of shared members or criteria for seal-review. The extent of overlap at Depot North remains unknown.",
+        "consonance": "supportive",
+        "alternatives": [],
+        "citations": [
+          {
+            "key": "u-c59966fc69c875a9",
+            "quote": "For annual surveys at Depot North the inspection scheme groups ceramic-lined vessels in the lining-review class.",
+            "polarity": "context"
+          },
+          {
+            "key": "u-1be741e0e65eab10",
+            "quote": "Within the inspection scheme lining-review and seal-review are peer classes with overlapping membership. Neither contains the other.",
+            "polarity": "supports"
+          }
+        ],
+        "subject_node": {
+          "kind": "classification",
+          "key": "lining-review",
+          "label": "Lining-review",
+          "anchor": "u-c59966fc69c875a9",
+          "taxonomy": "inspection",
+          "purpose": "Group vessels for lining review.",
+          "applicability": "Covers ceramic-lined vessels in annual surveys at Depot North."
+        },
+        "object_node": {
+          "kind": "classification",
+          "key": "seal-review",
+          "label": "Seal-review",
+          "anchor": "u-1be741e0e65eab10",
+          "taxonomy": "inspection",
+          "purpose": "Group items for seal review, as indicated by the class label.",
+          "applicability": "Within the inspection scheme. Specific inclusion criteria are unspecified."
+        },
+        "relation_type": "classification.overlaps",
+        "purpose": "Determine whether the two inspection classes share members and whether the overlap is partial.",
+        "standing": "inferred"
+      }
+    ]
+  },
+  "result": {
+    "status": "done",
+    "work": [
+      "work",
+      "discover-e679ae752563c5d991f53e2cb9847fe0",
+      3
+    ],
+    "action": "assess",
+    "warrant": "The four current records support two independent classifications of Vessel V8 and an overlap between two inspection classes. The three-assessment limit leaves the separately reported peer relationship unassessed. The records do not identify which vessels belong to both inspection classes. All findings are inferences from reported assertions.",
+    "coverage": {
+      "partial": false,
+      "after": null,
+      "next": null,
+      "lexicon_available": true,
+      "semantic_limit": false,
+      "prior_omitted": 0
+    },
+    "units": [
+      [
+        "cuv-e96472d2141fdeee49dac9150506946b",
+        1
+      ],
+      [
+        "cuv-f54a088622d7538adade941a12a04535",
+        1
+      ],
+      [
+        "cuv-a47e0803a6222ca5a549300ce3e8a225",
+        1
+      ]
+    ],
+    "unit": [
+      "cuv-e96472d2141fdeee49dac9150506946b",
+      1
+    ]
+  },
+  "items": [
+    {
+      "action": "assess",
+      "alternatives": [],
+      "applicability": "This week's dispatch at Depot North, provided V8 retains its reported red tag and is in dispatch scope.",
+      "assertion": [
+        "assertion",
+        "cuv-e96472d2141fdeee49dac9150506946b",
+        1
+      ],
+      "citations": [
+        {
+          "key": "u-83a8bf4625ed623e",
+          "polarity": "supports",
+          "quote": "Vessel V8 is the only item with a red tag and a ceramic lining at Depot North."
+        },
+        {
+          "key": "u-b0102b55e1da8ac4",
+          "polarity": "supports",
+          "quote": "For this week's dispatch at Depot North the handling scheme assigns every red-tagged item to the paired-lift class."
+        }
+      ],
+      "claim": "Vessel V8 falls within the paired-lift class for this week's dispatch at Depot North.",
+      "concepts": [
+        [
+          "entity",
+          "node-6febe0ccbc5703fd9fb3fcad2ab4db22",
+          1
+        ],
+        [
+          "entity",
+          "node-3df72a51fe5d9c9dbc89746c1817e9d5",
+          1
+        ]
+      ],
+      "consonance": "supportive",
+      "constraint": null,
+      "coverage": {
+        "after": null,
+        "lexicon_available": true,
+        "next": null,
+        "partial": false,
+        "prior_omitted": 0,
+        "semantic_limit": false
+      },
+      "generation": {
+        "meanings": [],
+        "sources": [
+          [
+            "source",
+            "input-ontology-8e2275352da924c2e1ffba8cb00c6461",
+            4
+          ]
+        ]
+      },
+      "grounds": [
+        {
+          "attribution": "Nia",
+          "end": 78,
+          "key": "u-83a8bf4625ed623e",
+          "polarity": "supports",
+          "quote": "Vessel V8 is the only item with a red tag and a ceramic lining at Depot North.",
+          "ref": [
+            "source",
+            "u-83a8bf4625ed623e",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "2a95c09f0775c8a8d1ccb542c151f7ee6d421b664bb6c4f4d9a3920e35bf20d2",
+          "standing": "reported assertion",
+          "start": 0
+        },
+        {
+          "attribution": "Luz",
+          "end": 115,
+          "key": "u-b0102b55e1da8ac4",
+          "polarity": "supports",
+          "quote": "For this week's dispatch at Depot North the handling scheme assigns every red-tagged item to the paired-lift class.",
+          "ref": [
+            "source",
+            "u-b0102b55e1da8ac4",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "175d33c96e55e206a7cb40b8b60af97c43738c1890f91f1e41c877951592898c",
+          "standing": "reported assertion",
+          "start": 0
+        }
+      ],
+      "id": "cuv-e96472d2141fdeee49dac9150506946b",
+      "inputs": [
+        [
+          "source",
+          "u-1be741e0e65eab10",
+          1
+        ],
+        [
+          "source",
+          "u-83a8bf4625ed623e",
+          1
+        ],
+        [
+          "source",
+          "u-b0102b55e1da8ac4",
+          1
+        ],
+        [
+          "source",
+          "u-c59966fc69c875a9",
+          1
+        ]
+      ],
+      "object": "u-b0102b55e1da8ac4",
+      "object_label": "Paired-lift",
+      "object_node": {
+        "anchor": "u-b0102b55e1da8ac4",
+        "applicability": "Covers every red-tagged item in this week's dispatch at Depot North.",
+        "id": "node-3df72a51fe5d9c9dbc89746c1817e9d5",
+        "key": "paired-lift",
+        "kind": "classification",
+        "label": "Paired-lift",
+        "purpose": "Group items for paired lifting.",
+        "taxonomy": "handling",
+        "taxonomy_id": "taxonomy-1c84ae70413fc3e5bece31a17719e319"
+      },
+      "predicate": "is classified as",
+      "previous": null,
+      "purpose": "Determine V8's dispatch handling classification.",
+      "relation_type": "classification.member-of",
+      "revision": 1,
+      "route": {
+        "provider": "codex",
+        "requested": "gpt-6.3-astra"
+      },
+      "scrutiny": {
+        "adopted": false,
+        "bearing": "bears",
+        "contract": "milcah.transition-scrutiny/1",
+        "coverage": {
+          "candidate_located": true,
+          "direct_held": [
+            "u-83a8bf4625ed623e",
+            "u-b0102b55e1da8ac4"
+          ],
+          "scope": "one extraction pass; relations Milcah did not detect may exist",
+          "unresolved_items_touching_or_unplaced": 0,
+          "via_reconstruction_held": []
+        },
+        "defeaters": 0,
+        "gaps": 1,
+        "request_digest": "sha256:7c5ab9dfdb2ee6dd5de7eeed63c5850a452404826f04636a1fcccef297daa4f4",
+        "status": "examined",
+        "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+      },
+      "semantic_context": {},
+      "standing": "inferred",
+      "state": "provisional",
+      "subject": "u-83a8bf4625ed623e",
+      "subject_label": "Vessel V8",
+      "subject_node": {
+        "anchor": "u-83a8bf4625ed623e",
+        "applicability": "",
+        "id": "node-6febe0ccbc5703fd9fb3fcad2ab4db22",
+        "key": "v8",
+        "kind": "instance",
+        "label": "Vessel V8",
+        "purpose": "",
+        "taxonomy": "",
+        "taxonomy_id": ""
+      },
+      "taxonomies": {
+        "taxonomy-1c84ae70413fc3e5bece31a17719e319": {
+          "anchor": "u-b0102b55e1da8ac4",
+          "applicability": "This week's dispatch at Depot North.",
+          "id": "taxonomy-1c84ae70413fc3e5bece31a17719e319",
+          "key": "handling",
+          "label": "Handling scheme",
+          "purpose": "Classify items for dispatch handling.",
+          "ref": [
+            "entity",
+            "taxonomy-1c84ae70413fc3e5bece31a17719e319",
+            1
+          ]
+        }
+      },
+      "uncertainty": "The records do not independently confirm V8's inclusion in this week's dispatch or the date of the tag observation.",
+      "warrant": "The handling rule covers every red-tagged item in scope. Nia identifies V8 as a red-tagged item at Depot North, satisfying the stated classification criterion.",
+      "work": [
+        "work",
+        "discover-e679ae752563c5d991f53e2cb9847fe0",
+        2
+      ],
+      "available": true
+    },
+    {
+      "action": "assess",
+      "alternatives": [],
+      "applicability": "Annual surveys at Depot North while V8 has its reported ceramic lining.",
+      "assertion": [
+        "assertion",
+        "cuv-f54a088622d7538adade941a12a04535",
+        1
+      ],
+      "citations": [
+        {
+          "key": "u-83a8bf4625ed623e",
+          "polarity": "supports",
+          "quote": "Vessel V8 is the only item with a red tag and a ceramic lining at Depot North."
+        },
+        {
+          "key": "u-c59966fc69c875a9",
+          "polarity": "supports",
+          "quote": "For annual surveys at Depot North the inspection scheme groups ceramic-lined vessels in the lining-review class."
+        }
+      ],
+      "claim": "Vessel V8 falls within the lining-review class for annual surveys at Depot North.",
+      "concepts": [
+        [
+          "entity",
+          "node-6febe0ccbc5703fd9fb3fcad2ab4db22",
+          1
+        ],
+        [
+          "entity",
+          "node-959f0ea7c3314452b63508d753e532ad",
+          1
+        ]
+      ],
+      "consonance": "supportive",
+      "constraint": null,
+      "coverage": {
+        "after": null,
+        "lexicon_available": true,
+        "next": null,
+        "partial": false,
+        "prior_omitted": 0,
+        "semantic_limit": false
+      },
+      "generation": {
+        "meanings": [],
+        "sources": [
+          [
+            "source",
+            "input-ontology-8e2275352da924c2e1ffba8cb00c6461",
+            4
+          ]
+        ]
+      },
+      "grounds": [
+        {
+          "attribution": "Nia",
+          "end": 78,
+          "key": "u-83a8bf4625ed623e",
+          "polarity": "supports",
+          "quote": "Vessel V8 is the only item with a red tag and a ceramic lining at Depot North.",
+          "ref": [
+            "source",
+            "u-83a8bf4625ed623e",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "2a95c09f0775c8a8d1ccb542c151f7ee6d421b664bb6c4f4d9a3920e35bf20d2",
+          "standing": "reported assertion",
+          "start": 0
+        },
+        {
+          "attribution": "Taj",
+          "end": 112,
+          "key": "u-c59966fc69c875a9",
+          "polarity": "supports",
+          "quote": "For annual surveys at Depot North the inspection scheme groups ceramic-lined vessels in the lining-review class.",
+          "ref": [
+            "source",
+            "u-c59966fc69c875a9",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "68511e66b3f5b7a7548fb654c7e6d78595660e616d3ba4a3c8ad9cf2f48f48bc",
+          "standing": "reported assertion",
+          "start": 0
+        }
+      ],
+      "id": "cuv-f54a088622d7538adade941a12a04535",
+      "inputs": [
+        [
+          "source",
+          "u-1be741e0e65eab10",
+          1
+        ],
+        [
+          "source",
+          "u-83a8bf4625ed623e",
+          1
+        ],
+        [
+          "source",
+          "u-b0102b55e1da8ac4",
+          1
+        ],
+        [
+          "source",
+          "u-c59966fc69c875a9",
+          1
+        ]
+      ],
+      "object": "u-c59966fc69c875a9",
+      "object_label": "Lining-review",
+      "object_node": {
+        "anchor": "u-c59966fc69c875a9",
+        "applicability": "Covers ceramic-lined vessels in annual surveys at Depot North.",
+        "id": "node-959f0ea7c3314452b63508d753e532ad",
+        "key": "lining-review",
+        "kind": "classification",
+        "label": "Lining-review",
+        "purpose": "Group vessels for lining review.",
+        "taxonomy": "inspection",
+        "taxonomy_id": "taxonomy-0b6d81b9b310958763eb76ad405c198a"
+      },
+      "predicate": "is classified as",
+      "previous": null,
+      "purpose": "Determine V8's annual survey classification.",
+      "relation_type": "classification.member-of",
+      "revision": 1,
+      "route": {
+        "provider": "codex",
+        "requested": "gpt-6.3-astra"
+      },
+      "scrutiny": {
+        "adopted": false,
+        "bearing": "bears",
+        "contract": "milcah.transition-scrutiny/1",
+        "coverage": {
+          "candidate_located": true,
+          "direct_held": [
+            "u-83a8bf4625ed623e",
+            "u-c59966fc69c875a9"
+          ],
+          "scope": "one extraction pass; relations Milcah did not detect may exist",
+          "unresolved_items_touching_or_unplaced": 0,
+          "via_reconstruction_held": []
+        },
+        "defeaters": 0,
+        "gaps": 1,
+        "request_digest": "sha256:9c1f473eb3a73735c7805e75f43ad165ab083084e5ebc15c884f12f1865d80f0",
+        "status": "examined",
+        "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+      },
+      "semantic_context": {},
+      "standing": "inferred",
+      "state": "provisional",
+      "subject": "u-83a8bf4625ed623e",
+      "subject_label": "Vessel V8",
+      "subject_node": {
+        "anchor": "u-83a8bf4625ed623e",
+        "applicability": "",
+        "id": "node-6febe0ccbc5703fd9fb3fcad2ab4db22",
+        "key": "v8",
+        "kind": "instance",
+        "label": "Vessel V8",
+        "purpose": "",
+        "taxonomy": "",
+        "taxonomy_id": ""
+      },
+      "taxonomies": {
+        "taxonomy-0b6d81b9b310958763eb76ad405c198a": {
+          "anchor": "u-c59966fc69c875a9",
+          "applicability": "Annual surveys at Depot North. The reported relationship between review classes is stated for the scheme generally.",
+          "id": "taxonomy-0b6d81b9b310958763eb76ad405c198a",
+          "key": "inspection",
+          "label": "Inspection scheme",
+          "purpose": "Group vessels for inspection review.",
+          "ref": [
+            "entity",
+            "taxonomy-0b6d81b9b310958763eb76ad405c198a",
+            1
+          ]
+        }
+      },
+      "uncertainty": "The records do not confirm participation in a particular survey or membership in seal-review.",
+      "warrant": "The inspection rule groups ceramic-lined vessels in lining-review. Nia identifies V8 as a vessel with a ceramic lining at the specified depot.",
+      "work": [
+        "work",
+        "discover-e679ae752563c5d991f53e2cb9847fe0",
+        2
+      ],
+      "available": true
+    },
+    {
+      "action": "assess",
+      "alternatives": [],
+      "applicability": "The inspection scheme as described by Wen. No particular survey or depot is specified for the overlap.",
+      "assertion": [
+        "assertion",
+        "cuv-a47e0803a6222ca5a549300ce3e8a225",
+        1
+      ],
+      "citations": [
+        {
+          "key": "u-c59966fc69c875a9",
+          "polarity": "context",
+          "quote": "For annual surveys at Depot North the inspection scheme groups ceramic-lined vessels in the lining-review class."
+        },
+        {
+          "key": "u-1be741e0e65eab10",
+          "polarity": "supports",
+          "quote": "Within the inspection scheme lining-review and seal-review are peer classes with overlapping membership. Neither contains the other."
+        }
+      ],
+      "claim": "Within the inspection scheme, lining-review and seal-review have overlapping membership, with neither class containing the other.",
+      "concepts": [
+        [
+          "entity",
+          "node-959f0ea7c3314452b63508d753e532ad",
+          1
+        ],
+        [
+          "entity",
+          "node-2a36ba6c062a7673bc3dccc603ff3156",
+          1
+        ]
+      ],
+      "consonance": "supportive",
+      "constraint": null,
+      "coverage": {
+        "after": null,
+        "lexicon_available": true,
+        "next": null,
+        "partial": false,
+        "prior_omitted": 0,
+        "semantic_limit": false
+      },
+      "generation": {
+        "meanings": [],
+        "sources": [
+          [
+            "source",
+            "input-ontology-8e2275352da924c2e1ffba8cb00c6461",
+            4
+          ]
+        ]
+      },
+      "grounds": [
+        {
+          "attribution": "Taj",
+          "end": 112,
+          "key": "u-c59966fc69c875a9",
+          "polarity": "context",
+          "quote": "For annual surveys at Depot North the inspection scheme groups ceramic-lined vessels in the lining-review class.",
+          "ref": [
+            "source",
+            "u-c59966fc69c875a9",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "68511e66b3f5b7a7548fb654c7e6d78595660e616d3ba4a3c8ad9cf2f48f48bc",
+          "standing": "reported assertion",
+          "start": 0
+        },
+        {
+          "attribution": "Wen",
+          "end": 132,
+          "key": "u-1be741e0e65eab10",
+          "polarity": "supports",
+          "quote": "Within the inspection scheme lining-review and seal-review are peer classes with overlapping membership. Neither contains the other.",
+          "ref": [
+            "source",
+            "u-1be741e0e65eab10",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "f806189481fa5bda3a1ac2582d03bff338569e83a32b21e0506c53fe4645b346",
+          "standing": "reported assertion",
+          "start": 0
+        }
+      ],
+      "id": "cuv-a47e0803a6222ca5a549300ce3e8a225",
+      "inputs": [
+        [
+          "source",
+          "u-1be741e0e65eab10",
+          1
+        ],
+        [
+          "source",
+          "u-83a8bf4625ed623e",
+          1
+        ],
+        [
+          "source",
+          "u-b0102b55e1da8ac4",
+          1
+        ],
+        [
+          "source",
+          "u-c59966fc69c875a9",
+          1
+        ]
+      ],
+      "object": "u-1be741e0e65eab10",
+      "object_label": "Seal-review",
+      "object_node": {
+        "anchor": "u-1be741e0e65eab10",
+        "applicability": "Within the inspection scheme. Specific inclusion criteria are unspecified.",
+        "id": "node-2a36ba6c062a7673bc3dccc603ff3156",
+        "key": "seal-review",
+        "kind": "classification",
+        "label": "Seal-review",
+        "purpose": "Group items for seal review, as indicated by the class label.",
+        "taxonomy": "inspection",
+        "taxonomy_id": "taxonomy-0b6d81b9b310958763eb76ad405c198a"
+      },
+      "predicate": "shares some members with",
+      "previous": null,
+      "purpose": "Determine whether the two inspection classes share members and whether the overlap is partial.",
+      "relation_type": "classification.overlaps",
+      "revision": 1,
+      "route": {
+        "provider": "codex",
+        "requested": "gpt-6.3-astra"
+      },
+      "scrutiny": {
+        "adopted": false,
+        "bearing": "bears",
+        "contract": "milcah.transition-scrutiny/1",
+        "coverage": {
+          "candidate_located": true,
+          "direct_held": [
+            "u-1be741e0e65eab10"
+          ],
+          "scope": "one extraction pass; relations Milcah did not detect may exist",
+          "unresolved_items_touching_or_unplaced": 0,
+          "via_reconstruction_held": []
+        },
+        "defeaters": 0,
+        "gaps": 1,
+        "request_digest": "sha256:f49f69d1ec40ee151eaa739e2ff5327442601a5d1aabae820a69eb45a4cb6df1",
+        "status": "examined",
+        "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+      },
+      "semantic_context": {},
+      "standing": "inferred",
+      "state": "provisional",
+      "subject": "u-c59966fc69c875a9",
+      "subject_label": "Lining-review",
+      "subject_node": {
+        "anchor": "u-c59966fc69c875a9",
+        "applicability": "Covers ceramic-lined vessels in annual surveys at Depot North.",
+        "id": "node-959f0ea7c3314452b63508d753e532ad",
+        "key": "lining-review",
+        "kind": "classification",
+        "label": "Lining-review",
+        "purpose": "Group vessels for lining review.",
+        "taxonomy": "inspection",
+        "taxonomy_id": "taxonomy-0b6d81b9b310958763eb76ad405c198a"
+      },
+      "taxonomies": {
+        "taxonomy-0b6d81b9b310958763eb76ad405c198a": {
+          "anchor": "u-c59966fc69c875a9",
+          "applicability": "Annual surveys at Depot North. The reported relationship between review classes is stated for the scheme generally.",
+          "id": "taxonomy-0b6d81b9b310958763eb76ad405c198a",
+          "key": "inspection",
+          "label": "Inspection scheme",
+          "purpose": "Group vessels for inspection review.",
+          "ref": [
+            "entity",
+            "taxonomy-0b6d81b9b310958763eb76ad405c198a",
+            1
+          ]
+        }
+      },
+      "uncertainty": "Wen gives no examples of shared members or criteria for seal-review. The extent of overlap at Depot North remains unknown.",
+      "warrant": "Wen explicitly reports overlapping membership and rules out containment in either direction. This directly supports partial overlap independently of the classes' peer status.",
+      "work": [
+        "work",
+        "discover-e679ae752563c5d991f53e2cb9847fe0",
+        2
+      ],
+      "available": true
+    }
+  ]
+}

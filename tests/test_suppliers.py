@@ -1,0 +1,56 @@
+"""Every supplier revision comes from the one manifest."""
+
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from abigail import installer, interactive, optional, suppliers
+from abigail.tirzah_pin import TIRZAH_PIN
+
+ROOT = Path(__file__).resolve().parents[1]
+LIVE = ("src", "scripts", "tests", "fixture", ".github", "INSTALL.md", "README.md", "AGENTS.md", "BUILD-NEXT.md", "docs")
+
+
+def test_runtime_revisions_are_the_manifest():
+    used = {"tirzah": TIRZAH_PIN, "keturah": interactive.KETURAH, "mahalath": optional.MAHALATH,
+            "milcah": optional.MILCAH, "deborah": optional.DEBORAH}
+    assert used == {name: suppliers.revision(name) for name in suppliers.RUNTIME}
+    assert all(re.fullmatch(r"[0-9a-f]{40}", suppliers.revision(name)) for name in suppliers.MANIFEST)
+
+
+def test_no_live_file_repeats_a_supplier_revision():
+    pins = {suppliers.revision(name) for name in suppliers.MANIFEST}
+    manifest = ROOT / "src" / "abigail" / "data" / "suppliers.json"
+    repeated = []
+    for top in LIVE:
+        base = ROOT / top
+        for path in [base] if base.is_file() else base.rglob("*"):
+            if path == manifest or not path.is_file() or path.suffix in {".pyc"} or "history" in path.parts:
+                continue
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            repeated += [str(path.relative_to(ROOT)) for pin in pins if pin in text]
+    assert repeated == []
+
+
+def test_fetch_refuses_another_revision_and_edited_source(tmp_path, monkeypatch):
+    upstream = tmp_path / "upstream"
+    (upstream / "src").mkdir(parents=True)
+    (upstream / "src" / "a.py").write_text("x = 1\n")
+    run = lambda *a: subprocess.run(["git", "-C", str(upstream), *a], check=True, capture_output=True, text=True)  # noqa: E731
+    run("init", "-q")
+    run("add", ".")
+    run("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "one")
+    head = run("rev-parse", "HEAD").stdout.strip()
+    monkeypatch.setattr(suppliers, "MANIFEST", {"thing": {"repository": "x/y", "revision": head}})
+    monkeypatch.setattr(suppliers, "url", lambda name: str(upstream))
+    checkout = installer.fetch("thing", tmp_path / "got" / "thing")
+    assert installer.git("-C", checkout, "rev-parse", "HEAD") == head
+    assert installer.fetch("thing", checkout) == checkout
+    (checkout / "src" / "a.py").write_text("x = 2\n")
+    with pytest.raises(ValueError, match="clean"):
+        installer.fetch("thing", checkout)
+    monkeypatch.setattr(suppliers, "MANIFEST", {"thing": {"repository": "x/y", "revision": "0" * 40}})
+    with pytest.raises(ValueError, match="new destination"):
+        installer.fetch("thing", checkout)

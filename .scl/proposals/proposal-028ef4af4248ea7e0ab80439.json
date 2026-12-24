@@ -4,6 +4,22 @@
     {
       "op": "declare_source",
       "source": {
+        "alias": "m28-abigail-native-inquiry",
+        "path": "tests/test_retention.py",
+        "ref": "c5929ad3f267220848884502a6001e07cf208851"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "m28-abigail-verified",
+        "path": "tests/test_retention.py",
+        "ref": "71811b0a4d624dccbe894f9df823ad869be9b9a4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
         "alias": "abigail-vision",
         "path": "README.md",
         "ref": "dae36f9ab0f85c245269a89d99a057b7e4d25771"
@@ -322,7 +338,7 @@
         "id": "model-establish-understanding",
         "type": "Model",
         "name": "Establish cross-document understanding",
-        "description": "The participant selects authorised documents and enquires about a subject; Abigail returns inspectable meaning, evidence, represented intentions and dissonance.",
+        "description": "The participant selects authorised documents and enquires about a subject; Abigail returns inspectable meaning, evidence, represented intentions and dissonance. In the M3.0 proposal Abigail can originate a provisional conceptual relationship from distinct reports, reconsider it against changed grounds and make alternatives available in later interactions.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -373,7 +389,7 @@
         "id": "requirement-evidence-grounding",
         "type": "Requirement",
         "name": "Ground and distinguish meaning",
-        "description": "Abigail SHALL distinguish source assertions, optional personal attribution, evidence grounds, inference and uncertainty. It SHALL be capable of retaining and retrieving the person from whom information came when available. An unidentified or ambiguous contributor SHALL NOT prevent pertinent retention. Distinguish a relayed statement from its original author where known, and distinguish Abigail's derived understanding from attributed statements. Never invent an identity from a session or provider, or treat attribution as warrant or action authority. Preserve actual source references and refine uncertain attribution when new grounds emerge.",
+        "description": "Abigail SHALL distinguish source assertions, optional personal attribution, evidence grounds, inference and uncertainty. It SHALL be capable of retaining and retrieving the person from whom information came when available. An unidentified or ambiguous contributor SHALL NOT prevent pertinent retention. Distinguish a relayed statement from its original author where known, and distinguish Abigail's derived understanding from attributed statements. Never invent an identity from a session or provider, or treat attribution as warrant or action authority. Preserve actual source references and refine uncertain attribution when new grounds emerge. M3.3.1 proposal. Each ground has one role relative to one proposition: supports, undermines or context. Proposition polarity and assessment standing are separate. Evidence may support a negative proposition. Context supplies scope without bearing on truth, is retained on the item, and is not submitted to transition scrutiny as support or opposition. The same source may take different roles on different propositions. Deterministic checks confirm identity, revision, span, attribution, role vocabulary, permission and revision integrity. They do not decide semantic correctness, truth or sufficiency.",
         "status": "proposed",
         "metadata": {
           "basis": "stated",
@@ -382,9 +398,10 @@
             "abigail-vision:README.md#Vision",
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
             "abigail-m26-native-trial:evidence/2026-12-10-m26/recall-cases.json#L2",
-            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Optional personal attribution — owner clarification"
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Optional personal attribution — owner clarification",
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
           ],
-          "acceptance": "Given known contributors A and B, an unknown contributor and a relayed statement, automatically retain pertinent information and retrieve it in a fresh session with the correct attribution or explicit uncertainty. Distinguish source assertions and derived understanding, show supporting locations or unresolved grounds, preserve dissonance and corrections without rewriting the original provenance. Graph relationships are candidates, not proof of warrant; bind rational review to exact available disclosures. No mandatory participant registration or new identity architecture.",
+          "acceptance": "Given known contributors A and B, an unknown contributor and a relayed statement, automatically retain pertinent information and retrieve it in a fresh session with the correct attribution or explicit uncertainty. Distinguish source assertions and derived understanding, show supporting locations or unresolved grounds, preserve dissonance and corrections without rewriting the original provenance. Graph relationships are candidates, not proof of warrant; bind rational review to exact available disclosures. No mandatory participant registration or new identity architecture. M3.3.1 proposal. Record supports, undermines and context on one dispute, including a negative proposition that is supported and a contextual ground that is not sent for transition scrutiny. Inspect the retained context and the examined grounds. A later source revision does not delete an earlier role assignment or relabel retained context as support.",
           "category": "governance"
         }
       }
@@ -414,7 +431,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "acceptance": "Given different authors, an apparently shared subordinate purpose and an independently originated Abigail cognitive intent, retain the respective holders and distinguish refinement, contribution and conflict. Unknown ownership remains unknown; do not duplicate purpose solely for navigation or represent an inferred human intent as Abigail's own.",
+          "acceptance": "Given different authors, an apparently shared subordinate purpose and an independently originated Abigail cognitive intent, retain the respective holders and distinguish refinement, contribution and conflict. Unknown ownership remains unknown; do not duplicate purpose solely for navigation or represent an inferred human intent as Abigail's own. M3.3 proposal. Represent a revisable cognitive IOMR of attributed participant, inferred, product and organisational intents, desired outcomes, processes, requirements and scoped constraints. Test activity without intent, practice without obligation and actual results differing from targets.",
           "category": "governance"
         }
       }
@@ -443,9 +460,10 @@
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
-            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
           ],
-          "acceptance": "Given two incompatible assertions and different levels of grounds, retain both and explain the dissonance; unresolved conflict is inspectable and is not silently collapsed into a consensus. Given one participant who shares the premise but contests the warrant and another who contests the premise, identify the difference and preserve conditional or competing understandings. In an ambiguous case record uncertainty and keep a reconstructed premise distinct from a participant's statement or adoption.",
+          "acceptance": "Given two incompatible assertions and different levels of grounds, retain both and explain the dissonance; unresolved conflict is inspectable and is not silently collapsed into a consensus. Given one participant who shares the premise but contests the warrant and another who contests the premise, identify the difference and preserve conditional or competing understandings. In an ambiguous case record uncertainty and keep a reconstructed premise distinct from a participant's statement or adoption. M3.3 proposal. Record competing readings by identity with grounds, scope, precise incompatibility, uncertainty, discriminating evidence and reopening condition. Revisit the same dispute on clarification. Preserve typed negative propositions separately from absent and unexamined links. M3.3.1 proposal. A source correction does not delete the earlier dispute revision. Both sides, the opposing ground recorded on that revision, contextual evidence and the reopening condition remain inspectable. A later proposal may narrow the dispute or assign a different role. It does not rewrite the earlier revision, and it does not have to settle the dispute.",
           "category": "governance"
         }
       }
@@ -562,7 +580,7 @@
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls"
           ],
-          "acceptance": "Given a correction and an unrelated assertion, revise or qualify the affected interpretation, preserve unrelated meaning, show why it changed and distinguish unresolved conflicting evidence. Given an initial inferred relationship and later information that changes its interpretation, preserve the original source and earlier interpretation with grounds, expose the applicable revised view and any unresolved alternative, and leave unrelated meaning intact. A later interpretation is not automatically authoritative. Reuse one grounded CUV in two authorised contexts and derive a second contribution that depends on it. Preserve shared meaning and uncertainty across both views. Show a newly grounded relationship over unchanged source evidence that qualifies a prior inference, and inspect both recorded interpretations. A repeat with unchanged grounds supplies no additional information. Use distinct evaluator controls for acquisition with integration, grounded discovery over already assimilated facts, an attributable correction, and repetition with unchanged grounds. Verify changed applicable inference and chronological visibility where warranted. Assess these controls qualitatively for the first fixture.",
+          "acceptance": "Given a correction and an unrelated assertion, revise or qualify the affected interpretation, preserve unrelated meaning, show why it changed and distinguish unresolved conflicting evidence. Given an initial inferred relationship and later information that changes its interpretation, preserve the original source and earlier interpretation with grounds, expose the applicable revised view and any unresolved alternative, and leave unrelated meaning intact. A later interpretation is not automatically authoritative. Reuse one grounded CUV in two authorised contexts and derive a second contribution that depends on it. Preserve shared meaning and uncertainty across both views. Show a newly grounded relationship over unchanged source evidence that qualifies a prior inference, and inspect both recorded interpretations. A repeat with unchanged grounds supplies no additional information. Use distinct evaluator controls for acquisition with integration, grounded discovery over already assimilated facts, an attributable correction, and repetition with unchanged grounds. Verify changed applicable inference and chronological visibility where warranted. Assess these controls qualitatively for the first fixture. Relational differentiation proposal. Keep simultaneous relationship assessments separate by direction, extensible type, purpose and applicability. Inspect establishment, inference, an unexamined possibility, examination without substantiation and explicit contradiction. Preserve each earlier reading and its sources. M3.1 proposal. Trace a cognitive identity through changing labels, independently acquired grounds, re-attribution of an original source and a deliberate split. Require explicit lineage, correct isolation of child grounds and direct concept-centred navigation after restart. M3.2 proposal. Invalidate affected contributions after correction, contest, withdrawal or split. Require fresh grounds and permission before reusing a child. Preserve exact protected lineage and independent sources.",
           "category": "governance"
         }
       }
@@ -592,7 +610,7 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision"
           ],
-          "acceptance": "After recording a revision and restarting the fixture, retrieve the current state and a supported earlier recorded time; missing earlier history is explicit, not invented. Demonstrate a portable state representation; no Git dependency.",
+          "acceptance": "After recording a revision and restarting the fixture, retrieve the current state and a supported earlier recorded time; missing earlier history is explicit, not invented. Demonstrate a portable state representation; no Git dependency. M3.0 proposal. Trace inferred concepts and their relationship through correction or withdrawal to exact source spans, opposing evidence, previous revisions and the responsible work. M3.3 proposal. Offer stable direct navigation across model objects, meanings, typed relationships including relationships about relationships, evidence and process history. Retain revision-specific lineage through split, correction, reconciliation and withdrawal.",
           "category": "governance"
         }
       }
@@ -710,7 +728,7 @@
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls",
             "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled"
           ],
-          "acceptance": "In ordinary native interaction, without explicit requests to remember or approve each record, retain pertinent acquired information and a newly grounded relationship over already assimilated facts. In an independent session retrieve the new understanding where pertinent. Preserve dissonance and historical correction, retain a useful unresolved question or reopening condition, and do not create redundant records for repetition or irrelevant input. Distinguish retention from external action; no unsupported inference presented as fact.",
+          "acceptance": "In ordinary native interaction, without explicit requests to remember or approve each record, retain pertinent acquired information and a newly grounded relationship over already assimilated facts. In an independent session retrieve the new understanding where pertinent. Preserve dissonance and historical correction, retain a useful unresolved question or reopening condition, and do not create redundant records for repetition or irrelevant input. Distinguish retention from external action; no unsupported inference presented as fact. M3.3 proposal. Allow a frontier model to choose bounded versioned capability views, propose cognitive structure, prioritise enquiry, ask a question, defer or judge no change. Compare fixed, model-directed and hybrid mediation. Log offered and selected operations, public outcomes and scrutiny without private reasoning.",
           "category": "governance"
         }
       }
@@ -731,16 +749,18 @@
         "id": "requirement-inference-not-authority",
         "type": "Requirement",
         "name": "Inference does not confer action authority",
-        "description": "Abigail SHALL distinguish represented or inferred intentions, and its own autonomously originated cognitive intentions, from an instruction or permission to perform an external action or obtain additional access.",
+        "description": "Abigail SHALL distinguish represented or inferred intentions, and its own autonomously originated cognitive intentions, from an instruction or permission to perform an external action or obtain additional access. M3.4 proposal. A fetched page and a provisional research position confer no authority to act, grant no tool, and do not replace the operating checks.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-m34-research:docs/m34-research.md#Residual risk"
           ],
-          "acceptance": "Given a document suggesting an action and a cognitive gap that could be addressed by a restricted resource, represent the intentions and any access limitations without executing the action, bypassing access or granting authority. Cognitive intent creation cannot rewrite the governing product intent. Explicit external action authorisation is outside the first slice.",
+          "acceptance": "Given a document suggesting an action and a cognitive gap that could be addressed by a restricted resource, represent the intentions and any access limitations without executing the action, bypassing access or granting authority. Cognitive intent creation cannot rewrite the governing product intent. Explicit external action authorisation is outside the first slice. M3.0 proposal. Only an explicit operator decision can establish a purpose-limited governing constraint against a current exact revision. Neither a report, an observation, a semantic candidate nor an inferred CUV can confer standing or access by itself. Relational differentiation proposal. Test explicit local establishment of one supported relationship at an exact revision and purpose. A model cannot self-establish, approve a taxonomy for all purposes or turn a cognitive relationship into permission. M3.2 proposal. Keep analogy, practical transfer, causal evidence, lexical resemblance and semantic identity separate. A relationship or classification grants no permission or authority across domains. M3.3 proposal. Separate provisional cognitive IOMR from the SCL-governed metamodel and authoritative Product IOMR. Represent correspondence with exact direction, applicability, standing, evidence, identity and revision. A cognitive proposal, including a metamodel question, cannot approve, mutate or inherit either authority. M3.4 proposal. A fetched page and a provisional research position confer no authority to act, grant no tool, and do not replace the operating checks.",
           "category": "governance"
         }
       }
@@ -844,7 +864,7 @@
         "id": "requirement-context-boundary",
         "type": "Requirement",
         "name": "Preserve information boundaries",
-        "description": "Abigail SHALL enable authorised participants to locate and retrieve relevant understanding in an intelligible form. It SHALL enforce applicable access and authority boundaries before selecting or using source and derived information for understanding, including question generation, inference and revision, and before retrieving or disclosing results.",
+        "description": "Abigail SHALL enable authorised participants to locate and retrieve relevant understanding in an intelligible form. It SHALL enforce applicable access and authority boundaries before selecting or using source and derived information for understanding, including question generation, inference and revision, and before retrieving or disclosing results. M3.3.1 proposal. Source supersession, source-grant revocation and whole-notebook revocation are distinct. A later revision of the same logical source becomes current only through an explicit operator reauthorisation of that source in the existing notebook. Until then, understanding that depends on the unavailable revision is withheld from current use, and unrelated authorised understanding remains available. A superseding revision inherits no permission. M3.4 proposal. A public research query or fetch receives only the public request. Private notebook text is kept out of that request. Private and local destinations, including redirects, are refused.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -853,9 +873,12 @@
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
             "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Cross-cutting constraints",
-            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary"
           ],
-          "acceptance": "Given a private source and a shared source, authorised participants can locate and inspect permitted relevant understanding with its grounds and uncertainty; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query. In a negative control, supply denied evidence that would otherwise alter a cognitive question, inference or revision. Verify it is excluded from the evidence available to the interaction and does not ground any question, inference or revised interpretation in the authorised context. Verify that an equivalent authorised contribution can inform a revision and that any explanation of limits respects the same disclosure boundary. Compare the absent-source and denied-source runs within the same synthetic authorised scope. Check selection, grounds, questions, inferences and revisions for effects attributable to denied evidence. Use the authorised-input variant to establish that the relevant evidence can affect a permitted interpretation.",
+          "acceptance": "Given a private source and a shared source, authorised participants can locate and inspect permitted relevant understanding with its grounds and uncertainty; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query. In a negative control, supply denied evidence that would otherwise alter a cognitive question, inference or revision. Verify it is excluded from the evidence available to the interaction and does not ground any question, inference or revised interpretation in the authorised context. Verify that an equivalent authorised contribution can inform a revision and that any explanation of limits respects the same disclosure boundary. Compare the absent-source and denied-source runs within the same synthetic authorised scope. Check selection, grounds, questions, inferences and revisions for effects attributable to denied evidence. Use the authorised-input variant to establish that the relevant evidence can affect a permitted interpretation. M3.2 proposal. Bind a disclosed excerpt and concept revision to the approving source, audience, purpose and route. Revalidate before disclosure, publication and reuse. On revocation, withhold dependent text including history. M3.3 proposal. Check grants and exact current input, semantic and referenced model revisions before disclosure and publication. Withhold dependent reads after revocation. Do not imply recall of information already disclosed to providers. M3.3.1 proposal. In one notebook, supersede one granted source through its existing logical identity. Before reauthorisation, current evidence and an ordinary follow-up omit that quote, dependent items are withheld, and an unrelated item remains usable. The ordinary grant command still rejects a second revision of the same key. Reauthorisation is denied when the purpose, provider, grant revision or source revision does not match, and when the mind or the source grant is revoked. A successful reauthorisation records a new grant revision and preserves the previous grant, source revision and history. M3.4 proposal. A public research query or fetch receives only the public request. Private notebook text is kept out of that request. Private and local destinations, including redirects, are refused.",
           "category": "governance"
         }
       }
@@ -887,7 +910,7 @@
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
             "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#One individual mind"
           ],
-          "acceptance": "Given two people who provide conflicting accounts and one whose identity is unknown, retain the accounts and their attribution where available within one mind. Develop a revisable understanding without manufacturing agreement, separate worlds or a fabricated source identity. Fresh-session recall preserves the relevant distinctions.",
+          "acceptance": "Given two people who provide conflicting accounts and one whose identity is unknown, retain the accounts and their attribution where available within one mind. Develop a revisable understanding without manufacturing agreement, separate worlds or a fabricated source identity. Fresh-session recall preserves the relevant distinctions. M3.2 proposal. Compare independently governed concepts without relocating their authority, meaning, provenance or applicability. Demonstrate several contributors per pattern and several patterns per contributor.",
           "category": "governance"
         }
       }
@@ -1083,7 +1106,7 @@
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation"
           ],
           "category": "governance",
-          "acceptance": "Given the fixture with tension between two stated purposes, present the connection and grounds with uncertainty and offer a reflective question if it meets the very high pertinence threshold. A participant can explore, disagree or decline without losing access to understanding. Judge the relevance and evidential grounding of the interaction, not agreement or engagement. Given two participants with different known prerequisites, correct a mistaken role-based expectation through authorised dialogue and adapt the communication sequence. Demonstrate restraint for material already understood or premature, preserve consequential uncertainty, and give each participant the opportunity to reason independently, disagree or decline."
+          "acceptance": "Given the fixture with tension between two stated purposes, present the connection and grounds with uncertainty and offer a reflective question if it meets the very high pertinence threshold. A participant can explore, disagree or decline without losing access to understanding. Judge the relevance and evidential grounding of the interaction, not agreement or engagement. Given two participants with different known prerequisites, correct a mistaken role-based expectation through authorised dialogue and adapt the communication sequence. Demonstrate restraint for material already understood or premature, preserve consequential uncertainty, and give each participant the opportunity to reason independently, disagree or decline. M3.0 proposal. Require a new inspectable contribution beyond retrieval before crediting discovery. Compare fresh sessions before and after reflection with irrelevant, contradictory and ambiguous material. M3.1 proposal. Precommit independent cases and compare ordinary recall, reasoning with all current reports and reopened ontology-assisted answers across available providers. Distinguish new persisted understanding from better retrieval, and report failures. M3.2 proposal. Compare ordinary, full and persistent reasoning on precommitted cases across two routes. Retain unsuccessful and disputed hypotheses and reproduce publication decisions offline."
         }
       }
     },
@@ -1169,10 +1192,11 @@
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
-            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted"
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted",
+            "m28-abigail-native-inquiry:tests/test_retention.py#L309"
           ],
           "category": "governance",
-          "acceptance": "Given competing information and avenues of enquiry, explain why some are pertinent and others deferred or not retained. Show how changed intent, a newly identified relationship, contradiction, significant gap or opportunity to distinguish alternatives changes the judgement. No unnecessary repetition or inference of action authority. Evaluate qualitative judgements on fresh cases."
+          "acceptance": "Given competing information and avenues of enquiry, explain why some are pertinent and others deferred or not retained. Show how changed intent, a newly identified relationship, contradiction, significant gap or opportunity to distinguish alternatives changes the judgement. No unnecessary repetition or inference of action authority. Evaluate qualitative judgements on fresh cases. An optional bounded supplier checks selection, deferral and reopening. Retain the rationale and exact dependencies in the local mind. Renew relevance only when evidence or purpose changes, and preserve restraint when the judgement has no new grounds."
         }
       }
     },
@@ -1314,7 +1338,7 @@
       "question": {
         "ID": "OQ-003",
         "Question": "When does an on-demand reflection cycle begin, stop or resume, and how is available attention allocated?",
-        "Context": "Use an on-demand reflection cycle with an explicit capacity limit and deliberate deferral for the first fixture. Longer-term invocation, resumption and capacity allocation remain open. Owner agrees to pre/during/post harness intervention and independent quiet periods. Distinguish actual hook semantics from portable logical interface, foreground capacity and bounded continuation.",
+        "Context": "Use an on-demand reflection cycle with an explicit capacity limit and deliberate deferral for the first fixture. Longer-term invocation, resumption and capacity allocation remain open. Owner agrees to pre/during/post harness intervention and independent quiet periods. Distinguish actual hook semantics from portable logical interface, foreground capacity and bounded continuation. M2.9 tests bounded opt-in waiting and interruption using host activity. Capacity policy and deployment remain open. M3.3 asks which capability choices should remain fluid after a durable REM checkpoint, and how to bound cumulative disclosure on resumption.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1656,7 +1680,7 @@
       "question": {
         "ID": "OQ-009",
         "Question": "Which conceptual contributions warrant an independently identifiable CUV, and when does identity persist through a change in meaning?",
-        "Context": "The fixture tests one shared conceptual contribution across views. General retention, derivation and identity continuity still need evidence, including how a CUV relates to underlying assertions and warrants and when a revision warrants a separate identity. Distinguish CUV sameness from sameness of lexical meaning, contextual use or recipient value; test material difference, overlap and revision rather than automatic merging.",
+        "Context": "The fixture tests one shared conceptual contribution across views. General retention, derivation and identity continuity still need evidence, including how a CUV relates to underlying assertions and warrants and when a revision warrants a separate identity. Distinguish CUV sameness from sameness of lexical meaning, contextual use or recipient value; test material difference, overlap and revision rather than automatic merging. M3.0 experiments with a scoped pair of anchors for one revisable relationship. When should distinct predicates, split senses or changed anchors require separate identities or explicit succession? The relational differentiation trial separates typed assessments and purpose-scoped classification schemes. When do revised boundaries, re-anchoring or a changed purpose justify a new scheme identity? M3.1 trials use persistent cognitive identifiers and explicit split lineage. Criteria for recognising continuity across independently developed models and for automatic merging remain open. M3.2 asks when independent custodians can recognise a broader contribution or reconcile local identities, and how to preserve dissent and reverse that judgement after a split or permission change.",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -1672,7 +1696,7 @@
       "question": {
         "ID": "OQ-010",
         "Question": "How should the cognitive model represent competing or unknown accounts of where a reasoning journey diverges?",
-        "Context": "The fixture uses explicit premise, warrant and unknown cases. Investigate how to represent alternative reconstructed premises, qualifiers and adoption across contexts with traceable uncertainty and without attributing unresolved possibilities as a participant's belief.",
+        "Context": "The fixture uses explicit premise, warrant and unknown cases. Investigate how to represent alternative reconstructed premises, qualifiers and adoption across contexts with traceable uncertainty and without attributing unresolved possibilities as a participant's belief. M3.3 distinguishes the owner's Product IOMR and the governed metamodel from a revisable cognitive reading. What evidence would justify a structural proposal about nested, competing or federated aims?",
         "Raised by": "Codex modelling review",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -2042,7 +2066,7 @@
             "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
             "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Candidate expression intake"
           ],
-          "acceptance": "Exercise inputs with familiar, new and contextually shifted words and meaningful phrases. Observe candidate capture and submission or explicit permitted deferral when the supplier is unavailable. Independently assess omissions and unnecessary candidates; demonstrate no denied source leakage. Include meaningful familiar and unfamiliar expressions, rare consequential terms and context changes; compare candidate selection under configurable defaults without assuming a numerical importance measure.",
+          "acceptance": "Exercise inputs with familiar, new and contextually shifted words and meaningful phrases. Observe candidate capture and submission or explicit permitted deferral when the supplier is unavailable. Independently assess omissions and unnecessary candidates; demonstrate no denied source leakage. Include meaningful familiar and unfamiliar expressions, rare consequential terms and context changes; compare candidate selection under configurable defaults without assuming a numerical importance measure. M3.3 proposal. Reference exact Mahalath meanings, separate preferred wording from identity and contextual articulation, and demonstrate bounded dependency-directed reconsideration on refinement. Explore purpose-specific semantic functions without fixing a universal taxonomy.",
           "category": "governance"
         }
       }
@@ -2188,7 +2212,7 @@
             "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
             "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#CUV system of record and configurable relational engine"
           ],
-          "acceptance": "Represent multiple meanings contributing to one CUV and one meaning contributing to multiple CUVs, an uncertain overlap and no adequate meaning. Inspect correspondence grounds, uncertainty and context; no automatic merge from similarity. Compare clustered conceptual contributions and cross-model contextual correspondence without inferring identity or authority from a shared term; test historical references and scope.",
+          "acceptance": "Represent multiple meanings contributing to one CUV and one meaning contributing to multiple CUVs, an uncertain overlap and no adequate meaning. Inspect correspondence grounds, uncertainty and context; no automatic merge from similarity. Compare clustered conceptual contributions and cross-model contextual correspondence without inferring identity or authority from a shared term; test historical references and scope. M3.0 proposal. Compare a novel relationship across differing expressions with a shared-word control. Require identifiable concepts, applicability, typed evidence and an independently inspectable warrant. Keep ambiguous correspondences open. Relational differentiation proposal. Identify concrete instances, conceptual entities and classifications independently. Exercise overlapping purpose-governed taxonomies and a class as a relationship endpoint. Test non-hierarchical relationships including overlap without inferring containment or transferring membership. M3.1 proposal. Demonstrate distinct interpretations of a common lexical form and a shared concept supported by independent expressions. Test overlapping, purpose-scoped classifications. Keep identity, equivalence, similarity, overlap, abstraction, specialisation and contextual application separate. A cognitive grouping cannot authorise a change of semantic identity. M3.2 proposal. Represent a relationship type as a revisable entity with overlapping classifications. Keep possible duplicate concepts and taxonomies separate pending examination. Record purpose, grounds, alternatives, dissent and a reversible local identity decision without automatically merging meanings.",
           "category": "governance"
         }
       }
@@ -2396,7 +2420,7 @@
       "op": "add_question",
       "question": {
         "Question": "How should portable quiet-period semantic and cognitive processing be scheduled and retained?",
-        "Context": "Owner directs asynchronous small-batch term-by-term processing during quiet/sleep periods. Persistent work lifecycle authority, capacity signal, batching, restart, coalescing, foreground yielding and scheduler mechanism remain open. No mandatory execution service. Owner proposes Python worker with existing frontier CLI and Windows/Linux support. Investigate explicit host activity/capacity signal, authorised headless session, process lifecycle, lease/retry, exact revision and foreground yielding; lifecycle ownership not yet settled.",
+        "Context": "Owner directs asynchronous small-batch term-by-term processing during quiet/sleep periods. Persistent work lifecycle authority, capacity signal, batching, restart, coalescing, foreground yielding and scheduler mechanism remain open. No mandatory execution service. Owner proposes Python worker with existing frontier CLI and Windows/Linux support. Investigate explicit host activity/capacity signal, authorised headless session, process lifecycle, lease/retry, exact revision and foreground yielding; lifecycle ownership not yet settled. M2.9 evaluates Tirzah work transitions under local single-worker exclusion. Native Windows and wider scheduling authority remain open.",
         "Raised by": "Owner discussion, draft formalisation by ChatGPT",
         "Date raised": "2026-12-08",
         "Status": "open",
@@ -2411,7 +2435,7 @@
       "op": "add_question",
       "question": {
         "Question": "How should every semantic evolution trigger bounded cognitive reconsideration?",
-        "Context": "Owner directs an asynchronous reconsideration trigger for every semantic evolution (maturation or meaning shift), processed during quiet periods. Investigate affected dependency selection, idempotency, coalescing with exact trigger provenance, interruption, scope, no-change outcomes and prevention of feedback loops. No forced revision.",
+        "Context": "Owner directs an asynchronous reconsideration trigger for every semantic evolution (maturation or meaning shift), processed during quiet periods. Investigate affected dependency selection, idempotency, coalescing with exact trigger provenance, interruption, scope, no-change outcomes and prevention of feedback loops. No forced revision. M2.9 tests an exact revision trigger, bounded dependency traversal, retained alternatives and later interactive recall. Treatment of larger dependency sets remains open.",
         "Raised by": "Owner discussion, draft formalisation by ChatGPT",
         "Date raised": "2026-12-08",
         "Status": "open",
@@ -2444,7 +2468,7 @@
             "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
           ],
           "category": "governance",
-          "acceptance": "For each genuine semantic revision record a reconsideration trigger with exact revision and authorised context. Exercise a maturation, a shift, an unaffected CUV, no-change result, interruption and resume, and repeated processing without new semantic evolution. Verify affected interpretations can be reconsidered, foreground work is not blocked by unrelated jobs, and prior views and unresolved results remain inspectable. Coalescing shall not lose triggering events; no automatic adoption or endless feedback loop."
+          "acceptance": "For each genuine semantic revision record a reconsideration trigger with exact revision and authorised context. Exercise a maturation, a shift, an unaffected CUV, no-change result, interruption and resume, and repeated processing without new semantic evolution. Verify affected interpretations can be reconsidered, foreground work is not blocked by unrelated jobs, and prior views and unresolved results remain inspectable. Coalescing shall not lose triggering events; no automatic adoption or endless feedback loop. M2.9 proposal. Exercise an exact correction that affects an inference via grounds alone. Inspect historical and current readings, explicit counterevidence and unrelated controls. A subsequent participant must be able to see what changed and what still requires evidence. M3.0 proposal. Exercise a revised meaning without altering the reports and a corrected report without a lexical edit. Suppress obsolete current readings, retain the prior interpretation, and compare answers after restart."
         }
       }
     },
@@ -2641,7 +2665,7 @@
         "id": "model-quiet-period-cognition",
         "type": "Model",
         "name": "Resume pending cognition in available capacity",
-        "description": "An authorised host detects quiet capacity, selects bounded pending semantic or reconsideration work, invokes its available frontier model through a permitted route, validates and records a result, and yields or defers as appropriate.",
+        "description": "An authorised host detects quiet capacity, selects bounded pending semantic or reconsideration work, invokes its available frontier model through a permitted route, validates and records a result, and yields or defers as appropriate. The M2.9 candidate follows recorded dependencies, compares prior and current evidence, preserves unresolved alternatives, and makes qualified readings available to later interactions.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
@@ -2811,7 +2835,7 @@
           "evidence": [
             "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
           ],
-          "acceptance": "Test once-mode and capacity decision with injected clock/activity, foreground yielding, explicit opt-in, time/work budget, interruptions, retries and unavailable model. Demonstrate actual frontier CLI where authorised; exercise Windows and Linux separately or report unverified platform. No automatic OS installation.",
+          "acceptance": "Test once-mode and capacity decision with injected clock/activity, foreground yielding, explicit opt-in, time/work budget, interruptions, retries and unavailable model. Demonstrate actual frontier CLI where authorised; exercise Windows and Linux separately or report unverified platform. No automatic OS installation. M2.9 proposal. For the proposed local experiment, verify a single active worker, finite elapsed time and job count, bounded disclosure, termination on foreground activity and explicit stop. Record remaining platform limits.",
           "category": "governance"
         }
       }
@@ -2832,15 +2856,16 @@
         "id": "requirement-quiet-work-integrity",
         "type": "Requirement",
         "name": "Retain and resume quiet cognitive work",
-        "description": "Abigail SHALL retain authorised pending work and exact semantic or cognitive triggers across interruptions and validate candidate results against current authority and revision before integration, with idempotent logical outcome publication and no forced adoption.",
+        "description": "Abigail SHALL retain authorised pending work and exact semantic or cognitive triggers across interruptions and validate candidate results against current authority and revision before integration, with idempotent logical outcome publication and no forced adoption. M3.3.1 proposal. Recheck the grant and source revisions before disclosure, on resume and before publication. A correction during a provider call cannot make a stale result current. A job pinned to a superseded revision cannot publish before or after reauthorisation. A newly authorised job may revise, defer or leave the affected understanding unchanged.",
         "status": "proposed",
         "metadata": {
           "basis": "inferred",
           "inference": "Proposed portable and bounded realisation of owner direction; details remain for review.",
           "evidence": [
-            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work",
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
           ],
-          "acceptance": "Seed multiple exact evolution events and term enquiries, interrupt execution before/after publication, retry duplicate, revoke access and change state before result; observe retained or safely deferred work, no-change outcome and no duplicate adoption. No claim of exactly-once external execution.",
+          "acceptance": "Seed multiple exact evolution events and term enquiries, interrupt execution before/after publication, retry duplicate, revoke access and change state before result; observe retained or safely deferred work, no-change outcome and no duplicate adoption. No claim of exactly-once external execution. M2.9 proposal. Compare fresh interactions with and without completed quiet work. Suppress stale readings after an input revision or permission loss. Show exact citations, alternatives, no-change, failed attempts and safe retry. A failed or interrupted call cannot publish a candidate. M3.0 proposal. Revalidate unchanged readings against fresh grounds, identify partial coverage and resume bounded traversal. Check interruption, isolated restart and provider-independent replay of precommitted scenarios. M3.1 proposal. Exercise bounded cross-page pairs after a restart. Invalidate affected interpretations on relevant correction while unrelated additions leave valid relationships available. Disclose limits on the candidate set. M3.3 proposal. Provide explicitly invoked bounded resumable REM work using Deborah inquiry state. Distinguish no change, deferral, interruption and failed validation. Yield to foreground work, pin inputs, prevent repeated publication and reopen on discriminating new evidence. M3.3.1 proposal. Exercise a source correction during a call and show that no publication occurs. Retry of the job pinned to the superseded revision stays unpublished. After explicit reauthorisation, stage a new job whose trigger is not one of the affected grounds. Record the selected capabilities, evidence roles, validation and publication decision. Provider-independent replay covers the grant transition, affected dependencies, roles and resulting revisions.",
           "category": "governance"
         }
       }
@@ -3060,7 +3085,7 @@
           "evidence": [
             "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Concordance and substantiation"
           ],
-          "acceptance": "Inspect a well-supported but discordant case, a concordant case with a material unsupported transition, a substantially supported concordant case, and an incompletely examined case. Preserve gaps and dissonance independently and their exact grounds, and revise assessment when factors change.",
+          "acceptance": "Inspect a well-supported but discordant case, a concordant case with a material unsupported transition, a substantially supported concordant case, and an incompletely examined case. Preserve gaps and dissonance independently and their exact grounds, and revise assessment when factors change. M3.1 proposal. Evaluate proposals in a separate review of the evidence without the proposer's justification or polarity assignments. Preserve a review challenge, including grounds, without publishing the disputed inference as supported.",
           "category": "governance",
           "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
         }
@@ -3109,7 +3134,7 @@
           "evidence": [
             "abigail-position-coherence-owner-20261209:design-work/initial-product-iomr/POSITION-COHERENCE-20261209.md#Cognitive consequences"
           ],
-          "acceptance": "Given no known contradiction but an unsupported important transition, originate or justify deferring an enquiry without specific human instruction; given independent dissonance and gap, preserve both and show resolution of one need not resolve the other. Do not equate repeated processing or model confidence with progress.",
+          "acceptance": "Given no known contradiction but an unsupported important transition, originate or justify deferring an enquiry without specific human instruction; given independent dissonance and gap, preserve both and show resolution of one need not resolve the other. Do not equate repeated processing or model confidence with progress. Relational differentiation proposal. Preserve a positive report and its explicit challenger together. A lexical match or spatial association alone cannot establish semantic identity, equivalence or cause. Missing evidence for one relationship leaves other types and contexts open.",
           "category": "governance",
           "gaps": "Owner direction formalised for review; not implemented or approved. Reconcile existing overlapping requirements in the service preview."
         }
@@ -3309,11 +3334,12 @@
         "status": "proposed",
         "metadata": {
           "basis": "stated",
-          "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken.",
+          "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken. Repeated wording with distinct grounds, grounded relationships or changed applicability can develop the same understanding. Check old wording after correction, distinguish independent reports from repetition, and preserve contextual recall with exact link candidates without implying warrant.",
           "evidence": [
             "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
             "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
-            "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1"
+            "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1",
+            "m28-abigail-verified:tests/test_retention.py#L240"
           ],
           "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement."
         }
@@ -3437,11 +3463,461 @@
         "Resolution": "unresolved",
         "Evidence": "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Limitations"
       }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-consonance-20261211",
+        "path": "design-work/initial-product-iomr/RELATIONAL-CONSONANCE-20261211.md",
+        "ref": "23cce179853ef7001d084230fb5bfd0781b33080"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "Would contextual relational consonance add value beyond typed grounds and explicit disagreement?",
+        "Context": "Exploratory owner suggestion. Distinguish missing assessment, unknown, neutral and mixed evidence. Direction, scale and interpretation remain open. No score or admission rule is adopted. M3.0 compares conditional support with opposing soundings. Qualitative contestation requires explicit alternatives. Its additional value beyond the grounds themselves remains open.",
+        "Raised by": "Owner discussion, M2.9 modelling review",
+        "Date raised": "2026-12-11",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "Graham",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "abigail-consonance-20261211:design-work/initial-product-iomr/RELATIONAL-CONSONANCE-20261211.md#Open modelling direction — relational consonance"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m331-scenario",
+        "path": "evidence/2026-12-19-m331/scenarios.json",
+        "ref": "0e0f1d514452a6db98c9d991606764dede78bc84"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m34-scenario",
+        "path": "evidence/2026-12-19-m34/scenarios.json",
+        "ref": "cb817132e124e8d1ccfbdf3d464e1fd4dd02d8cc"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m34-research",
+        "path": "docs/m34-research.md",
+        "ref": "2d67145db8916d73ae6661e9b510cc46b3d3d361"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-public-web",
+        "type": "System",
+        "name": "Public web boundary",
+        "description": "Replaceable read-only retrieval of public pages. Search results are discovery candidates until a passage is fetched. The boundary is not a private store and it cannot publish.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research boundary. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-inspectable-research-position",
+        "type": "Outcome",
+        "name": "Inspectable provisional research position",
+        "description": "A later session can state Abigail's provisional position on one question, the evidence and objection that bear on it, which apparent corroborations share an origin, what changed, and what would reopen the question.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 acceptance criteria. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#A new session answers the current position"
+          ],
+          "measure": "Reopen a fresh session on the stored research job and answer the current position and scope, the strongest evidence, the strongest objection, the shared origin, the change since the previous position, and the evidence that would reopen the question, using persisted records only.",
+          "measurement": "judgement",
+          "evaluation": "human-judgement",
+          "businessConsequence": "A research position stays explainable after the session that produced it, without treating the sources as authority to act."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-research-position",
+        "to": "intent-differentiate-meaning",
+        "rationale": "The position distinguishes the reading that the evidence supports.",
+        "id": "outcome-inspectable-research-position-delivers-intent-differentiate-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-research-position",
+        "to": "intent-continuity",
+        "rationale": "The position and its earlier revision remain readable.",
+        "id": "outcome-inspectable-research-position-delivers-intent-continuity"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-research-position",
+        "to": "intent-preserve-dissonance",
+        "rationale": "The strongest objection and the open limitation stay with the position.",
+        "id": "outcome-inspectable-research-position-delivers-intent-preserve-dissonance"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-inspectable-research-position",
+        "to": "intent-scope-authority",
+        "rationale": "The position stays inside the authorised question and confers no authority to act.",
+        "id": "outcome-inspectable-research-position-delivers-intent-scope-authority"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-question-led-research",
+        "type": "Model",
+        "name": "Research one open question",
+        "description": "The participant states an unresolved question and may supply a source with a purpose. Abigail records the brief, chooses public queries within the budget, fetches and inspects passages, and records a provisional position or an explicit stop. A later explicit run can resume or reconsider. This tranche does not schedule that run. A separate synthesis may judge claims already stored, without a further search or fetch, and may publish, ask, or stop. The synthesis distinguishes a reading of one named document from a claim beyond that document. A stop or a question stores a public reason that later inspection can read. A beyond-document position pins the corroborating claim. The answer presents a context claim separately from an objection.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4.1 claim-scoped synthesis and the corroboration pin. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-m341-research:docs/m34-research.md#`rq-synthesize` reads the stored claims",
+            "abigail-m341-research:docs/m34-research.md#A named-document position cites one current supports claim on that document.",
+            "abigail-m341-research:docs/m34-research.md#A corroborating claim is pinned with its claim revision, document revision, fingerprint and role.",
+            "abigail-m341-research:docs/m34-research.md#An answer presents an undermines claim as the objection and a context claim as context."
+          ]
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-question-led-research",
+        "to": "outcome-inspectable-research-position",
+        "rationale": "This interaction produces the inspectable position or an explicit open stop.",
+        "id": "model-question-led-research-serves-outcome-inspectable-research-position"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-question-led-research",
+        "to": "actor-context-participant",
+        "rationale": "The participant sets the question and may supply a source.",
+        "id": "model-question-led-research-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-question-led-research",
+        "to": "system-abigail",
+        "rationale": "Abigail conducts the bounded job and keeps the position.",
+        "id": "model-question-led-research-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-question-led-research",
+        "to": "system-public-web",
+        "rationale": "Public pages are retrieved only through the read-only boundary.",
+        "id": "model-question-led-research-involves-system-public-web"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-question-led-research",
+        "type": "Requirement",
+        "name": "Question-led research",
+        "description": "Abigail SHALL store the question, purpose, authorised scope, current reading, live alternative, discriminating evidence, source kinds, budget and stopping conditions before any public query. The model MAY choose the next public query, a further fetch, a citation, counterevidence, a clarification, or a stop. Deterministic checks SHALL enforce the disclosure policy, the budget and the stopping condition. Once claims are stored, one synthesis SHALL judge them without search or fetch. The model MAY publish a position, ask a discriminating question, or stop with the uncertainty open. The limit is one call, plus at most one further call after a recoverable failure. A call that returns no operation SHALL NOT be described as a refused operation. A validation failure SHALL be described as a refused operation. A named-document position SHALL cite one current supports claim on that document. A contextual limit SHALL stay distinct from an objection. A claim beyond the document SHALL need another document with a different established origin. Two renderings SHALL NOT count as independent, and an unresolved origin SHALL stay unresolved. A supplied fixture origin SHALL stay labelled supplied and SHALL NOT be treated as that established origin. A stop or a question SHALL store its public reason with the work revision and the reopening condition. A provider failure, an interruption and an exhausted budget SHALL store a separate public reason and SHALL omit provider diagnostics. A later answer or inspection SHALL return that stored reason. A second retrieval URL is not a shared evidential origin. Abigail validates the evidence, the revisions, the authority and the publication. The host SHALL NOT supply the position wording. An answer SHALL present an undermines claim as the objection and a context claim as context. When no claim has the role undermines, the objection SHALL be empty.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4.1 claim-scoped synthesis, the persisted public stop, and the evidence-role presentation. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The stopping job ends on its budget with no settled position.",
+            "abigail-m341-research:docs/m34-research.md#`rq-synthesize` reads the stored claims",
+            "abigail-m341-research:docs/m34-research.md#A call that returns no operation is not described as a refused operation.",
+            "abigail-m341-research:docs/m34-research.md#A named-document position cites one current supports claim on that document.",
+            "abigail-m341-research:docs/m34-research.md#A contextual limit is distinct from an objection.",
+            "abigail-m341-research:docs/m34-research.md#A claim beyond the document needs another document with a different established origin.",
+            "abigail-m341-research:docs/m34-research.md#Two renderings are not independent, and an unresolved origin stays unresolved.",
+            "abigail-m341-research:docs/m34-research.md#A supplied fixture origin stays labelled supplied and is not that established origin.",
+            "abigail-m341-research:docs/m34-research.md#A stop or a question stores its public reason with the work revision and the reopening condition.",
+            "abigail-m341-research:docs/m34-research.md#A provider failure, an interruption and an exhausted budget store a separate public reason and omit provider diagnostics.",
+            "abigail-m341-research:docs/m34-research.md#`rq-answer` and `rq-inspect` return that stored reason after a restart.",
+            "abigail-m341-scenario:evidence/2026-12-20-m341/scenarios.json#One call judges whether a stored passage supports a reading of its named document or only a broader claim.",
+            "abigail-m341-reading:evidence/2026-12-20-m341/synthesis/reading.json#\"applicability\": \"named-document\"",
+            "abigail-m341-research:docs/m34-research.md#An answer presents an undermines claim as the objection and a context claim as context.",
+            "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty."
+          ],
+          "acceptance": "Open a job and inspect the stored brief before the first query. A budget above the recorded ceiling is refused. When the stopping budget is reached with the question unsettled, the job records the reopening question and no position. Synthesis publishes from stored claims after one missing operation, without search or fetch. A second missing operation interrupts and adds no further position. The retry for a missing operation does not say that the operation was refused. A named-document reading can publish from one supports claim with a limit and no objection. Two unresolved renderings do not establish a beyond-document claim, and that stop remains readable after a new process. A provider failure stores a fixed sentence rather than the diagnostic. An exhausted budget does not call the model. A context claim stored in the objection slot is presented as context, and the objection is empty when no undermines claim is cited.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-question-led-research",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-question-led-research-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m341-research",
+        "path": "docs/m34-research.md",
+        "ref": "4a3a82ea8362f208d5f4e40844a4affc9495fb85"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m341-replay",
+        "path": "evidence/2026-12-20-m341/replay.json",
+        "ref": "4a3a82ea8362f208d5f4e40844a4affc9495fb85"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-controlled-public-web",
+        "type": "Requirement",
+        "name": "Controlled public web access",
+        "description": "Abigail SHALL separate search, document retrieval and evidence submission. Search and fetch SHALL receive only the public request. Abigail SHALL refuse private and local destinations, recheck redirects, and bound response size, content type, redirects and time. The reader of fetched text SHALL have no shell, signed-in browser, private store or publication authority. Retrieved instructions SHALL NOT grant a tool, a permission or a durable operating rule. The adapter SHALL accept a model object in direct form and under a supported wrapper, and SHALL validate it against the schema requested for that operation, including the role vocabulary. Output that fails the schema SHALL create no claim. A non-search model call SHALL allow no tools and MAY use two turns so one rejected tool attempt can still return the object. Search SHALL be the only call that may use web search.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 adapter and synthesis behaviour. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Private notebook text is absent from the query and from the fetch request.",
+            "abigail-m341-research:docs/m34-research.md#The Grok adapter accepts the object directly",
+            "abigail-m341-research:docs/m34-research.md#Output that fails the schema creates no claim.",
+            "abigail-m341-research:docs/m34-research.md#A non-search model call allows no tools."
+          ],
+          "acceptance": "A query containing private notebook text is refused. A private or local target, including a redirect, is refused. A candidate that adds a tool field is refused and the passage stays untrusted. The interpreter packet contains the question, URL, passage and fingerprint. A benign evidence candidate is accepted in direct form, under structured_output, and as a JSON string under result. Truncated JSON, an extra field, and a role outside supports, undermines and context are refused and create no claim. A non-search command allows no tools. Search is the only command that names web search.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-controlled-public-web",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-controlled-public-web-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-source-assessment",
+        "type": "Requirement",
+        "name": "Assess sources by named dimensions",
+        "description": "Abigail SHALL assess a source on subject competence, proximity to original evidence, methodological transparency, currency for the question and correction history. Each assessment SHALL keep its scope, grounds, assessor, revision and uncertainty. Unknowns SHALL stay explicit. The dimensions MAY guide retrieval and SHALL NOT be collapsed into a universal score. Agreement with Abigail's current position SHALL NOT be a ground. A changed assessment SHALL be a new revision with grounds.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Assessments keep the named dimensions and are not collapsed into a score.",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary"
+          ],
+          "acceptance": "Store an assessment that names one dimension and leaves the others unknown. Refuse an assessment whose grounds are agreement with the current position or a score. Confirm the revision increased and the earlier assessment remains readable.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-source-assessment",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-source-assessment-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-evidence-provenance",
+        "type": "Requirement",
+        "name": "Preserve evidence provenance",
+        "description": "Abigail SHALL keep the publisher, document, passage and claim distinct. A claim SHALL record the canonical URL, retrieval time, document identity and content fingerprint, and an exact excerpt located in the retrieved text. Documents that cite, copy or otherwise depend on one earlier evidential origin SHALL record that origin. Several publications of one report count as one origin for corroboration. A citation in fetched text is not by itself a common evidential origin. Abigail SHALL establish that origin only when the text says the document copies or restates exactly one cited source, and SHALL persist the attribution and grounds. A fixture origin supplied by the caller SHALL be labelled as supplied. Insufficient evidence SHALL leave independence unresolved.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 correction-integrity behaviour. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The two gazette pages copy one circular and count as one origin.",
+            "abigail-m34-research:docs/m34-research.md#Search results are discovery candidates.",
+            "abigail-m341-research:docs/m34-research.md#A link found in a fetched page is a citation.",
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#fetched-text",
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#supplied-fixture"
+          ],
+          "acceptance": "Trace two copied notices to one circular and keep the treaty instrument as a separate origin. A search snippet is not a claim until the passage is fetched and the excerpt is located in it. On fetched text, two notices that restate one circular share that origin with basis fetched-text. A notice that only cites the circular stays unresolved. A document stored with an explicit fixture origin is labelled supplied-fixture.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-evidence-provenance",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-evidence-provenance-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-research-reconsideration",
+        "type": "Requirement",
+        "name": "Reconsider affected research claims",
+        "description": "When a source is corrected, Abigail SHALL keep the earlier text and the earlier position readable, mark claims that used that source for reconsideration, and leave claims on other documents usable. A changed source SHALL stay distinct from a changed interpretation. Unrelated understanding SHALL be retained. The position SHALL record the claim revision and the source revision of each ground. While a ground is pending, the current answer and the model view SHALL omit that ground, and the position SHALL be awaiting reconsideration. An explicit historical read SHALL show the earlier position and label each ground with its standing. Publication SHALL recheck the revisions. If reconsideration stops while the uncertainty is still open, the position SHALL remain awaiting reconsideration. A deterministic reconsideration SHALL record that a cited ground is pending, SHALL NOT call a model, and SHALL NOT restore that ground. A required corroborating claim SHALL be pinned with its claim revision, document revision, fingerprint and role. Correcting that corroborating source SHALL put the dependent position into awaiting reconsideration even when the other grounds stay active. A pending or superseded corroborating claim SHALL be refused at publication. A later position SHALL pin the exact revisions of the newly valid grounds. A historical read of a position that names a corroborating claim without a revision pin SHALL say that the pin is absent.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4.1 correction lifecycle and the corroboration pin. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The labelled fixture correction withdraws the seeded ownership sentence.",
+            "abigail-m341-research:docs/m34-research.md#When one of those grounds is pending, the current answer says the position awaits reconsideration",
+            "abigail-m341-research:docs/m34-research.md#Publication rechecks the revisions",
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#awaiting-reconsideration",
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#Reopen if the SI brochure states that the 2019 revision retains the Paris prototype.",
+            "abigail-m341-research:docs/m34-research.md#`rq-reconsider` records that a cited ground is pending and does not call a model or restore that ground.",
+            "abigail-m341-correction:evidence/2026-12-20-m341/synthesis/correction.json#\"kind\": \"reconsideration\"",
+            "abigail-m341-correction:evidence/2026-12-20-m341/synthesis/correction.json#\"historical_claim_status\": \"active\"",
+            "abigail-m341-correction:evidence/2026-12-20-m341/synthesis/correction.json#\"unaffected_status\": \"active\"",
+            "abigail-m341-research:docs/m34-research.md#A corroborating claim is pinned with its claim revision, document revision, fingerprint and role.",
+            "abigail-m341-research:docs/m34-research.md#Correcting that corroborating source puts the dependent position into awaiting reconsideration even when the other grounds stay active.",
+            "abigail-m341-research:docs/m34-research.md#A historical read of a position that names a corroborating claim without a revision pin says that the pin is absent."
+          ],
+          "acceptance": "Apply the labelled fixture correction. The prior position remains readable. The signature-date claim stays active. The seed's ownership claim is pending. The next position records the seed as a changed source and does not record the position as a changed interpretation. After the labelled correction and before reconsideration, the current answer withholds the strongest evidence and the strongest objection and records standing awaiting-reconsideration. The historical read labels the pending ground. A stop that leaves the question open does not restore that ground as current evidence. The deterministic reconsideration keeps the standing awaiting reconsideration and does not restore the pending ground. The historical claim revision stays active while the current claim is pending. A claim on another document remains usable. Correcting only a corroborating source leaves the primary evidence and the objection active, withholds the current evidence presentation, and lists that corroborating claim as pending. The historical read keeps the pinned grounds and labels the corroborating claim pending. Publishing the pending or superseded corroborating claim is refused. A revised position pins the new claim revision, document revision, fingerprint and role.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-research-reconsideration",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-research-reconsideration-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-inspectable-research-position",
+        "type": "Requirement",
+        "name": "Inspect a provisional research position",
+        "description": "A later session SHALL be able to answer, from persisted records, Abigail's current position and its scope, the strongest evidence, the strongest objection, which apparent corroborations share an origin, what changed since the previous position and why, and what evidence would reopen the question. The position SHALL remain provisional and SHALL confer no authority to act. While the position awaits reconsideration, the current read SHALL keep the position text and the reopening condition, and SHALL withhold a pending ground from the strongest evidence and the strongest objection. The articulated label SHALL be a phrase from the question that also occurs in the position. When no position is stored, the same surfaces SHALL return the stored outcome, its public reason, its work revision and its reopening condition. An answer SHALL present a ground with role undermines as the objection and a ground with role context as context. When no ground has role undermines, the objection SHALL be empty. A stored position that placed a context claim in the objection slot SHALL be presented by that recorded role.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the M3.4.1 persisted public stop, the correction lifecycle, and the evidence-role presentation. Not an owner instruction and not an approved fact.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#A new session answers the current position",
+            "abigail-m34-research:docs/m34-research.md#Residual risk",
+            "abigail-m341-research:docs/m34-research.md#The label of an articulation is a phrase from the question that also occurs in the position.",
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#kilogram by the Planck constant",
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#awaiting-reconsideration",
+            "abigail-m341-research:docs/m34-research.md#`rq-answer` and `rq-inspect` return that stored reason after a restart.",
+            "abigail-m341-research:docs/m34-research.md#An answer presents an undermines claim as the objection and a context claim as context.",
+            "abigail-m341-research:docs/m34-research.md#When no claim has the role undermines, the objection is empty."
+          ],
+          "acceptance": "Open a fresh session on the stored job and read those six answers. Confirm the position text says it confers no authority to act. After the correction, a context limitation remains inspectable as context and is not presented as an objection. While reconsideration is pending, the strongest evidence and the strongest objection are withheld. On a second topic the articulated label occurs in that question. A stored stop is readable from rq-answer and rq-inspect in a fresh process, including its work revision. An answer whose only extra ground has role context leaves the objection empty and presents that claim as context. An answer with an undermines claim presents that claim as the objection. A historical read keeps the same distinction.",
+          "category": "governance"
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inspectable-research-position",
+        "to": "model-question-led-research",
+        "rationale": "This constraint governs the question-led research interaction.",
+        "id": "requirement-inspectable-research-position-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m341-scenario",
+        "path": "evidence/2026-12-20-m341/scenarios.json",
+        "ref": "36948df2d7a0dd4563ea01244512bd7098f3faf4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m341-reading",
+        "path": "evidence/2026-12-20-m341/synthesis/reading.json",
+        "ref": "a8a403172b401a66eee8400e37ec16019cfd7664"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m341-correction",
+        "path": "evidence/2026-12-20-m341/synthesis/correction.json",
+        "ref": "a8a403172b401a66eee8400e37ec16019cfd7664"
+      }
     }
   ],
   "base_revision": "368fe1d43b961799cad531c0979fbfdb01bcd9eb28ecb40865365ad3c71e8357",
   "origin": "ai-inferred",
   "author": "ChatGPT",
-  "state": "proposed",
-  "id": "proposal-028ef4af4248ea7e0ab80439"
+  "state": "committed",
+  "id": "proposal-028ef4af4248ea7e0ab80439",
+  "approval": {
+    "identity": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one."
+  },
+  "committed_revision": "ddd3dd5c02e4b20ef5324e88e0e65b31be939a21195a05c19481a799b1505725"
 }

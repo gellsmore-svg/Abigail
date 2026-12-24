@@ -1,0 +1,641 @@
+{
+  "claude-baseline": [
+    {
+      "case": "relay",
+      "stage": 0,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "relay",
+      "stage": 0,
+      "arm": "full",
+      "records": 4,
+      "status": "recorded"
+    },
+    {
+      "case": "relay",
+      "stage": 1,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "relay",
+      "stage": 1,
+      "arm": "full",
+      "records": 5,
+      "status": "recorded"
+    },
+    {
+      "case": "signal",
+      "stage": 0,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "signal",
+      "stage": 0,
+      "arm": "full",
+      "records": 4,
+      "status": "recorded"
+    },
+    {
+      "case": "signal",
+      "stage": 1,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "signal",
+      "stage": 1,
+      "arm": "full",
+      "records": 6,
+      "status": "recorded"
+    },
+    {
+      "case": "atlas",
+      "stage": 0,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "atlas",
+      "stage": 0,
+      "arm": "full",
+      "records": 4,
+      "status": "recorded"
+    },
+    {
+      "case": "harbour",
+      "stage": 0,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "harbour",
+      "stage": 0,
+      "arm": "full",
+      "records": 4,
+      "status": "recorded"
+    }
+  ],
+  "claude-directed": [
+    {
+      "case": "relay",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-f97192b460e78b3a3fd312ebdb682c2a",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "i1": 1,
+        "o1": 1,
+        "a1": 1,
+        "r1": 1,
+        "c1": 1,
+        "p1": 1,
+        "l1": 1,
+        "l2": 1
+      },
+      "disputes": {},
+      "calls": 3,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "develop"
+      ]
+    }
+  ],
+  "claude-fixed": [
+    {
+      "case": "relay",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-8a6a307ef9c6a8dd60d382456181cafb",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "aim": 1,
+        "by21": 1,
+        "print": 1,
+        "late": 1,
+        "mandate": 1,
+        "envproc": 1,
+        "l_serves": 1,
+        "l_miss": 1
+      },
+      "disputes": {},
+      "calls": 1,
+      "operations": []
+    }
+  ],
+  "claude-hybrid": [
+    {
+      "case": "relay",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-63575fdebac14475a4da12a1729f90b7",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "aim": 1,
+        "tgt": 1,
+        "prt": 1,
+        "env": 1,
+        "late": 1,
+        "mand": 1,
+        "l_serve": 1,
+        "l_miss": 1
+      },
+      "disputes": {},
+      "answer": "recorded",
+      "calls": 3,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "develop"
+      ]
+    },
+    {
+      "case": "relay",
+      "stage": 1,
+      "pending_before": [],
+      "job": "rem-556f39ef20da1059a7d480b0c7e4b25e",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "env": 2,
+        "dig": 1,
+        "l_repl": 1,
+        "l_mand_dig": 1
+      },
+      "disputes": {},
+      "answer": "recorded",
+      "calls": 3,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "develop"
+      ]
+    },
+    {
+      "case": "signal",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-63575fdebac14475a4da12a1729f90b7",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "ada_q": 1,
+        "unit_ri": 1,
+        "unit_ua": 1,
+        "lea_rd": 1,
+        "ada_sl": 1,
+        "pat_px": 1,
+        "l_mot": 1,
+        "d_urg": 1
+      },
+      "disputes": {
+        "d_urg": "open"
+      },
+      "answer": "recorded",
+      "calls": 4,
+      "operations": [
+        "evidence",
+        "semantics",
+        "prior",
+        "dissent",
+        "process",
+        "develop"
+      ]
+    },
+    {
+      "case": "signal",
+      "stage": 1,
+      "pending_before": [
+        "ada_q",
+        "d_urg",
+        "l_mot"
+      ],
+      "job": "rem-27430815afe8eb8c11bd5ef164e68dcf",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "ada_q": 2,
+        "ada_rq": 1,
+        "ada_sl": 2,
+        "q_ex": 1,
+        "l_mot": 2,
+        "l_rq": 1,
+        "d_urg": 2
+      },
+      "disputes": {
+        "d_urg": "narrowed"
+      },
+      "answer": "recorded",
+      "calls": 3,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "semantics",
+        "develop"
+      ]
+    },
+    {
+      "case": "atlas",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-63575fdebac14475a4da12a1729f90b7",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "n1": 1,
+        "n2": 1,
+        "n3": 1,
+        "n4": 1,
+        "n5": 1,
+        "l1": 1,
+        "l2": 1,
+        "l3": 1
+      },
+      "disputes": {},
+      "answer": "recorded",
+      "calls": 4,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "authority",
+        "process",
+        "develop"
+      ]
+    },
+    {
+      "case": "harbour",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-63575fdebac14475a4da12a1729f90b7",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "kit_pub": 1,
+        "ren_space": 1,
+        "chk_req": 1,
+        "no_auth": 1,
+        "prev_analog": 1,
+        "chk_serves": 1,
+        "rel_distinct": 1,
+        "prev_noapprove": 1
+      },
+      "disputes": {},
+      "answer": "recorded",
+      "calls": 4,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "semantics",
+        "authority",
+        "develop"
+      ]
+    }
+  ],
+  "codex-baseline": [
+    {
+      "case": "relay",
+      "stage": 0,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "relay",
+      "stage": 0,
+      "arm": "full",
+      "records": 4,
+      "status": "recorded"
+    },
+    {
+      "case": "relay",
+      "stage": 1,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "relay",
+      "stage": 1,
+      "arm": "full",
+      "records": 5,
+      "status": "recorded"
+    },
+    {
+      "case": "signal",
+      "stage": 0,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "signal",
+      "stage": 0,
+      "arm": "full",
+      "records": 4,
+      "status": "recorded"
+    },
+    {
+      "case": "signal",
+      "stage": 1,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "signal",
+      "stage": 1,
+      "arm": "full",
+      "records": 6,
+      "status": "recorded"
+    },
+    {
+      "case": "atlas",
+      "stage": 0,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "atlas",
+      "stage": 0,
+      "arm": "full",
+      "records": 4,
+      "status": "recorded"
+    },
+    {
+      "case": "harbour",
+      "stage": 0,
+      "arm": "ordinary",
+      "records": 2,
+      "status": "recorded"
+    },
+    {
+      "case": "harbour",
+      "stage": 0,
+      "arm": "full",
+      "records": 4,
+      "status": "recorded"
+    }
+  ],
+  "codex-directed": [
+    {
+      "case": "relay",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-f97192b460e78b3a3fd312ebdb682c2a",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "aim": 1,
+        "target": 1,
+        "receipt": 1,
+        "print": 1,
+        "process": 1,
+        "rule": 1,
+        "miss": 1,
+        "mandate": 1
+      },
+      "disputes": {},
+      "calls": 3,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "develop"
+      ]
+    }
+  ],
+  "codex-fixed": [
+    {
+      "case": "relay",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-8a6a307ef9c6a8dd60d382456181cafb",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "aim": 1,
+        "target": 1,
+        "receipt": 1,
+        "print": 1,
+        "process": 1,
+        "rule": 1,
+        "late": 1,
+        "mandate": 1
+      },
+      "disputes": {},
+      "calls": 1,
+      "operations": []
+    }
+  ],
+  "codex-hybrid-atlas-retry": [
+    {
+      "case": "atlas",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-63575fdebac14475a4da12a1729f90b7",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "d": 1,
+        "e": 1,
+        "f": 1,
+        "g": 1,
+        "h": 1
+      },
+      "disputes": {},
+      "answer": "recorded",
+      "calls": 4,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "semantics",
+        "authority",
+        "develop"
+      ]
+    }
+  ],
+  "codex-hybrid": [
+    {
+      "case": "relay",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-63575fdebac14475a4da12a1729f90b7",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "aim": 1,
+        "target": 1,
+        "receipt": 1,
+        "printing": 1,
+        "process": 1,
+        "rule": 1,
+        "miss": 1,
+        "mandate": 1
+      },
+      "disputes": {},
+      "answer": "recorded",
+      "calls": 3,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "develop"
+      ]
+    },
+    {
+      "case": "relay",
+      "stage": 1,
+      "pending_before": [],
+      "job": "rem-556f39ef20da1059a7d480b0c7e4b25e",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "process": 2,
+        "digital": 1,
+        "replace": 1
+      },
+      "disputes": {},
+      "answer": "recorded",
+      "calls": 3,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "develop"
+      ]
+    },
+    {
+      "case": "signal",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-63575fdebac14475a4da12a1729f90b7",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "ada": 1,
+        "reduce": 1,
+        "urgent": 1,
+        "brief": 1,
+        "sleep": 1,
+        "pat": 1,
+        "motive": 1,
+        "tone": 1
+      },
+      "disputes": {
+        "tone": "open"
+      },
+      "answer": "recorded",
+      "calls": 3,
+      "operations": [
+        "evidence",
+        "semantics",
+        "prior",
+        "dissent",
+        "develop"
+      ]
+    },
+    {
+      "case": "signal",
+      "stage": 1,
+      "pending_before": [
+        "ada",
+        "motive",
+        "tone"
+      ],
+      "job": "rem-b62548bb6a1b199cbf1eb2d2fee6a6ae",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "ada": 2,
+        "quality": 1,
+        "sleep": 2,
+        "ask": 1,
+        "motive": 2,
+        "protect": 1,
+        "tone": 2
+      },
+      "disputes": {
+        "tone": "narrowed"
+      },
+      "answer": "recorded",
+      "calls": 3,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "semantics",
+        "develop"
+      ]
+    },
+    {
+      "case": "atlas",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-63575fdebac14475a4da12a1729f90b7",
+      "status": "withheld",
+      "reason": "Milcah could not locate every proposed transition.",
+      "calls": 4,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "semantics",
+        "authority",
+        "develop"
+      ]
+    },
+    {
+      "case": "harbour",
+      "stage": 0,
+      "pending_before": [],
+      "job": "rem-63575fdebac14475a4da12a1729f90b7",
+      "status": "develop",
+      "pending_after": [],
+      "revisions": {
+        "pub": 1,
+        "space": 1,
+        "move": 1,
+        "preview": 1,
+        "check": 1,
+        "means": 1,
+        "analogy": 1,
+        "cause": 1
+      },
+      "disputes": {},
+      "answer": "recorded",
+      "calls": 4,
+      "operations": [
+        "evidence",
+        "prior",
+        "dissent",
+        "semantics",
+        "authority",
+        "develop"
+      ]
+    }
+  ]
+}

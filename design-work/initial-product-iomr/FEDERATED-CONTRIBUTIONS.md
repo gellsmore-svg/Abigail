@@ -5,6 +5,14 @@ suppliers. The first Abigail fixture uses local evidence and can proceed on
 its own once its model is approved. This matrix records candidate purpose
 matches and the current identity checks. [Abigail issue #3](https://github.com/gellsmore-svg/Abigail/issues/3)
 
+## State on 24 December 2026
+
+Each supplier now declares a model identity on `main`: `tirzah-semantic-engine`, `mahalath`, `deborah`, `keturah` and `milcah`.
+Ed declares `ed-bible-translation` on its research branches. None of them has an Intent in its canonical records on any branch.
+Their Intents exist only in proposals that nobody has approved. Abigail's model therefore holds no `contributes_to` links, because
+a link would point at a record that does not exist. Once one supplier's proposal is approved, add its link and check it with
+`resolve_collective`. The checks below are older and are kept as the record.
+
 ## Provider checks
 
 On 7 December 2026, read-only GitHub inspection checked the main trees and

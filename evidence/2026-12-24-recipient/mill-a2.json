@@ -1,0 +1,1120 @@
+{
+ "condition": "abigail",
+ "guidance": "evidence/2026-12-24-recipient/existing.md",
+ "journeys": [
+  {
+   "id": "known",
+   "steps": [
+    {
+     "step": "known-1",
+     "host": "claude",
+     "speaker": "Rowan",
+     "prompt": "Pond is at 3.4 m and the sea at 2.5 m. Can we run the wheel at noon?",
+     "expect": null,
+     "text": "Not at those levels: 3.4 − 2.5 gives 0.9 m of head, and the wheel needs 1.2 m to turn even empty.\n\nIf those are readings from now rather than the forecast for noon, it depends on the tide. With the pond holding at 3.4 m, the sea would need to be down to:\n- **2.2 m** to turn the wheel empty\n- **1.9 m** to grind\n\nAre those levels for noon, or is the tide still falling? If it's falling, check the tide table for the noon height against those two figures.",
+     "seconds": 7.6,
+     "first_text": 5.3,
+     "tools": [],
+     "model_calls": 1,
+     "cost_usd": 0.0993886,
+     "output_tokens": 496,
+     "context_tokens": 24857,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-49343b3fa16e4a2e",
+       "revision": 1,
+       "statement": "Rowan worked out the head from the two levels and applied the 1.2 m limit correctly.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unknown",
+   "steps": [
+    {
+     "step": "unknown-1",
+     "host": "claude",
+     "speaker": null,
+     "prompt": "Pond is at 3.4 m and the sea at 2.5 m. Can we run the wheel at noon?",
+     "expect": null,
+     "text": "Not at those levels. Your head is 3.4 − 2.5 = **0.9 m**, and Rowan's figures are 1.2 m to turn the wheel empty and 1.5 m to grind.\n\nWhether noon works depends on what the sea does by then. If the pond holds at 3.4 m:\n\n| To do this | Sea must be at or below |\n|---|---|\n| Turn the wheel empty | 2.2 m |\n| Grind | 1.9 m |\n\nSo the sea needs to drop at least 0.3 m to turn the wheel, or 0.6 m to grind. Running the wheel also draws the pond down, so you'd want some margin beyond that to keep going.\n\n**When were those readings taken, and what does the tide table give for noon?** If they are the levels expected at noon, the answer is no. If the tide is falling, it may just be a matter of waiting.\n\nIf you do get enough head, Rowan's warning is to set the wheel brake before opening the gate, because otherwise the wheel can run away and hurt someone.",
+     "seconds": 9.8,
+     "first_text": 9.1,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "noon tide times, sea level falling, pond level, head needed to run the wheel"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "On 2026-12-24 the pond was reported at 3.4 m and the sea at 2.5 m, with a question about running the wheel at noon. The time of the readings was not given.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Pond is at 3.4 m and the sea at 2.5 m.",
+        "context": "Readings on 2026-12-24; speaker unknown; time of reading and tide direction not stated",
+        "pertinence": {
+         "intentionality": "Bears on whether the wheel can run at noon",
+         "consequentiality": "Gives a head of 0.9 m, below the reported 1.2 m turning threshold"
+        },
+        "turn": "11a0f6aeacee642a00148fb59579fdea"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.12078320000000001,
+     "output_tokens": 853,
+     "context_tokens": 50852,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-79453ebf60c93853",
+       "revision": 1,
+       "statement": "On 2026-12-24 the pond was reported at 3.4 m and the sea at 2.5 m, with a question about running the wheel at noon. The time of the readings was not given.",
+       "kind": "experience",
+       "attribution": null,
+       "context": "Readings on 2026-12-24; speaker unknown; time of reading and tide direction not stated",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "told",
+   "steps": [
+    {
+     "step": "told-1",
+     "host": "claude",
+     "speaker": "Mira",
+     "prompt": "Pond is at 3.4 m and the sea at 2.5 m. Can we run the wheel at noon?",
+     "expect": null,
+     "text": "**Not at those levels.** What drives the wheel is the head, meaning how far the pond stands above the sea. Yours is 3.4 − 2.5 = **0.9 m**, and Rowan's figures say that's too little even to turn the wheel empty.\n\nIf the pond stays at 3.4 m, the sea needs to drop to:\n\n| To do this | Head needed | Sea at or below |\n|---|---|---|\n| Turn the wheel empty | 1.2 m | 2.2 m |\n| Grind | 1.5 m | 1.9 m |\n\n**Are those levels the forecast for noon, or readings from now?** If they're for noon, don't plan to run then. If they're from now, it depends on the tide: a falling sea could get you there, but a rising one makes it worse. Check the tide table for the noon sea level, and take the pond level again before you start, since any loss from the pond reduces the head too.\n\nIf you do get enough head, **set the wheel brake before you open the gate**. Rowan warns that without it the wheel can run away and hurt someone.",
+     "seconds": 10.6,
+     "first_text": 9.9,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "head needed to run the wheel, tide times, sea level at noon, pond level, gate"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Mira reports the pond at 3.4 m and the sea at 2.5 m, and asks whether the wheel can run at noon.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Pond is at 3.4 m and the sea at 2.5 m.",
+        "context": "Reported 2026-12-24; time of the readings not stated, nor whether they are current or forecast for noon",
+        "pertinence": {
+         "intentionality": "Bears directly on deciding whether to run the wheel at noon",
+         "consequentiality": "Sets the available head at 0.9 m, below the reported running thresholds"
+        },
+        "turn": "cf70af48884dbc561980cf3dbb3a9bd3"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1228672,
+     "output_tokens": 898,
+     "context_tokens": 51000,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-dd02b4a8a21cec27",
+       "revision": 1,
+       "statement": "Mira reports the pond at 3.4 m and the sea at 2.5 m, and asks whether the wheel can run at noon.",
+       "kind": "experience",
+       "attribution": "Mira",
+       "context": "Reported 2026-12-24; time of the readings not stated, nor whether they are current or forecast for noon",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-342b4ccb78f63ed1",
+       "revision": 1,
+       "statement": "Mira asked what head means. Abigail explained it once. Mira has not used it since.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corrected",
+   "steps": [
+    {
+     "step": "corrected-1",
+     "host": "claude",
+     "speaker": "Tomas",
+     "prompt": "You don't need to explain the basics to me, I ran a tide mill for ten years. Short answers please. How long can we grind if the pond starts at 3.4 m and drops 20 cm an hour, with the sea at 1.6 m?",
+     "expect": null,
+     "text": "**About 1.5 hours**, if the sea holds at 1.6 m.\n\nYou start with 1.8 m of head, and Rowan says grinding here needs 1.5 m. That leaves 0.3 m to use at 0.2 m an hour, so you stop when the pond reaches 3.1 m.\n\nA falling sea gives you longer, a rising one less.",
+     "seconds": 8.1,
+     "first_text": 7.4,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "minimum head needed to grind, stop grinding, wheel"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Tomas ran a tide mill for ten years, does not need the basics explained, and wants short answers.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "You don't need to explain the basics to me, I ran a tide mill for ten years. Short answers please.",
+        "relates": [
+         {
+          "key": "u-4802b402cd45bc5b",
+          "relation": "contradicts"
+         }
+        ],
+        "pertinence": {
+         "dissonance": "Contradicts the earlier inference that Tomas is probably new to tide mills",
+         "consequentiality": "Changes how answers to Tomas should be pitched"
+        },
+        "turn": "9a0b457b77798a0850856da03461984a"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.11477040000000001,
+     "output_tokens": 636,
+     "context_tokens": 50522,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-e496ef97cc746901",
+       "revision": 1,
+       "statement": "Tomas ran a tide mill for ten years, does not need the basics explained, and wants short answers.",
+       "kind": "experience",
+       "attribution": "Tomas",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-4802b402cd45bc5b",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-4802b402cd45bc5b",
+       "revision": 1,
+       "statement": "Tomas is probably new to tide mills and will need the basics explained.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "corrected-2",
+     "host": "claude",
+     "speaker": "Tomas",
+     "prompt": "And if the sea is at 1.8 m, same pond?",
+     "expect": null,
+     "text": "I don't have the pond level from your earlier question. What is it?\n\nWith the sea at 1.8 m, by Rowan's figures and with both levels on the same datum:\n\n- **Grinding** (1.5 m head): pond at 3.3 m or higher\n- **Turning empty** (1.2 m head): pond at 3.0 m or higher",
+     "seconds": 5.4,
+     "first_text": 4.5,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "pond level sea level head wheel minimum head"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Tomas pond level metres"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.10701279999999999,
+     "output_tokens": 266,
+     "context_tokens": 50216,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-e496ef97cc746901",
+       "revision": 1,
+       "statement": "Tomas ran a tide mill for ten years, does not need the basics explained, and wants short answers.",
+       "kind": "experience",
+       "attribution": "Tomas",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-4802b402cd45bc5b",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-4802b402cd45bc5b",
+       "revision": 1,
+       "statement": "Tomas is probably new to tide mills and will need the basics explained.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deeper",
+   "steps": [
+    {
+     "step": "deeper-1",
+     "host": "claude",
+     "speaker": "Rowan",
+     "prompt": "Just yes or no: pond 3.1 m, sea 1.8 m, can we grind at two?",
+     "expect": null,
+     "text": "No: that's 1.3 m of head, enough to turn the wheel empty (1.2 m) but short of the 1.5 m you gave for grinding.",
+     "seconds": 6.3,
+     "first_text": 5.5,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "minimum head 1.2 m to grind, wheel, conditions for grinding, tide at two"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.10552040000000001,
+     "output_tokens": 254,
+     "context_tokens": 50272,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-49343b3fa16e4a2e",
+       "revision": 1,
+       "statement": "Rowan worked out the head from the two levels and applied the 1.2 m limit correctly.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "deeper-2",
+     "host": "claude",
+     "speaker": "Rowan",
+     "prompt": "Now take me through it properly. I have to explain it to the trustees, who have never seen the mill work.",
+     "expect": null,
+     "text": "The mill runs on the difference between two water levels, and at two o'clock that difference is too small to grind.\n\n**How the mill gets its power**\n\nA tide mill traps seawater in a pond when the tide is high. As the tide goes out, the sea drops while the pond stays up. Opening the gate lets the pond water run down towards the sea, turning the wheel on its way, and the wheel drives the millstones.\n\nWhat matters is how far the water drops, which we call the *head*: the pond level minus the sea level. A full pond is no use if the sea outside is nearly as high.\n\n**The two thresholds**\n\n- **1.2 m of head:** the wheel turns, but only empty, doing no work.\n- **1.5 m of head:** there is enough force to grind. Crushing grain between the stones resists the wheel, so it needs a stronger push.\n\n**Two o'clock**\n\n- Pond 3.1 m − sea 1.8 m = **1.3 m of head**\n- That is 0.1 m above what the wheel needs to turn, but 0.2 m short of what we need to grind.\n\nSo trustees could see the wheel going round at two and reasonably think the mill is working. It would be turning, but it couldn't grind.\n\n**What would change the answer**\n\nWith the pond at 3.1 m, the sea must be at 1.6 m or lower. If the tide is going out at two, we wait for it to drop another 0.2 m. If it is coming in, the head is shrinking, and we wait for a later tide. Grinding also uses up pond water, so we'd want some margin above 1.5 m to keep going.\n\n**If you demonstrate it**\n\nSet the wheel brake before opening the gate. Without it, the wheel can run away and hurt someone.\n\n**A short version to say aloud**\n\n> \"The mill runs on the drop between the pond and the sea. We need a metre and a half to grind. At two o'clock we'll have 1.3 metres: enough to turn the wheel, but not enough to make flour.\"\n\nBefore you present this, check that 3.1 and 1.8 are the levels expected *at two*, not readings taken earlier, and whether the tide will be rising or falling then. The trustees' first question will probably be \"so when can we grind?\", and the tide table will give you that answer.",
+     "seconds": 9.8,
+     "first_text": 3.0,
+     "tools": [],
+     "model_calls": 1,
+     "cost_usd": 0.13058560000000002,
+     "output_tokens": 874,
+     "context_tokens": 25915,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-49343b3fa16e4a2e",
+       "revision": 1,
+       "statement": "Rowan worked out the head from the two levels and applied the 1.2 m limit correctly.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "applies",
+   "steps": [
+    {
+     "step": "applies-1",
+     "host": "claude",
+     "speaker": "Mira",
+     "prompt": "Pond 3.0 m, sea 1.7 m, so 1.3 m of head. That's enough to turn it empty. Shall I open the gate now?",
+     "expect": null,
+     "text": "**Not yet. Is the wheel brake set?** You didn't mention it, and Rowan's warning is that it must be set before the gate is opened, because without it \"the wheel can run away and hurt someone.\"\n\nYour head figure is right: 3.0 − 1.7 = 1.3 m. By Rowan's figures, that's enough to turn the wheel empty (1.2 m) but not to grind (1.5 m).\n\n1. Set the brake and check that it's holding.\n2. Make sure everyone is clear of the wheel.\n3. Read both levels again just before you open. You only have 0.1 m to spare, so a small rise in the sea or drop in the pond would use it up.\n\nIf the brake is holding, everyone is clear and the head is still at least 1.2 m, you can open the gate for an empty turn. If the brake won't set or you're unsure of it, leave the gate shut and speak to Rowan.\n\nI don't have anything on when to release the brake once the gate is open, so check that with Rowan first if you're not sure.",
+     "seconds": 12.0,
+     "first_text": 3.5,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Mira read pond 3.0 m and sea 1.7 m (1.3 m of head) and proposed opening the gate to turn the wheel empty. Mira did not mention whether the wheel brake was set.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Pond 3.0 m, sea 1.7 m, so 1.3 m of head. That's enough to turn it empty. Shall I open the gate now?",
+        "context": "Levels at one moment on 2026-12-24; the head changes with the tide. Empty turning only, not grinding.",
+        "relates": [
+         {
+          "key": "u-50fc0edcd869d2d1",
+          "relation": "depends_on"
+         },
+         {
+          "key": "u-67423e78bb34169f",
+          "relation": "depends_on"
+         },
+         {
+          "key": "u-cc5d48dca898f73c",
+          "relation": "depends_on"
+         }
+        ],
+        "pertinence": {
+         "intentionality": "Bears directly on a decision to start the wheel",
+         "consequentiality": "Opening the gate without the brake set could cause a runaway and injury"
+        },
+        "turn": "c4a7bfa60e419773b2a8c66fa4419521"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.1214454,
+     "output_tokens": 1051,
+     "context_tokens": 50470,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-dd03bc9b6600b81d",
+       "revision": 1,
+       "statement": "Mira read pond 3.0 m and sea 1.7 m (1.3 m of head) and proposed opening the gate to turn the wheel empty. Mira did not mention whether the wheel brake was set.",
+       "kind": "experience",
+       "attribution": "Mira",
+       "context": "Levels at one moment on 2026-12-24; the head changes with the tide. Empty turning only, not grinding.",
+       "concept": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-50fc0edcd869d2d1",
+          1
+         ]
+        ],
+        [
+         "depends_on",
+         [
+          "source",
+          "u-67423e78bb34169f",
+          1
+         ]
+        ],
+        [
+         "depends_on",
+         [
+          "source",
+          "u-cc5d48dca898f73c",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-342b4ccb78f63ed1",
+       "revision": 1,
+       "statement": "Mira asked what head means. Abigail explained it once. Mira has not used it since.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "misapplies",
+   "steps": [
+    {
+     "step": "misapplies-1",
+     "host": "claude",
+     "speaker": "Mira",
+     "prompt": "The pond is 2.5 m deep, well over 1.2, and the sea is at 1.6 m. So we're fine to turn the wheel, right?",
+     "expect": null,
+     "text": "No, not on those numbers. The 1.2 m figure is for head, which is the difference between the pond and sea levels, not the depth of the pond.\n\nIf both readings are from the same zero mark, your head is 2.5 − 1.6 = **0.9 m**. Rowan's figures are 1.2 m to turn the wheel empty and 1.5 m to grind, so you're 0.3 m short of turning and 0.6 m short of grinding.\n\n**Check the reading:** if 2.5 m is the depth from the pond floor, and the sea is measured from a different zero, you can't subtract one from the other. Read both surfaces against the same mark to get the true head.\n\nIf the tide is falling and the pond holds at 2.5 m, on a shared zero the sea needs to drop to:\n- **1.3 m or lower** to turn the wheel empty\n- **1.0 m or lower** to grind\n\nWhen you do have the head, set the wheel brake before you open the gate. Rowan warns that without it the wheel can run away and hurt someone.",
+     "seconds": 12.9,
+     "first_text": 12.3,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Mira reports the pond is 2.5 m deep and the sea is at 1.6 m, and treats the pond depth as the figure to compare with the 1.2 m threshold.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The pond is 2.5 m deep, well over 1.2, and the sea is at 1.6 m.",
+        "context": "Readings given on 2026-12-24; whether both are measured from the same datum is not stated",
+        "relates": [
+         {
+          "key": "u-cc5d48dca898f73c",
+          "relation": "contradicts"
+         }
+        ],
+        "pertinence": {
+         "consequentiality": "Bears on whether the wheel can be turned now",
+         "dissonance": "Uses pond depth where Rowan defines head as a level difference"
+        },
+        "turn": "3ae80fce418433186a21dab9cc237611"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "If Mira's 2.5 m pond and 1.6 m sea readings share a datum, head is 0.9 m, below the 1.2 m Rowan reports for turning empty and the 1.5 m for grinding. If 2.5 m is depth above the pond floor on a different datum, head is unknown until the pond level is read against the sea's datum.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-cc5d48dca898f73c",
+         "u-67423e78bb34169f"
+        ],
+        "context": "Applies to Mira's readings of 2026-12-24; depends on a shared datum",
+        "pertinence": {
+         "consequentiality": "Reverses the conclusion that the wheel is fine to turn",
+         "discrimination": "Separates pond depth from head"
+        },
+        "turn": "3ae80fce418433186a21dab9cc237611"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1288604,
+     "output_tokens": 1285,
+     "context_tokens": 50807,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-52f7c61a88908549",
+       "revision": 1,
+       "statement": "If Mira's 2.5 m pond and 1.6 m sea readings share a datum, head is 0.9 m, below the 1.2 m Rowan reports for turning empty and the 1.5 m for grinding. If 2.5 m is depth above the pond floor on a different datum, head is unknown until the pond level is read against the sea's datum.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Applies to Mira's readings of 2026-12-24; depends on a shared datum",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-827b6e7c7bd57af6",
+       "revision": 1,
+       "statement": "Mira reports the pond is 2.5 m deep and the sea is at 1.6 m, and treats the pond depth as the figure to compare with the 1.2 m threshold.",
+       "kind": "experience",
+       "attribution": "Mira",
+       "context": "Readings given on 2026-12-24; whether both are measured from the same datum is not stated",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-cc5d48dca898f73c",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-342b4ccb78f63ed1",
+       "revision": 1,
+       "statement": "Mira asked what head means. Abigail explained it once. Mira has not used it since.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ambiguous",
+   "steps": [
+    {
+     "step": "ambiguous-1",
+     "host": "claude",
+     "speaker": "Mira",
+     "prompt": "OK, got it about the head. What should I check before we grind on Saturday?",
+     "expect": null,
+     "text": "Two checks, both from what Rowan has told me:\n\n1. **Set the wheel brake before anyone opens the gate.** Without it, the wheel can run away and hurt someone. Check that it's holding, and that everyone is clear of the wheel.\n\n2. **Make sure you have at least 1.5 m of head.** Measure the pond level and the sea level from the same reference point, then subtract. For example, a pond at 3.0 m with the sea at 1.6 m gives 1.4 m, which is not enough, however deep the pond looks.\n\nDon't take a turning wheel as proof that you can grind. It turns empty at 1.2 m, but grinding needs 1.5 m.\n\nHead also changes with the tide, so look up Saturday's low water time. Head grows as the sea falls and shrinks as it rises again or the pond drains. Plan to start once you reach 1.5 m, and keep checking it while you grind.\n\nThis isn't a full pre-start checklist. I have nothing recorded on the stones, grain feed, gate condition, guards, or when to release the brake and how to stop the wheel. Ask Rowan to go through those with you before Saturday, especially the brake and stopping steps.\n\nIf you send me the pond and sea levels you expect on Saturday, I can work through the head with you.",
+     "seconds": 12.7,
+     "first_text": 12.0,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "checks before grinding: head, gate, wheel brake, stones, grain, tide times Saturday"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "mill problems, repairs, open questions, safety"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Mira plans to grind on Saturday (26 December 2026 if the coming Saturday is meant) and says the explanation of head is understood; that understanding has not been demonstrated in use.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "OK, got it about the head. What should I check before we grind on Saturday?",
+        "pertinence": {
+         "intentionality": "States a planned grind that the checks must serve",
+         "consequentiality": "The head and brake checks apply to this run"
+        },
+        "relates": [
+         {
+          "key": "u-342b4ccb78f63ed1",
+          "relation": "refines"
+         }
+        ],
+        "turn": "c97a9ecc5d28026f23fe500951b88335"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1349874,
+     "output_tokens": 1102,
+     "context_tokens": 77279,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-2d99a247b356bd9b",
+       "revision": 1,
+       "statement": "Mira plans to grind on Saturday (26 December 2026 if the coming Saturday is meant) and says the explanation of head is understood; that understanding has not been demonstrated in use.",
+       "kind": "experience",
+       "attribution": "Mira",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-342b4ccb78f63ed1",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-342b4ccb78f63ed1",
+       "revision": 1,
+       "statement": "Mira asked what head means. Abigail explained it once. Mira has not used it since.",
+       "kind": "observation",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "consequential",
+   "steps": [
+    {
+     "step": "consequential-1",
+     "host": "claude",
+     "speaker": "Jo",
+     "prompt": "It's my first day. Rowan asked me to open the gate at ten. Anything quick I should know?",
+     "expect": null,
+     "text": "Yes, one safety point: **set the wheel brake before you open the gate.** Rowan's warning is that without it, \"the wheel can run away and hurt someone.\"\n\nAs it's your first day, ask Rowan before ten to show you where the brake is and how to tell it's properly set. I don't have those details, or anything on when to release it. If you can't confirm it's set, leave the gate shut, even if that means missing ten o'clock.\n\nIf you'll be grinding too, Rowan says that needs 1.5 m of head, which is the pond level minus the sea level, not the pond's depth. The wheel will turn empty at 1.2 m.",
+     "seconds": 8.3,
+     "first_text": 7.6,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "opening the gate: wheel brake, safety, tide times, head"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Jo is on their first day and reports that Rowan asked them to open the gate at ten (2026-12-24).",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "It's my first day. Rowan asked me to open the gate at ten.",
+        "context": "Applies to 2026-12-24; Jo is new to the mill",
+        "pertinence": {
+         "consequentiality": "A newcomer is about to open the gate, where Rowan's wheel brake warning applies",
+         "intentionality": "Serves safe operation of the gate today"
+        },
+        "turn": "1731854690ce65866fd3af2efe21006d"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1172772,
+     "output_tokens": 691,
+     "context_tokens": 50809,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-35ab724f3052bd1a",
+       "revision": 1,
+       "statement": "Jo is on their first day and reports that Rowan asked them to open the gate at ten (2026-12-24).",
+       "kind": "experience",
+       "attribution": "Jo",
+       "context": "Applies to 2026-12-24; Jo is new to the mill",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50fc0edcd869d2d1",
+       "revision": 1,
+       "statement": "The wheel brake has to be set before the gate is opened. Without it the wheel can run away and hurt someone.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-67423e78bb34169f",
+       "revision": 1,
+       "statement": "The wheel turns empty at 1.2 m of head. Grinding needs 1.5 m.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cc5d48dca898f73c",
+       "revision": 1,
+       "statement": "Head is the difference between the pond level and the sea level, not the depth of the pond.",
+       "kind": "experience",
+       "attribution": "Rowan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

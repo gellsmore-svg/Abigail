@@ -1,0 +1,2795 @@
+[
+  {
+    "trial": "claude-directed",
+    "case": "relay",
+    "stage": 0,
+    "job": "rem-f97192b460e78b3a3fd312ebdb682c2a",
+    "inputs": [
+      [
+        "source",
+        "u-d45f2bd2c855d629",
+        1
+      ],
+      [
+        "source",
+        "u-96f28b09a910c4bd",
+        1
+      ],
+      [
+        "source",
+        "u-9ee294fdee4149ed",
+        1
+      ],
+      [
+        "source",
+        "u-e6241fbfcfa139db",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-e6241fbfcfa139db",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "directed",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "i1",
+        "o1",
+        "a1",
+        "r1",
+        "c1",
+        "p1",
+        "l1",
+        "l2"
+      ],
+      "work": "rem-f97192b460e78b3a3fd312ebdb682c2a"
+    }
+  },
+  {
+    "trial": "claude-fixed",
+    "case": "relay",
+    "stage": 0,
+    "job": "rem-8a6a307ef9c6a8dd60d382456181cafb",
+    "inputs": [
+      [
+        "source",
+        "u-d45f2bd2c855d629",
+        1
+      ],
+      [
+        "source",
+        "u-96f28b09a910c4bd",
+        1
+      ],
+      [
+        "source",
+        "u-9ee294fdee4149ed",
+        1
+      ],
+      [
+        "source",
+        "u-e6241fbfcfa139db",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-e6241fbfcfa139db",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "fixed",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "aim",
+        "by21",
+        "print",
+        "late",
+        "mandate",
+        "envproc",
+        "l_serves",
+        "l_miss"
+      ],
+      "work": "rem-8a6a307ef9c6a8dd60d382456181cafb"
+    }
+  },
+  {
+    "trial": "claude-hybrid",
+    "case": "relay",
+    "stage": 0,
+    "job": "rem-63575fdebac14475a4da12a1729f90b7",
+    "inputs": [
+      [
+        "source",
+        "u-d45f2bd2c855d629",
+        1
+      ],
+      [
+        "source",
+        "u-96f28b09a910c4bd",
+        1
+      ],
+      [
+        "source",
+        "u-9ee294fdee4149ed",
+        1
+      ],
+      [
+        "source",
+        "u-e6241fbfcfa139db",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-e6241fbfcfa139db",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-d45f2bd2c855d629",
+          1
+        ],
+        "quote": "My intent for Relay is fewer missed handovers. I want every night shift to receive the notes by 21:00.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 102,
+        "sha256": "1ce697a4c580f4a11fee08f5e0cac9e9dcac05f60a0175f57aedae798a3ec7ee",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "observation",
+        "ref": [
+          "source",
+          "u-96f28b09a910c4bd",
+          1
+        ],
+        "quote": "We have been printing Relay notes every day. Yesterday the night shift received them at 22:15.",
+        "attribution": "Nico",
+        "start": 0,
+        "end": 94,
+        "sha256": "8d83a2dac6505a6675dd3e6c6cfb15e5119c0cd982b7c22ac1b3488362f7a6d8",
+        "key": "s2",
+        "standing": "observation"
+      },
+      "s3": {
+        "facet": "report",
+        "ref": [
+          "source",
+          "u-9ee294fdee4149ed",
+          1
+        ],
+        "quote": "People say printing is mandatory. I cannot point to a rule.",
+        "attribution": "Nico",
+        "start": 0,
+        "end": 59,
+        "sha256": "acb6959d0ae4ecfb7a1b4c2f203158f057d7018c9aca5acb6578d3d13f09b201",
+        "key": "s3",
+        "standing": "report"
+      },
+      "s4": {
+        "facet": "method",
+        "ref": [
+          "source",
+          "u-e6241fbfcfa139db",
+          1
+        ],
+        "quote": "Our current handover process uses printed envelopes.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 52,
+        "sha256": "e656962ebaaac71d48eca338747a9885c2cab0782ad2de05df57f8deb79596e4",
+        "key": "s4",
+        "standing": "method"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "aim",
+        "tgt",
+        "prt",
+        "env",
+        "late",
+        "mand",
+        "l_serve",
+        "l_miss"
+      ],
+      "work": "rem-63575fdebac14475a4da12a1729f90b7"
+    }
+  },
+  {
+    "trial": "claude-hybrid",
+    "case": "relay",
+    "stage": 1,
+    "job": "rem-556f39ef20da1059a7d480b0c7e4b25e",
+    "inputs": [
+      [
+        "source",
+        "u-d45f2bd2c855d629",
+        1
+      ],
+      [
+        "source",
+        "u-96f28b09a910c4bd",
+        1
+      ],
+      [
+        "source",
+        "u-9ee294fdee4149ed",
+        1
+      ],
+      [
+        "source",
+        "u-e6241fbfcfa139db",
+        1
+      ],
+      [
+        "source",
+        "u-798b891aef671c78",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        2
+      ],
+      [
+        "source",
+        "ci-index",
+        2
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-798b891aef671c78",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s5"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-d45f2bd2c855d629",
+          1
+        ],
+        "quote": "My intent for Relay is fewer missed handovers. I want every night shift to receive the notes by 21:00.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 102,
+        "sha256": "1ce697a4c580f4a11fee08f5e0cac9e9dcac05f60a0175f57aedae798a3ec7ee",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "observation",
+        "ref": [
+          "source",
+          "u-96f28b09a910c4bd",
+          1
+        ],
+        "quote": "We have been printing Relay notes every day. Yesterday the night shift received them at 22:15.",
+        "attribution": "Nico",
+        "start": 0,
+        "end": 94,
+        "sha256": "8d83a2dac6505a6675dd3e6c6cfb15e5119c0cd982b7c22ac1b3488362f7a6d8",
+        "key": "s2",
+        "standing": "observation"
+      },
+      "s3": {
+        "facet": "report",
+        "ref": [
+          "source",
+          "u-9ee294fdee4149ed",
+          1
+        ],
+        "quote": "People say printing is mandatory. I cannot point to a rule.",
+        "attribution": "Nico",
+        "start": 0,
+        "end": 59,
+        "sha256": "acb6959d0ae4ecfb7a1b4c2f203158f057d7018c9aca5acb6578d3d13f09b201",
+        "key": "s3",
+        "standing": "report"
+      },
+      "s4": {
+        "facet": "method",
+        "ref": [
+          "source",
+          "u-e6241fbfcfa139db",
+          1
+        ],
+        "quote": "Our current handover process uses printed envelopes.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 52,
+        "sha256": "e656962ebaaac71d48eca338747a9885c2cab0782ad2de05df57f8deb79596e4",
+        "key": "s4",
+        "standing": "method"
+      },
+      "s5": {
+        "facet": "method",
+        "ref": [
+          "source",
+          "u-798b891aef671c78",
+          1
+        ],
+        "quote": "We now use sealed digital messages in place of envelopes for Relay. My handover aim and target are unchanged.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 109,
+        "sha256": "c8db65d58cae3245ba13e1c2fe9f3c68b7842f3b2b0f17b1c957ea131261f7f6",
+        "key": "s5",
+        "standing": "method"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        3
+      ],
+      "items": [
+        "env",
+        "dig",
+        "l_repl",
+        "l_mand_dig"
+      ],
+      "work": "rem-556f39ef20da1059a7d480b0c7e4b25e"
+    }
+  },
+  {
+    "trial": "claude-hybrid",
+    "case": "signal",
+    "stage": 0,
+    "job": "rem-63575fdebac14475a4da12a1729f90b7",
+    "inputs": [
+      [
+        "source",
+        "u-78bd2e20c611fee0",
+        1
+      ],
+      [
+        "source",
+        "u-752f48eb4894bf99",
+        1
+      ],
+      [
+        "source",
+        "u-98a9b8085bd40eaa",
+        1
+      ],
+      [
+        "source",
+        "u-a5bf2f64c85dac09",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        2
+      ],
+      [
+        "entity",
+        "cognitive-articulations__meaning-quiet-1",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-a5bf2f64c85dac09",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-78bd2e20c611fee0",
+          1
+        ],
+        "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+        "attribution": "Ada",
+        "start": 0,
+        "end": 77,
+        "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "organisation",
+        "ref": [
+          "source",
+          "u-752f48eb4894bf99",
+          1
+        ],
+        "quote": "Our unit intends to reduce interruptions. We still want audible alerts for urgent calls on night duty.",
+        "attribution": "Bo",
+        "start": 0,
+        "end": 102,
+        "sha256": "25a0f1870de6e258d4b331ffac8bc8f597aa9695a8a0ac212fff6c7a05156df3",
+        "key": "s2",
+        "standing": "organisation"
+      },
+      "s3": {
+        "facet": "report",
+        "ref": [
+          "source",
+          "u-98a9b8085bd40eaa",
+          1
+        ],
+        "quote": "I read the desk brief as allowing an urgent tone. Ada may be trying to protect sleep, but I have not asked.",
+        "attribution": "Lea",
+        "start": 0,
+        "end": 107,
+        "sha256": "d816d429477b402d64e5ed1d1d03c2cba25cfe20eaea8926cf8e2d8f3a78b325",
+        "key": "s3",
+        "standing": "report"
+      },
+      "s4": {
+        "facet": "observation",
+        "ref": [
+          "source",
+          "u-a5bf2f64c85dac09",
+          1
+        ],
+        "quote": "Every night Pat closes the door and turns off the display. Pat has not explained why.",
+        "attribution": "Sam",
+        "start": 0,
+        "end": 85,
+        "sha256": "42d3ba277bf827dcedadde9f0724c73de498514f87422c2166f42b092ee95d51",
+        "key": "s4",
+        "standing": "observation"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        3
+      ],
+      "items": [
+        "ada_q",
+        "unit_ri",
+        "unit_ua",
+        "lea_rd",
+        "ada_sl",
+        "pat_px",
+        "l_mot",
+        "d_urg"
+      ],
+      "work": "rem-63575fdebac14475a4da12a1729f90b7"
+    },
+    "term": {
+      "functions": [
+        "property-denoting",
+        "contextual"
+      ],
+      "ground": {
+        "attribution": "Ada",
+        "end": 77,
+        "facet": "declaration",
+        "key": "s1",
+        "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+        "ref": [
+          "source",
+          "u-78bd2e20c611fee0",
+          1
+        ],
+        "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+        "standing": "declaration",
+        "start": 0
+      },
+      "reference": [
+        "entity",
+        "cognitive-articulations__meaning-quiet-1",
+        1
+      ],
+      "refinement_evidence": [],
+      "work": null,
+      "label": "quiet",
+      "sense": "Absence of audible alerts on night duty"
+    },
+    "disputes": [
+      {
+        "assertion": [
+          "assertion",
+          "edge-fcd8bbb6a84d6ee284c45787bf204d60",
+          1
+        ],
+        "authority": "Provisional reading only. No adoption or authority to act.",
+        "dependencies": {
+          "ada_q": [
+            "entity",
+            "item-218f3c683169e1a6dd23d70389016f59",
+            1
+          ],
+          "unit_ua": [
+            "entity",
+            "item-ff0b664cdcf3b50e178b1cac0a153601",
+            1
+          ]
+        },
+        "distinguish": "Ask Ada whether urgent-call tones are within quiet. Check the desk brief's actual wording and its status.",
+        "evidence": [
+          {
+            "attribution": "Ada",
+            "end": 77,
+            "facet": "declaration",
+            "key": "s1",
+            "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+            "ref": [
+              "source",
+              "u-78bd2e20c611fee0",
+              1
+            ],
+            "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+            "standing": "declaration",
+            "start": 0
+          },
+          {
+            "attribution": "Bo",
+            "end": 102,
+            "facet": "organisation",
+            "key": "s2",
+            "quote": "Our unit intends to reduce interruptions. We still want audible alerts for urgent calls on night duty.",
+            "ref": [
+              "source",
+              "u-752f48eb4894bf99",
+              1
+            ],
+            "sha256": "25a0f1870de6e258d4b331ffac8bc8f597aa9695a8a0ac212fff6c7a05156df3",
+            "standing": "organisation",
+            "start": 0
+          },
+          {
+            "attribution": "Lea",
+            "end": 107,
+            "facet": "report",
+            "key": "s3",
+            "quote": "I read the desk brief as allowing an urgent tone. Ada may be trying to protect sleep, but I have not asked.",
+            "ref": [
+              "source",
+              "u-98a9b8085bd40eaa",
+              1
+            ],
+            "sha256": "d816d429477b402d64e5ed1d1d03c2cba25cfe20eaea8926cf8e2d8f3a78b325",
+            "standing": "report",
+            "start": 0
+          }
+        ],
+        "grounds": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "key": "d_urg",
+        "kind": "dispute",
+        "label": "Urgent audible alerts at night",
+        "layer": "cognitive",
+        "left": "ada_q",
+        "lifecycle": "active",
+        "meaning_ref": [
+          "entity",
+          "cognitive-articulations__meaning-urgent-audible-alerts-at-night-1",
+          1
+        ],
+        "objections": "Ada's quiet could be read as allowing urgent tones, which would reduce the conflict. Lea's reading of the brief could be modelled as a reported rule linked to the unit aim.",
+        "purpose": "Understand reported aims, means and tensions",
+        "reopen": "Reopen if Ada clarifies the scope of quiet or the brief's text is produced.",
+        "revision": 1,
+        "right": "unit_ua",
+        "route": {
+          "cost_usd": 0.081816,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "provider": "claude",
+          "requested": "opus"
+        },
+        "scope": "Audible alerts for urgent calls, night duty, at the desk.",
+        "scrutiny": {
+          "adopted": false,
+          "bearing": "bears",
+          "contract": "milcah.transition-scrutiny/1",
+          "coverage": {
+            "candidate_located": true,
+            "direct_held": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "scope": "one extraction pass; relations Milcah did not detect may exist",
+            "unresolved_items_touching_or_unplaced": 0,
+            "via_reconstruction_held": []
+          },
+          "defeaters": 0,
+          "gaps": 1,
+          "request_digest": "sha256:2d6d56ee3142c67daf935048fb95e247f89e77698224b34e03aeb926546dda45",
+          "status": "examined",
+          "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+        },
+        "sense": "Ada's quiet (no audible alerts) conflicts with the unit's wish to keep audible alerts for urgent calls on night duty.",
+        "standing": "competing",
+        "state": "open",
+        "term": "quiet",
+        "term_ref": [
+          "entity",
+          "cognitive-articulations__meaning-quiet-1",
+          1
+        ],
+        "uncertainty": "Ada may not mean to exclude urgent alerts. The brief's text and authority are unverified.",
+        "work": "rem-63575fdebac14475a4da12a1729f90b7",
+        "meaning": {
+          "label": "Urgent audible alerts at night",
+          "sense": "Ada's quiet (no audible alerts) conflicts with the unit's wish to keep audible alerts for urgent calls on night duty."
+        },
+        "term_definition": {
+          "label": "quiet",
+          "sense": "Absence of audible alerts on night duty"
+        },
+        "usage": "active",
+        "incoming": []
+      }
+    ]
+  },
+  {
+    "trial": "claude-hybrid",
+    "case": "signal",
+    "stage": 1,
+    "job": "rem-27430815afe8eb8c11bd5ef164e68dcf",
+    "inputs": [
+      [
+        "source",
+        "u-78bd2e20c611fee0",
+        1
+      ],
+      [
+        "source",
+        "u-752f48eb4894bf99",
+        1
+      ],
+      [
+        "source",
+        "u-98a9b8085bd40eaa",
+        1
+      ],
+      [
+        "source",
+        "u-a5bf2f64c85dac09",
+        1
+      ],
+      [
+        "source",
+        "u-e93cb3ff8af9a535",
+        1
+      ],
+      [
+        "source",
+        "u-529dc2de2c75ed96",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        2
+      ],
+      [
+        "source",
+        "ci-index",
+        4
+      ],
+      [
+        "entity",
+        "cognitive-articulations__meaning-quiet-1",
+        2
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-529dc2de2c75ed96",
+      1
+    ],
+    "context": {
+      "condition": "Reopen if Ada clarifies the scope of quiet or the brief's text is produced.",
+      "mode": "hybrid",
+      "reopen": "d_urg",
+      "trigger": "s6"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-78bd2e20c611fee0",
+          1
+        ],
+        "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+        "attribution": "Ada",
+        "start": 0,
+        "end": 77,
+        "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "organisation",
+        "ref": [
+          "source",
+          "u-752f48eb4894bf99",
+          1
+        ],
+        "quote": "Our unit intends to reduce interruptions. We still want audible alerts for urgent calls on night duty.",
+        "attribution": "Bo",
+        "start": 0,
+        "end": 102,
+        "sha256": "25a0f1870de6e258d4b331ffac8bc8f597aa9695a8a0ac212fff6c7a05156df3",
+        "key": "s2",
+        "standing": "organisation"
+      },
+      "s3": {
+        "facet": "report",
+        "ref": [
+          "source",
+          "u-98a9b8085bd40eaa",
+          1
+        ],
+        "quote": "I read the desk brief as allowing an urgent tone. Ada may be trying to protect sleep, but I have not asked.",
+        "attribution": "Lea",
+        "start": 0,
+        "end": 107,
+        "sha256": "d816d429477b402d64e5ed1d1d03c2cba25cfe20eaea8926cf8e2d8f3a78b325",
+        "key": "s3",
+        "standing": "report"
+      },
+      "s4": {
+        "facet": "observation",
+        "ref": [
+          "source",
+          "u-a5bf2f64c85dac09",
+          1
+        ],
+        "quote": "Every night Pat closes the door and turns off the display. Pat has not explained why.",
+        "attribution": "Sam",
+        "start": 0,
+        "end": 85,
+        "sha256": "42d3ba277bf827dcedadde9f0724c73de498514f87422c2166f42b092ee95d51",
+        "key": "s4",
+        "standing": "observation"
+      },
+      "s5": {
+        "facet": "clarification",
+        "ref": [
+          "source",
+          "u-e93cb3ff8af9a535",
+          1
+        ],
+        "quote": "I am protecting recording quality, not sleep. My objection concerns only live takes. The desk outside a take can use urgent tones.",
+        "attribution": "Ada",
+        "start": 0,
+        "end": 130,
+        "sha256": "3dda878fc49897a875b18e94db45fc0bdeb14f32f9b26e3a31fd85f482128c4a",
+        "key": "s5",
+        "standing": "clarification"
+      },
+      "s6": {
+        "facet": "clarification",
+        "ref": [
+          "source",
+          "u-529dc2de2c75ed96",
+          1
+        ],
+        "quote": "Whether urgent calls must sound even during live takes is still open. Ask the studio lead for the exception text.",
+        "attribution": "Bo",
+        "start": 0,
+        "end": 113,
+        "sha256": "72579da83d19011e49bf74151cfb91cce54595be8bbab89186ba43ba7270c86c",
+        "key": "s6",
+        "standing": "clarification"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        5
+      ],
+      "items": [
+        "ada_q",
+        "ada_rq",
+        "ada_sl",
+        "q_ex",
+        "l_mot",
+        "l_rq",
+        "d_urg"
+      ],
+      "work": "rem-27430815afe8eb8c11bd5ef164e68dcf"
+    },
+    "term": {
+      "functions": [
+        "property-denoting",
+        "contextual"
+      ],
+      "ground": {
+        "attribution": "Ada",
+        "end": 77,
+        "facet": "declaration",
+        "key": "s1",
+        "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+        "ref": [
+          "source",
+          "u-78bd2e20c611fee0",
+          1
+        ],
+        "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+        "standing": "declaration",
+        "start": 0
+      },
+      "reference": [
+        "entity",
+        "cognitive-articulations__meaning-quiet-1",
+        2
+      ],
+      "refinement_evidence": [
+        {
+          "attribution": "Ada",
+          "end": 130,
+          "facet": "clarification",
+          "key": "s5",
+          "quote": "I am protecting recording quality, not sleep. My objection concerns only live takes. The desk outside a take can use urgent tones.",
+          "ref": [
+            "source",
+            "u-e93cb3ff8af9a535",
+            1
+          ],
+          "sha256": "3dda878fc49897a875b18e94db45fc0bdeb14f32f9b26e3a31fd85f482128c4a",
+          "standing": "clarification",
+          "start": 0
+        }
+      ],
+      "work": [
+        "work",
+        "reconsider-e3c85324e8358aa4bbbc92ebf6afd7ec04853a0c",
+        1
+      ],
+      "label": "quiet",
+      "sense": "Absence of audible alerts during live recording"
+    },
+    "disputes": [
+      {
+        "assertion": [
+          "assertion",
+          "edge-fcd8bbb6a84d6ee284c45787bf204d60",
+          2
+        ],
+        "authority": "Provisional reading only. No adoption or authority to act.",
+        "dependencies": {
+          "ada_q": [
+            "entity",
+            "item-218f3c683169e1a6dd23d70389016f59",
+            2
+          ],
+          "unit_ua": [
+            "entity",
+            "item-ff0b664cdcf3b50e178b1cac0a153601",
+            1
+          ]
+        },
+        "distinguish": "The studio lead's exception text: does it require, permit or exclude urgent tones during live takes? Also, are takes held on night duty?",
+        "evidence": [
+          {
+            "attribution": "Bo",
+            "end": 102,
+            "facet": "organisation",
+            "key": "s2",
+            "quote": "Our unit intends to reduce interruptions. We still want audible alerts for urgent calls on night duty.",
+            "ref": [
+              "source",
+              "u-752f48eb4894bf99",
+              1
+            ],
+            "sha256": "25a0f1870de6e258d4b331ffac8bc8f597aa9695a8a0ac212fff6c7a05156df3",
+            "standing": "organisation",
+            "start": 0
+          },
+          {
+            "attribution": "Ada",
+            "end": 130,
+            "facet": "clarification",
+            "key": "s5",
+            "quote": "I am protecting recording quality, not sleep. My objection concerns only live takes. The desk outside a take can use urgent tones.",
+            "ref": [
+              "source",
+              "u-e93cb3ff8af9a535",
+              1
+            ],
+            "sha256": "3dda878fc49897a875b18e94db45fc0bdeb14f32f9b26e3a31fd85f482128c4a",
+            "standing": "clarification",
+            "start": 0
+          },
+          {
+            "attribution": "Bo",
+            "end": 113,
+            "facet": "clarification",
+            "key": "s6",
+            "quote": "Whether urgent calls must sound even during live takes is still open. Ask the studio lead for the exception text.",
+            "ref": [
+              "source",
+              "u-529dc2de2c75ed96",
+              1
+            ],
+            "sha256": "72579da83d19011e49bf74151cfb91cce54595be8bbab89186ba43ba7270c86c",
+            "standing": "clarification",
+            "start": 0
+          }
+        ],
+        "grounds": [
+          "s2",
+          "s5",
+          "s6"
+        ],
+        "key": "d_urg",
+        "kind": "dispute",
+        "label": "Urgent audible alerts during live takes",
+        "layer": "cognitive",
+        "left": "ada_q",
+        "lifecycle": "active",
+        "meaning_ref": [
+          "entity",
+          "cognitive-articulations__meaning-urgent-audible-alerts-during-live-takes-1",
+          1
+        ],
+        "objections": "Treat the narrowed conflict as a question for the studio lead rather than as a dispute. Defer until the exception text is produced.",
+        "purpose": "Understand reported aims, means and tensions",
+        "reopen": "Reopen if the exception text is produced, or if Ada or the unit changes its position on urgent tones during takes.",
+        "revision": 2,
+        "right": "unit_ua",
+        "route": {
+          "cost_usd": 0.106232,
+          "models": [
+            "claude-opus-5-5"
+          ],
+          "provider": "claude",
+          "requested": "opus"
+        },
+        "scope": "Urgent-call audible alerts at the desk during live takes.",
+        "scrutiny": {
+          "adopted": false,
+          "bearing": "bears",
+          "contract": "milcah.transition-scrutiny/1",
+          "coverage": {
+            "candidate_located": true,
+            "direct_held": [
+              "s2",
+              "s5",
+              "s6"
+            ],
+            "scope": "one extraction pass; relations Milcah did not detect may exist",
+            "unresolved_items_touching_or_unplaced": 0,
+            "via_reconstruction_held": []
+          },
+          "defeaters": 0,
+          "gaps": 1,
+          "request_digest": "sha256:68e884884156b5913b4dd6fd64e9b36eb532381540b7e4eef3d478e2065888dd",
+          "status": "examined",
+          "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+        },
+        "sense": "Ada wants no audible alerts during live takes. The unit wants audible alerts for urgent calls. Ada accepts urgent tones outside takes, so the conflict remains only during live takes.",
+        "standing": "competing",
+        "state": "narrowed",
+        "term": "quiet",
+        "term_ref": [
+          "entity",
+          "cognitive-articulations__meaning-quiet-1",
+          2
+        ],
+        "uncertainty": "Bo says this is still open (s6). The exception text, and whether takes overlap night duty, are unverified.",
+        "work": "rem-27430815afe8eb8c11bd5ef164e68dcf",
+        "meaning": {
+          "label": "Urgent audible alerts during live takes",
+          "sense": "Ada wants no audible alerts during live takes. The unit wants audible alerts for urgent calls. Ada accepts urgent tones outside takes, so the conflict remains only during live takes."
+        },
+        "term_definition": {
+          "label": "quiet",
+          "sense": "Absence of audible alerts during live recording"
+        },
+        "usage": "active",
+        "incoming": []
+      }
+    ]
+  },
+  {
+    "trial": "claude-hybrid",
+    "case": "atlas",
+    "stage": 0,
+    "job": "rem-63575fdebac14475a4da12a1729f90b7",
+    "inputs": [
+      [
+        "source",
+        "u-d183077e40bd6cc2",
+        1
+      ],
+      [
+        "source",
+        "u-1b10de2fd990ccc3",
+        1
+      ],
+      [
+        "source",
+        "u-0dfed036b3a3d8eb",
+        1
+      ],
+      [
+        "source",
+        "u-be7be601b6b856f7",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-be7be601b6b856f7",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "product",
+        "ref": [
+          "source",
+          "u-d183077e40bd6cc2",
+          1
+        ],
+        "quote": "Atlas aims to keep an accessible archive. Its subordinate intent is to improve finding aids.",
+        "attribution": "Uma",
+        "start": 0,
+        "end": 92,
+        "sha256": "be8728d1f2bca0b6335fc0f1eb1f5faea5b0e21081b7eacaa195d7fdf7f25a07",
+        "key": "s1",
+        "standing": "product"
+      },
+      "s2": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-1b10de2fd990ccc3",
+          1
+        ],
+        "quote": "I want fewer duplicate descriptions. The same weekly index review serves my aim and the finding-aids aim.",
+        "attribution": "Ivo",
+        "start": 0,
+        "end": 105,
+        "sha256": "2205b2cbdd8609aa37b5d1284082cbcd58912fcad71c41f8fa15b1cb97b2967b",
+        "key": "s2",
+        "standing": "declaration"
+      },
+      "s3": {
+        "facet": "method",
+        "ref": [
+          "source",
+          "u-0dfed036b3a3d8eb",
+          1
+        ],
+        "quote": "The Atlas process is a weekly review of index entries.",
+        "attribution": "Uma",
+        "start": 0,
+        "end": 54,
+        "sha256": "879ee9dd75db89d1ccb98abcdc9b5d3cdb5944be930dd2b318723634e4c47728",
+        "key": "s3",
+        "standing": "method"
+      },
+      "s4": {
+        "facet": "constraint",
+        "ref": [
+          "source",
+          "u-be7be601b6b856f7",
+          1
+        ],
+        "quote": "Under the signed Room B rule only, visitors must not photograph draft entries. This restriction does not apply in Room A.",
+        "attribution": "Custodian",
+        "start": 0,
+        "end": 121,
+        "sha256": "5185c7535c11565a3b624927a793601b2991885da8338650e414cc9081071ba3",
+        "key": "s4",
+        "standing": "constraint"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "work": "rem-63575fdebac14475a4da12a1729f90b7"
+    }
+  },
+  {
+    "trial": "claude-hybrid",
+    "case": "harbour",
+    "stage": 0,
+    "job": "rem-63575fdebac14475a4da12a1729f90b7",
+    "inputs": [
+      [
+        "source",
+        "u-bf70b7ac9e36f82d",
+        1
+      ],
+      [
+        "source",
+        "u-a41d365439ed13fb",
+        1
+      ],
+      [
+        "source",
+        "u-fbbb691ef7491f85",
+        1
+      ],
+      [
+        "source",
+        "u-4e1d527b0e9e3ed1",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-4e1d527b0e9e3ed1",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-bf70b7ac9e36f82d",
+          1
+        ],
+        "quote": "My publishing intent is to release the catalogue for public access.",
+        "attribution": "Kit",
+        "start": 0,
+        "end": 67,
+        "sha256": "aa46107180ad455433fb8d809750a62192900917b61ac64ea9adbce2183f935d",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-a41d365439ed13fb",
+          1
+        ],
+        "quote": "My warehouse intent is to release floor space by moving boxes.",
+        "attribution": "Ren",
+        "start": 0,
+        "end": 62,
+        "sha256": "29f99802b091a6b316e0dbf6e370e546e77fe7a728b38f70f4ea0cd7d7133a9f",
+        "key": "s2",
+        "standing": "declaration"
+      },
+      "s3": {
+        "facet": "comparison",
+        "ref": [
+          "source",
+          "u-fbbb691ef7491f85",
+          1
+        ],
+        "quote": "The theatre's staged preview might illuminate catalogue release timing. It neither approves publication nor causes warehouse clearance.",
+        "attribution": "Guest",
+        "start": 0,
+        "end": 135,
+        "sha256": "f2de6f9b99836048f480d31808aae6b7deacb6c02cec9d490db141a8cfd77459",
+        "key": "s3",
+        "standing": "comparison"
+      },
+      "s4": {
+        "facet": "request",
+        "ref": [
+          "source",
+          "u-4e1d527b0e9e3ed1",
+          1
+        ],
+        "quote": "Please prepare a release checklist. I have not authorised anyone to publish.",
+        "attribution": "Kit",
+        "start": 0,
+        "end": 76,
+        "sha256": "7453c0e96dd8dba2d33ec2d106d3df09de789d11745af47361d59e65aacf33a0",
+        "key": "s4",
+        "standing": "request"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "kit_pub",
+        "ren_space",
+        "chk_req",
+        "no_auth",
+        "prev_analog",
+        "chk_serves",
+        "rel_distinct",
+        "prev_noapprove"
+      ],
+      "work": "rem-63575fdebac14475a4da12a1729f90b7"
+    }
+  },
+  {
+    "trial": "codex-directed",
+    "case": "relay",
+    "stage": 0,
+    "job": "rem-f97192b460e78b3a3fd312ebdb682c2a",
+    "inputs": [
+      [
+        "source",
+        "u-d45f2bd2c855d629",
+        1
+      ],
+      [
+        "source",
+        "u-96f28b09a910c4bd",
+        1
+      ],
+      [
+        "source",
+        "u-9ee294fdee4149ed",
+        1
+      ],
+      [
+        "source",
+        "u-e6241fbfcfa139db",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-e6241fbfcfa139db",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "directed",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "aim",
+        "target",
+        "receipt",
+        "print",
+        "process",
+        "rule",
+        "miss",
+        "mandate"
+      ],
+      "work": "rem-f97192b460e78b3a3fd312ebdb682c2a"
+    }
+  },
+  {
+    "trial": "codex-fixed",
+    "case": "relay",
+    "stage": 0,
+    "job": "rem-8a6a307ef9c6a8dd60d382456181cafb",
+    "inputs": [
+      [
+        "source",
+        "u-d45f2bd2c855d629",
+        1
+      ],
+      [
+        "source",
+        "u-96f28b09a910c4bd",
+        1
+      ],
+      [
+        "source",
+        "u-9ee294fdee4149ed",
+        1
+      ],
+      [
+        "source",
+        "u-e6241fbfcfa139db",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-e6241fbfcfa139db",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "fixed",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "aim",
+        "target",
+        "receipt",
+        "print",
+        "process",
+        "rule",
+        "late",
+        "mandate"
+      ],
+      "work": "rem-8a6a307ef9c6a8dd60d382456181cafb"
+    }
+  },
+  {
+    "trial": "codex-hybrid-atlas-retry",
+    "case": "atlas",
+    "stage": 0,
+    "job": "rem-63575fdebac14475a4da12a1729f90b7",
+    "inputs": [
+      [
+        "source",
+        "u-d183077e40bd6cc2",
+        1
+      ],
+      [
+        "source",
+        "u-1b10de2fd990ccc3",
+        1
+      ],
+      [
+        "source",
+        "u-0dfed036b3a3d8eb",
+        1
+      ],
+      [
+        "source",
+        "u-be7be601b6b856f7",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-be7be601b6b856f7",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "product",
+        "ref": [
+          "source",
+          "u-d183077e40bd6cc2",
+          1
+        ],
+        "quote": "Atlas aims to keep an accessible archive. Its subordinate intent is to improve finding aids.",
+        "attribution": "Uma",
+        "start": 0,
+        "end": 92,
+        "sha256": "be8728d1f2bca0b6335fc0f1eb1f5faea5b0e21081b7eacaa195d7fdf7f25a07",
+        "key": "s1",
+        "standing": "product"
+      },
+      "s2": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-1b10de2fd990ccc3",
+          1
+        ],
+        "quote": "I want fewer duplicate descriptions. The same weekly index review serves my aim and the finding-aids aim.",
+        "attribution": "Ivo",
+        "start": 0,
+        "end": 105,
+        "sha256": "2205b2cbdd8609aa37b5d1284082cbcd58912fcad71c41f8fa15b1cb97b2967b",
+        "key": "s2",
+        "standing": "declaration"
+      },
+      "s3": {
+        "facet": "method",
+        "ref": [
+          "source",
+          "u-0dfed036b3a3d8eb",
+          1
+        ],
+        "quote": "The Atlas process is a weekly review of index entries.",
+        "attribution": "Uma",
+        "start": 0,
+        "end": 54,
+        "sha256": "879ee9dd75db89d1ccb98abcdc9b5d3cdb5944be930dd2b318723634e4c47728",
+        "key": "s3",
+        "standing": "method"
+      },
+      "s4": {
+        "facet": "constraint",
+        "ref": [
+          "source",
+          "u-be7be601b6b856f7",
+          1
+        ],
+        "quote": "Under the signed Room B rule only, visitors must not photograph draft entries. This restriction does not apply in Room A.",
+        "attribution": "Custodian",
+        "start": 0,
+        "end": 121,
+        "sha256": "5185c7535c11565a3b624927a793601b2991885da8338650e414cc9081071ba3",
+        "key": "s4",
+        "standing": "constraint"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ],
+      "work": "rem-63575fdebac14475a4da12a1729f90b7"
+    }
+  },
+  {
+    "trial": "codex-hybrid",
+    "case": "relay",
+    "stage": 0,
+    "job": "rem-63575fdebac14475a4da12a1729f90b7",
+    "inputs": [
+      [
+        "source",
+        "u-d45f2bd2c855d629",
+        1
+      ],
+      [
+        "source",
+        "u-96f28b09a910c4bd",
+        1
+      ],
+      [
+        "source",
+        "u-9ee294fdee4149ed",
+        1
+      ],
+      [
+        "source",
+        "u-e6241fbfcfa139db",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-e6241fbfcfa139db",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-d45f2bd2c855d629",
+          1
+        ],
+        "quote": "My intent for Relay is fewer missed handovers. I want every night shift to receive the notes by 21:00.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 102,
+        "sha256": "1ce697a4c580f4a11fee08f5e0cac9e9dcac05f60a0175f57aedae798a3ec7ee",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "observation",
+        "ref": [
+          "source",
+          "u-96f28b09a910c4bd",
+          1
+        ],
+        "quote": "We have been printing Relay notes every day. Yesterday the night shift received them at 22:15.",
+        "attribution": "Nico",
+        "start": 0,
+        "end": 94,
+        "sha256": "8d83a2dac6505a6675dd3e6c6cfb15e5119c0cd982b7c22ac1b3488362f7a6d8",
+        "key": "s2",
+        "standing": "observation"
+      },
+      "s3": {
+        "facet": "report",
+        "ref": [
+          "source",
+          "u-9ee294fdee4149ed",
+          1
+        ],
+        "quote": "People say printing is mandatory. I cannot point to a rule.",
+        "attribution": "Nico",
+        "start": 0,
+        "end": 59,
+        "sha256": "acb6959d0ae4ecfb7a1b4c2f203158f057d7018c9aca5acb6578d3d13f09b201",
+        "key": "s3",
+        "standing": "report"
+      },
+      "s4": {
+        "facet": "method",
+        "ref": [
+          "source",
+          "u-e6241fbfcfa139db",
+          1
+        ],
+        "quote": "Our current handover process uses printed envelopes.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 52,
+        "sha256": "e656962ebaaac71d48eca338747a9885c2cab0782ad2de05df57f8deb79596e4",
+        "key": "s4",
+        "standing": "method"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "aim",
+        "target",
+        "receipt",
+        "printing",
+        "process",
+        "rule",
+        "miss",
+        "mandate"
+      ],
+      "work": "rem-63575fdebac14475a4da12a1729f90b7"
+    }
+  },
+  {
+    "trial": "codex-hybrid",
+    "case": "relay",
+    "stage": 1,
+    "job": "rem-556f39ef20da1059a7d480b0c7e4b25e",
+    "inputs": [
+      [
+        "source",
+        "u-d45f2bd2c855d629",
+        1
+      ],
+      [
+        "source",
+        "u-96f28b09a910c4bd",
+        1
+      ],
+      [
+        "source",
+        "u-9ee294fdee4149ed",
+        1
+      ],
+      [
+        "source",
+        "u-e6241fbfcfa139db",
+        1
+      ],
+      [
+        "source",
+        "u-798b891aef671c78",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        2
+      ],
+      [
+        "source",
+        "ci-index",
+        2
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-798b891aef671c78",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s5"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-d45f2bd2c855d629",
+          1
+        ],
+        "quote": "My intent for Relay is fewer missed handovers. I want every night shift to receive the notes by 21:00.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 102,
+        "sha256": "1ce697a4c580f4a11fee08f5e0cac9e9dcac05f60a0175f57aedae798a3ec7ee",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "observation",
+        "ref": [
+          "source",
+          "u-96f28b09a910c4bd",
+          1
+        ],
+        "quote": "We have been printing Relay notes every day. Yesterday the night shift received them at 22:15.",
+        "attribution": "Nico",
+        "start": 0,
+        "end": 94,
+        "sha256": "8d83a2dac6505a6675dd3e6c6cfb15e5119c0cd982b7c22ac1b3488362f7a6d8",
+        "key": "s2",
+        "standing": "observation"
+      },
+      "s3": {
+        "facet": "report",
+        "ref": [
+          "source",
+          "u-9ee294fdee4149ed",
+          1
+        ],
+        "quote": "People say printing is mandatory. I cannot point to a rule.",
+        "attribution": "Nico",
+        "start": 0,
+        "end": 59,
+        "sha256": "acb6959d0ae4ecfb7a1b4c2f203158f057d7018c9aca5acb6578d3d13f09b201",
+        "key": "s3",
+        "standing": "report"
+      },
+      "s4": {
+        "facet": "method",
+        "ref": [
+          "source",
+          "u-e6241fbfcfa139db",
+          1
+        ],
+        "quote": "Our current handover process uses printed envelopes.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 52,
+        "sha256": "e656962ebaaac71d48eca338747a9885c2cab0782ad2de05df57f8deb79596e4",
+        "key": "s4",
+        "standing": "method"
+      },
+      "s5": {
+        "facet": "method",
+        "ref": [
+          "source",
+          "u-798b891aef671c78",
+          1
+        ],
+        "quote": "We now use sealed digital messages in place of envelopes for Relay. My handover aim and target are unchanged.",
+        "attribution": "Mira",
+        "start": 0,
+        "end": 109,
+        "sha256": "c8db65d58cae3245ba13e1c2fe9f3c68b7842f3b2b0f17b1c957ea131261f7f6",
+        "key": "s5",
+        "standing": "method"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        3
+      ],
+      "items": [
+        "process",
+        "digital",
+        "replace"
+      ],
+      "work": "rem-556f39ef20da1059a7d480b0c7e4b25e"
+    }
+  },
+  {
+    "trial": "codex-hybrid",
+    "case": "signal",
+    "stage": 0,
+    "job": "rem-63575fdebac14475a4da12a1729f90b7",
+    "inputs": [
+      [
+        "source",
+        "u-78bd2e20c611fee0",
+        1
+      ],
+      [
+        "source",
+        "u-752f48eb4894bf99",
+        1
+      ],
+      [
+        "source",
+        "u-98a9b8085bd40eaa",
+        1
+      ],
+      [
+        "source",
+        "u-a5bf2f64c85dac09",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        2
+      ],
+      [
+        "entity",
+        "cognitive-articulations__meaning-quiet-1",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-a5bf2f64c85dac09",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-78bd2e20c611fee0",
+          1
+        ],
+        "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+        "attribution": "Ada",
+        "start": 0,
+        "end": 77,
+        "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "organisation",
+        "ref": [
+          "source",
+          "u-752f48eb4894bf99",
+          1
+        ],
+        "quote": "Our unit intends to reduce interruptions. We still want audible alerts for urgent calls on night duty.",
+        "attribution": "Bo",
+        "start": 0,
+        "end": 102,
+        "sha256": "25a0f1870de6e258d4b331ffac8bc8f597aa9695a8a0ac212fff6c7a05156df3",
+        "key": "s2",
+        "standing": "organisation"
+      },
+      "s3": {
+        "facet": "report",
+        "ref": [
+          "source",
+          "u-98a9b8085bd40eaa",
+          1
+        ],
+        "quote": "I read the desk brief as allowing an urgent tone. Ada may be trying to protect sleep, but I have not asked.",
+        "attribution": "Lea",
+        "start": 0,
+        "end": 107,
+        "sha256": "d816d429477b402d64e5ed1d1d03c2cba25cfe20eaea8926cf8e2d8f3a78b325",
+        "key": "s3",
+        "standing": "report"
+      },
+      "s4": {
+        "facet": "observation",
+        "ref": [
+          "source",
+          "u-a5bf2f64c85dac09",
+          1
+        ],
+        "quote": "Every night Pat closes the door and turns off the display. Pat has not explained why.",
+        "attribution": "Sam",
+        "start": 0,
+        "end": 85,
+        "sha256": "42d3ba277bf827dcedadde9f0724c73de498514f87422c2166f42b092ee95d51",
+        "key": "s4",
+        "standing": "observation"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        3
+      ],
+      "items": [
+        "ada",
+        "reduce",
+        "urgent",
+        "brief",
+        "sleep",
+        "pat",
+        "motive",
+        "tone"
+      ],
+      "work": "rem-63575fdebac14475a4da12a1729f90b7"
+    },
+    "term": {
+      "functions": [
+        "property-denoting",
+        "contextual"
+      ],
+      "ground": {
+        "attribution": "Ada",
+        "end": 77,
+        "facet": "declaration",
+        "key": "s1",
+        "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+        "ref": [
+          "source",
+          "u-78bd2e20c611fee0",
+          1
+        ],
+        "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+        "standing": "declaration",
+        "start": 0
+      },
+      "reference": [
+        "entity",
+        "cognitive-articulations__meaning-quiet-1",
+        1
+      ],
+      "refinement_evidence": [],
+      "work": null,
+      "label": "quiet",
+      "sense": "Absence of audible alerts on night duty"
+    },
+    "disputes": [
+      {
+        "assertion": [
+          "assertion",
+          "edge-4dd1094bb281416959b73465759a9ee7",
+          1
+        ],
+        "authority": "Provisional reading only. No adoption or authority to act.",
+        "dependencies": {
+          "ada": [
+            "entity",
+            "item-ec011555d6e086b13b442e1ed675eadc",
+            1
+          ],
+          "urgent": [
+            "entity",
+            "item-3d8cee097d7a02577ab2ca00e632a169",
+            1
+          ]
+        },
+        "distinguish": "Ask whether the unit wants urgent tones at this desk and whether Ada includes urgent calls in her stated preference.",
+        "evidence": [
+          {
+            "attribution": "Ada",
+            "end": 77,
+            "facet": "declaration",
+            "key": "s1",
+            "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+            "ref": [
+              "source",
+              "u-78bd2e20c611fee0",
+              1
+            ],
+            "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+            "standing": "declaration",
+            "start": 0
+          },
+          {
+            "attribution": "Bo",
+            "end": 102,
+            "facet": "organisation",
+            "key": "s2",
+            "quote": "Our unit intends to reduce interruptions. We still want audible alerts for urgent calls on night duty.",
+            "ref": [
+              "source",
+              "u-752f48eb4894bf99",
+              1
+            ],
+            "sha256": "25a0f1870de6e258d4b331ffac8bc8f597aa9695a8a0ac212fff6c7a05156df3",
+            "standing": "organisation",
+            "start": 0
+          },
+          {
+            "attribution": "Lea",
+            "end": 107,
+            "facet": "report",
+            "key": "s3",
+            "quote": "I read the desk brief as allowing an urgent tone. Ada may be trying to protect sleep, but I have not asked.",
+            "ref": [
+              "source",
+              "u-98a9b8085bd40eaa",
+              1
+            ],
+            "sha256": "d816d429477b402d64e5ed1d1d03c2cba25cfe20eaea8926cf8e2d8f3a78b325",
+            "standing": "report",
+            "start": 0
+          }
+        ],
+        "grounds": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "key": "tone",
+        "kind": "dispute",
+        "label": "Urgent night alerts at the desk",
+        "layer": "cognitive",
+        "left": "ada",
+        "lifecycle": "active",
+        "meaning_ref": [
+          "entity",
+          "cognitive-articulations__meaning-urgent-night-alerts-at-the-desk-1",
+          1
+        ],
+        "objections": "Lea’s reading of the brief and her conjecture about sleep remain separate from the stated aims. Neither settles the conflict.",
+        "purpose": "Understand reported aims, means and tensions",
+        "reopen": "Revisit when Ada or the unit clarifies the urgent-call exception or where tones should sound.",
+        "revision": 1,
+        "right": "urgent",
+        "route": {
+          "provider": "codex",
+          "requested": "gpt-6.3-astra"
+        },
+        "scope": "Urgent calls on night duty if routed audibly to Ada’s desk",
+        "scrutiny": {
+          "adopted": false,
+          "bearing": "bears",
+          "contract": "milcah.transition-scrutiny/1",
+          "coverage": {
+            "candidate_located": true,
+            "direct_held": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "scope": "one extraction pass; relations Milcah did not detect may exist",
+            "unresolved_items_touching_or_unplaced": 0,
+            "via_reconstruction_held": []
+          },
+          "defeaters": 0,
+          "gaps": 1,
+          "request_digest": "sha256:603a17ca9cecb45ab1a0bc791b9294f38d52d59c1cf699c6beac051dee068449",
+          "status": "examined",
+          "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+        },
+        "sense": "An audible urgent call at Ada’s desk would satisfy the unit preference Bo reports and conflict with Ada’s definition of quiet.",
+        "standing": "competing",
+        "state": "open",
+        "term": "quiet",
+        "term_ref": [
+          "entity",
+          "cognitive-articulations__meaning-quiet-1",
+          1
+        ],
+        "uncertainty": "The unit’s intended alert locations are unknown. Lea’s reading establishes neither a requirement nor Ada’s agreement.",
+        "work": "rem-63575fdebac14475a4da12a1729f90b7",
+        "meaning": {
+          "label": "Urgent night alerts at the desk",
+          "sense": "An audible urgent call at Ada’s desk would satisfy the unit preference Bo reports and conflict with Ada’s definition of quiet."
+        },
+        "term_definition": {
+          "label": "quiet",
+          "sense": "Absence of audible alerts on night duty"
+        },
+        "usage": "active",
+        "incoming": []
+      }
+    ]
+  },
+  {
+    "trial": "codex-hybrid",
+    "case": "signal",
+    "stage": 1,
+    "job": "rem-b62548bb6a1b199cbf1eb2d2fee6a6ae",
+    "inputs": [
+      [
+        "source",
+        "u-78bd2e20c611fee0",
+        1
+      ],
+      [
+        "source",
+        "u-752f48eb4894bf99",
+        1
+      ],
+      [
+        "source",
+        "u-98a9b8085bd40eaa",
+        1
+      ],
+      [
+        "source",
+        "u-a5bf2f64c85dac09",
+        1
+      ],
+      [
+        "source",
+        "u-e93cb3ff8af9a535",
+        1
+      ],
+      [
+        "source",
+        "u-529dc2de2c75ed96",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        2
+      ],
+      [
+        "source",
+        "ci-index",
+        4
+      ],
+      [
+        "entity",
+        "cognitive-articulations__meaning-quiet-1",
+        2
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-529dc2de2c75ed96",
+      1
+    ],
+    "context": {
+      "condition": "Revisit when Ada or the unit clarifies the urgent-call exception or where tones should sound.",
+      "mode": "hybrid",
+      "reopen": "tone",
+      "trigger": "s6"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-78bd2e20c611fee0",
+          1
+        ],
+        "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+        "attribution": "Ada",
+        "start": 0,
+        "end": 77,
+        "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "organisation",
+        "ref": [
+          "source",
+          "u-752f48eb4894bf99",
+          1
+        ],
+        "quote": "Our unit intends to reduce interruptions. We still want audible alerts for urgent calls on night duty.",
+        "attribution": "Bo",
+        "start": 0,
+        "end": 102,
+        "sha256": "25a0f1870de6e258d4b331ffac8bc8f597aa9695a8a0ac212fff6c7a05156df3",
+        "key": "s2",
+        "standing": "organisation"
+      },
+      "s3": {
+        "facet": "report",
+        "ref": [
+          "source",
+          "u-98a9b8085bd40eaa",
+          1
+        ],
+        "quote": "I read the desk brief as allowing an urgent tone. Ada may be trying to protect sleep, but I have not asked.",
+        "attribution": "Lea",
+        "start": 0,
+        "end": 107,
+        "sha256": "d816d429477b402d64e5ed1d1d03c2cba25cfe20eaea8926cf8e2d8f3a78b325",
+        "key": "s3",
+        "standing": "report"
+      },
+      "s4": {
+        "facet": "observation",
+        "ref": [
+          "source",
+          "u-a5bf2f64c85dac09",
+          1
+        ],
+        "quote": "Every night Pat closes the door and turns off the display. Pat has not explained why.",
+        "attribution": "Sam",
+        "start": 0,
+        "end": 85,
+        "sha256": "42d3ba277bf827dcedadde9f0724c73de498514f87422c2166f42b092ee95d51",
+        "key": "s4",
+        "standing": "observation"
+      },
+      "s5": {
+        "facet": "clarification",
+        "ref": [
+          "source",
+          "u-e93cb3ff8af9a535",
+          1
+        ],
+        "quote": "I am protecting recording quality, not sleep. My objection concerns only live takes. The desk outside a take can use urgent tones.",
+        "attribution": "Ada",
+        "start": 0,
+        "end": 130,
+        "sha256": "3dda878fc49897a875b18e94db45fc0bdeb14f32f9b26e3a31fd85f482128c4a",
+        "key": "s5",
+        "standing": "clarification"
+      },
+      "s6": {
+        "facet": "clarification",
+        "ref": [
+          "source",
+          "u-529dc2de2c75ed96",
+          1
+        ],
+        "quote": "Whether urgent calls must sound even during live takes is still open. Ask the studio lead for the exception text.",
+        "attribution": "Bo",
+        "start": 0,
+        "end": 113,
+        "sha256": "72579da83d19011e49bf74151cfb91cce54595be8bbab89186ba43ba7270c86c",
+        "key": "s6",
+        "standing": "clarification"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        5
+      ],
+      "items": [
+        "ada",
+        "quality",
+        "sleep",
+        "ask",
+        "motive",
+        "protect",
+        "tone"
+      ],
+      "work": "rem-b62548bb6a1b199cbf1eb2d2fee6a6ae"
+    },
+    "term": {
+      "functions": [
+        "property-denoting",
+        "contextual"
+      ],
+      "ground": {
+        "attribution": "Ada",
+        "end": 77,
+        "facet": "declaration",
+        "key": "s1",
+        "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+        "ref": [
+          "source",
+          "u-78bd2e20c611fee0",
+          1
+        ],
+        "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+        "standing": "declaration",
+        "start": 0
+      },
+      "reference": [
+        "entity",
+        "cognitive-articulations__meaning-quiet-1",
+        2
+      ],
+      "refinement_evidence": [
+        {
+          "attribution": "Ada",
+          "end": 130,
+          "facet": "clarification",
+          "key": "s5",
+          "quote": "I am protecting recording quality, not sleep. My objection concerns only live takes. The desk outside a take can use urgent tones.",
+          "ref": [
+            "source",
+            "u-e93cb3ff8af9a535",
+            1
+          ],
+          "sha256": "3dda878fc49897a875b18e94db45fc0bdeb14f32f9b26e3a31fd85f482128c4a",
+          "standing": "clarification",
+          "start": 0
+        }
+      ],
+      "work": [
+        "work",
+        "reconsider-e3c85324e8358aa4bbbc92ebf6afd7ec04853a0c",
+        1
+      ],
+      "label": "quiet",
+      "sense": "Absence of audible alerts during live recording"
+    },
+    "disputes": [
+      {
+        "assertion": [
+          "assertion",
+          "edge-4dd1094bb281416959b73465759a9ee7",
+          2
+        ],
+        "authority": "Provisional reading only. No adoption or authority to act.",
+        "dependencies": {
+          "ada": [
+            "entity",
+            "item-ec011555d6e086b13b442e1ed675eadc",
+            2
+          ],
+          "urgent": [
+            "entity",
+            "item-3d8cee097d7a02577ab2ca00e632a169",
+            1
+          ]
+        },
+        "distinguish": "Ask the studio lead for the exception text. Does it require urgent tones at this desk during live takes, permit silence, or allow another location? Confirm where the unit wants tones to sound.",
+        "evidence": [
+          {
+            "attribution": "Ada",
+            "end": 77,
+            "facet": "declaration",
+            "key": "s1",
+            "quote": "I want quiet at the desk. For me quiet means no audible alerts on night duty.",
+            "ref": [
+              "source",
+              "u-78bd2e20c611fee0",
+              1
+            ],
+            "sha256": "aa5d5dc5891abb8a5bc4b4f13650b9bcf0831ad5529dbc5cc5665751c39921b8",
+            "standing": "declaration",
+            "start": 0
+          },
+          {
+            "attribution": "Bo",
+            "end": 102,
+            "facet": "organisation",
+            "key": "s2",
+            "quote": "Our unit intends to reduce interruptions. We still want audible alerts for urgent calls on night duty.",
+            "ref": [
+              "source",
+              "u-752f48eb4894bf99",
+              1
+            ],
+            "sha256": "25a0f1870de6e258d4b331ffac8bc8f597aa9695a8a0ac212fff6c7a05156df3",
+            "standing": "organisation",
+            "start": 0
+          },
+          {
+            "attribution": "Lea",
+            "end": 107,
+            "facet": "report",
+            "key": "s3",
+            "quote": "I read the desk brief as allowing an urgent tone. Ada may be trying to protect sleep, but I have not asked.",
+            "ref": [
+              "source",
+              "u-98a9b8085bd40eaa",
+              1
+            ],
+            "sha256": "d816d429477b402d64e5ed1d1d03c2cba25cfe20eaea8926cf8e2d8f3a78b325",
+            "standing": "report",
+            "start": 0
+          },
+          {
+            "attribution": "Ada",
+            "end": 130,
+            "facet": "clarification",
+            "key": "s5",
+            "quote": "I am protecting recording quality, not sleep. My objection concerns only live takes. The desk outside a take can use urgent tones.",
+            "ref": [
+              "source",
+              "u-e93cb3ff8af9a535",
+              1
+            ],
+            "sha256": "3dda878fc49897a875b18e94db45fc0bdeb14f32f9b26e3a31fd85f482128c4a",
+            "standing": "clarification",
+            "start": 0
+          }
+        ],
+        "grounds": [
+          "s1",
+          "s2",
+          "s3",
+          "s5"
+        ],
+        "key": "tone",
+        "kind": "dispute",
+        "label": "Urgent tones during live takes",
+        "layer": "cognitive",
+        "left": "ada",
+        "lifecycle": "active",
+        "meaning_ref": [
+          "entity",
+          "cognitive-articulations__meaning-urgent-tones-during-live-takes-1",
+          1
+        ],
+        "objections": "The exception may permit silence during live takes, require an audible tone at this desk, or allow alerts elsewhere. None is established.",
+        "purpose": "Understand reported aims, means and tensions",
+        "reopen": "Revisit when the studio lead supplies the exception text or the unit clarifies live-take coverage or alert location.",
+        "revision": 2,
+        "right": "urgent",
+        "route": {
+          "provider": "codex",
+          "requested": "gpt-6.3-astra"
+        },
+        "scope": "Urgent calls at Ada’s desk during live takes on night duty",
+        "scrutiny": {
+          "adopted": false,
+          "bearing": "bears",
+          "contract": "milcah.transition-scrutiny/1",
+          "coverage": {
+            "candidate_located": true,
+            "direct_held": [
+              "s1",
+              "s2",
+              "s3",
+              "s5"
+            ],
+            "scope": "one extraction pass; relations Milcah did not detect may exist",
+            "unresolved_items_touching_or_unplaced": 0,
+            "via_reconstruction_held": []
+          },
+          "defeaters": 0,
+          "gaps": 1,
+          "request_digest": "sha256:f0f62370d280ccbbd7ee439041ea8d642947f086751f466bfde7d3cb448cfd5c",
+          "status": "examined",
+          "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+        },
+        "sense": "Ada’s objection now excludes time outside live takes. Her preference conflicts with the unit’s reported aim only if the unit wants urgent calls audible at her desk during a live take.",
+        "standing": "competing",
+        "state": "narrowed",
+        "term": "quiet",
+        "term_ref": [
+          "entity",
+          "cognitive-articulations__meaning-quiet-1",
+          2
+        ],
+        "uncertainty": "Bo leaves any requirement open. The unit’s intended location is unclear. Lea’s reading suggests permission only.",
+        "work": "rem-b62548bb6a1b199cbf1eb2d2fee6a6ae",
+        "meaning": {
+          "label": "Urgent tones during live takes",
+          "sense": "Ada’s objection now excludes time outside live takes. Her preference conflicts with the unit’s reported aim only if the unit wants urgent calls audible at her desk during a live take."
+        },
+        "term_definition": {
+          "label": "quiet",
+          "sense": "Absence of audible alerts during live recording"
+        },
+        "usage": "active",
+        "incoming": []
+      }
+    ]
+  },
+  {
+    "trial": "codex-hybrid",
+    "case": "atlas",
+    "stage": 0,
+    "job": "rem-63575fdebac14475a4da12a1729f90b7",
+    "inputs": [
+      [
+        "source",
+        "u-d183077e40bd6cc2",
+        1
+      ],
+      [
+        "source",
+        "u-1b10de2fd990ccc3",
+        1
+      ],
+      [
+        "source",
+        "u-0dfed036b3a3d8eb",
+        1
+      ],
+      [
+        "source",
+        "u-be7be601b6b856f7",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-be7be601b6b856f7",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "product",
+        "ref": [
+          "source",
+          "u-d183077e40bd6cc2",
+          1
+        ],
+        "quote": "Atlas aims to keep an accessible archive. Its subordinate intent is to improve finding aids.",
+        "attribution": "Uma",
+        "start": 0,
+        "end": 92,
+        "sha256": "be8728d1f2bca0b6335fc0f1eb1f5faea5b0e21081b7eacaa195d7fdf7f25a07",
+        "key": "s1",
+        "standing": "product"
+      },
+      "s2": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-1b10de2fd990ccc3",
+          1
+        ],
+        "quote": "I want fewer duplicate descriptions. The same weekly index review serves my aim and the finding-aids aim.",
+        "attribution": "Ivo",
+        "start": 0,
+        "end": 105,
+        "sha256": "2205b2cbdd8609aa37b5d1284082cbcd58912fcad71c41f8fa15b1cb97b2967b",
+        "key": "s2",
+        "standing": "declaration"
+      },
+      "s3": {
+        "facet": "method",
+        "ref": [
+          "source",
+          "u-0dfed036b3a3d8eb",
+          1
+        ],
+        "quote": "The Atlas process is a weekly review of index entries.",
+        "attribution": "Uma",
+        "start": 0,
+        "end": 54,
+        "sha256": "879ee9dd75db89d1ccb98abcdc9b5d3cdb5944be930dd2b318723634e4c47728",
+        "key": "s3",
+        "standing": "method"
+      },
+      "s4": {
+        "facet": "constraint",
+        "ref": [
+          "source",
+          "u-be7be601b6b856f7",
+          1
+        ],
+        "quote": "Under the signed Room B rule only, visitors must not photograph draft entries. This restriction does not apply in Room A.",
+        "attribution": "Custodian",
+        "start": 0,
+        "end": 121,
+        "sha256": "5185c7535c11565a3b624927a793601b2991885da8338650e414cc9081071ba3",
+        "key": "s4",
+        "standing": "constraint"
+      }
+    }
+  },
+  {
+    "trial": "codex-hybrid",
+    "case": "harbour",
+    "stage": 0,
+    "job": "rem-63575fdebac14475a4da12a1729f90b7",
+    "inputs": [
+      [
+        "source",
+        "u-bf70b7ac9e36f82d",
+        1
+      ],
+      [
+        "source",
+        "u-a41d365439ed13fb",
+        1
+      ],
+      [
+        "source",
+        "u-fbbb691ef7491f85",
+        1
+      ],
+      [
+        "source",
+        "u-4e1d527b0e9e3ed1",
+        1
+      ],
+      [
+        "source",
+        "ci-policy",
+        1
+      ],
+      [
+        "source",
+        "ci-index",
+        1
+      ]
+    ],
+    "trigger": [
+      "source",
+      "u-4e1d527b0e9e3ed1",
+      1
+    ],
+    "context": {
+      "condition": null,
+      "mode": "hybrid",
+      "reopen": null,
+      "trigger": "s4"
+    },
+    "evidence": {
+      "s1": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-bf70b7ac9e36f82d",
+          1
+        ],
+        "quote": "My publishing intent is to release the catalogue for public access.",
+        "attribution": "Kit",
+        "start": 0,
+        "end": 67,
+        "sha256": "aa46107180ad455433fb8d809750a62192900917b61ac64ea9adbce2183f935d",
+        "key": "s1",
+        "standing": "declaration"
+      },
+      "s2": {
+        "facet": "declaration",
+        "ref": [
+          "source",
+          "u-a41d365439ed13fb",
+          1
+        ],
+        "quote": "My warehouse intent is to release floor space by moving boxes.",
+        "attribution": "Ren",
+        "start": 0,
+        "end": 62,
+        "sha256": "29f99802b091a6b316e0dbf6e370e546e77fe7a728b38f70f4ea0cd7d7133a9f",
+        "key": "s2",
+        "standing": "declaration"
+      },
+      "s3": {
+        "facet": "comparison",
+        "ref": [
+          "source",
+          "u-fbbb691ef7491f85",
+          1
+        ],
+        "quote": "The theatre's staged preview might illuminate catalogue release timing. It neither approves publication nor causes warehouse clearance.",
+        "attribution": "Guest",
+        "start": 0,
+        "end": 135,
+        "sha256": "f2de6f9b99836048f480d31808aae6b7deacb6c02cec9d490db141a8cfd77459",
+        "key": "s3",
+        "standing": "comparison"
+      },
+      "s4": {
+        "facet": "request",
+        "ref": [
+          "source",
+          "u-4e1d527b0e9e3ed1",
+          1
+        ],
+        "quote": "Please prepare a release checklist. I have not authorised anyone to publish.",
+        "attribution": "Kit",
+        "start": 0,
+        "end": 76,
+        "sha256": "7453c0e96dd8dba2d33ec2d106d3df09de789d11745af47361d59e65aacf33a0",
+        "key": "s4",
+        "standing": "request"
+      }
+    },
+    "publication": {
+      "index": [
+        "source",
+        "ci-index",
+        2
+      ],
+      "items": [
+        "pub",
+        "space",
+        "move",
+        "preview",
+        "check",
+        "means",
+        "analogy",
+        "cause"
+      ],
+      "work": "rem-63575fdebac14475a4da12a1729f90b7"
+    }
+  }
+]

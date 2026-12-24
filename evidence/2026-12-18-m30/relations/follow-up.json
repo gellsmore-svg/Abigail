@@ -1,0 +1,288 @@
+{
+  "case": "shared-asset",
+  "response": {
+    "warrant": "The current records support one previously unexamined relationship between the inspection classes. Wen explicitly describes their peer status. The supplied records have no reported coverage gaps. The assessment is limited to the requested relationship and does not revisit membership overlap.",
+    "taxonomies": [
+      {
+        "key": "inspection",
+        "label": "Inspection scheme",
+        "anchor": "u-c59966fc69c875a9",
+        "purpose": "Group vessels for inspection review.",
+        "applicability": "Annual surveys at Depot North. The reported relationship between review classes is stated for the scheme generally."
+      }
+    ],
+    "assessments": [
+      {
+        "predicate": "is a peer class of",
+        "claim": "Lining-review and seal-review are peer classes within the inspection scheme.",
+        "applicability": "The inspection scheme as described by Wen. No particular survey or depot is specified for peer status.",
+        "warrant": "Wen explicitly identifies lining-review and seal-review as peer classes within the inspection scheme. This directly supports their peer status independently of their membership overlap.",
+        "uncertainty": "The records do not describe the scheme's wider structure or specify whether peer status carries additional administrative implications.",
+        "consonance": "supportive",
+        "alternatives": [],
+        "citations": [
+          {
+            "key": "u-c59966fc69c875a9",
+            "quote": "For annual surveys at Depot North the inspection scheme groups ceramic-lined vessels in the lining-review class.",
+            "polarity": "context"
+          },
+          {
+            "key": "u-1be741e0e65eab10",
+            "quote": "Within the inspection scheme lining-review and seal-review are peer classes with overlapping membership. Neither contains the other.",
+            "polarity": "supports"
+          }
+        ],
+        "subject_node": {
+          "kind": "classification",
+          "key": "lining-review",
+          "label": "Lining-review",
+          "anchor": "u-c59966fc69c875a9",
+          "taxonomy": "inspection",
+          "purpose": "Group vessels for lining review.",
+          "applicability": "Covers ceramic-lined vessels in annual surveys at Depot North."
+        },
+        "object_node": {
+          "kind": "classification",
+          "key": "seal-review",
+          "label": "Seal-review",
+          "anchor": "u-1be741e0e65eab10",
+          "taxonomy": "inspection",
+          "purpose": "Group items for seal review, as indicated by the class label.",
+          "applicability": "Within the inspection scheme. Specific inclusion criteria are unspecified."
+        },
+        "relation_type": "classification.peer-of",
+        "purpose": "Determine whether lining-review and seal-review have peer status within the inspection scheme.",
+        "standing": "inferred"
+      }
+    ]
+  },
+  "result": {
+    "status": "done",
+    "work": [
+      "work",
+      "discover-42e4b094f02bdf927bde780996d462a5",
+      3
+    ],
+    "action": "assess",
+    "warrant": "The current records support one previously unexamined relationship between the inspection classes. Wen explicitly describes their peer status. The supplied records have no reported coverage gaps. The assessment is limited to the requested relationship and does not revisit membership overlap.",
+    "coverage": {
+      "partial": false,
+      "after": null,
+      "next": null,
+      "lexicon_available": true,
+      "semantic_limit": false,
+      "prior_omitted": 0
+    },
+    "units": [
+      [
+        "cuv-d4137cc7013d2402a33aab7b3ee89dd6",
+        1
+      ]
+    ],
+    "unit": [
+      "cuv-d4137cc7013d2402a33aab7b3ee89dd6",
+      1
+    ]
+  },
+  "items": [
+    {
+      "action": "assess",
+      "alternatives": [],
+      "applicability": "The inspection scheme as described by Wen. No particular survey or depot is specified for peer status.",
+      "assertion": [
+        "assertion",
+        "cuv-d4137cc7013d2402a33aab7b3ee89dd6",
+        1
+      ],
+      "citations": [
+        {
+          "key": "u-c59966fc69c875a9",
+          "polarity": "context",
+          "quote": "For annual surveys at Depot North the inspection scheme groups ceramic-lined vessels in the lining-review class."
+        },
+        {
+          "key": "u-1be741e0e65eab10",
+          "polarity": "supports",
+          "quote": "Within the inspection scheme lining-review and seal-review are peer classes with overlapping membership. Neither contains the other."
+        }
+      ],
+      "claim": "Lining-review and seal-review are peer classes within the inspection scheme.",
+      "concepts": [
+        [
+          "entity",
+          "node-959f0ea7c3314452b63508d753e532ad",
+          1
+        ],
+        [
+          "entity",
+          "node-2a36ba6c062a7673bc3dccc603ff3156",
+          1
+        ]
+      ],
+      "consonance": "supportive",
+      "constraint": null,
+      "coverage": {
+        "after": null,
+        "lexicon_available": true,
+        "next": null,
+        "partial": false,
+        "prior_omitted": 0,
+        "semantic_limit": false
+      },
+      "generation": {
+        "meanings": [],
+        "sources": [
+          [
+            "source",
+            "input-ontology-8e2275352da924c2e1ffba8cb00c6461",
+            4
+          ]
+        ]
+      },
+      "grounds": [
+        {
+          "attribution": "Taj",
+          "end": 112,
+          "key": "u-c59966fc69c875a9",
+          "polarity": "context",
+          "quote": "For annual surveys at Depot North the inspection scheme groups ceramic-lined vessels in the lining-review class.",
+          "ref": [
+            "source",
+            "u-c59966fc69c875a9",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "68511e66b3f5b7a7548fb654c7e6d78595660e616d3ba4a3c8ad9cf2f48f48bc",
+          "standing": "reported assertion",
+          "start": 0
+        },
+        {
+          "attribution": "Wen",
+          "end": 132,
+          "key": "u-1be741e0e65eab10",
+          "polarity": "supports",
+          "quote": "Within the inspection scheme lining-review and seal-review are peer classes with overlapping membership. Neither contains the other.",
+          "ref": [
+            "source",
+            "u-1be741e0e65eab10",
+            1
+          ],
+          "reported_source": null,
+          "sha256": "f806189481fa5bda3a1ac2582d03bff338569e83a32b21e0506c53fe4645b346",
+          "standing": "reported assertion",
+          "start": 0
+        }
+      ],
+      "id": "cuv-d4137cc7013d2402a33aab7b3ee89dd6",
+      "inputs": [
+        [
+          "source",
+          "u-1be741e0e65eab10",
+          1
+        ],
+        [
+          "source",
+          "u-83a8bf4625ed623e",
+          1
+        ],
+        [
+          "source",
+          "u-b0102b55e1da8ac4",
+          1
+        ],
+        [
+          "source",
+          "u-c59966fc69c875a9",
+          1
+        ]
+      ],
+      "object": "u-1be741e0e65eab10",
+      "object_label": "Seal-review",
+      "object_node": {
+        "anchor": "u-1be741e0e65eab10",
+        "applicability": "Within the inspection scheme. Specific inclusion criteria are unspecified.",
+        "id": "node-2a36ba6c062a7673bc3dccc603ff3156",
+        "key": "seal-review",
+        "kind": "classification",
+        "label": "Seal-review",
+        "purpose": "Group items for seal review, as indicated by the class label.",
+        "taxonomy": "inspection",
+        "taxonomy_id": "taxonomy-0b6d81b9b310958763eb76ad405c198a"
+      },
+      "predicate": "is a peer class of",
+      "previous": null,
+      "purpose": "Determine whether lining-review and seal-review have peer status within the inspection scheme.",
+      "relation_type": "classification.peer-of",
+      "revision": 1,
+      "route": {
+        "provider": "codex",
+        "requested": "gpt-6.3-astra"
+      },
+      "scrutiny": {
+        "adopted": false,
+        "bearing": "bears",
+        "contract": "milcah.transition-scrutiny/1",
+        "coverage": {
+          "candidate_located": true,
+          "direct_held": [
+            "u-1be741e0e65eab10"
+          ],
+          "scope": "one extraction pass; relations Milcah did not detect may exist",
+          "unresolved_items_touching_or_unplaced": 0,
+          "via_reconstruction_held": []
+        },
+        "defeaters": 0,
+        "gaps": 1,
+        "request_digest": "sha256:187e25b67593280b1e875dd40a8c87ac3678b7f65eab8145e30778518d65a356",
+        "status": "examined",
+        "supplier": "a53992c33d3cabb5c374d509ac0dded362978833"
+      },
+      "semantic_context": {},
+      "standing": "inferred",
+      "state": "provisional",
+      "subject": "u-c59966fc69c875a9",
+      "subject_label": "Lining-review",
+      "subject_node": {
+        "anchor": "u-c59966fc69c875a9",
+        "applicability": "Covers ceramic-lined vessels in annual surveys at Depot North.",
+        "id": "node-959f0ea7c3314452b63508d753e532ad",
+        "key": "lining-review",
+        "kind": "classification",
+        "label": "Lining-review",
+        "purpose": "Group vessels for lining review.",
+        "taxonomy": "inspection",
+        "taxonomy_id": "taxonomy-0b6d81b9b310958763eb76ad405c198a"
+      },
+      "taxonomies": {
+        "taxonomy-0b6d81b9b310958763eb76ad405c198a": {
+          "anchor": "u-c59966fc69c875a9",
+          "applicability": "Annual surveys at Depot North. The reported relationship between review classes is stated for the scheme generally.",
+          "id": "taxonomy-0b6d81b9b310958763eb76ad405c198a",
+          "key": "inspection",
+          "label": "Inspection scheme",
+          "purpose": "Group vessels for inspection review.",
+          "ref": [
+            "entity",
+            "taxonomy-0b6d81b9b310958763eb76ad405c198a",
+            1
+          ]
+        }
+      },
+      "uncertainty": "The records do not describe the scheme's wider structure or specify whether peer status carries additional administrative implications.",
+      "warrant": "Wen explicitly identifies lining-review and seal-review as peer classes within the inspection scheme. This directly supports their peer status independently of their membership overlap.",
+      "work": [
+        "work",
+        "discover-42e4b094f02bdf927bde780996d462a5",
+        2
+      ],
+      "available": true
+    }
+  ],
+  "focus": "Examine only a relationship between the two inspection classes left unexamined in the prior pass. Reuse their node and taxonomy descriptions exactly. Do not repeat the overlap assessment.",
+  "current": [
+    "cuv-a47e0803a6222ca5a549300ce3e8a225",
+    "cuv-d4137cc7013d2402a33aab7b3ee89dd6",
+    "cuv-e96472d2141fdeee49dac9150506946b",
+    "cuv-f54a088622d7538adade941a12a04535"
+  ]
+}

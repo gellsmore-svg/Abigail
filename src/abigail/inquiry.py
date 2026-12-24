@@ -114,6 +114,7 @@ def record(mind: LocalMind, key: str, draft: dict, prior_revision: int | None = 
 
 
 def inspect(mind: LocalMind, key: str, revision: int):
+    """Read one recorded inquiry revision with its checked grounds."""
     tz, engine = mind.open()
     ref = tz.Ref("source", key, revision)
     data = engine.read(ADMIN, ref)

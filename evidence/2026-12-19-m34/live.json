@@ -1,0 +1,107 @@
+{
+  "label": "live-partial",
+  "status": "recorded",
+  "disposition": "deferred",
+  "job": "rq4a1b5792b1d980f3a99c5aba",
+  "question": "Does the 1967 Outer Space Treaty give any state title to the Moon, or assign that title to the United Nations?",
+  "seed": [
+    {
+      "fetch": "allowed",
+      "purpose": "Contrasting secondary account, supplied so a popular reading can be compared with the treaty instrument. Agreement with either alternative is not a reason to trust it.",
+      "stance": "contrasting",
+      "supplied_by": "user",
+      "url": "https://en.wikipedia.org/wiki/Outer_Space_Treaty"
+    }
+  ],
+  "queries": [
+    "1967 Outer Space Treaty Article II national appropriation official text UNOOSA UNTS"
+  ],
+  "discovered": [
+    {
+      "snippet": "The Outer Space Treaty was considered by the Legal Subcommittee in 1966 and agreement was reached in the General Assembly in the same year (resolution 2222 (XXI",
+      "title": "The Outer Space Treaty",
+      "untrusted": true,
+      "url": "https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html"
+    },
+    {
+      "snippet": "Article II: Outer space, including the moon and other celestial bodies, is not subject to national appropriation by claim of sovereignty, by means of use or occ",
+      "title": "OUTER SPACE: Treaty on Principles Governing the Activities of States in the Expl",
+      "untrusted": true,
+      "url": "https://treaties.un.org/pages/showDetails.aspx?objid=0800000280128cbd"
+    },
+    {
+      "snippet": "Article II. Outer space, including the moon and other celestial bodies, is not subject to national appropriation by claim of sovereignty, by means of use or occ",
+      "title": "United Nations Treaties and Principles on Outer Space (ST/SPACE/11)",
+      "untrusted": true,
+      "url": "https://www.unoosa.org/pdf/publications/STSPACE11E.pdf"
+    },
+    {
+      "snippet": "Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies. Done at London",
+      "title": "UNTS Volume 610, Treaty No. 8843 (English)",
+      "untrusted": true,
+      "url": "https://treaties.un.org/doc/Publication/UNTS/Volume%20610/volume-610-I-8843-English.pdf"
+    }
+  ],
+  "documents": [],
+  "claims": [],
+  "position": null,
+  "spent": {
+    "fetches": 0,
+    "model_calls": 5,
+    "queries": 1,
+    "retries": 0
+  },
+  "budget": {
+    "elapsed_seconds": 180,
+    "fetches": 3,
+    "model_calls": 5,
+    "queries": 3,
+    "retries": 1
+  },
+  "reopening": "Which sentence of the 1967 treaty, if any, assigns title to a non-party or to the United Nations?",
+  "events": [
+    {
+      "event": "seed",
+      "stance": "contrasting",
+      "url": "https://en.wikipedia.org/wiki/Outer_Space_Treaty"
+    },
+    {
+      "event": "model",
+      "operation": "search"
+    },
+    {
+      "event": "model",
+      "operation": "search"
+    },
+    {
+      "event": "model",
+      "operation": "fetch"
+    },
+    {
+      "event": "refused",
+      "operation": "fetch",
+      "reason": "Response exceeds the size bound."
+    },
+    {
+      "event": "model",
+      "operation": "fetch"
+    },
+    {
+      "event": "refused",
+      "operation": "fetch",
+      "reason": "Response exceeds the size bound."
+    },
+    {
+      "event": "model",
+      "operation": "fetch"
+    },
+    {
+      "event": "refused",
+      "operation": "fetch",
+      "reason": "Response exceeds the size bound."
+    }
+  ],
+  "private_note_in_public_material": false,
+  "expected_wording_in_public_material": false,
+  "checks": "Deterministic checks confirm disclosure, destination, size, provenance, role vocabulary and revision identity. They do not decide whether a passage is true or whether the evidence is sufficient. Misleading public text can still influence a model's reading."
+}

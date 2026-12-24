@@ -1,0 +1,21 @@
+{
+  "label": "limits-recorded",
+  "recorded_before_live_call": true,
+  "scenario_sha256": "d19030e7b3585e1b715324604f15e24749215d1e76b2280f6260ceee1f671d52",
+  "limits": {
+    "queries": 3,
+    "fetches": 4,
+    "model_calls": 12,
+    "retries": 2,
+    "elapsed_seconds": 600
+  },
+  "ceiling": {
+    "queries": 3,
+    "fetches": 4,
+    "model_calls": 12,
+    "retries": 2,
+    "elapsed_seconds": 600
+  },
+  "over_budget_refused": true,
+  "fetch_bytes": 200000
+}

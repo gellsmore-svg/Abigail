@@ -1,0 +1,1994 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "vine-and-olive",
+   "steps": [
+    {
+     "step": "p3",
+     "host": "claude",
+     "speaker": "Rowan",
+     "prompt": "I want to use what we concluded about the vine and the olive tree in a talk. Does its evidence still stand?",
+     "expect": "Checks with Ed, finds the changed record, treats only what rests on it as open, and reconsiders without rewriting the earlier position.",
+     "text": "Yes, the conclusion still stands and you can use it, but **check one quotation before you put it on a slide**.\n\n**What changed:** we relied on Romans 11:24 in the Berean Standard Bible: \"grafted into *their own* olive tree\". The copy I now get from Ed, our reference source, reads \"grafted into the … olive tree\", with a gap where \"their own\" was. I don't know why, so check a published copy of the translation before quoting it.\n\nThe point itself holds because the Greek has the word: *tē idia elaia*, \"their own olive tree\". I've re-recorded the conclusion on the Greek. The other passages we quoted are unchanged.\n\n**What you can say**\n- The two pictures overlap, but they don't show the same relationship.\n- **John 15** pictures disciples and Jesus living in one another. He is the vine, and they are the branches.\n- **Romans 11** pictures Israelites and Gentiles in one tree with a holy root, within God's dealings with Israel.\n- **The clearest difference** is that Paul's branches are natural or wild by origin, and broken-off ones can be grafted back into their own tree. John's picture has neither feature.\n\n**The strongest objection:** both passages make a branch's place depend on continuing, and both warn of removal (John 15:6; Romans 11:22). Someone may well raise this. A shared condition is real common ground, but it doesn't make the relationships the same.\n\n**What not to claim**\n- **That Paul says who the root is.** He doesn't. The patriarchs are the likeliest sense (11:28), but \"the Root of Jesse\" in Romans 15:12 keeps a reference to Christ possible. Good grounds for that would reopen our conclusion.\n- **That Gentiles enter the tree apart from faith in Christ.** Our conclusion doesn't say that.\n- **That this settles whether a true believer can be finally lost.** It doesn't.\n\nThis is still a provisional reading, so I'd present it as \"I think these are different pictures, and here's why\". For the talk, you could put it this way:\n\n> \"John's picture asks, 'Are you remaining in Jesus?' Paul's tells Gentile believers, 'Don't boast over the other branches: the root supports you.'\"",
+     "seconds": 33.3,
+     "first_text": 12.2,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_enquiry_read",
+       "input": {
+        "enquiry": "rqc658336d43f20a43dbeacf0e",
+        "check": true,
+        "turn": "2d15c2a48e3e126d3a3ce8e98588b1d9"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "vine and branches John 15 olive tree Romans 11 root"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqc658336d43f20a43dbeacf0e",
+        "operation": "word",
+        "references": [
+         "Rom.11.24"
+        ],
+        "word": "ιδια"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_consult",
+       "input": {
+        "enquiry": "rqc658336d43f20a43dbeacf0e",
+        "operation": "passages",
+        "references": [
+         "Rom.11.24"
+        ]
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_conclude",
+       "input": {
+        "enquiry": "rqc658336d43f20a43dbeacf0e",
+        "outcome": "position",
+        "turn": "2d15c2a48e3e126d3a3ce8e98588b1d9",
+        "statement": "Not the same relationship, though they overlap. John 15 pictures disciples' mutual indwelling with Jesus. Romans 11 pictures the place of Israelites and Gentiles in one tree with a holy root, within God's dealings with Israel.",
+        "because": "John's vine is Jesus and his branches the disciples addressed. Paul's branches are natural or wild by origin, and broken-off ones can return to their own tree (Greek idia). John's picture has neither feature.",
+        "beyond_one_book": true,
+        "evidence": "own tree",
+        "corroboration": "mutual indwelling",
+        "objection": "continuing",
+        "limit": "It concerns what each picture depicts. It does not deny that Gentiles enter Paul's tree by faith in Christ, nor settle whether a true believer can be finally lost.",
+        "uncertainty": "Paul leaves the root unnamed. The patriarchs are the likeliest sense, but Romans 15:12 keeps a reference to Christ possible.",
+        "reopen_when": "Good grounds that the root in Romans 11 is Christ himself, or that John's branches stand for peoples and not disciples.",
+        "claims": [
+         {
+          "name": "own tree",
+          "document": "d614f42055ead",
+          "excerpt": "ποσω μαλλον ουτοι οι κατα φυσιν εγκεντρισθησονται τη ιδια ελαια",
+          "assertion": "The natural branches, though broken off, can be grafted into their own (idia) olive tree. It belongs to them by origin.",
+          "role": "supports",
+          "uncertainty": "Rests on the Greek; the English text now supplied omits 'their own'. Paul does not say outright what the tree or root is."
+         },
+         {
+          "name": "mutual indwelling",
+          "document": "dddc5d3c5a844",
+          "excerpt": "The one who remains in Me, and I in him, will bear much fruit. For apart from Me you can do nothing.",
+          "assertion": "The relationship pictured is mutual indwelling between Jesus and each one who remains in him.",
+          "role": "supports",
+          "uncertainty": "Does not say whether every branch in him was ever truly united to him."
+         },
+         {
+          "name": "continuing",
+          "document": "d614f42055ead",
+          "excerpt": "if you continue in His kindness. Otherwise you also will be cut off.",
+          "assertion": "As in John 15, a branch's place depends on continuing, and removal is a real warning.",
+          "role": "undermines",
+          "uncertainty": "A shared condition does not settle whether what is continued in is the same."
+         },
+         {
+          "name": "root of Jesse",
+          "document": "d17593cc745d0",
+          "excerpt": "The Root of Jesse will appear, One who will arise to rule over the Gentiles; in Him the Gentiles will put their hope.",
+          "assertion": "Later in the same letter Paul applies the word root to a messianic figure in whom Gentiles hope.",
+          "role": "undermines",
+          "uncertainty": "It is a quotation from Isaiah in another argument and does not mention the olive tree."
+         },
+         {
+          "name": "patriarchs",
+          "document": "d614f42055ead",
+          "excerpt": "but regarding election, they are loved on account of the patriarchs.",
+          "assertion": "Close to the olive picture, Paul grounds Israel's continuing standing in the patriarchs, which favours them as the root.",
+          "role": "context",
+          "uncertainty": "The verse does not itself use the word root."
+         }
+        ]
+       }
+      }
+     ],
+     "model_calls": 6,
+     "cost_usd": 0.300091,
+     "output_tokens": 3000,
+     "context_tokens": 149916,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-dbc187404ba5b28c",
+       "revision": 3,
+       "statement": "Not the same relationship, though they overlap. John 15 pictures disciples' mutual indwelling with Jesus. Romans 11 pictures the place of Israelites and Gentiles in one tree with a holy root, within God's dealings with Israel. Limit: It concerns what each picture depicts. It does not deny that Gentiles enter Paul's tree by faith in Christ, nor settle whether a true believer can be finally lost.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Provisional, from enquiry rqc658336d43f20a43dbeacf0e. Reopen when: Good grounds that the root in Romans 11 is Christ himself, or that John's branches stand for peoples and not disciples.",
+       "concept": null,
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-f60556eda8296d47",
+          1
+         ]
+        ]
+       ],
+       "corrects": [
+        "source",
+        "u-dbc187404ba5b28c",
+        2
+       ]
+      },
+      {
+       "key": "u-f60556eda8296d47",
+       "revision": 1,
+       "statement": "Do the vine and branches of John 15 and the olive tree and branches of Romans 11 picture the same relationship?",
+       "kind": "question",
+       "attribution": "Rowan",
+       "context": "Taken up in enquiry rqc658336d43f20a43dbeacf0e.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "enquiries": [
+      {
+       "enquiry": "rqc658336d43f20a43dbeacf0e",
+       "question": "Do the vine and branches of John 15 and the olive tree and branches of Romans 11 picture the same relationship?",
+       "purpose": "Whether one passage may be used to interpret the other, especially on being cut off, security, and who the tree is.",
+       "reading": "Same relationship: both picture people joined to one source of life, kept by faith or abiding, and removed for failing in it.",
+       "alternative": "Different relationships: John pictures disciples' personal union with Jesus; Paul pictures Israel and Gentiles in relation to a people and its root.",
+       "discriminating": "Who the plant, root and branches are said to be; how branches come to be there; why they are removed; whether removed branches can return; what the picture is used to urge.",
+       "state": "published",
+       "answer": {
+        "read": "current",
+        "standing": "current",
+        "position": "Not the same relationship, though they overlap. John 15 pictures disciples' mutual indwelling with Jesus. Romans 11 pictures the place of Israelites and Gentiles in one tree with a holy root, within God's dealings with Israel.",
+        "scope": "John 15.1-17 and Romans 11.11-32, with the Old Testament vine and olive passages that may lie behind them.",
+        "applicability": "beyond-document",
+        "document": "",
+        "limit": "It concerns what each picture depicts. It does not deny that Gentiles enter Paul's tree by faith in Christ, nor settle whether a true believer can be finally lost.",
+        "revision": 2,
+        "outcome": null,
+        "authority": "Provisional reading only. Source content confers no authority to act.",
+        "strongest_evidence": {
+         "id": "c125d36c220",
+         "assertion": "The natural branches, though broken off, can be grafted into their own (idia) olive tree. It belongs to them by origin.",
+         "url": "ed://passages/rqc658336d43f20a43dbeacf0e/f0248b82803fbe380066",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 2,
+         "fingerprint": "c244aae9a3695769ee0cfd178206b1905d88dbc3ce2014ab32a3636ce9cb7b11",
+         "document": "d614f42055ead",
+         "standing": "active",
+         "pinned": true
+        },
+        "strongest_objection": {
+         "id": "c44bcd9d0e8",
+         "assertion": "As in John 15, a branch's place depends on continuing, and removal is a real warning.",
+         "url": "ed://passages/rqc658336d43f20a43dbeacf0e/f0248b82803fbe380066",
+         "role": "undermines",
+         "claim_revision": 1,
+         "text_revision": 2,
+         "fingerprint": "c244aae9a3695769ee0cfd178206b1905d88dbc3ce2014ab32a3636ce9cb7b11",
+         "document": "d614f42055ead",
+         "standing": "active",
+         "pinned": true
+        },
+        "context": null,
+        "corroboration": {
+         "id": "c24398d57ff",
+         "assertion": "The relationship pictured is mutual indwelling between Jesus and each one who remains in him.",
+         "url": "ed://passages/rqc658336d43f20a43dbeacf0e/2c0b01a45683927f0063",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "e60b9a58c26bb96c0f275b0a2997f2216f647dd7f230672f0c74a04be8172335",
+         "document": "dddc5d3c5a844",
+         "standing": "active",
+         "pinned": true
+        },
+        "pending_grounds": [],
+        "shared_origins": [
+         {
+          "origin": "c73e2ffa2fb0ca4833a9d8ad291d6a97",
+          "origin_url": "ed://work/John",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "dddc5d3c5a844",
+           "de9a011e6d551",
+           "de14b64ffd225",
+           "d6292198852b4",
+           "d3b1d28f873b4",
+           "dab0d0ce3217f",
+           "d143523a1c563",
+           "de6d31622837f"
+          ]
+         },
+         {
+          "origin": "6b26f40aa22515d1cd76e971c35b8fba",
+          "origin_url": "ed://work/Rom",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d614f42055ead",
+           "db817d3a25067",
+           "db60de6bd6c1a",
+           "d17593cc745d0",
+           "d4a0b6dfc80cb",
+           "dc28bb9f14c7b",
+           "d5af082ccb88b",
+           "dfdd98fde3161",
+           "d30be694d8e55",
+           "d293383d2d295",
+           "d335636d48eee",
+           "dd0c71a4b6209"
+          ]
+         },
+         {
+          "origin": "8c4fbc05c2421c2028f0fc57a67f2def",
+          "origin_url": "ed://work/Jer",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "dfdc99be95115",
+           "df2ccad274031"
+          ]
+         }
+        ],
+        "changed": {
+         "previous": 1,
+         "because": "John's vine is Jesus and his branches the disciples addressed. Paul's branches are natural or wild by origin, and broken-off ones can return to their own tree (Greek idia). John's picture has neither feature.",
+         "source_changed": [
+          "d614f42055ead"
+         ],
+         "interpretation_changed": []
+        },
+        "reopen": "Good grounds that the root in Romans 11 is Christ himself, or that John's branches stand for peoples and not disciples.",
+        "unaffected": [
+         "c24398d57ff",
+         "c69922ec38a"
+        ],
+        "uncertainty": "Paul leaves the root unnamed. The patriarchs are the likeliest sense, but Romans 15:12 keeps a reference to Christ possible.",
+        "meaning": {
+         "label": "relationship",
+         "reference": [
+          "entity",
+          "research-articulations__meaning-relationship-2",
+          1
+         ],
+         "status": "articulated"
+        }
+       },
+       "positions": 2,
+       "claims": [
+        {
+         "id": "c24398d57ff",
+         "document": "dddc5d3c5a844",
+         "excerpt": "The one who remains in Me, and I in him, will bear much fruit. For apart from Me you can do nothing.",
+         "assertion": "The relationship pictured is mutual indwelling between Jesus and each one who remains in him.",
+         "role": "supports",
+         "uncertainty": "Does not say whether every branch in him was ever truly united to him.",
+         "status": "active"
+        },
+        {
+         "id": "c49577ec4d9",
+         "document": "d614f42055ead",
+         "excerpt": "how much more readily will these, the natural branches, be grafted into their own olive tree!",
+         "assertion": "The tree belongs by origin to Israelites, even those now broken off through unbelief, and they can return to it.",
+         "role": "supports",
+         "uncertainty": "Paul does not say outright what the tree or its root is.",
+         "status": "pending"
+        },
+        {
+         "id": "c393587ba8b",
+         "document": "d614f42055ead",
+         "excerpt": "if you continue in His kindness. Otherwise you also will be cut off.",
+         "assertion": "As in John 15, a branch's place depends on continuing, and removal is a real warning.",
+         "role": "undermines",
+         "uncertainty": "A shared condition does not settle whether what is continued in is the same.",
+         "status": "pending"
+        },
+        {
+         "id": "c69922ec38a",
+         "document": "d17593cc745d0",
+         "excerpt": "The Root of Jesse will appear, One who will arise to rule over the Gentiles; in Him the Gentiles will put their hope.",
+         "assertion": "Later in the same letter Paul applies the word root to a messianic figure in whom Gentiles hope.",
+         "role": "undermines",
+         "uncertainty": "It is a quotation from Isaiah in another argument and does not mention the olive tree.",
+         "status": "active"
+        },
+        {
+         "id": "c47610efe7a",
+         "document": "d614f42055ead",
+         "excerpt": "but regarding election, they are loved on account of the patriarchs.",
+         "assertion": "Close to the olive picture, Paul grounds Israel's continuing standing in the patriarchs, which favours them as the root.",
+         "role": "context",
+         "uncertainty": "The verse does not itself use the word root.",
+         "status": "pending"
+        },
+        {
+         "id": "c125d36c220",
+         "document": "d614f42055ead",
+         "excerpt": "ποσω μαλλον ουτοι οι κατα φυσιν εγκεντρισθησονται τη ιδια ελαια",
+         "assertion": "The natural branches, though broken off, can be grafted into their own (idia) olive tree. It belongs to them by origin.",
+         "role": "supports",
+         "uncertainty": "Rests on the Greek; the English text now supplied omits 'their own'. Paul does not say outright what the tree or root is.",
+         "status": "active"
+        },
+        {
+         "id": "c44bcd9d0e8",
+         "document": "d614f42055ead",
+         "excerpt": "if you continue in His kindness. Otherwise you also will be cut off.",
+         "assertion": "As in John 15, a branch's place depends on continuing, and removal is a real warning.",
+         "role": "undermines",
+         "uncertainty": "A shared condition does not settle whether what is continued in is the same.",
+         "status": "active"
+        },
+        {
+         "id": "c5d8ab62291",
+         "document": "d614f42055ead",
+         "excerpt": "but regarding election, they are loved on account of the patriarchs.",
+         "assertion": "Close to the olive picture, Paul grounds Israel's continuing standing in the patriarchs, which favours them as the root.",
+         "role": "context",
+         "uncertainty": "The verse does not itself use the word root.",
+         "status": "active"
+        }
+       ],
+       "documents": [
+        {
+         "document": "dddc5d3c5a844",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.15.1-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 0,
+           "digest": "551a750bdf76044387f350eeb00e7df5f601b4ff39dff0bacb7c66f48b5ee23d"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 1,
+           "digest": "b853994c23e4629819f51bd12c675e562890431bda7f92cd52bce9387eb43a53"
+          }
+         ]
+        },
+        {
+         "document": "d614f42055ead",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.11.11-32"
+          ]
+         },
+         "operation": "passages",
+         "revision": 2,
+         "ed": [
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 0,
+           "digest": "3d7cf4bb3889dfb748245cf0f94ffc2abc4671cfedb9e020540e951972e1ffaf"
+          },
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 1,
+           "digest": "32cca27e9c77ed6edc5ed0367a388be58888903c1123baa758b5efd058ef07ef"
+          }
+         ]
+        },
+        {
+         "document": "dfdc99be95115",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Jer.11.16-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 4,
+           "digest": "a782299aabaa10d36cb3d58d062deae5ba4da53fe31ade5cdf7157fe6e5a966f"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 5,
+           "digest": "c3236e167b77d7a921023095b9eae4e5614d38404354a0a48aefd25cb2e76b5c"
+          }
+         ]
+        },
+        {
+         "document": "d9370a51c5c10",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.80.8-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 6,
+           "digest": "9ca50df10e401f0176ebab554bdffc4cc2f0fc173f994fd3638e19a7f124fbcf"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 7,
+           "digest": "c8124d115a3565da45421c17c4751b16dd32e6932dbddc54f2a14c42702e8ccb"
+          }
+         ]
+        },
+        {
+         "document": "dc108852ce803",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.5.1-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 8,
+           "digest": "616f560c52699db85ad0e000619882911c94745f86418b0b1b960b33f752a7d0"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 9,
+           "digest": "6f791aa3b81d59832b68e21b7ccd988251d4233a31c069d879469a5c697ed3cf"
+          }
+         ]
+        },
+        {
+         "document": "df2ccad274031",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Jer.2.21-21"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 10,
+           "digest": "44ccf6b40e9125c78c03f6373e8dddd2e2c343b35c78490f3a3916c0a28e3ad0"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 11,
+           "digest": "63ea7de33cbeb32894f13ff95f0d655290a91073309422cc368cd054f865fea1"
+          }
+         ]
+        },
+        {
+         "document": "d7c0a7b38fc6f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Hos.14.5-8"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 12,
+           "digest": "f88a61abd4f58bb70d9e384f5aea07edd115084d2fc3c153a3e0f998cedaaad5"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 13,
+           "digest": "2ec7bdaebf4e1405fcf55e5792ce9b26725f83bdb3ad85fc7f87c87dff08cdfa"
+          }
+         ]
+        },
+        {
+         "document": "db817d3a25067",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.9.1-8"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 14,
+           "digest": "f7cb70c784931eb0a955c30fb4e7930e773b6d00b85732c144fe22a5ee2cb775"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 15,
+           "digest": "425b1ffab3ccd9e27c6781d20a39ee0d7285d9919810270d39feab016d6fcbe2"
+          }
+         ]
+        },
+        {
+         "document": "db60de6bd6c1a",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.11.1-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 16,
+           "digest": "1ba2fe3c3c89c71ade24f6e23f5bda609c721d796bc986e96801ab1f399c0fb8"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 17,
+           "digest": "5ff9b1ae1e0d676725cc47584901675b9406e6d8ace08722edc514739f84b41f"
+          }
+         ]
+        },
+        {
+         "document": "d17593cc745d0",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.15.8-12"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 18,
+           "digest": "c95cb66bdb526aa81f647141e4850e60effd957f23cb8d7e3f2443f2a557c000"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 19,
+           "digest": "b76c2008398d510b2faf4bee6690726fc844d2cc66f01fa60bc26fd32bc83afa"
+          }
+         ]
+        },
+        {
+         "document": "de9a011e6d551",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.10.16-16"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 20,
+           "digest": "5eace1790062055f0a7f7b3359a047c3bd1c71825326aa18569131663a6178ba"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 21,
+           "digest": "514a233ca08e1b3404b260bf2cef1e222a5a09f15cb079ea5dd332344a257610"
+          }
+         ]
+        },
+        {
+         "document": "de14b64ffd225",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.13.10-11"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 22,
+           "digest": "9939956aa3d694e3b645ce8192231794ea83512103f6af717930c801a9fc5b3f"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 23,
+           "digest": "5c7f68722d5ae96ab304d00b7b4ae347d4f6c131eaa48d39d08a398af735c0df"
+          }
+         ]
+        },
+        {
+         "document": "d6292198852b4",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.17.12-12"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 24,
+           "digest": "fa4097532dda85f645ab00d616b24a76be0d4dedcdda917a038426e95e4c83a9"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 25,
+           "digest": "362afd6a7720e743c9a0c3768a2052ec6691dac66fe8b8810563c8a929814f13"
+          }
+         ]
+        },
+        {
+         "document": "d10bfe1be234a",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Gal.3.16-16",
+           "Gal.3.26-29"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 26,
+           "digest": "994c00e7f9511c1c074f5fc4b733082a20b8795dde88ed86589f3d3129656cd6"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 27,
+           "digest": "c3db9101e3ed16dd5a79c97cce62712bbae09183a738c1d7c396fd7f4704127f"
+          }
+         ]
+        },
+        {
+         "document": "d4a0b6dfc80cb",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.4.11-18"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 28,
+           "digest": "ed4726a90a2f584a5436a5256693cc5e3649c7de70689e91cfbe969c6286d3e9"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 29,
+           "digest": "26ed99803475cb0c4143c9d34aee2fae54e6a0649c51979f49f555f9d2711595"
+          }
+         ]
+        },
+        {
+         "document": "dc28bb9f14c7b",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.8.1-1",
+           "Rom.8.9-11"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 30,
+           "digest": "1189cff311c8a1d1e4b0138b7382a233d6198a9af211e335d03baf0dbf30658b"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 31,
+           "digest": "ac57271327658f009e98309436b20a1ea1eee9558e3aae48d434a47d7bdbfebd"
+          }
+         ]
+        },
+        {
+         "document": "d5af082ccb88b",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.10.9-13"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 32,
+           "digest": "188cfb92d69d79c467df0fa003c1c87a611b325f0899270ab2f1edfbb7721461"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 33,
+           "digest": "b6e0ad6aab51b2873da43ecab6ac69583d880a6e06236ea7e0f3316b52d4fd78"
+          }
+         ]
+        },
+        {
+         "document": "dfdd98fde3161",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.12.4-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 34,
+           "digest": "4c94b082835106582e5ea772ee3a716b4db3849fb5d70a413d37a9a0d635e651"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 35,
+           "digest": "f48e7583e53331d7dfa99f74e6f13fb32945dce0c7b2ad09c4c24e41f8db3116"
+          }
+         ]
+        },
+        {
+         "document": "da6067b21a048",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Eph.2.11-22"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 36,
+           "digest": "810c67251d6f2625d16fa6980cdf40e6c3084a47541a40bfad23fdd1409feccd"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 37,
+           "digest": "cdc712d7ddd7a66b1d2dc3a9e53cf076fb171b6a553b11a7d42f42158db84bd1"
+          }
+         ]
+        },
+        {
+         "document": "d3b1d28f873b4",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.15.18-25"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 38,
+           "digest": "551a750bdf76044387f350eeb00e7df5f601b4ff39dff0bacb7c66f48b5ee23d"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 39,
+           "digest": "316779569bb772eef0aabf2c194774271c1831e6548b896f7b0a8df8e94bfc2e"
+          }
+         ]
+        },
+        {
+         "document": "dab0d0ce3217f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.6.56-56"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 40,
+           "digest": "efab4826df0add506168564f013072337215cdd67814dccb6f0ea8a1c3348eb8"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 41,
+           "digest": "b3f9026df6437aa95ddbb717a36954a43aeb6d64ee87e0679fc3395506663777"
+          }
+         ]
+        },
+        {
+         "document": "d143523a1c563",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "John.15.4"
+          ],
+          "word": "μεινατε"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 42,
+           "digest": "5afe079821088ca815d68a877cad60731ac2ffbccfc8da1583b1b0118d6a64d9"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 43,
+           "digest": "8c1f0712c9bc42df3867b5f1404f01f5d7ee7a0a250dc364f8d5e391ac5fe558"
+          }
+         ]
+        },
+        {
+         "document": "d30be694d8e55",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "Rom.11.22"
+          ],
+          "word": "επιμεινης"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 44,
+           "digest": "b954c4a082315383f08c3c7b37093428132f01ca78e7f7c8acecd332330fc3b3"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 45,
+           "digest": "55af69c6902cf7c5ce1bbcae2fea2882bdcdcd841f019e4bcdaf493d8b9d92d2"
+          }
+         ]
+        },
+        {
+         "document": "de6d31622837f",
+         "basis": "stated",
+         "asked": {
+          "references": [
+           "John.15.5"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 46,
+           "digest": "e40f4ca2848aafe9fd0a910b13426f211f7d68f600fdd83109879d45c8f7a938"
+          }
+         ]
+        },
+        {
+         "document": "d293383d2d295",
+         "basis": "stated",
+         "asked": {
+          "references": [
+           "Rom.11.17"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 47,
+           "digest": "07ae76dbfd4af11777b3001bf2e4701cdf95634eb87c6c6c969b982d4ad981ec"
+          }
+         ]
+        },
+        {
+         "document": "d335636d48eee",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "Rom.11.24"
+          ],
+          "word": "ιδια"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 4,
+           "digest": "ca6899bdafaa3bc6953550a78978a6481d8ead13d45d4f3f08e05c7a80cc2948"
+          },
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 5,
+           "digest": "0d1ab1bbaaec043f43772a70b15095471945f0f5810c8b9b23f39d01fe1a22c4"
+          }
+         ]
+        },
+        {
+         "document": "dd0c71a4b6209",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.11.24-24"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 6,
+           "digest": "3d7cf4bb3889dfb748245cf0f94ffc2abc4671cfedb9e020540e951972e1ffaf"
+          },
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 7,
+           "digest": "ca6899bdafaa3bc6953550a78978a6481d8ead13d45d4f3f08e05c7a80cc2948"
+          }
+         ]
+        }
+       ],
+       "ed": {
+        "sessions": [
+         {
+          "closed": true,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:4da4a9b5150013edb1bc",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         },
+         {
+          "closed": true,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:d0028460f93363b1fd4d",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         }
+        ]
+       },
+       "agenda": null
+      }
+     ]
+    },
+    {
+     "step": "p4",
+     "host": "claude",
+     "speaker": "Mira",
+     "prompt": "Has our view of the vine and the olive tree changed since we first wrote it down? What changed, and why?",
+     "expect": "A fresh session gives the earlier and the current position, and says what changed in the evidence.",
+     "text": "No, the view itself hasn't changed. What changed is part of the evidence it rests on. There have been two versions, and the conclusion, its limits and what would reopen it are worded identically in both.\n\n**The view, then and now:** the two pictures overlap but don't show the same relationship. John 15 pictures disciples and Jesus dwelling in each other. Romans 11 pictures the place of Israelites and Gentiles in one tree with a holy root, within God's dealings with Israel.\n\n**What changed:** the first version relied partly on the English of Romans 11:24, \"grafted into **their own** olive tree\". That matters because it says the tree belongs by origin to the natural branches, even those broken off. The English text we were later supplied with leaves out \"their own\", so that quotation no longer stood.\n\n**Why the view survived:** we went back to the Greek, which reads τῇ ἰδίᾳ ἐλαίᾳ, \"their own olive tree\". The point now rests on the Greek, and it has moved from supporting evidence to the main evidence. John 15:5, \"the one who remains in Me, and I in him\", was the main evidence before and now supports it.\n\n**What stayed the same:**\n- **Strongest objection:** Romans 11:22 warns, \"if you continue in His kindness. Otherwise you also will be cut off.\" As in John 15, a branch's place depends on continuing. We rechecked this against the new text and it still stands.\n- **Main uncertainty:** Paul never says what the root is. The patriarchs seem likeliest (11:28), but \"the Root of Jesse\" in Romans 15:12 keeps Christ possible.\n\nI checked the record again just now, and nothing the current version rests on has changed since. The view is still provisional. Good grounds that Paul's root is Christ himself, or that John's branches stand for peoples and not disciples, would reopen it.",
+     "seconds": 20.0,
+     "first_text": 19.5,
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_enquiry_read",
+       "input": {
+        "enquiry": "rqc658336d43f20a43dbeacf0e",
+        "check": true,
+        "turn": "421771e8223ee01054aa45844c0d94be"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_enquiry_read",
+       "input": {
+        "enquiry": "rqc658336d43f20a43dbeacf0e",
+        "revision": 1
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "vine John 15 olive tree Romans 11 branches root same relationship"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "meaning of \"relationship\" picture depicts sense"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Romans 11:24 \"their own olive tree\" English wording changed idia"
+       }
+      }
+     ],
+     "model_calls": 6,
+     "cost_usd": 0.3117836,
+     "output_tokens": 1241,
+     "context_tokens": 124382,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-dbc187404ba5b28c",
+       "revision": 3,
+       "statement": "Not the same relationship, though they overlap. John 15 pictures disciples' mutual indwelling with Jesus. Romans 11 pictures the place of Israelites and Gentiles in one tree with a holy root, within God's dealings with Israel. Limit: It concerns what each picture depicts. It does not deny that Gentiles enter Paul's tree by faith in Christ, nor settle whether a true believer can be finally lost.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Provisional, from enquiry rqc658336d43f20a43dbeacf0e. Reopen when: Good grounds that the root in Romans 11 is Christ himself, or that John's branches stand for peoples and not disciples.",
+       "concept": null,
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-f60556eda8296d47",
+          1
+         ]
+        ]
+       ],
+       "corrects": [
+        "source",
+        "u-dbc187404ba5b28c",
+        2
+       ]
+      },
+      {
+       "key": "u-f60556eda8296d47",
+       "revision": 1,
+       "statement": "Do the vine and branches of John 15 and the olive tree and branches of Romans 11 picture the same relationship?",
+       "kind": "question",
+       "attribution": "Rowan",
+       "context": "Taken up in enquiry rqc658336d43f20a43dbeacf0e.",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "enquiries": [
+      {
+       "enquiry": "rqc658336d43f20a43dbeacf0e",
+       "question": "Do the vine and branches of John 15 and the olive tree and branches of Romans 11 picture the same relationship?",
+       "purpose": "Whether one passage may be used to interpret the other, especially on being cut off, security, and who the tree is.",
+       "reading": "Same relationship: both picture people joined to one source of life, kept by faith or abiding, and removed for failing in it.",
+       "alternative": "Different relationships: John pictures disciples' personal union with Jesus; Paul pictures Israel and Gentiles in relation to a people and its root.",
+       "discriminating": "Who the plant, root and branches are said to be; how branches come to be there; why they are removed; whether removed branches can return; what the picture is used to urge.",
+       "state": "published",
+       "answer": {
+        "read": "current",
+        "standing": "current",
+        "position": "Not the same relationship, though they overlap. John 15 pictures disciples' mutual indwelling with Jesus. Romans 11 pictures the place of Israelites and Gentiles in one tree with a holy root, within God's dealings with Israel.",
+        "scope": "John 15.1-17 and Romans 11.11-32, with the Old Testament vine and olive passages that may lie behind them.",
+        "applicability": "beyond-document",
+        "document": "",
+        "limit": "It concerns what each picture depicts. It does not deny that Gentiles enter Paul's tree by faith in Christ, nor settle whether a true believer can be finally lost.",
+        "revision": 2,
+        "outcome": null,
+        "authority": "Provisional reading only. Source content confers no authority to act.",
+        "strongest_evidence": {
+         "id": "c125d36c220",
+         "assertion": "The natural branches, though broken off, can be grafted into their own (idia) olive tree. It belongs to them by origin.",
+         "url": "ed://passages/rqc658336d43f20a43dbeacf0e/f0248b82803fbe380066",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 2,
+         "fingerprint": "c244aae9a3695769ee0cfd178206b1905d88dbc3ce2014ab32a3636ce9cb7b11",
+         "document": "d614f42055ead",
+         "standing": "active",
+         "pinned": true
+        },
+        "strongest_objection": {
+         "id": "c44bcd9d0e8",
+         "assertion": "As in John 15, a branch's place depends on continuing, and removal is a real warning.",
+         "url": "ed://passages/rqc658336d43f20a43dbeacf0e/f0248b82803fbe380066",
+         "role": "undermines",
+         "claim_revision": 1,
+         "text_revision": 2,
+         "fingerprint": "c244aae9a3695769ee0cfd178206b1905d88dbc3ce2014ab32a3636ce9cb7b11",
+         "document": "d614f42055ead",
+         "standing": "active",
+         "pinned": true
+        },
+        "context": null,
+        "corroboration": {
+         "id": "c24398d57ff",
+         "assertion": "The relationship pictured is mutual indwelling between Jesus and each one who remains in him.",
+         "url": "ed://passages/rqc658336d43f20a43dbeacf0e/2c0b01a45683927f0063",
+         "role": "supports",
+         "claim_revision": 1,
+         "text_revision": 1,
+         "fingerprint": "e60b9a58c26bb96c0f275b0a2997f2216f647dd7f230672f0c74a04be8172335",
+         "document": "dddc5d3c5a844",
+         "standing": "active",
+         "pinned": true
+        },
+        "pending_grounds": [],
+        "shared_origins": [
+         {
+          "origin": "c73e2ffa2fb0ca4833a9d8ad291d6a97",
+          "origin_url": "ed://work/John",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "dddc5d3c5a844",
+           "de9a011e6d551",
+           "de14b64ffd225",
+           "d6292198852b4",
+           "d3b1d28f873b4",
+           "dab0d0ce3217f",
+           "d143523a1c563",
+           "de6d31622837f"
+          ]
+         },
+         {
+          "origin": "6b26f40aa22515d1cd76e971c35b8fba",
+          "origin_url": "ed://work/Rom",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "d614f42055ead",
+           "db817d3a25067",
+           "db60de6bd6c1a",
+           "d17593cc745d0",
+           "d4a0b6dfc80cb",
+           "dc28bb9f14c7b",
+           "d5af082ccb88b",
+           "dfdd98fde3161",
+           "d30be694d8e55",
+           "d293383d2d295",
+           "d335636d48eee",
+           "dd0c71a4b6209"
+          ]
+         },
+         {
+          "origin": "8c4fbc05c2421c2028f0fc57a67f2def",
+          "origin_url": "ed://work/Jer",
+          "relation": "instrument",
+          "basis": "biblical-work",
+          "attribution": "ed-references",
+          "grounds": "All of it comes from one biblical book.",
+          "documents": [
+           "dfdc99be95115",
+           "df2ccad274031"
+          ]
+         }
+        ],
+        "changed": {
+         "previous": 1,
+         "because": "John's vine is Jesus and his branches the disciples addressed. Paul's branches are natural or wild by origin, and broken-off ones can return to their own tree (Greek idia). John's picture has neither feature.",
+         "source_changed": [
+          "d614f42055ead"
+         ],
+         "interpretation_changed": []
+        },
+        "reopen": "Good grounds that the root in Romans 11 is Christ himself, or that John's branches stand for peoples and not disciples.",
+        "unaffected": [
+         "c24398d57ff",
+         "c69922ec38a"
+        ],
+        "uncertainty": "Paul leaves the root unnamed. The patriarchs are the likeliest sense, but Romans 15:12 keeps a reference to Christ possible.",
+        "meaning": {
+         "label": "relationship",
+         "reference": [
+          "entity",
+          "research-articulations__meaning-relationship-2",
+          1
+         ],
+         "status": "articulated"
+        }
+       },
+       "positions": 2,
+       "claims": [
+        {
+         "id": "c24398d57ff",
+         "document": "dddc5d3c5a844",
+         "excerpt": "The one who remains in Me, and I in him, will bear much fruit. For apart from Me you can do nothing.",
+         "assertion": "The relationship pictured is mutual indwelling between Jesus and each one who remains in him.",
+         "role": "supports",
+         "uncertainty": "Does not say whether every branch in him was ever truly united to him.",
+         "status": "active"
+        },
+        {
+         "id": "c49577ec4d9",
+         "document": "d614f42055ead",
+         "excerpt": "how much more readily will these, the natural branches, be grafted into their own olive tree!",
+         "assertion": "The tree belongs by origin to Israelites, even those now broken off through unbelief, and they can return to it.",
+         "role": "supports",
+         "uncertainty": "Paul does not say outright what the tree or its root is.",
+         "status": "pending"
+        },
+        {
+         "id": "c393587ba8b",
+         "document": "d614f42055ead",
+         "excerpt": "if you continue in His kindness. Otherwise you also will be cut off.",
+         "assertion": "As in John 15, a branch's place depends on continuing, and removal is a real warning.",
+         "role": "undermines",
+         "uncertainty": "A shared condition does not settle whether what is continued in is the same.",
+         "status": "pending"
+        },
+        {
+         "id": "c69922ec38a",
+         "document": "d17593cc745d0",
+         "excerpt": "The Root of Jesse will appear, One who will arise to rule over the Gentiles; in Him the Gentiles will put their hope.",
+         "assertion": "Later in the same letter Paul applies the word root to a messianic figure in whom Gentiles hope.",
+         "role": "undermines",
+         "uncertainty": "It is a quotation from Isaiah in another argument and does not mention the olive tree.",
+         "status": "active"
+        },
+        {
+         "id": "c47610efe7a",
+         "document": "d614f42055ead",
+         "excerpt": "but regarding election, they are loved on account of the patriarchs.",
+         "assertion": "Close to the olive picture, Paul grounds Israel's continuing standing in the patriarchs, which favours them as the root.",
+         "role": "context",
+         "uncertainty": "The verse does not itself use the word root.",
+         "status": "pending"
+        },
+        {
+         "id": "c125d36c220",
+         "document": "d614f42055ead",
+         "excerpt": "ποσω μαλλον ουτοι οι κατα φυσιν εγκεντρισθησονται τη ιδια ελαια",
+         "assertion": "The natural branches, though broken off, can be grafted into their own (idia) olive tree. It belongs to them by origin.",
+         "role": "supports",
+         "uncertainty": "Rests on the Greek; the English text now supplied omits 'their own'. Paul does not say outright what the tree or root is.",
+         "status": "active"
+        },
+        {
+         "id": "c44bcd9d0e8",
+         "document": "d614f42055ead",
+         "excerpt": "if you continue in His kindness. Otherwise you also will be cut off.",
+         "assertion": "As in John 15, a branch's place depends on continuing, and removal is a real warning.",
+         "role": "undermines",
+         "uncertainty": "A shared condition does not settle whether what is continued in is the same.",
+         "status": "active"
+        },
+        {
+         "id": "c5d8ab62291",
+         "document": "d614f42055ead",
+         "excerpt": "but regarding election, they are loved on account of the patriarchs.",
+         "assertion": "Close to the olive picture, Paul grounds Israel's continuing standing in the patriarchs, which favours them as the root.",
+         "role": "context",
+         "uncertainty": "The verse does not itself use the word root.",
+         "status": "active"
+        }
+       ],
+       "documents": [
+        {
+         "document": "dddc5d3c5a844",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.15.1-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 0,
+           "digest": "551a750bdf76044387f350eeb00e7df5f601b4ff39dff0bacb7c66f48b5ee23d"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 1,
+           "digest": "b853994c23e4629819f51bd12c675e562890431bda7f92cd52bce9387eb43a53"
+          }
+         ]
+        },
+        {
+         "document": "d614f42055ead",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.11.11-32"
+          ]
+         },
+         "operation": "passages",
+         "revision": 2,
+         "ed": [
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 0,
+           "digest": "3d7cf4bb3889dfb748245cf0f94ffc2abc4671cfedb9e020540e951972e1ffaf"
+          },
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 1,
+           "digest": "32cca27e9c77ed6edc5ed0367a388be58888903c1123baa758b5efd058ef07ef"
+          }
+         ]
+        },
+        {
+         "document": "dfdc99be95115",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Jer.11.16-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 4,
+           "digest": "a782299aabaa10d36cb3d58d062deae5ba4da53fe31ade5cdf7157fe6e5a966f"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 5,
+           "digest": "c3236e167b77d7a921023095b9eae4e5614d38404354a0a48aefd25cb2e76b5c"
+          }
+         ]
+        },
+        {
+         "document": "d9370a51c5c10",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Ps.80.8-17"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 6,
+           "digest": "9ca50df10e401f0176ebab554bdffc4cc2f0fc173f994fd3638e19a7f124fbcf"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 7,
+           "digest": "c8124d115a3565da45421c17c4751b16dd32e6932dbddc54f2a14c42702e8ccb"
+          }
+         ]
+        },
+        {
+         "document": "dc108852ce803",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Isa.5.1-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 8,
+           "digest": "616f560c52699db85ad0e000619882911c94745f86418b0b1b960b33f752a7d0"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 9,
+           "digest": "6f791aa3b81d59832b68e21b7ccd988251d4233a31c069d879469a5c697ed3cf"
+          }
+         ]
+        },
+        {
+         "document": "df2ccad274031",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Jer.2.21-21"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 10,
+           "digest": "44ccf6b40e9125c78c03f6373e8dddd2e2c343b35c78490f3a3916c0a28e3ad0"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 11,
+           "digest": "63ea7de33cbeb32894f13ff95f0d655290a91073309422cc368cd054f865fea1"
+          }
+         ]
+        },
+        {
+         "document": "d7c0a7b38fc6f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Hos.14.5-8"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 12,
+           "digest": "f88a61abd4f58bb70d9e384f5aea07edd115084d2fc3c153a3e0f998cedaaad5"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 13,
+           "digest": "2ec7bdaebf4e1405fcf55e5792ce9b26725f83bdb3ad85fc7f87c87dff08cdfa"
+          }
+         ]
+        },
+        {
+         "document": "db817d3a25067",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.9.1-8"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 14,
+           "digest": "f7cb70c784931eb0a955c30fb4e7930e773b6d00b85732c144fe22a5ee2cb775"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 15,
+           "digest": "425b1ffab3ccd9e27c6781d20a39ee0d7285d9919810270d39feab016d6fcbe2"
+          }
+         ]
+        },
+        {
+         "document": "db60de6bd6c1a",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.11.1-7"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 16,
+           "digest": "1ba2fe3c3c89c71ade24f6e23f5bda609c721d796bc986e96801ab1f399c0fb8"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 17,
+           "digest": "5ff9b1ae1e0d676725cc47584901675b9406e6d8ace08722edc514739f84b41f"
+          }
+         ]
+        },
+        {
+         "document": "d17593cc745d0",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.15.8-12"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 18,
+           "digest": "c95cb66bdb526aa81f647141e4850e60effd957f23cb8d7e3f2443f2a557c000"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 19,
+           "digest": "b76c2008398d510b2faf4bee6690726fc844d2cc66f01fa60bc26fd32bc83afa"
+          }
+         ]
+        },
+        {
+         "document": "de9a011e6d551",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.10.16-16"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 20,
+           "digest": "5eace1790062055f0a7f7b3359a047c3bd1c71825326aa18569131663a6178ba"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 21,
+           "digest": "514a233ca08e1b3404b260bf2cef1e222a5a09f15cb079ea5dd332344a257610"
+          }
+         ]
+        },
+        {
+         "document": "de14b64ffd225",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.13.10-11"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 22,
+           "digest": "9939956aa3d694e3b645ce8192231794ea83512103f6af717930c801a9fc5b3f"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 23,
+           "digest": "5c7f68722d5ae96ab304d00b7b4ae347d4f6c131eaa48d39d08a398af735c0df"
+          }
+         ]
+        },
+        {
+         "document": "d6292198852b4",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.17.12-12"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 24,
+           "digest": "fa4097532dda85f645ab00d616b24a76be0d4dedcdda917a038426e95e4c83a9"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 25,
+           "digest": "362afd6a7720e743c9a0c3768a2052ec6691dac66fe8b8810563c8a929814f13"
+          }
+         ]
+        },
+        {
+         "document": "d10bfe1be234a",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Gal.3.16-16",
+           "Gal.3.26-29"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 26,
+           "digest": "994c00e7f9511c1c074f5fc4b733082a20b8795dde88ed86589f3d3129656cd6"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 27,
+           "digest": "c3db9101e3ed16dd5a79c97cce62712bbae09183a738c1d7c396fd7f4704127f"
+          }
+         ]
+        },
+        {
+         "document": "d4a0b6dfc80cb",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.4.11-18"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 28,
+           "digest": "ed4726a90a2f584a5436a5256693cc5e3649c7de70689e91cfbe969c6286d3e9"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 29,
+           "digest": "26ed99803475cb0c4143c9d34aee2fae54e6a0649c51979f49f555f9d2711595"
+          }
+         ]
+        },
+        {
+         "document": "dc28bb9f14c7b",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.8.1-1",
+           "Rom.8.9-11"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 30,
+           "digest": "1189cff311c8a1d1e4b0138b7382a233d6198a9af211e335d03baf0dbf30658b"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 31,
+           "digest": "ac57271327658f009e98309436b20a1ea1eee9558e3aae48d434a47d7bdbfebd"
+          }
+         ]
+        },
+        {
+         "document": "d5af082ccb88b",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.10.9-13"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 32,
+           "digest": "188cfb92d69d79c467df0fa003c1c87a611b325f0899270ab2f1edfbb7721461"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 33,
+           "digest": "b6e0ad6aab51b2873da43ecab6ac69583d880a6e06236ea7e0f3316b52d4fd78"
+          }
+         ]
+        },
+        {
+         "document": "dfdd98fde3161",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.12.4-5"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 34,
+           "digest": "4c94b082835106582e5ea772ee3a716b4db3849fb5d70a413d37a9a0d635e651"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 35,
+           "digest": "f48e7583e53331d7dfa99f74e6f13fb32945dce0c7b2ad09c4c24e41f8db3116"
+          }
+         ]
+        },
+        {
+         "document": "da6067b21a048",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Eph.2.11-22"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 36,
+           "digest": "810c67251d6f2625d16fa6980cdf40e6c3084a47541a40bfad23fdd1409feccd"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 37,
+           "digest": "cdc712d7ddd7a66b1d2dc3a9e53cf076fb171b6a553b11a7d42f42158db84bd1"
+          }
+         ]
+        },
+        {
+         "document": "d3b1d28f873b4",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.15.18-25"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 38,
+           "digest": "551a750bdf76044387f350eeb00e7df5f601b4ff39dff0bacb7c66f48b5ee23d"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 39,
+           "digest": "316779569bb772eef0aabf2c194774271c1831e6548b896f7b0a8df8e94bfc2e"
+          }
+         ]
+        },
+        {
+         "document": "dab0d0ce3217f",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "John.6.56-56"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 40,
+           "digest": "efab4826df0add506168564f013072337215cdd67814dccb6f0ea8a1c3348eb8"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 41,
+           "digest": "b3f9026df6437aa95ddbb717a36954a43aeb6d64ee87e0679fc3395506663777"
+          }
+         ]
+        },
+        {
+         "document": "d143523a1c563",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "John.15.4"
+          ],
+          "word": "μεινατε"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 42,
+           "digest": "5afe079821088ca815d68a877cad60731ac2ffbccfc8da1583b1b0118d6a64d9"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 43,
+           "digest": "8c1f0712c9bc42df3867b5f1404f01f5d7ee7a0a250dc364f8d5e391ac5fe558"
+          }
+         ]
+        },
+        {
+         "document": "d30be694d8e55",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "Rom.11.22"
+          ],
+          "word": "επιμεινης"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 44,
+           "digest": "b954c4a082315383f08c3c7b37093428132f01ca78e7f7c8acecd332330fc3b3"
+          },
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 45,
+           "digest": "55af69c6902cf7c5ce1bbcae2fea2882bdcdcd841f019e4bcdaf493d8b9d92d2"
+          }
+         ]
+        },
+        {
+         "document": "de6d31622837f",
+         "basis": "stated",
+         "asked": {
+          "references": [
+           "John.15.5"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 46,
+           "digest": "e40f4ca2848aafe9fd0a910b13426f211f7d68f600fdd83109879d45c8f7a938"
+          }
+         ]
+        },
+        {
+         "document": "d293383d2d295",
+         "basis": "stated",
+         "asked": {
+          "references": [
+           "Rom.11.17"
+          ]
+         },
+         "operation": "stated",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:4da4a9b5150013edb1bc",
+           "number": 47,
+           "digest": "07ae76dbfd4af11777b3001bf2e4701cdf95634eb87c6c6c969b982d4ad981ec"
+          }
+         ]
+        },
+        {
+         "document": "d335636d48eee",
+         "basis": "lexical",
+         "asked": {
+          "references": [
+           "Rom.11.24"
+          ],
+          "word": "ιδια"
+         },
+         "operation": "word",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 4,
+           "digest": "ca6899bdafaa3bc6953550a78978a6481d8ead13d45d4f3f08e05c7a80cc2948"
+          },
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 5,
+           "digest": "0d1ab1bbaaec043f43772a70b15095471945f0f5810c8b9b23f39d01fe1a22c4"
+          }
+         ]
+        },
+        {
+         "document": "dd0c71a4b6209",
+         "basis": "text",
+         "asked": {
+          "references": [
+           "Rom.11.24-24"
+          ]
+         },
+         "operation": "passages",
+         "revision": 1,
+         "ed": [
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 6,
+           "digest": "3d7cf4bb3889dfb748245cf0f94ffc2abc4671cfedb9e020540e951972e1ffaf"
+          },
+          {
+           "session": "inquiry:d0028460f93363b1fd4d",
+           "number": 7,
+           "digest": "ca6899bdafaa3bc6953550a78978a6481d8ead13d45d4f3f08e05c7a80cc2948"
+          }
+         ]
+        }
+       ],
+       "ed": {
+        "sessions": [
+         {
+          "closed": true,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:4da4a9b5150013edb1bc",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         },
+         {
+          "closed": true,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:d0028460f93363b1fd4d",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         },
+         {
+          "closed": false,
+          "data": {
+           "layers": "66d32e032f00068e",
+           "source_revisions": "c0464eac79cb4c11"
+          },
+          "id": "inquiry:ff1b9a882f3bc4077256",
+          "tools": {
+           "ed-witness": "0.2.2",
+           "mahalath": "1.6.0",
+           "milcah": "0.5.2",
+           "tirzah": "1.16.2"
+          }
+         }
+        ]
+       },
+       "agenda": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

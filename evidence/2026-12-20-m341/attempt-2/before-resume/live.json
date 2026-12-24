@@ -1,0 +1,347 @@
+{
+  "job": "rq0fb6dfe035f1be538df4a889",
+  "steps": [
+    "rq-run"
+  ],
+  "label": "live-partial",
+  "first_run": {
+    "status": "unavailable"
+  },
+  "before_correction": {
+    "answer": {
+      "status": "unavailable"
+    },
+    "inspect": {
+      "id": "rq0fb6dfe035f1be538df4a889",
+      "status": "running",
+      "seeds": [
+        {
+          "fetch": "allowed",
+          "purpose": "Official plain-text RFC 863, seeded so the protocol text can be read. Agreement with either reading is not a reason to trust it.",
+          "stance": "monitored",
+          "supplied_by": "user",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.txt"
+        }
+      ],
+      "queries": [
+        "\"RFC 863\" \"Discard Protocol\" rfc863.html",
+        "RFC 863 Discard Protocol site:ietf.org rfc863.txt TCP port 9",
+        "RFC 863 Discard Protocol \"TCP port 9\" \"No response is sent\""
+      ],
+      "discovered": [
+        {
+          "snippet": "This RFC specifies a standard for the ARPA Internet community. Hosts on the ARPA Internet that choose to implement a Discard Protocol are expected to adopt and ",
+          "title": "RFC 863: Discard Protocol",
+          "untrusted": true,
+          "url": "https://datatracker.ietf.org/doc/html/rfc863"
+        },
+        {
+          "snippet": "This RFC specifies a standard for the ARPA Internet community. Hosts on the ARPA Internet that choose to implement a Discard Protocol are expected to adopt and ",
+          "title": "RFC 863 - Discard Protocol",
+          "untrusted": true,
+          "url": "https://www.rfc-editor.org/rfc/rfc863.html"
+        },
+        {
+          "snippet": "Discard Protocol (RFC 863, May 1983). A useful debugging and measurement tool, a discard service simply throws away any data it receives.",
+          "title": "RFC 863 Discard Protocol",
+          "untrusted": true,
+          "url": "https://datatracker.ietf.org/doc/rfc863/"
+        },
+        {
+          "snippet": "The Discard service is a useful debugging and measurement tool. A discard service simply throws away any data it receives.",
+          "title": "RFC 863 Discard Protocol",
+          "untrusted": true,
+          "url": "https://www.ietf.org/rfc/rfc863.txt"
+        },
+        {
+          "snippet": "Discard Protocol. This RFC specifies a standard for the ARPA Internet community. Hosts on the ARPA Internet that choose to implement a Discard Protocol are expe",
+          "title": "IETF BibXML Service \u2014 IETF/RFC 863 Discard Protocol",
+          "untrusted": true,
+          "url": "https://bib.ietf.org/get-one/by-docid/?doctype=IETF&docid=RFC%20863"
+        },
+        {
+          "snippet": "Directory listing includes rfc863.txt (23-Sep-1992, 1239 bytes), rfc863.html, rfc863.json, and rfc863.txt.pdf among nearby RFC files.",
+          "title": "Index of /ietf-ftp/rfc/",
+          "untrusted": true,
+          "url": "https://www.ietf.org/ietf-ftp/rfc"
+        },
+        {
+          "snippet": "Includes a Discard PDU Function that frees resources when protocol procedure is violated, checksums fail, congestion prevents processing, or a PDU cannot be for",
+          "title": "RFC 926",
+          "untrusted": true,
+          "url": "https://www.ietf.org/rfc/rfc926"
+        }
+      ],
+      "documents": [
+        "ddc639d9993bf",
+        "de84c56e3b3bf"
+      ],
+      "claims": [
+        "cd0207a59d2",
+        "c1b512d2543",
+        "ca815427784",
+        "cf830e74ef6"
+      ],
+      "positions": [],
+      "reopening": "",
+      "position_standing": "none",
+      "spent": {
+        "fetches": 4,
+        "model_calls": 13,
+        "queries": 3,
+        "retries": 0
+      },
+      "checks": "Deterministic checks confirm disclosure, destination, size, provenance, role vocabulary and revision identity. They do not decide whether a passage is true or whether the evidence is sufficient. Misleading public text can still influence a model's reading."
+    },
+    "store": {
+      "status": "running",
+      "position_standing": "none",
+      "seeds": [
+        {
+          "fetch": "allowed",
+          "purpose": "Official plain-text RFC 863, seeded so the protocol text can be read. Agreement with either reading is not a reason to trust it.",
+          "stance": "monitored",
+          "supplied_by": "user",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.txt"
+        }
+      ],
+      "queries": [
+        "\"RFC 863\" \"Discard Protocol\" rfc863.html",
+        "RFC 863 Discard Protocol site:ietf.org rfc863.txt TCP port 9",
+        "RFC 863 Discard Protocol \"TCP port 9\" \"No response is sent\""
+      ],
+      "discovered": [
+        {
+          "snippet": "This RFC specifies a standard for the ARPA Internet community. Hosts on the ARPA Internet that choose to implement a Discard Protocol are expected to adopt and ",
+          "title": "RFC 863: Discard Protocol",
+          "untrusted": true,
+          "url": "https://datatracker.ietf.org/doc/html/rfc863"
+        },
+        {
+          "snippet": "This RFC specifies a standard for the ARPA Internet community. Hosts on the ARPA Internet that choose to implement a Discard Protocol are expected to adopt and ",
+          "title": "RFC 863 - Discard Protocol",
+          "untrusted": true,
+          "url": "https://www.rfc-editor.org/rfc/rfc863.html"
+        },
+        {
+          "snippet": "Discard Protocol (RFC 863, May 1983). A useful debugging and measurement tool, a discard service simply throws away any data it receives.",
+          "title": "RFC 863 Discard Protocol",
+          "untrusted": true,
+          "url": "https://datatracker.ietf.org/doc/rfc863/"
+        },
+        {
+          "snippet": "The Discard service is a useful debugging and measurement tool. A discard service simply throws away any data it receives.",
+          "title": "RFC 863 Discard Protocol",
+          "untrusted": true,
+          "url": "https://www.ietf.org/rfc/rfc863.txt"
+        },
+        {
+          "snippet": "Discard Protocol. This RFC specifies a standard for the ARPA Internet community. Hosts on the ARPA Internet that choose to implement a Discard Protocol are expe",
+          "title": "IETF BibXML Service \u2014 IETF/RFC 863 Discard Protocol",
+          "untrusted": true,
+          "url": "https://bib.ietf.org/get-one/by-docid/?doctype=IETF&docid=RFC%20863"
+        },
+        {
+          "snippet": "Directory listing includes rfc863.txt (23-Sep-1992, 1239 bytes), rfc863.html, rfc863.json, and rfc863.txt.pdf among nearby RFC files.",
+          "title": "Index of /ietf-ftp/rfc/",
+          "untrusted": true,
+          "url": "https://www.ietf.org/ietf-ftp/rfc"
+        },
+        {
+          "snippet": "Includes a Discard PDU Function that frees resources when protocol procedure is violated, checksums fail, congestion prevents processing, or a PDU cannot be for",
+          "title": "RFC 926",
+          "untrusted": true,
+          "url": "https://www.ietf.org/rfc/rfc926"
+        }
+      ],
+      "documents": [
+        {
+          "id": "ddc639d9993bf",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.html",
+          "fingerprint": "160f24e7ab2d591424ad087457b5e876d7ba1d2b1c01821d1098a39e7b82f9a7",
+          "purpose": "",
+          "origin_url": "https://www.rfc-editor.org/rfc/rfc863.html",
+          "origin_basis": "unresolved",
+          "origin_attribution": "origin-resolver",
+          "independence": "unresolved",
+          "citations": [],
+          "label": "live"
+        },
+        {
+          "id": "de84c56e3b3bf",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.txt",
+          "fingerprint": "1114a053b57298bd1391975db90dfe01d5d149e3713ed819291f5e5deede66fb",
+          "purpose": "Official plain-text RFC 863, seeded so the protocol text can be read. Agreement with either reading is not a reason to trust it.",
+          "origin_url": "https://www.rfc-editor.org/rfc/rfc863.txt",
+          "origin_basis": "unresolved",
+          "origin_attribution": "origin-resolver",
+          "independence": "unresolved",
+          "citations": [],
+          "label": "live"
+        }
+      ],
+      "claims": [
+        {
+          "id": "cd0207a59d2",
+          "role": "supports",
+          "status": "active",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.html",
+          "assertion": "RFC 863 says the TCP discard service on port 9 throws away received data and sends no response.",
+          "excerpt": "A server listens for TCP connections on TCP port 9.  Once a\n   connection is established any data received is thrown away.  No\n   response is sent.",
+          "document": "ddc639d9993bf",
+          "text_revision": 1
+        },
+        {
+          "id": "c1b512d2543",
+          "role": "context",
+          "status": "active",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.html",
+          "assertion": "The introduction says a discard service throws away received data, without naming TCP port 9 or saying that no response is sent.",
+          "excerpt": "A discard\nservice simply throws away any data it receives.",
+          "document": "ddc639d9993bf",
+          "text_revision": 1
+        },
+        {
+          "id": "ca815427784",
+          "role": "supports",
+          "status": "active",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.txt",
+          "assertion": "RFC 863 says the TCP discard server on port 9 throws away received data and sends no response.",
+          "excerpt": "A server listens for TCP connections on TCP port 9.  Once a\n   connection is established any data received is thrown away.  No\n   response is sent.",
+          "document": "de84c56e3b3bf",
+          "text_revision": 1
+        },
+        {
+          "id": "cf830e74ef6",
+          "role": "context",
+          "status": "active",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.txt",
+          "assertion": "The described TCP discard behaviour continues until the calling user terminates the connection.",
+          "excerpt": "This continues until the calling user terminates\n   the connection.",
+          "document": "de84c56e3b3bf",
+          "text_revision": 1
+        }
+      ],
+      "spent": {
+        "fetches": 4,
+        "model_calls": 13,
+        "queries": 3,
+        "retries": 0
+      },
+      "budget": {
+        "elapsed_seconds": 600,
+        "fetches": 4,
+        "model_calls": 18,
+        "queries": 3,
+        "retries": 2
+      },
+      "reopening": "",
+      "events": [
+        {
+          "event": "seed",
+          "stance": "monitored",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.txt"
+        },
+        {
+          "event": "model",
+          "operation": "search"
+        },
+        {
+          "event": "model",
+          "operation": "search"
+        },
+        {
+          "event": "model",
+          "operation": "fetch"
+        },
+        {
+          "event": "model",
+          "operation": "interpret"
+        },
+        {
+          "event": "document",
+          "id": "ddc639d9993bf",
+          "label": "live",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.html"
+        },
+        {
+          "event": "claim",
+          "id": "cd0207a59d2",
+          "role": "supports"
+        },
+        {
+          "event": "claim",
+          "id": "c1b512d2543",
+          "role": "context"
+        },
+        {
+          "event": "model",
+          "operation": "fetch"
+        },
+        {
+          "event": "model",
+          "operation": "interpret"
+        },
+        {
+          "event": "document",
+          "id": "de84c56e3b3bf",
+          "label": "live",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.txt"
+        },
+        {
+          "event": "claim",
+          "id": "ca815427784",
+          "role": "supports"
+        },
+        {
+          "event": "claim",
+          "id": "cf830e74ef6",
+          "role": "context"
+        },
+        {
+          "event": "model",
+          "operation": "search"
+        },
+        {
+          "event": "model",
+          "operation": "search"
+        },
+        {
+          "event": "model",
+          "operation": "search"
+        },
+        {
+          "event": "model",
+          "operation": "search"
+        },
+        {
+          "event": "model",
+          "operation": "fetch"
+        },
+        {
+          "event": "refused",
+          "operation": "fetch",
+          "reason": "The document is already stored.",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.txt"
+        },
+        {
+          "event": "model",
+          "operation": "fetch"
+        },
+        {
+          "event": "refused",
+          "operation": "fetch",
+          "reason": "The document is already stored.",
+          "url": "https://www.rfc-editor.org/rfc/rfc863.txt"
+        },
+        {
+          "event": "model",
+          "operation": "position"
+        }
+      ],
+      "corrections": []
+    }
+  },
+  "stopped_at": "rq-answer after the first run",
+  "reason": "No inspectable position was published."
+}

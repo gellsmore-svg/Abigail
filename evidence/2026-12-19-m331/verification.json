@@ -1,0 +1,67 @@
+{
+  "base": "7209aea2f0f3d5f44bb0ecdd666bd47e1521e584",
+  "precommit": "0e0f1d514452a6db98c9d991606764dede78bc84",
+  "suppliers": {
+    "tirzah": "7c1a82c5535f7c15f08f74fa9bdca7e24492a74e",
+    "keturah": "5ccecc39c7fe5d367a8d7372d4c6603f321abe13",
+    "mahalath": "4b0a02c586c0512e3057bc537991e5de4e262a10",
+    "milcah": "a53992c33d3cabb5c374d509ac0dded362978833",
+    "deborah": "6a97049cdd7918a64d185d0aa1bd0d2a977366d2"
+  },
+  "scl": "fa63acd021f1f3aba673775b726a42e20078c318",
+  "proposal": {
+    "id": "proposal-028ef4af4248ea7e0ab80439",
+    "revision": "1a81401903e90630cacf4f80593671d9b1f0852706702f0152da4c0a9e10e83b",
+    "candidate": "4bfbab968f0946414228d4fe8ec127c19f94b2f72ee7dca8b4a8016eb00b77cd",
+    "canonical": "368fe1d43b961799cad531c0979fbfdb01bcd9eb28ecb40865365ad3c71e8357",
+    "approval_verified": false
+  },
+  "ed_archive": "b944939f9bcb4baf2e0af45c8f8507efe85f1c9b",
+  "ed_pins": {
+    "tirzah": "336521552b0f3c1a1d84f77cac415227b399f04b",
+    "mahalath": "0b03c97e2f42f5dc4446a4d3ac8cba64e9cd3598",
+    "milcah": "6844085107fedbe5bfa47bbe2cecc0b1f50285d4"
+  },
+  "ed_additional_sources": {
+    "keturah": "87fd0154aabd02a309aeb4ae4f25641e7d1de88c",
+    "deborah": "b18e3d6dd2e0928c55f39ec5596c723d0d116754"
+  },
+  "abigail_iomr": [
+    "...........................                                              [100%]",
+    "27 passed in 18.24s"
+  ],
+  "m33_replay": "scripts/replay-m33.py exit 0",
+  "m331_replay": "scripts/replay-m331.py exit 0",
+  "ed": [
+    "........................................................................ [ 27%]",
+    "........................................................................ [ 54%]",
+    "........................................................................ [ 81%]",
+    "................................................                         [100%]",
+    "264 passed, 1 warning in 25.98s"
+  ],
+  "ed_isolation": "Git archives with verified src and tests, isolated HOME, env -i, no operational store",
+  "incomplete": [
+    "Older Abigail tests were not re-run. .deps/tirzah is gitignored and is not a git checkout.",
+    "SCL proposal-c62f6d6c2c6a837f93e3d620 still has its pre-existing revision conflict and was not rebased."
+  ],
+  "sha256": {
+    "docs/m26-quickstart.md": "a2f3488ab9e7d643c50517dd8f54d2981936fbb4ace30eafc756571d7deba7c7",
+    "src/abigail/intent_cli.py": "2916c6067cf425b11430e3abd5923930c63848e6415c0f543250d6517236263b",
+    "src/abigail/intent_governance.py": "5aca31b5bafe845fa273ae35bf5f075e8092a772b5f67effc6da17778ccb23b1",
+    "src/abigail/intent_store.py": "5bc2cbe7f6e65e2fce60463294ce028516e12ccf65bfe59aeebe3d2b321388bd",
+    "src/abigail/intent_surface.py": "da4fcfd51675ad020b1d27d53bf685273f56da82ad85de03cb23898d7de80505",
+    "src/abigail/intent_work.py": "b58923a53cac5d627149687b6ed559a7d8acc5f4d0164927b006a1ebe95619bc",
+    "tests/test_intent.py": "146b9ce80affd3a64fd946ff5155cec09888bed1d80a977cd16cc4b4f2ed036c",
+    "tests/test_reauthorise.py": "f5a7e7fa0665a8fbad1757917b6b9a1e3396093541324aec4f5701a411c9756d",
+    "scripts/evaluate-m331.py": "18965ce7db55f3a689a88abebc9902f9c19f5293ae444d6f8fff4a7e33a6e133",
+    "scripts/replay-m331.py": "3fbf8ca8d59d6e31fd15e0ab7f8fef8a5998708dde25e7fb4c5ab19c78a880d8",
+    "scripts/replay-m33.py": "bfd966a2f34b83f6b12371aafd06bfffcf262a220dc499018e063ab3c189b18c",
+    ".scl/proposals/proposal-028ef4af4248ea7e0ab80439.json": "8d1e237b872beaf762509dc3e8bce890b55398a1272a8120cbda44590210f6ef",
+    "evidence/2026-12-19-m331/scenarios.json": "0c6e169d26a57992e8a87303adcc77db2c385adfd2e947b64637deeed4008c7d",
+    "evidence/2026-12-19-m331/replay.json": "3d8d813e242af14bfe43c1833f7484a1e0d73c02d86e57fa40d66974ebc0a3a1",
+    "evidence/2026-12-19-m331/collective-scl.json": "be591a8630c03ca6a95605497e8e69a90f9bdf3b490e773b59ce5dec167812b3",
+    "evidence/2026-12-19-m331/COLLECTIVE-INTEGRATION-REPORT.md": "af4453f81f474c6dc3188338487bb4846f89889c8bf97e02c889008c48272aaf",
+    "evidence/2026-12-19-m331/codex-correction.jsonl": "714ab67ee867306bdeb9ca6824772a48b7b4ac52ea84338f1297a6ce12c6b885",
+    "evidence/2026-12-19-m331/claude-correction.jsonl": "705cbc8d15c6ff1d0cf5cd76fd29de584a9560feafa54ae017fe06d048a0b929"
+  }
+}

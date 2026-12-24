@@ -4,4 +4,291 @@
 
 Relationships point up the chain: Requirement specifies Model serves Outcome delivers Intent.
 
+## Intent
+
+- `intent-autonomous-understanding` (planned) Develop understanding autonomously
+- `intent-continuity` (planned) Preserve continuity of understanding
+- `intent-differentiate-meaning` (planned) Discover and differentiate meaning
+- `intent-discover-intentionality` (planned) Discover and reconcile intentionality
+- `intent-evolving-understanding` (planned) Coherent evolving understanding
+- `intent-preserve-dissonance` (planned) Recognise and preserve dissonance
+- `intent-reciprocal-understanding` (planned) Develop understanding reciprocally
+- `intent-scope-authority` (planned) Respect scope and authority
+- `intent-visible-accessible-understanding` (planned) Make understanding visible and accessible
+
+## Outcome
+
+- `outcome-bounded-understanding` (planned) Context-appropriate understanding
+- `outcome-contextual-semantic-resolution` (planned) Contextual meaning resolution
+- `outcome-cuv-semantic-correspondence` (planned) Inspectable CUV semantic correspondence
+- `outcome-harness-cognitive-continuity` (planned) Cognitive continuity within normal interaction
+- `outcome-inspectable-research-position` (planned) Inspectable provisional research position
+- `outcome-inspectable-understanding` (planned) Inspectable cross-document understanding
+- `outcome-provisional-cognitive-progress` (planned) Provisional cognitive progress
+- `outcome-quiet-cognitive-progress` (planned) Cognitive progress in available quiet periods
+- `outcome-reciprocal-reflection` (planned) Mutual clarification and reflective understanding
+- `outcome-semantic-intake` (planned) Captured semantic enquiries
+- `outcome-understanding-evolves` (planned) Revisable and recoverable understanding
+- `outcome-useful-to-recipient` (planned) An answer the recipient can use
+
+## Model
+
+- `model-establish-understanding` (planned) Establish cross-document understanding
+- `model-harness-cognitive-intervention` (planned) Extend the existing frontier interaction
+- `model-inspect-cuv-correspondence` (planned) Develop and revisit semantic correspondence
+- `model-negotiate-meaning` (planned) Resolve and evolve contextual meaning
+- `model-prepare-response` (planned) Prepare an answer for this person
+- `model-query-authorised-understanding` (planned) Query authorised understanding
+- `model-question-led-research` (planned) Research one open question
+- `model-quiet-period-cognition` (planned) Resume pending cognition in available capacity
+- `model-reflect-on-evidence` (planned) Reflect on available evidence
+- `model-reflect-together` (planned) Reflect and clarify together
+- `model-revisit-understanding` (planned) Revisit an understood subject
+- `model-semantic-intake` (planned) Scan and submit candidate expressions
+
+## Requirement
+
+- `requirement-answer-adds-what-is-needed` (partial) Add what the recipient needs and lacks
+- `requirement-automatic-pertinent-retention` (partial) Automatic pertinent retention
+- `requirement-autonomous-cognition` (planned) Automatic cognitive retention and progress
+- `requirement-bounded-response-preparation` (implemented) Prepare within the ordinary turn
+- `requirement-cognitive-chronology` (planned) Preserve cognitive journey
+- `requirement-cognitive-purpose-coherence` (planned) Cognitive intent coherence with product purpose
+- `requirement-concordance-and-substantiation` (partial) Independent concordance and substantiation
+- `requirement-context-boundary` (planned) Preserve information boundaries
+- `requirement-contextual-semantic-recognition` (planned) Recognise applicable meaning
+- `requirement-controlled-public-web` (planned) Controlled public web access
+- `requirement-cuv-semantic-correspondence` (planned) Preserve non-neat semantic correspondence
+- `requirement-deferred-semantic-resolution` (planned) Support deferred semantic work
+- `requirement-dialogic-pertinence` (planned) Explore pertinence through dialogue
+- `requirement-dissonance-and-gap-enquiry` (partial) Dissonance and substantiation driven enquiry
+- `requirement-distinct-contexts` (partial) One mind, distinct attributed perspectives
+- `requirement-evidence-grounding` (planned) Ground and distinguish meaning
+- `requirement-evidence-provenance` (planned) Preserve evidence provenance
+- `requirement-explicit-dissonance` (partial) Preserve explicit dissonance
+- `requirement-focused-inquiry-learning-and-deferral` (partial) Focused inquiry, learning and deferral
+- `requirement-frontier-harness-execution` (partial) Use active authorised frontier model
+- `requirement-grounded-biblical-enquiry` (partial) Ground biblical enquiries in the text
+- `requirement-harness-during-intervention` (planned) Cognitive capabilities during reasoning
+- `requirement-harness-post-intervention` (planned) Completion consolidation
+- `requirement-harness-pre-intervention` (partial) Pre-processing cognitive context
+- `requirement-high-pertinence-human-enquiry` (planned) Initiate only very highly pertinent human enquiries
+- `requirement-independent-pertinence` (planned) Independently assess cognitive pertinence
+- `requirement-inference-not-authority` (planned) Inference does not confer action authority
+- `requirement-inspectable-research-position` (partial) Inspect a provisional research position
+- `requirement-intention-ownership` (planned) Preserve intention ownership
+- `requirement-one-mind` (partial) One mind across participants
+- `requirement-portable-quiet-worker` (planned) Bounded portable quiet-period execution
+- `requirement-position-as-evolving-reasoning` (partial) Position as evolving reasoning
+- `requirement-position-commitment-authority-separation` (planned) Separate position, commitment and governing authority
+- `requirement-qualitative-pertinence` (planned) Qualitative five-dimensional pertinence
+- `requirement-question-led-research` (partial) Question-led research
+- `requirement-quiet-work-integrity` (planned) Retain and resume quiet cognitive work
+- `requirement-recipient-understanding-evidence` (partial) Ground judgements about a recipient
+- `requirement-reciprocal-correction` (planned) Learn from clarification without overriding agency
+- `requirement-reflective-contribution` (planned) Support reflective understanding
+- `requirement-research-reconsideration` (partial) Reconsider affected research claims
+- `requirement-revisable-understanding` (partial) Revise understanding with evidence
+- `requirement-semantic-evolution` (planned) Propose governed semantic evolution
+- `requirement-semantic-evolution-reconsideration` (planned) Trigger cognitive reconsideration on semantic evolution
+- `requirement-semantic-intake` (planned) Scan every input
+- `requirement-semantic-intake-context` (planned) Preserve authorised occurrence context
+- `requirement-semantic-negotiation` (planned) Negotiate consequential distinctions
+- `requirement-semantic-revision-continuity` (planned) Preserve semantic chronology
+- `requirement-source-assessment` (planned) Assess sources by named dimensions
+- `requirement-waiting-questions` (partial) Choose among waiting questions by pertinence
+
+## Actor
+
+- `actor-context-participant` (planned) Context participant
+
+## System
+
+- `system-abigail` (planned) Abigail
+- `system-authorised-evidence` (planned) Authorised evidence interface
+- `system-ed-evidence` (planned) Ed biblical evidence interface
+- `system-frontier-harness` (planned) Authorised frontier harness
+- `system-public-web` (planned) Public web boundary
+- `system-semantic-differentiation` (planned) Governed semantic differentiation interface
+
 ## Relationships
+
+- `intent-autonomous-understanding-refines-intent-evolving-understanding` refines: `intent-autonomous-understanding` → `intent-evolving-understanding`
+- `intent-continuity-refines-intent-evolving-understanding` refines: `intent-continuity` → `intent-evolving-understanding`
+- `intent-differentiate-meaning-refines-intent-evolving-understanding` refines: `intent-differentiate-meaning` → `intent-evolving-understanding`
+- `intent-discover-intentionality-refines-intent-evolving-understanding` refines: `intent-discover-intentionality` → `intent-evolving-understanding`
+- `intent-preserve-dissonance-refines-intent-evolving-understanding` refines: `intent-preserve-dissonance` → `intent-evolving-understanding`
+- `intent-reciprocal-understanding-refines-intent-evolving-understanding` refines: `intent-reciprocal-understanding` → `intent-evolving-understanding`
+- `intent-scope-authority-refines-intent-evolving-understanding` refines: `intent-scope-authority` → `intent-evolving-understanding`
+- `intent-visible-accessible-understanding-refines-intent-evolving-understanding` refines: `intent-visible-accessible-understanding` → `intent-evolving-understanding`
+- `model-establish-understanding-involves-actor-context-participant` involves: `model-establish-understanding` → `actor-context-participant`
+- `model-establish-understanding-involves-system-abigail` involves: `model-establish-understanding` → `system-abigail`
+- `model-establish-understanding-serves-outcome-inspectable-understanding` serves: `model-establish-understanding` → `outcome-inspectable-understanding`
+- `model-harness-cognitive-intervention-involves-system-abigail` involves: `model-harness-cognitive-intervention` → `system-abigail`
+- `model-harness-cognitive-intervention-involves-system-frontier-harness` involves: `model-harness-cognitive-intervention` → `system-frontier-harness`
+- `model-harness-cognitive-intervention-serves-outcome-harness-cognitive-continuity` serves: `model-harness-cognitive-intervention` → `outcome-harness-cognitive-continuity`
+- `model-inspect-cuv-correspondence-involves-system-abigail` involves: `model-inspect-cuv-correspondence` → `system-abigail`
+- `model-inspect-cuv-correspondence-involves-system-semantic-differentiation` involves: `model-inspect-cuv-correspondence` → `system-semantic-differentiation`
+- `model-inspect-cuv-correspondence-serves-outcome-cuv-semantic-correspondence` serves: `model-inspect-cuv-correspondence` → `outcome-cuv-semantic-correspondence`
+- `model-negotiate-meaning-involves-system-abigail` involves: `model-negotiate-meaning` → `system-abigail`
+- `model-negotiate-meaning-involves-system-semantic-differentiation` involves: `model-negotiate-meaning` → `system-semantic-differentiation`
+- `model-negotiate-meaning-serves-outcome-contextual-semantic-resolution` serves: `model-negotiate-meaning` → `outcome-contextual-semantic-resolution`
+- `model-prepare-response-involves-actor-context-participant` involves: `model-prepare-response` → `actor-context-participant`
+- `model-prepare-response-involves-system-abigail` involves: `model-prepare-response` → `system-abigail`
+- `model-prepare-response-involves-system-frontier-harness` involves: `model-prepare-response` → `system-frontier-harness`
+- `model-prepare-response-serves-outcome-useful-to-recipient` serves: `model-prepare-response` → `outcome-useful-to-recipient`
+- `model-query-authorised-understanding-involves-actor-context-participant` involves: `model-query-authorised-understanding` → `actor-context-participant`
+- `model-query-authorised-understanding-involves-system-abigail` involves: `model-query-authorised-understanding` → `system-abigail`
+- `model-query-authorised-understanding-serves-outcome-bounded-understanding` serves: `model-query-authorised-understanding` → `outcome-bounded-understanding`
+- `model-question-led-research-involves-actor-context-participant` involves: `model-question-led-research` → `actor-context-participant`
+- `model-question-led-research-involves-system-abigail` involves: `model-question-led-research` → `system-abigail`
+- `model-question-led-research-involves-system-ed-evidence` involves: `model-question-led-research` → `system-ed-evidence`
+- `model-question-led-research-involves-system-public-web` involves: `model-question-led-research` → `system-public-web`
+- `model-question-led-research-serves-outcome-inspectable-research-position` serves: `model-question-led-research` → `outcome-inspectable-research-position`
+- `model-quiet-period-cognition-involves-system-abigail` involves: `model-quiet-period-cognition` → `system-abigail`
+- `model-quiet-period-cognition-involves-system-frontier-harness` involves: `model-quiet-period-cognition` → `system-frontier-harness`
+- `model-quiet-period-cognition-serves-outcome-quiet-cognitive-progress` serves: `model-quiet-period-cognition` → `outcome-quiet-cognitive-progress`
+- `model-reflect-on-evidence-involves-system-abigail` involves: `model-reflect-on-evidence` → `system-abigail`
+- `model-reflect-on-evidence-involves-system-authorised-evidence` involves: `model-reflect-on-evidence` → `system-authorised-evidence`
+- `model-reflect-on-evidence-serves-outcome-provisional-cognitive-progress` serves: `model-reflect-on-evidence` → `outcome-provisional-cognitive-progress`
+- `model-reflect-on-evidence-serves-outcome-understanding-evolves` serves: `model-reflect-on-evidence` → `outcome-understanding-evolves`
+- `model-reflect-together-involves-actor-context-participant` involves: `model-reflect-together` → `actor-context-participant`
+- `model-reflect-together-involves-system-abigail` involves: `model-reflect-together` → `system-abigail`
+- `model-reflect-together-serves-outcome-reciprocal-reflection` serves: `model-reflect-together` → `outcome-reciprocal-reflection`
+- `model-revisit-understanding-involves-actor-context-participant` involves: `model-revisit-understanding` → `actor-context-participant`
+- `model-revisit-understanding-involves-system-abigail` involves: `model-revisit-understanding` → `system-abigail`
+- `model-revisit-understanding-serves-outcome-understanding-evolves` serves: `model-revisit-understanding` → `outcome-understanding-evolves`
+- `model-semantic-intake-involves-system-abigail` involves: `model-semantic-intake` → `system-abigail`
+- `model-semantic-intake-involves-system-semantic-differentiation` involves: `model-semantic-intake` → `system-semantic-differentiation`
+- `model-semantic-intake-serves-outcome-semantic-intake` serves: `model-semantic-intake` → `outcome-semantic-intake`
+- `outcome-bounded-understanding-delivers-intent-scope-authority` delivers: `outcome-bounded-understanding` → `intent-scope-authority`
+- `outcome-bounded-understanding-delivers-intent-visible-accessible-understanding` delivers: `outcome-bounded-understanding` → `intent-visible-accessible-understanding`
+- `outcome-contextual-semantic-resolution-delivers-intent-differentiate-meaning` delivers: `outcome-contextual-semantic-resolution` → `intent-differentiate-meaning`
+- `outcome-contextual-semantic-resolution-delivers-intent-preserve-dissonance` delivers: `outcome-contextual-semantic-resolution` → `intent-preserve-dissonance`
+- `outcome-cuv-semantic-correspondence-delivers-intent-continuity` delivers: `outcome-cuv-semantic-correspondence` → `intent-continuity`
+- `outcome-cuv-semantic-correspondence-delivers-intent-differentiate-meaning` delivers: `outcome-cuv-semantic-correspondence` → `intent-differentiate-meaning`
+- `outcome-cuv-semantic-correspondence-delivers-intent-preserve-dissonance` delivers: `outcome-cuv-semantic-correspondence` → `intent-preserve-dissonance`
+- `outcome-harness-cognitive-continuity-delivers-intent-autonomous-understanding` delivers: `outcome-harness-cognitive-continuity` → `intent-autonomous-understanding`
+- `outcome-harness-cognitive-continuity-delivers-intent-continuity` delivers: `outcome-harness-cognitive-continuity` → `intent-continuity`
+- `outcome-harness-cognitive-continuity-delivers-intent-visible-accessible-understanding` delivers: `outcome-harness-cognitive-continuity` → `intent-visible-accessible-understanding`
+- `outcome-inspectable-research-position-delivers-intent-continuity` delivers: `outcome-inspectable-research-position` → `intent-continuity`
+- `outcome-inspectable-research-position-delivers-intent-differentiate-meaning` delivers: `outcome-inspectable-research-position` → `intent-differentiate-meaning`
+- `outcome-inspectable-research-position-delivers-intent-preserve-dissonance` delivers: `outcome-inspectable-research-position` → `intent-preserve-dissonance`
+- `outcome-inspectable-research-position-delivers-intent-scope-authority` delivers: `outcome-inspectable-research-position` → `intent-scope-authority`
+- `outcome-inspectable-understanding-delivers-intent-differentiate-meaning` delivers: `outcome-inspectable-understanding` → `intent-differentiate-meaning`
+- `outcome-inspectable-understanding-delivers-intent-discover-intentionality` delivers: `outcome-inspectable-understanding` → `intent-discover-intentionality`
+- `outcome-inspectable-understanding-delivers-intent-preserve-dissonance` delivers: `outcome-inspectable-understanding` → `intent-preserve-dissonance`
+- `outcome-inspectable-understanding-delivers-intent-visible-accessible-understanding` delivers: `outcome-inspectable-understanding` → `intent-visible-accessible-understanding`
+- `outcome-provisional-cognitive-progress-delivers-intent-autonomous-understanding` delivers: `outcome-provisional-cognitive-progress` → `intent-autonomous-understanding`
+- `outcome-quiet-cognitive-progress-delivers-intent-autonomous-understanding` delivers: `outcome-quiet-cognitive-progress` → `intent-autonomous-understanding`
+- `outcome-quiet-cognitive-progress-delivers-intent-continuity` delivers: `outcome-quiet-cognitive-progress` → `intent-continuity`
+- `outcome-quiet-cognitive-progress-delivers-intent-differentiate-meaning` delivers: `outcome-quiet-cognitive-progress` → `intent-differentiate-meaning`
+- `outcome-reciprocal-reflection-delivers-intent-reciprocal-understanding` delivers: `outcome-reciprocal-reflection` → `intent-reciprocal-understanding`
+- `outcome-semantic-intake-delivers-intent-autonomous-understanding` delivers: `outcome-semantic-intake` → `intent-autonomous-understanding`
+- `outcome-semantic-intake-delivers-intent-differentiate-meaning` delivers: `outcome-semantic-intake` → `intent-differentiate-meaning`
+- `outcome-understanding-evolves-delivers-intent-continuity` delivers: `outcome-understanding-evolves` → `intent-continuity`
+- `outcome-useful-to-recipient-delivers-intent-reciprocal-understanding` delivers: `outcome-useful-to-recipient` → `intent-reciprocal-understanding`
+- `requirement-answer-adds-what-is-needed-specifies-model-prepare-response` specifies: `requirement-answer-adds-what-is-needed` → `model-prepare-response`
+- `requirement-automatic-pertinent-retention-specifies-model-reflect-on-evidence` specifies: `requirement-automatic-pertinent-retention` → `model-reflect-on-evidence`
+- `requirement-automatic-pertinent-retention-specifies-model-revisit-understanding` specifies: `requirement-automatic-pertinent-retention` → `model-revisit-understanding`
+- `requirement-autonomous-cognition-specifies-model-inspect-cuv-correspondence` specifies: `requirement-autonomous-cognition` → `model-inspect-cuv-correspondence`
+- `requirement-autonomous-cognition-specifies-model-quiet-period-cognition` specifies: `requirement-autonomous-cognition` → `model-quiet-period-cognition`
+- `requirement-autonomous-cognition-specifies-model-reflect-on-evidence` specifies: `requirement-autonomous-cognition` → `model-reflect-on-evidence`
+- `requirement-bounded-response-preparation-specifies-model-prepare-response` specifies: `requirement-bounded-response-preparation` → `model-prepare-response`
+- `requirement-cognitive-chronology-specifies-model-establish-understanding` specifies: `requirement-cognitive-chronology` → `model-establish-understanding`
+- `requirement-cognitive-chronology-specifies-model-harness-cognitive-intervention` specifies: `requirement-cognitive-chronology` → `model-harness-cognitive-intervention`
+- `requirement-cognitive-chronology-specifies-model-inspect-cuv-correspondence` specifies: `requirement-cognitive-chronology` → `model-inspect-cuv-correspondence`
+- `requirement-cognitive-chronology-specifies-model-quiet-period-cognition` specifies: `requirement-cognitive-chronology` → `model-quiet-period-cognition`
+- `requirement-cognitive-chronology-specifies-model-reflect-on-evidence` specifies: `requirement-cognitive-chronology` → `model-reflect-on-evidence`
+- `requirement-cognitive-chronology-specifies-model-reflect-together` specifies: `requirement-cognitive-chronology` → `model-reflect-together`
+- `requirement-cognitive-chronology-specifies-model-revisit-understanding` specifies: `requirement-cognitive-chronology` → `model-revisit-understanding`
+- `requirement-cognitive-purpose-coherence-specifies-model-reflect-on-evidence` specifies: `requirement-cognitive-purpose-coherence` → `model-reflect-on-evidence`
+- `requirement-concordance-and-substantiation-specifies-model-query-authorised-understanding` specifies: `requirement-concordance-and-substantiation` → `model-query-authorised-understanding`
+- `requirement-concordance-and-substantiation-specifies-model-reflect-on-evidence` specifies: `requirement-concordance-and-substantiation` → `model-reflect-on-evidence`
+- `requirement-concordance-and-substantiation-specifies-model-revisit-understanding` specifies: `requirement-concordance-and-substantiation` → `model-revisit-understanding`
+- `requirement-context-boundary-specifies-model-establish-understanding` specifies: `requirement-context-boundary` → `model-establish-understanding`
+- `requirement-context-boundary-specifies-model-harness-cognitive-intervention` specifies: `requirement-context-boundary` → `model-harness-cognitive-intervention`
+- `requirement-context-boundary-specifies-model-inspect-cuv-correspondence` specifies: `requirement-context-boundary` → `model-inspect-cuv-correspondence`
+- `requirement-context-boundary-specifies-model-negotiate-meaning` specifies: `requirement-context-boundary` → `model-negotiate-meaning`
+- `requirement-context-boundary-specifies-model-query-authorised-understanding` specifies: `requirement-context-boundary` → `model-query-authorised-understanding`
+- `requirement-context-boundary-specifies-model-quiet-period-cognition` specifies: `requirement-context-boundary` → `model-quiet-period-cognition`
+- `requirement-context-boundary-specifies-model-reflect-on-evidence` specifies: `requirement-context-boundary` → `model-reflect-on-evidence`
+- `requirement-context-boundary-specifies-model-reflect-together` specifies: `requirement-context-boundary` → `model-reflect-together`
+- `requirement-context-boundary-specifies-model-revisit-understanding` specifies: `requirement-context-boundary` → `model-revisit-understanding`
+- `requirement-context-boundary-specifies-model-semantic-intake` specifies: `requirement-context-boundary` → `model-semantic-intake`
+- `requirement-contextual-semantic-recognition-specifies-model-negotiate-meaning` specifies: `requirement-contextual-semantic-recognition` → `model-negotiate-meaning`
+- `requirement-controlled-public-web-specifies-model-question-led-research` specifies: `requirement-controlled-public-web` → `model-question-led-research`
+- `requirement-cuv-semantic-correspondence-specifies-model-inspect-cuv-correspondence` specifies: `requirement-cuv-semantic-correspondence` → `model-inspect-cuv-correspondence`
+- `requirement-deferred-semantic-resolution-specifies-model-quiet-period-cognition` specifies: `requirement-deferred-semantic-resolution` → `model-quiet-period-cognition`
+- `requirement-deferred-semantic-resolution-specifies-model-semantic-intake` specifies: `requirement-deferred-semantic-resolution` → `model-semantic-intake`
+- `requirement-dialogic-pertinence-specifies-model-reflect-together` specifies: `requirement-dialogic-pertinence` → `model-reflect-together`
+- `requirement-dissonance-and-gap-enquiry-specifies-model-quiet-period-cognition` specifies: `requirement-dissonance-and-gap-enquiry` → `model-quiet-period-cognition`
+- `requirement-dissonance-and-gap-enquiry-specifies-model-reflect-on-evidence` specifies: `requirement-dissonance-and-gap-enquiry` → `model-reflect-on-evidence`
+- `requirement-distinct-contexts-specifies-model-establish-understanding` specifies: `requirement-distinct-contexts` → `model-establish-understanding`
+- `requirement-distinct-contexts-specifies-model-query-authorised-understanding` specifies: `requirement-distinct-contexts` → `model-query-authorised-understanding`
+- `requirement-distinct-contexts-specifies-model-reflect-on-evidence` specifies: `requirement-distinct-contexts` → `model-reflect-on-evidence`
+- `requirement-distinct-contexts-specifies-model-reflect-together` specifies: `requirement-distinct-contexts` → `model-reflect-together`
+- `requirement-distinct-contexts-specifies-model-revisit-understanding` specifies: `requirement-distinct-contexts` → `model-revisit-understanding`
+- `requirement-evidence-grounding-specifies-model-establish-understanding` specifies: `requirement-evidence-grounding` → `model-establish-understanding`
+- `requirement-evidence-grounding-specifies-model-query-authorised-understanding` specifies: `requirement-evidence-grounding` → `model-query-authorised-understanding`
+- `requirement-evidence-grounding-specifies-model-reflect-on-evidence` specifies: `requirement-evidence-grounding` → `model-reflect-on-evidence`
+- `requirement-evidence-grounding-specifies-model-reflect-together` specifies: `requirement-evidence-grounding` → `model-reflect-together`
+- `requirement-evidence-grounding-specifies-model-revisit-understanding` specifies: `requirement-evidence-grounding` → `model-revisit-understanding`
+- `requirement-evidence-provenance-specifies-model-question-led-research` specifies: `requirement-evidence-provenance` → `model-question-led-research`
+- `requirement-explicit-dissonance-specifies-model-establish-understanding` specifies: `requirement-explicit-dissonance` → `model-establish-understanding`
+- `requirement-explicit-dissonance-specifies-model-negotiate-meaning` specifies: `requirement-explicit-dissonance` → `model-negotiate-meaning`
+- `requirement-explicit-dissonance-specifies-model-query-authorised-understanding` specifies: `requirement-explicit-dissonance` → `model-query-authorised-understanding`
+- `requirement-explicit-dissonance-specifies-model-reflect-on-evidence` specifies: `requirement-explicit-dissonance` → `model-reflect-on-evidence`
+- `requirement-explicit-dissonance-specifies-model-reflect-together` specifies: `requirement-explicit-dissonance` → `model-reflect-together`
+- `requirement-explicit-dissonance-specifies-model-revisit-understanding` specifies: `requirement-explicit-dissonance` → `model-revisit-understanding`
+- `requirement-focused-inquiry-learning-and-deferral-specifies-model-quiet-period-cognition` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-quiet-period-cognition`
+- `requirement-focused-inquiry-learning-and-deferral-specifies-model-reflect-on-evidence` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-reflect-on-evidence`
+- `requirement-focused-inquiry-learning-and-deferral-specifies-model-revisit-understanding` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-revisit-understanding`
+- `requirement-frontier-harness-execution-specifies-model-harness-cognitive-intervention` specifies: `requirement-frontier-harness-execution` → `model-harness-cognitive-intervention`
+- `requirement-frontier-harness-execution-specifies-model-quiet-period-cognition` specifies: `requirement-frontier-harness-execution` → `model-quiet-period-cognition`
+- `requirement-grounded-biblical-enquiry-specifies-model-question-led-research` specifies: `requirement-grounded-biblical-enquiry` → `model-question-led-research`
+- `requirement-harness-during-intervention-specifies-model-harness-cognitive-intervention` specifies: `requirement-harness-during-intervention` → `model-harness-cognitive-intervention`
+- `requirement-harness-post-intervention-specifies-model-harness-cognitive-intervention` specifies: `requirement-harness-post-intervention` → `model-harness-cognitive-intervention`
+- `requirement-harness-pre-intervention-specifies-model-harness-cognitive-intervention` specifies: `requirement-harness-pre-intervention` → `model-harness-cognitive-intervention`
+- `requirement-high-pertinence-human-enquiry-specifies-model-reflect-together` specifies: `requirement-high-pertinence-human-enquiry` → `model-reflect-together`
+- `requirement-independent-pertinence-specifies-model-harness-cognitive-intervention` specifies: `requirement-independent-pertinence` → `model-harness-cognitive-intervention`
+- `requirement-independent-pertinence-specifies-model-negotiate-meaning` specifies: `requirement-independent-pertinence` → `model-negotiate-meaning`
+- `requirement-independent-pertinence-specifies-model-quiet-period-cognition` specifies: `requirement-independent-pertinence` → `model-quiet-period-cognition`
+- `requirement-independent-pertinence-specifies-model-reflect-on-evidence` specifies: `requirement-independent-pertinence` → `model-reflect-on-evidence`
+- `requirement-inference-not-authority-specifies-model-establish-understanding` specifies: `requirement-inference-not-authority` → `model-establish-understanding`
+- `requirement-inference-not-authority-specifies-model-quiet-period-cognition` specifies: `requirement-inference-not-authority` → `model-quiet-period-cognition`
+- `requirement-inference-not-authority-specifies-model-reflect-on-evidence` specifies: `requirement-inference-not-authority` → `model-reflect-on-evidence`
+- `requirement-inference-not-authority-specifies-model-reflect-together` specifies: `requirement-inference-not-authority` → `model-reflect-together`
+- `requirement-inference-not-authority-specifies-model-revisit-understanding` specifies: `requirement-inference-not-authority` → `model-revisit-understanding`
+- `requirement-inspectable-research-position-specifies-model-question-led-research` specifies: `requirement-inspectable-research-position` → `model-question-led-research`
+- `requirement-intention-ownership-specifies-model-establish-understanding` specifies: `requirement-intention-ownership` → `model-establish-understanding`
+- `requirement-intention-ownership-specifies-model-reflect-on-evidence` specifies: `requirement-intention-ownership` → `model-reflect-on-evidence`
+- `requirement-one-mind-specifies-model-establish-understanding` specifies: `requirement-one-mind` → `model-establish-understanding`
+- `requirement-one-mind-specifies-model-revisit-understanding` specifies: `requirement-one-mind` → `model-revisit-understanding`
+- `requirement-portable-quiet-worker-specifies-model-quiet-period-cognition` specifies: `requirement-portable-quiet-worker` → `model-quiet-period-cognition`
+- `requirement-position-as-evolving-reasoning-specifies-model-establish-understanding` specifies: `requirement-position-as-evolving-reasoning` → `model-establish-understanding`
+- `requirement-position-as-evolving-reasoning-specifies-model-reflect-on-evidence` specifies: `requirement-position-as-evolving-reasoning` → `model-reflect-on-evidence`
+- `requirement-position-as-evolving-reasoning-specifies-model-revisit-understanding` specifies: `requirement-position-as-evolving-reasoning` → `model-revisit-understanding`
+- `requirement-position-commitment-authority-separation-specifies-model-harness-cognitive-intervention` specifies: `requirement-position-commitment-authority-separation` → `model-harness-cognitive-intervention`
+- `requirement-position-commitment-authority-separation-specifies-model-quiet-period-cognition` specifies: `requirement-position-commitment-authority-separation` → `model-quiet-period-cognition`
+- `requirement-position-commitment-authority-separation-specifies-model-reflect-on-evidence` specifies: `requirement-position-commitment-authority-separation` → `model-reflect-on-evidence`
+- `requirement-position-commitment-authority-separation-specifies-model-reflect-together` specifies: `requirement-position-commitment-authority-separation` → `model-reflect-together`
+- `requirement-qualitative-pertinence-specifies-model-reflect-on-evidence` specifies: `requirement-qualitative-pertinence` → `model-reflect-on-evidence`
+- `requirement-question-led-research-specifies-model-question-led-research` specifies: `requirement-question-led-research` → `model-question-led-research`
+- `requirement-quiet-work-integrity-specifies-model-quiet-period-cognition` specifies: `requirement-quiet-work-integrity` → `model-quiet-period-cognition`
+- `requirement-recipient-understanding-evidence-specifies-model-prepare-response` specifies: `requirement-recipient-understanding-evidence` → `model-prepare-response`
+- `requirement-reciprocal-correction-specifies-model-reflect-together` specifies: `requirement-reciprocal-correction` → `model-reflect-together`
+- `requirement-reflective-contribution-specifies-model-reflect-together` specifies: `requirement-reflective-contribution` → `model-reflect-together`
+- `requirement-research-reconsideration-specifies-model-question-led-research` specifies: `requirement-research-reconsideration` → `model-question-led-research`
+- `requirement-revisable-understanding-specifies-model-reflect-on-evidence` specifies: `requirement-revisable-understanding` → `model-reflect-on-evidence`
+- `requirement-revisable-understanding-specifies-model-reflect-together` specifies: `requirement-revisable-understanding` → `model-reflect-together`
+- `requirement-revisable-understanding-specifies-model-revisit-understanding` specifies: `requirement-revisable-understanding` → `model-revisit-understanding`
+- `requirement-semantic-evolution-reconsideration-specifies-model-inspect-cuv-correspondence` specifies: `requirement-semantic-evolution-reconsideration` → `model-inspect-cuv-correspondence`
+- `requirement-semantic-evolution-reconsideration-specifies-model-quiet-period-cognition` specifies: `requirement-semantic-evolution-reconsideration` → `model-quiet-period-cognition`
+- `requirement-semantic-evolution-specifies-model-negotiate-meaning` specifies: `requirement-semantic-evolution` → `model-negotiate-meaning`
+- `requirement-semantic-intake-context-specifies-model-semantic-intake` specifies: `requirement-semantic-intake-context` → `model-semantic-intake`
+- `requirement-semantic-intake-specifies-model-semantic-intake` specifies: `requirement-semantic-intake` → `model-semantic-intake`
+- `requirement-semantic-negotiation-specifies-model-negotiate-meaning` specifies: `requirement-semantic-negotiation` → `model-negotiate-meaning`
+- `requirement-semantic-revision-continuity-specifies-model-inspect-cuv-correspondence` specifies: `requirement-semantic-revision-continuity` → `model-inspect-cuv-correspondence`
+- `requirement-source-assessment-specifies-model-question-led-research` specifies: `requirement-source-assessment` → `model-question-led-research`
+- `requirement-waiting-questions-specifies-model-question-led-research` specifies: `requirement-waiting-questions` → `model-question-led-research`

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from secrets import token_hex
 
 from .interactive import MEMORY, READER
@@ -9,6 +10,8 @@ from .optional import MAHALATH, MEANINGS, MILCAH, _load
 
 
 class NativeCognition:
+    """Optional meaning and scrutiny tools used inside the host's own model session."""
+
     def __init__(self, mind, mahalath_root=None, milcah_root=None):
         self.mind = mind
         self.mahalath_root = mahalath_root
@@ -82,3 +85,120 @@ class NativeCognition:
             "unplaced_gaps": view["unplaced_gaps"],
             "relation_usage": "Stated argument role. Applicability and sufficiency remain advisory.",
         }
+
+
+def visible_meanings(mind, root, text, turn):
+    """Show scoped candidate definitions without persisting the visible prompt."""
+    import subprocess
+
+    from .retention import MAX_TEXT
+
+    tz, engine = mind.open()
+    try:
+        engine.read_exact(READER, scopes=(MEMORY, MEANINGS))
+        module = _load("mahalath.tirzah_intake", root, MAHALATH)
+        lexicon = module.TirzahLexicon(engine, READER, MEANINGS)
+        candidates = lexicon.discover_visible(text[:MAX_TEXT], context_id=turn, limit=3)["candidates"]
+    except (tz.Unavailable, tz.Denied, tz.Bounds, ValueError, ImportError, OSError, subprocess.SubprocessError):
+        return None
+    if not candidates:
+        return None
+    lines = []
+    for candidate in candidates:
+        line = json.dumps(candidate, ensure_ascii=False)
+        if sum(map(len, lines)) + len(line) <= 1700:
+            lines.append(line)
+    if lines:
+        return ("Visible-turn semantic candidates. Check contextual applicability. Keep a grounded interpretation "
+                "or unresolved ambiguity only when pertinent, quoting the visible occurrence.\n" + "\n".join(lines))
+    return None
+
+
+def define(mind, root, term, sense, quote, turn, refines=None):
+    """Keep one sense of a term in Mahalath, grounded in words the person just used."""
+    import hashlib
+
+    from . import retention
+    from .interactive import ADMIN, exclusive_lock
+
+    term, sense = term.strip(), sense.strip()
+    if not 1 <= len(term) <= 80 or not 1 <= len(sense) <= 400:
+        raise ValueError("Give a term of at most 80 characters and a sense of at most 400.")
+    with exclusive_lock(mind.home / "authority.lock"):
+        visible = retention._visible_turn(mind, turn)
+        if mind.paused.exists() or visible is None:
+            return {"status": "refused", "reason": "Use the current turn reference from the trusted prompt hook."}
+        if quote not in visible["text"] or term.casefold() not in quote.casefold():
+            return {"status": "refused", "reason": "Quote the exact words of this prompt that contain the term."}
+        tz, engine = mind.open()
+        lexicon = _load("mahalath.tirzah_intake", root, MAHALATH).TirzahLexicon(engine, ADMIN, MEANINGS)
+        known = lexicon.meanings_for(term)
+        for meaning in known:
+            if retention.normalise(lexicon.sense(meaning)["sense"]) == retention.normalise(sense):
+                return {"status": "unchanged", "reference": [meaning.meaning_id, int(meaning.revision)]}
+        current = next((item for item in known if item.meaning_id == refines), None)
+        if refines is not None and current is None:
+            return {"status": "refused", "reason": "That is not a current meaning of this term."}
+        name = "said-" + hashlib.sha256(json.dumps([quote, visible["session"], visible["turn"]]).encode()).hexdigest()[:16]
+        source = retention._latest(tz, engine, ADMIN, MEANINGS, "source", lexicon.key(name))
+        source = source or lexicon.record_input(name, quote, speaker=visible["speaker"])
+        grounds = lexicon.occurrences(source, term, "conversation")
+        if current is None:
+            meaning = lexicon.admit(term, sense, grounds)
+        else:
+            event = lexicon.mature(current, sense, grounds)
+            lexicon.request_reconsideration(event)
+            meaning = event.current
+    return {"status": "refined" if current else "defined", "reference": [meaning.meaning_id, int(meaning.revision)],
+            "other_senses": len(known) - bool(current)}
+
+
+def select_inquiry(mind, root, *, key, judgement, capacity, turn, grounds, quote):
+    """Check and keep a single disposition in the ordinary memory transaction."""
+    from . import retention
+    from .interactive import ADMIN, exclusive_lock
+    from .optional import DEBORAH
+
+    if not isinstance(key, str) or not retention.KEY.fullmatch(key) or len(grounds) > 5:
+        raise ValueError("Supply a retained question key and at most five additional grounds.")
+    if not all(isinstance(ground, str) for ground in grounds):
+        raise ValueError("Additional grounds must be exact source keys or revisions.")
+    module = _load("deborah.runtime.pertinence", root, DEBORAH)
+    selected, = module.assess({"inquiries": [{"id": key, **judgement}]}, [key], capacity)
+    if selected["plan"] == "no-change":
+        return {"status": "unchanged", "decision": selected}
+    tz, engine = mind.open()
+    concept = f"decision-{key}"
+    with exclusive_lock(mind.home / "authority.lock"):
+        try:
+            question = engine.latest(READER, MEMORY, "source", key)
+            record_ref = engine.latest(ADMIN, retention.UNDERSTANDING, "source", retention._record_key(key))
+            record = retention._body(engine, ADMIN, record_ref)
+        except tz.Unavailable:
+            return {"status": "unavailable"}
+        if record["kind"] != "question":
+            return {"status": "refused", "reason": "Choose a retained question."}
+        statement = "Inquiry disposition for " + record["statement"][:550]
+        disposition_key = retention._identity(statement, "question", "self", None, concept)
+        previous = retention._latest(tz, engine, ADMIN, retention.UNDERSTANDING,
+                                     "source", retention._record_key(disposition_key))
+        if selected["decision"] == "reopen":
+            prior = retention._body(engine, ADMIN, previous) if previous else {}
+            new_keys = [ground.split("@", 1)[0] for ground in grounds]
+            known = {tuple(ref) for ref in prior.get("grounds", [])}
+            exact = [retention._latest(tz, engine, READER, MEMORY, "source", candidate)
+                     for candidate in new_keys if candidate != key]
+            additional = any(ref and tuple(ref.data()) not in known for ref in exact)
+            new_quote = bool(quote and quote not in prior.get("quotes", []))
+            if not (prior.get("context") or "").startswith("defer") or not (additional or new_quote):
+                return {"status": "refused", "reason": "Reopening needs a prior deferral and distinct current grounds."}
+        note = selected["reopen_when"] or selected["trigger"]
+        context = selected["plan"] + (f" — {note}" if note else "")
+        pertinence = selected["dimensions"] or {"intentionality": "Preserve the stated condition for reconsideration."}
+        result = retention._retain(
+            mind, statement, "question", "self", pertinence, turn, quote or None,
+            [f"{key}@{question.revision}", *grounds],
+            [{"key": key, "relation": "reopens_when" if selected["reopen_when"] else "refines"}],
+            None, None, context, concept,
+        )
+        return {**result, "decision": selected}

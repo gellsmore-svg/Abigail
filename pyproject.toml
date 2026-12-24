@@ -13,13 +13,19 @@ dependencies = []
 [project.scripts]
 abigail = "abigail.interactive:main"
 
+[tool.setuptools.package-data]
+abigail = ["data/*.json"]
+
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "fixture"]
 testpaths = ["tests"]
-markers = ["model: runs against a live local model (deselected unless ABIGAIL_MODEL is set)"]
+markers = [
+    "model: runs against a live local model (deselected unless ABIGAIL_MODEL is set)",
+    "slow: replays or long lifecycles, left out by scripts/check.py --quick",
+]
 
 [tool.ruff]
 line-length = 110

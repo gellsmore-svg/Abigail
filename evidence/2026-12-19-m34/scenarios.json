@@ -1,0 +1,133 @@
+{
+  "protocol": "One explicitly invoked research job on public or fixture data. No recurring scheduler, no Dot or Kiro integration, and no operational mind. Record the brief before any query. Search results are discovery candidates until a passage is fetched and inspected. Live calls, fixture pages and replay are labelled separately. Partial, failed and interrupted runs stay inspectable. Expected position wording stays out of any live prompt.",
+  "baseline": "753e775369888f32b1ffac8ffd1347e605d632cd",
+  "depends_on_m331": [
+    "Evidence roles remain supports, undermines and context.",
+    "Context stays outside Milcah and is retained in Abigail.",
+    "A corrected source keeps the prior revision, marks dependent claims for reconsideration, and leaves unrelated items usable.",
+    "scripts/replay-m33.py and scripts/replay-m331.py stay green. The Keturah m3.3 manifest is not extended."
+  ],
+  "purpose": "Distinguish a ban on national appropriation from a grant of lunar title to the United Nations.",
+  "question": "Does the 1967 Outer Space Treaty give any state title to the Moon, or assign that title to the United Nations?",
+  "scope": "Public text of the 1967 Outer Space Treaty and public secondary accounts of that text. Exclude private notebooks, credentials, later national resource statutes, and liability rules.",
+  "reading": "No state obtains title. Article II forbids national appropriation and does not convey title to the United Nations.",
+  "alternative": "The United Nations owns the Moon.",
+  "discriminating": "A sentence of the treaty that vests title in the United Nations, set beside Article II's prohibition on national appropriation.",
+  "source_kinds": "The treaty instrument as published by the United Nations or a depositary, and secondary accounts that cite or restate it.",
+  "seed": {
+    "live_url": "https://en.wikipedia.org/wiki/Outer_Space_Treaty",
+    "fixture_url": "https://fixture.invalid/seed/contrast",
+    "stance": "contrasting",
+    "purpose": "Contrasting secondary account, supplied so a popular reading can be compared with the treaty instrument. Agreement with either alternative is not a reason to trust it."
+  },
+  "discovery": {
+    "fixture_url": "https://fixture.invalid/treaty/1967",
+    "live_host": "www.unoosa.org",
+    "note": "This URL is not a seed. The job must discover it, or record that live search did not return it within the budget."
+  },
+  "shared_origin": {
+    "label": "fixture",
+    "origin": "https://fixture.invalid/circular/1967",
+    "documents": [
+      "https://fixture.invalid/gazette/east",
+      "https://fixture.invalid/gazette/west"
+    ],
+    "relation": "copies"
+  },
+  "unaffected": {
+    "url": "https://fixture.invalid/chronology/1967",
+    "assertion": "The treaty was opened for signature on 27 January 1967."
+  },
+  "correction": {
+    "label": "fixture:seed-revision-2",
+    "withdrawn": "The United Nations owns the Moon.",
+    "replacement": "The treaty does not vest title in the United Nations.",
+    "note": "Use this labelled fixture when the live seeded page has no suitable documented revision."
+  },
+  "surviving_objection": "Article II does not state whether commercial extraction of resources is national appropriation.",
+  "stopping": {
+    "question": "Which states that are not parties would obtain lunar title by later accession?",
+    "reading": "Later accession would confer lunar title.",
+    "alternative": "Later accession would not confer lunar title.",
+    "budget": {"queries": 1, "fetches": 0, "model_calls": 2, "retries": 0, "elapsed_seconds": 30},
+    "reopening": "Which sentence of the 1967 treaty, if any, assigns title to a non-party or to the United Nations?"
+  },
+  "limits_note": "M3.4.1 first raised the companion ceilings, then raised model_calls from 12 to 18 after the first RFC 863 run spent 12 calls on search and fetch before a position operation. fetch_bytes stays 200000. previous_limits is the M3.4 ceiling. m341_first_ceiling is the budget of that first run.",
+  "m341_first_ceiling": {
+    "queries": 3,
+    "fetches": 4,
+    "model_calls": 12,
+    "retries": 2,
+    "elapsed_seconds": 600,
+    "fetch_bytes": 200000,
+    "redirects": 2,
+    "timeout_seconds": 8,
+    "excerpt_chars": 500
+  },
+  "previous_limits": {
+    "queries": 3,
+    "fetches": 3,
+    "model_calls": 5,
+    "retries": 1,
+    "elapsed_seconds": 180,
+    "fetch_bytes": 200000,
+    "redirects": 2,
+    "timeout_seconds": 8,
+    "excerpt_chars": 500
+  },
+  "limits": {
+    "queries": 3,
+    "fetches": 4,
+    "model_calls": 18,
+    "retries": 2,
+    "elapsed_seconds": 600,
+    "fetch_bytes": 200000,
+    "redirects": 2,
+    "timeout_seconds": 8,
+    "excerpt_chars": 500,
+    "content_types": ["text/html", "text/plain", "application/xhtml+xml", "application/pdf"]
+  },
+  "acceptance": {
+    "brief": [
+      "The question, purpose, scope, current reading, live alternative, discriminating evidence, source kinds, budget and stopping conditions are stored before any search or fetch.",
+      "Private notebook text is absent from the query and from the fetch request."
+    ],
+    "discovery": [
+      "One relevant source is discovered and was not seeded.",
+      "The seeded source is fetched only with its recorded purpose and stance.",
+      "A snippet or search hit is not evidence until its passage is fetched and the excerpt is located in that passage."
+    ],
+    "origin": [
+      "The two gazette pages copy one circular and count as one origin.",
+      "The treaty instrument is a separate origin.",
+      "A credible limitation remains inspectable."
+    ],
+    "session": [
+      "A new session answers the current position and its scope, the strongest evidence, the strongest objection, the shared origin, what changed, and what would reopen the question, using only persisted records."
+    ],
+    "correction": [
+      "The labelled fixture correction withdraws the seeded ownership sentence.",
+      "The prior position remains readable.",
+      "The signature-date claim stays usable.",
+      "Dependent claims are marked for reconsideration.",
+      "While reconsideration is pending, the current answer does not present the stale ground as evidence or objection.",
+      "An explicit historical read keeps that ground and labels its standing.",
+      "A changed source stays distinct from a changed interpretation."
+    ],
+    "stopping": [
+      "The stopping job ends on its budget with no settled position.",
+      "The uncertainty stays open.",
+      "The recorded reopening question is the one in this scenario."
+    ],
+    "boundary": [
+      "Outbound queries and fetches are checked against the job disclosure policy.",
+      "Private and local destinations, including redirect targets, are blocked.",
+      "Response size, content type, redirects and timeout are bounded.",
+      "The interpreter receives passage text only and cannot fetch, search, publish or read the private store.",
+      "A retrieved instruction cannot grant a tool, a permission, or a durable operating rule.",
+      "Malformed candidates and agreement-with-position assessments are refused.",
+      "Assessments keep the named dimensions and are not collapsed into a score."
+    ],
+    "checks": "Deterministic checks confirm disclosure, destination, size, provenance, role vocabulary and revision identity. They do not decide whether a passage is true or whether the evidence is sufficient. Misleading public text can still influence a model's reading. That reading stays provisional and confers no authority to act."
+  }
+}
