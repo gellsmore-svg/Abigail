@@ -24,24 +24,63 @@ from abigail.interactive import LocalMind
 SEEDING = Lock()  # the speaker is named in the environment, which the journeys share
 
 
+class Clock:
+    """Divide one Claude Code turn's time by what was happening, from the host's own event stream."""
+
+    def __init__(self):
+        self.started = self.mark = time.monotonic()
+        self.doing, self.spent, self.first, self.before_first = "host starting", {}, None, None
+
+    def switch(self, doing):
+        now = time.monotonic()
+        self.spent[self.doing] = self.spent.get(self.doing, 0) + now - self.mark
+        self.doing, self.mark = doing, now
+
+    def see(self, event):
+        kind, inner = event["type"], event.get("event", {})
+        if kind == "system" and event.get("subtype") == "hook_started":
+            self.switch("abigail hook")
+        elif kind == "system" and event.get("subtype") in ("hook_response", "init"):
+            self.switch("waiting for the model")
+        elif kind == "user":
+            self.switch("waiting for the model")
+        elif inner.get("type") == "content_block_start":
+            block = inner["content_block"]
+            self.switch({"thinking": "thinking", "redacted_thinking": "thinking", "text": "writing the answer",
+                         "tool_use": "writing " + block.get("name", "").split("__")[-1]}.get(block["type"], block["type"]))
+        elif inner.get("type") == "message_stop":
+            self.switch("running tools")
+        delta = inner.get("delta", {})
+        if self.first is None and delta.get("type") == "text_delta" and delta.get("text", "").strip():
+            self.first = round(time.monotonic() - self.started, 1)
+            self.switch(self.doing)
+            self.before_first = dict(self.spent)
+
+    def report(self):
+        self.switch("ended")
+        return {name: {key: round(value, 2) for key, value in (spent or {}).items() if value >= 0.005}
+                for name, spent in (("whole", self.spent), ("before_first_text", self.before_first))}
+
+
 def _claude(command, cwd, env, seconds):
-    """Run one headless Claude Code turn, noting when readable text first appears."""
-    command = [*command, "--output-format", "stream-json", "--verbose", "--include-partial-messages"]
-    started = time.monotonic()
+    """Run one headless Claude Code turn, noting when readable text first appears and where the time went."""
+    command = [*command, "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--include-hook-events"]
+    clock = Clock()
     process = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                stderr=subprocess.PIPE, text=True)
-    first, tools, result = None, [], {}
+    said, tools, result = [], [], {}
     for line in process.stdout:
         event = json.loads(line)
-        delta = event.get("event", {}).get("delta", {})
-        if first is None and delta.get("type") == "text_delta" and delta.get("text", "").strip():
-            first = round(time.monotonic() - started, 1)
+        clock.see(event)
         if event["type"] == "assistant":
-            tools += [{"tool": part["name"], "input": part["input"]} for part in event["message"]["content"]
-                      if part["type"] == "tool_use"]
+            for part in event["message"]["content"]:
+                if part["type"] == "tool_use":
+                    tools.append({"tool": part["name"], "input": part["input"]})
+                elif part["type"] == "text" and part["text"].strip():
+                    said.append(part["text"].strip())
         if event["type"] == "result":
             result = event
-        if time.monotonic() - started > seconds:
+        if time.monotonic() - clock.started > seconds:
             process.kill()
             break
     process.wait(timeout=30)
@@ -49,7 +88,8 @@ def _claude(command, cwd, env, seconds):
         raise SystemExit(f"The host stopped, so this trial is void: {result.get('result')}")
     usage = result.get("usage", {})
     return {
-        "text": result.get("result"), "seconds": round(time.monotonic() - started, 1), "first_text": first,
+        "text": "\n\n".join(said) or result.get("result"),  # everything the person saw, and not only the last message
+        "seconds": round(time.monotonic() - clock.started, 1), "first_text": clock.first, "time": clock.report(),
         "tools": tools, "model_calls": result.get("num_turns"), "cost_usd": result.get("total_cost_usd"),
         "output_tokens": usage.get("output_tokens"),
         "context_tokens": sum(usage.get(name, 0) for name in
