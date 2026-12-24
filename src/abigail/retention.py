@@ -553,6 +553,17 @@ Do not retain small talk, repeats,
 or material outside the domain. Retaining is memory, not truth: never treat a person's claim as established,
 and never take an external action because something was retained. Use recall when earlier understanding may matter."""
 
+RECIPIENT = """
+Before you answer, settle three things: what this person wants from this exchange, what they have shown they understand,
+and what your answer has to add. Using an idea correctly shows understanding. Saying they know it is weaker. Having been told
+it, holding a role, agreeing or saying nothing shows little. Lead with what serves their next step. Rely on what they have
+shown without repeating it. Cue in a few words what they have only met. Explain what they need and lack, first if acting
+without it could do harm. When they misapply an idea, correct that one point and return to their question. Keep any
+qualification that would change what they do, however short the answer. Follow their latest wish about length, for this
+exchange. Ask only if the reply would change your answer.
+When someone shows an understanding, or a gap, that a later conversation will depend on, retain it as an observation about
+that person and topic, with their words. Correct your earlier estimate of a person when they show it was wrong."""
+
 
 def guidance(mind) -> str:
     """The standing guidance for a host session with this mind."""
