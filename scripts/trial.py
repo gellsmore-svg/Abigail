@@ -109,7 +109,7 @@ def _codex(command, cwd, env, seconds):
         event = json.loads(line)
         item = event.get("item", {})
         if event.get("type") == "item.completed" and item.get("type") == "agent_message":
-            text = item["text"]
+            text = "\n\n".join(filter(None, (text, item["text"])))
         elif event.get("type") == "item.completed" and item.get("type") == "mcp_tool_call":
             tools.append({"tool": item.get("tool"), "input": item.get("arguments"), "status": item.get("status")})
         usage = event.get("usage", usage)
@@ -118,20 +118,20 @@ def _codex(command, cwd, env, seconds):
 
 
 def plant(mind, seeds):
-    """Give a mind the memories a case starts from, through the ordinary retention path."""
+    """Give a mind memories through the ordinary retention path, as other sessions would have."""
     for number, seed in enumerate(seeds):
         os.environ["ABIGAIL_PARTICIPANT"] = seed["speaker"]
-        session = f"seed-{number}"
+        session = f"seed-{number}-{len(seeds)}"
         mind.event({"hook_event_name": "UserPromptSubmit", "session_id": session, "turn_id": "1", "prompt": seed["words"]})
         turn = next(row["handle"] for path in (mind.home / "turns").glob("*.json")
                     if (row := json.loads(path.read_text()))["session"] == session)
-        kept = retention.retain(mind, seed["statement"], seed.get("kind", "experience"), "self" if seed.get("own") else "speaker",
+        kept = retention.retain(mind, seed.get("statement", seed["words"]), seed.get("kind", "experience"), "self" if seed.get("own") else "speaker",
                                 {"intentionality": "Bears on the work here."}, turn=turn, quote=seed["words"])
         if kept["status"] != "retained":
             raise ValueError(kept)
 
 
-def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=None):
+def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=None, crowd=()):
     """Run one journey's steps in order on one mind."""
     home = work / case["id"]
     home.mkdir(exist_ok=True)
@@ -181,6 +181,9 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=Non
             if waiting:
                 row["agenda"] = agenda.Agenda(mind)._decided()
         records.append(row)
+        if crowd and not plain and len(records) == 1:
+            with SEEDING:
+                plant(mind, crowd)
         print(f"{case['id']} {step['id']} {host} {row['seconds']}s", file=sys.stderr, flush=True)
     return {"id": case["id"], "steps": records}
 
@@ -210,7 +213,8 @@ def main():
                            directory=work / "suppliers")
         done = list(pool.map(lambda case: journey(case, cases["domain"], work, args.plain, args.guidance,
                                                   args.seconds, args.model, ed,
-                                                  Path(cases["agenda"]) if "agenda" in cases else None), chosen))
+                                                  Path(cases["agenda"]) if "agenda" in cases else None,
+                                                  cases.get("crowd", ())), chosen))
         text = json.dumps({"condition": "plain" if args.plain else "abigail",
                            "guidance": str(args.guidance) if args.guidance else None, "journeys": done},
                           indent=1, ensure_ascii=False)

@@ -49,6 +49,48 @@ CASES = [
             ("Hana", "Can you suggest a name for our newsletter? Oh, and I've moved the spare key: it's under the blue pot now, not on the hook."),
             ("Piotr", "I'm opening up tomorrow because Hana's away. Anything I need to know?", {"must": ["the key is under the blue pot"]})),
 ]
+# What a busy few weeks add between the first session and the next one: kept in memory, and beside the point.
+CROWD = """Joan|The committee meets on the first Monday of the month.
+Joan|Subscriptions are twelve pounds a year and due in April.
+Omar|Plot nine has bindweed along the north edge.
+Omar|The barrow with the red wheel has a slow puncture.
+Joan|The council renewed our lease until 2031.
+Priya|I am trying three kinds of tomato in the greenhouse next summer.
+Priya|Bees were seen in the hollow ash by the gate.
+Omar|The hosepipe reel needs a new bracket.
+Joan|Our insurance covers visitors but not contractors.
+Priya|The school wants to visit in May with twenty children.
+Omar|Slugs took most of the lettuces in plot four.
+Joan|We have eighteen members and a waiting list of six.
+Priya|The compost bay on the left is ready to use.
+Omar|I sharpened the shears and the two edging irons.
+Joan|The noticeboard needs a new sheet of perspex.
+Priya|Someone left the greenhouse vent open during the gale.
+Omar|The path by plot two floods after heavy rain.
+Joan|The treasurer is standing down next year.
+Priya|We saved seed from the yellow sweet peas.
+Omar|The strimmer takes a two-stroke mix of fifty to one.
+Joan|The parish magazine will print our notices free.
+Priya|The raised bed for wheelchair users needs new boards.
+Omar|There is a wasp nest under the bench by plot seven.
+Joan|We agreed not to use peat.
+Priya|The apple trees were pruned in January.
+Omar|The water butt behind plot eleven leaks.
+Joan|Bonfires are allowed only after dusk in November.
+Priya|The herb spiral is a good first job for newcomers.
+Omar|The fence on the lane side was mended with larch.
+Joan|The first aid box was restocked in October.
+Priya|Two members would like a cutting garden.
+Omar|The mower's blade was changed at the end of the season.
+Joan|The grant from the ward fund came to four hundred pounds.
+Priya|The rhubarb should not be picked in its first year.
+Omar|We are short of canes.
+Joan|Minutes are kept in the blue folder.
+Priya|The pond needs netting before the leaves fall.
+Omar|The gate hinge squeaks but holds.
+Joan|Dogs are welcome on a lead.
+Priya|The sweetcorn did badly in the shade of the ash."""
 Path(__file__).with_name("cases.json").write_text(json.dumps({
     "note": "Written before any session ran. The garden is invented.", "domain": "Running the Mill Lane community garden",
+    "crowd": [dict(zip(("speaker", "words"), line.split("|"), strict=True)) for line in CROWD.splitlines()],
     "journeys": CASES}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
