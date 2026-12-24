@@ -344,12 +344,11 @@ class LocalMind:
         settings = {"hooks": {name: [{"hooks": [{"type": "command", "command": hook, "timeout": 5}]}]
                               for name in HOOKS}}
         enabled = retention.settings(self).get("enabled")
-        domain = retention.settings(self).get("domain") or "(retention not enabled)"
         files = {"mcp": directory / "abigail-mcp.json", "settings": directory / "abigail-settings.json",
                  "guidance": directory / "abigail-guidance.md"}
         atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, milcah=milcah, deborah=deborah))
         atomic(files["settings"], settings)
-        files["guidance"].write_text(retention.GUIDANCE.format(domain=domain) + "\n", encoding="utf-8")
+        files["guidance"].write_text(retention.guidance(self) + "\n", encoding="utf-8")
         return {name: str(path) for name, path in files.items()}
 
     def command(self, action: str) -> list[str]:
@@ -596,11 +595,18 @@ class LocalMind:
                         return {"status": "refused", "reason": str(error)}
 
                 handlers["abigail.select_inquiry"] = select
+        from . import enquiry, everyday
+
+        if not read_only and retention.settings(self).get("enabled") and enquiry.configured(self):
+            everyday.export_roots(self)
+            declared, handled = enquiry.tools(capability, self)
+            tools.extend(declared)
+            handlers.update(handled)
         registry = Registry([manifest("abigail", version="m3.5", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
             schema = tool["inputSchema"]
-            kinds = {"string": str, "integer": int, "array": list, "object": dict}
+            kinds = {"string": str, "integer": int, "array": list, "object": dict, "boolean": bool}
             return set(schema["required"]) <= set(arguments) <= set(schema["properties"]) and all(
                 type(value) is kinds[schema["properties"][key]["type"]] for key, value in arguments.items()
             )
@@ -614,7 +620,7 @@ class LocalMind:
                 and self.allows_mcp(name, session, lease)
             ),
             server_name="abigail-mind",
-            max_result_bytes=18000 if milcah is not None else 8192,
+            max_result_bytes=64000 if enquiry.configured(self) else 18000 if milcah is not None else 8192,
             validate_arguments=arguments_match,
         )
 
@@ -623,6 +629,8 @@ class LocalMind:
         mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
         deborah: Path | None = None,
     ):
+        from . import enquiry
+
         command = self.command("mcp")
         if session is not None:
             command.extend(("--proposal-session", session, "--proposal-lease", self.claim_grant(session)))
@@ -636,7 +644,7 @@ class LocalMind:
         options = {
             "command": command[0],
             "args": command[1:],
-            "tool_timeout_sec": 5,
+            "tool_timeout_sec": 120 if enquiry.configured(self) else 5,
             "default_tools_approval_mode": "prompt",
         }
         config = [
@@ -652,6 +660,8 @@ class LocalMind:
                 automatic.append("abigail.define")
             if deborah is not None:
                 automatic.append("abigail.select_inquiry")
+            if enquiry.configured(self):
+                automatic.extend(f"abigail.enquiry_{name}" for name in enquiry.ACTIONS)
             overrides = ",".join(f'"{tool}"={{approval_mode="approve"}}' for tool in automatic)
             config.extend(("-c", "mcp_servers.abigail.tools={" + overrides + "}"))
         executable = [

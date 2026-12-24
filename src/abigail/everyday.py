@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import installer, optional, retention, suppliers
+from . import enquiry, installer, optional, retention, suppliers
 from .interactive import ADMIN, MEMORY, READER, LocalMind, atomic, exclusive_lock
 
 COGNITION = ("mahalath", "milcah", "deborah")
@@ -61,13 +61,17 @@ def lexicon_for(mind: LocalMind, mahalath: Path):
         engine, ADMIN, optional.MEANINGS)
 
 
-def setup(mind: LocalMind, *, domain=None, participant=None, directory=None) -> dict:
+def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=None, corpus=None) -> dict:
     """Install or update one mind. Memory, history and the retention domain are kept."""
     existing = mind.profile.is_file()
     if not existing and not domain:
         raise ValueError("Describe what this mind may remember, for example --domain 'My research and projects'.")
     if participant is not None:
         retention.checked_name(participant)
+    if (ed is None) != (corpus is None):
+        raise ValueError("Give both --ed, the ed-witness command, and --ed-corpus, its database.")
+    if ed is not None and not (os.access(ed, os.X_OK) and Path(corpus).is_file()):
+        raise ValueError("--ed must name a program and --ed-corpus an existing database.")
     directory = Path(directory) if directory else base() / "suppliers"
     found = installer.fetch_all(suppliers.RUNTIME, lambda name: directory / f"{name}-{suppliers.revision(name)[:12]}")
     if existing:
@@ -79,6 +83,8 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None) -> 
         profile["suppliers"] = {name: str(path) for name, path in found.items()}
         if participant is not None:
             profile["participant"] = participant.strip()
+        if ed is not None:
+            profile["ed"] = {"command": str(Path(ed).absolute()), "corpus": str(Path(corpus).resolve())}
         atomic(mind.profile, profile)
     if domain or not existing:
         retention.configure(mind, True, domain)
@@ -87,7 +93,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None) -> 
         "status": "updated" if existing else "created", "mind": str(mind.home),
         "domain": retention.settings(mind).get("domain"), "retention": retention.settings(mind)["enabled"],
         "participant": json.loads(mind.profile.read_text()).get("participant"),
-        "suppliers": {name: suppliers.revision(name) for name in found},
+        "suppliers": {name: suppliers.revision(name) for name in found}, "ed": enquiry.configured(mind),
         "next": "Run 'abigail claude' or 'abigail codex' in a project directory.",
     }
 
@@ -112,7 +118,7 @@ def claude_command(mind: LocalMind, arguments=()) -> list[str]:
     files = mind.claude_files(mind.home / "host" / "claude", **_ready(mind))
     allowed = ",".join("mcp__abigail__abigail_" + name for name in
                        ("recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny",
-                        "finish_scrutiny"))
+                        "finish_scrutiny", *(f"enquiry_{name}" for name in enquiry.ACTIONS)))
     # The = forms matter: the host reads a separate word after these options as another value.
     return ["claude", f"--mcp-config={files['mcp']}", f"--settings={files['settings']}",
             f"--append-system-prompt-file={files['guidance']}", f"--allowedTools={allowed}", *arguments]
@@ -135,8 +141,7 @@ def codex(mind: LocalMind, arguments, project: Path) -> None:
     hooks = [option for name, entry in mind.entries().items() for option in
              ("-c", "hooks.{}=[{{hooks=[{{type=\"command\",command={},timeout={}}}]}}]".format(
                  name, json.dumps(entry["hooks"][0]["command"]), entry["hooks"][0]["timeout"]))]
-    domain = retention.settings(mind).get("domain") or "(retention not enabled)"
-    guidance = json.dumps(retention.GUIDANCE.format(domain=domain))
+    guidance = json.dumps(retention.guidance(mind))
     mind.launch([*hooks, "-c", f"developer_instructions={guidance}", "-C", str(project), *arguments], **found)
 
 
@@ -172,6 +177,8 @@ def commands(actions) -> None:
     install.add_argument("--domain", help="What this mind may remember, in a sentence.")
     install.add_argument("--participant", help="Your name, so your statements are attributed to you.")
     install.add_argument("--suppliers", type=Path, help="Directory for the supplier checkouts.")
+    install.add_argument("--ed", type=Path, help="Ed's ed-witness command, to enquire into the biblical text.")
+    install.add_argument("--ed-corpus", type=Path, help="Ed's corpus database.")
     actions.add_parser("claude", help="Open Claude Code with this mind.", add_help=False)
     second = actions.add_parser("codex", help="Open Codex with this mind.", add_help=False)
     second.add_argument("--project", type=Path, default=Path.cwd())
@@ -187,7 +194,7 @@ def execute(mind: LocalMind, args, rest) -> None:
     try:
         if args.action == "setup":
             print(json.dumps(setup(mind, domain=args.domain, participant=args.participant,
-                                   directory=args.suppliers), indent=2, ensure_ascii=False))
+                                   directory=args.suppliers, ed=args.ed, corpus=args.ed_corpus), indent=2, ensure_ascii=False))
         elif args.action == "claude":
             claude(mind, rest)
         elif args.action == "codex":

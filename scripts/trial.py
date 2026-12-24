@@ -17,7 +17,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from abigail import everyday, retention
+from abigail import enquiry, everyday, retention
 from abigail.interactive import LocalMind
 
 
@@ -72,17 +72,17 @@ def _codex(command, cwd, env, seconds):
             "error": None if text else done.stderr[-600:]}
 
 
-def journey(case, domain, work, plain, guidance, seconds, model):
+def journey(case, domain, work, plain, guidance, seconds, model, ed):
     """Run one journey's steps in order on one mind."""
     home = work / case["id"]
-    home.mkdir()
+    home.mkdir(exist_ok=True)
     mind = LocalMind(home / "mind")
-    if not plain:
-        everyday.setup(mind, domain=case.get("domain", domain), directory=work / "suppliers")
+    if not plain and not mind.profile.exists():
+        everyday.setup(mind, domain=case.get("domain", domain), directory=work / "suppliers", **ed)
     records = []
     for step in case["steps"]:
         project = home / step["id"]
-        project.mkdir()
+        project.mkdir(exist_ok=True)
         env = {**os.environ, "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
         env.pop("ABIGAIL_PARTICIPANT", None)
         if step.get("speaker"):
@@ -108,6 +108,9 @@ def journey(case, domain, work, plain, guidance, seconds, model):
                 {name: item[name] for name in ("key", "revision", "statement", "kind", "attribution", "context",
                                                "concept", "relates", "corrects")}
                 for item in retention.retained(mind, 40)]
+            if ed:
+                desk = enquiry.Enquiry(mind, enquiry.Ed(**enquiry.configured(mind)))
+                row["enquiries"] = [desk.read(item["enquiry"]) for item in desk.listing()]
         records.append(row)
         print(f"{case['id']} {step['id']} {host} {row['seconds']}s", file=sys.stderr, flush=True)
     return {"id": case["id"], "steps": records}
@@ -123,15 +126,21 @@ def main():
     parser.add_argument("--model", default="opus")
     parser.add_argument("--seconds", type=int, default=150, help="limit for one session")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--work", type=Path, help="keep the minds here, and continue any that exist")
+    parser.add_argument("--ed", type=Path, help="Ed's ed-witness command")
+    parser.add_argument("--ed-corpus", type=Path, help="use a private copy: sessions are recorded in it")
     args = parser.parse_args()
     cases = json.loads(args.cases.read_text(encoding="utf-8"))
     chosen = [case for case in cases["journeys"] if not args.only or case["id"] in args.only]
     with tempfile.TemporaryDirectory(prefix="abigail-trial-") as directory, ThreadPoolExecutor(args.workers) as pool:
-        work = Path(directory)
+        work = args.work.resolve() if args.work else Path(directory)
+        work.mkdir(exist_ok=True)
+        ed = {"ed": args.ed, "corpus": args.ed_corpus} if args.ed else {}
         if not args.plain:  # fetch once, before the journeys share the directory
-            everyday.setup(LocalMind(work / "first"), domain="setup", directory=work / "suppliers")
+            everyday.setup(LocalMind(work / "first"), domain="setup" if not (work / "first").exists() else None,
+                           directory=work / "suppliers")
         done = list(pool.map(lambda case: journey(case, cases["domain"], work, args.plain, args.guidance,
-                                                  args.seconds, args.model), chosen))
+                                                  args.seconds, args.model, ed), chosen))
         text = json.dumps({"condition": "plain" if args.plain else "abigail",
                            "guidance": str(args.guidance) if args.guidance else None, "journeys": done},
                           indent=1, ensure_ascii=False)
