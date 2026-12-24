@@ -45,6 +45,8 @@ def _claude(command, cwd, env, seconds):
             process.kill()
             break
     process.wait(timeout=30)
+    if result.get("is_error") or (result and process.returncode):
+        raise SystemExit(f"The host stopped, so this trial is void: {result.get('result')}")
     usage = result.get("usage", {})
     return {
         "text": result.get("result"), "seconds": round(time.monotonic() - started, 1), "first_text": first,
