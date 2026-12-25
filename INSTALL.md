@@ -15,6 +15,8 @@ python3 -m venv ~/.abigail/venv
 `setup` creates a mind in `~/.abigail/mind` and fetches the exact version of each supplier that Abigail is tested with.
 The domain is your permission: Abigail remembers what is pertinent to it, without asking each time.
 
+Tasks need Jethro, whose repository is private. If you have no access to it, `setup` says so and everything else works.
+
 Check it, then start a session in any project directory:
 
 ```bash

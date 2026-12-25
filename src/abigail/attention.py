@@ -135,8 +135,10 @@ def _work(mind, message: str, speaker: str | None, near: set[str], given: Given)
     """Tasks worth a thought now, each with the reason, and a count of the rest."""
     from . import tasks
 
-    if not tasks.begun(mind) or not tasks.root(mind):
+    if not tasks.begun(mind):
         return []
+    if not tasks.root(mind):
+        return ["This mind has tasks, and they cannot be read, because Jethro is not installed here. If the person asks about work, say so."]
     work = tasks.open_tasks(mind)
     work.catch_up()
     with work.still():

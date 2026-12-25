@@ -22,14 +22,14 @@ beforehand**, so their agreement, refusal and results are simulated. No message 
 | 7 Accepted, declined, changed | The visit was accepted and put off. The practice walk was declined, and did not come back | run 4, w2, w5 |
 | 8–9 Work done and recorded | With what was found, and the exact memories it rests on | run 2, h2 |
 | 10 Results change understanding | The survey's 16 kW fitted, and after the fuse did not | run 2, h5, h6 |
-| 11 Finished work needs another look | Three times, set off by code: the estimate, the walk's plan, and a draft statement for a chapter | run 2, h6, c4; run 4, w5 |
+| 11 Finished work needs another look | Set off by code each time: the estimate, the walk's plan, and a draft statement for a chapter | run 2, h6, c4; runs 4 and 5, w5 |
 | 12 The task shows it | To reconsider, then realised again, with the reason and both results | [inspection](runs/hall-inspection.txt) |
 | 13 See why | `now`, `task` and `look` on that same mind | [inspection](runs/hall-inspection.txt) |
 | 14 Restart and restore | Every session is a new process. A backup restored elsewhere gave identical tasks and links | |
 
-Twice Codex redid work that Claude Code had done, from the shared mind. In the control conversation, about mist and growing impatient, no task was made.
+Codex redid work that Claude Code had done, from the shared mind, in two of the stories. In the control conversation, about mist and growing impatient, no task was made.
 
-**This is one or two runs of four stories**, read by me and not scored blind. It shows that the loop works, and not how often it will.
+**This is a few runs of four stories**, read by me and not scored blind. It shows that the loop works, and not how often it will.
 
 ## What failed on the way
 
@@ -38,8 +38,10 @@ Twice Codex redid work that Claude Code had done, from the shared mind. In the c
 | Run 1: Abigail did not record its own estimate as work, so nothing tied it to the fuse | Work finished in an answer is recorded in one call, with what was found |
 | Run 1: calls were refused over a capital letter, or a length the model had not been told | Both are allowed for, or stated |
 | Run 3: "an hour, not ninety minutes" was filed as a detail, so the plan was not brought back. Codex noticed by itself | A new fact replaces the old one, and a detail that conflicts asks again |
-| Run 2: a person's finished survey was questioned over a fuse that had nothing to do with it. The model said so and closed it | Questions kept beside a result no longer count as its grounds. Changed after the last run, and tested only by the test suite |
-| Run 4: "Noted, except that the visit is not marked as enough" | Told not to mention it. Also after the last run |
+| Run 2: a person's finished survey was questioned over a fuse that had nothing to do with it. The model said so and closed it | Questions kept beside a result no longer count as its grounds. Runs 5 and 6 used this |
+| Run 4: "Noted, except that the visit is not marked as enough" | Told not to mention it. It did not happen in run 5 |
+| Run 5: a person agreed to visit the record office, and the task recorded as theirs still named the library and a history society too | Agreeing to part now records that part. Checked by a test and in run 6 |
+| Hosted checks: Jethro's repository is private, so they could not fetch it, and neither could anyone else installing Abigail | Abigail works without Jethro and says that it keeps no tasks |
 
 ## Speed and size
 
@@ -89,11 +91,13 @@ change. Two of the real older minds on this machine were copied and moved, in 0.
 
 Pinned at their merged `main`: Tirzah `21c8b7d` (#94, #97) and Jethro `a742827` (#1, 0.3.0). Neither was changed. The gaps are listed for
 [Jethro](../../docs/jethro-and-the-agenda.md#what-jethro-03-does-not-give-and-what-abigail-does-meanwhile) and
-[Tirzah](../../docs/persistence-requirements.md#what-abigail-needs-from-its-store). Jethro runs no checks on GitHub yet. No published 0.4 contract was found to work to.
+[Tirzah](../../docs/persistence-requirements.md#what-abigail-needs-from-its-store). Jethro's repository is private and runs no
+checks on GitHub. So the 18 tests of tasks and navigation run here and not in Abigail's hosted checks. No published 0.4 contract was found to work to.
 
 ## Next
 
 1. **Use it on one real project** for two weeks. [First weeks](../../docs/first-weeks.md) says what to try.
 2. **Merge** #19, then this.
-3. **Take the gaps to Tirzah and Jethro.** Removing words for good matters most to a person.
-4. **Tune when work is raised** from what you noted, and not before.
+3. **Decide whether Jethro becomes public.** Until then only people with access to it get tasks.
+4. **Take the gaps to Tirzah and Jethro.** Removing words for good matters most to a person.
+5. **Tune when work is raised** from what you noted, and not before.

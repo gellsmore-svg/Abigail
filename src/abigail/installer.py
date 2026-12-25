@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -13,7 +14,7 @@ from . import suppliers
 def git(*arguments, timeout=180) -> str:
     """Run one git command without prompting."""
     return subprocess.check_output(["git", *map(str, arguments)], text=True, timeout=timeout,
-                                   stdin=subprocess.DEVNULL).strip()
+                                   stdin=subprocess.DEVNULL, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}).strip()
 
 
 def verify(name: str, checkout: Path) -> Path:
@@ -42,7 +43,19 @@ def fetch(name: str, checkout: Path) -> Path:
 
 
 def fetch_all(names, place) -> dict[str, Path]:
-    """Fetch several suppliers at once. ``place`` maps a name to its directory."""
+    """Fetch several suppliers at once. ``place`` maps a name to its directory.
+
+    One that the manifest says may be missing is left out when it cannot be fetched. Any other failure stops here.
+    """
+    def one(name):
+        try:
+            return fetch(name, place(name))
+        except subprocess.CalledProcessError:
+            if "may_be_missing" not in suppliers.MANIFEST[name]:
+                raise
+            return None
+
     names = list(names)
     with ThreadPoolExecutor(len(names)) as pool:
-        return dict(zip(names, pool.map(lambda name: fetch(name, place(name)), names), strict=True))
+        found = dict(zip(names, pool.map(one, names), strict=True))
+    return {name: path for name, path in found.items() if path is not None}

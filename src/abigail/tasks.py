@@ -273,6 +273,8 @@ class Tasks:
             undertaken = self._holds("undertaken_by", task, participant)
             others = [rel["target"] for rel in self._active("undertaken_by", task) if rel["target"] != participant]
             if change == "undertake":
+                if what and not others:  # they agreed to this much, and not to all that was suggested
+                    engine.revise_statement(task, _text(what, "what"), reason=because)
                 if not undertaken:
                     engine.undertake(task, participant, because=because)
             elif change == "decline":
@@ -657,7 +659,8 @@ rests on and what would be enough. When someone asks you for a piece of work tha
 a comparison or a draft, record it as yours in one call with 'found', so that you both learn if what it rested on changes. An ordinary
 answer is not such work. For yourself, take on only work you can do in these sessions with the tools you have, and then do it
 when the turn allows. For a person it is a suggestion. Never word it as something they must do or have agreed to. When they accept,
-decline, change or report on it, record that with task_change and their exact words, and do not raise it again once they have answered.
+decline, change or report on it, record that with task_change and their exact words, and
+if they take on only part of it, or another way of doing it, give that as what. And do not raise it again once they have answered.
 That work was carried out (done) and that it was enough (realised) are different. When what a result rested on changes, look again:
 say 'still enough' with your reason, or do it again and record it as realised with what you now find."""
 
@@ -691,7 +694,8 @@ def tools(capability, mind) -> tuple[list, dict]:
                    "again, and it holds. wait: with waits_for or awaits.", input_schema=schema(
                        ["task", "change", "because", "turn"], task=text, change={"type": "string", "enum": list(CHANGES)},
                        because=text, turn=text, who={"type": "string", "description": "'abigail' or 'speaker'"}, quote=text,
-                       what={"type": "string", "description": "The new wording, for reword"},
+                       what={"type": "string", "description": "The new wording, for reword. For undertake, what "
+                             "they agreed to, whenever that is not everything the task says"},
                        found={"type": "string", "description": "What was found or achieved, for done and realised"},
                        evidence=evidence, waits_for=several, awaits=text)),
         capability("task_find", "Look at the work this mind knows of. mine: Abigail's. yours: the speaker's. Give task to see one in "

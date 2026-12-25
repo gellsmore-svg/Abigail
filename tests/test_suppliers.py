@@ -54,3 +54,18 @@ def test_fetch_refuses_another_revision_and_edited_source(tmp_path, monkeypatch)
     monkeypatch.setattr(suppliers, "MANIFEST", {"thing": {"repository": "x/y", "revision": "0" * 40}})
     with pytest.raises(ValueError, match="new destination"):
         installer.fetch("thing", checkout)
+
+
+def test_only_a_supplier_that_may_be_missing_can_be(tmp_path, monkeypatch):
+    def fetch(name, checkout):
+        if name in unreachable:
+            raise subprocess.CalledProcessError(128, "git")
+        return checkout
+
+    monkeypatch.setattr(installer, "fetch", fetch)
+    unreachable = {"jethro"}
+    found = installer.fetch_all(suppliers.RUNTIME, lambda name: tmp_path / name)
+    assert set(found) == set(suppliers.RUNTIME) - {"jethro"}
+    unreachable = {"tirzah"}
+    with pytest.raises(subprocess.CalledProcessError):
+        installer.fetch_all(suppliers.RUNTIME, lambda name: tmp_path / name)

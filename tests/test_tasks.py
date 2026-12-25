@@ -73,6 +73,15 @@ def test_a_suggestion_is_not_a_commitment_until_that_person_says_so(mind, monkey
     assert runs in [refs.parse(row["ref"]).id for row in enough["rests_on"]]
 
 
+def test_agreeing_to_part_commits_to_that_part_only(mind):
+    tap = keep(mind, "The tap by the shed is off.")
+    work = tasks.open_tasks(mind)
+    task = suggest(work, "Check the tap and ring the plumber.", turn=say(mind, "What next?"), evidence=[tap])["task"]
+    taken = work.change(task, "undertake", "They said so.", say(mind, "I'll check the tap."), "speaker", quote="I'll check the tap.",
+                        what="Check the tap.")
+    assert taken["what"] == "Check the tap." and taken["undertaken by"] == ["Hana"]
+
+
 def test_a_declined_suggestion_stays_declined(mind):
     tap = keep(mind, "The tap by the shed is off.")
     work = tasks.open_tasks(mind)

@@ -23,7 +23,10 @@ def main():
     args = parser.parse_args()
     destination = args.destination.resolve()
     names = suppliers.MANIFEST if args.tools else suppliers.RUNTIME
-    for name, checkout in installer.fetch_all(names, lambda name: destination / name).items():
+    found = installer.fetch_all(names, lambda name: destination / name)
+    for name in set(names) - set(found):
+        print(f"{name} could not be fetched. {suppliers.MANIFEST[name]['may_be_missing']} Its tests are skipped.", file=sys.stderr)
+    for name, checkout in found.items():
         if args.env:
             print(f"ABIGAIL_M2_{name.upper()}_ROOT={checkout}")
             if name == "tirzah":
