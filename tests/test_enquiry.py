@@ -14,7 +14,8 @@ from abigail import enquiry, everyday, installer, retention, suppliers
 from abigail.interactive import LocalMind
 
 ROOTS = {name: os.environ.get(f"ABIGAIL_M2_{name.upper()}_ROOT") for name in suppliers.RUNTIME}
-pytestmark = pytest.mark.skipif(not all(ROOTS.values()), reason="set the five ABIGAIL_M2_*_ROOT variables")
+NEEDED = {name: root for name, root in ROOTS.items() if "may_be_missing" not in suppliers.MANIFEST[name]}
+pytestmark = pytest.mark.skipif(not all(NEEDED.values()), reason="set the five ABIGAIL_M2_*_ROOT variables")
 
 VERSES = {
     "John.15.4": {"english": "Just as no branch can bear fruit by itself unless it remains in the vine, neither can you "
@@ -30,7 +31,7 @@ QUESTION = "Do the vine and the olive tree describe the same kind of dependence?
 
 @pytest.fixture
 def mind(tmp_path, monkeypatch):
-    monkeypatch.setattr(installer, "fetch_all", lambda names, place: {name: Path(ROOTS[name]) for name in names})
+    monkeypatch.setattr(installer, "fetch_all", lambda names, place: {name: Path(ROOTS[name]) for name in names if ROOTS[name]})
     monkeypatch.setenv("ABIGAIL_PARTICIPANT", "Rowan")
     corpus = tmp_path / "corpus.json"
     corpus.write_text(json.dumps({

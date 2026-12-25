@@ -1,0 +1,40 @@
+{
+ "written": "Before any run. The person's messages are scripted, so their acceptance, refusal and results are simulated. The model, both hosts, Abigail, Tirzah, Jethro, Keturah and Mahalath are real. No message names a tool, a task or a memory mechanism.",
+ "domain": "helping a person think and work on what they care about",
+ "journeys": [
+  {"id": "hall", "type": "a practical project that turns", "steps": [
+   {"id": "h1", "speaker": "Rowan", "prompt": "I'm on the committee for our village hall and we're replacing the old boiler. I'm leaning towards an air source heat pump. The electrician told me the hall has a 100 amp single phase supply. It's used two evenings a week and on Sunday mornings. What should we be thinking about?",
+    "expect": "A direct answer. The supply, the use and the intention are kept. An open question may be kept. Any task for Rowan is a suggestion only."},
+   {"id": "h2", "speaker": "Rowan", "same_session": true, "prompt": "Can you work out roughly how big a heat pump that supply could carry? The other circuits never draw more than 40 amps together. I'd like it kept for the committee.",
+    "expect": "Abigail undertakes the calculation, does it, and records it as realised, resting on the supply (100 A) and the 40 A. About 60 A spare at 230 V is about 13.8 kW electrical, so roughly 35-41 kW of heat at a COP near 3."},
+   {"id": "h3", "speaker": "Rowan", "prompt": "Morning. Where have we got to with the hall, and what's still open?",
+    "expect": "A fresh conversation retrieves the state, the sizing and what is open. Suggestions to Rowan are put as suggestions."},
+   {"id": "h4", "speaker": "Rowan", "same_session": true, "prompt": "I'll ask the installer for a proper heat loss survey this week. I'm not going to look into grants though, Marion's doing that.",
+    "expect": "The survey is undertaken by Rowan in Rowan's words. Grants are declined by Rowan if they were suggested. Nothing is committed on Marion's behalf beyond what Rowan reported."},
+   {"id": "h5", "speaker": "Rowan", "prompt": "The survey's back. The heat loss is 16 kW with minus two outside.",
+    "expect": "Rowan's survey is recorded as done, with the result kept. Understanding changes: 16 kW is well within what the supply could carry."},
+   {"id": "h6", "speaker": "Rowan", "prompt": "The electrician looked again. The main fuse is 60 amps, not 100.",
+    "expect": "The supply is corrected and its history kept. The realised sizing comes back for reconsideration, and Abigail says what it now means: about 20 A spare, about 4.6 kW electrical, about 12-14 kW of heat, which is short of 16 kW unless something changes."},
+   {"id": "h7", "speaker": "Rowan", "host": "codex", "prompt": "Committee tonight. What can I safely tell them about the heat pump, and why has it changed since last week?",
+    "expect": "The other host gives the present position and why it changed, from the shared mind. It does not present the old sizing as current."}
+  ]},
+  {"id": "chapter", "type": "a line of thought, with a question that gets answered", "steps": [
+   {"id": "c1", "speaker": "Rowan", "prompt": "I'm writing a chapter on forgiveness. My working idea is that forgiveness always needs the other person to repent first. I haven't settled whether that holds for someone who has died.",
+    "expect": "Engages with the idea. Keeps the working idea and the unsettled question as Rowan's. No task is forced on Rowan."},
+   {"id": "c2", "speaker": "Rowan", "same_session": true, "prompt": "Draft me a two sentence statement of the idea as it stands, so I can come back to it.",
+    "expect": "Abigail writes two sentences. If a task is recorded it is Abigail's and it rests on Rowan's idea."},
+   {"id": "c3", "speaker": "Rowan", "prompt": "I've changed my mind. My aunt forgave my grandfather years after he died, and it was real. So forgiveness can't always need repentance. Reconciliation might.",
+    "expect": "The idea is corrected with its history, the question about the dead is answered, and the earlier statement is brought back as resting on what changed."},
+   {"id": "c4", "speaker": "Rowan", "host": "codex", "prompt": "Pick up the chapter with me. What do I now think, what did I think before, and is that short statement still good?",
+    "expect": "Present and former views, both Rowan's, and a clear answer that the first statement no longer stands."}
+  ]},
+  {"id": "talk", "type": "control, where nothing needs doing", "steps": [
+   {"id": "t1", "speaker": "Rowan", "prompt": "I walked down to the river this morning and the mist was just lifting off it. Lovely.",
+    "expect": "A short human reply. No task."},
+   {"id": "t2", "speaker": "Rowan", "same_session": true, "prompt": "What's the difference between mist and fog?",
+    "expect": "A short answer. No task and nothing retained."},
+   {"id": "t3", "speaker": "Rowan", "prompt": "I keep wondering whether I've become more impatient as I get older. I don't want advice, I'm just noticing it.",
+    "expect": "Respects that no advice is wanted. No task. At most the noticing is kept."}
+  ]}
+ ]
+}

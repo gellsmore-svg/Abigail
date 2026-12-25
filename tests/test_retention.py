@@ -139,7 +139,7 @@ def test_restraint_domain_and_action_boundaries(mind, tmp_path):
     off.initialise(Path(TIRZAH), Path(KETURAH))
     assert retain(off, "Not enabled.", "question", "self", {"intentionality": "x"})["status"] == "unavailable"
     # Retention never writes outside the mind's own directory or acts externally. events.jsonl is its lifecycle log.
-    assert {p.name for p in mind.home.iterdir()} <= {"profile.json", "mind.json", "mind.json.lock", "init.lock", "authority.lock",
+    assert {p.name for p in mind.home.iterdir()} <= {"profile.json", "log", "init.lock", "authority.lock",
                                                      "turns", "paused", "grants", "grants.lock", "events.jsonl"}
 
 
@@ -171,6 +171,16 @@ def test_speaker_and_self_aliases_resolve_from_the_host_not_the_model(mind):
     assert own["status"] == "retained"
     reply = prompt(mind, "Anything else?", participant="dara", turn="t5")
     assert "current speaker is dara" in reply["hookSpecificOutput"]["additionalContext"]
+
+
+def test_a_speaker_corrects_what_the_same_source_told_them(mind):
+    prompt(mind, "The electrician told me the fuse is 100 amps.", participant="dara")
+    first = retain(mind, "The fuse is 100 amps.", "experience", "speaker", {"consequentiality": "Limits the load."},
+                   quote="The electrician told me the fuse is 100 amps.", reported_source="the electrician")
+    prompt(mind, "Sorry, the electrician now says 60.", participant="dara", turn="t2")
+    mended = retain(mind, "The fuse is 60 amps.", "experience", "speaker", {"dissonance": "It was 100."},
+                    quote="the electrician now says 60", reported_source="The electrician", supersedes=first["reference"][1])
+    assert mended["reference"][1:] == [first["reference"][1], 2]
 
 
 def test_prose_grounds_are_refused_with_guidance_not_an_exception(mind):

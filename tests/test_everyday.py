@@ -7,11 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from abigail import everyday, installer, interactive, native_cognition, retention, suppliers
+from abigail import everyday, installer, interactive, native_cognition, overview, retention, suppliers
 from abigail.interactive import LocalMind
 
 ROOTS = {name: os.environ.get(f"ABIGAIL_M2_{name.upper()}_ROOT") for name in suppliers.RUNTIME}
-pytestmark = pytest.mark.skipif(not all(ROOTS.values()), reason="set the five ABIGAIL_M2_*_ROOT variables")
+NEEDED = {name: root for name, root in ROOTS.items() if "may_be_missing" not in suppliers.MANIFEST[name]}
+pytestmark = pytest.mark.skipif(not all(NEEDED.values()), reason="set the five ABIGAIL_M2_*_ROOT variables")
 
 
 @pytest.fixture
@@ -20,7 +21,7 @@ def mind(tmp_path, monkeypatch):
 
     def fetch_all(names, place):
         fetched.extend(place(name).name for name in names)
-        return {name: Path(ROOTS[name]) for name in names}
+        return {name: Path(ROOTS[name]) for name in names if ROOTS[name]}
 
     monkeypatch.setattr(installer, "fetch_all", fetch_all)
     monkeypatch.setenv("ABIGAIL_HOME", str(tmp_path / "home"))
@@ -55,6 +56,25 @@ def test_setup_then_update_keeps_memory_domain_and_name(mind, monkeypatch, capsy
     interactive.main(["journal"])
     shown = capsys.readouterr().out
     assert "experience, Rowan" in shown and "silts up every March" in shown
+
+
+def test_a_mind_works_without_jethro_and_says_what_is_missing(mind, monkeypatch):
+    monkeypatch.delenv("ABIGAIL_M2_JETHRO_ROOT", raising=False)
+    monkeypatch.setattr(installer, "fetch_all", lambda names, place: {name: Path(NEEDED[name]) for name in NEEDED})
+    made = everyday.setup(mind, domain="gardening")
+    assert "keeps no tasks" in made["without"] and "jethro" not in made["suppliers"]
+    assert "task_" not in retention.guidance(mind)
+    retention.retain(mind, "The tap is off.", "experience", "speaker", {"consequentiality": "No water."},
+                     turn=say(mind, "The tap is off."), quote="The tap is off.")
+
+    def hear(mind, prompt):
+        return mind.event({"hook_event_name": "UserPromptSubmit", "session_id": prompt, "turn_id": "t", "prompt": prompt})
+
+    assert "The tap is off." in hear(mind, "Is the tap on?")
+    assert "tap" in json.dumps(overview.now(mind))
+    (mind.home / "tasks").mkdir()
+    (mind.home / "tasks" / "records.jsonl").touch()  # a mind that came from a place with Jethro
+    assert "cannot be read, because Jethro is not installed" in hear(mind, "What is on my plate?")
 
 
 def test_a_minds_own_suppliers_win_inside_its_tool_server(mind, monkeypatch):

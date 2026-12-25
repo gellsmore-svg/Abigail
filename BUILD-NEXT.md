@@ -7,20 +7,21 @@ direction for Abigail and for its integration with its suppliers.
 
 ## Where it stands
 
-The [M3.6 report](evidence/2026-12-24-m36/REPORT.md) says what works, what was measured, what failed and what is only on paper.
+The [M3.7 report](evidence/2026-12-25-m37/REPORT.md) says what works, what was measured, what failed and what is only on paper.
 The [product model](TRACEABILITY.md) says what Abigail is for. Its [open questions](meta/open-questions.md) need a person's answer.
 
 ## Next
 
 1. **Use it for real**, for a few weeks on one domain. [First weeks](docs/first-weeks.md) says what to try and what to write down.
 2. **Settle how much to keep** (OQ-022), with a few weeks of the journal to look at.
-3. **Join up with Jethro** once 0.3 is published. [The boundary and the move](docs/jethro-and-the-agenda.md) are written against 0.2.
-4. **Move to Tirzah's record log** once it is merged, starting with a copy. [What Abigail needs](docs/persistence-requirements.md).
-5. **Work through the waiting questions when someone asks.** Genesis 1:1 is the natural first, because another waits for it.
+3. **See whether the tasks earn their place.** Note each suggestion that was welcome, unwelcome or missing. Change when they are raised, on that evidence.
+4. **Take the gaps to the suppliers:** [Jethro's](docs/jethro-and-the-agenda.md) and [Tirzah's](docs/persistence-requirements.md), removal for good first.
+5. **Follow links into SCL and Deborah** from [the navigator](docs/navigation.md), if Noah or a person needs to.
+6. **Work through the waiting questions when someone asks.** Genesis 1:1 is the natural first, because another waits for it.
 
 Take up anything else when use shows the need.
 
 ## Not now
 
 Unattended research, a continuously running service, approval of each memory, scores for coherence or pertinence, a second list of
-tasks in Abigail, a screen for looking around a mind, and adapters for hosts that nobody has tested.
+tasks in Abigail, a screen for looking around a mind, turning the waiting questions into tasks in bulk, and adapters for hosts that nobody has tested.

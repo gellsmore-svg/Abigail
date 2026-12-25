@@ -3,13 +3,18 @@
 Pertinence here is relational. A record comes to mind because it shares telling words with the message, because
 someone foresaw this kind of situation when it was kept, because it is tied to a record that came to mind, or because
 this person was talking about it lately. The reason is shown beside each record. The model still judges what matters.
+
+Work comes to mind in the same way, and also when it has changed and this person has not been told. Everything else
+stays in the wider mind and is only counted. Nothing is given twice in one conversation unless it has changed.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
+import time
 
 COMMON = frozenset("""about after again also and any anything are because been before but can could did does doing done for from
 get give good had has have help her here him his how into its just know last like made make many may more most much must need new
@@ -18,6 +23,9 @@ these they thing this those time too two use very want was way week were what wh
 your""".split())
 SHOWN = 8  # records, at most, beside the exact evidence
 ROOM = 2400  # characters
+WORK = 4  # tasks, at most
+KEEP = 14 * 86400  # seconds that a conversation's own list is kept
+BEARS = ("shares words with this message", "kept for a situation like this")
 
 
 def words(text: str) -> set[str]:
@@ -33,53 +41,50 @@ def words(text: str) -> set[str]:
     return found
 
 
-def records(mind) -> list[dict]:
-    """Every current retained record that has not been withdrawn, read in batches so that a large mind is not reread for each one."""
+def read(mind, keys) -> list[dict]:
+    """These memories as they now stand, in the order asked for. Withdrawn ones are left out."""
     from .interactive import ADMIN
-    from .retention import UNDERSTANDING, _record_refs
+    from .retention import _record_key
 
     tz, engine = mind.open()
-    refs, found = list(_record_refs(engine, ADMIN, UNDERSTANDING)), []
-    for start in range(0, len(refs), 32):
-        batch = refs[start:start + 32]
-        try:
-            texts = [item["text"] for item in engine.read_exact(ADMIN, *batch, scopes=(UNDERSTANDING,))]
-        except (tz.Bounds, tz.Unavailable):
-            texts = [engine.read(ADMIN, ref)["text"] for ref in batch]
-        found += [{"key": ref.key.removesuffix("-record"), "revision": ref.revision, **json.loads(text)}
-                  for ref, text in zip(batch, texts, strict=True)]
-    return [row for row in found if not row.get("withdrawn")]
+    found = []
+    with engine.store.indexed() as index:
+        for key, revision in index.held(keys).items():
+            record = json.loads(engine.read(ADMIN, tz.Ref("source", _record_key(key), revision))["text"])
+            found.append({"key": key, "revision": revision, **record})
+    return found
 
 
-def attend(held: list[dict], message: str, speaker: str | None) -> list[tuple[dict, str]]:
-    """The records that may bear on a message, each with the reason it came to mind."""
-    said = {row["key"]: words(row["statement"] + " " + (row.get("context") or "")) for row in held}
-    foreseen = {row["key"]: words(row.get("useful_when") or "") for row in held}
-    asked, by_key = words(message), {row["key"]: row for row in held}
-    spread = {word: sum(word in said[key] or word in foreseen[key] for key in by_key) for word in asked}
+def lately(mind, limit: int, kinds=()) -> list[dict]:
+    """The newest memories, newest first."""
+    _, engine = mind.open()
+    with engine.store.indexed() as index:
+        return read(mind, index.lately(limit, kinds=kinds))
 
-    def weight(shared):
-        return sum(math.log(1 + len(held) / spread[word]) for word in shared)
 
-    chosen: dict[str, str] = {}
-    matched = sorted(by_key, key=lambda key: (-weight(asked & (said[key] | foreseen[key])), by_key[key]["retained_at"]))
-    for key in matched[:5]:
-        if asked & said[key]:
-            chosen[key] = "shares words with this message"
-        elif asked & foreseen[key]:
-            chosen[key] = "kept for a situation like this"
-    for key in list(chosen)[:3]:
-        for _, (_, other, _) in by_key[key].get("relates", []):
-            if other in by_key:
+def attend(mind, message: str, speaker: str | None) -> list[tuple[dict, str]]:
+    """The memories that may bear on a message, each with the reason it came to mind."""
+    asked = words(message)
+    _, engine = mind.open()
+    with engine.store.indexed() as index:
+        held = index.memories()
+        spread, rows = index.telling(asked)
+        weights: dict[str, float] = {}
+        said = set()
+        for word, key, foreseen in rows:
+            weights[key] = weights.get(key, 0) + math.log(1 + held / spread[word])
+            if not foreseen:
+                said.add(key)
+        chosen = {key: "shares words with this message" if key in said else "kept for a situation like this"
+                  for key in sorted(weights, key=lambda key: (-weights[key], key))[:5]}
+        for row in read(mind, list(chosen)[:3]):
+            for _, (_, other, _) in row.get("relates", []):
                 chosen.setdefault(other, "tied to one above")
-    recent = sorted(held, key=lambda row: row["retained_at"], reverse=True)
-    sessions = {row["session"] for row in held if row["attribution"] == speaker and speaker}
-    lately = [row for row in recent if row["session"] in sessions] if speaker else recent
-    for row in lately[:4]:
-        chosen.setdefault(row["key"], f"lately, with {speaker}" if speaker else "lately")
-    for row in recent[:2]:
-        chosen.setdefault(row["key"], "lately")
-    return [(by_key[key], reason) for key, reason in chosen.items()]
+        for key in index.lately(4, speaker) if speaker else index.lately(4):
+            chosen.setdefault(key, f"lately, with {speaker}" if speaker else "lately")
+        for key in index.lately(2):
+            chosen.setdefault(key, "lately")
+        return [(row, chosen[row["key"]]) for row in read(mind, chosen)]
 
 
 def _line(row: dict, reason: str) -> str:
@@ -91,22 +96,142 @@ def _line(row: dict, reason: str) -> str:
     return line
 
 
-def brief(mind, message: str, speaker: str | None, shown=()) -> str:
-    """A short list to go with a message, leaving out records that are already shown as exact evidence."""
-    held = records(mind)
+class Given:
+    """What one conversation has been given, and what one person has been told, with the state it was in."""
+
+    def __init__(self, mind, session: str | None, speaker: str | None):
+        self.folder = mind.home / "given"
+        self.session, self.speaker = self._path("s", session), self._path("p", speaker)
+        self.here, self.told = self._read(self.session), self._read(self.speaker)
+
+    def _path(self, sort, name):
+        return self.folder / f"{sort}-{hashlib.sha256(name.encode()).hexdigest()[:24]}.json" if name else None
+
+    @staticmethod
+    def _read(path) -> dict:
+        try:
+            return json.loads(path.read_text()) if path else {}
+        except (FileNotFoundError, ValueError):
+            return {}
+
+    def save(self):
+        from .interactive import atomic
+
+        self.folder.mkdir(mode=0o700, exist_ok=True)
+        for path, held in ((self.session, self.here), (self.speaker, self.told)):
+            if path:
+                atomic(path, held)
+
+    @staticmethod
+    def forget(mind, session: str) -> None:
+        """A conversation that starts, or whose text was shortened, no longer has what it was given."""
+        folder = mind.home / "given"
+        for path in folder.glob("s-*.json"):
+            if time.time() - path.stat().st_mtime > KEEP or path == Given(mind, session, None).session:
+                path.unlink(missing_ok=True)
+
+
+def _work(mind, message: str, speaker: str | None, near: set[str], given: Given) -> list[str]:
+    """Tasks worth a thought now, each with the reason, and a count of the rest."""
+    from . import tasks
+
+    if not tasks.begun(mind):
+        return []
+    if not tasks.root(mind):
+        return ["This mind has tasks, and they cannot be read, because Jethro is not installed here. If the person asks about work, say so."]
+    work = tasks.open_tasks(mind)
+    work.catch_up()
+    with work.still():
+        return _in_view(mind, work, message, speaker, near, given)
+
+
+def _in_view(mind, work, message, speaker, near, given) -> list[str]:
+    from . import refs, tasks
+
+    asked, them = words(message), tasks.person(speaker) if speaker else None
+    now, again, rest = [], [], 0
+    for task in work.held["tasks"]:
+        standing = work.standing(task)
+        if standing in tasks.CLOSED:
+            continue
+        cited = {ref.id for ref in (refs.mine(mind, text, "memory") for text in work.cited(task)) if ref}
+        bears = bool(cited & near) or len(asked & words(work.wording(task))) >= 2
+        name = f"task {task}"
+        if given.here.get(name) == standing:
+            again += [task] if bears else []
+            continue
+        whose = work.whose(task)
+        fresh = given.told.get(name) != standing
+        if bears:
+            reason = "bears on this message"
+        elif fresh and standing == "to reconsider" and whose & {them, tasks.ME}:
+            reason = "what it rested on has changed"
+        elif fresh and them in whose:
+            reason = "not yet put to them" if standing == "suggested" else "theirs, and it has changed"
+        else:
+            rest += 1
+            continue
+        now.append((not bears, task, standing, reason))
+    lines = []
+    for _, task, standing, reason in sorted(now)[:WORK]:
+        shown = work.describe(task)
+        who = "; ".join(f"{part} {', '.join(shown[part])}" for part in ("undertaken by", "suggested to") if part in shown)
+        why = "; ".join(shown.get("reconsider_because") or shown["why"])
+        lines.append(f"- {task} [{standing}{'; ' + who if who else ''}; {reason}] {shown['what']} Why: {why[:300]} "
+                     f"Enough when: {'; '.join(shown['enough_when'])[:200]}")
+        given.here[f"task {task}"] = given.told[f"task {task}"] = standing
+    rest += max(0, len(now) - WORK)
+    said = []
+    if lines:
+        said.append("Work in view. A suggestion is not a commitment. Speak of one only if it serves what this person is doing now.")
+        said += lines
+    if again:
+        said.append("Also bearing on this, as given earlier: " + ", ".join(again) + ".")
+    if rest:
+        said.append(f"The wider mind holds {rest} more open task{'s' if rest > 1 else ''}. task_find shows them.")
+    return said
+
+
+def brief(mind, message: str, speaker: str | None, shown=(), session: str | None = None) -> str:
+    """A short list to go with a message. What the conversation already has is named and not repeated."""
+    _, engine = mind.open()
+    with engine.store.indexed() as index:
+        held, evidence = index.memories(), index.held(shown)
     if not held:
         return "Memory holds nothing yet, so there is nothing to recall."
-    lines, room = [], ROOM
-    for row, reason in attend(held, message, speaker):
-        if row["key"] in shown or len(lines) == SHOWN:
+    given = Given(mind, session, speaker)
+    lines, again, room = [], [], ROOM
+    near = set(evidence)
+    for row, reason in attend(mind, message, speaker):
+        key, revision = row["key"], row["revision"]
+        if reason in BEARS:
+            near.add(key)
+        if key in shown or len(lines) == SHOWN:
             continue
-        line = _line(row, reason)
+        before = given.here.get(key)
+        if before == revision:
+            again += [key] if reason in BEARS else []
+            continue
+        line = _line(row, "changed since you were given it" if before else reason)
         if len(line) > room:
             continue
         room -= len(line)
         lines.append(line)
-    left = len(held) - len(lines) - len(set(shown) & {row["key"] for row in held})
+        given.here[key] = revision
+    given.here |= evidence
+    left = held - len([key for key in given.here if not key.startswith("task ")])
     scope = "That is all that memory holds, so recall would find nothing more." if left <= 0 else (
         f"Memory holds {left} more. Use recall only if you need something that is not here.")
-    return ("Also in memory. Each is evidence of what was said or thought then, not established truth. "
-            "Use one only where it bears on this message.\n" + "\n".join(lines) + "\n" if lines else "") + scope
+    said = []
+    if lines:
+        said.append("Also in memory. Each is evidence of what was said or thought then, not established truth. "
+                    "Use one only where it bears on this message.")
+        said += lines
+    if again:
+        said.append("Given earlier in this conversation, and still current: " + ", ".join(again) + ".")
+    try:
+        work = _work(mind, message, speaker, near, given)
+    except Exception as error:  # memory is still of use without the tasks
+        work = [f"The task list could not be read ({type(error).__name__}). If the person asks about work, say so."]
+    given.save()
+    return "\n".join([*said, scope, *work])

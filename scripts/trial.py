@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Lock
 
-from abigail import agenda, enquiry, everyday, retention
+from abigail import agenda, enquiry, everyday, retention, tasks
 from abigail.interactive import LocalMind
 
 SEEDING = Lock()  # the speaker is named in the environment, which the journeys share
@@ -180,6 +180,9 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=Non
                 row["enquiries"] = [desk.read(item["enquiry"]) for item in desk.listing()]
             if waiting:
                 row["agenda"] = agenda.Agenda(mind)._decided()
+            if tasks.begun(mind):
+                work = tasks.Tasks(mind)
+                row["tasks"] = [work.find(task=key) for key in work.held["tasks"]]
         records.append(row)
         if crowd and not plain and len(records) == 1:
             with SEEDING:

@@ -10,11 +10,14 @@ import os
 import re
 import secrets
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from contextlib import contextmanager
+from functools import lru_cache
 from pathlib import Path
 
 from . import installer, suppliers
@@ -60,8 +63,9 @@ def atomic(path: Path, data: dict) -> None:
             temporary.unlink(missing_ok=True)
 
 
+@lru_cache(maxsize=64)
 def supplier(path: str, expected: str) -> None:
-    """Verify a supplier checkout and make its source importable."""
+    """Verify a supplier checkout, once in each process, and make its source importable."""
     root = Path(path)
     revision = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True, timeout=5).strip()
     modified = subprocess.check_output(
@@ -81,12 +85,27 @@ class LocalMind:
         self.home = home.resolve()
         self.profile = self.home / "profile.json"
         self.paused = self.home / "paused"
+        self.document = self.home / "mind.json"  # where a mind was kept before the record log
+        self.log = self.home / "log"
+        self._engines: dict = {}
 
     def open(self):
         config = json.loads(self.profile.read_text())
         supplier(config["tirzah"], TIRZAH)
         consumer = load_consumer(Path(config["tirzah"]))
-        return consumer, consumer.open_json(self.home / "mind.json", administrator=ADMIN)
+        return consumer, self._engine(consumer)
+
+    def _engine(self, consumer):
+        """This mind's engine, over Tirzah's record log."""
+        from .mind_log import open_log
+
+        if self.document.exists() and not (self.log / "records.jsonl").exists():
+            raise ValueError("This mind is still in its earlier store. Run 'abigail setup' to move it. Nothing is lost.")
+
+        thread = threading.get_ident()  # each thread has its own handle on the log
+        if thread not in self._engines or not self._engines[thread].store.index.path.exists():
+            self._engines[thread] = open_log(consumer, self.log, administrator=ADMIN)
+        return self._engines[thread]
 
     def initialise(self, tirzah: Path, keturah: Path) -> None:
         config = {"tirzah": str(tirzah.resolve()), "keturah": str(keturah.resolve())}
@@ -100,26 +119,27 @@ class LocalMind:
                     raise ValueError("This mind already has a different supplier configuration.")
                 return
             consumer = load_consumer(Path(config["tirzah"]))
-            engine = consumer.open_json(self.home / "mind.json", administrator=ADMIN)
+            engine = self._engine(consumer)
             with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
                 change.grant(READER, MEMORY, {"read"})
                 change.grant(READER, PROPOSALS, {"read", "write"})
             atomic(self.profile, config)
 
-    def upgrade_suppliers(self, tirzah: Path, keturah: Path) -> None:
-        """Point an existing local mind at the reviewed pins after verifying its store."""
+    def upgrade_suppliers(self, tirzah: Path, keturah: Path) -> dict | None:
+        """Point an existing local mind at the reviewed pins, moving it to the record log if it is not there yet."""
         config = {"tirzah": str(tirzah.resolve()), "keturah": str(keturah.resolve())}
         supplier(config["tirzah"], TIRZAH)
         supplier(config["keturah"], KETURAH)
         with exclusive_lock(self.home / "authority.lock"), exclusive_lock(self.home / "init.lock"):
             profile = json.loads(self.profile.read_text())
-            store = self.home / "mind.json"
-            if not store.is_file():
-                raise ValueError("The existing mind store is missing.")
             consumer = load_consumer(tirzah)
-            engine = consumer.open_json(store, administrator=ADMIN)
+            from .moving import move
+
+            moved = move(self, consumer)
+            engine = self._engine(consumer)
             engine.read_exact(READER, scopes=(MEMORY,))
             atomic(self.profile, {**profile, **config})
+        return moved
 
     def capture(self, key: str, text: str, replace: bool = False):
         tz, engine = self.open()
@@ -201,7 +221,7 @@ class LocalMind:
                 engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
             if (name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}
-                    or name.startswith(("abigail.enquiry_", "abigail.agenda_"))):
+                    or name.startswith(("abigail.enquiry_", "abigail.agenda_", "abigail.task_"))):
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 
@@ -298,6 +318,10 @@ class LocalMind:
         from . import retention
 
         context = None
+        if name == "SessionStart":
+            from .attention import Given
+
+            Given.forget(self, session)
         if retention.settings(self).get("enabled"):
             handle = retention.observe(self, event)
             if handle and name == "Stop":
@@ -332,21 +356,13 @@ class LocalMind:
         kept = [json.loads(line) for line in lines if line.startswith("{") and line.endswith("}")]
         return [{name: row[name] for name in ("event", "session", "turn")} for row in kept]
 
-    def capacity(self) -> dict:
-        """How much of the store's present limit is used. Tirzah sets the limit, and a later version may lift it."""
-        self.open()
-        store = sys.modules.get("tirzah.experimental.semantic_store")
-        limit = getattr(store, "MAX_STORE_BYTES", None) or getattr(store, "MAX_STATE_BYTES", None)
-        used = (self.home / "mind.json").stat().st_size if (self.home / "mind.json").exists() else 0
-        return {"used": used, "limit": limit, "full": round(used / limit, 3) if limit else 0.0}
-
-    def nearly_full(self) -> str:
-        """What a session has to know when little room is left. Empty until then."""
-        full = self.capacity()["full"]
-        if full < 0.8:
-            return ""
-        return (f" This mind's store is {full:.0%} full. At 100% it can recall but keep nothing new. "
-                "Tell the person so once in this session, briefly, and say that `abigail doctor` explains it.")
+    def store(self) -> dict:
+        """How much this mind holds, and the room on its disk. Tirzah's record log sets no limit of its own."""
+        _, engine = self.open()
+        with engine.store.indexed() as index:
+            held = index.memories()
+        return {"memories": held, "bytes": (self.log / "records.jsonl").stat().st_size,
+                "revision": engine.store.revision(), "free_bytes": shutil.disk_usage(self.home).free}
 
     def claude_config(self, *, cognition=False, mahalath=None, milcah=None, deborah=None) -> dict:
         command = self.command("mcp")
@@ -532,12 +548,15 @@ class LocalMind:
                 input_schema={
                     "type": "object",
                     "properties": {
-                        "statement": text, "kind": {"type": "string", "enum": list(retention.KINDS)},
+                        "statement": {"type": "string", "description": f"One understanding, in at most {retention.MAX_STATEMENT} "
+                                      "characters. Work that is longer is kept as several"}, "kind": {"type": "string", "enum": list(retention.KINDS)},
                         "attribution": {"type": "string", "description": "'speaker' for the person in this "
                                         "conversation (quote their exact words) or 'self' for your own understanding"},
                         "quote": text,
-                        "reported_source": text,
-                        "context": {"type": "string", "description": "A material scope or applicability qualification"},
+                        "reported_source": {"type": "string", "description": "Whoever told the speaker, as named in the quote. Give the "
+                                            "same one when their report is corrected"},
+                        "context": {"type": "string", "description": "A material scope or applicability qualification, "
+                                    f"in at most {retention.MAX_CONTEXT} characters"},
                         "useful_when": {"type": "string", "description": "A later situation that would call for this, "
                                         "in the words someone might use then"},
                         "concept": {"type": "string", "pattern": "^" + retention.CONCEPT.pattern + "$",
@@ -640,8 +659,12 @@ class LocalMind:
                         return {"status": "refused", "reason": str(error)}
 
                 handlers["abigail.select_inquiry"] = select
-        from . import agenda, enquiry, everyday
+        from . import agenda, enquiry, everyday, tasks
 
+        if not read_only and retention.settings(self).get("enabled") and tasks.root(self):
+            declared, handled = tasks.tools(capability, self)
+            tools.extend(declared)
+            handlers.update(handled)
         if not read_only and retention.settings(self).get("enabled") and agenda.received(self):
             declared, handled = agenda.tools(capability, self)
             tools.extend(declared)
@@ -651,7 +674,7 @@ class LocalMind:
             declared, handled = enquiry.tools(capability, self)
             tools.extend(declared)
             handlers.update(handled)
-        registry = Registry([manifest("abigail", version="m3.5", capabilities=tools)])
+        registry = Registry([manifest("abigail", version="m3.7", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
             schema = tool["inputSchema"]
@@ -711,7 +734,8 @@ class LocalMind:
                 automatic.append("abigail.select_inquiry")
             if enquiry.configured(self):
                 automatic.extend(f"abigail.enquiry_{name}" for name in enquiry.ACTIONS)
-            automatic.extend(("abigail.agenda_find", "abigail.agenda_decide"))
+            automatic.extend(("abigail.agenda_find", "abigail.agenda_decide", "abigail.task_suggest", "abigail.task_change",
+                              "abigail.task_find"))
             overrides = ",".join(f'"{tool}"={{approval_mode="approve"}}' for tool in automatic)
             config.extend(("-c", "mcp_servers.abigail.tools={" + overrides + "}"))
         executable = [
@@ -940,7 +964,7 @@ def main(argv=None):
                 engine.read(READER, ref) for ref in engine.list_latest(READER, PROPOSALS, "work", limit=16)
             ]
         else:
-            from . import retention
+            from . import retention, tasks
 
             data = {
                 "mind": str(mind.home),
@@ -948,11 +972,13 @@ def main(argv=None):
                 "tirzah": TIRZAH,
                 "keturah": KETURAH,
                 "retention": retention.settings(mind),
-                "store": {**mind.capacity(), "note": "A supplier limit. When it is full, recall still works and nothing "
-                          "new is kept. Back up the mind, and start another for a new subject."},
+                "store": mind.store(),
                 "events": mind.events(),
             }
             if action == "doctor":
+                data["store"] |= engine.store.check()
+                if tasks.begun(mind) and tasks.root(mind):
+                    data["tasks"] = tasks.open_tasks(mind).engine.store.verify()
                 supplier(json.loads(mind.profile.read_text())["keturah"], KETURAH)
                 data["hosts"] = everyday.host_versions()
                 data["suppliers"] = {name: str(installer.verify(name, path))

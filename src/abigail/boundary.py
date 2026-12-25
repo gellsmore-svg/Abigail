@@ -228,5 +228,5 @@ def fingerprint(hub, members):
     return tuple(
         signature(path)
         for mind in [hub, *members]
-        for path in (mind.profile, mind.paused, mind.home / "mind.json")
+        for path in (mind.profile, mind.paused, mind.log / "records.jsonl")
     )

@@ -2,14 +2,21 @@
 
 import hashlib
 import json
-import os
 import re
 from pathlib import Path
 
 import pytest
-from test_enquiry import VINE, claim, conclude, mind, reads, turn, work  # noqa: F401  (mind is a fixture)
+from test_enquiry import (  # noqa: F401  (mind is a fixture)
+    NEEDED,
+    VINE,
+    claim,
+    conclude,
+    mind,
+    reads,
+    turn,
+    work,
+)
 
-from abigail import suppliers
 from abigail.agenda import NATURES, Agenda, nature
 
 SOURCE = Path(__file__).parents[1] / "design-work" / "inquiries" / "cbo-rs-2026-12" / "questions.json"
@@ -18,7 +25,7 @@ ITEMS = json.loads(SOURCE.read_text(encoding="utf-8"))["items"]
 LIGHT = "agenda:rs-model:proposition-rs-creation-light-heart"
 CREATOR = "agenda:cbo-concepts:creator-creature"
 needs_suppliers = pytest.mark.skipif(
-    not all(os.environ.get(f"ABIGAIL_M2_{name.upper()}_ROOT") for name in suppliers.RUNTIME),
+    not all(NEEDED.values()),
     reason="set the five ABIGAIL_M2_*_ROOT variables")
 
 

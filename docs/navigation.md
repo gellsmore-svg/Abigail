@@ -1,31 +1,43 @@
 # Looking around in a mind
 
-What a visual navigator such as Noah would need, and what Abigail already gives. No screen is designed here.
+`abigail.navigation.v1`, a read-only contract in `src/abigail/navigation.py`. Noah, or anything else that shows a mind, can be built on it.
+Nothing is stored for it, so it cannot disagree with what the owners hold.
 
-A navigator starts from anything in the mind and asks the same six questions. What is it? Why is it held? Where did it come from? How has it
-changed? What is it connected to? What could be looked at next?
+```bash
+abigail look u-3bdbe56ed4cbe34f              # a memory key, a task, an agenda item, an enquiry, or a full reference
+abigail look task-0f31c2a97d5e --depth 3     # everything within three steps, with the way there
+abigail look … --json                        # the same for a program
+```
 
-| To navigate | Given now, as JSON | Missing |
-| --- | --- | --- |
-| Memory: claim, inference, question, dissonance | `abigail show KEY`: words, whose, grounds, links, what rests on it, earlier versions, why it was kept, when it is useful | |
-| Perspective | `attribution` on each memory | Several people's positions on one thing, side by side |
-| Pertinence | `pertinence`, `context`, `useful_when` | Why something came to mind in one turn is shown to the model and not stored |
-| Concept and meaning | `ontology-concepts`, `ontology-list`; Mahalath for senses | One identity across Abigail's concepts and Mahalath's senses |
-| Enquiry | `enquiry_read` within a session | A command for a person |
-| Waiting question | `abigail agenda --item ID` | |
-| Scrutiny | The record's key, through `inspect-inquiry` | A plain summary |
-| Entity, event, circumstance | Only as words inside memories | Tirzah's entity identities |
-| Intention, outcome | SCL's model | A link from a memory to an intention |
-| Task, undertaking | | Jethro: `jethro.navigation.v2` |
-| Process and its execution | | Deborah and Jethro |
+## References
+
+`service[:mind]/kind/id[@revision]`, for example `abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2`. The service owns the thing. The mind is
+named where an identifier could mean something else in another mind, and it stays the same through backup and moving. Without a revision, the
+reference means the thing as it now stands. A reference is an address: it gives no permission, and does not say that the thing is true.
+
+| Service | Kinds that can be followed |
+| --- | --- |
+| `abigail` | `memory`, `question` (on the agenda), `enquiry`, `change` (one saved change of the mind) |
+| `jethro` | `task`, `intent`, `outcome`, `participant`, `result`, `process` |
+| `mahalath` | `meaning` |
+| `ed` | `passage`. It leads to the enquiries that consulted it. Ed holds the text |
+| `scl`, `deborah`, `milcah`, `keturah` | Named, with a note of where to ask. They cannot be followed from here yet |
+
+## What comes back
+
+| Part | Says |
+| --- | --- |
+| `ref`, `service`, `kind`, `title` | Which thing, and whose |
+| `current` | Whether this is how it now stands. Nothing, where only the owner knows |
+| `about` | The owner's own particulars |
+| `links` | `type`, `to`, `title`, `basis` (who recorded the link) and `standing` |
+| `more`, `complete` | Whether a limit left anything out |
 
 ## Rules for the interface
 
-- Every node has an owner, a kind, an identifier and a revision. Each supplier serves its own nodes, and nobody keeps a copy.
-- A link says who asserted it, on what grounds, and whether it is current. A guessed link is never drawn like an asserted one.
-- Ask for a node and its neighbours, within a limit, and be told when there is more. No call returns the whole mind.
+- Each service answers for its own things, and nobody keeps a copy.
+- A link says who recorded it. A suggestion, or grounds that have since changed, is marked as such in `standing`.
+- Every call has a limit, and says when there is more.
 - What is unknown is shown as unknown. Contradictions stay visible. There is no score for coherence or pertinence.
-- Reading changes nothing. Correcting and withdrawing go through the commands a person already has.
+- Reading changes nothing. Correcting, withdrawing and answering for a task go through their own commands.
 - Nothing about colour, layout or gestures belongs in a service.
-
-`abigail show` is the first piece. Next come positions side by side, and enquiries for a person to read. Entities wait for Tirzah.

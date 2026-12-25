@@ -12,7 +12,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import agenda, controls, enquiry, installer, optional, retention, suppliers
+from . import (
+    agenda,
+    controls,
+    enquiry,
+    installer,
+    navigation,
+    optional,
+    overview,
+    refs,
+    retention,
+    suppliers,
+    tasks,
+)
 from .interactive import ADMIN, MEMORY, READER, LocalMind, atomic, exclusive_lock
 
 COGNITION = ("mahalath", "milcah", "deborah")
@@ -69,7 +81,7 @@ def lexicon_for(mind: LocalMind, mahalath: Path):
 
 def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=None, corpus=None) -> dict:
     """Install or update one mind. Memory, history and the retention domain are kept."""
-    existing = mind.profile.is_file()
+    existing, moved = mind.profile.is_file(), None
     if not existing and not domain:
         raise ValueError("Describe what this mind may remember, for example --domain 'My research and projects'.")
     if participant is not None:
@@ -81,7 +93,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
     directory = Path(directory) if directory else base() / "suppliers"
     found = installer.fetch_all(suppliers.RUNTIME, lambda name: directory / f"{name}-{suppliers.revision(name)[:12]}")
     if existing:
-        mind.upgrade_suppliers(found["tirzah"], found["keturah"])
+        moved = mind.upgrade_suppliers(found["tirzah"], found["keturah"])
     else:
         mind.initialise(found["tirzah"], found["keturah"])
     with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"):
@@ -92,6 +104,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
         if ed is not None:
             profile["ed"] = {"command": str(Path(ed).absolute()), "corpus": str(Path(corpus).resolve())}
         atomic(mind.profile, profile)
+    refs.instance(mind)
     if domain or not existing:
         retention.configure(mind, True, domain)
     open_meanings(mind, found["mahalath"])
@@ -100,6 +113,9 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
         "domain": retention.settings(mind).get("domain"), "retention": retention.settings(mind)["enabled"],
         "participant": json.loads(mind.profile.read_text()).get("participant"),
         "suppliers": {name: suppliers.revision(name) for name in found}, "ed": enquiry.configured(mind),
+        **({"moved": moved} if moved else {}),
+        **({} if "jethro" in found else {"without": "Jethro could not be fetched, so this mind keeps no tasks. Everything else works. "
+                                         + suppliers.MANIFEST["jethro"]["may_be_missing"]}),
         "next": "Run 'abigail claude' or 'abigail codex' in a project directory.",
     }
 
@@ -124,7 +140,8 @@ def claude_command(mind: LocalMind, arguments=()) -> list[str]:
     files = mind.claude_files(mind.home / "host" / "claude", **_ready(mind))
     allowed = ",".join("mcp__abigail__abigail_" + name for name in
                        ("recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny",
-                        "finish_scrutiny", "withdraw", *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide"))
+                        "finish_scrutiny", "withdraw", *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide",
+                        "task_suggest", "task_change", "task_find"))
     # The = forms matter: the host reads a separate word after these options as another value.
     return ["claude", f"--mcp-config={files['mcp']}", f"--settings={files['settings']}",
             f"--append-system-prompt-file={files['guidance']}", f"--allowedTools={allowed}", *arguments]
@@ -198,10 +215,40 @@ def commands(actions) -> None:
             command.add_argument("statement")
     actions.add_parser("backup", help="Save this mind in one file.").add_argument("file", type=Path)
     actions.add_parser("restore", help="Bring a mind back from a backup.").add_argument("file", type=Path)
+    actions.add_parser("now", help="What this mind understands, attends to, does and suggests.").add_argument("--json", action="store_true")
+    look = actions.add_parser("look", help="Look at one thing, and what it is tied to.")
+    look.add_argument("ref", help="A memory key, a task, an agenda item, or a full reference.")
+    look.add_argument("--depth", type=int, help="Follow the links this many steps.")
+    look.add_argument("--limit", type=int, default=30)
+    look.add_argument("--json", action="store_true")
+    work = actions.add_parser("tasks", help="List the work this mind knows of.")
+    work.add_argument("view", nargs="?", default="open", choices=tasks.VIEWS)
+    work.add_argument("--json", action="store_true")
+    one = actions.add_parser("task", help="See one task, or answer for your own part in it.")
+    one.add_argument("task")
+    one.add_argument("answer", nargs="?", choices=tuple(ANSWERS))
+    one.add_argument("words", nargs="?", help="Your reason, or what you did.")
     agenda.commands(actions)
 
 
-ACTIONS = ("setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
+ANSWERS = {"accept": "undertake", "decline": "decline", "done": "done", "enough": "realised", "release": "release"}
+
+
+def answer(mind: LocalMind, args) -> str:
+    """A person's own part in one task, given at the command line."""
+    work = tasks.open_tasks(mind)
+    work.catch_up()
+    if args.answer:
+        os.environ.update(_environment(mind))
+        if not args.words:
+            raise ValueError("Say why, or what you did, in a few words.")
+        work.change(args.task, ANSWERS[args.answer], args.words, who="speaker", found=args.words)
+    seen = work.find(task=args.task)
+    lines = overview.task_lines(seen) + ["", "  History"]
+    return "\n".join(lines + [f"  {row['at'][:16].replace('T', ' ')}  {row['what']}: {row['because']}" for row in seen["history"]])
+
+
+ACTIONS = ("now", "look", "tasks", "task", "setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
 
 
 def execute(mind: LocalMind, args, rest) -> None:
@@ -210,6 +257,24 @@ def execute(mind: LocalMind, args, rest) -> None:
         if args.action == "setup":
             print(json.dumps(setup(mind, domain=args.domain, participant=args.participant,
                                    directory=args.suppliers, ed=args.ed, corpus=args.ed_corpus), indent=2, ensure_ascii=False))
+        elif args.action == "now":
+            found = overview.now(mind)
+            print(json.dumps(found, indent=2, ensure_ascii=False) if args.json else overview.written(found))
+        elif args.action == "look":
+            seen = navigation.Navigator(mind)
+            seen = seen.walk(args.ref, args.depth, args.limit) if args.depth else seen.look(args.ref, args.limit)
+            print(json.dumps(seen, indent=2, ensure_ascii=False) if args.json else navigation.shown(seen))
+        elif args.action == "tasks":
+            os.environ.update(_environment(mind))
+            found = {"tasks": []}
+            if tasks.begun(mind):
+                work = tasks.open_tasks(mind)
+                work.catch_up()
+                found = work.find(args.view, limit=20)
+            print(json.dumps(found, indent=2, ensure_ascii=False) if args.json else "\n".join(
+                line for row in found["tasks"] for line in overview.task_lines(row)) or "Nothing here.")
+        elif args.action == "task":
+            print(answer(mind, args))
         elif args.action == "agenda":
             print(json.dumps(agenda.execute(mind, args), indent=2, ensure_ascii=False))
         elif args.action in ("show", "withdraw"):

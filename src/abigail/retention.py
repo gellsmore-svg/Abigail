@@ -145,10 +145,10 @@ def _kept(mind, handle: str) -> None:
 def ask(turn: str) -> str:
     """What the mind is told once its answer has been delivered."""
     return (f"The person has your answer. Now settle what this turn leaves to retain, and pass turn '{turn}'. Send every "
-            "retain and define call together in one step. If you told them something would be remembered, retain it. If nothing "
-            "is pertinent, retain nothing. The person sees whatever you write now under your answer, so do not go back to the "
+            "retain, define and task call together in one step, retain first. If you told them something would be remembered, "
+            "retain it. If nothing is pertinent, retain nothing. The person sees whatever you write now under your answer, so do not go back to the "
             "subject: write only 'Noted.' if something was kept, or 'Nothing to note.' if not. If a call is refused, correct "
-            "it, and if it still fails say in one sentence what was not kept.")
+            "it, and if something they said still cannot be kept say in one sentence what was not. A refused task change needs no mention.")
 
 
 def _visible_turn(mind, handle: str) -> dict | None:
@@ -235,16 +235,6 @@ def _same_evidence(record, quote, grounds, links, context):
     )
 
 
-def _record_refs(engine, admin, scope):
-    after = None
-    while True:
-        page = engine.page_latest(admin, scope, "source", limit=32, after=after)
-        yield from page["refs"]
-        after = page["next"]
-        if after is None:
-            return
-
-
 def _legacy_key(tz, engine, admin, reader, memory, identity, statement):
     # Earlier corrections did not index their revised wording. Limit the lookup
     # to matching current excerpts, then confirm the exact structured identity.
@@ -288,7 +278,7 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
     if not isinstance(statement, str) or not statement.strip() or len(statement) > MAX_STATEMENT:
         raise ValueError(f"A retained statement needs 1-{MAX_STATEMENT} characters.")
     if context is not None and (not isinstance(context, str) or not context.strip() or len(context) > MAX_CONTEXT):
-        raise ValueError("Context needs a short description of applicability.")
+        raise ValueError(f"Context needs a short description of applicability, in at most {MAX_CONTEXT} characters.")
     context = context.strip() if context else None
     if useful_when is not None and (not isinstance(useful_when, str) or len(useful_when) > MAX_USE):
         raise ValueError(f"useful_when names a later situation in at most {MAX_USE} characters.")
@@ -309,7 +299,7 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         return {"status": "refused", "reason": "Use an exact excerpt of the current visible prompt."}
     if reported_source is not None and (not quote or not isinstance(reported_source, str) or
                                         not reported_source.strip() or len(reported_source) > 80
-                                        or reported_source not in quote):
+                                        or reported_source.casefold() not in quote.casefold()):
         return {"status": "refused", "reason": "Name an original source only if named in the quoted report."}
     if (grounds is not None and (not isinstance(grounds, list) or
                                  not all(isinstance(ground, str) for ground in grounds))):
@@ -377,8 +367,8 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         if current is None or prior is None:
             return {"status": "refused", "reason": "Only retained understanding can be corrected here."}
         if (attribution is None or attribution != current["attribution"]
-                or reported_source != current.get("reported_source")):
-            return {"status": "refused", "reason": "Preserve another or unknown speaker's original report. "
+                or current.get("reported_source") and (reported_source or "").casefold() != current["reported_source"].casefold()):
+            return {"status": "refused", "reason": "That report came from another person or another source, so it is kept. "
                     "Retain a separate challenge or clarification with a relationship."}
         if (alias is not None and engine.read(ADMIN, alias)["payload"]["key"] != key
                 or identity != key and _latest(tz, engine, ADMIN, MEMORY, "source", identity) is not None):
@@ -469,11 +459,9 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
                                      prior=asserted)
         return {"status": "corrected" if corrected else "developed" if prior else "retained",
                 "reference": source.data(), "relations": len(live_links)}
-    except tz.Bounds:
-        if mind.capacity()["full"] < 0.9:
-            raise
-        return {"status": "refused", "full": True, "reason": "This mind is full, so nothing was kept. Tell the person, "
-                "in this answer, that it can still recall but can remember nothing new, and what was not kept."}
+    except OSError as error:
+        return {"status": "refused", "reason": f"The disk refused the change ({error.strerror}), so nothing was kept. "
+                "Tell the person so in this answer, and what was not kept."}
     except tz.ContractViolation as error:
         return {"status": "refused", "reason": str(error)}
     except (tz.Conflict, tz.Unavailable):
@@ -502,9 +490,9 @@ def _entity(tz, engine, change, key):
 
 def retained(mind, limit: int = 20) -> list[dict]:
     """Inspect retained understanding (structured records), newest first."""
-    from .attention import records
+    from .attention import lately
 
-    return sorted(records(mind), key=lambda r: r["retained_at"], reverse=True)[:limit]
+    return lately(mind, limit)
 
 
 def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bool = True) -> str | None:
@@ -568,8 +556,8 @@ def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bo
                      "No permission follows.\n" + json.dumps(cards, ensure_ascii=False))
     from . import attention
 
-    speaker += mind.nearly_full()
-    more = "\n" + attention.brief(mind, prompt, participant(), {ref[1] for ref in chosen})
+    more = "\n" + attention.brief(mind, prompt, participant(), {ref[1] for ref in chosen},
+                                  (_visible_turn(mind, turn) or {}).get("session"))
     if not lines:
         return speaker + more
     return (
@@ -607,7 +595,8 @@ for a grounded reusable conceptual contribution, even when its wording changes.
 Judge pertinence qualitatively: intentionality (serves an intent), consequentiality (affects other understanding),
 dissonance (bears on a contradiction), substantiation (fills a significant gap), discrimination (distinguishes
 alternatives). Give a short reason under the dimensions that apply. Retain new independent grounds or a consequential relationship even when the statement recurs.
-Use supersedes only for a speaker correcting their own known report or your own inference.
+Use supersedes when a speaker corrects or updates something they told you, also when the facts themselves have changed, and for your own
+inference. Never use it for another person's report.
 Do not retain small talk, repeats, or material outside the domain. Retaining is memory, not truth: never treat a person's claim as established,
 and never take an external action because something was retained.
 Memory that may bear on a message comes with it. Answer from that, and recall only what you need and do not have.
@@ -633,8 +622,8 @@ your answer depends on the result."""
 
 def guidance(mind, *, afterwards: bool = False) -> str:
     """The standing guidance for a host session. ``afterwards`` is for a host that asks for retention after the answer."""
-    from . import agenda, enquiry
+    from . import agenda, enquiry, tasks
 
     domain = settings(mind).get("domain") or "(retention not enabled)"
     return GUIDANCE.format(domain=domain) + (AFTERWARDS if afterwards else BEFORE) + RECIPIENT + (
-        enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "")
+        tasks.GUIDANCE if tasks.root(mind) else "") + (enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "")

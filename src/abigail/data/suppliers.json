@@ -1,7 +1,7 @@
 {
   "tirzah": {
     "repository": "gellsmore-svg/tirzah",
-    "revision": "7c1a82c5535f7c15f08f74fa9bdca7e24492a74e",
+    "revision": "21c8b7daefd6a2e58945b6f4bb19f4f2c58c32c0",
     "consumer_api": 1,
     "features": [
       "scoped-source-search-1",
@@ -12,7 +12,9 @@
       "multi-seed-relational-discovery",
       "current-exact-reads",
       "authorised-adopted-contract-in-transaction"
-    ]
+    ],
+    "integration": "Merged to main.",
+    "record_log": "tirzah.record_log.RecordLog"
   },
   "keturah": {
     "repository": "gellsmore-svg/keturah",
@@ -42,6 +44,15 @@
     "optional": true,
     "selection": "deborah.runtime.pertinence.assess",
     "integration": "On the supplier's main."
+  },
+  "jethro": {
+    "repository": "gellsmore-svg/Jethro",
+    "revision": "a7428274c3eae84183c9dd634a228c9c7186177f",
+    "entry_point": "jethro.engine.Engine",
+    "contract": "jethro.public.v2",
+    "optional": true,
+    "integration": "Merged to main.",
+    "may_be_missing": "Its repository is private, so only people with access to it can fetch it."
   },
   "scl": {
     "repository": "gellsmore-svg/SCL",

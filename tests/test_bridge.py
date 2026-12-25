@@ -237,7 +237,7 @@ def test_taxonomy_alias_reversible_without_source_mutation(trial):
         item.grant((mind, key, grounds, 1))
     (row,) = [x for x in reconciliation.candidates(item.hub, "codex")["matches"] if x["kind"] == "taxonomy"]
     pair = item.hub, "codex", row["left"], row["right"]
-    before = [(mind.home / "mind.json").read_bytes() for mind in item.members.values()]
+    before = [(mind.log / "records.jsonl").read_bytes() for mind in item.members.values()]
     reconciliation.decide(*pair, 0, "Check indexing scheme", "Independent owners")
     reconciliation.decide(
         *pair, 1, "Shared scheme confirmed for this task", "Different scopes", outcome="same identity"
@@ -246,7 +246,7 @@ def test_taxonomy_alias_reversible_without_source_mutation(trial):
     reconciliation.decide(*pair, 2, "Different scope", "Same labels", reverse=True)
     assert not reconciliation.inspect(*pair)["alias"]
     assert reconciliation.inspect(*pair, 2)["dissent"] == "Different scopes"
-    assert before == [(mind.home / "mind.json").read_bytes() for mind in item.members.values()]
+    assert before == [(mind.log / "records.jsonl").read_bytes() for mind in item.members.values()]
 
 
 def test_followup_rechecks_route_and_grants(trial):

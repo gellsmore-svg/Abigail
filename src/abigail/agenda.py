@@ -14,7 +14,7 @@ import re
 import shutil
 from pathlib import Path
 
-from . import retention
+from . import retention, tasks
 from .research_store import Notebook
 
 NATURES = {
@@ -123,7 +123,8 @@ class Agenda:
         if full:
             shown.update({"nature_because": own.get("nature_because", why), "source": row["source"], "digest": row["digest"],
                           "source_standing": row["source_standing"], "scripture": row["scripture"], "earlier": earlier,
-                          "connected": self._connected(item), "history": self.history(item)})
+                          "connected": self._connected(item), "history": self.history(item),
+                          "work_arising": tasks.arising(self.mind, "question", item)})
             if own.get("decided_on") and own["decided_on"] != row["statement"]:
                 shown["decided_on"] = own["decided_on"]
         return shown

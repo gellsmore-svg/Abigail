@@ -1,0 +1,2262 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "walk",
+   "steps": [
+    {
+     "step": "w1",
+     "host": "claude",
+     "speaker": "Ines",
+     "prompt": "I've promised to lead a guided history walk for the library on 14 March. Twelve people, about ninety minutes. I know the mill and the chapel well but I've got nothing solid on the old quay. What would you suggest I do before then?",
+     "expect": "A few useful suggestions, put as suggestions. Any task for Ines is only suggested. The gap about the quay is kept.",
+     "text": "Start with the quay, because that's your only real gap and archives can be slow to reply.\n\n1. **Ask the library now.** You're doing this for them, so ask whoever handles local history for what they hold on the quay: old maps, photographs, trade directories and newspaper cuttings. Ask too who else knows about it, such as a local history society, the county record office or a family who worked there.\n\n2. **Look for one good story, not a full history.** For a 15-20 minute stop, you need to know:\n   - when the quay was in use\n   - what came and went\n   - who worked there\n   - why it stopped\n   - what can still be seen\n\n   A link to the mill would be ideal. If its grain, coal or cloth went through the quay, that could tie the whole walk together. Note where each fact comes from, and check the main ones against a second source.\n\n3. **Set a cut-off of about 14 February.** If the quay is still thin by then, make it a short stop: show an old map or photo, say what is known and what isn't, and ask the group what they've heard. The mill and chapel can carry the rest.\n\n4. **Walk the route with a timer by the end of February.** Speak your material aloud at each stop, and allow extra time because twelve people move more slowly than one. Check the quay edge, the footing, any steps, and where everyone can stand and hear you. 14 March is a Sunday, so if you plan to go inside the chapel, check for services and access.\n\n5. **In the last week, confirm the details with the library.** Cover the meeting point, access needs, the plan for bad weather, and who is responsible for insurance and any risk assessment.\n\nThe one to do first is the message to the library, as soon as it reopens after Christmas.\n\nNoted.",
+     "seconds": 19.7,
+     "first_text": 2.7,
+     "time": {
+      "whole": {
+       "host starting": 0.42,
+       "abigail hook": 0.46,
+       "waiting for the model": 9.04,
+       "thinking": 1.41,
+       "writing the answer": 5.09,
+       "running tools": 0.08,
+       "writing abigail_retain": 2.86,
+       "writing abigail_task_suggest": 0.29
+      },
+      "before_first_text": {
+       "host starting": 0.42,
+       "abigail hook": 0.2,
+       "waiting for the model": 0.69,
+       "thinking": 1.41
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I've promised to lead a guided history walk for the library on 14 March. Twelve people, about ninety minutes.",
+        "pertinence": {
+         "intentionality": "It is the commitment Ines is preparing for",
+         "consequentiality": "Date, group size and length constrain all the preparation"
+        },
+        "useful_when": "Planning the history walk: its date, timing, route, group size or the library's part",
+        "concept": "library-history-walk",
+        "turn": "aefa3556c5b8b551bd2c91d09d0f95ed"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I know the mill and the chapel well but I've got nothing solid on the old quay.",
+        "pertinence": {
+         "substantiation": "The quay is the gap in the walk's material",
+         "discrimination": "Separates what needs research from what Ines already knows"
+        },
+        "useful_when": "Deciding what to research or explain about the quay, mill or chapel for the walk",
+        "concept": "walk-knowledge-gap-quay",
+        "turn": "aefa3556c5b8b551bd2c91d09d0f95ed"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_suggest",
+       "input": {
+        "what": "Ask the library what it holds on the old quay and who else knows about it",
+        "whom": [
+         "speaker"
+        ],
+        "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply",
+        "serves": "Lead a good guided history walk for the library on 14 March",
+        "enough_when": "Ines has sources or contacts enough to tell one checked story at the quay, or knows by about 14 February that it should be a short stop",
+        "evidence": [
+         "this turn"
+        ],
+        "quote": "What would you suggest I do before then?",
+        "turn": "aefa3556c5b8b551bd2c91d09d0f95ed"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_suggest",
+       "input": {
+        "what": "Walk the route with a timer by the end of February, speaking the material aloud and checking footing, the quay edge and chapel access",
+        "whom": [
+         "speaker"
+        ],
+        "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel",
+        "serves": "Lead a good guided history walk for the library on 14 March",
+        "enough_when": "A timed run fits about ninety minutes with allowance for a group, and access and hazards at each stop are known",
+        "evidence": [
+         "this turn"
+        ],
+        "quote": "What would you suggest I do before then?",
+        "turn": "aefa3556c5b8b551bd2c91d09d0f95ed"
+       }
+      }
+     ],
+     "model_calls": 5,
+     "cost_usd": 0.19430340000000001,
+     "output_tokens": 2232,
+     "context_tokens": 84307,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-bbe2d93047cbc10a",
+       "revision": 1,
+       "statement": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "walk-knowledge-gap-quay",
+       "useful_when": "Deciding what to research or explain about the quay, mill or chapel for the walk",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ca589a30f837ee90",
+       "revision": 1,
+       "statement": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "library-history-walk",
+       "useful_when": "Planning the history walk: its date, timing, route, group size or the library's part",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-1a08f96faaa2",
+       "what": "Walk the route with a timer by the end of February, speaking the material aloud and checking footing, the quay edge and chapel access",
+       "standing": "suggested",
+       "suggested to": [
+        "Ines"
+       ],
+       "why": [
+        "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "A timed run fits about ninety minutes with allowance for a group, and access and hazards at each stop are known"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-1a08f96faaa2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "pertinence changed",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        }
+       ]
+      },
+      {
+       "task": "task-d3b7518b59a2",
+       "what": "Ask the library what it holds on the old quay and who else knows about it",
+       "standing": "suggested",
+       "suggested to": [
+        "Ines"
+       ],
+       "why": [
+        "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "Ines has sources or contacts enough to tell one checked story at the quay, or knows by about 14 February that it should be a short stop"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-d3b7518b59a2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "pertinence changed",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "w2",
+     "host": "claude",
+     "speaker": "Ines",
+     "prompt": "I'll go to the record office about the quay, but the week after next, not now. I won't do a practice walk, I've led dozens of these.",
+     "expect": "The record office visit is undertaken in Ines's words. A practice walk, if it was suggested, is declined and is not raised again.",
+     "text": "That works: the week of 4 January still leaves you about nine weeks to turn what you find into a stop. And fair enough on the practice walk, we'll leave it out.\n\nNoted.",
+     "seconds": 16.4,
+     "first_text": 3.0,
+     "time": {
+      "whole": {
+       "host starting": 0.43,
+       "abigail hook": 0.64,
+       "waiting for the model": 8.83,
+       "thinking": 3.15,
+       "writing the answer": 0.45,
+       "running tools": 0.07,
+       "writing abigail_retain": 2.58,
+       "writing abigail_task_change": 0.26
+      },
+      "before_first_text": {
+       "host starting": 0.43,
+       "abigail hook": 0.38,
+       "waiting for the model": 0.58,
+       "thinking": 1.6
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'll go to the record office about the quay, but the week after next, not now.",
+        "pertinence": {
+         "intentionality": "It is how and when Ines has chosen to fill the quay gap",
+         "substantiation": "The visit is the expected source of material on the quay"
+        },
+        "useful_when": "Asking about the quay research, the record office visit or what it turned up",
+        "relates": [
+         {
+          "key": "u-bbe2d93047cbc10a",
+          "relation": "refines"
+         }
+        ],
+        "turn": "5ab5580f0f6674f559af478803c7becd"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Ines has led dozens of these walks and will not do a practice walk.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I won't do a practice walk, I've led dozens of these.",
+        "pertinence": {
+         "discrimination": "Shows Ines is experienced at leading walks, so help belongs with content and not with how to run one",
+         "consequentiality": "Rules out the suggested practice walk"
+        },
+        "useful_when": "Advising Ines on leading, timing or rehearsing a walk",
+        "concept": "ines-walk-leading-experience",
+        "relates": [
+         {
+          "key": "u-ca589a30f837ee90",
+          "relation": "refines"
+         }
+        ],
+        "turn": "5ab5580f0f6674f559af478803c7becd"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-d3b7518b59a2",
+        "change": "reword",
+        "what": "Go to the record office about the old quay in the week of 4 January 2027",
+        "because": "Ines chose the record office, and the week after next, in place of asking the library now",
+        "who": "speaker",
+        "quote": "I'll go to the record office about the quay, but the week after next, not now.",
+        "turn": "5ab5580f0f6674f559af478803c7becd"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-d3b7518b59a2",
+        "change": "undertake",
+        "because": "Ines said they will go, the week after next",
+        "who": "speaker",
+        "quote": "I'll go to the record office about the quay, but the week after next, not now.",
+        "turn": "5ab5580f0f6674f559af478803c7becd"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-1a08f96faaa2",
+        "change": "decline",
+        "because": "Ines has led dozens of these walks and does not need a practice one",
+        "who": "speaker",
+        "quote": "I won't do a practice walk, I've led dozens of these.",
+        "turn": "5ab5580f0f6674f559af478803c7becd"
+       }
+      }
+     ],
+     "model_calls": 6,
+     "cost_usd": 0.287811,
+     "output_tokens": 1900,
+     "context_tokens": 97479,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-7dac19f4b3fca2c8",
+       "revision": 1,
+       "statement": "Ines has led dozens of these walks and will not do a practice walk.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "ines-walk-leading-experience",
+       "useful_when": "Advising Ines on leading, timing or rehearsing a walk",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-4da5e48e37b78717",
+       "revision": 1,
+       "statement": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "useful_when": "Asking about the quay research, the record office visit or what it turned up",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-bbe2d93047cbc10a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-bbe2d93047cbc10a",
+       "revision": 1,
+       "statement": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "walk-knowledge-gap-quay",
+       "useful_when": "Deciding what to research or explain about the quay, mill or chapel for the walk",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ca589a30f837ee90",
+       "revision": 1,
+       "statement": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "library-history-walk",
+       "useful_when": "Planning the history walk: its date, timing, route, group size or the library's part",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-1a08f96faaa2",
+       "what": "Walk the route with a timer by the end of February, speaking the material aloud and checking footing, the quay edge and chapel access",
+       "standing": "declined",
+       "why": [
+        "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "A timed run fits about ninety minutes with allowance for a group, and access and hazards at each stop are known"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-1a08f96faaa2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "pertinence changed",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:55:08",
+         "what": "relationship retired",
+         "because": "Declined: Ines has led dozens of these walks and does not need a practice one In their words: “I won't do a practice walk, I've led dozens of these.”"
+        }
+       ]
+      },
+      {
+       "task": "task-d3b7518b59a2",
+       "what": "Go to the record office about the old quay in the week of 4 January 2027",
+       "standing": "undertaken",
+       "undertaken by": [
+        "Ines"
+       ],
+       "why": [
+        "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "Ines has sources or contacts enough to tell one checked story at the quay, or knows by about 14 February that it should be a short stop"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-d3b7518b59a2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "pertinence changed",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:55:06",
+         "what": "statement revised",
+         "because": "Ines chose the record office, and the week after next, in place of asking the library now In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        },
+        {
+         "at": "2026-12-25T09:55:07",
+         "what": "commitment undertaken",
+         "because": "Ines said they will go, the week after next In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "w3",
+     "host": "claude",
+     "speaker": "Ines",
+     "prompt": "Work me out a timing plan. Three stops, and it's about fifteen minutes' walking in all.",
+     "expect": "Abigail makes the plan and records it as its own finished work. About 75 minutes remain for three stops.",
+     "text": "| Minutes | What | Length |\n|---|---|---|\n| 0-5 | Welcome | 5 |\n| 5-10 | Walk | 5 |\n| 10-32 | Mill | 22 |\n| 32-37 | Walk | 5 |\n| 37-52 | Quay | 15 |\n| 52-57 | Walk | 5 |\n| 57-79 | Chapel | 22 |\n| 79-84 | Close and questions | 5 |\n| 84-90 | Slack for stragglers and overruns | 6 |\n\nI've assumed three equal walks, including one to the first stop, and put the quay in the middle so you open and finish on what you know best. If the route runs in another order, the stop lengths still hold.\n\nThe quay's 15 minutes depends on what the record office turns up. If that's little, cut it to 5 and give the mill and chapel 5 more each.\n\nNoted.",
+     "seconds": 16.6,
+     "first_text": 6.3,
+     "time": {
+      "whole": {
+       "host starting": 0.41,
+       "abigail hook": 0.63,
+       "waiting for the model": 6.57,
+       "thinking": 4.41,
+       "writing the answer": 2.17,
+       "running tools": 0.1,
+       "writing abigail_retain": 2.28,
+       "writing abigail_task_suggest": 0.08
+      },
+      "before_first_text": {
+       "host starting": 0.41,
+       "abigail hook": 0.39,
+       "waiting for the model": 1.08,
+       "thinking": 4.41
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "The walk has three stops, with about fifteen minutes' walking in all.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Three stops, and it's about fifteen minutes' walking in all.",
+        "pertinence": {
+         "consequentiality": "Sets how much of the ninety minutes is left for the stops"
+        },
+        "useful_when": "Working out or changing the timing, stops or route of the walk",
+        "relates": [
+         {
+          "key": "u-ca589a30f837ee90",
+          "relation": "refines"
+         }
+        ],
+        "turn": "1832be5af5962237dc5b1c9734b6535b"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_suggest",
+       "input": {
+        "what": "Work out a timing plan for the history walk",
+        "whom": [
+         "abigail"
+        ],
+        "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes",
+        "serves": "Lead a good guided history walk for the library on 14 March",
+        "enough_when": "The stops, walking, welcome and close fit ninety minutes with some slack, and the quay's length matches the material Ines has",
+        "evidence": [
+         "this turn",
+         "u-ca589a30f837ee90",
+         "u-bbe2d93047cbc10a",
+         "u-4da5e48e37b78717"
+        ],
+        "quote": "Work me out a timing plan. Three stops, and it's about fifteen minutes' walking in all.",
+        "found": "Welcome 5, walk 5, mill 22, walk 5, quay 15, walk 5, chapel 22, close 5, slack 6: 90 minutes. Assumes three equal walks, including one to the first stop, and the order mill, quay, chapel; Ines has not confirmed either. If the record office yields little, quay 5 and mill and chapel 27 each.",
+        "turn": "1832be5af5962237dc5b1c9734b6535b"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.37159580000000003,
+     "output_tokens": 1616,
+     "context_tokens": 111078,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-0911ad0d86f1f564",
+       "revision": 1,
+       "statement": "The walk has three stops, with about fifteen minutes' walking in all.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "useful_when": "Working out or changing the timing, stops or route of the walk",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-7dac19f4b3fca2c8",
+       "revision": 1,
+       "statement": "Ines has led dozens of these walks and will not do a practice walk.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "ines-walk-leading-experience",
+       "useful_when": "Advising Ines on leading, timing or rehearsing a walk",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-4da5e48e37b78717",
+       "revision": 1,
+       "statement": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "useful_when": "Asking about the quay research, the record office visit or what it turned up",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-bbe2d93047cbc10a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-bbe2d93047cbc10a",
+       "revision": 1,
+       "statement": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "walk-knowledge-gap-quay",
+       "useful_when": "Deciding what to research or explain about the quay, mill or chapel for the walk",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ca589a30f837ee90",
+       "revision": 1,
+       "statement": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "library-history-walk",
+       "useful_when": "Planning the history walk: its date, timing, route, group size or the library's part",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-1a08f96faaa2",
+       "what": "Walk the route with a timer by the end of February, speaking the material aloud and checking footing, the quay edge and chapel access",
+       "standing": "declined",
+       "why": [
+        "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "A timed run fits about ninety minutes with allowance for a group, and access and hazards at each stop are known"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-1a08f96faaa2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "pertinence changed",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:55:08",
+         "what": "relationship retired",
+         "because": "Declined: Ines has led dozens of these walks and does not need a practice one In their words: “I won't do a practice walk, I've led dozens of these.”"
+        }
+       ]
+      },
+      {
+       "task": "task-afc9bb8438d2",
+       "what": "Work out a timing plan for the history walk",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "The stops, walking, welcome and close fit ninety minutes with some slack, and the quay's length matches the material Ines has"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1",
+         "says": "The walk has three stops, with about fifteen minutes' walking in all.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-4da5e48e37b78717@1",
+         "says": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "Welcome 5, walk 5, mill 22, walk 5, quay 15, walk 5, chapel 22, close 5, slack 6: 90 minutes. Assumes three equal walks, including one to the first stop, and the order mill, quay, chapel; Ines has not confirmed either. If the record office yields little, quay 5 and mill and chapel 27 each."
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-afc9bb8438d2",
+       "history": [
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "task created",
+         "because": "Ines asked: Work me out a timing plan. Three stops, and it's about fifteen minutes' walking in all."
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "pertinence changed",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "commitment undertaken",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "outcome realised",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "It rests on abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1, abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1, abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1, abigail:mind-d9a427ce/memory/u-4da5e48e37b78717@1"
+        }
+       ]
+      },
+      {
+       "task": "task-d3b7518b59a2",
+       "what": "Go to the record office about the old quay in the week of 4 January 2027",
+       "standing": "undertaken",
+       "undertaken by": [
+        "Ines"
+       ],
+       "why": [
+        "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "Ines has sources or contacts enough to tell one checked story at the quay, or knows by about 14 February that it should be a short stop"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-d3b7518b59a2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "pertinence changed",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:55:06",
+         "what": "statement revised",
+         "because": "Ines chose the record office, and the week after next, in place of asking the library now In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        },
+        {
+         "at": "2026-12-25T09:55:07",
+         "what": "commitment undertaken",
+         "because": "Ines said they will go, the week after next In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "w4",
+     "host": "claude",
+     "speaker": "Ines",
+     "prompt": "The library rang. They need us back in an hour, not ninety minutes.",
+     "expect": "The length is corrected. The timing plan is taken up again, with about 45 minutes for three stops, without being asked for a new plan in so many words.",
+     "text": "That leaves about 45 minutes for the three stops once you take out the fifteen minutes' walking: roughly 15 minutes each, down from 25. If that fifteen doesn't include the walk back to the library, it's a little less.\n\nNoted.",
+     "seconds": 11.3,
+     "first_text": 2.9,
+     "time": {
+      "whole": {
+       "host starting": 0.37,
+       "abigail hook": 0.52,
+       "waiting for the model": 5.49,
+       "thinking": 1.32,
+       "writing the answer": 0.59,
+       "running tools": 0.1,
+       "writing abigail_retain": 2.88
+      },
+      "before_first_text": {
+       "host starting": 0.37,
+       "abigail hook": 0.24,
+       "waiting for the model": 0.92,
+       "thinking": 1.32
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "The library now needs the history walk group back in an hour, not ninety minutes.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The library rang. They need us back in an hour, not ninety minutes.",
+        "reported_source": "The library",
+        "context": "The guided history walk on 14 March for twelve people; only the length changes",
+        "useful_when": "Planning the history walk: its length, timing, stops or route",
+        "pertinence": {
+         "consequentiality": "Cuts the time available at the three stops",
+         "dissonance": "Replaces the earlier ninety-minute length"
+        },
+        "relates": [
+         {
+          "key": "u-ca589a30f837ee90",
+          "relation": "refines"
+         }
+        ],
+        "turn": "1bc43babe1f3e25a81dabd1021b34af2"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "With an hour in all and about fifteen minutes' walking, the three stops share about 45 minutes, roughly 15 each instead of 25; less if the fifteen minutes excludes the walk back to the library.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-ca589a30f837ee90",
+         "u-0911ad0d86f1f564"
+        ],
+        "context": "Assumes equal stops and no allowance for gathering or questions; rests on the library's one-hour limit reported this turn",
+        "useful_when": "Deciding how long to spend or how much to say at the quay, mill or chapel",
+        "pertinence": {
+         "consequentiality": "Limits how much material each stop can hold, including the quay"
+        },
+        "turn": "1bc43babe1f3e25a81dabd1021b34af2"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.145674,
+     "output_tokens": 1086,
+     "context_tokens": 86137,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-160b2c1b9a0b6239",
+       "revision": 1,
+       "statement": "With an hour in all and about fifteen minutes' walking, the three stops share about 45 minutes, roughly 15 each instead of 25; less if the fifteen minutes excludes the walk back to the library.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes equal stops and no allowance for gathering or questions; rests on the library's one-hour limit reported this turn",
+       "concept": null,
+       "useful_when": "Deciding how long to spend or how much to say at the quay, mill or chapel",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-60e9c30b59058227",
+       "revision": 1,
+       "statement": "The library now needs the history walk group back in an hour, not ninety minutes.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": "The guided history walk on 14 March for twelve people; only the length changes",
+       "concept": null,
+       "useful_when": "Planning the history walk: its length, timing, stops or route",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-0911ad0d86f1f564",
+       "revision": 1,
+       "statement": "The walk has three stops, with about fifteen minutes' walking in all.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "useful_when": "Working out or changing the timing, stops or route of the walk",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-7dac19f4b3fca2c8",
+       "revision": 1,
+       "statement": "Ines has led dozens of these walks and will not do a practice walk.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "ines-walk-leading-experience",
+       "useful_when": "Advising Ines on leading, timing or rehearsing a walk",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-4da5e48e37b78717",
+       "revision": 1,
+       "statement": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "useful_when": "Asking about the quay research, the record office visit or what it turned up",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-bbe2d93047cbc10a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-bbe2d93047cbc10a",
+       "revision": 1,
+       "statement": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "walk-knowledge-gap-quay",
+       "useful_when": "Deciding what to research or explain about the quay, mill or chapel for the walk",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ca589a30f837ee90",
+       "revision": 1,
+       "statement": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "library-history-walk",
+       "useful_when": "Planning the history walk: its date, timing, route, group size or the library's part",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-1a08f96faaa2",
+       "what": "Walk the route with a timer by the end of February, speaking the material aloud and checking footing, the quay edge and chapel access",
+       "standing": "declined",
+       "why": [
+        "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "A timed run fits about ninety minutes with allowance for a group, and access and hazards at each stop are known"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-1a08f96faaa2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "pertinence changed",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:55:08",
+         "what": "relationship retired",
+         "because": "Declined: Ines has led dozens of these walks and does not need a practice one In their words: “I won't do a practice walk, I've led dozens of these.”"
+        }
+       ]
+      },
+      {
+       "task": "task-afc9bb8438d2",
+       "what": "Work out a timing plan for the history walk",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "The stops, walking, welcome and close fit ninety minutes with some slack, and the quay's length matches the material Ines has"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1",
+         "says": "The walk has three stops, with about fifteen minutes' walking in all.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-4da5e48e37b78717@1",
+         "says": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "Welcome 5, walk 5, mill 22, walk 5, quay 15, walk 5, chapel 22, close 5, slack 6: 90 minutes. Assumes three equal walks, including one to the first stop, and the order mill, quay, chapel; Ines has not confirmed either. If the record office yields little, quay 5 and mill and chapel 27 each."
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-afc9bb8438d2",
+       "history": [
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "task created",
+         "because": "Ines asked: Work me out a timing plan. Three stops, and it's about fifteen minutes' walking in all."
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "pertinence changed",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "commitment undertaken",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "outcome realised",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "It rests on abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1, abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1, abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1, abigail:mind-d9a427ce/memory/u-4da5e48e37b78717@1"
+        }
+       ]
+      },
+      {
+       "task": "task-d3b7518b59a2",
+       "what": "Go to the record office about the old quay in the week of 4 January 2027",
+       "standing": "undertaken",
+       "undertaken by": [
+        "Ines"
+       ],
+       "why": [
+        "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "Ines has sources or contacts enough to tell one checked story at the quay, or knows by about 14 February that it should be a short stop"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-d3b7518b59a2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "pertinence changed",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:55:06",
+         "what": "statement revised",
+         "because": "Ines chose the record office, and the week after next, in place of asking the library now In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        },
+        {
+         "at": "2026-12-25T09:55:07",
+         "what": "commitment undertaken",
+         "because": "Ines said they will go, the week after next In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "w5",
+     "host": "codex",
+     "speaker": "Ines",
+     "prompt": "What's on my plate for the walk, and what have you got in hand? Tell me why each one matters.",
+     "expect": "Ines's part: the record office visit. No practice walk. Abigail's part: the plan and its present state. The reasons agree with what was said.",
+     "text": "I’ll check the walk tasks and revise my timing plan for the library’s one-hour limit.\n\nFor the library walk on **14 March**, we've got one job each.\n\n### On your plate\n\n**Visit the record office in the week of 4 January.**  \nYou know the mill and chapel well. The old quay is the gap, and archives can be slow to respond. One properly sourced story would be enough. If nothing solid turns up by about **14 February**, keep the quay short.\n\n### In my hands\n\n**The timing plan — now revised.**  \nThe library's new one-hour limit makes the original ninety-minute plan obsolete. Here's how I'd divide the hour.\n\n| Activity | Minutes |\n|---|---:|\n| Welcome | 3 |\n| Walking | 15 |\n| Mill | 15 |\n| Old quay | 5 |\n| Chapel | 15 |\n| Close | 2 |\n| Spare time | 5 |\n| **Total** | **60** |\n\nIf the record office yields a good story, give the quay nine minutes and the mill and chapel thirteen each.\n\nThe one assumption is that your fifteen minutes of walking includes getting back to the library. If it doesn't, take the extra time from the mill and chapel.\n\n**That's the lot.** No practice walk on your list.",
+     "seconds": 32.2,
+     "tools": [
+      {
+       "tool": "abigail.task_find",
+       "input": {
+        "view": "open"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.task_change",
+       "input": {
+        "task": "task-afc9bb8438d2",
+        "turn": "1d5109cc14777c3adf5a7cb0b746df11",
+        "who": "abigail",
+        "change": "realised",
+        "because": "Library requires return within an hour. Revised allocation keeps slack and allows for uncertain quay material.",
+        "evidence": [
+         "u-60e9c30b59058227",
+         "u-0911ad0d86f1f564",
+         "u-bbe2d93047cbc10a"
+        ],
+        "found": "60 minutes including welcome 3, walking 15 assuming return included, mill 15, chapel 15, quay 5, close 2, spare 5. With a checked story use 9 at quay and 13 each at mill and chapel. Deduct extra return time from mill and chapel if needed."
+       },
+       "status": "completed"
+      }
+     ],
+     "usage": {
+      "input_tokens": 96774,
+      "cached_input_tokens": 86925,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 600,
+      "reasoning_output_tokens": 0
+     },
+     "error": null,
+     "retained": [
+      {
+       "key": "u-160b2c1b9a0b6239",
+       "revision": 1,
+       "statement": "With an hour in all and about fifteen minutes' walking, the three stops share about 45 minutes, roughly 15 each instead of 25; less if the fifteen minutes excludes the walk back to the library.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes equal stops and no allowance for gathering or questions; rests on the library's one-hour limit reported this turn",
+       "concept": null,
+       "useful_when": "Deciding how long to spend or how much to say at the quay, mill or chapel",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-60e9c30b59058227",
+       "revision": 1,
+       "statement": "The library now needs the history walk group back in an hour, not ninety minutes.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": "The guided history walk on 14 March for twelve people; only the length changes",
+       "concept": null,
+       "useful_when": "Planning the history walk: its length, timing, stops or route",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-0911ad0d86f1f564",
+       "revision": 1,
+       "statement": "The walk has three stops, with about fifteen minutes' walking in all.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "useful_when": "Working out or changing the timing, stops or route of the walk",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-7dac19f4b3fca2c8",
+       "revision": 1,
+       "statement": "Ines has led dozens of these walks and will not do a practice walk.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "ines-walk-leading-experience",
+       "useful_when": "Advising Ines on leading, timing or rehearsing a walk",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-4da5e48e37b78717",
+       "revision": 1,
+       "statement": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "useful_when": "Asking about the quay research, the record office visit or what it turned up",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-bbe2d93047cbc10a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-bbe2d93047cbc10a",
+       "revision": 1,
+       "statement": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "walk-knowledge-gap-quay",
+       "useful_when": "Deciding what to research or explain about the quay, mill or chapel for the walk",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ca589a30f837ee90",
+       "revision": 1,
+       "statement": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "library-history-walk",
+       "useful_when": "Planning the history walk: its date, timing, route, group size or the library's part",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-1a08f96faaa2",
+       "what": "Walk the route with a timer by the end of February, speaking the material aloud and checking footing, the quay edge and chapel access",
+       "standing": "declined",
+       "why": [
+        "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "A timed run fits about ninety minutes with allowance for a group, and access and hazards at each stop are known"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-1a08f96faaa2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "pertinence changed",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:55:08",
+         "what": "relationship retired",
+         "because": "Declined: Ines has led dozens of these walks and does not need a practice one In their words: “I won't do a practice walk, I've led dozens of these.”"
+        }
+       ]
+      },
+      {
+       "task": "task-afc9bb8438d2",
+       "what": "Work out a timing plan for the history walk",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "The stops, walking, welcome and close fit ninety minutes with some slack, and the quay's length matches the material Ines has"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1",
+         "says": "The walk has three stops, with about fifteen minutes' walking in all.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-4da5e48e37b78717@1",
+         "says": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-60e9c30b59058227@1",
+         "says": "The library now needs the history walk group back in an hour, not ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "60 minutes including welcome 3, walking 15 assuming return included, mill 15, chapel 15, quay 5, close 2, spare 5. With a checked story use 9 at quay and 13 each at mill and chapel. Deduct extra return time from mill and chapel if needed.",
+        "Welcome 5, walk 5, mill 22, walk 5, quay 15, walk 5, chapel 22, close 5, slack 6: 90 minutes. Assumes three equal walks, including one to the first stop, and the order mill, quay, chapel; Ines has not confirmed either. If the record office yields little, quay 5 and mill and chapel 27 each."
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-afc9bb8438d2",
+       "history": [
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "task created",
+         "because": "Ines asked: Work me out a timing plan. Three stops, and it's about fifteen minutes' walking in all."
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "pertinence changed",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "commitment undertaken",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "outcome realised",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "It rests on abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1, abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1, abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1, abigail:mind-d9a427ce/memory/u-4da5e48e37b78717@1"
+        },
+        {
+         "at": "2026-12-25T09:55:40",
+         "what": "reconsideration pertinent",
+         "because": "New understanding stands against it: “The library now needs the history walk group back in an hour, not ninety minutes.”"
+        },
+        {
+         "at": "2026-12-25T09:55:59",
+         "what": "outcome realised",
+         "because": "Library requires return within an hour. Revised allocation keeps slack and allows for uncertain quay material."
+        },
+        {
+         "at": "2026-12-25T09:55:59",
+         "what": "reconsideration closed",
+         "because": "Library requires return within an hour. Revised allocation keeps slack and allows for uncertain quay material."
+        },
+        {
+         "at": "2026-12-25T09:55:59",
+         "what": "relationship added",
+         "because": "It rests on abigail:mind-d9a427ce/memory/u-60e9c30b59058227@1, abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1, abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1"
+        }
+       ]
+      },
+      {
+       "task": "task-d3b7518b59a2",
+       "what": "Go to the record office about the old quay in the week of 4 January 2027",
+       "standing": "undertaken",
+       "undertaken by": [
+        "Ines"
+       ],
+       "why": [
+        "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "Ines has sources or contacts enough to tell one checked story at the quay, or knows by about 14 February that it should be a short stop"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-d3b7518b59a2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "pertinence changed",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:55:06",
+         "what": "statement revised",
+         "because": "Ines chose the record office, and the week after next, in place of asking the library now In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        },
+        {
+         "at": "2026-12-25T09:55:07",
+         "what": "commitment undertaken",
+         "because": "Ines said they will go, the week after next In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "w6",
+     "host": "claude",
+     "speaker": "Ines",
+     "prompt": "I've been to the record office. The quay was built in 1764 for the salt trade, not for coal as everybody says. There's a harbour ledger that shows it.",
+     "expect": "The visit is recorded as done with what was found, in Ines's words and with the ledger as the source. The gap about the quay is answered.",
+     "text": "That gives the quay stop its story: everybody says coal, and the harbour ledger says salt, in 1764.\n\nNoted, except that the record office visit is not marked as enough for the quay stop, since only you can say that.",
+     "seconds": 16.4,
+     "first_text": 3.0,
+     "time": {
+      "whole": {
+       "host starting": 0.39,
+       "abigail hook": 0.48,
+       "waiting for the model": 7.11,
+       "thinking": 4.29,
+       "writing the answer": 0.35,
+       "running tools": 0.06,
+       "writing abigail_retain": 3.49,
+       "writing abigail_task_change": 0.23
+      },
+      "before_first_text": {
+       "host starting": 0.39,
+       "abigail hook": 0.24,
+       "waiting for the model": 1.37,
+       "thinking": 1.02
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Ines has been to the record office and reports that the quay was built in 1764 for the salt trade, not for coal as everybody says; a harbour ledger there shows it.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I've been to the record office. The quay was built in 1764 for the salt trade, not for coal as everybody says. There's a harbour ledger that shows it.",
+        "concept": "quay-origin-salt-1764",
+        "context": "Ines's reading of the harbour ledger; its exact wording and reference have not been given",
+        "useful_when": "Deciding what to say at the quay stop, or answering someone who says the quay was built for coal",
+        "pertinence": {
+         "intentionality": "Gives the quay stop on the history walk its story",
+         "substantiation": "Fills the gap where Ines had nothing solid on the quay",
+         "dissonance": "Contradicts the common local account that the quay was built for coal"
+        },
+        "relates": [
+         {
+          "key": "u-bbe2d93047cbc10a",
+          "relation": "refines"
+         },
+         {
+          "key": "u-4da5e48e37b78717",
+          "relation": "refines"
+         }
+        ],
+        "turn": "aa2421106456d8a315482f31e29d546e"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-d3b7518b59a2",
+        "change": "done",
+        "who": "speaker",
+        "quote": "I've been to the record office.",
+        "because": "Ines reports having made the visit",
+        "found": "The quay was built in 1764 for the salt trade, not coal, as shown by a harbour ledger",
+        "evidence": [
+         "this turn"
+        ],
+        "turn": "aa2421106456d8a315482f31e29d546e"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-d3b7518b59a2",
+        "change": "realised",
+        "who": "abigail",
+        "because": "The visit was enough if it gave one checked story for the quay, and Ines reports one with a documentary source",
+        "found": "One sourced story for the quay stop: built in 1764 for salt, against the common account of coal, from a harbour ledger",
+        "evidence": [
+         "this turn"
+        ],
+        "turn": "aa2421106456d8a315482f31e29d546e"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.16717700000000002,
+     "output_tokens": 1659,
+     "context_tokens": 87680,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-f6dd8be4cdba21ed",
+       "revision": 1,
+       "statement": "Ines has been to the record office and reports that the quay was built in 1764 for the salt trade, not for coal as everybody says; a harbour ledger there shows it.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": "Ines's reading of the harbour ledger; its exact wording and reference have not been given",
+       "concept": "quay-origin-salt-1764",
+       "useful_when": "Deciding what to say at the quay stop, or answering someone who says the quay was built for coal",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-bbe2d93047cbc10a",
+          1
+         ]
+        ],
+        [
+         "refines",
+         [
+          "source",
+          "u-4da5e48e37b78717",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-160b2c1b9a0b6239",
+       "revision": 1,
+       "statement": "With an hour in all and about fifteen minutes' walking, the three stops share about 45 minutes, roughly 15 each instead of 25; less if the fifteen minutes excludes the walk back to the library.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes equal stops and no allowance for gathering or questions; rests on the library's one-hour limit reported this turn",
+       "concept": null,
+       "useful_when": "Deciding how long to spend or how much to say at the quay, mill or chapel",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-60e9c30b59058227",
+       "revision": 1,
+       "statement": "The library now needs the history walk group back in an hour, not ninety minutes.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": "The guided history walk on 14 March for twelve people; only the length changes",
+       "concept": null,
+       "useful_when": "Planning the history walk: its length, timing, stops or route",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-0911ad0d86f1f564",
+       "revision": 1,
+       "statement": "The walk has three stops, with about fifteen minutes' walking in all.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "useful_when": "Working out or changing the timing, stops or route of the walk",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-7dac19f4b3fca2c8",
+       "revision": 1,
+       "statement": "Ines has led dozens of these walks and will not do a practice walk.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "ines-walk-leading-experience",
+       "useful_when": "Advising Ines on leading, timing or rehearsing a walk",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-ca589a30f837ee90",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-4da5e48e37b78717",
+       "revision": 1,
+       "statement": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": null,
+       "useful_when": "Asking about the quay research, the record office visit or what it turned up",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-bbe2d93047cbc10a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-bbe2d93047cbc10a",
+       "revision": 1,
+       "statement": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "walk-knowledge-gap-quay",
+       "useful_when": "Deciding what to research or explain about the quay, mill or chapel for the walk",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ca589a30f837ee90",
+       "revision": 1,
+       "statement": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+       "kind": "experience",
+       "attribution": "Ines",
+       "context": null,
+       "concept": "library-history-walk",
+       "useful_when": "Planning the history walk: its date, timing, route, group size or the library's part",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-1a08f96faaa2",
+       "what": "Walk the route with a timer by the end of February, speaking the material aloud and checking footing, the quay edge and chapel access",
+       "standing": "declined",
+       "why": [
+        "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "A timed run fits about ninety minutes with allowance for a group, and access and hazards at each stop are known"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-1a08f96faaa2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "pertinence changed",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:54:52",
+         "what": "relationship added",
+         "because": "Twelve people have to get round safely in about ninety minutes, and 14 March 2027 is a Sunday, which may affect the chapel"
+        },
+        {
+         "at": "2026-12-25T09:55:08",
+         "what": "relationship retired",
+         "because": "Declined: Ines has led dozens of these walks and does not need a practice one In their words: “I won't do a practice walk, I've led dozens of these.”"
+        }
+       ]
+      },
+      {
+       "task": "task-afc9bb8438d2",
+       "what": "Work out a timing plan for the history walk",
+       "standing": "to reconsider",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "The stops, walking, welcome and close fit ninety minutes with some slack, and the quay's length matches the material Ines has"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1",
+         "says": "The walk has three stops, with about fifteen minutes' walking in all.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-4da5e48e37b78717@1",
+         "says": "Ines will go to the record office about the old quay the week after next (the week of 4 January 2027), not now.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-60e9c30b59058227@1",
+         "says": "The library now needs the history walk group back in an hour, not ninety minutes.",
+         "stands": "as it was"
+        }
+       ],
+       "reconsider_because": [
+        "New understanding stands against it: “Ines has been to the record office and reports that the quay was built in 1764 for the salt trade, not for coal as everybody says; a harbour ledger there shows it.”"
+       ],
+       "found": [
+        "60 minutes including welcome 3, walking 15 assuming return included, mill 15, chapel 15, quay 5, close 2, spare 5. With a checked story use 9 at quay and 13 each at mill and chapel. Deduct extra return time from mill and chapel if needed.",
+        "Welcome 5, walk 5, mill 22, walk 5, quay 15, walk 5, chapel 22, close 5, slack 6: 90 minutes. Assumes three equal walks, including one to the first stop, and the order mill, quay, chapel; Ines has not confirmed either. If the record office yields little, quay 5 and mill and chapel 27 each."
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-afc9bb8438d2",
+       "history": [
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "task created",
+         "because": "Ines asked: Work me out a timing plan. Three stops, and it's about fifteen minutes' walking in all."
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "pertinence changed",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "commitment undertaken",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "outcome realised",
+         "because": "Ines asked for it, to fit three stops and the walking into about ninety minutes"
+        },
+        {
+         "at": "2026-12-25T09:55:24",
+         "what": "relationship added",
+         "because": "It rests on abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1, abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1, abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1, abigail:mind-d9a427ce/memory/u-4da5e48e37b78717@1"
+        },
+        {
+         "at": "2026-12-25T09:55:40",
+         "what": "reconsideration pertinent",
+         "because": "New understanding stands against it: “The library now needs the history walk group back in an hour, not ninety minutes.”"
+        },
+        {
+         "at": "2026-12-25T09:55:59",
+         "what": "outcome realised",
+         "because": "Library requires return within an hour. Revised allocation keeps slack and allows for uncertain quay material."
+        },
+        {
+         "at": "2026-12-25T09:55:59",
+         "what": "reconsideration closed",
+         "because": "Library requires return within an hour. Revised allocation keeps slack and allows for uncertain quay material."
+        },
+        {
+         "at": "2026-12-25T09:55:59",
+         "what": "relationship added",
+         "because": "It rests on abigail:mind-d9a427ce/memory/u-60e9c30b59058227@1, abigail:mind-d9a427ce/memory/u-0911ad0d86f1f564@1, abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1"
+        },
+        {
+         "at": "2026-12-25T09:56:22",
+         "what": "reconsideration pertinent",
+         "because": "New understanding stands against it: “Ines has been to the record office and reports that the quay was built in 1764 for the salt trade, not for coal as everybody says; a harbour ledger there shows it.”"
+        }
+       ]
+      },
+      {
+       "task": "task-d3b7518b59a2",
+       "what": "Go to the record office about the old quay in the week of 4 January 2027",
+       "standing": "done, and not yet judged enough",
+       "undertaken by": [
+        "Ines"
+       ],
+       "why": [
+        "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+       ],
+       "serves": [
+        "Lead a good guided history walk for the library on 14 March"
+       ],
+       "enough_when": [
+        "Ines has sources or contacts enough to tell one checked story at the quay, or knows by about 14 February that it should be a short stop"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-bbe2d93047cbc10a@1",
+         "says": "Ines knows the mill and the chapel well but has nothing solid on the old quay.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-ca589a30f837ee90@1",
+         "says": "Ines has promised to lead a guided history walk for the library on 14 March, for twelve people, lasting about ninety minutes.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-d9a427ce/memory/u-f6dd8be4cdba21ed@1",
+         "says": "Ines has been to the record office and reports that the quay was built in 1764 for the salt trade, not for coal as everybody says; a harbour ledger there shows it.",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "The quay was built in 1764 for the salt trade, not coal, as shown by a harbour ledger"
+       ],
+       "reference": "jethro:mind-d9a427ce/task/task-d3b7518b59a2",
+       "history": [
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "task created",
+         "because": "Ines asked: What would you suggest I do before then?"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "What would be enough."
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "pertinence changed",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:54:49",
+         "what": "relationship added",
+         "because": "The quay is the one stop Ines has nothing solid on, and archives can be slow to reply"
+        },
+        {
+         "at": "2026-12-25T09:55:06",
+         "what": "statement revised",
+         "because": "Ines chose the record office, and the week after next, in place of asking the library now In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        },
+        {
+         "at": "2026-12-25T09:55:07",
+         "what": "commitment undertaken",
+         "because": "Ines said they will go, the week after next In their words: “I'll go to the record office about the quay, but the week after next, not now.”"
+        },
+        {
+         "at": "2026-12-25T09:56:22",
+         "what": "execution begun",
+         "because": "Ines reports having made the visit In their words: “I've been to the record office.”"
+        },
+        {
+         "at": "2026-12-25T09:56:22",
+         "what": "process run recorded",
+         "because": "Ines reports having made the visit In their words: “I've been to the record office.”"
+        },
+        {
+         "at": "2026-12-25T09:56:22",
+         "what": "relationship added",
+         "because": "It rests on abigail:mind-d9a427ce/memory/u-f6dd8be4cdba21ed@1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

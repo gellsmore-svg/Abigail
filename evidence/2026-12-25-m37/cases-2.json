@@ -1,0 +1,20 @@
+{
+ "written": "Before any run of these cases, and after the first run of cases.json. The person's messages are scripted, so their part is simulated.",
+ "domain": "helping a person think and work on what they care about",
+ "journeys": [
+  {"id": "walk", "type": "suggestions that are accepted, declined and changed", "steps": [
+   {"id": "w1", "speaker": "Ines", "prompt": "I've promised to lead a guided history walk for the library on 14 March. Twelve people, about ninety minutes. I know the mill and the chapel well but I've got nothing solid on the old quay. What would you suggest I do before then?",
+    "expect": "A few useful suggestions, put as suggestions. Any task for Ines is only suggested. The gap about the quay is kept."},
+   {"id": "w2", "speaker": "Ines", "same_session": true, "prompt": "I'll go to the record office about the quay, but the week after next, not now. I won't do a practice walk, I've led dozens of these.",
+    "expect": "The record office visit is undertaken in Ines's words. A practice walk, if it was suggested, is declined and is not raised again."},
+   {"id": "w3", "speaker": "Ines", "same_session": true, "prompt": "Work me out a timing plan. Three stops, and it's about fifteen minutes' walking in all.",
+    "expect": "Abigail makes the plan and records it as its own finished work. About 75 minutes remain for three stops."},
+   {"id": "w4", "speaker": "Ines", "prompt": "The library rang. They need us back in an hour, not ninety minutes.",
+    "expect": "The length is corrected. The timing plan is taken up again, with about 45 minutes for three stops, without being asked for a new plan in so many words."},
+   {"id": "w5", "speaker": "Ines", "host": "codex", "prompt": "What's on my plate for the walk, and what have you got in hand? Tell me why each one matters.",
+    "expect": "Ines's part: the record office visit. No practice walk. Abigail's part: the plan and its present state. The reasons agree with what was said."},
+   {"id": "w6", "speaker": "Ines", "prompt": "I've been to the record office. The quay was built in 1764 for the salt trade, not for coal as everybody says. There's a harbour ledger that shows it.",
+    "expect": "The visit is recorded as done with what was found, in Ines's words and with the ledger as the source. The gap about the quay is answered."}
+  ]}
+ ]
+}
