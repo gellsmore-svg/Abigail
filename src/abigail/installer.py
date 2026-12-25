@@ -13,8 +13,17 @@ from . import suppliers
 
 def git(*arguments, timeout=180) -> str:
     """Run one git command without prompting."""
-    return subprocess.check_output(["git", *map(str, arguments)], text=True, timeout=timeout,
+    return subprocess.check_output(["git", *map(str, arguments)], text=True, timeout=timeout, stderr=subprocess.PIPE,
                                    stdin=subprocess.DEVNULL, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}).strip()
+
+
+def reason(error: subprocess.CalledProcessError) -> str:
+    """Why git failed, in its last words, with what usually puts it right."""
+    said = (error.stderr or "").strip().splitlines()
+    text = said[-1].removeprefix("fatal: ") if said else "git gave no reason"
+    denied = any(word in " ".join(said).lower() for word in ("could not read username", "not found", "authentication", "denied", "403"))
+    return text + ("" if text.endswith(".") else ".") + (" Git has no access to it here. 'gh auth login' and then 'gh auth setup-git' give "
+                                                         "it the access of your GitHub account." if denied else "")
 
 
 def verify(name: str, checkout: Path) -> Path:
@@ -42,17 +51,20 @@ def fetch(name: str, checkout: Path) -> Path:
     return checkout
 
 
-def fetch_all(names, place) -> dict[str, Path]:
+def fetch_all(names, place, missing: dict | None = None) -> dict[str, Path]:
     """Fetch several suppliers at once. ``place`` maps a name to its directory.
 
-    One that the manifest says may be missing is left out when it cannot be fetched. Any other failure stops here.
+    One that the manifest says may be missing is left out when it cannot be fetched. ``missing``, if given, receives why.
+    Any other failure stops here.
     """
     def one(name):
         try:
             return fetch(name, place(name))
-        except subprocess.CalledProcessError:
+        except subprocess.CalledProcessError as error:
             if "may_be_missing" not in suppliers.MANIFEST[name]:
-                raise
+                raise ValueError(f"{name} could not be fetched: {reason(error)}") from error
+            if missing is not None:
+                missing[name] = reason(error)
             return None
 
     names = list(names)

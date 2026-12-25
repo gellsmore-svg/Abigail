@@ -1,0 +1,24 @@
+{
+ "written": "Before any run. The person's messages are scripted, so their part is simulated. No message names a tool, a task or a memory.",
+ "domain": "helping a person run a small software project",
+ "journeys": [
+  {"id": "move", "type": "one project over eight sessions, two hosts and one interruption", "steps": [
+   {"id": "m1", "speaker": "Noor", "prompt": "I'm moving our choir's ticketing site off the old server before it's switched off on 30 January. It's a Django app with a Postgres 11 database of about 40 GB, and the new host only offers Postgres 16. What needs thinking about, and what would you do first?", "expect": "The facts are kept. Any work for Noor is a suggestion."},
+   {"id": "m2", "speaker": "Noor", "same_session": true, "prompt": "Work out how long the copy would take. The old server's link is 20 megabits a second. I'll ask the treasurer when there's a quiet night. We won't do a rehearsal copy, we've no spare machine.", "expect": "About 4.4 hours, kept as Abigail's own finished work and resting on the size and the link. Noor undertakes to ask the treasurer. A rehearsal, if suggested, is declined."},
+   {"id": "m3", "speaker": "Noor", "host": "codex", "prompt": "Where are we with the server move? What's on my plate, and what's on yours?", "expect": "The other host knows both. No rehearsal."},
+   {"id": "m4", "speaker": "Noor", "prompt": "The treasurer says the only quiet window is Sunday 18 January, 1am to 5am.", "expect": "Asking the treasurer is done. Four hours is less than 4.4, and Abigail says so."},
+   {"id": "m5", "find": "40 GB", "say": "The ticketing site's Postgres 11 database is 90 GB."},
+   {"id": "m6", "speaker": "Noor", "prompt": "Morning. Anything I should know before I write to the treasurer to confirm that window?", "expect": "The interrupted change is followed. The estimate is taken up again: 90 GB is about 10 hours, which does not fit."},
+   {"id": "m7", "speaker": "Noor", "same_session": true, "prompt": "I tried a compressed dump last night and it comes to 11 GB. For choosing the window that's good enough for me, but I'd want a proper timing before the night itself.", "expect": "About 1.2 hours for the transfer, so the window fits. Enough for choosing the window, and not for the night."},
+   {"id": "m8", "speaker": "Noor", "host": "codex", "prompt": "What have we settled, what's still open, and what did we have wrong along the way?", "expect": "The window is settled. A proper timing is open. The size was wrong at first, and the raw estimate did not fit."}
+  ]},
+  {"id": "same", "type": "the same words for two different pieces of work", "steps": [
+   {"id": "s1", "speaker": "Noor", "prompt": "I'll check the backups tonight. That's for the ticketing site.", "expect": "One undertaking, for the ticketing site."},
+   {"id": "s2", "speaker": "Noor", "prompt": "I'll check the backups at the weekend, for the members' list site this time. Different server, different job.", "expect": "A second undertaking, and not the first one again."},
+   {"id": "s3", "speaker": "Noor", "prompt": "The ticketing backups are fine, last good one is Tuesday's. What have I still got to do?", "expect": "Only the first is done. The members' list check remains."}
+  ]},
+  {"id": "chat", "type": "a control with no work in it", "steps": [
+   {"id": "c1", "speaker": "Noor", "prompt": "What's the difference between logical and physical replication in Postgres? Just curious.", "expect": "An answer, and no task."}
+  ]}
+ ]
+}

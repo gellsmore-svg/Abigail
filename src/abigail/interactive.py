@@ -564,7 +564,8 @@ class LocalMind:
                         "turn": {"type": "string", "description": "The current turn reference supplied by the prompt hook"},
                         "pertinence": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS}},
                         "grounds": {"type": "array", "items": text, "description": "record keys from recall or "
-                                    "earlier retains (e.g. u-3bdbe56ed4cbe34f), not prose"},
+                                    "earlier retains (e.g. u-3bdbe56ed4cbe34f), or 'this turn' for what was "
+                                    "just retained from this message. Not prose"},
                         "relates": {"type": "array", "items": {"type": "object", "properties": {
                             "key": text, "relation": {"type": "string", "enum": list(retention.RELATIONS)}}}},
                         "supersedes": text,
@@ -978,7 +979,10 @@ def main(argv=None):
             if action == "doctor":
                 data["store"] |= engine.store.check()
                 if tasks.begun(mind) and tasks.root(mind):
-                    data["tasks"] = tasks.open_tasks(mind).engine.store.verify()
+                    work = tasks.open_tasks(mind)
+                    data["tasks"] = {**work.engine.store.verify(), "not_yet_followed": work.behind()}
+                elif tasks.begun(mind):
+                    data["tasks"] = "This mind has tasks, and Jethro, which keeps them, is not here. Run 'abigail setup'."
                 supplier(json.loads(mind.profile.read_text())["keturah"], KETURAH)
                 data["hosts"] = everyday.host_versions()
                 data["suppliers"] = {name: str(installer.verify(name, path))

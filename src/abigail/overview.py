@@ -91,7 +91,8 @@ def written(found: dict) -> str:
 
 def short(ref: str) -> str:
     """The part of a reference that a person types."""
-    return ref.split("/", 2)[2]
+    named = refs.parse(ref)
+    return named.id + (f"@{named.revision}" if named.revision else "")
 
 
 def task_lines(row: dict) -> list[str]:
@@ -99,6 +100,7 @@ def task_lines(row: dict) -> list[str]:
     who = "; ".join(f"{part} {', '.join(row[part])}" for part in ("undertaken by", "suggested to") if part in row)
     lines = [f"  {row['what']}  [{row['standing']}{'; ' + who if who else ''}; {row['task']}]"]
     for name, label in (("why", "Why"), ("serves", "Serves"), ("enough_when", "Enough when"), ("reconsider_because", "Look again because"),
+                        ("enough_for", "Enough so far for"), ("worded_before", "Worded before as"),
                         ("awaits", "Waiting to know"), ("constraints", "Keeping to"), ("found", "Found")):
         if row.get(name):
             lines.append(f"      {label}: {'; '.join(row[name])}")
@@ -108,4 +110,8 @@ def task_lines(row: dict) -> list[str]:
         if "says" in ground:
             stands = "" if ground["stands"] == "as it was" else f" ({ground['stands']})"
             lines.append(f"      Rests on: {ground['says'] or 'a memory that was withdrawn'}{stands}  [{short(ground['ref'])}]")
+            if "now" in ground:
+                lines.append(f"        and now: {ground['now']['says']}  [{short(ground['now']['ref'])}]")
+        else:
+            lines.append(f"      Rests on: {ground['ref']}" + (f"  ({ground['checked']}: {ground['note']})" if "note" in ground else ""))
     return lines

@@ -29,12 +29,14 @@ It does this within your session's own model call. Nothing runs when you are not
 
 | Command | Does |
 | --- | --- |
+| `noah` | Opens all of this in your browser: the mind, the work, and how things are related. See [Noah](https://github.com/gellsmore-svg/Noah) |
 | `abigail now` | Shows what it understood lately, what is not settled, what it is doing, what it suggests and why, and what changed |
 | `abigail tasks`, `abigail tasks yours` | Lists the open work, all of it or yours |
-| `abigail task ID accept "…"` | Answers for your own part. Also `decline`, `done`, `enough` and `release`. Without an answer, it shows the task |
+| `abigail task ID accept "…"` | Answers for your own part. Also `decline`, `later`, `done`, `enough`, `still-enough` and `release`. Without an answer, it shows the task |
+| `abigail task ID misread "…"` | Takes back something that Abigail recorded as your answer, and was not |
 | `abigail look KEY` | Shows one thing and what it is tied to. Add `--depth 2` to go further |
 | `abigail journal` | Shows what was kept lately |
-| `abigail show KEY` | Shows one memory: whose it is, its grounds, what rests on it, and every earlier version |
+| `abigail show KEY` | Shows one memory: whose it is, its grounds, what rests on it, and every earlier version. `KEY@1` shows it as it first stood |
 | `abigail correct KEY "…"` | Puts one memory right by hand |
 | `abigail withdraw KEY` | Stops one memory from being used |
 | `abigail backup FILE`, `abigail restore FILE` | Saves the whole mind in one file, and brings it back |

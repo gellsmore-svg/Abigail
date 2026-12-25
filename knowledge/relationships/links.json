@@ -1356,5 +1356,68 @@
     "to": "system-jethro-tasks",
     "rationale": "Keeps what is to be reconsidered.",
     "id": "model-revisit-understanding-involves-system-jethro-tasks"
+  },
+  {
+    "type": "serves",
+    "from": "model-look-around-and-answer",
+    "to": "outcome-inspectable-understanding",
+    "rationale": "A person can see and correct what is held.",
+    "id": "model-look-around-and-answer-serves-outcome-inspectable-understanding"
+  },
+  {
+    "type": "involves",
+    "from": "model-look-around-and-answer",
+    "to": "actor-context-participant",
+    "rationale": "Takes part in looking around a mind and answering.",
+    "id": "model-look-around-and-answer-involves-actor-context-participant"
+  },
+  {
+    "type": "involves",
+    "from": "model-look-around-and-answer",
+    "to": "system-noah",
+    "rationale": "Takes part in looking around a mind and answering.",
+    "id": "model-look-around-and-answer-involves-system-noah"
+  },
+  {
+    "type": "involves",
+    "from": "model-look-around-and-answer",
+    "to": "system-abigail",
+    "rationale": "Takes part in looking around a mind and answering.",
+    "id": "model-look-around-and-answer-involves-system-abigail"
+  },
+  {
+    "type": "involves",
+    "from": "model-look-around-and-answer",
+    "to": "system-jethro-tasks",
+    "rationale": "Takes part in looking around a mind and answering.",
+    "id": "model-look-around-and-answer-involves-system-jethro-tasks"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-window-holds-nothing",
+    "to": "model-look-around-and-answer",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-window-holds-nothing-specifies-model-look-around-and-answer"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-task-identity",
+    "to": "model-harness-cognitive-intervention",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-task-identity-specifies-model-harness-cognitive-intervention"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-exact-evidence",
+    "to": "model-harness-cognitive-intervention",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-exact-evidence-specifies-model-harness-cognitive-intervention"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-interruption-made-good",
+    "to": "model-revisit-understanding",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-interruption-made-good-specifies-model-revisit-understanding"
   }
 ]

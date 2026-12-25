@@ -36,6 +36,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `model-establish-understanding` (planned) Establish cross-document understanding
 - `model-harness-cognitive-intervention` (planned) Extend the existing frontier interaction
 - `model-inspect-cuv-correspondence` (planned) Develop and revisit semantic correspondence
+- `model-look-around-and-answer` (implemented) Look around a mind and answer
 - `model-negotiate-meaning` (planned) Resolve and evolve contextual meaning
 - `model-prepare-response` (planned) Prepare an answer for this person
 - `model-query-authorised-understanding` (planned) Query authorised understanding
@@ -67,6 +68,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-distinct-contexts` (partial) One mind, distinct attributed perspectives
 - `requirement-evidence-grounding` (planned) Ground and distinguish meaning
 - `requirement-evidence-provenance` (planned) Preserve evidence provenance
+- `requirement-exact-evidence` (implemented) Keep the revision that was relied on
 - `requirement-explained-work` (partial) Explain every task
 - `requirement-explicit-dissonance` (partial) Preserve explicit dissonance
 - `requirement-focused-inquiry-learning-and-deferral` (partial) Focused inquiry, learning and deferral
@@ -81,6 +83,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-inference-not-authority` (planned) Inference does not confer action authority
 - `requirement-inspectable-research-position` (partial) Inspect a provisional research position
 - `requirement-intention-ownership` (planned) Preserve intention ownership
+- `requirement-interruption-made-good` (implemented) Make an interruption good
 - `requirement-navigable-understanding` (partial) Make a mind navigable
 - `requirement-no-silent-loss` (implemented) Lose nothing silently
 - `requirement-one-mind` (partial) One mind across participants
@@ -108,7 +111,9 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-situational-recall` (partial) Bring memory to mind for the situation
 - `requirement-source-assessment` (planned) Assess sources by named dimensions
 - `requirement-suggestion-not-commitment` (partial) Never turn a suggestion into a commitment
+- `requirement-task-identity` (implemented) Tell tasks apart by what they are
 - `requirement-waiting-questions` (partial) Choose among waiting questions by pertinence
+- `requirement-window-holds-nothing` (partial) Show without keeping
 
 ## Actor
 
@@ -120,7 +125,8 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `system-authorised-evidence` (planned) Authorised evidence interface
 - `system-ed-evidence` (planned) Ed biblical evidence interface
 - `system-frontier-harness` (planned) Authorised frontier harness
-- `system-jethro-tasks` (planned) Jethro task interface
+- `system-jethro-tasks` (implemented) Jethro task interface
+- `system-noah` (implemented) Noah
 - `system-public-web` (planned) Public web boundary
 - `system-semantic-differentiation` (planned) Governed semantic differentiation interface
 
@@ -144,6 +150,11 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `model-inspect-cuv-correspondence-involves-system-abigail` involves: `model-inspect-cuv-correspondence` → `system-abigail`
 - `model-inspect-cuv-correspondence-involves-system-semantic-differentiation` involves: `model-inspect-cuv-correspondence` → `system-semantic-differentiation`
 - `model-inspect-cuv-correspondence-serves-outcome-cuv-semantic-correspondence` serves: `model-inspect-cuv-correspondence` → `outcome-cuv-semantic-correspondence`
+- `model-look-around-and-answer-involves-actor-context-participant` involves: `model-look-around-and-answer` → `actor-context-participant`
+- `model-look-around-and-answer-involves-system-abigail` involves: `model-look-around-and-answer` → `system-abigail`
+- `model-look-around-and-answer-involves-system-jethro-tasks` involves: `model-look-around-and-answer` → `system-jethro-tasks`
+- `model-look-around-and-answer-involves-system-noah` involves: `model-look-around-and-answer` → `system-noah`
+- `model-look-around-and-answer-serves-outcome-inspectable-understanding` serves: `model-look-around-and-answer` → `outcome-inspectable-understanding`
 - `model-negotiate-meaning-involves-system-abigail` involves: `model-negotiate-meaning` → `system-abigail`
 - `model-negotiate-meaning-involves-system-semantic-differentiation` involves: `model-negotiate-meaning` → `system-semantic-differentiation`
 - `model-negotiate-meaning-serves-outcome-contextual-semantic-resolution` serves: `model-negotiate-meaning` → `outcome-contextual-semantic-resolution`
@@ -253,6 +264,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-evidence-grounding-specifies-model-reflect-together` specifies: `requirement-evidence-grounding` → `model-reflect-together`
 - `requirement-evidence-grounding-specifies-model-revisit-understanding` specifies: `requirement-evidence-grounding` → `model-revisit-understanding`
 - `requirement-evidence-provenance-specifies-model-question-led-research` specifies: `requirement-evidence-provenance` → `model-question-led-research`
+- `requirement-exact-evidence-specifies-model-harness-cognitive-intervention` specifies: `requirement-exact-evidence` → `model-harness-cognitive-intervention`
 - `requirement-explained-work-specifies-model-harness-cognitive-intervention` specifies: `requirement-explained-work` → `model-harness-cognitive-intervention`
 - `requirement-explicit-dissonance-specifies-model-establish-understanding` specifies: `requirement-explicit-dissonance` → `model-establish-understanding`
 - `requirement-explicit-dissonance-specifies-model-negotiate-meaning` specifies: `requirement-explicit-dissonance` → `model-negotiate-meaning`
@@ -283,6 +295,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-inspectable-research-position-specifies-model-question-led-research` specifies: `requirement-inspectable-research-position` → `model-question-led-research`
 - `requirement-intention-ownership-specifies-model-establish-understanding` specifies: `requirement-intention-ownership` → `model-establish-understanding`
 - `requirement-intention-ownership-specifies-model-reflect-on-evidence` specifies: `requirement-intention-ownership` → `model-reflect-on-evidence`
+- `requirement-interruption-made-good-specifies-model-revisit-understanding` specifies: `requirement-interruption-made-good` → `model-revisit-understanding`
 - `requirement-navigable-understanding-specifies-model-revisit-understanding` specifies: `requirement-navigable-understanding` → `model-revisit-understanding`
 - `requirement-no-silent-loss-specifies-model-revisit-understanding` specifies: `requirement-no-silent-loss` → `model-revisit-understanding`
 - `requirement-one-mind-specifies-model-establish-understanding` specifies: `requirement-one-mind` → `model-establish-understanding`
@@ -319,4 +332,6 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-situational-recall-specifies-model-harness-cognitive-intervention` specifies: `requirement-situational-recall` → `model-harness-cognitive-intervention`
 - `requirement-source-assessment-specifies-model-question-led-research` specifies: `requirement-source-assessment` → `model-question-led-research`
 - `requirement-suggestion-not-commitment-specifies-model-harness-cognitive-intervention` specifies: `requirement-suggestion-not-commitment` → `model-harness-cognitive-intervention`
+- `requirement-task-identity-specifies-model-harness-cognitive-intervention` specifies: `requirement-task-identity` → `model-harness-cognitive-intervention`
 - `requirement-waiting-questions-specifies-model-question-led-research` specifies: `requirement-waiting-questions` → `model-question-led-research`
+- `requirement-window-holds-nothing-specifies-model-look-around-and-answer` specifies: `requirement-window-holds-nothing` → `model-look-around-and-answer`

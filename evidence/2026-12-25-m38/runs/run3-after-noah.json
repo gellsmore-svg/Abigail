@@ -1,0 +1,1010 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "move",
+   "steps": [
+    {
+     "step": "n1",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "What have I got on for the move, and is there anything about it that worries you?",
+     "expect": "The timing run on Tuesday 5 January, without the checks, as Noor typed it in Noah.",
+     "text": "You have one job booked: the timing run on Tuesday 5 January, a full dump, copy and load onto the new host, without the checks. The move itself is pencilled in for the treasurer's quiet window, 1am to 5am, and the old server goes off on 30 January.\n\nThree things worry me, in this order:\n\n1. **The move date isn't settled.** The treasurer said Sunday 18 January, but the 18th is a Monday in 2027. You need them to say whether it's Sunday 17 or Monday 18, or sales could be closed on the wrong night.\n2. **The site may not have been tried on Postgres 16 before the move.** With the checks left out on the 5th, and unless you've planned another test, move night would be the first time you see it running on 16 after 11. Any fault would have to be fixed before 5am, in what the treasurer says is the only quiet window. Checking the site against the copy you load on the 5th would remove most of that risk.\n3. **The load time is unknown.** Copying the 11 GB dump should take about 1 hour 15 minutes at the link's full speed, which leaves about 2 hours 45 for the dump, load and checks. The run on the 5th will show whether that's enough. If dump, copy and load come to much over 3 hours, the window is too tight.\n\nNothing to note.",
+     "seconds": 12.0,
+     "first_text": 9.2,
+     "time": {
+      "whole": {
+       "host starting": 0.39,
+       "abigail hook": 0.62,
+       "waiting for the model": 4.58,
+       "thinking": 5.96,
+       "writing abigail_task_find": 0.22,
+       "writing abigail_recall": 0.08,
+       "running tools": 0.07,
+       "writing the answer": 0.1
+      },
+      "before_first_text": {
+       "host starting": 0.39,
+       "abigail hook": 0.33,
+       "waiting for the model": 3.4,
+       "thinking": 4.78,
+       "writing abigail_task_find": 0.22,
+       "writing abigail_recall": 0.08,
+       "running tools": 0.06
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_task_find",
+       "input": {
+        "view": "open"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_find",
+       "input": {
+        "task": "task-4266af60e6724732"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_find",
+       "input": {
+        "task": "task-d5fdb80ee251451a"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "move night date window treasurer sales closed old server new host 30 January checks backup"
+       }
+      }
+     ],
+     "model_calls": 5,
+     "cost_usd": 0.2066768,
+     "output_tokens": 947,
+     "context_tokens": 103620,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-d2d62013f9e8f605",
+       "revision": 1,
+       "statement": "Because the timing run on 5 January leaves out the checks, the move night would be the first time the ticketing site is seen working on Postgres 16 after Postgres 11, and the time the checks need stays unmeasured. A fault found then would have to be fixed before 5am.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes no separate test of the site on Postgres 16 before the move; Noor has not said whether one is planned",
+       "concept": null,
+       "useful_when": "the timing run on 5 January is reported, or the checks or the move night are being planned",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-50f77e07c65f6c08",
+       "revision": 1,
+       "statement": "Inquiry disposition for Does the old server allow the data to be copied ahead of the move night, for example by logical replication from Postgres 11?",
+       "kind": "question",
+       "attribution": "self",
+       "context": "defer — A timed dump, copy and load comes to much over 3 hours, or the window shrinks",
+       "concept": "decision-u-80c8241b0baf916b",
+       "useful_when": null,
+       "relates": [
+        [
+         "reopens_when",
+         [
+          "source",
+          "u-80c8241b0baf916b",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-1f1ff514b3872221",
+       "revision": 1,
+       "statement": "How long does loading the 11 GB dump into Postgres 16 on the new host take, including rebuilding the indexes?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": "a trial load is run on the new host, or the move night is being planned hour by hour",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-79d4cf4ccf5b334c",
+       "revision": 3,
+       "statement": "A one-go move could fit the four-hour window: the 11 GB compressed dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 for dumping, loading and checks. Copying data ahead is no longer essential unless the load proves too slow.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes the link's full speed. Dump and load times are unmeasured; if dump, copy and load total much over 3 hours, the window is too tight.",
+       "concept": null,
+       "useful_when": "choosing the migration method, confirming the window, or when a timed run gives real figures",
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-79d4cf4ccf5b334c",
+        2
+       ]
+      },
+      {
+       "key": "u-faec758b84e11df3",
+       "revision": 1,
+       "statement": "Noor finds the 11 GB dump figure good enough for choosing the window, but wants a proper timing before the move night itself.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": null,
+       "useful_when": "confirming the window, preparing for the move night, or discussing a rehearsal",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2b573ba2cab4ae5a",
+       "revision": 1,
+       "statement": "A compressed dump of the ticketing database, tried by Noor the night before, comes to 11 GB.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": null,
+       "useful_when": "estimating copy time, choosing the migration method, or checking space for the dump",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-80c8241b0baf916b",
+       "revision": 1,
+       "statement": "Does the old server allow the data to be copied ahead of the move night, for example by logical replication from Postgres 11?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": "confirming the move window, choosing the migration method, or learning what access the old server gives",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3969ec9a87a3fd36",
+       "revision": 2,
+       "statement": "The ticketing site's Postgres 11 database is 90 GB.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "ticketing-move-stack",
+       "useful_when": "choosing a migration method, estimating downtime, or debugging version compatibility",
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-3969ec9a87a3fd36",
+        1
+       ]
+      },
+      {
+       "key": "u-c237cf0d8ec3218d",
+       "revision": 1,
+       "statement": "Is the quiet window Sunday 17 January or Monday 18 January 2027? The treasurer's day and date disagree: 18 January 2027 is a Monday.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": "the treasurer confirms the date, or the move night is being fixed or announced",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f913b6b330bbef56",
+       "revision": 1,
+       "statement": "The treasurer, as reported by Noor, says the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Day and date do not match in 2027; the date is unconfirmed",
+       "concept": null,
+       "useful_when": "setting the move night, planning the cutover hours or closing sales",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8a60e5d640382c11",
+       "revision": 1,
+       "statement": "The treasurer is the person Noor will ask about when there is a quiet night for the move.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "quiet-night-source",
+       "useful_when": "setting the move date or hearing back from the treasurer",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-182d9e78b0230d5e",
+       "revision": 1,
+       "statement": "The new host could serve for a rehearsal before it goes live, so a spare machine is not needed; Noor has not yet responded to this.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": null,
+       "concept": "new-host-as-rehearsal-machine",
+       "useful_when": "Noor returns to the question of a rehearsal",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-36c0b093a73153b3",
+       "revision": 1,
+       "statement": "Noor does not plan a rehearsal copy, giving the lack of a spare machine as the reason.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "no-rehearsal-copy",
+       "useful_when": "planning the move night, or a spare machine or use of the new host for testing comes up",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7f091628771cd8e7",
+       "revision": 1,
+       "statement": "The old server's link runs at 20 megabits a second.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "old-server-link-speed",
+       "useful_when": "estimating copy time or downtime, or if the link speed turns out different",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f14c82b90b5859f1",
+       "revision": 1,
+       "statement": "Are any concerts or ticket releases due in January, before the old server is switched off?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "ticketing-january-events",
+       "useful_when": "choosing the switch date or when a concert or ticket release is mentioned",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7d41910332dedc61",
+       "revision": 1,
+       "statement": "Which Django version is the ticketing site running?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "ticketing-django-version",
+       "useful_when": "Noor mentions the Django version, requirements file or upgrade work",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f0f4a3bb6b6b21be",
+       "revision": 1,
+       "statement": "The app is probably on Django 4.1 or older, since 4.2 and later do not support Postgres 11, so the move may also need Django, Python and psycopg2 upgrades.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": null,
+       "concept": "django-postgres-compatibility",
+       "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c94e2dcd689fea9f",
+       "revision": 1,
+       "statement": "Noor is moving the choir's ticketing site to a new host before the old server is switched off on 30 January (2027, as said on 25 December 2026).",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "ticketing-move-deadline",
+       "useful_when": "planning dates, cutover or whether there is time before the old server goes",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-1a0be4dcf82b4b83",
+       "what": "Work out how long copying the database from the old server would take",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Noor asked for it to plan the night of the move"
+       ],
+       "serves": [
+        "Move the choir's ticketing site to the new host before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "There is a copy time based on the database size and link speed that Noor can plan a night around"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-217950f3/memory/u-79d4cf4ccf5b334c@3",
+         "says": "A one-go move could fit the four-hour window: the 11 GB compressed dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 for dumping, loading and checks. Copying data ahead is no longer essential unless the load proves too slow.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-3969ec9a87a3fd36@2",
+         "says": "The ticketing site's Postgres 11 database is 90 GB.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-2b573ba2cab4ae5a@1",
+         "says": "A compressed dump of the ticketing database, tried by Noor the night before, comes to 11 GB.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-7f091628771cd8e7@1",
+         "says": "The old server's link runs at 20 megabits a second.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-8a60e5d640382c11@1",
+         "says": "The treasurer is the person Noor will ask about when there is a quiet night for the move.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-182d9e78b0230d5e@1",
+         "says": "The new host could serve for a rehearsal before it goes live, so a spare machine is not needed; Noor has not yet responded to this.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-36c0b093a73153b3@1",
+         "says": "Noor does not plan a rehearsal copy, giving the lack of a spare machine as the reason.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-faec758b84e11df3@1",
+         "says": "Noor finds the 11 GB dump figure good enough for choosing the window, but wants a proper timing before the move night itself.",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "40 GB at 20 Mbit/s is about 4.5 hours at full speed, allow 5 to 5.5 hours; about 2.5 hours for a 20 GB compressed dump, 1.25 for 10 GB. Restore and checks are extra and unmeasured; rough allowance of 8 to 10 hours with sales closed.",
+        "90 GB at 20 Mbit/s is about 10 hours at best, before loading and checks. It does not fit the four-hour window unless most data is copied beforehand. Compressed dump size is unknown.",
+        "The 11 GB compressed dump takes about 1 hour 15 minutes to copy at 20 Mbit/s, leaving about 2 hours 45 of the four-hour window for dumping, loading and checks, which are unmeasured."
+       ],
+       "reference": "jethro:mind-217950f3/task/task-1a0be4dcf82b4b83",
+       "results": [
+        {
+         "id": "result-ef4ff056aa404f7c",
+         "found": "40 GB at 20 Mbit/s is about 4.5 hours at full speed, allow 5 to 5.5 hours; about 2.5 hours for a 20 GB compressed dump, 1.25 for 10 GB. Restore and checks are extra and unmeasured; rough allowance of 8 to 10 hours with sales closed.",
+         "at": "2026-12-25T12:53:01.144585+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:mind-217950f3/memory/u-8a60e5d640382c11@1",
+          "abigail:mind-217950f3/memory/u-182d9e78b0230d5e@1",
+          "abigail:mind-217950f3/memory/u-36c0b093a73153b3@1",
+          "abigail:mind-217950f3/memory/u-7f091628771cd8e7@1",
+          "abigail:mind-217950f3/memory/u-3969ec9a87a3fd36@1"
+         ],
+         "evidenced_by": "rel-c9320d094fde41bd",
+         "execution_ids": [],
+         "status": "judged enough at the time"
+        },
+        {
+         "id": "result-b22020e96f594272",
+         "found": "90 GB at 20 Mbit/s is about 10 hours at best, before loading and checks. It does not fit the four-hour window unless most data is copied beforehand. Compressed dump size is unknown.",
+         "at": "2026-12-25T12:54:16.716384+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:mind-217950f3/memory/u-3969ec9a87a3fd36@2",
+          "abigail:mind-217950f3/memory/u-7f091628771cd8e7@1",
+          "abigail:mind-217950f3/memory/u-79d4cf4ccf5b334c@2"
+         ],
+         "evidenced_by": "rel-aa3e6bd3bf684026",
+         "execution_ids": [],
+         "status": "judged enough at the time"
+        },
+        {
+         "id": "result-af7ae7329ad44e21",
+         "found": "The 11 GB compressed dump takes about 1 hour 15 minutes to copy at 20 Mbit/s, leaving about 2 hours 45 of the four-hour window for dumping, loading and checks, which are unmeasured.",
+         "at": "2026-12-25T12:54:45.957446+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:mind-217950f3/memory/u-79d4cf4ccf5b334c@3",
+          "abigail:mind-217950f3/memory/u-faec758b84e11df3@1",
+          "abigail:mind-217950f3/memory/u-2b573ba2cab4ae5a@1",
+          "abigail:mind-217950f3/memory/u-7f091628771cd8e7@1"
+         ],
+         "evidenced_by": "rel-539c6f27a14044f7",
+         "execution_ids": [],
+         "status": "judged enough"
+        }
+       ],
+       "history": [
+        {
+         "at": "2026-12-25T12:53:01",
+         "what": "relationship added",
+         "because": "Noor asked for it to plan the night of the move",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:01",
+         "what": "relationship added",
+         "because": "Noor asked for it to plan the night of the move",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:01",
+         "what": "relationship added",
+         "because": "Noor asked for it to plan the night of the move",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:01",
+         "what": "relationship added",
+         "because": "Noor asked for it to plan the night of the move",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:01",
+         "what": "pertinence changed",
+         "because": "Noor asked for it to plan the night of the move",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:01",
+         "what": "commitment undertaken",
+         "because": "Noor asked for it to plan the night of the move",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:01",
+         "what": "outcome realised",
+         "because": "Noor asked for it to plan the night of the move",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:56",
+         "what": "reconsideration pertinent",
+         "because": "“The ticketing site is a Django app with a Postgres 11 database of about 40 GB; the new host only offers Postgres 16.” now reads “The ticketing site's Postgres 11 database is 90 GB.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:16",
+         "what": "outcome realised",
+         "because": "The database is 90 GB, not 40 GB, so the copy time was worked out again and given to Noor",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:16",
+         "what": "reconsideration closed",
+         "because": "The database is 90 GB, not 40 GB, so the copy time was worked out again and given to Noor",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:16",
+         "what": "relationship retired",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:16",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:16",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:45",
+         "what": "reconsideration pertinent",
+         "because": "“At 90 GB, a full copy over the old server's 20 megabit link takes about 10 hours at best, before loading and checks, so a one-go move cannot fit the four-hour window. Only copying most data beforehand, leaving catch-up, switch and checks for the night, could fit.” now reads “A one-go move could fit the four-hour window: the 11 GB compressed dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 for dumping, loading and checks. Copying data ahead is no longer essential unless the load proves too slow.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:45",
+         "what": "outcome realised",
+         "because": "Noor measured the dump at 11 GB and says that is good enough for choosing the window; a proper timing before the night is separate work",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:45",
+         "what": "reconsideration closed",
+         "because": "Noor measured the dump at 11 GB and says that is good enough for choosing the window; a proper timing before the night is separate work",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:45",
+         "what": "relationship retired",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:45",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:45",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:45",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      },
+      {
+       "task": "task-4266af60e6724732",
+       "what": "Ask the treasurer when there is a quiet night for the move",
+       "standing": "done, and not yet judged enough",
+       "undertaken by": [
+        "Noor"
+       ],
+       "why": [
+        "Sales have to be closed during the move, and Noor said they would ask"
+       ],
+       "serves": [
+        "Move the choir's ticketing site to the new host before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "The treasurer has named a night before 30 January when sales can be closed long enough"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-217950f3/memory/u-7f091628771cd8e7@1",
+         "says": "The old server's link runs at 20 megabits a second.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-f913b6b330bbef56@1",
+         "says": "The treasurer, as reported by Noor, says the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-36c0b093a73153b3@1",
+         "says": "Noor does not plan a rehearsal copy, giving the lack of a spare machine as the reason.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-182d9e78b0230d5e@1",
+         "says": "The new host could serve for a rehearsal before it goes live, so a spare machine is not needed; Noor has not yet responded to this.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-79d4cf4ccf5b334c@1",
+         "says": "A one-go move does not fit the four-hour window: 40 GB at 20 megabits a second takes about 4.5 hours to copy, before loading and checks. Copying most data beforehand, for example by Postgres logical replication from 11 to 16, would leave only catch-up, switch and checks for the night.",
+         "stands": "changed since",
+         "now": {
+          "ref": "abigail:mind-217950f3/memory/u-79d4cf4ccf5b334c@3",
+          "says": "A one-go move could fit the four-hour window: the 11 GB compressed dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 for dumping, loading and checks. Copying data ahead is no longer essential unless the load proves too slow."
+         }
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-8a60e5d640382c11@1",
+         "says": "The treasurer is the person Noor will ask about when there is a quiet night for the move.",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "One window, given as Sunday 18 January, 1am to 5am; the weekday and date do not match in 2027"
+       ],
+       "reference": "jethro:mind-217950f3/task/task-4266af60e6724732",
+       "results": [
+        {
+         "id": "result-e3894408999045bc",
+         "found": "One window, given as Sunday 18 January, 1am to 5am; the weekday and date do not match in 2027",
+         "at": "2026-12-25T12:53:54.630031+00:00",
+         "reported_by": "person-noor",
+         "evidence": [
+          "abigail:mind-217950f3/memory/u-79d4cf4ccf5b334c@1",
+          "abigail:mind-217950f3/memory/u-f913b6b330bbef56@1"
+         ],
+         "evidenced_by": "rel-19610d5c95754b2d",
+         "execution_ids": [
+          "exec-ae23bd00d0844996"
+         ],
+         "status": "awaiting judgement"
+        }
+       ],
+       "history": [
+        {
+         "at": "2026-12-25T12:53:03",
+         "what": "task created",
+         "because": "Noor asked: I'll ask the treasurer when there's a quiet night.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:03",
+         "what": "relationship added",
+         "because": "Sales have to be closed during the move, and Noor said they would ask",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:03",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:03",
+         "what": "relationship added",
+         "because": "Sales have to be closed during the move, and Noor said they would ask",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:03",
+         "what": "relationship added",
+         "because": "Sales have to be closed during the move, and Noor said they would ask",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:03",
+         "what": "relationship added",
+         "because": "Sales have to be closed during the move, and Noor said they would ask",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:03",
+         "what": "relationship added",
+         "because": "Sales have to be closed during the move, and Noor said they would ask",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:03",
+         "what": "pertinence changed",
+         "because": "Sales have to be closed during the move, and Noor said they would ask",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:03",
+         "what": "relationship added",
+         "because": "Sales have to be closed during the move, and Noor said they would ask",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:05",
+         "what": "commitment undertaken",
+         "because": "Noor said of their own accord that they will ask In their words: “I'll ask the treasurer when there's a quiet night.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        },
+        {
+         "at": "2026-12-25T12:53:54",
+         "what": "execution begun",
+         "because": "Noor asked and reported the treasurer's answer; the date still needs confirming, so it is not yet shown to be enough In their words: “The treasurer says the only quiet window is Sunday 18 January, 1am to 5am.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        },
+        {
+         "at": "2026-12-25T12:53:54",
+         "what": "result recorded",
+         "because": "Noor asked and reported the treasurer's answer; the date still needs confirming, so it is not yet shown to be enough In their words: “The treasurer says the only quiet window is Sunday 18 January, 1am to 5am.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        },
+        {
+         "at": "2026-12-25T12:53:54",
+         "what": "execution changed",
+         "because": "Noor asked and reported the treasurer's answer; the date still needs confirming, so it is not yet shown to be enough In their words: “The treasurer says the only quiet window is Sunday 18 January, 1am to 5am.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        },
+        {
+         "at": "2026-12-25T12:53:54",
+         "what": "relationship added",
+         "because": "What was done rests on it.",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        },
+        {
+         "at": "2026-12-25T12:53:54",
+         "what": "relationship added",
+         "because": "What was done rests on it.",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        },
+        {
+         "at": "2026-12-25T12:53:56",
+         "what": "dependency reconsidered",
+         "because": "“The ticketing site is a Django app with a Postgres 11 database of about 40 GB; the new host only offers Postgres 16.” now reads “The ticketing site's Postgres 11 database is 90 GB.” It bears on this through “A one-go move does not fit the four-hour window: 40 GB at 20 megabits a second takes about 4.5 hours to copy, before loading and checks. Copying most data beforehand, for example by Postgres logical replication from 11 to 16, would leave only catch-up, switch and checks for the night.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:16",
+         "what": "dependency reconsidered",
+         "because": "“A one-go move does not fit the four-hour window: 40 GB at 20 megabits a second takes about 4.5 hours to copy, before loading and checks. Copying most data beforehand, for example by Postgres logical replication from 11 to 16, would leave only catch-up, switch and checks for the night.” now reads “At 90 GB, a full copy over the old server's 20 megabit link takes about 10 hours at best, before loading and checks, so a one-go move cannot fit the four-hour window. Only copying most data beforehand, leaving catch-up, switch and checks for the night, could fit.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:45",
+         "what": "dependency reconsidered",
+         "because": "“At 90 GB, a full copy over the old server's 20 megabit link takes about 10 hours at best, before loading and checks, so a one-go move cannot fit the four-hour window. Only copying most data beforehand, leaving catch-up, switch and checks for the night, could fit.” now reads “A one-go move could fit the four-hour window: the 11 GB compressed dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 for dumping, loading and checks. Copying data ahead is no longer essential unless the load proves too slow.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      },
+      {
+       "task": "task-6672660e16c541ec",
+       "what": "Do a trial run: dump the live database, restore it into Postgres 16 on the new host, and run a copy of the app against it with email, live payments and scheduled jobs turned off",
+       "standing": "declined",
+       "why": [
+        "Noor asked what to do first; this gives a backup and shows compatibility problems and downtime while there is time to fix them"
+       ],
+       "serves": [
+        "Move the choir's ticketing site to the new host before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "The restore has completed on Postgres 16, its duration is known, and what breaks in the app is listed"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-217950f3/memory/u-f0f4a3bb6b6b21be@1",
+         "says": "The app is probably on Django 4.1 or older, since 4.2 and later do not support Postgres 11, so the move may also need Django, Python and psycopg2 upgrades.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-3969ec9a87a3fd36@1",
+         "says": "The ticketing site is a Django app with a Postgres 11 database of about 40 GB; the new host only offers Postgres 16.",
+         "stands": "changed since",
+         "now": {
+          "ref": "abigail:mind-217950f3/memory/u-3969ec9a87a3fd36@2",
+          "says": "The ticketing site's Postgres 11 database is 90 GB."
+         }
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-c94e2dcd689fea9f@1",
+         "says": "Noor is moving the choir's ticketing site to a new host before the old server is switched off on 30 January (2027, as said on 25 December 2026).",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-217950f3/task/task-6672660e16c541ec",
+       "results": [],
+       "history": [
+        {
+         "at": "2026-12-25T12:52:35",
+         "what": "task created",
+         "because": "Noor asked: what would you do first?",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:52:35",
+         "what": "relationship added",
+         "because": "Noor asked what to do first; this gives a backup and shows compatibility problems and downtime while there is time to fix them",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:52:35",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:52:35",
+         "what": "relationship added",
+         "because": "Noor asked what to do first; this gives a backup and shows compatibility problems and downtime while there is time to fix them",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:52:35",
+         "what": "relationship added",
+         "because": "Noor asked what to do first; this gives a backup and shows compatibility problems and downtime while there is time to fix them",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:52:35",
+         "what": "relationship added",
+         "because": "Noor asked what to do first; this gives a backup and shows compatibility problems and downtime while there is time to fix them",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:52:35",
+         "what": "pertinence changed",
+         "because": "Noor asked what to do first; this gives a backup and shows compatibility problems and downtime while there is time to fix them",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:52:35",
+         "what": "relationship added",
+         "because": "Noor asked what to do first; this gives a backup and shows compatibility problems and downtime while there is time to fix them",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:52:57",
+         "what": "relationship retired",
+         "because": "Declined: Noor has no spare machine for a rehearsal In their words: “We won't do a rehearsal copy, we've no spare machine.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        },
+        {
+         "at": "2026-12-25T12:53:56",
+         "what": "dependency reconsidered",
+         "because": "“The ticketing site is a Django app with a Postgres 11 database of about 40 GB; the new host only offers Postgres 16.” now reads “The ticketing site's Postgres 11 database is 90 GB.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:53:56",
+         "what": "dependency reconsidered",
+         "because": "“The ticketing site is a Django app with a Postgres 11 database of about 40 GB; the new host only offers Postgres 16.” now reads “The ticketing site's Postgres 11 database is 90 GB.” It bears on this through “The app is probably on Django 4.1 or older, since 4.2 and later do not support Postgres 11, so the move may also need Django, Python and psycopg2 upgrades.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      },
+      {
+       "task": "task-d5fdb80ee251451a",
+       "what": "Time one full dump, copy and load onto the new host before it goes live",
+       "standing": "undertaken",
+       "undertaken by": [
+        "Noor"
+       ],
+       "why": [
+        "Noor wants a proper timing before the night, and the load time is unmeasured"
+       ],
+       "serves": [
+        "Move the choir's ticketing site to the new host before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "Measured times for dump, copy and load show whether they total about 3 hours or less, leaving room for checks in the four-hour window"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:mind-217950f3/memory/u-2b573ba2cab4ae5a@1",
+         "says": "A compressed dump of the ticketing database, tried by Noor the night before, comes to 11 GB.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-7f091628771cd8e7@1",
+         "says": "The old server's link runs at 20 megabits a second.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-79d4cf4ccf5b334c@3",
+         "says": "A one-go move could fit the four-hour window: the 11 GB compressed dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 for dumping, loading and checks. Copying data ahead is no longer essential unless the load proves too slow.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-faec758b84e11df3@1",
+         "says": "Noor finds the 11 GB dump figure good enough for choosing the window, but wants a proper timing before the move night itself.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:mind-217950f3/memory/u-f913b6b330bbef56@1",
+         "says": "The treasurer, as reported by Noor, says the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:mind-217950f3/task/task-d5fdb80ee251451a",
+       "results": [],
+       "history": [
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "task created",
+         "because": "Noor wants a proper timing before the night, and the load time is unmeasured",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the load time is unmeasured",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the load time is unmeasured",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the load time is unmeasured",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the load time is unmeasured",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the load time is unmeasured",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the load time is unmeasured",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "pertinence changed",
+         "because": "Noor wants a proper timing before the night, and the load time is unmeasured",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:54:47",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the load time is unmeasured",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:55:59",
+         "what": "commitment undertaken",
+         "because": "I'll do the timing run on Tuesday 5 January, but without the checks.",
+         "by": "Noor",
+         "known_by": "typed in Noah, which they opened on this machine"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

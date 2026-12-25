@@ -91,6 +91,14 @@ Model status: planned.
 - `requirement-answer-adds-what-is-needed` (unspecified, partial). Abigail SHALL lead with what serves the current request, omit what the person has shown they know, and supply a missing prerequisite. It SHALL keep a qualification that would change what the person does, however brief the answer. When an idea is misapplied, it SHALL correct that point and return to the request. Acceptance: A newcomer about to act is told the safety prerequisite first. A misapplied idea gets a targeted correction. A one-line answer keeps the qualification that decides the matter.
 - `requirement-bounded-response-preparation` (unspecified, implemented). Preparation for a recipient SHALL happen within the ordinary model call. Abigail SHALL NOT add a separate model call or rehearsal unless the person asks for it or the consequence warrants it. Acceptance: Median model calls and time do not rise compared with the earlier behaviour on the same cases.
 
+## Look around a mind and answer
+
+Outcomes: `outcome-inspectable-understanding` ⚖.
+
+A person opens Noah, sees what is understood, what work it gives rise to and how things are related, and answers for their own part or puts something right.
+
+- `requirement-window-holds-nothing` (unspecified, partial). A program that shows a mind SHALL ask its owners each time, and SHALL keep no memories or tasks of its own. It SHALL be reachable only from the machine and by the page that the person opened. What a person answers SHALL go to the owner in that person's words. Acceptance: A change made in a session appears in the window without copying. A request without the run's key, from another site or under another host name is refused. The launch, and never a request, says who is looking.
+
 ## Longer slices
 
 These slices are in the appendix so this document stays within the budget. Each one keeps its own status and gaps: `model-establish-understanding` is planned; `model-revisit-understanding` is planned; `model-reflect-on-evidence` is planned; `model-reflect-together` is planned; `model-harness-cognitive-intervention` is planned; `model-quiet-period-cognition` is planned; `model-question-led-research` is planned.

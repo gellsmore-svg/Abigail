@@ -39,7 +39,8 @@ def hear(mind, session, text):
                 if row["session"] == session)
 
 
-def measure(size, home):
+def fill(size, home):
+    """A mind of one size, written straight into the store."""
     os.environ["ABIGAIL_PARTICIPANT"] = "Hana"
     rng = random.Random(size)
     mind = LocalMind(home)
@@ -64,10 +65,15 @@ def measure(size, home):
                 change.source(f"{key}-record", retention.UNDERSTANDING, json.dumps(record, sort_keys=True))
     filled = time.perf_counter() - started
     mind.recall("tap")
-    found = {
-        "memories": size, "log_megabytes": round((mind.log / "records.jsonl").stat().st_size / 1e6, 1),
+    return {"mind": mind, "memories": size, "fill_seconds": round(filled, 1)}
+
+
+def measure(size, home):
+    found = fill(size, home)
+    mind = found.pop("mind")
+    _, engine = mind.open()
+    found |= { "log_megabytes": round((mind.log / "records.jsonl").stat().st_size / 1e6, 1),
         "indexes_megabytes": round(sum(path.stat().st_size for path in mind.log.glob("*.sqlite*")) / 1e6, 1),
-        "fill_seconds": round(filled, 1),
         "prompt_ms": timed(lambda n: hear(mind, f"h{n}", f"Which plots near {40 + n} still need the pump mended this week?")),
         "recall_ms": timed(lambda n: mind.recall(f"pump plot {40 + n}")),
         "retain_ms": timed(lambda n: retention.retain(

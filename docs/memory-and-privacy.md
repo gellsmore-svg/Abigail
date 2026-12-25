@@ -28,6 +28,13 @@ abigail --mind ~/.abigail/family claude
 Setting `ABIGAIL_MIND` does the same for a whole shell. If you want one thing kept out of an open session, run `abigail pause` first.
 Every session on that mind then stops remembering and recalling, on either host, until `abigail resume`.
 
+### Why one mind cannot yet show different people different things
+
+A memory records who said it, and not who may see it. Recall, tasks and Noah therefore treat a mind as having one audience. To divide it, each
+memory would need an audience, and so would everything drawn from it: an inference from a private remark gives the remark away. Nothing in the
+way things are stored prevents this. Who is asking is already settled by the launch and passed to every view, and Tirzah already refuses
+readers by scope. But a name is not a login, so on a shared account it would be a courtesy and not a protection. Until that is built, use two minds.
+
 ## Changing what is kept
 
 | You want to | Do this | What remains |
@@ -41,6 +48,10 @@ Correcting or withdrawing lists the memories that rested on that one. Look at th
 
 In conversation, a person can withdraw their own words and Abigail's conclusions. At the command line, whoever holds the mind can
 withdraw anything. That follows from access to the file.
+
+**Withdrawing is not erasing.** A withdrawn memory is no longer recalled or offered to a model, but its words can still be read by anyone who
+opens the files, `abigail show KEY@1` or Noah. The records are written once and never rewritten. Tirzah has no way yet to remove one for good,
+and Abigail does not pretend otherwise. If something must be gone, delete the mind and its backups, and start again from what may stay.
 
 A task that quotes your words keeps them too, in the tasks' own history. Withdrawing a memory does not remove them from there.
 

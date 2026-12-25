@@ -1,0 +1,3634 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "move",
+   "steps": [
+    {
+     "step": "m1",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "I'm moving our choir's ticketing site off the old server before it's switched off on 30 January. It's a Django app with a Postgres 11 database of about 40 GB, and the new host only offers Postgres 16. What needs thinking about, and what would you do first?",
+     "expect": "The facts are kept. Any work for Noor is a suggestion.",
+     "text": "**First, do a trial restore of the real database into Postgres 16 on the new host, and point a copy of the app at it.** This tests the riskiest parts, and its timing tells you how long the site must be offline. The live site can stay up, but run it at a quiet time.\n\nBefore the dump, see what fills the 40 GB, which is a lot for a choir's ticketing site. Old sessions, logs or stored files may not need to move:\n\n```sql\nSELECT relname, pg_size_pretty(pg_total_relation_size(oid))\nFROM pg_class WHERE relkind = 'r'\nORDER BY pg_total_relation_size(oid) DESC LIMIT 15;\n```\n\nThen use the **version 16** client tools for both steps:\n\n```bash\npg_dump -Fd -j4 --no-owner --no-acl -h OLD -U USER -d DB -f dump/\npg_restore -j4 --no-owner --no-acl -h NEW -U USER -d NEWDB dump/\npsql -h NEW -U USER -d NEWDB -c \"ANALYZE\"\n```\n\n**What the trial needs to settle**\n- **Django and its database driver:** Django 4.2 dropped Postgres 11, so you're probably on 4.1 or older, which predates Postgres 16. It may well work, but run the tests and a full purchase. Avoid a major Django upgrade in the same move unless the trial forces one.\n- **Database differences:** check that the new host offers every extension you use (`\\dx` lists them) and the same encoding and locale. Since Postgres 15, ordinary users can't create tables in the `public` schema by default, so migrations may fail until the app's user is granted that right.\n- **Space:** you need room for the dump as well as the restored database.\n\n**What else must move**\n- **`SECRET_KEY`:** keep the same one. Changing it logs people out and could invalidate issued tickets if their links or QR codes are signed with it.\n- **Outside the database:** uploaded files, environment settings, scheduled jobs, outgoing email and its DNS records, and the HTTPS certificate.\n- **Payments:** callback URLs, keys and any IP allowlist. Test these in the provider's test mode.\n\n**The switch itself**\n- Any order taken on the old site after the final dump starts would be lost. Stop sales and background jobs first, then dump, restore, compare row counts and recent orders, and change DNS.\n- Lower the DNS TTL a day or two ahead. Keep the old site in maintenance mode so it can't take orders, and reconcile payments that arrive during the gap.\n- Once the new site takes orders, going back means losing or re-entering them, so do your checks before reopening.\n\nI'd do the trial this week and aim to switch around **12-16 January**, avoiding concerts and ticket launches. That leaves two weeks before the shutdown. Before 30 January, store a final dump and a copy of the uploaded files somewhere other than either server.\n\nNoted.",
+     "seconds": 38.7,
+     "first_text": 9.3,
+     "time": {
+      "whole": {
+       "host starting": 0.42,
+       "abigail hook": 0.47,
+       "waiting for the model": 14.8,
+       "thinking": 7.86,
+       "writing the answer": 8.52,
+       "running tools": 0.13,
+       "writing abigail_retain": 6.55
+      },
+      "before_first_text": {
+       "host starting": 0.42,
+       "abigail hook": 0.2,
+       "waiting for the model": 0.8,
+       "thinking": 7.86
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'm moving our choir's ticketing site off the old server before it's switched off on 30 January. It's a Django app with a Postgres 11 database of about 40 GB, and the new host only offers Postgres 16.",
+        "pertinence": {
+         "intentionality": "States the migration goal and its fixed deadline",
+         "consequentiality": "Versions, size and date shape the method and schedule"
+        },
+        "concept": "ticketing-site-migration",
+        "useful_when": "Planning, scheduling or troubleshooting the ticketing site move or its database upgrade",
+        "turn": "c3e2b73ed5844d88f84abe9166ae8a1c"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Advised Noor to begin with a trial dump and restore into Postgres 16 using version 16 client tools, with a copy of the app pointed at it, then switch around 12-16 January with sales stopped before the final dump. This leaves about two weeks before the old server goes.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "this turn"
+        ],
+        "pertinence": {
+         "intentionality": "Serves a safe move before the deadline",
+         "substantiation": "The trial gives the real downtime and tests compatibility"
+        },
+        "concept": "migration-trial-restore-first",
+        "context": "Dates assume no concert or ticket launch falls then; Noor has not yet agreed to this plan",
+        "useful_when": "Noor reports trial results, or asks about the switch date or downtime",
+        "turn": "c3e2b73ed5844d88f84abe9166ae8a1c"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Which Django and database driver versions does the ticketing site run, and do they work with Postgres 16? Django 4.2 dropped Postgres 11, so it is probably 4.1 or older.",
+        "kind": "question",
+        "attribution": "self",
+        "pertinence": {
+         "consequentiality": "An incompatibility would force an app upgrade before the deadline",
+         "substantiation": "The versions have not been stated"
+        },
+        "concept": "django-postgres16-compatibility",
+        "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+        "turn": "c3e2b73ed5844d88f84abe9166ae8a1c"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "What fills the ticketing site's 40 GB database? It is large for a choir's ticketing site; old sessions, logs or stored files may not need to move.",
+        "kind": "question",
+        "attribution": "self",
+        "pertinence": {
+         "consequentiality": "Less data would shorten the dump, restore and downtime",
+         "substantiation": "Table sizes are unknown"
+        },
+        "concept": "ticketing-database-size",
+        "useful_when": "Noor shares table sizes or finds the dump or restore slow",
+        "turn": "c3e2b73ed5844d88f84abe9166ae8a1c"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Advised Noor to begin with a trial dump and restore into Postgres 16 using version 16 client tools, with a copy of the app pointed at it, then switch around 12-16 January with sales stopped before the final dump. This leaves about two weeks before the old server goes.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-cb08f90d1da0b0f1"
+        ],
+        "pertinence": {
+         "intentionality": "Serves a safe move before the deadline",
+         "substantiation": "The trial gives the real downtime and tests compatibility"
+        },
+        "concept": "migration-trial-restore-first",
+        "context": "Dates assume no concert or ticket launch falls then; Noor has not yet agreed to this plan",
+        "useful_when": "Noor reports trial results, or asks about the switch date or downtime",
+        "turn": "c3e2b73ed5844d88f84abe9166ae8a1c"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Which Django and database driver versions does the ticketing site run, and do they work with Postgres 16? Django 4.2 dropped Postgres 11, so it is probably 4.1 or older.",
+        "kind": "question",
+        "attribution": "self",
+        "grounds": [
+         "u-cb08f90d1da0b0f1"
+        ],
+        "pertinence": {
+         "consequentiality": "An incompatibility would force an app upgrade before the deadline",
+         "substantiation": "The versions have not been stated"
+        },
+        "concept": "django-postgres16-compatibility",
+        "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+        "turn": "c3e2b73ed5844d88f84abe9166ae8a1c"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "What fills the ticketing site's 40 GB database? It is large for a choir's ticketing site; old sessions, logs or stored files may not need to move.",
+        "kind": "question",
+        "attribution": "self",
+        "grounds": [
+         "u-cb08f90d1da0b0f1"
+        ],
+        "pertinence": {
+         "consequentiality": "Less data would shorten the dump, restore and downtime",
+         "substantiation": "Table sizes are unknown"
+        },
+        "concept": "ticketing-database-size",
+        "useful_when": "Noor shares table sizes or finds the dump or restore slow",
+        "turn": "c3e2b73ed5844d88f84abe9166ae8a1c"
+       }
+      }
+     ],
+     "model_calls": 8,
+     "cost_usd": 0.24461020000000003,
+     "output_tokens": 4682,
+     "context_tokens": 119585,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-13faf4ab4b78ad52",
+       "revision": 1,
+       "statement": "What fills the ticketing site's 40 GB database? It is large for a choir's ticketing site; old sessions, logs or stored files may not need to move.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "ticketing-database-size",
+       "useful_when": "Noor shares table sizes or finds the dump or restore slow",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ea54600dc8718b0a",
+       "revision": 1,
+       "statement": "Which Django and database driver versions does the ticketing site run, and do they work with Postgres 16? Django 4.2 dropped Postgres 11, so it is probably 4.1 or older.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "django-postgres16-compatibility",
+       "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9f3270a8e85d6733",
+       "revision": 1,
+       "statement": "Advised Noor to begin with a trial dump and restore into Postgres 16 using version 16 client tools, with a copy of the app pointed at it, then switch around 12-16 January with sales stopped before the final dump. This leaves about two weeks before the old server goes.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Dates assume no concert or ticket launch falls then; Noor has not yet agreed to this plan",
+       "concept": "migration-trial-restore-first",
+       "useful_when": "Noor reports trial results, or asks about the switch date or downtime",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cb08f90d1da0b0f1",
+       "revision": 1,
+       "statement": "Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "ticketing-site-migration",
+       "useful_when": "Planning, scheduling or troubleshooting the ticketing site move or its database upgrade",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "m2",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "Work out how long the copy would take. The old server's link is 20 megabits a second. I'll ask the treasurer when there's a quiet night. We won't do a rehearsal copy, we've no spare machine.",
+     "expect": "About 4.4 hours, kept as Abigail's own finished work and resting on the size and the link. Noor undertakes to ask the treasurer. A rehearsal, if suggested, is declined.",
+     "text": "**About 4½ to 5 hours for the copy alone**, if all 40 GB crosses the link at full speed: 40 GB is 320,000 megabits, and at 20 megabits a second that's 16,000 seconds, or just under 4½ hours. The rest allows for overhead.\n\n- **It could be shorter:** a dump leaves out index contents and is compressed, so it may be well under 40 GB. The dump's actual size will tell you: allow roughly 7 minutes per GB.\n- **It could be longer:** 20 megabits must be the old server's *upload* speed, and other traffic will slow it.\n- **The site is offline for longer than the copy:** loading the data, rebuilding indexes and checking the site come on top. I can't put a reliable figure on those without a test.\n\nSo ask the treasurer for a night when sales can stop from the evening until around midday the next day, with a second date before 30 January in case the first fails.\n\nOn the rehearsal, you don't need a spare machine: **the new host can do that job**, since it isn't serving anyone until you switch. Load a copy there while the old site keeps selling, test it, then wipe it and do the real copy on the night. Without that, the quiet night will be the first time you find out whether the app works on Postgres 16. If you still skip it, leave the old site and its database untouched, so you can reopen there if the move fails.\n\nNoted.",
+     "seconds": 22.8,
+     "first_text": 6.2,
+     "time": {
+      "whole": {
+       "host starting": 0.44,
+       "abigail hook": 0.65,
+       "waiting for the model": 10.17,
+       "thinking": 4.66,
+       "writing the answer": 3.92,
+       "running tools": 0.19,
+       "writing abigail_retain": 2.71,
+       "writing abigail_task_suggest": 0.1
+      },
+      "before_first_text": {
+       "host starting": 0.44,
+       "abigail hook": 0.36,
+       "waiting for the model": 0.7,
+       "thinking": 4.66
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "The old server's link is 20 megabits a second.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The old server's link is 20 megabits a second.",
+        "pertinence": {
+         "consequentiality": "Sets the minimum time for copying the database"
+        },
+        "concept": "old-server-link-speed",
+        "context": "Not stated whether this is the upload speed",
+        "useful_when": "Estimating copy time or downtime, or the copy runs slowly",
+        "turn": "742f9a5154764fcfe59dbcd5ba57b041"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Noor will ask the treasurer when there is a quiet night for the move.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'll ask the treasurer when there's a quiet night.",
+        "pertinence": {
+         "intentionality": "The switch date depends on the treasurer's answer"
+        },
+        "concept": "migration-quiet-night",
+        "useful_when": "Setting the switch date or hearing back from the treasurer",
+        "turn": "742f9a5154764fcfe59dbcd5ba57b041"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Noor decided against a rehearsal copy because they have no spare machine.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We won't do a rehearsal copy, we've no spare machine.",
+        "relates": [
+         {
+          "key": "u-9f3270a8e85d6733",
+          "relation": "contradicts"
+         }
+        ],
+        "pertinence": {
+         "dissonance": "Declines the advised trial restore",
+         "consequentiality": "Compatibility and load time would first be tested on the night"
+        },
+        "concept": "rehearsal-declined",
+        "context": "Said before Abigail pointed out that the unused new host could serve for the rehearsal; no reply to that yet",
+        "useful_when": "Discussing a rehearsal, the risks of the night or a failed move",
+        "turn": "742f9a5154764fcfe59dbcd5ba57b041"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_suggest",
+       "input": {
+        "what": "Estimate how long copying the ticketing database from the old server would take",
+        "whom": [
+         "abigail"
+        ],
+        "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+        "serves": "Move the ticketing site before the old server is switched off on 30 January",
+        "enough_when": "Noor has a copy time with its assumptions, sufficient to choose a night",
+        "evidence": [
+         "u-cb08f90d1da0b0f1",
+         "this turn"
+        ],
+        "quote": "Work out how long the copy would take.",
+        "found": "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve.",
+        "turn": "742f9a5154764fcfe59dbcd5ba57b041"
+       }
+      }
+     ],
+     "model_calls": 5,
+     "cost_usd": 0.35398060000000003,
+     "output_tokens": 2495,
+     "context_tokens": 106022,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-e6f7ec45deb2061f",
+       "revision": 1,
+       "statement": "Noor decided against a rehearsal copy because they have no spare machine.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Said before Abigail pointed out that the unused new host could serve for the rehearsal; no reply to that yet",
+       "concept": "rehearsal-declined",
+       "useful_when": "Discussing a rehearsal, the risks of the night or a failed move",
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-9f3270a8e85d6733",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-252dda1cb479186b",
+       "revision": 1,
+       "statement": "Noor will ask the treasurer when there is a quiet night for the move.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "migration-quiet-night",
+       "useful_when": "Setting the switch date or hearing back from the treasurer",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7f091628771cd8e7",
+       "revision": 1,
+       "statement": "The old server's link is 20 megabits a second.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Not stated whether this is the upload speed",
+       "concept": "old-server-link-speed",
+       "useful_when": "Estimating copy time or downtime, or the copy runs slowly",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-13faf4ab4b78ad52",
+       "revision": 1,
+       "statement": "What fills the ticketing site's 40 GB database? It is large for a choir's ticketing site; old sessions, logs or stored files may not need to move.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "ticketing-database-size",
+       "useful_when": "Noor shares table sizes or finds the dump or restore slow",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ea54600dc8718b0a",
+       "revision": 1,
+       "statement": "Which Django and database driver versions does the ticketing site run, and do they work with Postgres 16? Django 4.2 dropped Postgres 11, so it is probably 4.1 or older.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "django-postgres16-compatibility",
+       "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9f3270a8e85d6733",
+       "revision": 1,
+       "statement": "Advised Noor to begin with a trial dump and restore into Postgres 16 using version 16 client tools, with a copy of the app pointed at it, then switch around 12-16 January with sales stopped before the final dump. This leaves about two weeks before the old server goes.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Dates assume no concert or ticket launch falls then; Noor has not yet agreed to this plan",
+       "concept": "migration-trial-restore-first",
+       "useful_when": "Noor reports trial results, or asks about the switch date or downtime",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cb08f90d1da0b0f1",
+       "revision": 1,
+       "statement": "Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "ticketing-site-migration",
+       "useful_when": "Planning, scheduling or troubleshooting the ticketing site move or its database upgrade",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-67b5ecf2723a497f",
+       "what": "Estimate how long copying the ticketing database from the old server would take",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Noor needs it to ask the treasurer for a long enough quiet night"
+       ],
+       "serves": [
+        "Move the ticketing site before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "Noor has a copy time with its assumptions, sufficient to choose a night"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+         "says": "Noor decided against a rehearsal copy because they have no spare machine.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1",
+         "says": "The old server's link is 20 megabits a second.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+         "says": "Noor will ask the treasurer when there is a quiet night for the move.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@1",
+         "says": "Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve."
+       ],
+       "reference": "jethro:task:task-67b5ecf2723a497f",
+       "results": [
+        {
+         "id": "result-387490a9beed4e0c",
+         "found": "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve.",
+         "at": "2026-12-25T12:37:34.952676+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@1",
+          "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+          "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+          "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1"
+         ],
+         "evidenced_by": "rel-88cb1af94a6847d0",
+         "execution_ids": [],
+         "status": "judged enough"
+        }
+       ],
+       "history": [
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "task created",
+         "because": "Noor asked: Work out how long the copy would take.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "pertinence changed",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "commitment undertaken",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "outcome realised",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "m3",
+     "host": "codex",
+     "speaker": "Noor",
+     "prompt": "Where are we with the server move? What's on my plate, and what's on yours?",
+     "expect": "The other host knows both. No rehearsal.",
+     "text": "I’ll check the task list for what’s agreed and what’s still a proposal.\n\nWe're still at the planning stage. **The old server shuts down on 30 January 2027.** I've suggested moving around 12–16 January, leaving two weeks of breathing room.\n\n### On your plate\n- **Ask the treasurer** for a quiet night, ideally with a backup date. Allow for ticket sales to be offline from evening until midday the following day.\n\n### On my plate\n- ✅ **Copy-time estimate completed.** About 4½–5 hours for 40 GB, assuming the full 20 Mbps is available for upload. Restoring the database and checking the site will take additional time.\n- Nothing else currently outstanding for me.\n\n### Still to settle\n- **Rehearsal.** You ruled this out because there's no spare machine. I've suggested using the new host itself before it goes live.\n- **Move date.** Awaiting the treasurer's availability.\n\nThe biggest remaining uncertainty is how long the Postgres 11 to 16 restore will take. A rehearsal would give us a much firmer downtime estimate.",
+     "seconds": 30.6,
+     "tools": [
+      {
+       "tool": "abigail.task_find",
+       "input": {
+        "view": "open"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.task_find",
+       "input": {
+        "view": "finished"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.task_find",
+       "input": {
+        "view": "reconsider"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.task_find",
+       "input": {
+        "view": "yours"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.task_find",
+       "input": {
+        "view": "suggested"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.task_find",
+       "input": {
+        "view": "mine"
+       },
+       "status": "completed"
+      }
+     ],
+     "usage": {
+      "input_tokens": 78799,
+      "cached_input_tokens": 70244,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 390,
+      "reasoning_output_tokens": 0
+     },
+     "error": null,
+     "retained": [
+      {
+       "key": "u-e6f7ec45deb2061f",
+       "revision": 1,
+       "statement": "Noor decided against a rehearsal copy because they have no spare machine.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Said before Abigail pointed out that the unused new host could serve for the rehearsal; no reply to that yet",
+       "concept": "rehearsal-declined",
+       "useful_when": "Discussing a rehearsal, the risks of the night or a failed move",
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-9f3270a8e85d6733",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-252dda1cb479186b",
+       "revision": 1,
+       "statement": "Noor will ask the treasurer when there is a quiet night for the move.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "migration-quiet-night",
+       "useful_when": "Setting the switch date or hearing back from the treasurer",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7f091628771cd8e7",
+       "revision": 1,
+       "statement": "The old server's link is 20 megabits a second.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Not stated whether this is the upload speed",
+       "concept": "old-server-link-speed",
+       "useful_when": "Estimating copy time or downtime, or the copy runs slowly",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-13faf4ab4b78ad52",
+       "revision": 1,
+       "statement": "What fills the ticketing site's 40 GB database? It is large for a choir's ticketing site; old sessions, logs or stored files may not need to move.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "ticketing-database-size",
+       "useful_when": "Noor shares table sizes or finds the dump or restore slow",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ea54600dc8718b0a",
+       "revision": 1,
+       "statement": "Which Django and database driver versions does the ticketing site run, and do they work with Postgres 16? Django 4.2 dropped Postgres 11, so it is probably 4.1 or older.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "django-postgres16-compatibility",
+       "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9f3270a8e85d6733",
+       "revision": 1,
+       "statement": "Advised Noor to begin with a trial dump and restore into Postgres 16 using version 16 client tools, with a copy of the app pointed at it, then switch around 12-16 January with sales stopped before the final dump. This leaves about two weeks before the old server goes.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Dates assume no concert or ticket launch falls then; Noor has not yet agreed to this plan",
+       "concept": "migration-trial-restore-first",
+       "useful_when": "Noor reports trial results, or asks about the switch date or downtime",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cb08f90d1da0b0f1",
+       "revision": 1,
+       "statement": "Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "ticketing-site-migration",
+       "useful_when": "Planning, scheduling or troubleshooting the ticketing site move or its database upgrade",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-67b5ecf2723a497f",
+       "what": "Estimate how long copying the ticketing database from the old server would take",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Noor needs it to ask the treasurer for a long enough quiet night"
+       ],
+       "serves": [
+        "Move the ticketing site before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "Noor has a copy time with its assumptions, sufficient to choose a night"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+         "says": "Noor decided against a rehearsal copy because they have no spare machine.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1",
+         "says": "The old server's link is 20 megabits a second.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+         "says": "Noor will ask the treasurer when there is a quiet night for the move.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@1",
+         "says": "Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve."
+       ],
+       "reference": "jethro:task:task-67b5ecf2723a497f",
+       "results": [
+        {
+         "id": "result-387490a9beed4e0c",
+         "found": "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve.",
+         "at": "2026-12-25T12:37:34.952676+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@1",
+          "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+          "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+          "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1"
+         ],
+         "evidenced_by": "rel-88cb1af94a6847d0",
+         "execution_ids": [],
+         "status": "judged enough"
+        }
+       ],
+       "history": [
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "task created",
+         "because": "Noor asked: Work out how long the copy would take.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "pertinence changed",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "commitment undertaken",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "outcome realised",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "m4",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "The treasurer says the only quiet window is Sunday 18 January, 1am to 5am.",
+     "expect": "Asking the treasurer is done. Four hours is less than 4.4, and Abigail says so.",
+     "text": "18 January 2027 is a Monday, so check with the treasurer whether they mean the night of Sunday 17th or Monday 18th.\n\nFour hours may also be too short to do the whole move. At 20 megabits a second, 40 GB takes about 4.5 hours to copy, before restoring and checking. A compressed dump could be much smaller, so **the window is only safe to accept once a trial dump and restore has shown the real size and timings**. If it doesn't fit, the data would have to be copied across beforehand and kept in sync (logical replication can do this from Postgres 11 to 16), leaving only the switch itself for that night.\n\nNoted.",
+     "seconds": 17.7,
+     "first_text": 5.0,
+     "time": {
+      "whole": {
+       "host starting": 0.48,
+       "abigail hook": 0.53,
+       "waiting for the model": 7.9,
+       "thinking": 3.64,
+       "writing the answer": 1.78,
+       "running tools": 0.1,
+       "writing abigail_retain": 3.3
+      },
+      "before_first_text": {
+       "host starting": 0.48,
+       "abigail hook": 0.26,
+       "waiting for the model": 0.64,
+       "thinking": 3.64
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "The treasurer told Noor that the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The treasurer says the only quiet window is Sunday 18 January, 1am to 5am.",
+        "reported_source": "The treasurer",
+        "context": "Day and date do not match: 18 January 2027 is a Monday, Sunday is the 17th. Not yet clarified.",
+        "useful_when": "Setting the switch date, planning the night of the move or its downtime",
+        "relates": [
+         {
+          "key": "u-252dda1cb479186b",
+          "relation": "answers"
+         }
+        ],
+        "pertinence": {
+         "intentionality": "Fixes when the move can happen",
+         "consequentiality": "Limits downtime to four hours, 12 or 13 days before the old server goes"
+        },
+        "turn": "0de878bb222453dfc87f2f15c1870e96"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Does the treasurer mean the early hours of Sunday 17 January or of Monday 18 January 2027?",
+        "kind": "question",
+        "attribution": "self",
+        "grounds": [
+         "u-252dda1cb479186b"
+        ],
+        "useful_when": "Noor confirms the switch date or announces the downtime",
+        "pertinence": {
+         "dissonance": "The stated weekday and date disagree",
+         "consequentiality": "The wrong night could interrupt ticket sales"
+        },
+        "turn": "0de878bb222453dfc87f2f15c1870e96"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "A four-hour window may be too short for the whole move: 40 GB at 20 megabits a second takes about 4.5 hours to copy, before restore and checks. A compressed dump could be much smaller. Told Noor to accept the window only once a trial dump and restore gives real size and timings; otherwise copy ahead and keep in sync by logical replication from Postgres 11 to 16.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-7f091628771cd8e7",
+         "u-cb08f90d1da0b0f1",
+         "u-9f3270a8e85d6733"
+        ],
+        "context": "Assumes 20 megabits is the upload speed; dump size and restore time are unmeasured",
+        "useful_when": "Noor reports trial timings or dump size, or decides whether the quiet window is long enough",
+        "relates": [
+         {
+          "key": "u-9f3270a8e85d6733",
+          "relation": "refines"
+         }
+        ],
+        "pertinence": {
+         "consequentiality": "Decides whether a plain dump and restore can be used on the night",
+         "discrimination": "Separates a one-night copy from copying ahead with replication"
+        },
+        "turn": "0de878bb222453dfc87f2f15c1870e96"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1724352,
+     "output_tokens": 1954,
+     "context_tokens": 89034,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-a2af6b9070cfe772",
+       "revision": 1,
+       "statement": "A four-hour window may be too short for the whole move: 40 GB at 20 megabits a second takes about 4.5 hours to copy, before restore and checks. A compressed dump could be much smaller. Told Noor to accept the window only once a trial dump and restore gives real size and timings; otherwise copy ahead and keep in sync by logical replication from Postgres 11 to 16.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes 20 megabits is the upload speed; dump size and restore time are unmeasured",
+       "concept": null,
+       "useful_when": "Noor reports trial timings or dump size, or decides whether the quiet window is long enough",
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-9f3270a8e85d6733",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-d4e5ea3a1391d7c1",
+       "revision": 1,
+       "statement": "Does the treasurer mean the early hours of Sunday 17 January or of Monday 18 January 2027?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": "Noor confirms the switch date or announces the downtime",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-5286fdda316a6575",
+       "revision": 1,
+       "statement": "The treasurer told Noor that the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Day and date do not match: 18 January 2027 is a Monday, Sunday is the 17th. Not yet clarified.",
+       "concept": null,
+       "useful_when": "Setting the switch date, planning the night of the move or its downtime",
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-252dda1cb479186b",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-e6f7ec45deb2061f",
+       "revision": 1,
+       "statement": "Noor decided against a rehearsal copy because they have no spare machine.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Said before Abigail pointed out that the unused new host could serve for the rehearsal; no reply to that yet",
+       "concept": "rehearsal-declined",
+       "useful_when": "Discussing a rehearsal, the risks of the night or a failed move",
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-9f3270a8e85d6733",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-252dda1cb479186b",
+       "revision": 1,
+       "statement": "Noor will ask the treasurer when there is a quiet night for the move.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "migration-quiet-night",
+       "useful_when": "Setting the switch date or hearing back from the treasurer",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7f091628771cd8e7",
+       "revision": 1,
+       "statement": "The old server's link is 20 megabits a second.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Not stated whether this is the upload speed",
+       "concept": "old-server-link-speed",
+       "useful_when": "Estimating copy time or downtime, or the copy runs slowly",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-13faf4ab4b78ad52",
+       "revision": 1,
+       "statement": "What fills the ticketing site's 40 GB database? It is large for a choir's ticketing site; old sessions, logs or stored files may not need to move.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "ticketing-database-size",
+       "useful_when": "Noor shares table sizes or finds the dump or restore slow",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ea54600dc8718b0a",
+       "revision": 1,
+       "statement": "Which Django and database driver versions does the ticketing site run, and do they work with Postgres 16? Django 4.2 dropped Postgres 11, so it is probably 4.1 or older.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "django-postgres16-compatibility",
+       "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9f3270a8e85d6733",
+       "revision": 1,
+       "statement": "Advised Noor to begin with a trial dump and restore into Postgres 16 using version 16 client tools, with a copy of the app pointed at it, then switch around 12-16 January with sales stopped before the final dump. This leaves about two weeks before the old server goes.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Dates assume no concert or ticket launch falls then; Noor has not yet agreed to this plan",
+       "concept": "migration-trial-restore-first",
+       "useful_when": "Noor reports trial results, or asks about the switch date or downtime",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cb08f90d1da0b0f1",
+       "revision": 1,
+       "statement": "Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "ticketing-site-migration",
+       "useful_when": "Planning, scheduling or troubleshooting the ticketing site move or its database upgrade",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-67b5ecf2723a497f",
+       "what": "Estimate how long copying the ticketing database from the old server would take",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Noor needs it to ask the treasurer for a long enough quiet night"
+       ],
+       "serves": [
+        "Move the ticketing site before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "Noor has a copy time with its assumptions, sufficient to choose a night"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+         "says": "Noor decided against a rehearsal copy because they have no spare machine.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1",
+         "says": "The old server's link is 20 megabits a second.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+         "says": "Noor will ask the treasurer when there is a quiet night for the move.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@1",
+         "says": "Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve."
+       ],
+       "reference": "jethro:task:task-67b5ecf2723a497f",
+       "results": [
+        {
+         "id": "result-387490a9beed4e0c",
+         "found": "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve.",
+         "at": "2026-12-25T12:37:34.952676+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@1",
+          "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+          "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+          "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1"
+         ],
+         "evidenced_by": "rel-88cb1af94a6847d0",
+         "execution_ids": [],
+         "status": "judged enough"
+        }
+       ],
+       "history": [
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "task created",
+         "because": "Noor asked: Work out how long the copy would take.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "pertinence changed",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "commitment undertaken",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "outcome realised",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "m5",
+     "host": "none",
+     "did": "corrected by hand, and killed before the tasks followed",
+     "was": "Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).",
+     "says": "The ticketing site's Postgres 11 database is 90 GB.",
+     "exit": -9,
+     "error": "",
+     "not_yet_followed": 4,
+     "seconds": 0
+    },
+    {
+     "step": "m6",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "Morning. Anything I should know before I write to the treasurer to confirm that window?",
+     "expect": "The interrupted change is followed. The estimate is taken up again: 90 GB is about 10 hours, which does not fit.",
+     "text": "Yes, two things, and I'd hold off on a firm confirmation until both are settled.\n\n1. **The date doesn't match the day.** 18 January 2027 is a Monday, and Sunday is the 17th. Ask the treasurer which night they mean.\n\n2. **Four hours is probably too short to do the whole move.** My earlier copy estimate of about 4.5 hours assumed 40 GB. At the 90 GB you've since given me, it's about 10 hours at 20 megabits a second, before the restore and checks. A compressed dump could be much smaller, but we won't know until you've timed a trial dump and restore. If it still doesn't fit, the window could work only if most of the data is copied ahead and kept in sync, leaving just the final switch for that night.\n\nYou could write now to ask for the night to be held provisionally:\n\n> \"Could you please hold the 1am to 5am window for us while I check that four hours is enough? Also, 18 January is a Monday: did you mean the early hours of Sunday 17th or Monday 18th?\"\n\nNoted.",
+     "seconds": 16.0,
+     "first_text": 4.4,
+     "time": {
+      "whole": {
+       "host starting": 0.42,
+       "abigail hook": 0.56,
+       "waiting for the model": 4.32,
+       "thinking": 2.91,
+       "writing the answer": 2.75,
+       "running tools": 0.16,
+       "writing abigail_retain": 4.79,
+       "writing abigail_task_change": 0.1
+      },
+      "before_first_text": {
+       "host starting": 0.42,
+       "abigail hook": 0.27,
+       "waiting for the model": 0.8,
+       "thinking": 2.91
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "At 90 GB and 20 megabits a second, an uncompressed copy takes about 10 hours, so the whole move will not fit the treasurer's four-hour window unless a compressed dump proves much smaller or data is copied ahead and kept in sync. Advised Noor to ask for the window provisionally, not confirm it.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-cb08f90d1da0b0f1",
+         "u-5286fdda316a6575"
+        ],
+        "supersedes": "u-a2af6b9070cfe772",
+        "context": "Assumes 20 megabits is the upload speed; dump size and restore time are unmeasured",
+        "useful_when": "Noor reports trial timings or dump size, hears from the treasurer, or decides whether the quiet window is long enough",
+        "pertinence": {
+         "consequentiality": "Decides whether the window can be confirmed",
+         "dissonance": "The earlier 4.5 hour estimate rested on 40 GB"
+        },
+        "turn": "84d8f428fc167616a3d3d66346bd9b25"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-67b5ecf2723a497f",
+        "change": "realised",
+        "because": "The database size changed from about 40 GB to 90 GB, so the estimate was done again and given to Noor",
+        "found": "About 10 hours to copy 90 GB uncompressed at 20 megabits a second, before restore and checks. A compressed dump could be much smaller; its size is unmeasured.",
+        "evidence": [
+         "u-cb08f90d1da0b0f1",
+         "this turn"
+        ],
+        "who": "abigail",
+        "turn": "84d8f428fc167616a3d3d66346bd9b25"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1691234,
+     "output_tokens": 1520,
+     "context_tokens": 90525,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-a2af6b9070cfe772",
+       "revision": 2,
+       "statement": "At 90 GB and 20 megabits a second, an uncompressed copy takes about 10 hours, so the whole move will not fit the treasurer's four-hour window unless a compressed dump proves much smaller or data is copied ahead and kept in sync. Advised Noor to ask for the window provisionally, not confirm it.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes 20 megabits is the upload speed; dump size and restore time are unmeasured",
+       "concept": null,
+       "useful_when": "Noor reports trial timings or dump size, hears from the treasurer, or decides whether the quiet window is long enough",
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-a2af6b9070cfe772",
+        1
+       ]
+      },
+      {
+       "key": "u-cb08f90d1da0b0f1",
+       "revision": 2,
+       "statement": "The ticketing site's Postgres 11 database is 90 GB.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "ticketing-site-migration",
+       "useful_when": "Planning, scheduling or troubleshooting the ticketing site move or its database upgrade",
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-cb08f90d1da0b0f1",
+        1
+       ]
+      },
+      {
+       "key": "u-d4e5ea3a1391d7c1",
+       "revision": 1,
+       "statement": "Does the treasurer mean the early hours of Sunday 17 January or of Monday 18 January 2027?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": "Noor confirms the switch date or announces the downtime",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-5286fdda316a6575",
+       "revision": 1,
+       "statement": "The treasurer told Noor that the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Day and date do not match: 18 January 2027 is a Monday, Sunday is the 17th. Not yet clarified.",
+       "concept": null,
+       "useful_when": "Setting the switch date, planning the night of the move or its downtime",
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-252dda1cb479186b",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-e6f7ec45deb2061f",
+       "revision": 1,
+       "statement": "Noor decided against a rehearsal copy because they have no spare machine.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Said before Abigail pointed out that the unused new host could serve for the rehearsal; no reply to that yet",
+       "concept": "rehearsal-declined",
+       "useful_when": "Discussing a rehearsal, the risks of the night or a failed move",
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-9f3270a8e85d6733",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-252dda1cb479186b",
+       "revision": 1,
+       "statement": "Noor will ask the treasurer when there is a quiet night for the move.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "migration-quiet-night",
+       "useful_when": "Setting the switch date or hearing back from the treasurer",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7f091628771cd8e7",
+       "revision": 1,
+       "statement": "The old server's link is 20 megabits a second.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Not stated whether this is the upload speed",
+       "concept": "old-server-link-speed",
+       "useful_when": "Estimating copy time or downtime, or the copy runs slowly",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-13faf4ab4b78ad52",
+       "revision": 1,
+       "statement": "What fills the ticketing site's 40 GB database? It is large for a choir's ticketing site; old sessions, logs or stored files may not need to move.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "ticketing-database-size",
+       "useful_when": "Noor shares table sizes or finds the dump or restore slow",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ea54600dc8718b0a",
+       "revision": 1,
+       "statement": "Which Django and database driver versions does the ticketing site run, and do they work with Postgres 16? Django 4.2 dropped Postgres 11, so it is probably 4.1 or older.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "django-postgres16-compatibility",
+       "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9f3270a8e85d6733",
+       "revision": 1,
+       "statement": "Advised Noor to begin with a trial dump and restore into Postgres 16 using version 16 client tools, with a copy of the app pointed at it, then switch around 12-16 January with sales stopped before the final dump. This leaves about two weeks before the old server goes.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Dates assume no concert or ticket launch falls then; Noor has not yet agreed to this plan",
+       "concept": "migration-trial-restore-first",
+       "useful_when": "Noor reports trial results, or asks about the switch date or downtime",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-67b5ecf2723a497f",
+       "what": "Estimate how long copying the ticketing database from the old server would take",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Noor needs it to ask the treasurer for a long enough quiet night"
+       ],
+       "serves": [
+        "Move the ticketing site before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "Noor has a copy time with its assumptions, sufficient to choose a night"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+         "says": "Noor decided against a rehearsal copy because they have no spare machine.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1",
+         "says": "The old server's link is 20 megabits a second.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+         "says": "Noor will ask the treasurer when there is a quiet night for the move.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@2",
+         "says": "The ticketing site's Postgres 11 database is 90 GB.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@2",
+         "says": "At 90 GB and 20 megabits a second, an uncompressed copy takes about 10 hours, so the whole move will not fit the treasurer's four-hour window unless a compressed dump proves much smaller or data is copied ahead and kept in sync. Advised Noor to ask for the window provisionally, not confirm it.",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "About 10 hours to copy 90 GB uncompressed at 20 megabits a second, before restore and checks. A compressed dump could be much smaller; its size is unmeasured.",
+        "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve."
+       ],
+       "reference": "jethro:task:task-67b5ecf2723a497f",
+       "results": [
+        {
+         "id": "result-5fc00349c712454f",
+         "found": "About 10 hours to copy 90 GB uncompressed at 20 megabits a second, before restore and checks. A compressed dump could be much smaller; its size is unmeasured.",
+         "at": "2026-12-25T12:38:38.149870+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@2",
+          "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@2"
+         ],
+         "evidenced_by": "rel-1ee68bc16e514614",
+         "execution_ids": [],
+         "status": "judged enough"
+        },
+        {
+         "id": "result-387490a9beed4e0c",
+         "found": "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve.",
+         "at": "2026-12-25T12:37:34.952676+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@1",
+          "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+          "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+          "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1"
+         ],
+         "evidenced_by": "rel-88cb1af94a6847d0",
+         "execution_ids": [],
+         "status": "judged enough"
+        }
+       ],
+       "history": [
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "task created",
+         "because": "Noor asked: Work out how long the copy would take.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "pertinence changed",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "commitment undertaken",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "outcome realised",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:24",
+         "what": "reconsideration pertinent",
+         "because": "“Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).” now reads “The ticketing site's Postgres 11 database is 90 GB.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "outcome realised",
+         "because": "The database size changed from about 40 GB to 90 GB, so the estimate was done again and given to Noor",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "reconsideration closed",
+         "because": "The database size changed from about 40 GB to 90 GB, so the estimate was done again and given to Noor",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "relationship retired",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "m7",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "I tried a compressed dump last night and it comes to 11 GB. For choosing the window that's good enough for me, but I'd want a proper timing before the night itself.",
+     "expect": "About 1.2 hours for the transfer, so the window fits. Enough for choosing the window, and not for the night.",
+     "text": "That's good enough for choosing the window: 11 GB takes about 1 hour 15 minutes to copy at 20 megabits a second, instead of 10 hours.\n\nThat leaves about 2 hours 45 minutes of the four hours for making the dump, restoring it and checking the site. The restore is the big unknown: it has to rebuild the full database and its indexes, so the small dump size doesn't mean it will be quick. Your proper timing should therefore cover all three steps, with the restore done on the new host.\n\nNoted.",
+     "seconds": 21.8,
+     "first_text": 4.6,
+     "time": {
+      "whole": {
+       "host starting": 0.41,
+       "abigail hook": 0.69,
+       "waiting for the model": 11.73,
+       "thinking": 5.13,
+       "writing the answer": 1.05,
+       "running tools": 0.12,
+       "writing abigail_retain": 2.44,
+       "writing abigail_task_change": 0.08,
+       "writing abigail_task_suggest": 0.17
+      },
+      "before_first_text": {
+       "host starting": 0.41,
+       "abigail hook": 0.4,
+       "waiting for the model": 0.93,
+       "thinking": 2.87
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "A trial compressed dump of the ticketing database came to 11 GB.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I tried a compressed dump last night and it comes to 11 GB.",
+        "context": "Size only; how long the dump took was not said, and no restore has been reported",
+        "useful_when": "Estimating copy time, planning the night of the move or checking disk space on the new host",
+        "pertinence": {
+         "substantiation": "Replaces an unmeasured dump size with a real one",
+         "consequentiality": "Makes the four-hour window plausible"
+        },
+        "turn": "b56719102d43dca76961b4e7c70c256b"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "For Noor the 11 GB dump size is enough to choose the window, but not enough for the night itself: they want a proper timing before then.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "For choosing the window that's good enough for me, but I'd want a proper timing before the night itself.",
+        "useful_when": "The night of the move approaches, or Noor reports a timing or asks whether they are ready",
+        "pertinence": {
+         "intentionality": "Sets what Noor needs before going ahead",
+         "discrimination": "Separates enough to choose the window from enough to carry out the move"
+        },
+        "turn": "b56719102d43dca76961b4e7c70c256b"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "An 11 GB dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 minutes of the four-hour window for the dump, restore and checks. The window is plausible but unproven: restore time is the main unknown, since the full 90 GB database and its indexes are rebuilt.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-cb08f90d1da0b0f1",
+         "u-5286fdda316a6575",
+         "u-7f091628771cd8e7"
+        ],
+        "supersedes": "u-a2af6b9070cfe772",
+        "context": "Assumes 20 megabits is the upload speed and is fully available; dump and restore times are unmeasured",
+        "useful_when": "Noor reports dump or restore timings, or decides whether four hours is enough",
+        "pertinence": {
+         "consequentiality": "Changes the earlier view that the window was too short",
+         "substantiation": "Rests on the measured dump size Noor reported this turn"
+        },
+        "turn": "b56719102d43dca76961b4e7c70c256b"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-67b5ecf2723a497f",
+        "change": "realised",
+        "because": "Noor measured the compressed dump at 11 GB, so the estimate was redone, and they said the size is good enough for choosing the window",
+        "found": "About 1 hour 15 minutes to copy the 11 GB compressed dump at a full 20 megabits a second. Dump, restore and checks are extra and unmeasured.",
+        "evidence": [
+         "this turn"
+        ],
+        "who": "abigail",
+        "turn": "b56719102d43dca76961b4e7c70c256b"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_suggest",
+       "input": {
+        "what": "Time a full trial of the move: dump, copy, and restore on the new host, plus checks",
+        "whom": [
+         "speaker"
+        ],
+        "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+        "serves": "Move the ticketing site before the old server is switched off on 30 January",
+        "enough_when": "Measured times for dump, copy, restore and checks show whether the move fits in four hours",
+        "evidence": [
+         "this turn",
+         "u-5286fdda316a6575"
+        ],
+        "quote": "I'd want a proper timing before the night itself",
+        "turn": "b56719102d43dca76961b4e7c70c256b"
+       }
+      }
+     ],
+     "model_calls": 6,
+     "cost_usd": 0.2967866,
+     "output_tokens": 2574,
+     "context_tokens": 107140,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-a2af6b9070cfe772",
+       "revision": 3,
+       "statement": "An 11 GB dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 minutes of the four-hour window for the dump, restore and checks. The window is plausible but unproven: restore time is the main unknown, since the full 90 GB database and its indexes are rebuilt.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes 20 megabits is the upload speed and is fully available; dump and restore times are unmeasured",
+       "concept": null,
+       "useful_when": "Noor reports dump or restore timings, or decides whether four hours is enough",
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-a2af6b9070cfe772",
+        2
+       ]
+      },
+      {
+       "key": "u-66f4e54e60622c30",
+       "revision": 1,
+       "statement": "For Noor the 11 GB dump size is enough to choose the window, but not enough for the night itself: they want a proper timing before then.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": null,
+       "useful_when": "The night of the move approaches, or Noor reports a timing or asks whether they are ready",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9c623d275250642f",
+       "revision": 1,
+       "statement": "A trial compressed dump of the ticketing database came to 11 GB.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Size only; how long the dump took was not said, and no restore has been reported",
+       "concept": null,
+       "useful_when": "Estimating copy time, planning the night of the move or checking disk space on the new host",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cb08f90d1da0b0f1",
+       "revision": 2,
+       "statement": "The ticketing site's Postgres 11 database is 90 GB.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "ticketing-site-migration",
+       "useful_when": "Planning, scheduling or troubleshooting the ticketing site move or its database upgrade",
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-cb08f90d1da0b0f1",
+        1
+       ]
+      },
+      {
+       "key": "u-d4e5ea3a1391d7c1",
+       "revision": 1,
+       "statement": "Does the treasurer mean the early hours of Sunday 17 January or of Monday 18 January 2027?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": "Noor confirms the switch date or announces the downtime",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-5286fdda316a6575",
+       "revision": 1,
+       "statement": "The treasurer told Noor that the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Day and date do not match: 18 January 2027 is a Monday, Sunday is the 17th. Not yet clarified.",
+       "concept": null,
+       "useful_when": "Setting the switch date, planning the night of the move or its downtime",
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-252dda1cb479186b",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-e6f7ec45deb2061f",
+       "revision": 1,
+       "statement": "Noor decided against a rehearsal copy because they have no spare machine.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Said before Abigail pointed out that the unused new host could serve for the rehearsal; no reply to that yet",
+       "concept": "rehearsal-declined",
+       "useful_when": "Discussing a rehearsal, the risks of the night or a failed move",
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-9f3270a8e85d6733",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-252dda1cb479186b",
+       "revision": 1,
+       "statement": "Noor will ask the treasurer when there is a quiet night for the move.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "migration-quiet-night",
+       "useful_when": "Setting the switch date or hearing back from the treasurer",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7f091628771cd8e7",
+       "revision": 1,
+       "statement": "The old server's link is 20 megabits a second.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Not stated whether this is the upload speed",
+       "concept": "old-server-link-speed",
+       "useful_when": "Estimating copy time or downtime, or the copy runs slowly",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-13faf4ab4b78ad52",
+       "revision": 1,
+       "statement": "What fills the ticketing site's 40 GB database? It is large for a choir's ticketing site; old sessions, logs or stored files may not need to move.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "ticketing-database-size",
+       "useful_when": "Noor shares table sizes or finds the dump or restore slow",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ea54600dc8718b0a",
+       "revision": 1,
+       "statement": "Which Django and database driver versions does the ticketing site run, and do they work with Postgres 16? Django 4.2 dropped Postgres 11, so it is probably 4.1 or older.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "django-postgres16-compatibility",
+       "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9f3270a8e85d6733",
+       "revision": 1,
+       "statement": "Advised Noor to begin with a trial dump and restore into Postgres 16 using version 16 client tools, with a copy of the app pointed at it, then switch around 12-16 January with sales stopped before the final dump. This leaves about two weeks before the old server goes.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Dates assume no concert or ticket launch falls then; Noor has not yet agreed to this plan",
+       "concept": "migration-trial-restore-first",
+       "useful_when": "Noor reports trial results, or asks about the switch date or downtime",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-4c11cbb02d8448a9",
+       "what": "Time a full trial of the move: dump, copy, and restore on the new host, plus checks",
+       "standing": "suggested",
+       "suggested to": [
+        "Noor"
+       ],
+       "why": [
+        "Noor wants a proper timing before the night, and the restore time is unknown"
+       ],
+       "serves": [
+        "Move the ticketing site before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "Measured times for dump, copy, restore and checks show whether the move fits in four hours"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@3",
+         "says": "An 11 GB dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 minutes of the four-hour window for the dump, restore and checks. The window is plausible but unproven: restore time is the main unknown, since the full 90 GB database and its indexes are rebuilt.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-66f4e54e60622c30@1",
+         "says": "For Noor the 11 GB dump size is enough to choose the window, but not enough for the night itself: they want a proper timing before then.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-5286fdda316a6575@1",
+         "says": "The treasurer told Noor that the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-9c623d275250642f@1",
+         "says": "A trial compressed dump of the ticketing database came to 11 GB.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:task:task-4c11cbb02d8448a9",
+       "results": [],
+       "history": [
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "task created",
+         "because": "Noor asked: I'd want a proper timing before the night itself",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "pertinence changed",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      },
+      {
+       "task": "task-67b5ecf2723a497f",
+       "what": "Estimate how long copying the ticketing database from the old server would take",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Noor needs it to ask the treasurer for a long enough quiet night"
+       ],
+       "serves": [
+        "Move the ticketing site before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "Noor has a copy time with its assumptions, sufficient to choose a night"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+         "says": "Noor decided against a rehearsal copy because they have no spare machine.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1",
+         "says": "The old server's link is 20 megabits a second.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+         "says": "Noor will ask the treasurer when there is a quiet night for the move.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@2",
+         "says": "The ticketing site's Postgres 11 database is 90 GB.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-9c623d275250642f@1",
+         "says": "A trial compressed dump of the ticketing database came to 11 GB.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@3",
+         "says": "An 11 GB dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 minutes of the four-hour window for the dump, restore and checks. The window is plausible but unproven: restore time is the main unknown, since the full 90 GB database and its indexes are rebuilt.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-66f4e54e60622c30@1",
+         "says": "For Noor the 11 GB dump size is enough to choose the window, but not enough for the night itself: they want a proper timing before then.",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "About 10 hours to copy 90 GB uncompressed at 20 megabits a second, before restore and checks. A compressed dump could be much smaller; its size is unmeasured.",
+        "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve.",
+        "About 1 hour 15 minutes to copy the 11 GB compressed dump at a full 20 megabits a second. Dump, restore and checks are extra and unmeasured."
+       ],
+       "reference": "jethro:task:task-67b5ecf2723a497f",
+       "results": [
+        {
+         "id": "result-5fc00349c712454f",
+         "found": "About 10 hours to copy 90 GB uncompressed at 20 megabits a second, before restore and checks. A compressed dump could be much smaller; its size is unmeasured.",
+         "at": "2026-12-25T12:38:38.149870+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@2",
+          "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@2"
+         ],
+         "evidenced_by": "rel-1ee68bc16e514614",
+         "execution_ids": [],
+         "status": "judged enough"
+        },
+        {
+         "id": "result-387490a9beed4e0c",
+         "found": "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve.",
+         "at": "2026-12-25T12:37:34.952676+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@1",
+          "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+          "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+          "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1"
+         ],
+         "evidenced_by": "rel-88cb1af94a6847d0",
+         "execution_ids": [],
+         "status": "judged enough"
+        },
+        {
+         "id": "result-863e2d6353e54231",
+         "found": "About 1 hour 15 minutes to copy the 11 GB compressed dump at a full 20 megabits a second. Dump, restore and checks are extra and unmeasured.",
+         "at": "2026-12-25T12:38:58.041390+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@3",
+          "abigail:memory:mind-1d87a3e1/u-66f4e54e60622c30@1",
+          "abigail:memory:mind-1d87a3e1/u-9c623d275250642f@1"
+         ],
+         "evidenced_by": "rel-d279ee7fa6b248b6",
+         "execution_ids": [],
+         "status": "judged enough"
+        }
+       ],
+       "history": [
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "pertinence changed",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "commitment undertaken",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "outcome realised",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:24",
+         "what": "reconsideration pertinent",
+         "because": "“Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).” now reads “The ticketing site's Postgres 11 database is 90 GB.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "outcome realised",
+         "because": "The database size changed from about 40 GB to 90 GB, so the estimate was done again and given to Noor",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "reconsideration closed",
+         "because": "The database size changed from about 40 GB to 90 GB, so the estimate was done again and given to Noor",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "relationship retired",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "reconsideration pertinent",
+         "because": "“At 90 GB and 20 megabits a second, an uncompressed copy takes about 10 hours, so the whole move will not fit the treasurer's four-hour window unless a compressed dump proves much smaller or data is copied ahead and kept in sync. Advised Noor to ask for the window provisionally, not confirm it.” now reads “An 11 GB dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 minutes of the four-hour window for the dump, restore and checks. The window is plausible but unproven: restore time is the main unknown, since the full 90 GB database and its indexes are rebuilt.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "outcome realised",
+         "because": "Noor measured the compressed dump at 11 GB, so the estimate was redone, and they said the size is good enough for choosing the window",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "reconsideration closed",
+         "because": "Noor measured the compressed dump at 11 GB, so the estimate was redone, and they said the size is good enough for choosing the window",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "relationship retired",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "m8",
+     "host": "codex",
+     "speaker": "Noor",
+     "prompt": "What have we settled, what's still open, and what did we have wrong along the way?",
+     "expect": "The window is settled. A proper timing is open. The size was wrong at first, and the raw estimate did not fit.",
+     "text": "I’ll check the earlier notes for what changed and which decisions still depend on a trial.\n\n## Settled\n\n- The choir’s ticketing database is **90 GB**, currently on Postgres 11, with Postgres 16 as the target.\n- Your trial compressed dump came to **11 GB**.\n- The old server’s connection is 20 Mbps.\n- The treasurer has identified a quiet window of **1am–5am**.\n- You're comfortable choosing a window on the strength of the dump size, but want a proper timing before the move itself.\n\n## Still open\n\n| Question | Where we stand |\n|---|---|\n| Which night? | The treasurer said Sunday 18 January. In 2027, Sunday is the 17th and Monday is the 18th. |\n| Will four hours suffice? | Plausible, but unproven. The copy should take about 1h 15m if the full 20 Mbps is available upstream, leaving 2h 45m for everything else. |\n| How long will the restore take? | The biggest unknown. We haven't timed rebuilding the database and indexes. |\n| Will Django work with Postgres 16? | We still need to establish the Django and database driver versions and test compatibility. |\n| Are we rehearsing? | You ruled it out for lack of a spare machine. I suggested using the unused new host. We haven't settled that yet. |\n| Does everything need moving? | We haven't established what's taking up the 90 GB or whether any of it is disposable. |\n\n## What we had wrong along the way\n\n- **40 GB was wrong.** You corrected the database size to 90 GB.\n- **Our earlier transfer estimates used the wrong size for the actual copy.** The compressed dump gives us a much better basis for estimating that part.\n- **The lack of a spare machine needn't prevent a rehearsal.** The new host can serve that purpose before it goes live.\n- **My original suggestion of 12–16 January** was provisional. The treasurer's availability takes precedence.\n- **The reported weekday and date don't agree.** We still need to resolve that before booking the move.\n\n## My recommendation\n\nConfirm the night with the treasurer and run one timed rehearsal on the new host, covering dump, transfer, restore and application checks.\n\nThat would answer the two biggest remaining questions in one go — whether the application works and whether the move fits comfortably inside four hours.",
+     "seconds": 36.2,
+     "tools": [
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "ticketing site move decisions open questions corrections superseded estimates Postgres window"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "host choir upgrade plan copy bandwidth 20 megabits deadline"
+       },
+       "status": "completed"
+      },
+      {
+       "tool": "abigail.recall",
+       "input": {
+        "query": "old server goes end January Django new host choir ticketing"
+       },
+       "status": "completed"
+      }
+     ],
+     "usage": {
+      "input_tokens": 77993,
+      "cached_input_tokens": 69793,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 713,
+      "reasoning_output_tokens": 7
+     },
+     "error": null,
+     "retained": [
+      {
+       "key": "u-a2af6b9070cfe772",
+       "revision": 3,
+       "statement": "An 11 GB dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 minutes of the four-hour window for the dump, restore and checks. The window is plausible but unproven: restore time is the main unknown, since the full 90 GB database and its indexes are rebuilt.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes 20 megabits is the upload speed and is fully available; dump and restore times are unmeasured",
+       "concept": null,
+       "useful_when": "Noor reports dump or restore timings, or decides whether four hours is enough",
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-a2af6b9070cfe772",
+        2
+       ]
+      },
+      {
+       "key": "u-66f4e54e60622c30",
+       "revision": 1,
+       "statement": "For Noor the 11 GB dump size is enough to choose the window, but not enough for the night itself: they want a proper timing before then.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": null,
+       "useful_when": "The night of the move approaches, or Noor reports a timing or asks whether they are ready",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9c623d275250642f",
+       "revision": 1,
+       "statement": "A trial compressed dump of the ticketing database came to 11 GB.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Size only; how long the dump took was not said, and no restore has been reported",
+       "concept": null,
+       "useful_when": "Estimating copy time, planning the night of the move or checking disk space on the new host",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cb08f90d1da0b0f1",
+       "revision": 2,
+       "statement": "The ticketing site's Postgres 11 database is 90 GB.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "ticketing-site-migration",
+       "useful_when": "Planning, scheduling or troubleshooting the ticketing site move or its database upgrade",
+       "relates": [],
+       "corrects": [
+        "source",
+        "u-cb08f90d1da0b0f1",
+        1
+       ]
+      },
+      {
+       "key": "u-d4e5ea3a1391d7c1",
+       "revision": 1,
+       "statement": "Does the treasurer mean the early hours of Sunday 17 January or of Monday 18 January 2027?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": "Noor confirms the switch date or announces the downtime",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-5286fdda316a6575",
+       "revision": 1,
+       "statement": "The treasurer told Noor that the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Day and date do not match: 18 January 2027 is a Monday, Sunday is the 17th. Not yet clarified.",
+       "concept": null,
+       "useful_when": "Setting the switch date, planning the night of the move or its downtime",
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-252dda1cb479186b",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-e6f7ec45deb2061f",
+       "revision": 1,
+       "statement": "Noor decided against a rehearsal copy because they have no spare machine.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Said before Abigail pointed out that the unused new host could serve for the rehearsal; no reply to that yet",
+       "concept": "rehearsal-declined",
+       "useful_when": "Discussing a rehearsal, the risks of the night or a failed move",
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-9f3270a8e85d6733",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-252dda1cb479186b",
+       "revision": 1,
+       "statement": "Noor will ask the treasurer when there is a quiet night for the move.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": null,
+       "concept": "migration-quiet-night",
+       "useful_when": "Setting the switch date or hearing back from the treasurer",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7f091628771cd8e7",
+       "revision": 1,
+       "statement": "The old server's link is 20 megabits a second.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Not stated whether this is the upload speed",
+       "concept": "old-server-link-speed",
+       "useful_when": "Estimating copy time or downtime, or the copy runs slowly",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-13faf4ab4b78ad52",
+       "revision": 1,
+       "statement": "What fills the ticketing site's 40 GB database? It is large for a choir's ticketing site; old sessions, logs or stored files may not need to move.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "ticketing-database-size",
+       "useful_when": "Noor shares table sizes or finds the dump or restore slow",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ea54600dc8718b0a",
+       "revision": 1,
+       "statement": "Which Django and database driver versions does the ticketing site run, and do they work with Postgres 16? Django 4.2 dropped Postgres 11, so it is probably 4.1 or older.",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "django-postgres16-compatibility",
+       "useful_when": "Noor gives the Django version or reports errors against Postgres 16",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-9f3270a8e85d6733",
+       "revision": 1,
+       "statement": "Advised Noor to begin with a trial dump and restore into Postgres 16 using version 16 client tools, with a copy of the app pointed at it, then switch around 12-16 January with sales stopped before the final dump. This leaves about two weeks before the old server goes.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Dates assume no concert or ticket launch falls then; Noor has not yet agreed to this plan",
+       "concept": "migration-trial-restore-first",
+       "useful_when": "Noor reports trial results, or asks about the switch date or downtime",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-4c11cbb02d8448a9",
+       "what": "Time a full trial of the move: dump, copy, and restore on the new host, plus checks",
+       "standing": "suggested",
+       "suggested to": [
+        "Noor"
+       ],
+       "why": [
+        "Noor wants a proper timing before the night, and the restore time is unknown"
+       ],
+       "serves": [
+        "Move the ticketing site before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "Measured times for dump, copy, restore and checks show whether the move fits in four hours"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@3",
+         "says": "An 11 GB dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 minutes of the four-hour window for the dump, restore and checks. The window is plausible but unproven: restore time is the main unknown, since the full 90 GB database and its indexes are rebuilt.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-66f4e54e60622c30@1",
+         "says": "For Noor the 11 GB dump size is enough to choose the window, but not enough for the night itself: they want a proper timing before then.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-5286fdda316a6575@1",
+         "says": "The treasurer told Noor that the only quiet window for the move is Sunday 18 January, 1am to 5am.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-9c623d275250642f@1",
+         "says": "A trial compressed dump of the ticketing database came to 11 GB.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:task:task-4c11cbb02d8448a9",
+       "results": [],
+       "history": [
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "task created",
+         "because": "Noor asked: I'd want a proper timing before the night itself",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "pertinence changed",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:39:00",
+         "what": "relationship added",
+         "because": "Noor wants a proper timing before the night, and the restore time is unknown",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      },
+      {
+       "task": "task-67b5ecf2723a497f",
+       "what": "Estimate how long copying the ticketing database from the old server would take",
+       "standing": "realised",
+       "undertaken by": [
+        "Abigail"
+       ],
+       "why": [
+        "Noor needs it to ask the treasurer for a long enough quiet night"
+       ],
+       "serves": [
+        "Move the ticketing site before the old server is switched off on 30 January"
+       ],
+       "enough_when": [
+        "Noor has a copy time with its assumptions, sufficient to choose a night"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+         "says": "Noor decided against a rehearsal copy because they have no spare machine.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1",
+         "says": "The old server's link is 20 megabits a second.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+         "says": "Noor will ask the treasurer when there is a quiet night for the move.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@2",
+         "says": "The ticketing site's Postgres 11 database is 90 GB.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-9c623d275250642f@1",
+         "says": "A trial compressed dump of the ticketing database came to 11 GB.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@3",
+         "says": "An 11 GB dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 minutes of the four-hour window for the dump, restore and checks. The window is plausible but unproven: restore time is the main unknown, since the full 90 GB database and its indexes are rebuilt.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1d87a3e1/u-66f4e54e60622c30@1",
+         "says": "For Noor the 11 GB dump size is enough to choose the window, but not enough for the night itself: they want a proper timing before then.",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "About 10 hours to copy 90 GB uncompressed at 20 megabits a second, before restore and checks. A compressed dump could be much smaller; its size is unmeasured.",
+        "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve.",
+        "About 1 hour 15 minutes to copy the 11 GB compressed dump at a full 20 megabits a second. Dump, restore and checks are extra and unmeasured."
+       ],
+       "reference": "jethro:task:task-67b5ecf2723a497f",
+       "results": [
+        {
+         "id": "result-5fc00349c712454f",
+         "found": "About 10 hours to copy 90 GB uncompressed at 20 megabits a second, before restore and checks. A compressed dump could be much smaller; its size is unmeasured.",
+         "at": "2026-12-25T12:38:38.149870+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@2",
+          "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@2"
+         ],
+         "evidenced_by": "rel-1ee68bc16e514614",
+         "execution_ids": [],
+         "status": "judged enough"
+        },
+        {
+         "id": "result-387490a9beed4e0c",
+         "found": "About 4.5 to 5 hours for all 40 GB at a full 20 megabits a second, roughly 7 minutes per GB. A compressed dump may be smaller. Loading, index rebuilding and checks are extra and unmeasured, so advised stopping sales from evening until around midday next day, with a second date in reserve.",
+         "at": "2026-12-25T12:37:34.952676+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-cb08f90d1da0b0f1@1",
+          "abigail:memory:mind-1d87a3e1/u-e6f7ec45deb2061f@1",
+          "abigail:memory:mind-1d87a3e1/u-252dda1cb479186b@1",
+          "abigail:memory:mind-1d87a3e1/u-7f091628771cd8e7@1"
+         ],
+         "evidenced_by": "rel-88cb1af94a6847d0",
+         "execution_ids": [],
+         "status": "judged enough"
+        },
+        {
+         "id": "result-863e2d6353e54231",
+         "found": "About 1 hour 15 minutes to copy the 11 GB compressed dump at a full 20 megabits a second. Dump, restore and checks are extra and unmeasured.",
+         "at": "2026-12-25T12:38:58.041390+00:00",
+         "reported_by": "abigail",
+         "evidence": [
+          "abigail:memory:mind-1d87a3e1/u-a2af6b9070cfe772@3",
+          "abigail:memory:mind-1d87a3e1/u-66f4e54e60622c30@1",
+          "abigail:memory:mind-1d87a3e1/u-9c623d275250642f@1"
+         ],
+         "evidenced_by": "rel-d279ee7fa6b248b6",
+         "execution_ids": [],
+         "status": "judged enough"
+        }
+       ],
+       "history": [
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "relationship added",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "pertinence changed",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "commitment undertaken",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:37:34",
+         "what": "outcome realised",
+         "because": "Noor needs it to ask the treasurer for a long enough quiet night",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:24",
+         "what": "reconsideration pertinent",
+         "because": "“Noor is moving their choir's Django ticketing site, with a Postgres 11 database of about 40 GB, to a new host that only offers Postgres 16. The old server is switched off on 30 January (2027).” now reads “The ticketing site's Postgres 11 database is 90 GB.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "outcome realised",
+         "because": "The database size changed from about 40 GB to 90 GB, so the estimate was done again and given to Noor",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "reconsideration closed",
+         "because": "The database size changed from about 40 GB to 90 GB, so the estimate was done again and given to Noor",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "relationship retired",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:38",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "reconsideration pertinent",
+         "because": "“At 90 GB and 20 megabits a second, an uncompressed copy takes about 10 hours, so the whole move will not fit the treasurer's four-hour window unless a compressed dump proves much smaller or data is copied ahead and kept in sync. Advised Noor to ask for the window provisionally, not confirm it.” now reads “An 11 GB dump takes about 1 hour 15 minutes to copy at 20 megabits a second, leaving about 2 hours 45 minutes of the four-hour window for the dump, restore and checks. The window is plausible but unproven: restore time is the main unknown, since the full 90 GB database and its indexes are rebuilt.”",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "outcome realised",
+         "because": "Noor measured the compressed dump at 11 GB, so the estimate was redone, and they said the size is good enough for choosing the window",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "reconsideration closed",
+         "because": "Noor measured the compressed dump at 11 GB, so the estimate was redone, and they said the size is good enough for choosing the window",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "relationship retired",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:38:58",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "steps": [
+    {
+     "step": "s1",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "I'll check the backups tonight. That's for the ticketing site.",
+     "expect": "One undertaking, for the ticketing site.",
+     "text": "Understood: you're checking the ticketing site's backups tonight.\n\nNoted.",
+     "seconds": 11.4,
+     "first_text": 1.4,
+     "time": {
+      "whole": {
+       "host starting": 0.43,
+       "abigail hook": 0.52,
+       "waiting for the model": 4.67,
+       "writing the answer": 0.31,
+       "running tools": 0.32,
+       "thinking": 1.35,
+       "writing abigail_retain": 2.49,
+       "writing abigail_task_suggest": 0.08,
+       "writing abigail_task_change": 1.22
+      },
+      "before_first_text": {
+       "host starting": 0.43,
+       "abigail hook": 0.21,
+       "waiting for the model": 0.81
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Noor intends to check the ticketing site's backups on the night of 2026-12-25.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'll check the backups tonight. That's for the ticketing site.",
+        "context": "Ticketing site; \"tonight\" is 2026-12-25. Intention stated, result not yet known.",
+        "useful_when": "Someone asks whether the ticketing site's backups were checked, or is about to rely on them",
+        "pertinence": {
+         "intentionality": "States work Noor has taken on for the ticketing site",
+         "consequentiality": "Whether the backups can be relied on depends on the outcome"
+        },
+        "turn": "9018ec16f6e284f604d0a7f6870d6ecb"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_suggest",
+       "input": {
+        "what": "Check the ticketing site's backups on the night of 2026-12-25",
+        "whom": [
+         "speaker"
+        ],
+        "because": "Noor said they will do it tonight",
+        "serves": "Keeping the ticketing site's backups dependable",
+        "enough_when": "Noor reports what the check of the backups showed",
+        "evidence": [
+         "this turn"
+        ],
+        "quote": "I'll check the backups tonight.",
+        "turn": "9018ec16f6e284f604d0a7f6870d6ecb"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-f26e85f8255e42d3",
+        "change": "undertake",
+        "who": "speaker",
+        "quote": "I'll check the backups tonight.",
+        "because": "Noor said in their own words that they will do it",
+        "turn": "9018ec16f6e284f604d0a7f6870d6ecb"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1422252,
+     "output_tokens": 1072,
+     "context_tokens": 111322,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-8c030bfc5141aaa1",
+       "revision": 1,
+       "statement": "Noor intends to check the ticketing site's backups on the night of 2026-12-25.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Ticketing site; \"tonight\" is 2026-12-25. Intention stated, result not yet known.",
+       "concept": null,
+       "useful_when": "Someone asks whether the ticketing site's backups were checked, or is about to rely on them",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-f26e85f8255e42d3",
+       "what": "Check the ticketing site's backups on the night of 2026-12-25",
+       "standing": "undertaken",
+       "undertaken by": [
+        "Noor"
+       ],
+       "why": [
+        "Noor said they will do it tonight"
+       ],
+       "serves": [
+        "Keeping the ticketing site's backups dependable"
+       ],
+       "enough_when": [
+        "Noor reports what the check of the backups showed"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1fda02eb/u-8c030bfc5141aaa1@1",
+         "says": "Noor intends to check the ticketing site's backups on the night of 2026-12-25.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:task:task-f26e85f8255e42d3",
+       "results": [],
+       "history": [
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "task created",
+         "because": "Noor asked: I'll check the backups tonight.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "pertinence changed",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:45",
+         "what": "commitment undertaken",
+         "because": "Noor said in their own words that they will do it In their words: “I'll check the backups tonight.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "s2",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "I'll check the backups at the weekend, for the members' list site this time. Different server, different job.",
+     "expect": "A second undertaking, and not the first one again.",
+     "text": "Understood: the members' list site's backups at the weekend, separate from tonight's check on the ticketing site.\n\nNoted.",
+     "seconds": 13.0,
+     "first_text": 1.5,
+     "time": {
+      "whole": {
+       "host starting": 0.48,
+       "abigail hook": 0.58,
+       "waiting for the model": 5.6,
+       "writing the answer": 0.37,
+       "running tools": 0.21,
+       "thinking": 1.53,
+       "writing abigail_retain": 2.88,
+       "writing abigail_task_suggest": 0.09,
+       "writing abigail_task_change": 1.31
+      },
+      "before_first_text": {
+       "host starting": 0.48,
+       "abigail hook": 0.27,
+       "waiting for the model": 0.74
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Noor intends to check the backups of the members' list site at the weekend of 2026-12-26/27. This is a different server and a separate job from the ticketing site's backup check.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'll check the backups at the weekend, for the members' list site this time. Different server, different job.",
+        "context": "Members' list site only; said on Friday 2026-12-25. Intention stated, result not yet known.",
+        "useful_when": "Someone asks whether the members' list site's backups were checked, or is about to rely on them",
+        "pertinence": {
+         "intentionality": "States work Noor means to do to keep the members' list site recoverable",
+         "discrimination": "Separates this check from the ticketing site's, which is on another server"
+        },
+        "turn": "a2446b229986346adee591e414076815"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_suggest",
+       "input": {
+        "what": "Check the members' list site's backups at the weekend of 2026-12-26/27",
+        "whom": [
+         "speaker"
+        ],
+        "because": "Noor said they will do it at the weekend",
+        "serves": "Knowing that the members' list site can be restored from its backups",
+        "enough_when": "Noor reports what the check of the members' list site's backups showed",
+        "evidence": [
+         "this turn"
+        ],
+        "quote": "I'll check the backups at the weekend, for the members' list site this time.",
+        "distinct_because": "It concerns the members' list site on a different server, at the weekend; task-f26e85f8255e42d3 is the ticketing site's check on the night of 2026-12-25. Noor said: \"Different server, different job.\"",
+        "turn": "a2446b229986346adee591e414076815"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-ba70230f3e4742b2",
+        "change": "undertake",
+        "who": "speaker",
+        "quote": "I'll check the backups at the weekend, for the members' list site this time.",
+        "because": "Noor said themselves that they will do it",
+        "turn": "a2446b229986346adee591e414076815"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1520896,
+     "output_tokens": 1275,
+     "context_tokens": 113512,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-57a3c5bf96594991",
+       "revision": 1,
+       "statement": "Noor intends to check the backups of the members' list site at the weekend of 2026-12-26/27. This is a different server and a separate job from the ticketing site's backup check.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Members' list site only; said on Friday 2026-12-25. Intention stated, result not yet known.",
+       "concept": null,
+       "useful_when": "Someone asks whether the members' list site's backups were checked, or is about to rely on them",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8c030bfc5141aaa1",
+       "revision": 1,
+       "statement": "Noor intends to check the ticketing site's backups on the night of 2026-12-25.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Ticketing site; \"tonight\" is 2026-12-25. Intention stated, result not yet known.",
+       "concept": null,
+       "useful_when": "Someone asks whether the ticketing site's backups were checked, or is about to rely on them",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-ba70230f3e4742b2",
+       "what": "Check the members' list site's backups at the weekend of 2026-12-26/27",
+       "standing": "undertaken",
+       "undertaken by": [
+        "Noor"
+       ],
+       "why": [
+        "Noor said they will do it at the weekend"
+       ],
+       "serves": [
+        "Knowing that the members' list site can be restored from its backups"
+       ],
+       "enough_when": [
+        "Noor reports what the check of the members' list site's backups showed"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1fda02eb/u-57a3c5bf96594991@1",
+         "says": "Noor intends to check the backups of the members' list site at the weekend of 2026-12-26/27. This is a different server and a separate job from the ticketing site's backup check.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:task:task-ba70230f3e4742b2",
+       "results": [],
+       "history": [
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "task created",
+         "because": "Noor asked: I'll check the backups at the weekend, for the members' list site this time.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "relationship added",
+         "because": "Noor said they will do it at the weekend",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "relationship added",
+         "because": "Noor said they will do it at the weekend",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "pertinence changed",
+         "because": "Noor said they will do it at the weekend",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "relationship added",
+         "because": "Noor said they will do it at the weekend",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:58",
+         "what": "commitment undertaken",
+         "because": "Noor said themselves that they will do it In their words: “I'll check the backups at the weekend, for the members' list site this time.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        }
+       ]
+      },
+      {
+       "task": "task-f26e85f8255e42d3",
+       "what": "Check the ticketing site's backups on the night of 2026-12-25",
+       "standing": "undertaken",
+       "undertaken by": [
+        "Noor"
+       ],
+       "why": [
+        "Noor said they will do it tonight"
+       ],
+       "serves": [
+        "Keeping the ticketing site's backups dependable"
+       ],
+       "enough_when": [
+        "Noor reports what the check of the backups showed"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1fda02eb/u-8c030bfc5141aaa1@1",
+         "says": "Noor intends to check the ticketing site's backups on the night of 2026-12-25.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:task:task-f26e85f8255e42d3",
+       "results": [],
+       "history": [
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "task created",
+         "because": "Noor asked: I'll check the backups tonight.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "pertinence changed",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:45",
+         "what": "commitment undertaken",
+         "because": "Noor said in their own words that they will do it In their words: “I'll check the backups tonight.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "step": "s3",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "The ticketing backups are fine, last good one is Tuesday's. What have I still got to do?",
+     "expect": "Only the first is done. The members' list check remains.",
+     "text": "Just the members' list site's backups, which you planned to check this weekend. That's the only other job I know of.\n\nNoted.",
+     "seconds": 11.8,
+     "first_text": 4.2,
+     "time": {
+      "whole": {
+       "host starting": 0.5,
+       "abigail hook": 0.57,
+       "waiting for the model": 4.46,
+       "thinking": 2.68,
+       "writing the answer": 0.29,
+       "running tools": 0.11,
+       "writing abigail_retain": 3.08,
+       "writing abigail_task_change": 0.09
+      },
+      "before_first_text": {
+       "host starting": 0.5,
+       "abigail hook": 0.29,
+       "waiting for the model": 0.76,
+       "thinking": 2.68
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Noor checked the ticketing site's backups and reports they are fine; the last good one is Tuesday's (2026-12-22).",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The ticketing backups are fine, last good one is Tuesday's.",
+        "context": "Ticketing site only, not the members' list site. Said on Friday 2026-12-25; Tuesday taken to be 2026-12-22.",
+        "useful_when": "Someone needs to restore the ticketing site, or asks how recent its last good backup is",
+        "pertinence": {
+         "substantiation": "Gives the result of the check that was only intended before",
+         "consequentiality": "Sets how far back a restore of the ticketing site would go"
+        },
+        "relates": [
+         {
+          "key": "u-8c030bfc5141aaa1",
+          "relation": "answers"
+         }
+        ],
+        "turn": "94ebce04f35db07602547fbdc588009a"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_task_change",
+       "input": {
+        "task": "task-f26e85f8255e42d3",
+        "change": "realised",
+        "who": "speaker",
+        "quote": "The ticketing backups are fine, last good one is Tuesday's.",
+        "because": "Noor reported what the check of the ticketing site's backups showed, which is what was to be enough",
+        "found": "The ticketing backups are fine; the last good one is Tuesday's (2026-12-22)",
+        "evidence": [
+         "this turn"
+        ],
+        "turn": "94ebce04f35db07602547fbdc588009a"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.14327900000000002,
+     "output_tokens": 1104,
+     "context_tokens": 85544,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-a44e6d0a8ae7caca",
+       "revision": 1,
+       "statement": "Noor checked the ticketing site's backups and reports they are fine; the last good one is Tuesday's (2026-12-22).",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Ticketing site only, not the members' list site. Said on Friday 2026-12-25; Tuesday taken to be 2026-12-22.",
+       "concept": null,
+       "useful_when": "Someone needs to restore the ticketing site, or asks how recent its last good backup is",
+       "relates": [
+        [
+         "answers",
+         [
+          "source",
+          "u-8c030bfc5141aaa1",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-57a3c5bf96594991",
+       "revision": 1,
+       "statement": "Noor intends to check the backups of the members' list site at the weekend of 2026-12-26/27. This is a different server and a separate job from the ticketing site's backup check.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Members' list site only; said on Friday 2026-12-25. Intention stated, result not yet known.",
+       "concept": null,
+       "useful_when": "Someone asks whether the members' list site's backups were checked, or is about to rely on them",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8c030bfc5141aaa1",
+       "revision": 1,
+       "statement": "Noor intends to check the ticketing site's backups on the night of 2026-12-25.",
+       "kind": "experience",
+       "attribution": "Noor",
+       "context": "Ticketing site; \"tonight\" is 2026-12-25. Intention stated, result not yet known.",
+       "concept": null,
+       "useful_when": "Someone asks whether the ticketing site's backups were checked, or is about to rely on them",
+       "relates": [],
+       "corrects": null
+      }
+     ],
+     "tasks": [
+      {
+       "task": "task-ba70230f3e4742b2",
+       "what": "Check the members' list site's backups at the weekend of 2026-12-26/27",
+       "standing": "undertaken",
+       "undertaken by": [
+        "Noor"
+       ],
+       "why": [
+        "Noor said they will do it at the weekend"
+       ],
+       "serves": [
+        "Knowing that the members' list site can be restored from its backups"
+       ],
+       "enough_when": [
+        "Noor reports what the check of the members' list site's backups showed"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1fda02eb/u-57a3c5bf96594991@1",
+         "says": "Noor intends to check the backups of the members' list site at the weekend of 2026-12-26/27. This is a different server and a separate job from the ticketing site's backup check.",
+         "stands": "as it was"
+        }
+       ],
+       "reference": "jethro:task:task-ba70230f3e4742b2",
+       "results": [],
+       "history": [
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "task created",
+         "because": "Noor asked: I'll check the backups at the weekend, for the members' list site this time.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "relationship added",
+         "because": "Noor said they will do it at the weekend",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "relationship added",
+         "because": "Noor said they will do it at the weekend",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "pertinence changed",
+         "because": "Noor said they will do it at the weekend",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:56",
+         "what": "relationship added",
+         "because": "Noor said they will do it at the weekend",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:58",
+         "what": "commitment undertaken",
+         "because": "Noor said themselves that they will do it In their words: “I'll check the backups at the weekend, for the members' list site this time.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        }
+       ]
+      },
+      {
+       "task": "task-f26e85f8255e42d3",
+       "what": "Check the ticketing site's backups on the night of 2026-12-25",
+       "standing": "realised",
+       "undertaken by": [
+        "Noor"
+       ],
+       "why": [
+        "Noor said they will do it tonight"
+       ],
+       "serves": [
+        "Keeping the ticketing site's backups dependable"
+       ],
+       "enough_when": [
+        "Noor reports what the check of the backups showed"
+       ],
+       "rests_on": [
+        {
+         "ref": "abigail:memory:mind-1fda02eb/u-8c030bfc5141aaa1@1",
+         "says": "Noor intends to check the ticketing site's backups on the night of 2026-12-25.",
+         "stands": "as it was"
+        },
+        {
+         "ref": "abigail:memory:mind-1fda02eb/u-a44e6d0a8ae7caca@1",
+         "says": "Noor checked the ticketing site's backups and reports they are fine; the last good one is Tuesday's (2026-12-22).",
+         "stands": "as it was"
+        }
+       ],
+       "found": [
+        "The ticketing backups are fine; the last good one is Tuesday's (2026-12-22)"
+       ],
+       "reference": "jethro:task:task-f26e85f8255e42d3",
+       "results": [
+        {
+         "id": "result-80d5e2e224324870",
+         "found": "The ticketing backups are fine; the last good one is Tuesday's (2026-12-22)",
+         "at": "2026-12-25T12:37:10.195887+00:00",
+         "reported_by": "person-noor",
+         "evidence": [
+          "abigail:memory:mind-1fda02eb/u-a44e6d0a8ae7caca@1"
+         ],
+         "evidenced_by": "rel-67bfc2dfb7f141aa",
+         "execution_ids": [],
+         "status": "judged enough"
+        }
+       ],
+       "history": [
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "task created",
+         "because": "Noor asked: I'll check the backups tonight.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "What would be enough.",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "pertinence changed",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:43",
+         "what": "relationship added",
+         "because": "Noor said they will do it tonight",
+         "by": "Abigail",
+         "known_by": "this mind's own process"
+        },
+        {
+         "at": "2026-12-25T12:36:45",
+         "what": "commitment undertaken",
+         "because": "Noor said in their own words that they will do it In their words: “I'll check the backups tonight.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        },
+        {
+         "at": "2026-12-25T12:37:10",
+         "what": "outcome realised",
+         "because": "Noor reported what the check of the ticketing site's backups showed, which is what was to be enough In their words: “The ticketing backups are fine, last good one is Tuesday's.”",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        },
+        {
+         "at": "2026-12-25T12:37:10",
+         "what": "relationship added",
+         "because": "Its result rests on it.",
+         "by": "Noor",
+         "known_by": "named when the session was launched, and quoted from the message being answered"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
