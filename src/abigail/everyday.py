@@ -231,7 +231,8 @@ def commands(actions) -> None:
     agenda.commands(actions)
 
 
-ANSWERS = {"accept": "undertake", "decline": "decline", "done": "done", "enough": "realised", "release": "release"}
+ANSWERS = {"accept": "undertake", "decline": "decline", "later": "defer", "done": "done", "enough": "realised", "release": "release",
+           "still-enough": "still enough", "misread": "misread"}
 
 
 def answer(mind: LocalMind, args) -> str:

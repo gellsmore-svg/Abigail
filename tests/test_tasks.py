@@ -213,11 +213,14 @@ def test_the_tools_say_why_they_refuse(mind):
 
 
 def test_references_say_whose_and_which():
-    one = refs.parse("abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2")
+    one = refs.parse("abigail:memory:mind-3f9a21c4/u-3bdbe56ed4cbe34f@2")
     assert (one.service, one.instance, one.kind, one.id, one.number) == ("abigail", "mind-3f9a21c4", "memory", "u-3bdbe56ed4cbe34f", 2)
-    for text in ("ed/passage/John.15.4", "mahalath:mind-1/meaning/hebrew:abide@1", str(one)):
+    for text in ("ed:passage:John.15.4", "mahalath:meaning:mind-1/hebrew:abide@1", "scl:requirement:a::b%40c", str(one)):
         assert str(refs.parse(text)) == text
-    for text in ("memory", "abigail/", "a b/c/d", "", None):
+    for text, now in (("abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2", str(one)), ("ed/passage/John.15.4", "ed:passage:John.15.4"),
+                      ("abigail:mind-1/question/agenda:cbo:17", "abigail:question:mind-1/agenda:cbo:17")):
+        assert str(refs.parse(text)) == now and refs.same(text, now)  # the form used until M3.7 names the same thing
+    for text in ("memory", "abigail/", "a b/c/d", "agenda:cbo:17", "", None):
         with pytest.raises(ValueError, match="Not a reference"):
             refs.parse(text)
     assert not re.search(r"\s", str(one))

@@ -43,8 +43,10 @@ class Navigator:
     def look(self, text: str, limit: int = LINKS) -> dict:
         """One thing and its links."""
         ref = refs.parse(self._full(text))
-        if ref.service in ("abigail", "jethro", "mahalath") and ref.instance != refs.instance(self.mind):
+        ours = refs.mine(self.mind, str(ref), service=ref.service)
+        if ours is None:
             return self._elsewhere(ref, "It belongs to another mind. Ask that one.")
+        ref = ours
         serve = getattr(self, f"_{ref.service}_{ref.kind.replace('-', '_')}", None)
         if serve is None:
             return self._elsewhere(ref, HELD_ELSEWHERE.get(ref.service, "No service here knows that kind of thing."))
@@ -60,7 +62,8 @@ class Navigator:
         """Everything within a few steps, nearest first, each with the way it was reached."""
         if not 1 <= depth <= 4 or not 1 <= limit <= 200:
             raise ValueError("Walk one to four steps, and at most 200 things.")
-        start = str(refs.parse(self._full(text)))
+        ref = refs.parse(self._full(text))
+        start = str(refs.mine(self.mind, str(ref), service=ref.service) or ref)
         reached, ahead, nodes, cut = {start: []}, [start], [], False
         while ahead:
             here = ahead.pop(0)
@@ -82,7 +85,7 @@ class Navigator:
 
     def _full(self, text: str) -> str:
         """Accept the short names that people see: a memory key, a task, an agenda item, an enquiry."""
-        if "/" in text:
+        if refs.written(text):
             return text
         key, _, revision = text.partition("@")
         if key.startswith("task-"):
@@ -136,8 +139,9 @@ class Navigator:
         links.append(self._link("was kept in", refs.of(self.mind, "change", str(kept)), f"change {kept} of this mind", "the record log"))
         if self.tasks:
             links += self._citing(ref.id)
-            if body["attribution"] not in (None, "self") and tasks.person(body["attribution"]) in self.tasks.held["participants"]:
-                links.append(self._jethro_link("was said by", "participant", tasks.person(body["attribution"]), "its attribution"))
+            if body["attribution"] not in (None, "self") and (
+                    who := self.tasks.identify(body["attribution"])) in self.tasks.held["participants"]:
+                links.append(self._jethro_link("was said by", "participant", who, "its attribution"))
         about = {name: body.get(name) for name in ("kind", "attribution", "quote", "context", "useful_when", "pertinence", "concept",
                                                    "retained_at", "by_hand", "withdrawn")}
         return body["statement"], record.revision == latest and not body.get("withdrawn"), about, links
@@ -192,7 +196,7 @@ class Navigator:
     def _abigail_enquiry(self, ref):
         found = self._enquiries().read(ref.id)
         record = self._enquiries().notebook.job(ref.id)
-        links = [self._link("consulted", f"ed/passage/{place}", f"{place}, for “{row['operation']}”", "Ed's own record of the search")
+        links = [self._link("consulted", f"ed:passage:{place}", f"{place}, for “{row['operation']}”", "Ed's own record of the search")
                  for row in found["documents"] for place in row["asked"].get("references", [])]
         if found.get("agenda"):
             links.append(self._link("takes up", refs.of(self.mind, "question", found["agenda"]), found["agenda"], "the enquiry"))
@@ -204,7 +208,7 @@ class Navigator:
     def _used_in(self, passage: str) -> list[dict]:
         desk = self._enquiries()
         return [self._link("was consulted in", refs.of(self.mind, "enquiry", row["enquiry"]), row["question"], "the enquiry")
-                for row in desk.listing() if any(passage == f"ed/passage/{place}" for document in desk.read(row["enquiry"])["documents"]
+                for row in desk.listing() if any(passage == f"ed:passage:{place}" for document in desk.read(row["enquiry"])["documents"]
                                                  for place in document["asked"].get("references", []))]
 
     # --- Mahalath, over this mind's meanings ----------------------------------------
@@ -240,16 +244,26 @@ class Navigator:
         }[what]()
         return self._link(kind, refs.of(self.mind, what, identifier, service="jethro"), title, basis, standing)
 
-    def _cites(self, text, basis):
+    def _cites(self, text, basis, kind="rests on"):
         named = refs.mine(self.mind, text, "memory")
         if named:
-            return self._memory_link("rests on", named.id, named.number, basis)
-        return self._link("arose from", text, refs.parse(text).id, basis)
+            return self._memory_link(kind, named.id, named.number, basis)
+        state, why = refs.verify(self.mind, text)
+        title = refs.parse(text).id
+        if refs.mine(self.mind, text, "question"):
+            from .agenda import Agenda, received
+
+            title = Agenda(self.mind).items.get(title, {}).get("statement", title) if received(self.mind) else title
+        return self._link(kind, str(refs.parse(text)), title, basis, "supplied" if state == refs.VERIFIED else f"{state}: {why}")
 
     def _jethro_task(self, ref):
         task = self._held("tasks", ref.id)
         card, held = self.tasks.engine.navigate(ref.id, history_limit=30), self.tasks.held
         links = [self._cites(text, "cited by the task") for text in self.tasks.cited(ref.id)]
+        links += [self._cites(text, "named when it was suggested", "arose from") for text in self.tasks.arose_from(ref.id)]
+        for question in self.tasks.questions(ref.id):
+            links += [self._cites(text, row["because"], "is in question because of") for row in question["reasons"] for text in row["evidence"]
+                      if refs.written(text)]
         for row in card["purpose"]:
             what = "intent" if "intent_id" in row else "outcome"
             links.append(self._jethro_link("serves" if what == "intent" else "is enough when", what, row[f"{what}_id"], row["reason"]))
@@ -270,6 +284,8 @@ class Navigator:
                  "why": [{"to": row["context"]["participant"], "status": row["status"], "because": row["because"], "respects": row["respects"]}
                          for row in card["pertinence"]],
                  "reconsider": [{"because": note["because"], "evidence": note["evidence"], "path": note["path"]} for note in card["reconsiderations"]],
+                 "aspects": [row["aspect"] for row in card["aspects"]], "worded_before": self.tasks.wordings(ref.id)[1:],
+                 "enough_for": [row["scope"] for row in card["sufficiency"] if row["status"] == "realised"],
                  "executions": [{"by": held["participants"][row["participant_id"]]["name"], "status": row["status"], "at": row["at"]}
                                 for row in card["executions"]],
                  "history": [{"at": row["at"], "what": row["kind"], "because": row["reason"]} for row in card["history"]]}
@@ -300,9 +316,11 @@ class Navigator:
         kind = "results" if self.tasks and ref.id in self.tasks.held["results"] else "runs"
         row = self._held(kind, ref.id)
         links = [self._jethro_link("came from", "task", row["task_id"], "Jethro")]
-        rests = [rel for rel in self.tasks.held["relationships"].values() if rel["kind"] == "evidenced_by" and rel["target"] == ref.id]
-        links += [self._cites(text, "named when it was reported") for rel in rests for text in rel["detail"].get("rests_on", [])]
-        return row["summary"], True, {"at": row["at"], "says_it_was_enough": kind == "results"}, links
+        seen = next((item for item in self.tasks.results(row["task_id"]) if item["id"] == ref.id), None)
+        links += [self._cites(text, "named when it was reported") for text in (seen or row).get("evidence") or [] if refs.written(text)]
+        if row.get("reported_by"):
+            links.append(self._jethro_link("was reported by", "participant", row["reported_by"], "Jethro"))
+        return row["summary"], seen is not None, {"at": row["at"], "judged": seen["status"] if seen else "taken back, as a mistake"}, links
 
     def _jethro_process(self, ref):
         row = self._held("definitions", ref.id)

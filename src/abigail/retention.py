@@ -336,7 +336,8 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         key = str(item).split("@", 1)[0]
         ref = _latest(tz, engine, READER, MEMORY, "source", key)
         if ref is None or engine.read(READER, ref)["text"] == WITHDRAWN or ("@" in item and item != f"{key}@{ref.revision}"):
-            return {"status": "refused", "reason": f"ground {key} is not a current record"}
+            return {"status": "refused", "reason": f"ground {key} is not a current record" if ref is None or engine.read(READER, ref)["text"] == WITHDRAWN
+                    else f"{item} has changed since. A new understanding rests on what is held now, which is {key}@{ref.revision}. Read it first."}
         grounded.append(ref.data())
     if (kind in ("inference", "dissonance", "learning") or concept) and own and not (quote or grounded):
         return {"status": "refused", "reason": "the mind's own inference needs a quoted excerpt or record grounds"}

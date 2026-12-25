@@ -1,11 +1,14 @@
 """Work that has become pertinent, kept by Jethro.
 
 Abigail judges what is worth doing, for whom, and why. Jethro holds the tasks, who has undertaken them, what happened,
-what they wait for, and which results have come into question. Neither copies the other: a task cites memories by
-reference, and an agenda item is found from the tasks that name it.
+what they wait for, and which results have come into question. Neither copies the other: a task rests on memories by exact
+reference, and an agenda item is found from the tasks that arose from it.
 
-A suggestion is Abigail's. It becomes a person's undertaking only in that person's own words. That work was carried
-out, and that it was enough, are two different statements.
+A suggestion is Abigail's. It becomes a person's undertaking only in that person's own words, and Jethro is told by the host,
+never by the model, who is speaking. That work was carried out, and that it was enough, are two different statements.
+
+A task is not its wording. The same task can be worded anew, and the same words can name two tasks. Where that is in doubt,
+Abigail is asked which it is, and nothing is recorded until it says.
 """
 
 from __future__ import annotations
@@ -22,11 +25,12 @@ from . import refs, retention, suppliers
 
 ME = "abigail"
 RESPECTS = {"discrimination": "discriminating_potential"}  # Jethro's name for one of the five
-CHANGES = ("undertake", "decline", "begin", "pause", "resume", "release", "done", "realised", "still enough", "reconsider",
-           "reword", "wait", "ready", "not needed", "suggest again")
-CLOSED = ("realised", "set aside", "declined")
+CHANGES = ("undertake", "decline", "defer", "begin", "pause", "resume", "release", "done", "realised", "still enough", "reconsider",
+           "reword", "wait", "ready", "not needed", "suggest again", "misread")
+CLOSED = ("realised", "set aside", "declined", "let go")
 VIEWS = ("mine", "yours", "suggested", "waiting", "reconsider", "finished", "open")
 TEXT = 600
+ALIKE = 0.6  # share of telling words that two wordings have in common before Abigail is asked whether they are one task
 
 
 def root(mind) -> Path | None:
@@ -41,7 +45,7 @@ def begun(mind) -> bool:
 
 
 def person(name: str) -> str:
-    """A participant's identifier, made from the name that the launch gave."""
+    """A participant's identifier when they are first met, made from the name that the launch gave."""
     plain = "".join(letter if letter.isalnum() and letter.isascii() else "-" for letter in name.casefold()).strip("-")
     return f"person-{plain[:60]}" if plain else "person-unnamed"
 
@@ -52,8 +56,9 @@ def _text(value, name: str, limit: int = TEXT) -> str:
     return value.strip()
 
 
-def _made(prefix: str, *parts: str) -> str:
-    return f"{prefix}-" + hashlib.sha256("|".join(retention.normalise(part) for part in parts).encode()).hexdigest()[:12]
+def mark(value) -> str:
+    """A short mark that differs when the value does."""
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False).encode()).hexdigest()[:10]
 
 
 class Tasks:
@@ -69,16 +74,22 @@ class Tasks:
 
         _load("jethro", found, suppliers.revision("jethro"))
         self.errors = import_module("jethro.errors").JethroError
-        store = import_module("jethro.tirzah_store").TirzahStore(mind.home / "tasks")
-        self.engine = import_module("jethro.engine").Engine(store)
+        self._engine, self._caller = import_module("jethro.engine").Engine, import_module("jethro.caller").Caller
+        self.store = import_module("jethro.tirzah_store").TirzahStore(mind.home / "tasks")
+        self.engine = self._acting_as(ME, "this mind's own process")
         self._arranged: dict | None = None
         self._writes = 0
         self._still: dict | None = None
+        self._carried = False
+
+    def _acting_as(self, participant: str, established_by: str):
+        """Jethro, told who is acting and how that is known. It then refuses a commitment or a report in another's name."""
+        return self._engine(self.store, caller=self._caller(participant, established_by))
 
     @property
     def held(self) -> dict:
         """Jethro's workspace as it now stands. It is read and never written to here."""
-        return self.engine.store.borrow() if self._still is None else self._still
+        return self.store.borrow() if self._still is None else self._still
 
     @contextmanager
     def still(self):
@@ -90,8 +101,8 @@ class Tasks:
             self._still = outer
 
     @contextmanager
-    def _writing(self, turn: str | None):
-        """One saved change, made for a message that is still being answered, or by hand."""
+    def _writing(self, turn: str | None, who: str = "abigail", by_hand: str | None = None):
+        """One saved change by one participant, made for a message that is still being answered, or by hand."""
         from .interactive import exclusive_lock
 
         with exclusive_lock(self.mind.home / "authority.lock"):
@@ -102,8 +113,18 @@ class Tasks:
                 visible = retention._visible_turn(self.mind, turn)
                 if visible is None:
                     raise ValueError("Use the current turn reference from the trusted prompt hook.")
-            with self._saving():
-                yield visible
+            participant, usual = self._called(who, visible), self.engine
+            if participant != ME:
+                self.engine = self._acting_as(participant, by_hand or "typed at this mind's own command line" if visible is None else
+                                              "named when the session was launched, and quoted from the message being answered")
+            try:
+                with self._saving():
+                    if ME not in self.held["participants"]:
+                        self.engine.add_participant(ME, "Abigail", "digital_mind")
+                    self._carry_over()
+                    yield visible
+            finally:
+                self.engine = usual
 
     @contextmanager
     def _saving(self):
@@ -116,44 +137,95 @@ class Tasks:
             self._writes -= 1
             self._arranged = None
 
+    def _carry_over(self) -> None:
+        """Name again, in Jethro's own records, what tasks from before M3.8 cite. Their identifiers, evidence and history stay."""
+        if self._carried:
+            return
+        for task, row in self.held["tasks"].items():
+            if not self._references(task):
+                for kind, texts in (("rests_on", self._cited_before(task)), ("arises_from", [row["origin"]["source"]])):
+                    for text in texts:
+                        if refs.written(text):
+                            self.engine.rest_on(task, str(refs.parse(text)), kind=kind, because="Cited by this task before M3.8.")
+        self._carried = True
+
     # --- who and what -------------------------------------------------------------
 
-    def _participant(self, name: str | None) -> str:
-        """The identifier for a name, made known to Jethro when it is new."""
-        if name is None:
+    def identify(self, name: str) -> str:
+        """The identifier of a named person. Two names never share one, however alike they look without their accents."""
+        known = self.held["participants"]
+        for identifier, row in known.items():
+            if row["name"].casefold() == name.casefold():
+                return identifier
+        plain = person(name)
+        if plain not in known and plain != ME:
+            return plain
+        return f"{plain[:60]}-{hashlib.sha256(name.casefold().encode()).hexdigest()[:8]}"
+
+    def _called(self, whom: str | None, visible: dict | None) -> str:
+        """Whom a name stands for here. The host says who is speaking."""
+        if whom is not None and whom.casefold() in retention.SELF:
+            return ME
+        if whom is not None and whom.casefold() in retention.SPEAKER:
+            whom = visible["speaker"] if visible else retention.participant()
+        if whom is None:
             raise ValueError("Nobody is named as the speaker, so a person cannot be given or take on work here.")
-        identifier = ME if name.casefold() in retention.SELF else person(retention.checked_name(name))
+        return self.identify(retention.checked_name(whom))
+
+    def _named(self, whom: str, visible: dict | None) -> str:
+        """The same, made known to Jethro when it is new."""
+        identifier = self._called(whom, visible)
         if identifier not in self.held["participants"]:
-            mine = identifier == ME
-            self.engine.add_participant(identifier, "Abigail" if mine else name, "digital_mind" if mine else "human")
+            if whom.casefold() in retention.SPEAKER:
+                whom = visible["speaker"] if visible else retention.participant()
+            self.engine.add_participant(identifier, whom, "human")
         return identifier
 
     def _name(self, participant: str) -> str:
         return (self.held["participants"].get(participant) or {}).get("name", participant)
 
-    def _named(self, whom: str, visible: dict | None) -> str:
-        if whom.casefold() in retention.SPEAKER:
-            whom = visible["speaker"] if visible else retention.participant()
-        return self._participant(whom)
-
     def _evidence(self, given, visible) -> list[str]:
-        """References to what a task rests on. Only things this mind really holds are accepted."""
+        """Exact references to what a task or a result rests on.
+
+        A revision that is named is kept as it was named, although a later one exists. A key without one means the memory as
+        it now stands. The owner is asked whether a thing exists. What nobody here can check is kept, and marked so.
+        """
         found = []
         for item in given or []:
+            item = str(item)
             if item == "this turn":
                 found += self._of_turn(visible)
                 continue
-            named = refs.mine(self.mind, item) if "/" in str(item) else None
-            if named is not None and named.kind != "memory":
-                found.append(str(named))
-                continue
-            key = named.id if named else str(item).split("@", 1)[0]
-            with self.engine_of_mind.store.indexed() as index:
-                revision = index.held([key]).get(key)
-            if revision is None:
-                raise ValueError(f"{str(item)[:60]!r} is not a memory this mind now holds. Use the keys that recall or retain gave.")
-            found.append(refs.of(self.mind, "memory", key, revision))
+            text = item if refs.written(item) else self._memory(item)
+            named = refs.mine(self.mind, text, "memory")
+            if named and named.revision is None:
+                now = self._now([named.id]).get(named.id)
+                if now is None:
+                    raise ValueError(f"{item[:60]!r} is not a memory this mind now holds. Use the keys that recall or retain gave.")
+                text = refs.of(self.mind, "memory", named.id, now)
+            state, why = refs.verify(self.mind, text)
+            if state == refs.ABSENT:
+                raise ValueError(f"{item[:60]!r} is not a memory or other thing that can be cited. {why}")
+            found.append(str(refs.mine(self.mind, text, service=refs.parse(text).service) or refs.parse(text)))
         return list(dict.fromkeys(found))
+
+    def _memory(self, item: str) -> str:
+        key, _, revision = item.partition("@")
+        if not retention.KEY.fullmatch(key) or revision and not revision.isdigit():
+            raise ValueError(f"{item[:60]!r} is not a memory this mind now holds. Use the keys that recall or retain gave.")
+        return refs.of(self.mind, "memory", key, revision or None)
+
+    def _now(self, keys) -> dict[str, int]:
+        """The present revision of each of these memories that has not been withdrawn."""
+        with self.engine_of_mind.store.indexed() as index:
+            return index.held(keys)
+
+    def _said(self, key: str, revision: int) -> dict:
+        """A memory exactly as it stood at one revision."""
+        from .interactive import ADMIN
+
+        tz, engine = self.mind.open()
+        return retention._body(engine, ADMIN, tz.Ref("source", retention._record_key(key), revision))
 
     def _of_turn(self, visible) -> list[str]:
         """What was retained from the message being answered."""
@@ -165,8 +237,14 @@ class Tasks:
         known = [row for row in kept if row["kind"] != "question"] or kept  # a doubt raised beside it is not what it rests on
         return [refs.of(self.mind, "memory", row["key"], row["revision"]) for row in known]
 
+    def _rest_on(self, task, evidence, because, kind="rests_on"):
+        """Relate a task to exactly these things, so that a change to one is noticed here."""
+        for text in evidence:
+            state, _ = refs.verify(self.mind, text)
+            self.engine.rest_on(task, text, because=because, kind=kind, label="" if state == refs.VERIFIED else "not checked with its owner")
+
     def _task(self, task: str) -> str:
-        named = refs.mine(self.mind, task, "task", "jethro") if "/" in str(task) else None
+        named = refs.mine(self.mind, task, "task", "jethro") if refs.written(task) else None
         found = named.id if named else str(task)
         if found not in self.held["tasks"]:
             raise ValueError(f"No task {found[:60]!r}. task_find lists them.")
@@ -175,10 +253,13 @@ class Tasks:
     # --- suggesting ---------------------------------------------------------------
 
     def suggest(self, what, whom, because, serves, enough_when, evidence, turn=None, waits_for=None, awaits=None,
-                constraints=None, came_from=None, respects=None, quote=None, found=None):
+                constraints=None, came_from=None, respects=None, quote=None, found=None, same_as=None, distinct_because=None,
+                follows=None):
         """Record work that has become pertinent. For Abigail it is undertaken. For a person it is only suggested.
 
         With ``found``, Abigail has done it already, in answering this message, and the evidence shows that it is enough.
+        With ``same_as``, it is a task that is already held, and has become pertinent in another way. Work that looks like a
+        task already held is not recorded until ``same_as`` or ``distinct_because`` says which it is.
         """
         what, because = _text(what, "what"), _text(because, "because")
         serves, enough_when = _text(serves, "serves"), _text(enough_when, "enough_when")
@@ -192,67 +273,170 @@ class Tasks:
             rests_on = self._evidence(evidence, visible)
             if not rests_on:
                 raise ValueError("Say what understanding gives rise to this: memory keys, or 'this turn' for what was just retained.")
-            people = list(dict.fromkeys(self._named(name, visible) for name in whom))
+            arose = self._source(came_from)
+            people = list(dict.fromkeys(self._called(name, visible) for name in whom))
             if found and (people != [ME] or waits_for or awaits):
                 raise ValueError("Only your own finished work can be recorded with what it found.")
-            task = _made("task", what)
-            if task in self.held["tasks"]:
-                return {"status": "already known", **self.describe(task)}
-            self.engine.add_task(what, task_id=task, basis="stated" if quote else "inferred" if people == [ME] else "recommended",
-                                 origin=f"{visible['speaker'] or 'Someone'} asked: {quote}" if quote else because,
-                                 source=self._source(came_from))
-            intent = self._intent(serves)
-            self.engine.relate("serves_intent", task, intent, reason=because)
-            outcome = _made("outcome", intent, enough_when)
-            if outcome not in self.held["outcomes"]:
-                self.engine.add_outcome(outcome, enough_when, intent_id=intent)
-            self.engine.relate("contributes_to_outcome", task, outcome, reason="What would be enough.",
-                               detail={"constraints": [_text(item, "constraint", 240) for item in constraints or []]})
+            existing = self._task(same_as) if same_as else None
+            if existing is None and not distinct_because and not follows:
+                known, alike = self._resembling(what, serves, people, rests_on, arose)
+                if known:
+                    return {"status": "already known", **self.describe(known)}
+                if alike:
+                    return {"status": "which?", "reason": "Nothing was recorded. This looks like work that is already held. Send it again "
+                            "with same_as if it is that task, whatever its wording, or with distinct_because if it is another. Give "
+                            "follows too when it is a further occasion of it.", "resembles": alike}
+            people = [self._named(name, visible) for name in dict.fromkeys(whom)]
+            people = list(dict.fromkeys(people))
+            task = existing or self.engine.add_task(
+                what, basis="stated" if quote else "inferred" if people == [ME] else "recommended", projected_by=None,
+                origin=f"{visible['speaker'] or 'Someone'} asked: {quote}" if quote else because)["id"]
+            if existing:
+                self._reworded(task, what, because, people)
+            elif follows:
+                self.engine.relate("succeeds", task, self._task(follows), reason=distinct_because or because)
+            intent, further = self._purpose(task, serves, enough_when, because, constraints, people)
+            self._rest_on(task, rests_on, because)
+            self._rest_on(task, arose, "It arose from this.", "arises_from")
             for other in waits_for or []:
                 self.engine.relate("depends_on", task, self._task(other), reason=because)
             for participant in people:
-                self.engine.set_pertinence(
-                    task, participant=participant, status="potential" if awaits else "pertinent", because=because,
-                    basis="inferred", evidence=rests_on,
-                    respects={RESPECTS.get(name, name): text for name, text in (respects or {}).items()} or None)
-                if awaits:
-                    self._await(task, participant, awaits, because)
-                if len(people) > 1:
-                    self.engine.contribute(task, participant, "collaborative", because=because)
-                if participant == ME and not awaits:
-                    self.engine.undertake(task, ME, because=because)
-                else:
-                    self.engine.propose_for(task, participant, because=because)
+                self._pertinent(task, participant, intent if further else None, because, rests_on, respects, awaits, len(people) > 1, existing)
             if found:
-                self.engine.record_realisation(task, summary=_text(found, "found"), because=because)
-                self._rest(task, self.held["realisations"][task]["evidence_id"], rests_on)
-        return {"status": "recorded", **self.describe(task)}
+                self._realise(task, ME, because, found, rests_on, None)
+        return {"status": "added to" if existing else "recorded", **self.describe(task)}
 
-    def _intent(self, serves: str) -> str:
+    def _pertinent(self, task, participant, intent, because, evidence, respects, awaits, together, existing):
+        """Say that a task is pertinent to one participant, and offer it, or for Abigail take it on."""
+        if existing and self._holds("proposed_for", task, participant) + self._holds("undertaken_by", task, participant) == [] and any(
+                rel["kind"] == "proposed_for" and rel["target"] == participant for rel in self._ever(task)) and not self._news_since_answer(
+                    task, participant, evidence):
+            raise ValueError(f"{self._name(participant)} has answered that. Suggest it again only with evidence that has changed.")
+        self.engine.set_pertinence(
+            task, participant=participant, intent=intent, status="potential" if awaits else "pertinent", because=because, basis="inferred",
+            evidence=evidence, respects={RESPECTS.get(name, name): text for name, text in (respects or {}).items()} or None)
+        if awaits:
+            self._await(task, participant, awaits, because)
+        if together:
+            self.engine.contribute(task, participant, "collaborative", because=because)
+        if self._holds("undertaken_by", task, participant):
+            return
+        if participant == ME and not awaits:
+            self.engine.undertake(task, ME, because=because)
+        elif not self._holds("proposed_for", task, participant):
+            self.engine.propose_for(task, participant, because=because)
+
+    def _news_since_answer(self, task, participant, evidence) -> bool:
+        """Whether this evidence was not yet cited when the person answered."""
+        cited = {ref for row in self.held["pertinences"].values() if row["task_id"] == task and row["scope"].startswith(participant)
+                 for ref in row["evidence"]}
+        return bool({str(refs.parse(ref)) for ref in evidence} - {str(refs.parse(ref)) for ref in cited if refs.written(ref)})
+
+    def _reworded(self, task, what, because, people):
+        """The same task in other words. Someone else's undertaking keeps the words they agreed to."""
+        if retention.normalise(what) == retention.normalise(self.held["tasks"][task]["statement"]):
+            return
+        if {rel["target"] for rel in self._active("undertaken_by", task)} <= {ME}:
+            self.engine.revise_statement(task, what, reason=because)
+
+    def _resembling(self, what, serves, people, evidence, arose) -> tuple[str | None, list[dict]]:
+        """A task that is plainly this one, or tasks that may be. Words alone settle nothing, either way."""
+        from .attention import words
+
+        said, asked = retention.normalise(what), words(what)
+        grounds = {refs.parse(text).thing for text in evidence}
+        source = {refs.parse(text).thing for text in arose}
+        alike = []
+        for task, row in self.held["tasks"].items():
+            wordings = {retention.normalise(text) for text in self.wordings(task)}
+            shared = max(len(asked & words(text)) / (len(asked | words(text)) or 1) for text in wordings)
+            cites = {ref.thing for ref, kind in self._references(task) if kind == "rests_on"}
+            arises = {ref.thing for ref, kind in self._references(task) if kind == "arises_from"}
+            everyone = {rel["target"] for rel in self._ever(task) if rel["kind"] in ("proposed_for", "undertaken_by")}
+            same = {"wording": said in wordings, "purpose": self._serves(task, serves), "people": set(people) <= everyone,
+                    "grounds": bool(grounds & cites) or bool(source & arises)}
+            if all(same.values()) and grounds <= cites and not self._stale(task, evidence):
+                return task, []
+            if same["wording"] or shared >= ALIKE and (same["purpose"] or same["grounds"]):
+                alike.append({"task": task, "what": row["statement"], "standing": self.standing(task),
+                              "same": [name for name, value in same.items() if value],
+                              "differs": [name for name, value in same.items() if not value]
+                              or ["what it rests on has changed since, or more is known"]})
+        return None, alike[:4]
+
+    def _stale(self, task, evidence) -> bool:
+        """Whether something cited here is newer than what the task rests on."""
+        relied = {ref.thing: ref.number or 0 for ref, kind in self._references(task) if kind == "rests_on"}
+        return any((refs.parse(text).number or 0) > relied.get(refs.parse(text).thing, 0) for text in evidence)
+
+    def wordings(self, task) -> list[str]:
+        """How a task has been worded, the present wording first."""
+        earlier = [event["before"]["statement"] for event in self.held["events"]
+                   if event["task_id"] == task and event["kind"] == "statement_revised"]
+        return [self.held["tasks"][task]["statement"], *earlier]
+
+    def _serves(self, task, serves: str) -> bool:
+        wanted = retention.normalise(serves)
+        return any(rel["target"] == serves or retention.normalise(self.held["intents"][rel["target"]]["statement"]) == wanted
+                   for rel in self._active("serves_intent", task))
+
+    def _purpose(self, task, serves, enough_when, because, constraints, people) -> tuple[str, bool]:
+        """Relate a task to the intent it serves and to what would be enough. Says whether that is a further intent."""
+        served = [rel["target"] for rel in self._active("serves_intent", task)]
+        intent = self._intent(serves, people)
+        if intent not in served:
+            self.engine.relate("serves_intent", task, intent, reason=because)
+        outcome = next((key for key, row in self.held["outcomes"].items() if row["intent_id"] == intent
+                        and retention.normalise(row["statement"]) == retention.normalise(enough_when)), None)
+        if outcome is None:
+            outcome = self._new("outcome", self.held["outcomes"])
+            self.engine.add_outcome(outcome, enough_when, intent_id=intent)
+        if not any(rel["target"] == outcome for rel in self._active("contributes_to_outcome", task)):
+            self.engine.relate("contributes_to_outcome", task, outcome, reason="What would be enough.",
+                               detail={"constraints": [_text(item, "constraint", 240) for item in constraints or []]})
+        return intent, bool(served) and intent not in served
+
+    def _new(self, kind: str, held) -> str:
+        from jethro.model import new_id
+
+        made = new_id(kind)
+        return made if made not in held else self._new(kind, held)
+
+    def _intent(self, serves: str, people) -> str:
+        """An intent by its identifier, or by its words. The same words from two different people are two intents."""
         if serves in self.held["intents"]:
             return serves
-        intent = _made("intent", serves)
-        if intent not in self.held["intents"]:
-            self.engine.add_intent(intent, serves)
+        humans = {name for name in people if name != ME}
+        for key, row in self.held["intents"].items():
+            if retention.normalise(row["statement"]) == retention.normalise(serves):
+                others = {rel["target"] for task in self._serving(key) for rel in self._ever(task)
+                          if rel["kind"] in ("proposed_for", "undertaken_by")} - {ME}
+                if not humans or not others or humans & others:
+                    return key
+        intent = self._new("intent", self.held["intents"])
+        self.engine.add_intent(intent, serves)
         return intent
 
-    def _source(self, came_from: str | None) -> str:
+    def _serving(self, intent) -> list[str]:
+        return [rel["source"] for rel in self.held["relationships"].values()
+                if rel["kind"] == "serves_intent" and rel["target"] == intent and rel["status"] == "active"]
+
+    def _source(self, came_from: str | None) -> list[str]:
         """The question or other matter this work arose from, so that both can be found from either."""
         if not came_from:
-            return ""
+            return []
         from .agenda import Agenda, received
 
-        if received(self.mind) and ":" in came_from and "/" not in came_from:
-            return refs.of(self.mind, "question", Agenda(self.mind)._known(came_from))
-        named = refs.mine(self.mind, came_from) if "/" in came_from else None
-        return str(named) if named else self._evidence([came_from], None)[0]
+        if received(self.mind) and ":" in came_from and not refs.written(came_from):
+            return [refs.of(self.mind, "question", Agenda(self.mind)._known(came_from))]
+        return self._evidence([came_from], None)
 
     def _await(self, task, participant, awaits, because):
         """Hold work back until something is known. An answer to a question it names brings it forward by itself."""
         awaits = _text(awaits, "awaits")
-        key = awaits.split("@", 1)[0]
-        with self.engine_of_mind.store.indexed() as index:
-            known = key in index.held([key])
+        named = refs.mine(self.mind, awaits, "memory")
+        key = named.id if named else awaits.split("@", 1)[0]
+        known = key in self._now([key])
         self.engine.add_condition(task, effect="become_pertinent", scope=participant, when_kind="answered",
                                   because=because if known else awaits, name=None if known else awaits,
                                   ref=key if known else None)
@@ -260,12 +444,12 @@ class Tasks:
     # --- changing -----------------------------------------------------------------
 
     def change(self, task, change, because, turn=None, who="abigail", quote=None, what=None, found=None, evidence=None,
-               waits_for=None, awaits=None):
+               waits_for=None, awaits=None, enough_for=None, by_hand=None):
         """Record one thing that happened to a task. A person's part needs that person's own words."""
         if change not in CHANGES:
             raise ValueError("change must be one of: " + ", ".join(CHANGES))
         because = _text(because, "because")
-        with self._writing(turn) as visible:
+        with self._writing(turn, who, by_hand) as visible:
             task, engine = self._task(task), self.engine
             participant = self._named(who, visible)
             if participant != ME:
@@ -277,39 +461,56 @@ class Tasks:
                     engine.revise_statement(task, _text(what, "what"), reason=because)
                 if not undertaken:
                     engine.undertake(task, participant, because=because)
+                if any(row["status"] == "deferred" for row in self._assessed(task, participant)):
+                    self._assess(task, participant, because, [], "pertinent")
             elif change == "decline":
                 offers = self._holds("proposed_for", task, participant) if participant != ME else self._active("proposed_for", task)
                 if not offers:
                     raise ValueError("That was not suggested to them, or has been answered.")
                 for rel in offers:
                     engine.retire_relationship(rel["id"], reason=f"Declined: {because}" if participant != ME else because)
+            elif change == "defer":
+                if not self._holds("proposed_for", task, participant) + undertaken:
+                    raise ValueError("Only someone it is suggested to, or who has undertaken it, can put it off.")
+                self._assess(task, participant, because, [], "deferred")
+                if awaits:
+                    self._await(task, participant, awaits, because)
+            elif change == "misread":
+                self._take_back(task, participant, because, what)
             elif change == "suggest again":
                 if participant != ME or not evidence:
                     raise ValueError("Suggest something again only with evidence that has changed.")
-                for name in {rel["target"] for rel in self.held["relationships"].values()
-                             if rel["source"] == task and rel["kind"] == "proposed_for"} - {ME}:
-                    self._cite(task, name, because, self._evidence(evidence, visible))
+                cited = self._evidence(evidence, visible)
+                self._rest_on(task, cited, because)
+                for name in {rel["target"] for rel in self._ever(task) if rel["kind"] == "proposed_for"} - {ME}:
+                    self._assess(task, name, because, cited)
                     engine.propose_for(task, name, because=because)
-            elif change in ("begin", "pause", "resume", "release"):
+            elif change == "begin":
+                self._begin(task, participant, because)
+            elif change in ("pause", "resume", "release"):
                 getattr(engine, change)(task, participant, because=because)
             elif change == "done":
-                self._carried_out(task, participant, because, found, evidence, visible)
+                if not undertaken:
+                    raise ValueError("Whoever did the work has to have undertaken it first.")
+                shown = self._evidence(evidence, visible)
+                run = self._open_run(task, participant) or self._begin(task, participant, because)
+                engine.record_result(task, summary=_text(found, "found"), because=because, execution_ids=[run["id"]], evidence=shown)
+                engine.finish(task, participant, because=because)
+                self._rest_on(task, shown, "What was done rests on it.")
             elif change == "realised":
                 if participant == ME and others:
                     raise ValueError(f"{self._name(others[0])} undertook this. Only their words can say that it is finished.")
                 if not undertaken:
                     raise ValueError("Whoever did the work has to have undertaken it first.")
-                shown = self._evidence(evidence, visible)
-                if participant == ME and not shown:
-                    raise ValueError("Say what shows that it is enough: memory keys, or 'this turn'.")
-                engine.record_realisation(task, summary=_text(found, "found"), because=because)
-                self._rest(task, self.held["realisations"][task]["evidence_id"], shown)
+                self._realise(task, participant, because, found, self._evidence(evidence, visible), enough_for)
             elif change == "still enough":
-                engine.confirm(task, because=because)
-                for name in {row["context"]["participant"] for row in self._assessments(task)}:
-                    self._cite(task, name, because, self._evidence(evidence, visible) + self._as_it_now_stands(task))
+                if participant == ME and others:
+                    raise ValueError(f"{self._name(others[0])} undertook this. Say what has changed, and let them judge.")
+                engine.confirm(task, because=because, intent=self._purpose_named(task, enough_for))
+                if not enough_for:
+                    self._rest_on(task, self._evidence(evidence, visible) + self._as_it_now_stands(task), "Looked at again, and it holds.")
             elif change == "reconsider":
-                engine.reconsider(task, because=because, evidence=self._evidence(evidence, visible))
+                engine.reconsider(task, because=because, evidence=self._evidence(evidence, visible), intent=self._purpose_named(task, enough_for))
             elif change == "reword":
                 if participant == ME and others:
                     raise ValueError(f"{self._name(others[0])} undertook this as it is worded. Change it only in their words.")
@@ -318,46 +519,104 @@ class Tasks:
                 for other in waits_for or []:
                     engine.relate("depends_on", task, self._task(other), reason=because)
                 if awaits:
-                    self._cite(task, participant, because, [], status="potential")
+                    self._assess(task, participant, because, [], "potential")
                     self._await(task, participant, awaits, because)
                 if not waits_for and not awaits:
                     raise ValueError("Say what it waits for: tasks in waits_for, or what has to be known in awaits.")
             elif change == "ready":
-                engine.set_pertinence(task, participant=participant, status="pertinent", because=because, basis="inferred",
-                                      evidence=self._evidence(evidence, visible) or self.cited(task))
+                self._assess(task, participant, because, self._evidence(evidence, visible))
             else:  # not needed
                 if participant == ME and others:
                     raise ValueError(f"{self._name(others[0])} undertook this. Suggest that it is no longer needed, and let them say.")
                 for name in {row["context"]["participant"] for row in self._assessments(task)}:
-                    self._cite(task, name, because, [], status="unnecessary")
+                    self._assess(task, name, because, [], "unnecessary")
+        if visible is not None:
+            from .attention import witnessed
+
+            witnessed(self, visible, task)  # they were there, so it is no news to them
         return {"status": "recorded", "change": change, **self.describe(task)}
 
     def _words(self, participant, visible, quote, because) -> str:
         """What a person said, as the reason for a change to their own part."""
-        if visible is None:  # typed by that person at the command line
+        if visible is None:  # typed by that person at the command line, or in Noah
             return because
-        if visible["speaker"] is None or person(visible["speaker"]) != participant:
+        if visible["speaker"] is None or self.identify(visible["speaker"]) != participant:
             raise ValueError("Only the person who is speaking can take on, decline or report on their own work.")
         if not isinstance(quote, str) or not quote.strip() or quote not in visible["text"]:
             raise ValueError("Quote their exact words from this message. A suggestion is not a commitment until they make it one.")
         return f"{because} In their words: “{quote.strip()}”"
 
-    def _carried_out(self, task, participant, because, found, evidence, visible):
-        if not self._holds("undertaken_by", task, participant):
-            raise ValueError("Whoever did the work has to have undertaken it first.")
-        if not any(row["task_id"] == task and row["participant_id"] == participant for row in self.held["executions"].values()):
-            self.engine.begin(task, participant, because=because)
-        shown = self._evidence(evidence, visible)
-        run = self.engine.record_process_run(task, {"terminal": _text(found, "found")}, because=because)
-        self._rest(task, run["id"], shown)
+    def _open_run(self, task, participant) -> dict | None:
+        return next((row for row in self.held["executions"].values() if row["task_id"] == task and row["participant_id"] == participant
+                     and row["status"] in ("in_progress", "paused")), None)
 
-    def _rest(self, task, result, shown):
-        """Tie a result to the understanding it rests on, so that a change there is noticed here."""
-        if shown:
-            self.engine.relate("evidenced_by", task, result, reason="It rests on " + ", ".join(shown),
-                               detail={"kind": "understanding", "establishes_outcome": False, "rests_on": shown})
+    def _begin(self, task, participant, because) -> dict:
+        """Begin one participant's own work. In joint work it joins what the others are doing, and otherwise stands apart."""
+        joint = {rel["target"] for rel in self._active("contributes_as", task) if rel["detail"].get("mode") == "collaborative"}
+        others = [row["id"] for row in self.held["executions"].values()
+                  if row["task_id"] == task and row["participant_id"] != participant and row["participant_id"] in joint]
+        return self.engine.begin(task, participant, because=because, joins=others[0] if others and participant in joint else None)
 
-    def _cite(self, task, participant, because, evidence, status="pertinent"):
+    def _purpose_named(self, task, enough_for) -> str | None:
+        """The one intent a judgement is about, when the task serves several."""
+        if not enough_for:
+            return None
+        for rel in self._active("serves_intent", task):
+            if enough_for == rel["target"] or retention.normalise(enough_for) == retention.normalise(self.held["intents"][rel["target"]]["statement"]):
+                return rel["target"]
+        raise ValueError("enough_for has to name an intent that this task serves.")
+
+    def _realise(self, task, participant, because, found, shown, enough_for):
+        """Judge that a result suffices, for everything the task serves or for one intent, on exactly this evidence."""
+        context = {"intent": self._purpose_named(task, enough_for)}
+        waiting = [row for row in self.results(task) if row["status"] == "awaiting judgement" and "execution_ids" in row]
+        if participant == ME and not shown and not (waiting and waiting[-1]["evidence"]):
+            raise ValueError("Say what shows that it is enough: memory keys, or 'this turn'.")
+        if not found and waiting:  # what was done is on record, and is now judged
+            self.engine.record_sufficiency(task, result_id=waiting[-1]["id"], because=because, **context)
+            shown = shown or waiting[-1]["evidence"]
+        else:
+            run = self._open_run(task, participant)
+            self.engine.record_realisation(task, summary=_text(found, "found"), because=because, evidence=shown,
+                                           execution_ids=[run["id"]] if run else None, **context)
+            if run:
+                self.engine.finish(task, participant, because=because)
+        self._rest_on(task, shown, "Its result rests on it.")
+        for text in shown:  # evidence that had already moved on when it was relied on is a question at once
+            ref = refs.mine(self.mind, text, "memory")
+            now = self._now([ref.id]).get(ref.id) if ref and ref.number else None
+            if ref and ref.number and now != ref.number:
+                before = self._said(ref.id, ref.number)["statement"]
+                self.engine.reconsider(
+                    task, because=f"“{before}” was withdrawn before this was judged." if now is None else
+                    f"“{before}” had already become “{self._said(ref.id, now)['statement']}”", intent=context["intent"],
+                    evidence=[text] if now is None else [refs.of(self.mind, "memory", ref.id, now)])
+
+    def _take_back(self, task, participant, because, what):
+        """Put right what was wrongly taken from someone's words. What was recorded stays in the history, with this reason."""
+        because = f"Recorded by mistake. {because}"
+        realised = self.held["realisations"].get(task, {}).get("status") == "realised"
+        reported = [row for row in self.results(task) if row["reported_by"] in (None, participant)]
+        if realised and self._holds("undertaken_by", task, participant):
+            self.engine.reopen(task, because=because)
+        elif reported and self._holds("undertaken_by", task, participant):
+            self.engine.retire_relationship(reported[-1]["evidenced_by"], reason=because)
+            if not self._open_run(task, participant):
+                self._begin(task, participant, because)
+        elif self._holds("undertaken_by", task, participant):
+            self.engine.release(task, participant, because=because)
+            self.engine.propose_for(task, participant, because=because)
+        elif any(row["status"] == "deferred" for row in self._assessed(task, participant)):
+            self._assess(task, participant, because, [], "pertinent")
+        elif any(rel["kind"] == "proposed_for" and rel["target"] == participant for rel in self._ever(task)):
+            self.engine.propose_for(task, participant, because=because)
+        else:
+            raise ValueError("Nothing is recorded here as theirs.")
+        if what:
+            self.engine.revise_statement(task, _text(what, "what"), reason=because)
+
+    def _assess(self, task, participant, because, evidence, status="pertinent"):
+        """Say how pertinent a task is to one participant now, on this evidence or on what it was judged by before."""
         self.engine.set_pertinence(task, participant=participant, status=status, because=because, basis="inferred",
                                    evidence=evidence or self.cited(task))
 
@@ -367,17 +626,34 @@ class Tasks:
         """The workspace arranged by task. It is arranged again only after a saved change, and never inside one."""
         held = self.held
         if self._arranged is None or self._arranged["revision"] != held["revision"] or self._writes:
-            found = {name: {} for name in ("relationships", "pertinences", "executions", "runs")}
-            for name, rows in found.items():
+            found = {name: {} for name in ("relationships", "pertinences", "executions", "ever")}
+            resting: dict = {}
+            for name in ("relationships", "pertinences", "executions"):
                 for row in held[name].values():
+                    task = row["source"] if name == "relationships" else row["task_id"]
+                    if name == "relationships":
+                        found["ever"].setdefault(task, []).append(row)
                     if row.get("status", "active") != "retired" and row.get("active", True):
-                        rows.setdefault(row["source"] if name == "relationships" else row["task_id"], []).append(row)
-            asked = {item["task_id"] for item in self.engine.project("reconsideration", limit=len(held["tasks"]) or 1)["items"]}
-            self._arranged = {"revision": held["revision"], "reconsider": asked, **found}
+                        found[name].setdefault(task, []).append(row)
+                        if row.get("kind") == "rests_on":
+                            resting.setdefault(row["target"], []).append(task)
+            asked = {note["task_id"] for note in held["reconsiderations"].values() if note["status"] == "pertinent"}
+            asked |= {row["task_id"] for row in held["realisations"].values() if row["status"] == "under_reconsideration"}
+            things = {self._thing(row): resting.get(key, []) for key, row in held["references"].items()}
+            self._arranged = {"revision": held["revision"], "reconsider": asked, "things": things, **found}
         return self._arranged
+
+    @staticmethod
+    def _thing(row) -> refs.Ref:
+        """What one of Jethro's references names, whatever its revision."""
+        return refs.parse(str(refs.Ref(row["owner"], row["kind"], row["identifier"])))
 
     def _active(self, kind, task) -> list[dict]:
         return [rel for rel in self._by_task()["relationships"].get(task, []) if rel["kind"] == kind]
+
+    def _ever(self, task) -> list[dict]:
+        """Every relationship from this task, with those that have ended."""
+        return self._by_task()["ever"].get(task, [])
 
     def whose(self, task) -> set[str]:
         """Everyone it is suggested to or undertaken by."""
@@ -389,48 +665,121 @@ class Tasks:
     def _assessments(self, task) -> list[dict]:
         return self._by_task()["pertinences"].get(task, [])
 
-    def cited(self, task) -> list[str]:
-        """Everything a task rests on: what made it pertinent, what it came from, and what its results stand on."""
+    def _assessed(self, task, participant) -> list[dict]:
+        return [row for row in self._assessments(task) if row["context"]["participant"] == participant]
+
+    def _references(self, task) -> list[tuple[refs.Ref, str]]:
+        """What a task rests on and arose from, each at exactly the revision that was relied on."""
+        found = []
+        for rel in self._by_task()["relationships"].get(task, []):
+            if rel["kind"] in ("rests_on", "about", "arises_from") and rel["target"] in self.held["references"]:
+                row = self.held["references"][rel["target"]]
+                found.append((refs.parse(str(refs.Ref(row["owner"], row["kind"], row["identifier"], rel["detail"].get("revision")))), rel["kind"]))
+        return found
+
+    def _cited_before(self, task) -> list[str]:
+        """What a task from before M3.8 cites, in its assessments and beside its results."""
         found = [ref for row in self._assessments(task) for ref in row["evidence"]]
         found += [ref for rel in self._active("evidenced_by", task) for ref in rel["detail"].get("rests_on", [])]
-        source = self.held["tasks"][task]["origin"]["source"]
         latest: dict = {}
-        for text in [*found, *([source] if source else [])]:
-            ref = refs.mine(self.mind, text, "memory")
-            key = ref.id if ref else text
-            if key not in latest or ref and ref.number > latest[key].number:
-                latest[key] = ref or text
+        for ref in (refs.parse(text) for text in found if refs.written(text)):
+            if ref.thing not in latest or (ref.number or 0) > (latest[ref.thing].number or 0):
+                latest[ref.thing] = ref
         return [str(ref) for ref in latest.values()]
+
+    def cited(self, task) -> list[str]:
+        """What a task now rests on, each at exactly the revision that was relied on."""
+        return [str(ref) for ref, kind in self._references(task) if kind == "rests_on"] or self._cited_before(task)
+
+    def arose_from(self, task) -> list[str]:
+        """The question or other matter a task came from."""
+        source = self.held["tasks"][task]["origin"]["source"]
+        return [str(ref) for ref, kind in self._references(task) if kind == "arises_from"] or ([str(refs.parse(source))] if refs.written(source) else [])
 
     def _as_it_now_stands(self, task) -> list[str]:
         """The same grounds at their present revisions, once someone has looked at them again."""
-        keys = [ref.id for ref in (refs.mine(self.mind, text, "memory") for text in self.cited(task)) if ref]
-        with self.engine_of_mind.store.indexed() as index:
-            return [refs.of(self.mind, "memory", key, revision) for key, revision in index.held(keys).items()]
+        cited = [refs.mine(self.mind, text, "memory") for text in self.cited(task)]
+        return [refs.of(self.mind, "memory", key, revision) for key, revision in self._now([ref.id for ref in cited if ref]).items()]
+
+    def results(self, task) -> list[dict]:
+        """What the work produced, oldest first, each with the evidence it was given and whether it was judged enough."""
+        found: dict = {}
+        for rel in self._active("evidenced_by", task):
+            row = self.held["results"].get(rel["target"]) or self.held["runs"].get(rel["target"])
+            if row is None:
+                continue
+            enough = rel["detail"].get("establishes_outcome") or rel["target"] == self.held["realisations"].get(task, {}).get("evidence_id")
+            held = found.setdefault(row["id"], {
+                "id": row["id"], "found": row["summary"], "at": row["at"], "reported_by": row.get("reported_by"), "evidence": row.get("evidence") or [],
+                "evidenced_by": rel["id"], **({"execution_ids": row["execution_ids"]} if "execution_ids" in row else {}), "status": "awaiting judgement"})
+            held["evidence"] = held["evidence"] or rel["detail"].get("rests_on", [])  # until M3.8 it was named beside the result
+            held["status"] = "judged enough" if enough else held["status"]
+        return list(found.values())
 
     def standing(self, task) -> str:
         """Where a task has got to, in one phrase."""
         by_task, assessments = self._by_task(), self._assessments(task)
-        outcome = self.held["realisations"].get(task, {}).get("status")
-        if task in by_task["reconsider"] or outcome == "under_reconsideration":
-            return "to reconsider"
-        if outcome == "realised":
-            return "realised"
+        realised = self.held["realisations"].get(task, {})
+        outcome = realised.get("status")
         if outcome == "superseded" or assessments and all(row["status"] == "unnecessary" for row in assessments):
             return "set aside"
+        if task in by_task["reconsider"]:
+            return "to reconsider"
+        partly = {row["context"]["intent"] for key in realised.get("contextual") or [] if (row := self.held["realisations"][key])["status"] == "realised"}
+        if outcome == "realised" or partly and partly >= {rel["target"] for rel in self._active("serves_intent", task)}:
+            return "realised"
         undertaken = self._active("undertaken_by", task)
         if not undertaken and not self._active("proposed_for", task):
-            return "declined"
+            return "let go" if any(rel["kind"] == "undertaken_by" for rel in self._ever(task)) else "declined"
+        if assessments and all(row["status"] == "deferred" for row in assessments):
+            return "put off"
         if self._active("depends_on", task) and any(
                 not dep["met"] for dep in self.engine.navigate(task, history_limit=1)["dependencies"]) or (
                 assessments and all(row["status"] == "potential" for row in assessments)):
             return "waiting"
-        if task in by_task["runs"]:
+        if partly:
+            return "enough for part of its purpose"
+        working = [row for row in by_task["executions"].get(task, []) if row["status"] != "finished"]
+        results = self.results(task)
+        if results and not (working and working[-1].get("began_at", "") > results[-1]["at"]):
             return "done, and not yet judged enough"
-        working = [row["status"] for row in by_task["executions"].get(task, [])]
         if undertaken and working:
-            return "paused" if working[-1] == "paused" else "in progress"
+            return "paused" if working[-1]["status"] == "paused" else "in progress"
         return "undertaken" if undertaken else "suggested"
+
+    def matters(self, task) -> dict[str, str]:
+        """What could change about a task that someone would want to know, each as a short mark.
+
+        A task can stay open while its reasons, what it waits for or what it rests on change. Its standing alone would not
+        show that. These marks are compared with those of the last time a person was told.
+        """
+        held, names = self.held, [ref.id for ref in (refs.mine(self.mind, text, "memory") for text in self.cited(task)) if ref]
+        parts = {
+            "where it stands": self.standing(task),
+            "its wording": held["tasks"][task]["statement"],
+            "who has it": sorted((rel["kind"], rel["target"]) for kind in ("undertaken_by", "proposed_for") for rel in self._active(kind, task)),
+            "its reasons": sorted((row["scope"], row["status"], row["because"]) for row in self._assessments(task)),
+            "what it waits for": sorted((rel["target"], held["realisations"].get(rel["target"], {}).get("status") == "realised")
+                                        for rel in self._active("depends_on", task))
+            + sorted(row["id"] for row in held["conditions"].values() if row["task_id"] == task and row["status"] == "waiting"),
+            "what it rests on": sorted(self._now(names).items()),
+            "what would be enough": sorted((held["outcomes"][rel["target"]]["statement"], rel["detail"].get("constraints", []))
+                                           for rel in self._active("contributes_to_outcome", task)),
+            "the question about its result": sorted(row["because"] for note in self.questions(task) for row in note["reasons"]),
+        }
+        return {name: mark(value) for name, value in parts.items()}
+
+    def questions(self, task) -> list[dict]:
+        """Why a result is in question, with the exact evidence that raised it and how it was reached."""
+        held, found = self.held, []
+        for note in held["reconsiderations"].values():
+            if note["task_id"] != task or note["status"] != "pertinent":
+                continue
+            grounds = [row for row in held["grounds"].values() if row["episode"] == note["episode"] and row["position"] >= note["from_ground"]]
+            origin = held["references"].get(note["origin_reference_id"] or "")
+            found.append({"id": note["id"], "from": str(self._thing(origin)) if origin else note["origin_task_id"],
+                          "reasons": [{"because": row["because"], "evidence": row["evidence"], "at": row["at"]} for row in grounds]})
+        return found
 
     def describe(self, task, *, full: bool = False) -> dict:
         """One task, with the reasons a person would ask for. Every part comes from what was recorded."""
@@ -439,7 +788,7 @@ class Tasks:
         people: dict[str, list[str]] = {}
         for rel in (*self._active("undertaken_by", task), *self._active("proposed_for", task)):
             people.setdefault("undertaken by" if rel["kind"] == "undertaken_by" else "suggested to", []).append(self._name(rel["target"]))
-        needed = [rel for rel in self._active("contributes_to_outcome", task)]
+        needed = self._active("contributes_to_outcome", task)
         awaited = [row["when"]["name"] or f"an answer to {row['when']['ref']}" for row in held["conditions"].values()
                    if row["task_id"] == task and row["status"] == "waiting"]
         shown = {
@@ -454,31 +803,41 @@ class Tasks:
             "waits_for": [{"task": dep["task_id"], "what": held["tasks"][dep["task_id"]]["statement"]}
                           for dep in card["dependencies"] if not dep["met"]],
             "awaits": awaited,
-            "came_from": card["task"]["origin"]["source"],
-            "reconsider_because": [note["because"] for note in card["reconsiderations"]],
-            "found": [row["summary"] for row in card["evidence"] if row["kind"] != "understanding"],
+            "came_from": "; ".join(self.arose_from(task)),
+            "reconsider_because": list(dict.fromkeys(row["because"] for note in self.questions(task) for row in note["reasons"]))
+            or [note["because"] for note in card["reconsiderations"]],
+            "found": [row["found"] for row in self.results(task)],
+            "enough_for": [held["intents"][row["context"]["intent"]]["statement"] for row in card["sufficiency"]
+                           if row["status"] == "realised" and row["context"]["intent"]],
+            "follows": card["succession"]["predecessors"],
+            "worded_before": self.wordings(task)[1:],
             "relied_on_by": [row["task_id"] for row in card["affects"]],
         }
         shown |= {name: value for name, value in optional.items() if value}
         if full:
             shown["reference"] = refs.of(self.mind, "task", task, service="jethro")
-            shown["history"] = [{"at": event["at"][:19], "what": event["kind"].replace("_", " "), "because": event["reason"]}
-                                for event in card["history"]]
+            shown["results"] = self.results(task)
+            shown["history"] = [{"at": event["at"][:19], "what": event["kind"].replace("_", " "), "because": event["reason"],
+                                 **({"by": self._name(event["by"]["participant_id"]), "known_by": event["by"]["established_by"]} if event.get("by") else {})}
+                                for event in card["history"] if event["kind"] != "reference_added"]
         return shown
 
     def grounds(self, task) -> list[dict]:
-        """What a task rests on, and whether that still stands as it was."""
-        from .attention import read
-
+        """What a task rests on: the words that were relied on, and what became of them since."""
         found = []
         for text in self.cited(task):
             ref = refs.mine(self.mind, text, "memory")
             if ref is None:
-                found.append({"ref": text})
+                state, why = refs.verify(self.mind, text)
+                found.append({"ref": text, "checked": state, **({} if state == refs.VERIFIED else {"note": why})})
                 continue
-            now = read(self.mind, [ref.id])
-            found.append({"ref": text, "says": now[0]["statement"] if now else None,
-                          "stands": "withdrawn" if not now else "as it was" if now[0]["revision"] == ref.number else "changed since"})
+            now = self._now([ref.id]).get(ref.id)
+            relied = ref.number or now
+            row = {"ref": text, "says": self._said(ref.id, relied)["statement"] if now else None,
+                   "stands": "withdrawn" if now is None else "as it was" if now == relied else "changed since"}
+            if now and now != relied:
+                row["now"] = {"ref": refs.of(self.mind, "memory", ref.id, now), "says": self._said(ref.id, now)["statement"]}
+            found.append(row)
         return found
 
     def find(self, view="open", about="", task=None, limit=10, speaker=None):
@@ -494,13 +853,14 @@ class Tasks:
         from .attention import words
 
         speaker = speaker or retention.participant()
+        them = self.identify(speaker) if speaker else None
         asked, rows = words(about), []
         for key in self.held["tasks"]:
             standing = self.standing(key)
             if (view == "finished") != (standing in CLOSED):
                 continue
             whose = self.whose(key)
-            if (view == "mine" and ME not in whose or view == "yours" and (not speaker or person(speaker) not in whose)
+            if (view == "mine" and ME not in whose or view == "yours" and (not them or them not in whose)
                     or view == "suggested" and not self._active("proposed_for", key)
                     or view in ("waiting", "reconsider") and view not in standing):
                 continue
@@ -520,56 +880,91 @@ class Tasks:
 
     # --- when understanding changes ------------------------------------------------
 
+    def behind(self) -> int:
+        """How many saved changes of the mind the tasks have not followed yet, as after an interruption."""
+        return self.engine_of_mind.store.revision() - (self._followed() or 0) if self.held["tasks"] else 0
+
+    def _followed(self) -> int | None:
+        path = self.mind.home / "tasks" / "seen.json"
+        return json.loads(path.read_text())["mind_revision"] if path.exists() else None
+
     def catch_up(self) -> list[str]:
         """Follow what has changed in the mind since the last look, and ask again where a result rested on it.
 
         Nothing is invalidated. A realised task whose evidence changed gets a question. An answer that some work was
-        waiting for brings that work forward. Each change is taken once.
+        waiting for brings that work forward. The mind's change is saved first, and this follows it, at once or after an
+        interruption. Jethro saves the whole effect of one change, with a delivery that it takes once, or none of it.
         """
         from .interactive import atomic, exclusive_lock
 
-        path, store = self.mind.home / "tasks" / "seen.json", self.engine_of_mind.store
-
-        def followed():
-            return json.loads(path.read_text())["mind_revision"] if path.exists() else None
-
-        if followed() == store.revision() or self.mind.paused.exists():
+        store = self.engine_of_mind.store
+        if self._followed() == store.revision() or self.mind.paused.exists():
             return []
         with exclusive_lock(self.mind.home / "authority.lock"):
-            seen, now, moved = followed(), store.revision(), []
-            for change in store.changes(seen or 0) if self.held["tasks"] else ():
-                delivery = f"mind-{change['revision']}"
-                if delivery not in self.held["deliveries"]:
-                    moved += self._follow(change, delivery, late=seen is None)
-            atomic(path, {"mind_revision": now})
-        return moved
+            seen, now, moved = self._followed(), store.revision(), []
+            if self.held["tasks"]:
+                if not self._carried:
+                    with self._saving():
+                        self._carry_over()
+                for change in store.changes(seen or 0):
+                    if f"mind-{change['revision']}" not in self.held["deliveries"]:
+                        moved += self._follow(change, late=seen is None)
+            atomic(self.mind.home / "tasks" / "seen.json", {"mind_revision": now})
+        return list(dict.fromkeys(moved))
 
     def arising(self, source: str) -> list[dict]:
         """The tasks that arose from one thing, such as a question on the agenda."""
         return [{"task": key, "what": row["statement"], "standing": self.standing(key)}
-                for key, row in self.held["tasks"].items() if row["origin"]["source"] == source]
+                for key, row in self.held["tasks"].items() if any(refs.same(text, source) for text in self.arose_from(key))]
 
-    def _follow(self, change, delivery, late) -> list[str]:
-        moved, news = [], [row for row in (self._news(*ref) for ref in change["refs"]) if row]
-        for key, revision, because, answered, at in news:
-            tasks = [] if because is None else [task for task in self._resting_on(key) if self._older(task, key, revision, at, late)]
-            waiting = answered and any(row["status"] == "waiting" and row["when"]["ref"] in answered
-                                       for row in self.held["conditions"].values())
-            if not tasks and not waiting:
-                continue
-            ref = refs.of(self.mind, "memory", key, revision)
-            with self._saving():
-                for task in tasks:
-                    if self.held["realisations"].get(task, {}).get("realised_count"):
-                        self.engine.reconsider(task, because=because, evidence=[ref])
-                        moved.append(task)
-                for target in answered:
-                    met = self.engine.apply_event(kind="answered", ref=target, because=f"{ref} answers it.",
-                                                  delivery_id=f"{delivery}-{target}"[:80])
+    def _follow(self, change, late) -> list[str]:
+        moved, delivery = [], f"mind-{change['revision']}"
+        planned = []
+        for key, revision, because, answered, against, at in filter(None, (self._news(*ref) for ref in change["refs"])):
+            reached = self.engine_of_mind.store.reaching([key, *against]) if because else {"complete": True, "items": []}
+            if not reached["complete"]:
+                because += " More leans on it than could be followed, so other work may be affected too."
+            for item in reached["items"]:
+                ref = refs.parse(refs.of(self.mind, "memory", item["key"]))
+                resting = [task for task in self._by_task()["things"].get(ref, []) if self._older(task, ref, item["key"] == key and revision, at, late)]
+                if resting:
+                    planned.append((key, revision, because, item, ref, resting))
+            waiting = [target for target in answered if any(
+                row["status"] == "waiting" and row["when"]["ref"] == target for row in self.held["conditions"].values())]
+            planned += [(key, revision, None, target, None, None) for target in waiting]
+        if not planned:
+            return []
+        with self._saving():
+            for key, revision, because, item, ref, resting in planned:
+                news = refs.of(self.mind, "memory", key, revision)
+                if because is None:
+                    met = self.engine.apply_event(kind="answered", ref=item, because=f"{news} answers it.", delivery_id=f"{delivery}-{item}"[:80])
                     moved += [row["task_id"] for row in met]
-                self.engine.apply_event(kind="understanding changed", ref=ref, because=because or f"{ref} was kept.",
-                                        delivery_id=delivery)
+                    continue
+                if item["key"] == key:
+                    ref = refs.parse(news)
+                else:
+                    held = self._now([item["key"]]).get(item["key"])
+                    because += f" It bears on this through “{self._said(item['key'], held)['statement']}”" if held else ""
+                moved += self._ask_again(ref, because, news, resting, f"{delivery}-{hashlib.sha256(item['key'].encode()).hexdigest()[:12]}")
+            self.engine.apply_event(kind="understanding changed", ref=refs.of(self.mind, "change", str(change["revision"])),
+                                    because="The tasks have followed this change of the mind.", delivery_id=delivery)
         return moved
+
+    def _ask_again(self, ref, because, news, resting, delivery) -> list[str]:
+        """Tell Jethro that something tasks rest on has changed. It finds the work this touches, and asks once."""
+        everyone = set(self._by_task()["things"].get(ref.thing, []))
+        if set(resting) == everyone:
+            touched = self.engine.reference_changed(str(ref), because=because, evidence=[news], delivery_id=delivery)
+            return [note["task_id"] for note in touched["reconsiderations"]]
+        asked = []  # some already rest on the changed thing, and need no question
+        for task in resting:
+            try:
+                asked += [note["task_id"] for note in self.engine.reconsider(task, because=because, evidence=[news])]
+            except self.errors as error:
+                if error.code != "outcome.not_realised":
+                    raise
+        return asked
 
     def _news(self, kind, stored, revision):
         """What a change to the mind says that could matter to work: a new wording, a withdrawal, a challenge or an answer."""
@@ -581,49 +976,25 @@ class Tasks:
             return None
         record, key = json.loads(entry["text"]), stored.removesuffix("-record")
         answered = [ref[1] for relation, ref in record["relates"] if relation == "answers"]
-        because = None
-        if record.get("withdrawn"):
-            because = f"“{record['statement']}” was withdrawn."
-        elif revision > 1:
+        because, supported = None, []
+        if revision > 1:
             before = json.loads(store.entry(kind, stored, revision - 1)["text"])
-            if before["statement"] != record["statement"]:
+            if record.get("withdrawn"):
+                because = f"“{record['statement']}” was withdrawn."
+            elif before["statement"] != record["statement"]:
                 because = f"“{before['statement']}” now reads “{record['statement']}”"
+            supported = [ref[1] for relation, ref in before["relates"] if relation == "supports"]  # a correction may have dropped the link
         doubtful = ("contradicts", "refines") if record["pertinence"].get("dissonance") else ("contradicts",)
-        if because is None and any(relation in doubtful for relation, _ in record["relates"]):
+        against = [ref[1] for relation, ref in record["relates"] if relation in doubtful]
+        if because is None and against:
             because = f"New understanding stands against it: “{record['statement']}”"
-        return (key, revision, because, answered, record["retained_at"]) if because or answered else None
+        return (key, revision, because, answered, against + supported, record["retained_at"]) if because or answered else None
 
-    def _resting_on(self, key) -> list[str]:
-        """Tasks that cite a memory, or cite something that rests on it."""
-        from .attention import read
-
-        reached, ahead = {key}, [key]
-        while ahead and len(reached) < 64:
-            target = ahead.pop()
-            with self.engine_of_mind.store.indexed() as index:
-                leaning = read(self.mind, index.leaning_on(target))
-            for row in leaning:
-                rests = [ref[1] for ref in row["grounds"]] + [ref[1] for relation, ref in row["relates"]
-                                                              if relation in ("depends_on", "supports")]
-                if target in rests and row["key"] not in reached:
-                    reached.add(row["key"])
-                    ahead.append(row["key"])
-        contradicted = [ref[1] for row in read(self.mind, [key]) for relation, ref in row["relates"]
-                        if relation == "contradicts" or relation == "refines" and row["pertinence"].get("dissonance")]
-        reached.update(contradicted)
-        found = []
-        for task in self.held["tasks"]:
-            cited = {ref.id for ref in (refs.mine(self.mind, text, "memory") for text in self.cited(task)) if ref}
-            if cited & reached:
-                found.append(task)
-        return found
-
-    def _older(self, task, key, revision, at, late) -> bool:
+    def _older(self, task, ref, revision, at, late) -> bool:
         """Whether the task still rests on what stood before this change."""
-        for text in self.cited(task):
-            ref = refs.mine(self.mind, text, "memory")
-            if ref and ref.id == key:
-                return (ref.number or 0) < revision
+        relied = next((found.number for found, kind in self._references(task) if kind == "rests_on" and found.thing == ref.thing), None)
+        if revision and relied is not None:
+            return relied < revision
         return not late or self.held["tasks"][task]["created_at"][:19] < at[:19]
 
 
@@ -633,7 +1004,7 @@ def reading(mind):
     if not begun(mind) or not root(mind):
         yield
         return
-    with open_tasks(mind).engine.store.log.reading():
+    with open_tasks(mind).store.log.reading():
         yield
 
 
@@ -660,7 +1031,10 @@ a comparison or a draft, record it as yours in one call with 'found', so that yo
 answer is not such work. For yourself, take on only work you can do in these sessions with the tools you have, and then do it
 when the turn allows. For a person it is a suggestion. Never word it as something they must do or have agreed to. When they accept,
 decline, change or report on it, record that with task_change and their exact words, and
-if they take on only part of it, or another way of doing it, give that as what. And do not raise it again once they have answered.
+if they take on only part of it, or another way of doing it, give that as what. "Maybe", "sounds good" or thanks is not taking it on.
+If they put it off, record defer. If they say that you took their words wrongly, record misread with their words, and it is put right. And do
+not raise it again once they have answered. A task is not its wording: when you are told that something like it is already held, say
+whether it is the same task (same_as), or another one and why (distinct_because).
 That work was carried out (done) and that it was enough (realised) are different. When what a result rested on changes, look again:
 say 'still enough' with your reason, or do it again and record it as realised with what you now find."""
 
@@ -673,7 +1047,8 @@ def tools(capability, mind) -> tuple[list, dict]:
     def schema(required, **properties):
         return {"type": "object", "properties": properties, "required": required, "additionalProperties": False}
 
-    evidence = {**several, "description": "Memory keys, or 'this turn' for what was just retained from this message"}
+    evidence = {**several, "description": "Memory keys, or 'this turn' for what was just retained from this message. A key with @revision "
+                "means exactly that revision"}
     declared = [
         capability("task_suggest", "Record work that has become pertinent. For yourself it is undertaken at once. For a person it is a "
                    "suggestion and nothing more.", input_schema=schema(
@@ -688,16 +1063,20 @@ def tools(capability, mind) -> tuple[list, dict]:
                        respects={"type": "object", "properties": {name: text for name in retention.DIMENSIONS},
                                  "additionalProperties": False},
                        quote={"type": "string", "description": "Their exact words, if they asked for this"},
+                       same_as={"type": "string", "description": "A task already held that this is, now pertinent in another way or in other words"},
+                       distinct_because={"type": "string", "description": "Why this is another task than one it resembles"},
+                       follows={"type": "string", "description": "An earlier task of which this is a further occasion"},
                        found={"type": "string", "description": "For your own work that this answer completes: what it found"})),
         capability("task_change", "Record what happened to a task. For the speaker's own part give who 'speaker' and quote their exact "
                    "words. done: the work was carried out. realised: it is enough, and evidence shows it. still enough: looked at "
-                   "again, and it holds. wait: with waits_for or awaits.", input_schema=schema(
+                   "again, and it holds. wait: with waits_for or awaits. defer: they put it off. misread: their words were taken wrongly.", input_schema=schema(
                        ["task", "change", "because", "turn"], task=text, change={"type": "string", "enum": list(CHANGES)},
                        because=text, turn=text, who={"type": "string", "description": "'abigail' or 'speaker'"}, quote=text,
                        what={"type": "string", "description": "The new wording, for reword. For undertake, what "
                              "they agreed to, whenever that is not everything the task says"},
                        found={"type": "string", "description": "What was found or achieved, for done and realised"},
-                       evidence=evidence, waits_for=several, awaits=text)),
+                       evidence=evidence, waits_for=several, awaits=text,
+                       enough_for={"type": "string", "description": "One intent that it serves, when it is enough for that one and not for all"})),
         capability("task_find", "Look at the work this mind knows of. mine: Abigail's. yours: the speaker's. Give task to see one in "
                    "full, with why it exists, what it rests on and its history.", input_schema=schema(
                        [], view={"type": "string", "enum": list(VIEWS)}, about=text, task=text, limit={"type": "integer"})),

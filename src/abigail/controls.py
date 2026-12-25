@@ -13,22 +13,32 @@ import tarfile
 import time
 from pathlib import Path
 
-from . import retention
+from . import refs, retention
 from .retrieval import WITHDRAWN
 
 LEFT_OUT = ("turns", "host", "given")  # open turns, what each conversation was given, and launch files that the next launch writes again
 DERIVED = ("index.sqlite", "recall.sqlite", "manifest.json")  # built again from the record log
 
 
+def _key(mind, text: str) -> str:
+    """The key, and any revision, that a person typed or that a reference names."""
+    named = refs.mine(mind, text, "memory") if refs.written(text) else None
+    return (f"{named.id}@{named.revision}" if named.revision else named.id) if named else text
+
+
 def _held(mind, key):
     from .interactive import ADMIN, MEMORY
 
     tz, engine = mind.open()
-    key = key.split("@", 1)[0]
+    key, _, asked = _key(mind, key).partition("@")
     ref = retention._latest(tz, engine, ADMIN, retention.UNDERSTANDING, "source", retention._record_key(key))
     source = retention._latest(tz, engine, ADMIN, MEMORY, "source", key)
     if ref is None or source is None:
         raise ValueError(f"No memory has the key {key}. 'abigail journal' lists them.")
+    if asked and asked != str(ref.revision):
+        if not asked.isdigit() or not 1 <= int(asked) < ref.revision:
+            raise ValueError(f"{key} has no revision {asked}. The latest is {ref.revision}.")
+        ref = tz.Ref("source", ref.key, int(asked))
     return tz, engine, key, ref, source, retention._body(engine, ADMIN, ref)
 
 
@@ -47,7 +57,8 @@ def show(mind, key: str) -> dict:
 
     tz, engine, key, ref, _, record = _held(mind, key)
     earlier = [retention._body(engine, ADMIN, tz.Ref("source", ref.key, number)) for number in range(1, ref.revision)]
-    return {"key": key, "revision": ref.revision, **record, "leaning_on_this": leaning_on(mind, key),
+    latest = retention._latest(tz, engine, ADMIN, retention.UNDERSTANDING, "source", ref.key).revision
+    return {"key": key, "revision": ref.revision, **({"no_longer_current": f"The latest is {key}@{latest}."} if latest != ref.revision else {}), **record, "leaning_on_this": leaning_on(mind, key),
             "earlier": [{name: row.get(name) for name in ("statement", "attribution", "retained_at", "by_hand", "withdrawn")}
                         for row in earlier]}
 
@@ -58,6 +69,8 @@ def _revise(mind, key, statement, **changes):
 
     with exclusive_lock(mind.home / "authority.lock"):
         tz, engine, key, ref, source, record = _held(mind, key)
+        if ref != retention._latest(tz, engine, ADMIN, retention.UNDERSTANDING, "source", ref.key):
+            raise ValueError(f"{key}@{ref.revision} has been replaced already. Name the memory without a revision to change it as it now stands.")
         record = {**record, "statement": statement or record["statement"], "corrects": source.data(),
                   "retained_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **changes}
         text = (WITHDRAWN if record.get("withdrawn") else retention.rendered(record))
@@ -78,7 +91,7 @@ def correct(mind, key: str, statement: str) -> dict:
 
 def withdraw(mind, key: str) -> dict:
     """Stop using a memory. What leaned on it is listed, because it may need another look."""
-    leaning = leaning_on(mind, key.split("@", 1)[0])
+    leaning = leaning_on(mind, _key(mind, key).split("@", 1)[0])
     reference = _revise(mind, key, None, by_hand=True, withdrawn=True)
     return {"status": "withdrawn", "reference": reference, "check_these_too": leaning,
             "note": "It is no longer recalled. Earlier versions of the file, and any backup, still contain its words."}

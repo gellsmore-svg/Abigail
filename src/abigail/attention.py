@@ -145,41 +145,63 @@ def _work(mind, message: str, speaker: str | None, near: set[str], given: Given)
         return _in_view(mind, work, message, speaker, near, given)
 
 
+def _changed(before, marks: dict[str, str]) -> list[str] | None:
+    """Which parts of a task differ from the last time it was given. None if it never was."""
+    if before is None:
+        return None
+    if isinstance(before, str):  # until M3.8 only the standing was kept, so nothing else can be compared
+        from .tasks import mark
+
+        return [] if mark(before) == marks["where it stands"] else ["where it stands"]
+    return [name for name, mark in marks.items() if before.get(name) != mark]
+
+
+def witnessed(work, visible: dict, task: str) -> None:
+    """Someone changed a task in this conversation, so its present state is not news to them or to it."""
+    given = Given(work.mind, visible["session"], visible["speaker"])
+    given.here[f"task {task}"] = given.told[f"task {task}"] = work.matters(task)
+    given.save()
+
+
 def _in_view(mind, work, message, speaker, near, given) -> list[str]:
     from . import refs, tasks
 
-    asked, them = words(message), tasks.person(speaker) if speaker else None
+    asked, them = words(message), work.identify(speaker) if speaker else None
     now, again, rest = [], [], 0
     for task in work.held["tasks"]:
         standing = work.standing(task)
         if standing in tasks.CLOSED:
             continue
-        cited = {ref.id for ref in (refs.mine(mind, text, "memory") for text in work.cited(task)) if ref}
+        cited = {ref.id for ref in (refs.mine(mind, text, "memory") for text in work.cited(task) + work.arose_from(task)) if ref}
         bears = bool(cited & near) or len(asked & words(work.wording(task))) >= 2
-        name = f"task {task}"
-        if given.here.get(name) == standing:
+        name, marks, whose = f"task {task}", work.matters(task), work.whose(task)
+        here, fresh = _changed(given.here.get(name), marks), _changed(given.told.get(name), marks)
+        if here == []:
             again += [task] if bears else []
             continue
-        whose = work.whose(task)
-        fresh = given.told.get(name) != standing
+        if standing == "put off" and not fresh and not bears:
+            rest += 1
+            continue
         if bears:
-            reason = "bears on this message"
+            reason = "bears on this message" + (f"; changed since you were given it: {', '.join(here)}" if here else "")
         elif fresh and standing == "to reconsider" and whose & {them, tasks.ME}:
             reason = "what it rested on has changed"
-        elif fresh and them in whose:
-            reason = "not yet put to them" if standing == "suggested" else "theirs, and it has changed"
+        elif fresh is None and them in whose and standing != "put off":
+            reason = "not yet put to them" if standing == "suggested" else "theirs, and not yet spoken of"
+        elif fresh and them in whose and set(fresh) - {"its wording"}:
+            reason = "theirs, and this has changed: " + ", ".join(fresh)
         else:
             rest += 1
             continue
-        now.append((not bears, task, standing, reason))
+        now.append((not bears, task, standing, reason, marks))
     lines = []
-    for _, task, standing, reason in sorted(now)[:WORK]:
+    for _, task, standing, reason, marks in sorted(now, key=lambda row: row[:2])[:WORK]:
         shown = work.describe(task)
         who = "; ".join(f"{part} {', '.join(shown[part])}" for part in ("undertaken by", "suggested to") if part in shown)
         why = "; ".join(shown.get("reconsider_because") or shown["why"])
         lines.append(f"- {task} [{standing}{'; ' + who if who else ''}; {reason}] {shown['what']} Why: {why[:300]} "
                      f"Enough when: {'; '.join(shown['enough_when'])[:200]}")
-        given.here[f"task {task}"] = given.told[f"task {task}"] = standing
+        given.here[f"task {task}"] = given.told[f"task {task}"] = marks
     rest += max(0, len(now) - WORK)
     said = []
     if lines:

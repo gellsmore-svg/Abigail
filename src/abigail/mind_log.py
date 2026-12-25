@@ -8,6 +8,8 @@ keep its records: Tirzah's append-only record log, which has no such limit and i
 - ``current`` leads from a record to its latest revision. Moving it on keeps the earlier pointer.
 - What a record rests on, and what a relation joins, are links between exact revisions.
 - Each saved change is an entity that lists what it wrote, so an index can catch up without reading everything.
+- ``relies_on`` and ``backs`` join memories, whatever their revision, so that Tirzah's ``reach`` can say what a change
+  bears on, however far away. A correction that drops a ground retracts the link, and the earlier link stays in the log.
 
 One edit is one Tirzah transaction. The log is authoritative. Tirzah's index and ``recall.sqlite`` are both derived.
 """
@@ -25,12 +27,22 @@ from .mind_index import Index
 INSTANCE = "mind"
 POLICY = ("administrator", "grants", "contracts", "selections")
 FORMAT = "tirzah-semantic-experiment-v1"
+FOLLOWED = "feature:reliance"  # present once every memory's links have been recorded
+REACH = 20000  # memories that one question may reach
 READS = ("revision", "read", "read_exact", "latest", "list_latest", "page_latest", "search_sources", "related",
          "related_many", "read_span", "read_mapping", "active", "export_mapping")
 
 
 def _name(kind: str, key: str, revision: int | None = None) -> str:
     return f"{kind}:{key}" if revision is None else f"{kind}:{key}@{revision:06d}"
+
+
+def reliance(record: dict) -> set[tuple[str, str]]:
+    """How one memory leans on others: it relies on its grounds, and what it supports relies on it."""
+    found = {("relies_on", ref[1]) for ref in record["grounds"]}
+    found |= {("relies_on" if relation == "depends_on" else "backs", ref[1])
+              for relation, ref in record["relates"] if relation in ("depends_on", "supports")}
+    return found
 
 
 def links(entry: dict) -> list[tuple[str, list]]:
@@ -44,6 +56,14 @@ def links(entry: dict) -> list[tuple[str, list]]:
     else:
         found = [("trigger", entry["trigger"])] if entry.get("trigger") else []
     return [(role, list(ref)) for role, ref in dict.fromkeys((role, tuple(ref)) for role, ref in found)]
+
+
+def _memories(added) -> dict[str, dict]:
+    """The newest wording of each memory among these entries."""
+    from .retention import UNDERSTANDING
+
+    return {key.removesuffix("-record"): json.loads(entry["text"]) for entry in added for kind, key, _ in [entry["ref"]]
+            if kind == "source" and entry["scope"] == UNDERSTANDING and key.endswith("-record")}
 
 
 class _Versions(Sequence):
@@ -240,6 +260,10 @@ class LogStore:
                 for place, (role, ref) in enumerate(links(entry)):
                     self.log.add_assertion(INSTANCE, f"{name}>{place:03d}", subject_id=name, predicate=role,
                                            object_id=_name(*ref), epistemic_class="observed", **by)
+            for key, record in _memories(added).items():
+                self._lean(key, record, revision, by)
+            if expected == 0 or not self.log.get_entity(INSTANCE, FOLLOWED):
+                self._lean_all(revision, by)
             self.log.put_entity(INSTANCE, f"change:{revision:012d}", "change", {
                 "revision": revision, "refs": [entry["ref"] for entry in added], **about}, **by)
             self._point("mind", "revision", revision, by, self._pointer("mind", "revision"),
@@ -249,6 +273,59 @@ class LogStore:
         self.log.add_assertion(INSTANCE, f"{subject}>{predicate}@{number:012d}", subject_id=subject,
                                predicate=predicate, epistemic_class="accepted",
                                supersedes=held["assertion_id"] if held else None, **target, **by)
+
+    # What relies on what.
+
+    def _lean(self, key, record, revision, by):
+        """Record what one memory now leans on, and retract what it no longer does."""
+        me, wanted = _name("source", key), {} if record.get("withdrawn") else dict.fromkeys(sorted(reliance(record)))
+        for predicate in ("relies_on", "backs"):
+            for row in self.log.query_assertions(INSTANCE, subject_id=me, predicate=predicate, limit=None).rows:
+                link = (predicate, row["object_id"].removeprefix("source:"))
+                if link in wanted:
+                    del wanted[link]
+                elif not record.get("withdrawn"):
+                    self.log.retract(INSTANCE, row["assertion_id"], **by)
+        for predicate, target in wanted:
+            if target != key and self.log.get_entity(INSTANCE, _name("source", target)):
+                self.log.add_assertion(INSTANCE, f"{me}>{predicate}>{target}@{revision:012d}", subject_id=me, predicate=predicate,
+                                       object_id=_name("source", target), epistemic_class="accepted", **by)
+
+    def _lean_all(self, revision, by):
+        """Once for each mind: join the memories that were kept before these links were recorded."""
+        for kind_key in self.log.query_entities(INSTANCE, entity_type="record", limit=None).rows:
+            kind, key = kind_key["payload"]["kind"], kind_key["payload"]["key"]
+            if kind == "source" and key.endswith("-record"):
+                entry = self.entry(kind, key, self.count(kind, key))
+                for name, record in _memories([entry]).items():
+                    self._lean(name, record, revision, by)
+        self.log.put_entity(INSTANCE, FOLLOWED, "feature", {"since_mind_revision": revision}, **by)
+
+    def reaching(self, keys) -> dict:
+        """Every memory that a change to these bears on, nearest first, each with the way there. Tirzah follows the links.
+
+        ``complete`` is false if a limit left something out, and the caller has to say so.
+        """
+        if not self.log.has_instance(INSTANCE):
+            return {"complete": True, "items": []}
+        if not self.log.get_entity(INSTANCE, FOLLOWED):
+            with self.log.transaction():
+                if not self.log.get_entity(INSTANCE, FOLLOWED):
+                    self._lean_all(self.revision(), {"authority": self.load()["administrator"], "provenance": {"mind_revision": self.revision()}})
+        with self.reading():
+            starts = [_name("source", key) for key in keys if self.log.get_entity(INSTANCE, _name("source", key))]
+            found = self.log.reach(INSTANCE, starts, (("relies_on", "in"), ("backs", "out")), limit=REACH) if starts else {
+                "complete": True, "items": []}
+        before = {row["entity_id"]: (row["before"] or {}).get("entity_id") for row in found["items"]}
+
+        def path(entity):
+            way = [entity]
+            while before[way[0]]:
+                way.insert(0, before[way[0]])
+            return [name.removeprefix("source:") for name in way]
+
+        return {"complete": found["complete"], "items": [
+            {"key": row["entity_id"].removeprefix("source:"), "depth": row["depth"], "path": path(row["entity_id"])} for row in found["items"]]}
 
     # Moving a mind, and checking one.
 
