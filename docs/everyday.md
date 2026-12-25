@@ -43,7 +43,7 @@ It does this within your session's own model call. Nothing runs when you are not
 - What is remembered is evidence, not established truth, and it is shown with its source.
 - Your memories go to the model provider of the host you use, as part of the session.
 - With Claude Code, Abigail answers first and keeps things afterwards. "Noted." under an answer means that something was kept.
-  First words took about 3 seconds in trials, and 7 to 12 when it had to look further. With Codex it keeps things before it answers.
+  First words took about 4 seconds in trials, and up to 10 when it had to look further. With Codex it keeps things before it answers.
 - A mind can hold roughly 400 short memories, fewer if they are long or closely linked. From 80% full it tells you. When it is full it
   still recalls, keeps nothing new, and says so. [Memory and privacy](memory-and-privacy.md) covers starting a second mind.
 

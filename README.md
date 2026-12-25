@@ -49,6 +49,7 @@ Abigail is intended to integrate complementary, independently useful capabilitie
 | [SCL](https://github.com/gellsmore-svg/SCL) | Intentional modelling and structural constraints. |
 | [Deborah](https://github.com/gellsmore-svg/Deborah) | Process modelling and orchestration. |
 | [Milcah](https://github.com/gellsmore-svg/Milcah) | Scrutiny of whether an argument holds together. |
+| [Jethro](https://github.com/gellsmore-svg/Jethro) | Tasks and who undertakes them. Not connected yet. |
 | [Keturah](https://github.com/gellsmore-svg/keturah) | Capability discovery and exposure. |
 | [Ed](https://github.com/gellsmore-svg/Ed) | Biblical text, words and grammar, as evidence. Optional. |
 
@@ -72,7 +73,7 @@ later sessions, takes corrections, and keeps its history. With [Ed](https://gith
 grounded enquiries into the biblical text. It is experimental, and used by few people so far.
 
 - [Install it](INSTALL.md), then see [everyday use](docs/everyday.md).
-- [What it has been shown to do, and where it falls short](evidence/2026-12-24-integration/REPORT.md)
+- [What it has been shown to do, and where it falls short](evidence/2026-12-24-m36/REPORT.md)
 - [Current development direction](BUILD-NEXT.md)
 
 ## Licence
