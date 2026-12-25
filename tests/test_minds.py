@@ -100,10 +100,10 @@ def test_a_copy_brought_back_is_the_same_mind_and_a_new_one_is_not(home, tmp_pat
     with pytest.raises(SystemExit, match="a copy of the mind called garden, which is here already"):
         interactive.main(["restore", str(tmp_path / "copy.tgz"), "--as", "second"])
     assert list(minds.known()) == ["garden"] and not (minds.base() / "minds" / "second").exists()
-    mind.home.rename(tmp_path / "aside")
+    (mind.home / "profile.json").rename(tmp_path / "aside.json")  # the present one is moved out of the way
     run(capsys, "restore", str(tmp_path / "copy.tgz"), "--as", "again")
     again = LocalMind(minds.place("again"))
-    assert refs.instance(again) == refs.instance(LocalMind(tmp_path / "aside")) and controls.show(again, key)["statement"].startswith("The tap")
+    assert refs.instance(again) == json.loads((tmp_path / "aside.json").read_text())["instance"] and controls.show(again, key)["statement"].startswith("The tap")
     assert [row["what"] for row in minds.cared(again)] == ["begun", "saved", "brought back"]
 
 
