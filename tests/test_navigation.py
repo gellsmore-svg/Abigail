@@ -101,7 +101,7 @@ def test_looking_changes_nothing(garden):
 def test_what_is_held_elsewhere_or_unknown_is_said_plainly(garden):
     mind, *_ = garden
     seen = navigation.Navigator(mind)
-    assert "Ed holds the text" in seen.look("ed:passage:John.15.4")["about"]["held_elsewhere"]
+    assert "Ed holds the text" in seen.look("ed/passage/John.15.4")["about"]["held_elsewhere"]
     assert "another mind" in seen.look("abigail:mind-00000000/memory/u-1")["about"]["held_elsewhere"]
     for text in ("u-nothing", "task-nothing", refs.of(mind, "change", "9999"), refs.of(mind, "intent", "x", service="jethro")):
         with pytest.raises(ValueError):

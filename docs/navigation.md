@@ -11,10 +11,11 @@ abigail look … --json                        # the same for a program
 
 ## References
 
-`owner:kind:identifier[@revision]`, which is Jethro's form, for example `abigail:memory:mind-3f9a21c4/u-3bdbe56ed4cbe34f@2` or
-`jethro:task:task-0f31c2a97d5e`. The owner answers for the thing. A memory's identifier begins with its mind, because the same key could mean
-something else in another mind. The mind's name stays the same through backup and moving. A reference is an address: it gives no permission,
-and does not say that the thing is true. The form that M3.7 wrote, `abigail:mind-3f9a21c4/memory/…`, is still read as the same thing.
+`authority[:instance]/kind/identifier[@revision]`, for example `abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2` or `ed/passage/John.15.4`.
+This is the contract that the suite shares, `keturah.reference.v1`, and the tests hold Abigail to its published examples. The authority answers for
+the thing. The instance is the mind, where the same identifier could mean something else in another one, and it stays the same through backup and
+moving. A reference is an address: it gives no permission, and does not say that the thing is true. The form that Jethro 0.4 wrote,
+`ed:passage:John.15.4`, is still read.
 
 **A revision means that revision.** Without one, the reference means the thing as it now stands. With one, it is never replaced by a later one.
 What a task rests on shows the words that were relied on, and beside them the present words if they differ. Before a reference is kept as

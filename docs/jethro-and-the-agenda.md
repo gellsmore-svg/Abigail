@@ -1,6 +1,6 @@
 # Abigail, Jethro and the waiting questions
 
-How Abigail uses Jethro 0.4 (`jethro.public.v3`) at the revision in `src/abigail/data/suppliers.json`. This runs, in `src/abigail/tasks.py`.
+How Abigail uses Jethro 0.5 (`jethro.public.v4`) at the revision in `src/abigail/data/suppliers.json`. This runs, in `src/abigail/tasks.py`.
 
 ## Who does what
 
@@ -39,7 +39,7 @@ enough, or does it again. An answer to a question brings forward the work that w
 
 They stay questions. None was turned into a task, and none will be in bulk. `abigail agenda --export FILE` still writes everything about each.
 
-## What Jethro 0.4 took over
+## What Jethro took over in 0.4 and 0.5
 
 Each of these was a workaround in Abigail until M3.8.
 
@@ -47,16 +47,16 @@ Each of these was a workaround in Abigail until M3.8.
 | --- | --- |
 | Who is acting | The launch names the participant. The model cannot. What is typed in Noah or at the command line is marked as such |
 | What a task rests on | A reference with its exact revision, and what it is for |
-| Following a change | One delivery for each change of the mind. Jethro takes it once, however often it is sent |
+| Following a change | Jethro saves how far it has read the mind's changes together with what they did. A mind that was put back to an earlier state is compared, not replayed |
 | Results, and evidence for a judgement | Kept on the task, with the references that show it |
-| Enough for one purpose and not another | A judgement that names the purpose. The task stays open for the rest |
+| Enough for one purpose and not another | A judgement that names the purpose. The task stays open for the rest, and a purpose added later asks again |
 | Working together | One task that several join, each with their own part |
 
 ## Two tasks, or one?
 
 A task has its own identity. Its words can change, and the earlier words stay in its history. When new work looks like a task that is already
 held, by its words or by what it is for, Abigail records nothing yet. It is shown the task and asked: is this the same one, a different one, or
-one that follows from it? The answer needs a reason. So "check the backups" can be two tasks for two servers, and one task can be worded three ways.
+one that follows from it? The answer needs a reason. Jethro 0.5 can find such tasks too. Abigail still looks for them itself, because it also compares the words, and Jethro on principle does not. So "check the backups" can be two tasks for two servers, and one task can be worded three ways.
 
 ## After an interruption
 
@@ -66,7 +66,7 @@ followed, the task says so.
 
 ## What Abigail still does itself
 
-| Missing in Jethro 0.4 | Meanwhile |
+| Missing in Jethro 0.5 | Meanwhile |
 | --- | --- |
 | A way to decline a proposal | The proposal is retired with "Declined" and the person's words |
 | Reading a few tasks without loading the workspace | The whole is loaded. Fine for hundreds of tasks, see the [report](../evidence/2026-12-25-m38/REPORT.md) |

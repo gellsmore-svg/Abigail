@@ -1,15 +1,15 @@
 """References that say who is responsible for a thing, what kind of thing it is, and which revision is meant.
 
-    abigail:memory:mind-3f9a21c4/u-3bdbe56ed4cbe34f@2
-    jethro:task:task-0f31c2a97d5e4b61
-    ed:passage:John.15.4
+    abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2
+    jethro:mind-3f9a21c4/task/task-0f31c2a97d5e4b61
+    ed/passage/John.15.4
 
-``owner:kind:identifier@revision`` is the form that Jethro 0.4 reads and writes, so one reference serves every component.
-The owner holds the thing and is the place to ask about it. The identifier is the owner's own. Abigail puts the mind
-first in hers, because two minds can hold the same words. ``%40`` and ``%25`` stand for ``@`` and ``%`` in an identifier.
+This is the contract that the suite shares, ``keturah.reference.v1``: ``authority[:instance]/kind/identifier[@revision]``.
+Keturah publishes the grammar with examples for any implementation to agree with, and the tests hold this one to them. The
+instance is the mind, where the same identifier could mean something else in another mind.
 
-Until M3.7 the same things were written ``abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2``. That form is still read,
-and names the same thing. A reference is an address. It carries no copy, no permission and no claim that the thing is true.
+Jethro 0.4's ``owner:kind:identifier@revision`` is still read. A reference is an address. It carries no copy, no permission
+and no claim that the thing is true.
 """
 
 from __future__ import annotations
@@ -19,13 +19,22 @@ import re
 import secrets
 from dataclasses import dataclass, replace
 
+CONTRACT = "keturah.reference.v1"
 OWNERS = ("abigail", "jethro", "tirzah", "mahalath", "scl", "ed", "deborah", "milcah", "keturah", "noah")
-BY_MIND = ("abigail", "mahalath")  # owners whose identifiers mean something only within one mind
-FORM = re.compile(r"(?P<service>[a-z][a-z0-9._-]{0,39}):(?P<kind>[a-z][a-z0-9._-]{0,39}):(?P<id>[^\s@]+)"
-                  r"(?:@(?P<revision>[A-Za-z0-9._-]{1,80}))?")
-EARLIER = re.compile(r"(?P<service>[a-z][a-z0-9-]*)(?::(?P<instance>[A-Za-z0-9_-]+))?/(?P<kind>[a-z][a-z-]*)/"
-                     r"(?P<id>[^\s@]+)(?:@(?P<revision>[A-Za-z0-9]+))?")
-WITHIN = re.compile(r"(?P<instance>mind-[0-9a-f]+)/(?P<id>.+)")
+BY_MIND = ("abigail", "mahalath", "jethro")  # owners whose identifiers mean something only within one mind
+NAME, INSTANCE = re.compile(r"[a-z][a-z0-9._-]{0,39}"), re.compile(r"[A-Za-z0-9._-]{1,100}")
+FORM = re.compile(r"(?P<service>[^:/]+)(?::(?P<instance>[^:/]+))?/(?P<kind>[^/]+)/(?P<id>[^@]+)(?:@(?P<revision>[^@]+))?", re.DOTALL)
+COLON = re.compile(r"(?P<service>[^:/]+):(?P<kind>[^:/]+):(?P<id>[^\s@]+)(?:@(?P<revision>[^\s@]+))?")
+
+
+def _encoded(text: str) -> str:
+    return "".join("".join(f"%{byte:02X}" for byte in letter.encode()) if letter in "%@" or letter.isspace() or ord(letter) < 32
+                   or 127 <= ord(letter) < 160 else letter for letter in text)
+
+
+def _decoded(text: str) -> str:
+    raw = re.sub(rb"%([0-9A-F]{2})", lambda found: bytes([int(found[1], 16)]), text.encode())
+    return raw.decode()
 
 
 @dataclass(frozen=True)
@@ -38,10 +47,14 @@ class Ref:
     revision: str | None = None
     instance: str | None = None
 
+    def __post_init__(self):
+        if not (NAME.fullmatch(self.service) and NAME.fullmatch(self.kind) and (self.instance is None or INSTANCE.fullmatch(self.instance))
+                and self.id.strip() and len(self.id) <= 500 and (self.revision is None or self.revision.strip() and len(self.revision) <= 200)):
+            raise ValueError(f"Not a reference: {self.service}/{self.kind}/{self.id[:60]}")
+
     def __str__(self) -> str:
-        name = f"{self.instance}/{self.id}" if self.instance else self.id
-        name = name.replace("%", "%25").replace("@", "%40")
-        return f"{self.service}:{self.kind}:{name}" + (f"@{self.revision}" if self.revision else "")
+        where = f"{self.service}:{self.instance}" if self.instance else self.service
+        return f"{where}/{self.kind}/{_encoded(self.id)}" + ("" if self.revision is None else f"@{_encoded(self.revision)}")
 
     @property
     def number(self) -> int | None:
@@ -55,16 +68,20 @@ class Ref:
 
 
 def parse(text: str) -> Ref:
-    """Read a reference, in the present form or the earlier one."""
-    text = text.strip() if isinstance(text, str) else ""
-    if found := EARLIER.fullmatch(text):
-        return Ref(**found.groupdict())
-    found = FORM.fullmatch(text)
-    if found is None or found["service"] not in OWNERS:
-        raise ValueError(f"Not a reference: {text[:80]!r}. Write owner:kind:identifier@revision.")
-    ref = Ref(**{**found.groupdict(), "id": found["id"].replace("%40", "@").replace("%25", "%")})
-    within = WITHIN.fullmatch(ref.id)
-    return replace(ref, **within.groupdict()) if within else ref
+    """Read a reference in the shared form, or in the one that Jethro 0.4 wrote. Anything else is refused and not repaired."""
+    text = text if isinstance(text, str) else ""
+    try:
+        if found := FORM.fullmatch(text):
+            ref = Ref(**{**found.groupdict(), "id": _decoded(found["id"]), "revision": found["revision"] and _decoded(found["revision"])})
+            if str(ref) == text:
+                return ref
+        elif (found := COLON.fullmatch(text)) and found["service"] in OWNERS:
+            model, _, record = found["id"].partition("::") if found["service"] == "scl" else (None, "", "")  # SCL's own model::record
+            return Ref(found["service"], found["kind"], record or found["id"].replace("%40", "@").replace("%25", "%"), found["revision"],
+                       model if record else None)
+    except ValueError:
+        pass
+    raise ValueError(f"Not a reference: {text[:80]!r}. Write authority:instance/kind/identifier@revision.")
 
 
 def written(text) -> bool:
@@ -110,7 +127,10 @@ def mine(mind, text: str, kind: str | None = None, service: str = "abigail") -> 
 
 def same(one: str, other: str) -> bool:
     """Whether two references name one thing, whatever their form and revision."""
-    return written(one) and written(other) and parse(one).thing == parse(other).thing
+    if not (written(one) and written(other)):
+        return False
+    one, other = parse(one).thing, parse(other).thing
+    return one == other or None in (one.instance, other.instance) and replace(one, instance=None) == replace(other, instance=None)
 
 
 # --- asking the owner ---------------------------------------------------------------
@@ -121,7 +141,7 @@ VERIFIED, ABSENT, UNCHECKED = "verified", "not found", "not checked"
 def verify(mind, text: str) -> tuple[str, str]:
     """Ask the owner whether this exact thing exists: verified, not found, or not checked, and why."""
     ref = parse(text)
-    if ref.instance not in (None, instance(mind)):
+    if ref.service in BY_MIND and ref.instance not in (None, instance(mind)):
         return UNCHECKED, "It belongs to another mind."
     ask = _ASK.get(ref.service)
     if ask is None:

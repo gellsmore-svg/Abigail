@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -149,11 +150,11 @@ def test_references_are_checked_with_their_owner_or_marked_unchecked(mind):
     tap = keep(mind, "The tap by the shed is off.")
     work = tasks.open_tasks(mind)
     turn = say(mind, "What next?")
-    for absent in (refs.of(mind, "memory", "u-none", 1), refs.of(mind, "question", "agenda:x:1"), "jethro:task:task-none"):
+    for absent in (refs.of(mind, "memory", "u-none", 1), refs.of(mind, "question", "agenda:x:1"), refs.of(mind, "task", "task-none", service="jethro")):
         with pytest.raises(ValueError, match="cannot|can be cited"):
             suggest(work, evidence=[absent], turn=turn)
     made = suggest(work, evidence=[tap, "scl:requirement:garden::water@3"], turn=turn)
-    assert made["rests_on"][1] == {"ref": "scl:requirement:garden::water@3", "checked": "not checked", "note": "Nothing here can ask Scl."}
+    assert made["rests_on"][1] == {"ref": "scl:garden/requirement/water@3", "checked": "not checked", "note": "Nothing here can ask Scl."}
     assert [row["label"] for row in work.held["references"].values()] == ["", "not checked with its owner"]
 
 
@@ -193,20 +194,17 @@ def test_an_interruption_between_the_mind_and_its_tasks_is_made_good_once(mind, 
     work = tasks.open_tasks(mind)
     task = suggest(work, "Size the oven.", ["abigail"], say(mind, "Size it."), evidence=[fuse], found="Nine kilowatts.")["task"]
     correct(mind, fuse, "The main fuse is 60 amps.")
-    place = (mind.home / "tasks" / "seen.json").read_bytes()
-    if moment == "after":  # the tasks were saved, and the place in the mind's log was not
+    if moment == "after":  # the tasks were saved, and nobody heard of it
         assert tasks.Tasks(LocalMind(mind.home)).catch_up() == [task]
-        (mind.home / "tasks" / "seen.json").write_bytes(place)
     else:
         killed = subprocess.run([sys.executable, "-c", KILLED, str(mind.home), moment], env=os.environ | {"PYTHONPATH": os.pathsep.join(sys.path)})
         assert killed.returncode == 9
     again = tasks.Tasks(LocalMind(mind.home))  # started afresh
-    assert again.behind() > 0 and again.standing(task) == ("to reconsider" if moment == "after" else "realised")
+    assert (again.behind() == 0) == (moment == "after") and again.standing(task) == ("to reconsider" if moment == "after" else "realised")
     assert again.catch_up() == ([] if moment == "after" else [task])
     assert again.standing(task) == "to reconsider" and again.behind() == 0
     events = len(again.held["events"])
-    for _ in range(2):  # the place is lost again, and nothing is asked twice
-        (mind.home / "tasks" / "seen.json").write_bytes(place)
+    for _ in range(2):  # how far they have read is saved with the tasks, so nothing is asked twice
         assert tasks.Tasks(LocalMind(mind.home)).catch_up() == []
     assert len(tasks.Tasks(LocalMind(mind.home)).held["events"]) == events
     shown = again.describe(task)
@@ -357,3 +355,32 @@ def test_a_conclusion_can_rest_on_what_was_just_said(mind):
     said = retention.retain(mind, "The load is 40 boxes.", "experience", "speaker", {"consequentiality": "x"}, turn=turn, quote="The load is 40 boxes.")
     drawn = retention.retain(mind, "Four trips are needed.", "inference", "self", {"consequentiality": "x"}, turn=turn, grounds=["this turn"])
     assert drawn["status"] == "retained" and said["reference"][1] in json.dumps(controls.show(mind, drawn["reference"][1])["grounds"])
+
+
+def test_what_was_enough_is_asked_again_for_a_purpose_added_later(mind):
+    load = keep(mind, "The load is 40 boxes.")
+    work = tasks.open_tasks(mind)
+    task = suggest(work, "Estimate the trips.", ["abigail"], say(mind, "Go."), evidence=[load], serves="Book the van", found="Four trips.")["task"]
+    assert work.standing(task) == "realised"
+    suggest(work, "Estimate the trips.", ["abigail"], say(mind, "And the cost?"), evidence=[load], serves="Agree a price", same_as=task)
+    assert work.standing(task) == "to reconsider" and "also serves “Agree a price”" in work.describe(task)["reconsider_because"][0]
+    work.change(task, "still enough", "The price is by the trip.", say(mind, "Fine."), "abigail")
+    assert work.standing(task) == "realised"
+
+
+def test_a_mind_put_back_to_an_earlier_state_is_compared_and_not_replayed(mind):
+    fuse = keep(mind, "The main fuse is 100 amps.")
+    work = tasks.open_tasks(mind)
+    task = suggest(work, "Size the oven.", ["abigail"], say(mind, "Size it."), evidence=[fuse], found="Nine kilowatts.")["task"]
+    earlier = shutil.copytree(mind.log, mind.home.parent / "earlier")
+    correct(mind, fuse, "The main fuse is 60 amps.")
+    work.catch_up()
+    work.change(task, "realised", "Done again.", say(mind, "Again."), "abigail", found="Five kilowatts.", evidence=[fuse])
+    assert work.standing(task) == "realised"
+    shutil.rmtree(mind.log)
+    shutil.copytree(earlier, mind.log)
+    again = tasks.Tasks(LocalMind(mind.home))
+    assert again.catch_up() == [task] and "brought back to an earlier state" in again.describe(task)["reconsider_because"][0]
+    assert again.catch_up() == [] and again.behind() == 0
+    ground = again.describe(task)["rests_on"][0]
+    assert ground["stands"] == "no longer held" and ground["says"] is None and ground["now"]["says"] == "The main fuse is 100 amps."

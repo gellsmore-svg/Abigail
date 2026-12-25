@@ -145,8 +145,6 @@ def test_changed_understanding_brings_finished_work_back_as_a_question(mind):
     assert work.standing(second) == "to reconsider"  # it relied on the first
     events = len(work.held["events"])
     assert work.catch_up() == [] and len(work.held["events"]) == events
-    (mind.home / "tasks" / "seen.json").unlink()  # a lost place in the log asks nothing twice
-    assert work.catch_up() == [] and len(work.held["events"]) == events
     settled = work.change(first, "still enough", "The rota already stops in March.", turn)
     assert settled["standing"] == "realised" and work.standing(second) == "realised"
     assert all(row["stands"] == "as it was" for row in settled["rests_on"])
@@ -213,14 +211,24 @@ def test_the_tools_say_why_they_refuse(mind):
 
 
 def test_references_say_whose_and_which():
-    one = refs.parse("abigail:memory:mind-3f9a21c4/u-3bdbe56ed4cbe34f@2")
+    one = refs.parse("abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2")
     assert (one.service, one.instance, one.kind, one.id, one.number) == ("abigail", "mind-3f9a21c4", "memory", "u-3bdbe56ed4cbe34f", 2)
-    for text in ("ed:passage:John.15.4", "mahalath:meaning:mind-1/hebrew:abide@1", "scl:requirement:a::b%40c", str(one)):
-        assert str(refs.parse(text)) == text
-    for text, now in (("abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2", str(one)), ("ed/passage/John.15.4", "ed:passage:John.15.4"),
-                      ("abigail:mind-1/question/agenda:cbo:17", "abigail:question:mind-1/agenda:cbo:17")):
-        assert str(refs.parse(text)) == now and refs.same(text, now)  # the form used until M3.7 names the same thing
+    for text, now in (("jethro:task:task-1", "jethro/task/task-1"), ("ed:passage:John.15.4", "ed/passage/John.15.4")):
+        assert str(refs.parse(text)) == now and refs.same(text, now)  # the form that Jethro 0.4 wrote
+    assert refs.same("jethro:mind-1/task/task-1", "jethro/task/task-1") and not refs.same("jethro:mind-1/task/task-1", "jethro:mind-2/task/task-1")
     for text in ("memory", "abigail/", "a b/c/d", "agenda:cbo:17", "", None):
         with pytest.raises(ValueError, match="Not a reference"):
             refs.parse(text)
     assert not re.search(r"\s", str(one))
+
+
+def test_references_agree_with_the_contract_that_the_suite_shares():
+    published = json.loads((Path(ROOTS["KETURAH"]) / "src" / "keturah" / "data" / "reference-v1.json").read_text())
+    assert published["contract"] == refs.CONTRACT
+    for row in published["valid"]:
+        ref = refs.parse(row["text"])
+        assert (ref.service, ref.instance, ref.kind, ref.id, ref.revision) == tuple(row[name] for name in ("authority", "instance", "kind", "identifier", "revision"))
+        assert str(ref) == row["text"]
+    for row in published["invalid"][1:]:  # the first is the colon form, which is converted here
+        with pytest.raises(ValueError, match="Not a reference"):
+            refs.parse(row["text"])
