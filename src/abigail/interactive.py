@@ -11,7 +11,6 @@ import re
 import secrets
 import shlex
 import shutil
-import subprocess
 import sys
 import tempfile
 import threading
@@ -20,7 +19,7 @@ from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 
-from . import installer, suppliers
+from . import __version__, installer, suppliers
 from .tirzah_pin import TIRZAH_PIN as TIRZAH
 from .tirzah_pin import load_consumer
 
@@ -39,12 +38,15 @@ contribution capability is available. Preserve its pending status in your answer
 """
 HOOKS = ("SessionStart", "UserPromptSubmit", "Stop")
 MAX_HOOK_BYTES = 65536
+HOOK_WAIT = 15  # seconds. A machine that scans every file it opens can need several for the first message
 
 
 @contextmanager
 def exclusive_lock(path: Path):
     """Hold an inter-process lock on a local file, refusing a symlink."""
-    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o600), "w") as lock:
+    if not hasattr(os, "O_NOFOLLOW") and Path(path).is_symlink():
+        raise OSError(f"{path} is a symbolic link.")
+    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         yield
 
@@ -52,26 +54,28 @@ def exclusive_lock(path: Path):
 def atomic(path: Path, data: dict) -> None:
     """Replace a JSON file whole, so a reader never sees a partial write."""
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as out:
-        temporary = Path(out.name)
-        try:
-            json.dump(data, out, indent=2, ensure_ascii=False)
-            out.write("\n")
-            out.flush()
-            os.fsync(out.fileno())
+        json.dump(data, out, indent=2, ensure_ascii=False)
+        out.write("\n")
+        out.flush()
+        os.fsync(out.fileno())
+    temporary = Path(out.name)
+    try:
+        if sys.platform == "win32":  # refused while another process is reading the file
+            from .windows import patiently
+
+            patiently(lambda: temporary.replace(path))
+        else:
             temporary.replace(path)
-        finally:
-            temporary.unlink(missing_ok=True)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 @lru_cache(maxsize=64)
 def supplier(path: str, expected: str) -> None:
     """Verify a supplier checkout, once in each process, and make its source importable."""
     root = Path(path)
-    revision = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True, timeout=5).strip()
-    modified = subprocess.check_output(
-        ["git", "-C", path, "status", "--porcelain", "--", "src"], text=True, timeout=5
-    )
-    if revision != expected or modified:
+    revision, clean = suppliers.state(root)
+    if revision != expected or not clean:
         raise ValueError(f"Expected a clean supplier checkout at {expected}: {path}")
     source = str(root / "src")
     if source not in sys.path:
@@ -89,8 +93,15 @@ class LocalMind:
         self.log = self.home / "log"
         self._engines: dict = {}
 
+    def configured(self) -> dict:
+        """This mind's settings. In a distribution its suppliers are the ones delivered with this Abigail, whatever it was used with before."""
+        config = json.loads(self.profile.read_text(encoding="utf-8"))
+        if delivered := {name: str(path) for name, path in suppliers.bundled().items()}:
+            config |= {"tirzah": delivered["tirzah"], "keturah": delivered["keturah"], "suppliers": delivered}
+        return config
+
     def open(self):
-        config = json.loads(self.profile.read_text())
+        config = self.configured()
         supplier(config["tirzah"], TIRZAH)
         consumer = load_consumer(Path(config["tirzah"]))
         return consumer, self._engine(consumer)
@@ -315,13 +326,14 @@ class LocalMind:
             turn = event.get("prompt_id")  # Claude Code names the turn identifier prompt_id
         if name != "SessionStart" and (not isinstance(turn, str) or not 1 <= len(turn) <= 120):
             raise ValueError("Turn-scoped events require a turn identifier.")
-        from . import retention
+        from . import minds, retention
 
-        context = None
+        started, context = time.monotonic(), None
         if name == "SessionStart":
             from .attention import Given
 
             Given.forget(self, session)
+            context = f"This conversation is with the Digital Mind called '{minds.name_of(self)}'. Say so if someone asks which mind this is."
         if retention.settings(self).get("enabled"):
             handle = retention.observe(self, event)
             if handle and name == "Stop":
@@ -335,18 +347,18 @@ class LocalMind:
                     semantic = visible_meanings(self, Path(root), event["prompt"], turn)
                     if semantic:
                         context += "\n" + semantic
-        self.note({"event": name, "session": session, "turn": turn if name != "SessionStart" else None})
+        self.note({"event": name, "session": session, "turn": turn if name != "SessionStart" else None}, time.monotonic() - started)
         return context
 
-    def note(self, event: dict) -> None:
+    def note(self, event: dict, took: float | None = None) -> None:
         """Log a lifecycle event once, beside the mind and not in it. It records operation, not understanding."""
         path = self.home / "events.jsonl"
         if event not in self.events(64):
             with path.open("a", encoding="utf-8") as log:
-                log.write(json.dumps({**event, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
+                log.write(json.dumps({**event, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **({} if took is None else {"ms": round(took * 1000)})}) + "\n")
 
-    def events(self, limit: int = 16) -> list[dict]:
-        """The latest lifecycle events, oldest first."""
+    def events(self, limit: int = 16, *, whole: bool = False) -> list[dict]:
+        """The latest lifecycle events, oldest first. ``whole`` adds when each was, and how long it took."""
         path = self.home / "events.jsonl"
         if not path.exists():
             return []
@@ -354,7 +366,7 @@ class LocalMind:
             log.seek(max(0, path.stat().st_size - 400 * limit))
             lines = log.read().decode(errors="ignore").splitlines()[-limit:]
         kept = [json.loads(line) for line in lines if line.startswith("{") and line.endswith("}")]
-        return [{name: row[name] for name in ("event", "session", "turn")} for row in kept]
+        return kept if whole else [{name: row[name] for name in ("event", "session", "turn")} for row in kept]
 
     def store(self) -> dict:
         """How much this mind holds, and the room on its disk. Tirzah's record log sets no limit of its own."""
@@ -381,11 +393,9 @@ class LocalMind:
 
         directory = directory.resolve()
         directory.mkdir(parents=True, exist_ok=True)
-        hook_command = self.command("hook")
-        if mahalath is not None:
-            hook_command = ["env", f"ABIGAIL_HOOK_MAHALATH={mahalath.resolve()}", *hook_command]
-        hook = shlex.join(hook_command)
-        settings = {"hooks": {name: [{"hooks": [{"type": "command", "command": hook, "timeout": 5}]}]
+        hook = self.command("hook") + (["--mahalath-root", str(mahalath.resolve())] if mahalath is not None else [])
+        # With args, Claude Code starts the program itself. No shell has to read these paths, on Windows either.
+        settings = {"hooks": {name: [{"hooks": [{"type": "command", "command": hook[0], "args": hook[1:], "timeout": HOOK_WAIT}]}]
                               for name in HOOKS}}
         enabled = retention.settings(self).get("enabled")
         files = {"mcp": directory / "abigail-mcp.json", "settings": directory / "abigail-settings.json",
@@ -396,11 +406,15 @@ class LocalMind:
         return {name: str(path) for name, path in files.items()}
 
     def command(self, action: str) -> list[str]:
-        return [sys.executable, "-m", "abigail.interactive", "--mind", str(self.home), action]
+        from .hosts import program
+
+        return [*program(), "--mind", str(self.home), action]
 
     def entries(self):
+        from .hosts import quoted
+
         return {
-            name: {"hooks": [{"type": "command", "command": shlex.join(self.command("hook")), "timeout": 5}]}
+            name: {"hooks": [{"type": "command", "command": quoted(self.command("hook")), "timeout": HOOK_WAIT}]}
             for name in HOOKS
         }
 
@@ -411,7 +425,7 @@ class LocalMind:
         if not isinstance(hooks, list) or len(hooks) != 1 or not isinstance(hooks[0], dict):
             return False
         hook = hooks[0]
-        if set(hook) != {"type", "command", "timeout"} or hook["type"] != "command" or hook["timeout"] != 5:
+        if set(hook) != {"type", "command", "timeout"} or hook["type"] != "command" or hook["timeout"] not in (5, HOOK_WAIT):
             return False
         command = hook["command"]
         if not isinstance(command, str):
@@ -421,7 +435,7 @@ class LocalMind:
         except ValueError:
             return False
         return (
-            len(words) == 6 and Path(words[0]).is_absolute() and Path(words[0]).name.startswith("python")
+            len(words) == len(self.command("hook")) and Path(words[0]).is_absolute() and Path(words[0]).name.startswith("python")
             and words[1:] == self.command("hook")[1:]
         ) or words == self.command("hook")
 
@@ -461,7 +475,7 @@ class LocalMind:
         mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
         deborah: Path | None = None, read_only: bool = False,
     ):
-        config = json.loads(self.profile.read_text())
+        config = self.configured()
         supplier(config["keturah"], KETURAH)
         from keturah import Registry, capability, manifest
         from keturah.mcp import run_stdio_server, tool_contract_revision
@@ -675,7 +689,7 @@ class LocalMind:
             declared, handled = enquiry.tools(capability, self)
             tools.extend(declared)
             handlers.update(handled)
-        registry = Registry([manifest("abigail", version="m3.7", capabilities=tools)])
+        registry = Registry([manifest("abigail", version=__version__, capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
             schema = tool["inputSchema"]
@@ -747,12 +761,15 @@ class LocalMind:
         if mahalath is not None:
             env["ABIGAIL_HOOK_MAHALATH"] = str(mahalath.resolve())
         env["ABIGAIL_LEXICAL_ONLY"] = "0" if graph else "1"
-        os.execvpe(executable[0], executable, env)
+        from .hosts import start
+
+        start(executable, env)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mind", type=Path, help="Defaults to $ABIGAIL_MIND, then ~/.abigail/mind.")
+    parser.add_argument("--version", action="version", version=f"abigail {__version__}")
+    parser.add_argument("--mind", help="A mind's name or folder. Defaults to $ABIGAIL_MIND, then the one chosen with 'abigail use'.")
     actions = parser.add_subparsers(dest="action", required=True)
     for command in ("init", "upgrade-suppliers"):
         setup = actions.add_parser(command)
@@ -788,7 +805,7 @@ def main(argv=None):
     retain_cfg.add_argument("state", choices=("enable", "disable", "status"))
     retain_cfg.add_argument("--domain")
     actions.add_parser("retained")
-    from . import bridge_cli, everyday, intent_cli, maturation, ontology, research_cli
+    from . import bridge_cli, everyday, intent_cli, maturation, minds, ontology, research_cli
 
     everyday.commands(actions)
     bridge_cli.commands(actions)
@@ -798,8 +815,12 @@ def main(argv=None):
     ontology.commands(actions)
     claude_files = actions.add_parser("claude-files")
     claude_files.add_argument("directory", type=Path)
-    for name in ("preview", "doctor", "status", "pending", "pause", "resume", "hook", "claude-config"):
+    for name in ("preview", "doctor", "status", "pending", "pause", "resume", "claude-config"):
         actions.add_parser(name)
+    hook = actions.add_parser("hook")
+    hook.add_argument("--host", choices=("kiro",))
+    hook.add_argument("--afterwards", action="store_true")
+    hook.add_argument("--mahalath-root", type=Path)
     grant = actions.add_parser("grant")
     grant.add_argument("session")
     grant.add_argument("--ttl", type=int, default=900)
@@ -809,6 +830,7 @@ def main(argv=None):
     mcp.add_argument("--proposal-lease")
     mcp.add_argument("--lexical-only", action="store_true")
     mcp.add_argument("--read-only", action="store_true")
+    mcp.add_argument("--everything", action="store_true", help="Every capability this mind is set up for.")
     launch = actions.add_parser("launch")
     launch.add_argument("--proposal-session")
     launch.add_argument("--lexical-only", action="store_true")
@@ -838,8 +860,15 @@ def main(argv=None):
     args, rest = parser.parse_known_args(argv)
     if rest and args.action not in ("claude", "codex"):
         parser.error("unrecognised arguments: " + " ".join(rest))
-    mind = LocalMind(args.mind or everyday.default_mind())
     action = args.action
+    if action in everyday.WITHOUT_A_MIND:
+        return everyday.arrange(args)
+    try:
+        if action == "restore" and args.name:
+            args.mind = str(minds.free(args.name))
+        mind = LocalMind(minds.place(args.mind))
+    except ValueError as error:
+        sys.exit(f"abigail: {error}")
     if action in everyday.ACTIONS:
         return everyday.execute(mind, args, rest[1:] if rest[:1] == ["--"] else rest)
     everyday.export_roots(mind)
@@ -876,6 +905,13 @@ def main(argv=None):
             if len(data) > MAX_HOOK_BYTES:
                 raise ValueError("Lifecycle event exceeds its size limit.")
             event = json.loads(data)
+            if args.host:
+                from . import hosts
+
+                os.environ.update(everyday._environment(mind))
+                event = hosts.from_kiro(mind, event, afterwards=args.afterwards)
+            if root := args.mahalath_root or args.host and everyday.roots(mind).get("mahalath"):
+                os.environ["ABIGAIL_HOOK_MAHALATH"] = str(root)
             context = mind.event(event)
         except Exception as error:
             context = None
@@ -883,8 +919,11 @@ def main(argv=None):
             if isinstance(locals().get("event"), dict) and event.get("hook_event_name") == "UserPromptSubmit":
                 context = (f"Abigail's memory could not be read for this message ({type(error).__name__}). Tell the person so, "
                            "briefly, and answer without it. 'abigail doctor' may show why.")
-        if context:
-            print(json.dumps({"continue": True, "hookSpecificOutput": {
+        if args.host:
+            print(hosts.for_kiro(event, context))
+        elif context:
+            shown = {"systemMessage": everyday.banner(mind)} if event["hook_event_name"] == "SessionStart" else {}
+            print(json.dumps({"continue": True, **shown, "hookSpecificOutput": {
                 "hookEventName": event["hook_event_name"], "additionalContext": context}}))
         else:
             print('{"continue":true}')
@@ -918,6 +957,9 @@ def main(argv=None):
     elif action in ("pause", "resume"):
         mind.pause(action == "pause")
     elif action == "mcp":
+        if args.everything:
+            found = everyday._ready(mind)
+            args.mahalath_root, args.milcah_root, args.deborah_root = found["mahalath"], found["milcah"], found["deborah"]
         mind.mcp(args.proposal_session, args.proposal_lease, graph=not args.lexical_only,
                  mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key,
                  deborah=args.deborah_root, read_only=args.read_only)
@@ -983,7 +1025,7 @@ def main(argv=None):
                     data["tasks"] = {**work.engine.store.verify(), "not_yet_followed": work.behind()}
                 elif tasks.begun(mind):
                     data["tasks"] = "This mind has tasks, and Jethro, which keeps them, is not here. Run 'abigail setup'."
-                supplier(json.loads(mind.profile.read_text())["keturah"], KETURAH)
+                supplier(mind.configured()["keturah"], KETURAH)
                 data["hosts"] = everyday.host_versions()
                 data["suppliers"] = {name: str(installer.verify(name, path))
                                      for name, path in everyday.roots(mind).items()}

@@ -115,6 +115,7 @@ def backup(mind, target: Path) -> dict:
     It needs no supplier, so a copy can still be made after Abigail was upgraded and before 'abigail setup'. The records of
     the mind and of its tasks are held still with the lock file that Tirzah keeps beside each.
     """
+    from . import minds
     from .interactive import exclusive_lock
 
     if target.exists():
@@ -125,6 +126,7 @@ def backup(mind, target: Path) -> dict:
         for lock in ("authority.lock", "init.lock", "log/lock", "tasks/lock"):
             if (mind.home / lock).parent.is_dir():
                 holding.enter_context(exclusive_lock(mind.home / lock))
+        minds.care(mind, "saved", file=target.name)  # the copy says itself that it is one, and from when
         held = io.BytesIO()
         with tarfile.open(fileobj=held, mode="w:gz") as archive:
             for path in sorted(mind.home.rglob("*")):
@@ -140,12 +142,20 @@ def backup(mind, target: Path) -> dict:
 
 def restore(mind, source: Path) -> dict:
     """Bring a mind back from a backup, into a place where there is none."""
+    from . import minds
+
     if mind.home.exists() and any(mind.home.iterdir()):
-        raise ValueError(f"{mind.home} already holds a mind. Move it, or name another place with --mind.")
+        raise ValueError(f"{mind.home} already holds a mind. Bring this one back under another name with --as NAME, or move that one first.")
     with tarfile.open(source, "r:gz") as archive:
         names = set(archive.getnames())
         if "profile.json" not in names or not names & {"mind.json", "log/records.jsonl"}:
             raise ValueError("That file is not a backup of a mind.")
+        here = minds.twin(json.loads(archive.extractfile("profile.json").read()).get("instance"), mind.home)
+        if here:  # the same references would then mean two things
+            raise ValueError(f"This is a copy of the mind called {here}, which is here already. Two copies of one mind would drift apart, so only one can "
+                             f"be here. Move {here} out of the way to go back to this copy. For an independent mind, use 'abigail new'.")
         mind.home.mkdir(mode=0o700, parents=True, exist_ok=True)
         archive.extractall(mind.home, filter="data")
-    return {"status": "restored", "mind": str(mind.home), "next": "Run 'abigail setup' to fetch this version's suppliers."}
+    minds.care(mind, "brought back", file=source.name)
+    return {"status": "restored", "mind": str(mind.home), "name": minds.name_of(mind),
+            "next": f"Run 'abigail --mind {minds.name_of(mind)} setup' to make it ready for this version."}

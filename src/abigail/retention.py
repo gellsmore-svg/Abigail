@@ -123,6 +123,13 @@ def observe(mind, event: dict) -> str | None:
         return handle
 
 
+def open_turn(mind, session: str) -> str | None:
+    """The turn that a session has open, for a host that does not name turns."""
+    active = mind.home / "turns" / (hashlib.sha256(session.encode()).hexdigest()[:24] + ".json")
+    held = json.loads(active.read_text(encoding="utf-8")) if active.exists() else None
+    return held["turn"] if isinstance(held, dict) else None
+
+
 def _to_ask(event: dict, turn: dict) -> bool:
     """Whether to ask what a finished answer leaves to retain: once, and only if nothing was retained.
 

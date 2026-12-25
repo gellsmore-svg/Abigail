@@ -5,6 +5,7 @@ import os
 import re
 import signal
 import subprocess
+import sys
 import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -134,7 +135,7 @@ def invoke(command, prompt, cancelled):
                 raise InterruptedError
             finally:
                 if process.poll() is None:
-                    os.killpg(process.pid, signal.SIGKILL)
+                    process.kill() if sys.platform == "win32" else os.killpg(process.pid, signal.SIGKILL)
                     process.wait()
 
 

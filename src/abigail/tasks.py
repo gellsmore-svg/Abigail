@@ -36,7 +36,7 @@ ALIKE = 0.6  # share of telling words that two wordings have in common before Ab
 
 def root(mind) -> Path | None:
     """Where the pinned Jethro is, if this mind has it."""
-    named = os.environ.get("ABIGAIL_M2_JETHRO_ROOT") or json.loads(mind.profile.read_text()).get("suppliers", {}).get("jethro")
+    named = os.environ.get("ABIGAIL_M2_JETHRO_ROOT") or mind.configured().get("suppliers", {}).get("jethro")
     return Path(named) if named else None
 
 
@@ -84,7 +84,7 @@ class Tasks:
         from .optional import _load
 
         # Jethro names things with Keturah's reference contract, so Keturah has to be found first.
-        _load("keturah.reference", Path(json.loads(mind.profile.read_text())["keturah"]), suppliers.revision("keturah"))
+        _load("keturah.reference", Path(mind.configured()["keturah"]), suppliers.revision("keturah"))
         _load("jethro", found, suppliers.revision("jethro"))
         self.errors = import_module("jethro.errors").JethroError
         self._engine, self._caller = import_module("jethro.engine").Engine, import_module("jethro.caller").Caller

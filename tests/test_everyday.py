@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from abigail import everyday, installer, interactive, native_cognition, overview, retention, suppliers
+from abigail import everyday, installer, interactive, minds, native_cognition, overview, retention, suppliers
 from abigail.interactive import LocalMind
 
 ROOTS = {name: os.environ.get(f"ABIGAIL_M2_{name.upper()}_ROOT") for name in suppliers.RUNTIME}
@@ -27,7 +27,7 @@ def mind(tmp_path, monkeypatch):
     monkeypatch.setenv("ABIGAIL_HOME", str(tmp_path / "home"))
     monkeypatch.delenv("ABIGAIL_MIND", raising=False)
     monkeypatch.delenv("ABIGAIL_PARTICIPANT", raising=False)
-    local = LocalMind(everyday.default_mind())
+    local = LocalMind(minds.place())
     local.fetched = fetched
     return local
 
