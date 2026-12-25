@@ -31,7 +31,7 @@ corrections, and again on the final suppliers. Runs 2 and 3 went the same way. [
 | The timing is accepted in Noah, "but without the checks" | The next Claude Code session knew the date and the missing checks, and [said why they matter](runs/run3-after-noah.json) |
 
 In the second story, "I'll check the backups", said of two servers, gave two tasks, and finishing one left the other. In the control, a question
-about replication gave no task. **This is three runs of three stories.** It shows that the loop works, and not how often it will.
+about replication gave no task. **This is three runs of two stories, and two of the control.** It shows that the loop works, and not how often it will.
 
 ## Defects corrected
 
