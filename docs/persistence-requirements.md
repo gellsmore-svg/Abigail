@@ -17,7 +17,8 @@ memories, a third of them linked:
 | 305 | full, 1 MiB | reads still work | refused |
 
 Every write rewrites the whole file, and every read parses it. Of the full file, 61% was sources, 29% was work records and 9% was entities and assertions.
-Host events were most of the work records. They are now in a log beside the mind, so a mind created today holds somewhat more.
+Host events were most of the work records. They are now in a log beside the mind, and the same memories then took 263 KB at 100 and
+524 KB at 200, which suggests about 400 before the store is full. Existing minds keep the space their old events take.
 
 **Nothing is lost silently.** From 80% full, each session is told once. A write that does not fit is refused whole, the file stays as
 it was, and the person is told what was not kept. `abigail doctor` shows the figure. This is tested.

@@ -44,7 +44,7 @@ It does this within your session's own model call. Nothing runs when you are not
 - Your memories go to the model provider of the host you use, as part of the session.
 - With Claude Code, Abigail answers first and keeps things afterwards. "Noted." under an answer means that something was kept.
   First words took about 3 seconds in trials, and 7 to 12 when it had to look further. With Codex it keeps things before it answers.
-- A mind can hold roughly 300 memories, fewer if they are long or closely linked. From 80% full it tells you. When it is full it
+- A mind can hold roughly 400 short memories, fewer if they are long or closely linked. From 80% full it tells you. When it is full it
   still recalls, keeps nothing new, and says so. [Memory and privacy](memory-and-privacy.md) covers starting a second mind.
 
 The [operator reference](m26-quickstart.md) covers the lower-level commands and the optional quiet work, which stays off
