@@ -12,6 +12,7 @@ from .interactive import ADMIN, MEMORY, READER, LocalMind, supplier
 MAHALATH = suppliers.revision("mahalath")
 MILCAH = suppliers.revision("milcah")
 DEBORAH = suppliers.revision("deborah")
+JETHRO = suppliers.revision("jethro")
 REFLECTIONS = "reflections"
 MEANINGS = "meanings"
 

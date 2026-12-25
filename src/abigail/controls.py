@@ -16,7 +16,7 @@ from pathlib import Path
 from . import retention
 from .retrieval import WITHDRAWN
 
-LEFT_OUT = ("turns", "host")  # open turns, and launch files that the next launch writes again
+LEFT_OUT = ("turns", "host", "given")  # open turns, what each conversation was given, and launch files that the next launch writes again
 DERIVED = ("index.sqlite", "recall.sqlite", "manifest.json")  # built again from the record log
 
 
@@ -97,12 +97,13 @@ def withdraw_said(mind, key: str, turn: str) -> dict:
 
 def backup(mind, target: Path) -> dict:
     """Copy a whole mind into one file, while nothing is writing to it."""
+    from . import tasks
     from .interactive import exclusive_lock
 
     if target.exists():
         raise ValueError(f"{target} already exists.")
     _, engine = mind.open()
-    with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"), engine.store.reading():
+    with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"), engine.store.reading(), tasks.reading(mind):
         held = io.BytesIO()
         with tarfile.open(fileobj=held, mode="w:gz") as archive:
             for path in sorted(mind.home.rglob("*")):

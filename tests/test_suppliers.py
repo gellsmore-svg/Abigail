@@ -15,7 +15,7 @@ LIVE = ("src", "scripts", "tests", "fixture", ".github", "INSTALL.md", "README.m
 
 def test_runtime_revisions_are_the_manifest():
     used = {"tirzah": TIRZAH_PIN, "keturah": interactive.KETURAH, "mahalath": optional.MAHALATH,
-            "milcah": optional.MILCAH, "deborah": optional.DEBORAH}
+            "milcah": optional.MILCAH, "deborah": optional.DEBORAH, "jethro": optional.JETHRO}
     assert used == {name: suppliers.revision(name) for name in suppliers.RUNTIME}
     assert all(re.fullmatch(r"[0-9a-f]{40}", suppliers.revision(name)) for name in suppliers.MANIFEST)
 

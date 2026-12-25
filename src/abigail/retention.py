@@ -145,7 +145,7 @@ def _kept(mind, handle: str) -> None:
 def ask(turn: str) -> str:
     """What the mind is told once its answer has been delivered."""
     return (f"The person has your answer. Now settle what this turn leaves to retain, and pass turn '{turn}'. Send every "
-            "retain and define call together in one step. If you told them something would be remembered, retain it. If nothing "
+            "retain, define and task call together in one step, retain first. If you told them something would be remembered, retain it. If nothing "
             "is pertinent, retain nothing. The person sees whatever you write now under your answer, so do not go back to the "
             "subject: write only 'Noted.' if something was kept, or 'Nothing to note.' if not. If a call is refused, correct "
             "it, and if it still fails say in one sentence what was not kept.")
@@ -556,7 +556,8 @@ def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bo
                      "No permission follows.\n" + json.dumps(cards, ensure_ascii=False))
     from . import attention
 
-    more = "\n" + attention.brief(mind, prompt, participant(), {ref[1] for ref in chosen})
+    more = "\n" + attention.brief(mind, prompt, participant(), {ref[1] for ref in chosen},
+                                  (_visible_turn(mind, turn) or {}).get("session"))
     if not lines:
         return speaker + more
     return (
@@ -620,8 +621,8 @@ your answer depends on the result."""
 
 def guidance(mind, *, afterwards: bool = False) -> str:
     """The standing guidance for a host session. ``afterwards`` is for a host that asks for retention after the answer."""
-    from . import agenda, enquiry
+    from . import agenda, enquiry, tasks
 
     domain = settings(mind).get("domain") or "(retention not enabled)"
     return GUIDANCE.format(domain=domain) + (AFTERWARDS if afterwards else BEFORE) + RECIPIENT + (
-        enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "")
+        tasks.GUIDANCE if tasks.root(mind) else "") + (enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "")

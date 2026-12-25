@@ -37,7 +37,7 @@ def do(tz, engine, step):
     scope = rng.choice(["one", "one", "two"])
 
     def ref(kind):
-        found = [ref for page in [attempt(lambda: engine.page_latest(ADMIN, s, kind)) for s in ("one", "two")] for ref in page["refs"]]
+        found = [ref for page in [engine.page_latest(ADMIN, s, kind) for s in ("one", "two")] for ref in page["refs"]]
         return rng.choice(found) if found else None
 
     def edit():
@@ -55,9 +55,8 @@ def do(tz, engine, step):
                 elif what == "assertion":
                     left, right, ground = ref("entity"), ref("entity"), ref("source")
                     text = change._entry(ground)["text"]
-                    change.assertion("a" + key, scope, "leans-on", left, right, ((tz.Span(ground, 0, len(text)),),),
-                                     prior=attempt(lambda: engine.latest(ADMIN, scope, "assertion", "a" + key))
-                                     if rng.random() < .3 else None)
+                    prior = engine.latest(ADMIN, scope, "assertion", "a" + key) if rng.random() < .3 else None
+                    change.assertion("a" + key, scope, "leans-on", left, right, ((tz.Span(ground, 0, len(text)),),), prior=prior)
                 elif what == "retire":
                     change.retire_assertion(ref("assertion"))
                 elif what == "work":

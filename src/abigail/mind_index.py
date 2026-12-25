@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS latest(kind TEXT, key TEXT, scope TEXT, revision INTE
 CREATE INDEX IF NOT EXISTS by_scope ON latest(kind, scope, key);
 CREATE TABLE IF NOT EXISTS word(scope TEXT, word TEXT, key TEXT, PRIMARY KEY(scope, word, key)) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS word_of ON word(key);
-CREATE TABLE IF NOT EXISTS memory(key TEXT PRIMARY KEY, kept_at TEXT, session TEXT, speaker TEXT) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS memory(key TEXT PRIMARY KEY, kept_at TEXT, session TEXT, speaker TEXT, kind TEXT)
+    WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS lately ON memory(kept_at);
 CREATE INDEX IF NOT EXISTS lately_with ON memory(speaker, session, kept_at);
 CREATE TABLE IF NOT EXISTS telling(word TEXT, key TEXT, foreseen INTEGER, PRIMARY KEY(word, key)) WITHOUT ROWID;
@@ -122,8 +123,8 @@ class Index:
             self.db.execute(f"DELETE FROM {table} WHERE key = ?", (key,))
         if record.get("withdrawn"):
             return
-        self.db.execute("INSERT INTO memory VALUES (?, ?, ?, ?)",
-                        (key, record["retained_at"], record["session"], record["attribution"]))
+        self.db.execute("INSERT INTO memory VALUES (?, ?, ?, ?, ?)",
+                        (key, record["retained_at"], record["session"], record["attribution"], record["kind"]))
         said = words(record["statement"] + " " + (record.get("context") or ""))
         foreseen = words(record.get("useful_when") or "") - said
         self.db.executemany("INSERT INTO telling VALUES (?, ?, ?)",
@@ -200,9 +201,12 @@ class Index:
             rows += self.db.execute("SELECT word, key, foreseen FROM telling WHERE word = ?", (word,)).fetchall()
         return spread, rows
 
-    def lately(self, limit: int, speaker: str | None = None) -> list[str]:
+    def lately(self, limit: int, speaker: str | None = None, kinds=()) -> list[str]:
         """The newest memories. With a speaker, those from conversations in which that person was heard."""
-        if speaker is None:
+        if kinds:
+            rows = self.db.execute(f"SELECT key FROM memory WHERE kind IN ({','.join('?' * len(kinds))}) "
+                                   "ORDER BY kept_at DESC, key LIMIT ?", (*kinds, limit))
+        elif speaker is None:
             rows = self.db.execute("SELECT key FROM memory ORDER BY kept_at DESC, key LIMIT ?", (limit,))
         else:
             rows = self.db.execute(

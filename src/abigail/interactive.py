@@ -17,6 +17,7 @@ import tempfile
 import threading
 import time
 from contextlib import contextmanager
+from functools import lru_cache
 from pathlib import Path
 
 from . import installer, suppliers
@@ -62,8 +63,9 @@ def atomic(path: Path, data: dict) -> None:
             temporary.unlink(missing_ok=True)
 
 
+@lru_cache(maxsize=64)
 def supplier(path: str, expected: str) -> None:
-    """Verify a supplier checkout and make its source importable."""
+    """Verify a supplier checkout, once in each process, and make its source importable."""
     root = Path(path)
     revision = subprocess.check_output(["git", "-C", path, "rev-parse", "HEAD"], text=True, timeout=5).strip()
     modified = subprocess.check_output(
@@ -219,7 +221,7 @@ class LocalMind:
                 engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
             if (name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}
-                    or name.startswith(("abigail.enquiry_", "abigail.agenda_"))):
+                    or name.startswith(("abigail.enquiry_", "abigail.agenda_", "abigail.task_"))):
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 
@@ -316,6 +318,10 @@ class LocalMind:
         from . import retention
 
         context = None
+        if name == "SessionStart":
+            from .attention import Given
+
+            Given.forget(self, session)
         if retention.settings(self).get("enabled"):
             handle = retention.observe(self, event)
             if handle and name == "Stop":
@@ -650,8 +656,12 @@ class LocalMind:
                         return {"status": "refused", "reason": str(error)}
 
                 handlers["abigail.select_inquiry"] = select
-        from . import agenda, enquiry, everyday
+        from . import agenda, enquiry, everyday, tasks
 
+        if not read_only and retention.settings(self).get("enabled") and tasks.root(self):
+            declared, handled = tasks.tools(capability, self)
+            tools.extend(declared)
+            handlers.update(handled)
         if not read_only and retention.settings(self).get("enabled") and agenda.received(self):
             declared, handled = agenda.tools(capability, self)
             tools.extend(declared)
@@ -661,7 +671,7 @@ class LocalMind:
             declared, handled = enquiry.tools(capability, self)
             tools.extend(declared)
             handlers.update(handled)
-        registry = Registry([manifest("abigail", version="m3.5", capabilities=tools)])
+        registry = Registry([manifest("abigail", version="m3.7", capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
             schema = tool["inputSchema"]
@@ -721,7 +731,8 @@ class LocalMind:
                 automatic.append("abigail.select_inquiry")
             if enquiry.configured(self):
                 automatic.extend(f"abigail.enquiry_{name}" for name in enquiry.ACTIONS)
-            automatic.extend(("abigail.agenda_find", "abigail.agenda_decide"))
+            automatic.extend(("abigail.agenda_find", "abigail.agenda_decide", "abigail.task_suggest", "abigail.task_change",
+                              "abigail.task_find"))
             overrides = ",".join(f'"{tool}"={{approval_mode="approve"}}' for tool in automatic)
             config.extend(("-c", "mcp_servers.abigail.tools={" + overrides + "}"))
         executable = [
@@ -950,7 +961,7 @@ def main(argv=None):
                 engine.read(READER, ref) for ref in engine.list_latest(READER, PROPOSALS, "work", limit=16)
             ]
         else:
-            from . import retention
+            from . import retention, tasks
 
             data = {
                 "mind": str(mind.home),
@@ -963,6 +974,8 @@ def main(argv=None):
             }
             if action == "doctor":
                 data["store"] |= engine.store.check()
+                if tasks.begun(mind) and tasks.root(mind):
+                    data["tasks"] = tasks.open_tasks(mind).engine.store.verify()
                 supplier(json.loads(mind.profile.read_text())["keturah"], KETURAH)
                 data["hosts"] = everyday.host_versions()
                 data["suppliers"] = {name: str(installer.verify(name, path))
