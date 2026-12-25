@@ -69,7 +69,7 @@ def lexicon_for(mind: LocalMind, mahalath: Path):
 
 def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=None, corpus=None) -> dict:
     """Install or update one mind. Memory, history and the retention domain are kept."""
-    existing = mind.profile.is_file()
+    existing, moved = mind.profile.is_file(), None
     if not existing and not domain:
         raise ValueError("Describe what this mind may remember, for example --domain 'My research and projects'.")
     if participant is not None:
@@ -81,7 +81,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
     directory = Path(directory) if directory else base() / "suppliers"
     found = installer.fetch_all(suppliers.RUNTIME, lambda name: directory / f"{name}-{suppliers.revision(name)[:12]}")
     if existing:
-        mind.upgrade_suppliers(found["tirzah"], found["keturah"])
+        moved = mind.upgrade_suppliers(found["tirzah"], found["keturah"])
     else:
         mind.initialise(found["tirzah"], found["keturah"])
     with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"):
@@ -100,6 +100,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
         "domain": retention.settings(mind).get("domain"), "retention": retention.settings(mind)["enabled"],
         "participant": json.loads(mind.profile.read_text()).get("participant"),
         "suppliers": {name: suppliers.revision(name) for name in found}, "ed": enquiry.configured(mind),
+        **({"moved": moved} if moved else {}),
         "next": "Run 'abigail claude' or 'abigail codex' in a project directory.",
     }
 

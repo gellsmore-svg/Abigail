@@ -17,6 +17,7 @@ from . import retention
 from .retrieval import WITHDRAWN
 
 LEFT_OUT = ("turns", "host")  # open turns, and launch files that the next launch writes again
+DERIVED = ("index.sqlite", "recall.sqlite", "manifest.json")  # built again from the record log
 
 
 def _held(mind, key):
@@ -33,10 +34,11 @@ def _held(mind, key):
 
 def leaning_on(mind, key: str) -> list[dict]:
     """Memories that rest on this one, or are linked to it."""
-    from .attention import records
+    from .attention import read
 
-    return [{"key": row["key"], "statement": row["statement"]} for row in records(mind)
-            if key in [ground[1] for ground in row["grounds"]] + [target[1] for _, target in row["relates"]]]
+    _, engine = mind.open()
+    with engine.store.indexed() as index:
+        return [{"key": row["key"], "statement": row["statement"]} for row in read(mind, index.leaning_on(key))]
 
 
 def show(mind, key: str) -> dict:
@@ -99,12 +101,14 @@ def backup(mind, target: Path) -> dict:
 
     if target.exists():
         raise ValueError(f"{target} already exists.")
-    with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"):
+    _, engine = mind.open()
+    with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"), engine.store.reading():
         held = io.BytesIO()
         with tarfile.open(fileobj=held, mode="w:gz") as archive:
             for path in sorted(mind.home.rglob("*")):
                 inside = path.relative_to(mind.home)
-                if path.is_file() and inside.parts[0] not in LEFT_OUT and path.suffix != ".lock":
+                if path.is_file() and inside.parts[0] not in LEFT_OUT and not (
+                        path.suffix == ".lock" or path.name == "lock" or path.name.startswith(DERIVED)):
                     archive.add(path, arcname=str(inside))
     with os.fdopen(os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as out:
         out.write(held.getvalue())
@@ -117,7 +121,8 @@ def restore(mind, source: Path) -> dict:
     if mind.home.exists() and any(mind.home.iterdir()):
         raise ValueError(f"{mind.home} already holds a mind. Move it, or name another place with --mind.")
     with tarfile.open(source, "r:gz") as archive:
-        if not {"mind.json", "profile.json"} <= set(archive.getnames()):
+        names = set(archive.getnames())
+        if "profile.json" not in names or not names & {"mind.json", "log/records.jsonl"}:
             raise ValueError("That file is not a backup of a mind.")
         mind.home.mkdir(mode=0o700, parents=True, exist_ok=True)
         archive.extractall(mind.home, filter="data")

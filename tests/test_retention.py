@@ -139,7 +139,7 @@ def test_restraint_domain_and_action_boundaries(mind, tmp_path):
     off.initialise(Path(TIRZAH), Path(KETURAH))
     assert retain(off, "Not enabled.", "question", "self", {"intentionality": "x"})["status"] == "unavailable"
     # Retention never writes outside the mind's own directory or acts externally. events.jsonl is its lifecycle log.
-    assert {p.name for p in mind.home.iterdir()} <= {"profile.json", "mind.json", "mind.json.lock", "init.lock", "authority.lock",
+    assert {p.name for p in mind.home.iterdir()} <= {"profile.json", "log", "init.lock", "authority.lock",
                                                      "turns", "paused", "grants", "grants.lock", "events.jsonl"}
 
 

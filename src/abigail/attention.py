@@ -33,53 +33,50 @@ def words(text: str) -> set[str]:
     return found
 
 
-def records(mind) -> list[dict]:
-    """Every current retained record that has not been withdrawn, read in batches so that a large mind is not reread for each one."""
+def read(mind, keys) -> list[dict]:
+    """These memories as they now stand, in the order asked for. Withdrawn ones are left out."""
     from .interactive import ADMIN
-    from .retention import UNDERSTANDING, _record_refs
+    from .retention import _record_key
 
     tz, engine = mind.open()
-    refs, found = list(_record_refs(engine, ADMIN, UNDERSTANDING)), []
-    for start in range(0, len(refs), 32):
-        batch = refs[start:start + 32]
-        try:
-            texts = [item["text"] for item in engine.read_exact(ADMIN, *batch, scopes=(UNDERSTANDING,))]
-        except (tz.Bounds, tz.Unavailable):
-            texts = [engine.read(ADMIN, ref)["text"] for ref in batch]
-        found += [{"key": ref.key.removesuffix("-record"), "revision": ref.revision, **json.loads(text)}
-                  for ref, text in zip(batch, texts, strict=True)]
-    return [row for row in found if not row.get("withdrawn")]
+    found = []
+    with engine.store.indexed() as index:
+        for key, revision in index.held(keys).items():
+            record = json.loads(engine.read(ADMIN, tz.Ref("source", _record_key(key), revision))["text"])
+            found.append({"key": key, "revision": revision, **record})
+    return found
 
 
-def attend(held: list[dict], message: str, speaker: str | None) -> list[tuple[dict, str]]:
-    """The records that may bear on a message, each with the reason it came to mind."""
-    said = {row["key"]: words(row["statement"] + " " + (row.get("context") or "")) for row in held}
-    foreseen = {row["key"]: words(row.get("useful_when") or "") for row in held}
-    asked, by_key = words(message), {row["key"]: row for row in held}
-    spread = {word: sum(word in said[key] or word in foreseen[key] for key in by_key) for word in asked}
+def lately(mind, limit: int) -> list[dict]:
+    """The newest memories, newest first."""
+    _, engine = mind.open()
+    with engine.store.indexed() as index:
+        return read(mind, index.lately(limit))
 
-    def weight(shared):
-        return sum(math.log(1 + len(held) / spread[word]) for word in shared)
 
-    chosen: dict[str, str] = {}
-    matched = sorted(by_key, key=lambda key: (-weight(asked & (said[key] | foreseen[key])), by_key[key]["retained_at"]))
-    for key in matched[:5]:
-        if asked & said[key]:
-            chosen[key] = "shares words with this message"
-        elif asked & foreseen[key]:
-            chosen[key] = "kept for a situation like this"
-    for key in list(chosen)[:3]:
-        for _, (_, other, _) in by_key[key].get("relates", []):
-            if other in by_key:
+def attend(mind, message: str, speaker: str | None) -> list[tuple[dict, str]]:
+    """The memories that may bear on a message, each with the reason it came to mind."""
+    asked = words(message)
+    _, engine = mind.open()
+    with engine.store.indexed() as index:
+        held = index.memories()
+        spread, rows = index.telling(asked)
+        weights: dict[str, float] = {}
+        said = set()
+        for word, key, foreseen in rows:
+            weights[key] = weights.get(key, 0) + math.log(1 + held / spread[word])
+            if not foreseen:
+                said.add(key)
+        chosen = {key: "shares words with this message" if key in said else "kept for a situation like this"
+                  for key in sorted(weights, key=lambda key: (-weights[key], key))[:5]}
+        for row in read(mind, list(chosen)[:3]):
+            for _, (_, other, _) in row.get("relates", []):
                 chosen.setdefault(other, "tied to one above")
-    recent = sorted(held, key=lambda row: row["retained_at"], reverse=True)
-    sessions = {row["session"] for row in held if row["attribution"] == speaker and speaker}
-    lately = [row for row in recent if row["session"] in sessions] if speaker else recent
-    for row in lately[:4]:
-        chosen.setdefault(row["key"], f"lately, with {speaker}" if speaker else "lately")
-    for row in recent[:2]:
-        chosen.setdefault(row["key"], "lately")
-    return [(by_key[key], reason) for key, reason in chosen.items()]
+        for key in index.lately(4, speaker) if speaker else index.lately(4):
+            chosen.setdefault(key, f"lately, with {speaker}" if speaker else "lately")
+        for key in index.lately(2):
+            chosen.setdefault(key, "lately")
+        return [(row, chosen[row["key"]]) for row in read(mind, chosen)]
 
 
 def _line(row: dict, reason: str) -> str:
@@ -93,11 +90,13 @@ def _line(row: dict, reason: str) -> str:
 
 def brief(mind, message: str, speaker: str | None, shown=()) -> str:
     """A short list to go with a message, leaving out records that are already shown as exact evidence."""
-    held = records(mind)
+    _, engine = mind.open()
+    with engine.store.indexed() as index:
+        held, seen = index.memories(), len(index.held(shown))
     if not held:
         return "Memory holds nothing yet, so there is nothing to recall."
     lines, room = [], ROOM
-    for row, reason in attend(held, message, speaker):
+    for row, reason in attend(mind, message, speaker):
         if row["key"] in shown or len(lines) == SHOWN:
             continue
         line = _line(row, reason)
@@ -105,7 +104,7 @@ def brief(mind, message: str, speaker: str | None, shown=()) -> str:
             continue
         room -= len(line)
         lines.append(line)
-    left = len(held) - len(lines) - len(set(shown) & {row["key"] for row in held})
+    left = held - len(lines) - seen
     scope = "That is all that memory holds, so recall would find nothing more." if left <= 0 else (
         f"Memory holds {left} more. Use recall only if you need something that is not here.")
     return ("Also in memory. Each is evidence of what was said or thought then, not established truth. "

@@ -108,14 +108,14 @@ def test_backup_and_restore_bring_back_the_same_mind(mind, monkeypatch, tmp_path
     controls.backup(mind, file)
     assert file.stat().st_mode & 0o077 == 0
     with tarfile.open(file) as archive:
-        assert not [name for name in archive.getnames() if name.startswith(("turns", "host"))]
+        assert sorted(archive.getnames()) == ["events.jsonl", "log/records.jsonl", "profile.json"]
     with pytest.raises(ValueError, match="already exists"):
         controls.backup(mind, file)
     with pytest.raises(ValueError, match="already holds a mind"):
         controls.restore(mind, file)
     other = LocalMind(tmp_path / "elsewhere")
     controls.restore(other, file)
-    assert (other.home / "mind.json").read_bytes() == (mind.home / "mind.json").read_bytes()
+    assert (other.log / "records.jsonl").read_bytes() == (mind.log / "records.jsonl").read_bytes()
     assert controls.show(other, key) == controls.show(mind, key)
     assert keep(other, monkeypatch, "Hana", "The skip is now at nine.", "new")
     with tarfile.open(tmp_path / "wrong.tgz", "w:gz") as archive:
@@ -125,17 +125,22 @@ def test_backup_and_restore_bring_back_the_same_mind(mind, monkeypatch, tmp_path
     assert not (tmp_path / "third").exists() or not any((tmp_path / "third").iterdir())
 
 
-def test_a_full_mind_says_so_and_still_recalls(mind, monkeypatch):
+def test_a_full_disk_is_reported_and_leaves_the_mind_as_it_was(mind, monkeypatch):
     key = keep(mind, monkeypatch, "Hana", "The skip comes at eight.")
-    before = (mind.home / "mind.json").read_bytes()
-    store = sys.modules["tirzah.experimental.semantic_store"]
-    monkeypatch.setattr(store, "MAX_STATE_BYTES", len(before) + 40)
-    turn, shown = say(mind, monkeypatch, "Hana", "The skip is yellow.", "full")
-    assert "% full" in shown and key in shown
-    refused = retention.retain(mind, "The skip is yellow.", "experience", "speaker", {"intentionality": "x"},
-                               turn=turn, quote="The skip is yellow.")
-    assert refused["full"] and "nothing was kept" in refused["reason"]
-    assert (mind.home / "mind.json").read_bytes() == before and recalled(mind, "skip") == [key]
+    before = (mind.log / "records.jsonl").read_bytes()
+    turn, _ = say(mind, monkeypatch, "Hana", "The skip is yellow.", "full")
+
+    def full(path, text):
+        with path.open("a") as out:
+            out.write(text[:len(text) // 2])  # part of the line reached the disk
+        raise OSError(28, "No space left on device")
+
+    with monkeypatch.context() as patched:
+        patched.setattr(sys.modules["tirzah.record_log"], "_append", full)
+        refused = retention.retain(mind, "The skip is yellow.", "experience", "speaker", {"intentionality": "x"},
+                                   turn=turn, quote="The skip is yellow.")
+    assert refused["status"] == "refused" and "No space left" in refused["reason"]
+    assert (mind.log / "records.jsonl").read_bytes() == before and recalled(mind, "skip") == [key]
 
 
 def test_a_host_that_can_continue_a_turn_is_asked_once_and_only_if_nothing_was_retained(mind, monkeypatch):
@@ -170,7 +175,7 @@ def test_the_commands_run_as_a_person_types_them(mind, monkeypatch, tmp_path):
     key = keep(mind, monkeypatch, "Hana", "The skip comes at eight.")
     for name in ("status", "doctor"):
         seen = json.loads(run(name))
-        assert 0 < seen["store"]["full"] < 0.1 and seen["retention"]["enabled"] and seen["events"]
+        assert seen["store"]["memories"] == 1 and seen["store"]["bytes"] > 0 and seen["retention"]["enabled"] and seen["events"]
     assert key in run("journal")
     assert json.loads(run("correct", key, "The skip comes at nine."))["status"] == "corrected"
     assert json.loads(run("show", key))["revision"] == 2

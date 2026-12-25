@@ -235,16 +235,6 @@ def _same_evidence(record, quote, grounds, links, context):
     )
 
 
-def _record_refs(engine, admin, scope):
-    after = None
-    while True:
-        page = engine.page_latest(admin, scope, "source", limit=32, after=after)
-        yield from page["refs"]
-        after = page["next"]
-        if after is None:
-            return
-
-
 def _legacy_key(tz, engine, admin, reader, memory, identity, statement):
     # Earlier corrections did not index their revised wording. Limit the lookup
     # to matching current excerpts, then confirm the exact structured identity.
@@ -469,11 +459,9 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
                                      prior=asserted)
         return {"status": "corrected" if corrected else "developed" if prior else "retained",
                 "reference": source.data(), "relations": len(live_links)}
-    except tz.Bounds:
-        if mind.capacity()["full"] < 0.9:
-            raise
-        return {"status": "refused", "full": True, "reason": "This mind is full, so nothing was kept. Tell the person, "
-                "in this answer, that it can still recall but can remember nothing new, and what was not kept."}
+    except OSError as error:
+        return {"status": "refused", "reason": f"The disk refused the change ({error.strerror}), so nothing was kept. "
+                "Tell the person so in this answer, and what was not kept."}
     except tz.ContractViolation as error:
         return {"status": "refused", "reason": str(error)}
     except (tz.Conflict, tz.Unavailable):
@@ -502,9 +490,9 @@ def _entity(tz, engine, change, key):
 
 def retained(mind, limit: int = 20) -> list[dict]:
     """Inspect retained understanding (structured records), newest first."""
-    from .attention import records
+    from .attention import lately
 
-    return sorted(records(mind), key=lambda r: r["retained_at"], reverse=True)[:limit]
+    return lately(mind, limit)
 
 
 def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bool = True) -> str | None:
@@ -568,7 +556,6 @@ def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bo
                      "No permission follows.\n" + json.dumps(cards, ensure_ascii=False))
     from . import attention
 
-    speaker += mind.nearly_full()
     more = "\n" + attention.brief(mind, prompt, participant(), {ref[1] for ref in chosen})
     if not lines:
         return speaker + more
