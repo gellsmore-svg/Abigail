@@ -59,7 +59,7 @@ class View:
         identity = refs.instance(self.mind)
         return {
             "schema": SCHEMA, "owners": list(OWNERS), "instances": {name: [identity] for name in OWNERS}, "mind": identity,
-            "name": minds.name_of(self.mind), "version": __version__, "distribution": (suppliers.distribution() or {}).get("version"),
+            "name": minds.name_of(self.mind), "others": [name for name, home in minds.known().items() if home.resolve() != self.mind.home], "version": __version__, "distribution": (suppliers.distribution() or {}).get("version"),
             "components": self._components(), "care": minds.cared(self.mind)[-5:], "speed": reports.speed(self.mind), "reports": reports.KINDS, "viewer": self.viewer,
             "remembers": settings.get("domain"), "paused": self.mind.paused.exists(), "tasks": bool(work), "not_yet_followed": behind,
             "answers": list(ANSWERS), "audience": "Everyone who can open this mind sees all of it. It cannot yet show different people different parts.",
