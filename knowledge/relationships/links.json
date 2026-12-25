@@ -1251,5 +1251,61 @@
     "to": "model-question-led-research",
     "rationale": "Constrains this interaction.",
     "id": "requirement-waiting-questions-specifies-model-question-led-research"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-situational-recall",
+    "to": "model-harness-cognitive-intervention",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-situational-recall-specifies-model-harness-cognitive-intervention"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-answer-before-consolidation",
+    "to": "model-harness-cognitive-intervention",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-answer-before-consolidation-specifies-model-harness-cognitive-intervention"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-person-controls-memory",
+    "to": "model-revisit-understanding",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-person-controls-memory-specifies-model-revisit-understanding"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-no-silent-loss",
+    "to": "model-revisit-understanding",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-no-silent-loss-specifies-model-revisit-understanding"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-portable-mind",
+    "to": "model-revisit-understanding",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-portable-mind-specifies-model-revisit-understanding"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-question-is-not-task",
+    "to": "model-question-led-research",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-question-is-not-task-specifies-model-question-led-research"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-navigable-understanding",
+    "to": "model-revisit-understanding",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-navigable-understanding-specifies-model-revisit-understanding"
+  },
+  {
+    "type": "involves",
+    "from": "model-question-led-research",
+    "to": "system-jethro-tasks",
+    "rationale": "Takes part when it is connected.",
+    "id": "model-question-led-research-involves-system-jethro-tasks"
   }
 ]

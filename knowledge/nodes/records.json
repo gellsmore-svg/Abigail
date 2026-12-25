@@ -2184,31 +2184,34 @@
     "type": "Requirement",
     "name": "Completion consolidation",
     "description": "Abigail SHALL support consolidation of authorised cognitive contributions and outstanding work at an appropriate completion boundary without requiring that every interaction create new understanding.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
-        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points",
+        "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#Where the time went"
       ],
       "acceptance": "Exercise new contribution, no-change and failed completion cases, duplicate delivery/reentry and bounded continuation. Retain exact provenance and historical state after reopen; do not capture hidden reasoning or unapproved transcript material.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
           "inference": null,
           "evidence": [
-            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#Where the time went"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": "4fcda0d83f7273d1b865cb6935d3e291c45f546e34e2685d4ca21622e13e9490"
         }
-      ]
+      ],
+      "gaps": "Claude Code only."
     }
   },
   {
@@ -2507,28 +2510,30 @@
         "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
         "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1",
         "m28-abigail-verified:tests/test_retention.py#L240",
-        "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
+        "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch",
+        "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured"
       ],
       "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement.",
       "provenance": [
         {
-          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
-          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
           "origin": "ai-inferred",
           "author_claim": "Claude Opus 5.6",
           "original_basis": "derived",
           "claimed_basis": "derived",
-          "original_status": "planned",
+          "original_status": "partial",
           "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement.",
           "evidence": [
             "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
             "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
             "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1",
             "m28-abigail-verified:tests/test_retention.py#L240",
-            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch"
+            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": "44bbd7e4fc233aed044305dc94e51a441c770931b4a0d84fd113c5e5cac88c61"
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": "8e37b4bff47016715ac8ff7e0c7c96a454f37bbbca539ce0239898d61048aef6"
         }
       ],
       "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
@@ -3112,26 +3117,28 @@
       "acceptance": "Given one person who applied an idea correctly and another who was only told it, the first is not given an explanation and the second gets a brief cue. When a person corrects an assumption about their experience, the next session follows the correction.",
       "evidence": [
         "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#Understanding the recipient and preparing a response",
-        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies",
+        "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#By priority"
       ],
       "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
-      "gaps": "Shown on a few invented cases, judged by the same model that answered.",
+      "gaps": "Tested on a few invented cases, including misunderstanding against disagreement. Forgetting is inferred from the conversation and not recorded separately.",
       "provenance": [
         {
-          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
-          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
           "origin": "ai-inferred",
           "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "partial",
           "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
           "evidence": [
             "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#Understanding the recipient and preparing a response",
-            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#By priority"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": "b2cef4511bf5d71b78c347930055e656827c00a0ce4298460a73550a6db0d0ff"
         }
       ]
     }
@@ -3147,26 +3154,28 @@
       "acceptance": "A newcomer about to act is told the safety prerequisite first. A misapplied idea gets a targeted correction. A one-line answer keeps the qualification that decides the matter.",
       "evidence": [
         "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#What Abigail needs to understand",
-        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Limits"
+        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Limits",
+        "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured"
       ],
       "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
-      "gaps": "Once put a safety warning ahead of the answer for an experienced person.",
+      "gaps": "Shown on two sets of invented conversations in Claude Code, judged by the same model that answered.",
       "provenance": [
         {
-          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
-          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
           "origin": "ai-inferred",
           "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "partial",
           "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
           "evidence": [
             "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#What Abigail needs to understand",
-            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Limits"
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Limits",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": "ed4e6898f7955a188aa90e65600214b7d9c7eda983e012f53fb2b5114d13f5fe"
         }
       ]
     }
@@ -3182,25 +3191,27 @@
       "acceptance": "Median model calls and time do not rise compared with the earlier behaviour on the same cases.",
       "evidence": [
         "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#How to prepare without slowing ordinary turns",
-        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+        "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies",
+        "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What failed"
       ],
       "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
       "provenance": [
         {
-          "proposal_id": "proposal-2fdd5df5b41c2e5497cb3051",
-          "change_digest": "a09b8e35f81ec241d863f9c36d2843becd1a1f540a265c0d0e0741c47c1e563d",
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
           "origin": "ai-inferred",
           "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "implemented",
           "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
           "evidence": [
             "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#How to prepare without slowing ordinary turns",
-            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies"
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What failed"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": "0be406bc6a82499988635cdaa4cfb9a51078be68df4e357eea5a8fa380255822"
         }
       ]
     }
@@ -3297,6 +3308,276 @@
             "abigail-agenda-results-20261224:evidence/2026-12-24-agenda/RESULTS.md#The waiting questions: results"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-situational-recall",
+    "type": "Requirement",
+    "name": "Bring memory to mind for the situation",
+    "description": "Abigail SHALL bring to a message the few memories that may bear on it: those that share its telling words, those kept for such a situation, those tied to one of these, and those this person mentioned lately. It SHALL give the reason for each and say whether more is held. It SHALL NOT treat coming to mind as pertinence or truth.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "Among many unrelated memories, a particular mentioned in passing comes back when a later conversation turns on it, without a request. A withdrawn helper is left out of the next plan. An unrelated private remark is not kept.",
+      "evidence": [
+        "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured",
+        "abigail-controls-tests-20261225:tests/test_controls.py#test_a_memory_comes_to_mind_for_the_situation_it_was_kept_for"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+      "gaps": "Shown on two sets of invented conversations in Claude Code, judged by the same model that answered.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "evidence": [
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured",
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_a_memory_comes_to_mind_for_the_situation_it_was_kept_for"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-answer-before-consolidation",
+    "type": "Requirement",
+    "name": "Answer before consolidating",
+    "description": "Where the host can continue a turn, Abigail SHALL answer first and settle what to retain once the answer is delivered, within the same session. It SHALL NOT tell a person that something was recorded unless it was, or run retention unattended.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "The first words come sooner than when retention precedes the answer. Each first session of the precommitted cases retains what the later one needs. Nothing runs after the turn ends.",
+      "evidence": [
+        "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#Where the time went",
+        "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What failed"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+      "gaps": "Claude Code only. Codex retains before it answers.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "evidence": [
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#Where the time went",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What failed"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-person-controls-memory",
+    "type": "Requirement",
+    "name": "Let a person correct and withdraw",
+    "description": "A person SHALL be able to see a memory with its grounds and history, correct it, and withdraw it. A withdrawn memory SHALL NOT be recalled, listed or used as a ground, and what rested on it SHALL be shown for another look. In conversation a speaker SHALL be able to withdraw only their own words or the mind's own conclusions. None of this SHALL confer authority to act outside the mind.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "After withdrawal the words appear in no later context, a dependent inference is listed, and another speaker's request to withdraw them is refused. The history still shows the earlier wording.",
+      "evidence": [
+        "abigail-memory-privacy-20261225:docs/memory-and-privacy.md#Changing what is kept",
+        "abigail-controls-tests-20261225:tests/test_controls.py#test_withdrawing_stops_every_use_and_shows_what_leaned_on_it"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+      "gaps": "The words stay in the history on disk. Removing them for good is not possible for a single memory.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "evidence": [
+            "abigail-memory-privacy-20261225:docs/memory-and-privacy.md#Changing what is kept",
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_withdrawing_stops_every_use_and_shows_what_leaned_on_it"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-no-silent-loss",
+    "type": "Requirement",
+    "name": "Lose nothing silently",
+    "description": "Abigail SHALL say when a mind is nearly full. When something cannot be kept it SHALL say so in the same answer, leave the store as it was, and go on recalling. It SHALL say when memory could not be read.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "At 80% of the store's limit a session is told. At the limit a write is refused whole, the file is unchanged byte for byte, and recall still works.",
+      "evidence": [
+        "abigail-persistence-needs-20261225:docs/persistence-requirements.md#Where it is now",
+        "abigail-controls-tests-20261225:tests/test_controls.py#test_a_full_mind_says_so_and_still_recalls"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "evidence": [
+            "abigail-persistence-needs-20261225:docs/persistence-requirements.md#Where it is now",
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_a_full_mind_says_so_and_still_recalls"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-portable-mind",
+    "type": "Requirement",
+    "name": "Back up, restore and update a mind",
+    "description": "A person SHALL be able to save a whole mind in one file, bring it back elsewhere, and update Abigail, without losing identity, attribution or history.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there.",
+      "evidence": [
+        "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "evidence": [
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-question-is-not-task",
+    "type": "Requirement",
+    "name": "Keep questions apart from tasks",
+    "description": "Abigail SHALL keep its questions, positions and reasons for pertinence. Tasks, undertakings and dependencies between tasks SHALL belong to Jethro. Abigail SHALL NOT turn a question into a task until someone means to work on it, or present a proposed task as undertaken.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "An export of the 438 questions keeps every identity, source, decision, dependency and reopening condition, and creates no task. Only the questions that were taken up are marked as chosen for work.",
+      "evidence": [
+        "abigail-jethro-boundary-20261225:docs/jethro-and-the-agenda.md#Who does what",
+        "abigail-jethro-boundary-20261225:docs/jethro-and-the-agenda.md#Moving the 438 questions"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+      "gaps": "Written against Jethro 0.2. No integration has been built.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "evidence": [
+            "abigail-jethro-boundary-20261225:docs/jethro-and-the-agenda.md#Who does what",
+            "abigail-jethro-boundary-20261225:docs/jethro-and-the-agenda.md#Moving the 438 questions"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-navigable-understanding",
+    "type": "Requirement",
+    "name": "Make a mind navigable",
+    "description": "Abigail SHALL give, for anything it holds, what it is, why it is held, where it came from, how it changed and what it is connected to, through interfaces that assume no particular display. A link SHALL name who asserted it and on what grounds.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "From one memory a reader reaches its grounds, what rests on it and each earlier version, without reading the store.",
+      "evidence": [
+        "abigail-navigation-20261225:docs/navigation.md#Rules for the interface"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+      "gaps": "Only single memories can be read this way so far.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "evidence": [
+            "abigail-navigation-20261225:docs/navigation.md#Rules for the interface"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "system-jethro-tasks",
+    "type": "System",
+    "name": "Jethro task interface",
+    "description": "Jethro, a separate product, represents and relates tasks, and who proposed or undertook them. It does not judge pertinence or call a model. Abigail works without it.",
+    "status": "planned",
+    "metadata": {
+      "basis": "derived",
+      "evidence": [
+        "abigail-jethro-boundary-20261225:docs/jethro-and-the-agenda.md#Who does what"
+      ],
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-bee4e5acdbb0ec11dd9420da",
+          "change_digest": "618bd3c90d6f5cca1b2eb24f863de0febf231aa3a341ebe622ab7c32e2888e69",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "derived",
+          "original_status": "planned",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "evidence": [
+            "abigail-jethro-boundary-20261225:docs/jethro-and-the-agenda.md#Who does what"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one.",
           "previous_record_digest": null
         }
       ]

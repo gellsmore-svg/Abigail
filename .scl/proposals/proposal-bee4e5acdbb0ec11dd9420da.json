@@ -1,0 +1,386 @@
+{
+  "title": "M3.6: recall for the situation, answering first, control of memory, and the boundary with Jethro",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m36-report-20261225",
+        "path": "evidence/2026-12-24-m36/REPORT.md",
+        "ref": "0807b9886db83c22ef9e3284c435de8664768548"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-memory-privacy-20261225",
+        "path": "docs/memory-and-privacy.md",
+        "ref": "0807b9886db83c22ef9e3284c435de8664768548"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-jethro-boundary-20261225",
+        "path": "docs/jethro-and-the-agenda.md",
+        "ref": "0807b9886db83c22ef9e3284c435de8664768548"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-persistence-needs-20261225",
+        "path": "docs/persistence-requirements.md",
+        "ref": "0807b9886db83c22ef9e3284c435de8664768548"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-navigation-20261225",
+        "path": "docs/navigation.md",
+        "ref": "0807b9886db83c22ef9e3284c435de8664768548"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-controls-tests-20261225",
+        "path": "tests/test_controls.py",
+        "ref": "0807b9886db83c22ef9e3284c435de8664768548"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-situational-recall",
+        "type": "Requirement",
+        "name": "Bring memory to mind for the situation",
+        "description": "Abigail SHALL bring to a message the few memories that may bear on it: those that share its telling words, those kept for such a situation, those tied to one of these, and those this person mentioned lately. It SHALL give the reason for each and say whether more is held. It SHALL NOT treat coming to mind as pertinence or truth.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "Among many unrelated memories, a particular mentioned in passing comes back when a later conversation turns on it, without a request. A withdrawn helper is left out of the next plan. An unrelated private remark is not kept.",
+          "evidence": [
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured",
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_a_memory_comes_to_mind_for_the_situation_it_was_kept_for"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "gaps": "Shown on two sets of invented conversations in Claude Code, judged by the same model that answered."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-situational-recall",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-situational-recall-specifies-model-harness-cognitive-intervention"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-answer-before-consolidation",
+        "type": "Requirement",
+        "name": "Answer before consolidating",
+        "description": "Where the host can continue a turn, Abigail SHALL answer first and settle what to retain once the answer is delivered, within the same session. It SHALL NOT tell a person that something was recorded unless it was, or run retention unattended.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "The first words come sooner than when retention precedes the answer. Each first session of the precommitted cases retains what the later one needs. Nothing runs after the turn ends.",
+          "evidence": [
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#Where the time went",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What failed"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "gaps": "Claude Code only. Codex retains before it answers."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-answer-before-consolidation",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-answer-before-consolidation-specifies-model-harness-cognitive-intervention"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-person-controls-memory",
+        "type": "Requirement",
+        "name": "Let a person correct and withdraw",
+        "description": "A person SHALL be able to see a memory with its grounds and history, correct it, and withdraw it. A withdrawn memory SHALL NOT be recalled, listed or used as a ground, and what rested on it SHALL be shown for another look. In conversation a speaker SHALL be able to withdraw only their own words or the mind's own conclusions. None of this SHALL confer authority to act outside the mind.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "After withdrawal the words appear in no later context, a dependent inference is listed, and another speaker's request to withdraw them is refused. The history still shows the earlier wording.",
+          "evidence": [
+            "abigail-memory-privacy-20261225:docs/memory-and-privacy.md#Changing what is kept",
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_withdrawing_stops_every_use_and_shows_what_leaned_on_it"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "gaps": "The words stay in the history on disk. Removing them for good is not possible for a single memory."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-person-controls-memory",
+        "to": "model-revisit-understanding",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-person-controls-memory-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-no-silent-loss",
+        "type": "Requirement",
+        "name": "Lose nothing silently",
+        "description": "Abigail SHALL say when a mind is nearly full. When something cannot be kept it SHALL say so in the same answer, leave the store as it was, and go on recalling. It SHALL say when memory could not be read.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "At 80% of the store's limit a session is told. At the limit a write is refused whole, the file is unchanged byte for byte, and recall still works.",
+          "evidence": [
+            "abigail-persistence-needs-20261225:docs/persistence-requirements.md#Where it is now",
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_a_full_mind_says_so_and_still_recalls"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-silent-loss",
+        "to": "model-revisit-understanding",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-no-silent-loss-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-portable-mind",
+        "type": "Requirement",
+        "name": "Back up, restore and update a mind",
+        "description": "A person SHALL be able to save a whole mind in one file, bring it back elsewhere, and update Abigail, without losing identity, attribution or history.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there.",
+          "evidence": [
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-portable-mind",
+        "to": "model-revisit-understanding",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-portable-mind-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-question-is-not-task",
+        "type": "Requirement",
+        "name": "Keep questions apart from tasks",
+        "description": "Abigail SHALL keep its questions, positions and reasons for pertinence. Tasks, undertakings and dependencies between tasks SHALL belong to Jethro. Abigail SHALL NOT turn a question into a task until someone means to work on it, or present a proposed task as undertaken.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "An export of the 438 questions keeps every identity, source, decision, dependency and reopening condition, and creates no task. Only the questions that were taken up are marked as chosen for work.",
+          "evidence": [
+            "abigail-jethro-boundary-20261225:docs/jethro-and-the-agenda.md#Who does what",
+            "abigail-jethro-boundary-20261225:docs/jethro-and-the-agenda.md#Moving the 438 questions"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "gaps": "Written against Jethro 0.2. No integration has been built."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-question-is-not-task",
+        "to": "model-question-led-research",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-question-is-not-task-specifies-model-question-led-research"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-navigable-understanding",
+        "type": "Requirement",
+        "name": "Make a mind navigable",
+        "description": "Abigail SHALL give, for anything it holds, what it is, why it is held, where it came from, how it changed and what it is connected to, through interfaces that assume no particular display. A link SHALL name who asserted it and on what grounds.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "From one memory a reader reaches its grounds, what rests on it and each earlier version, without reading the store.",
+          "evidence": [
+            "abigail-navigation-20261225:docs/navigation.md#Rules for the interface"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "gaps": "Only single memories can be read this way so far."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-navigable-understanding",
+        "to": "model-revisit-understanding",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-navigable-understanding-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-jethro-tasks",
+        "type": "System",
+        "name": "Jethro task interface",
+        "description": "Jethro, a separate product, represents and relates tasks, and who proposed or undertook them. It does not judge pertinence or call a model. Abigail works without it.",
+        "status": "planned",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "abigail-jethro-boundary-20261225:docs/jethro-and-the-agenda.md#Who does what"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-question-led-research",
+        "to": "system-jethro-tasks",
+        "rationale": "Takes part when it is connected.",
+        "id": "model-question-led-research-involves-system-jethro-tasks"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-answer-adds-what-is-needed",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "derived",
+          "acceptance": "A newcomer about to act is told the safety prerequisite first. A misapplied idea gets a targeted correction. A one-line answer keeps the qualification that decides the matter.",
+          "evidence": [
+            "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#What Abigail needs to understand",
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Limits",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "gaps": "Shown on two sets of invented conversations in Claude Code, judged by the same model that answered."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-recipient-understanding-evidence",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "derived",
+          "acceptance": "Given one person who applied an idea correctly and another who was only told it, the first is not given an explanation and the second gets a brief cue. When a person corrects an assumption about their experience, the next session follows the correction.",
+          "evidence": [
+            "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#Understanding the recipient and preparing a response",
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#By priority"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026.",
+          "gaps": "Tested on a few invented cases, including misunderstanding against disagreement. Forgetting is inferred from the conversation and not recorded separately."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-bounded-response-preparation",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "acceptance": "Median model calls and time do not rise compared with the earlier behaviour on the same cases.",
+          "evidence": [
+            "abigail-recipient-note-20261221:design-work/initial-product-iomr/recipient-understanding-and-response-preparation.md#How to prepare without slowing ordinary turns",
+            "abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Held-out cases (a bakery), two runs of each: 22 replies",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What failed"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited note or results. Graham asked for this content to be reconciled into the product model on 24 December 2026."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-harness-post-intervention",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#Where the time went"
+          ],
+          "acceptance": "Exercise new contribution, no-change and failed completion cases, duplicate delivery/reentry and bounded continuation. Retain exact provenance and historical state after reopen; do not capture hidden reasoning or unapproved transcript material.",
+          "category": "governance",
+          "gaps": "Claude Code only."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-automatic-pertinent-retention",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "derived",
+          "acceptance": "In a native session, new pertinent information and a newly derived relation are retained without a request or approval; irrelevant and repeated input adds no record; a correction is a new revision with history inspectable; a fresh session retrieves the retained understanding with attribution; no external action is taken. Repeated wording with distinct grounds, grounded relationships or changed applicability can develop the same understanding. Check old wording after correction, distinguish independent reports from repetition, and preserve contextual recall with exact link candidates without implying warrant.",
+          "evidence": [
+            "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
+            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
+            "abigail-m27-codex-takeover:evidence/2026-12-10-m27/codex-takeover-native.json#L1",
+            "m28-abigail-verified:tests/test_retention.py#L240",
+            "abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch",
+            "abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured"
+          ],
+          "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement.",
+          "gaps": "Shown in a few live sessions with invented material. How reliably it happens is not known."
+        }
+      }
+    }
+  ],
+  "base_revision": "ec83aa5e1420cbb0c6df63ca73e2b3e58a706180fc742ba68af0d3b99ba6bf3f",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "committed",
+  "id": "proposal-bee4e5acdbb0ec11dd9420da",
+  "approval": {
+    "identity": "Claude Opus 5.6, applying the agreed model content under Graham's M3.6 mandate of 24 December 2026, which asks for no sign-off of each change. No person reviewed the records one by one."
+  },
+  "committed_revision": "418ea51cb16067985efe11eaa6b6431ddf3964f9107330147dccbfaa42f42526"
+}
