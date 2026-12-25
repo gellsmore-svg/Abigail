@@ -11,6 +11,8 @@ host, so `abigail claude --continue` works. Both hosts share one mind.
 - **Correcting.** Say that something was wrong. The record is revised, and the earlier wording stays in its history.
 - **Forgetting.** Ask it to forget something you said, and it stops using it. Someone else's words are theirs to take back.
 - **Meanings.** Say how you use a word, and that sense is offered when the word comes back. Several senses can stand side by side.
+- **Work.** When you ask for something you will come back to, Abigail keeps the result with what it rested on, and looks again if that
+  changes. It may suggest something for you to do. It is yours only if you say so. Say no, and it is not raised again unless something changes.
 - **Disagreement.** Different people's positions stay separate. Set `ABIGAIL_PARTICIPANT` to say who is speaking.
 
 It does this within your session's own model call. Nothing runs when you are not using it.
@@ -27,12 +29,16 @@ It does this within your session's own model call. Nothing runs when you are not
 
 | Command | Does |
 | --- | --- |
+| `abigail now` | Shows what it understood lately, what is not settled, what it is doing, what it suggests and why, and what changed |
+| `abigail tasks`, `abigail tasks yours` | Lists the open work, all of it or yours |
+| `abigail task ID accept "…"` | Answers for your own part. Also `decline`, `done`, `enough` and `release`. Without an answer, it shows the task |
+| `abigail look KEY` | Shows one thing and what it is tied to. Add `--depth 2` to go further |
 | `abigail journal` | Shows what was kept lately |
 | `abigail show KEY` | Shows one memory: whose it is, its grounds, what rests on it, and every earlier version |
 | `abigail correct KEY "…"` | Puts one memory right by hand |
 | `abigail withdraw KEY` | Stops one memory from being used |
 | `abigail backup FILE`, `abigail restore FILE` | Saves the whole mind in one file, and brings it back |
-| `abigail doctor` | Checks the mind, suppliers and hosts, and how full the store is |
+| `abigail doctor` | Checks the mind, its tasks, the suppliers and the hosts |
 | `abigail pause`, `abigail resume` | Stops and restarts remembering and recalling |
 | `abigail retention disable` | Stops remembering and keeps what is there |
 | `abigail agenda --state deferred` | Lists waiting questions, here the ones put off |
@@ -44,8 +50,8 @@ It does this within your session's own model call. Nothing runs when you are not
 - Your memories go to the model provider of the host you use, as part of the session.
 - With Claude Code, Abigail answers first and keeps things afterwards. "Noted." under an answer means that something was kept.
   First words took about 4 seconds in trials, and up to 10 when it had to look further. With Codex it keeps things before it answers.
-- A mind can hold roughly 400 short memories, fewer if they are long or closely linked. From 80% full it tells you. When it is full it
-  still recalls, keeps nothing new, and says so. [Memory and privacy](memory-and-privacy.md) covers starting a second mind.
+- A mind can hold many thousands of memories without slowing down. If the disk is full, it still recalls, keeps nothing new, and says so.
+- Work that Abigail takes on is done in a session with you. It does nothing between sessions.
 
 The [operator reference](m26-quickstart.md) covers the lower-level commands and the optional quiet work, which stays off
 unless you run it.

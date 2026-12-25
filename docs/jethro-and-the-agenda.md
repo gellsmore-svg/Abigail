@@ -1,61 +1,52 @@
 # Abigail, Jethro and the waiting questions
 
-Read against Jethro 0.2.0 at `9e22214` (`jethro.public.v2`), on 24 December 2026. Jethro 0.3 was still being written. Abigail does not
-import Jethro, and nothing here runs yet. Check this page against 0.3 before building on it.
+How Abigail uses Jethro 0.3 (`jethro.public.v2`) at the revision in `src/abigail/data/suppliers.json`. This runs, in `src/abigail/tasks.py`.
 
 ## Who does what
 
 | | Holds | Does not |
 | --- | --- | --- |
-| **Abigail** | What it understands, what bears on what and why, open questions, positions and their grounds, and what would reopen them | Assign work, or keep a second list of tasks |
-| **Jethro** | Tasks, and how they relate: who proposed, undertook, deferred or finished them, what they wait for, what follows them | Decide what is pertinent, or call a model |
+| **Abigail** | What it understands, what bears on what and why, open questions, positions and their grounds, and what would reopen them | Keep a second list of tasks |
+| **Jethro** | Tasks, and how they relate: who proposed, undertook, declined or finished them, what they wait for, what follows them | Decide what is pertinent, or call a model |
 | **Deborah** | How a thing is done: processes, their steps and their controls | Say that a task is worth doing, or finished |
 
 Abigail's agenda is a list of **questions**, and most of them should never be tasks. A question becomes a task when someone, perhaps
-Abigail, means to spend effort on it.
+Abigail, means to spend effort on it. The task then names the question it came from, and the question shows the tasks that arose from it.
 
-## What would pass between them
+## What a task says
 
-**From Abigail to Jethro**
-
-| When | Jethro operation | Rule |
-| --- | --- | --- |
-| Abigail decides to look into a question | `add_task`, basis `inferred` | Never `stated`. No person asked for it |
-| It thinks a person should do something | `add_task`, basis `recommended`, then `propose_for` | Never `undertake`. Only that person can |
-| It takes the work on itself | `undertake` for its own participant | Only when someone asked for it in a session |
-| Its reasons change | `set_pertinence`, with the reason | Rename `discrimination` to `discriminating_potential`. The other four names match |
-| It puts something off | `add_condition` with what would bring it back | Keep the words of `reopen_when` |
-| An enquiry concludes | `record_realisation`, pointing to the enquiry | The position itself stays in Abigail |
-
-**From Jethro to Abigail:** the tasks that bear on this conversation, read at the start of a turn like any other memory, and events
-that may reopen a question. Abigail judges what an event means.
-
-**Neither copies the other.** Each keeps the other's identifier. If they disagree, for instance because a task is finished and its
-question is still open, that is worth showing and not something to smooth over.
-
-## Moving the 438 questions
-
-Do not turn 438 questions into 438 tasks. `abigail agenda --export FILE` writes everything about each item, and creates no task.
-
-| Kept | Where in the export |
+| Asked | Held by Jethro as |
 | --- | --- |
-| Original identity | `id`, for example `agenda:cbo:…`. Jethro's identifiers allow no colons, so `portable_id` is a stable one that fits |
-| The source's words, standing, digest and earlier findings | `received`, unchanged |
-| Every decision with its reasons | `decisions`, oldest first |
-| What it waits for, and what would reopen it | `depends_on`, `reopen_when` |
-| Investigations | `enquiries`, with their outcomes |
+| Why, and to whom? | An assessment of pertinence for each participant, with the reason |
+| What for? | The intent it serves, and the outcome that would be enough |
+| What gave rise to it? | References to exact revisions of memories. A task without grounds is refused |
+| What does it wait for, or keep to? | Dependencies, conditions, and constraints on the outcome |
+| Where does it stand? | Suggested, undertaken, in progress, done, realised, waiting, declined, set aside or to reconsider. Worked out when asked, and not stored |
 
-1. Export, and keep the file. Nothing in Abigail changes.
-2. Offer Jethro only the items where `work_was_chosen` is true. That should be few.
-3. For each, `add_task` with `portable_id`, basis `inferred`, and `id` in its origin. Add `depends_on` where both ends are tasks. Where the
-   other end is only a question, use a condition in words.
-4. Later decisions to take something up go to Jethro as they are made. The questions stay in Abigail.
-5. Retire nothing in Abigail until a round trip gives back the same decisions, dependencies and conditions.
+## Three rules
 
-## To settle with Jethro 0.3
+**A suggestion is not a commitment.** Work suggested to a person is proposed, never undertaken. Only the person who is speaking can take it
+on, decline it or report on it, and their exact words are kept with the change. Abigail can undertake only its own work. The check on the
+words is made by code. That the words mean yes is the model's judgement.
 
-- **Circles.** Abigail refuses a circle of waiting questions. Jethro stores one and reports it as dissonance. Both are reasonable. Agree
-  which holds for a task that came from a question.
-- **Origin.** Is there a field for an outside identifier that survives rewording? Without one, step 3 loses the original identity.
-- **One store or two.** If both use Tirzah's new record log, a task and its question could refer to each other's exact revisions.
-- **Who is Abigail there?** One digital participant for each mind seems right. A host session is not a participant.
+**Done is not enough.** That something was carried out, and that it achieved what it was for, are recorded separately.
+
+**Changed understanding asks again.** Abigail follows its own log. When a memory that a finished task rests on is corrected, withdrawn or
+contradicted, or something between them is, the task comes back as a question with the reason. It is not undone. Someone says it is still
+enough, or does it again. An answer to a question brings forward the work that waited for it.
+
+## The 438 questions
+
+They stay questions. None was turned into a task, and none will be in bulk. `abigail agenda --export FILE` still writes everything about each.
+
+## What Jethro 0.3 does not give, and what Abigail does meanwhile
+
+These are for Jethro to consider. Abigail did not change it.
+
+| Missing | Meanwhile |
+| --- | --- |
+| A way to decline a proposal | The proposal is retired with "Declined" and the person's words |
+| Evidence on a realisation | A separate `evidenced_by` relation to the result |
+| A place for constraints | In the detail of the relation to the outcome |
+| An end to an execution once the task is realised | Its standing is read from the realisation |
+| Reading a few tasks without loading the workspace | The whole is loaded. Fine for hundreds of tasks, see the [report](../evidence/2026-12-25-m37/REPORT.md) |

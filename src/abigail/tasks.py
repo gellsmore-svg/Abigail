@@ -161,8 +161,9 @@ class Tasks:
 
         if visible is None:
             return []
-        return [refs.of(self.mind, "memory", row["key"], row["revision"]) for row in lately(self.mind, 12)
-                if row["session"] == visible["session"] and row["turn"] == visible["turn"]]
+        kept = [row for row in lately(self.mind, 12) if row["session"] == visible["session"] and row["turn"] == visible["turn"]]
+        known = [row for row in kept if row["kind"] != "question"] or kept  # a doubt raised beside it is not what it rests on
+        return [refs.of(self.mind, "memory", row["key"], row["revision"]) for row in known]
 
     def _task(self, task: str) -> str:
         named = refs.mine(self.mind, task, "task", "jethro") if "/" in str(task) else None
@@ -585,7 +586,8 @@ class Tasks:
             before = json.loads(store.entry(kind, stored, revision - 1)["text"])
             if before["statement"] != record["statement"]:
                 because = f"“{before['statement']}” now reads “{record['statement']}”"
-        if because is None and any(relation == "contradicts" for relation, _ in record["relates"]):
+        doubtful = ("contradicts", "refines") if record["pertinence"].get("dissonance") else ("contradicts",)
+        if because is None and any(relation in doubtful for relation, _ in record["relates"]):
             because = f"New understanding stands against it: “{record['statement']}”"
         return (key, revision, because, answered, record["retained_at"]) if because or answered else None
 
@@ -604,7 +606,8 @@ class Tasks:
                 if target in rests and row["key"] not in reached:
                     reached.add(row["key"])
                     ahead.append(row["key"])
-        contradicted = [ref[1] for row in read(self.mind, [key]) for relation, ref in row["relates"] if relation == "contradicts"]
+        contradicted = [ref[1] for row in read(self.mind, [key]) for relation, ref in row["relates"]
+                        if relation == "contradicts" or relation == "refines" and row["pertinence"].get("dissonance")]
         reached.update(contradicted)
         found = []
         for task in self.held["tasks"]:

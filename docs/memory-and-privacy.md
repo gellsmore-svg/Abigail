@@ -42,6 +42,8 @@ Correcting or withdrawing lists the memories that rested on that one. Look at th
 In conversation, a person can withdraw their own words and Abigail's conclusions. At the command line, whoever holds the mind can
 withdraw anything. That follows from access to the file.
 
+A task that quotes your words keeps them too, in the tasks' own history. Withdrawing a memory does not remove them from there.
+
 ## Where it goes
 
 - **To the model provider.** The memories shown to a session are sent to the provider of the host you use, under your account's

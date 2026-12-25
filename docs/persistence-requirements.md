@@ -1,56 +1,51 @@
-# What Abigail needs from Tirzah's storage
+# How a mind is stored
 
-Written for the work on Tirzah's semantic ledger and record log (Tirzah #94, #95 and #97). It says what Abigail needs and leaves the
-design to Tirzah. Abigail has not moved, and does not extend the present store.
+A mind is kept in Tirzah's record log, `tirzah.record_log.RecordLog`, at the revision in `src/abigail/data/suppliers.json`.
+Abigail's part is `src/abigail/mind_log.py`, `mind_index.py` and `moving.py`.
 
 ## Where it is now
 
-Abigail keeps a mind in Tirzah's experimental JSON store at the pinned revision. Measured on 24 December 2026 with short, invented
-memories, a third of them linked:
+| File | Is |
+| --- | --- |
+| `log/records.jsonl` | The mind. Text, one entry to a line, only ever added to |
+| `log/index.sqlite`, `log/recall.sqlite` | Tirzah's index, and Abigail's for finding memories by their words. Both can be deleted, and are made again |
+| `tasks/records.jsonl` | The tasks, kept by Jethro in a log of the same kind |
 
-| Memories | File | Prompt hook | Keeping one |
-| ---: | ---: | ---: | ---: |
-| 25 | 89 KB | 0.09 s | 0.03 s |
-| 100 | 346 KB | 0.15 s | 0.07 s |
-| 200 | 689 KB | 0.22 s | 0.12 s |
-| 300 | 1,034 KB | 0.34 s | 0.23 s |
-| 305 | full, 1 MiB | reads still work | refused |
+Tirzah's semantic engine, which Abigail uses for everything, expects a store that gives it the whole state and takes the whole state back.
+The record log is not such a store. `LogStore` stands between them: it reads only what is asked for, and writes only what changed. It was
+tested beside the supplier's own store with the same random edits, and gave the same answers.
 
-Every write rewrites the whole file, and every read parses it. Of the full file, 61% was sources, 29% was work records and 9% was entities and assertions.
-Host events were most of the work records. They are now in a log beside the mind, and the same memories then took 263 KB at 100 and
-524 KB at 200, which suggests about 400 before the store is full. Existing minds keep the space their old events take.
+| Memories | Log | Prompt hook | Recall | Keeping one |
+| ---: | ---: | ---: | ---: | ---: |
+| 400 | 1.2 MB | 42 ms | 6 ms | 71 ms |
+| 3,000 | 9.2 MB | 52 ms | 8 ms | 87 ms |
+| 10,000 | 30.8 MB | 62 ms | 13 ms | 91 ms |
 
-**Nothing is lost silently.** From 80% full, each session is told once. A write that does not fit is refused whole, the file stays as
-it was, and the person is told what was not kept. `abigail doctor` shows the figure. This is tested.
-
-## Needed
-
-| # | Requirement | Because |
-| --- | --- | --- |
-| 1 | A thing keeps its identity when its wording, name or description changes | Corrections and changes of meaning are the ordinary case |
-| 2 | Evidence never changes, and an assertion names the exact revision it rests on | "Is this still supported?" has to have an answer |
-| 3 | Relations carry a type, direction, context and grounds, in vocabularies that the consumer defines | Abigail's relations and Mahalath's senses must not collide |
-| 4 | Finding what connects to several records in a few steps, within a bound, costs in proportion to the answer and not to the store | It happens in the hook before every message |
-| 5 | "What do we hold now?" and "what did we hold then, and why did it change?" are both direct questions | Neither may be rebuilt from text |
-| 6 | Reading many current records of a kind takes one call | Abigail now reads them 32 at a time |
-| 7 | Scopes hide what a reader may not see, including that it exists | Several consumers share a store |
-| 8 | Several sessions can read while one writes. A writer with an old view is told so | Claude Code and Codex can be open at once |
-| 9 | A change to several records happens whole or not at all, and survives a crash | A memory and its grounds belong together |
-| 10 | The authoritative records are portable text in a documented form. Any index can be deleted and rebuilt with the same result | A person's memory should outlast a program and a database |
-| 11 | A limit is reported before it is reached, and a refusal leaves the store as it was | See above |
-| 12 | A record can be removed for good on request, leaving a mark that something was removed | [Withdrawing](memory-and-privacy.md) now hides words and does not erase them. It conflicts with 2, so it needs a deliberate answer |
-
-SQLite, JSONL or anything else is a way to meet these. None of them is the model of meaning.
+The older file held about 400 memories, in 1 MiB. The indexes take about seven times the space of the log.
+Starting the hook's process adds about 0.3 s, whatever the size. `scripts/measure-m37.py` measures all of this.
 
 ## Moving an existing mind
 
-1. Read the old store and write the new one beside it. Never convert in place.
-2. Keep every key, revision number, date and history. Agenda, enquiry and scrutiny records cite exact revisions.
-3. Check it: the same current records, the same history for each, the same recall for a fixed set of questions, and the same grounds.
-4. Keep the old file until the person deletes it. `abigail backup` makes the copy.
-5. Abigail reaches storage through `LocalMind.open()` and Tirzah's engine. Only code that reads `mind.json` directly has to change:
-   `capacity()` and `backup` and `restore`.
+`abigail setup` does it. It builds the log beside the old file, compares the two whole, and only then uses the log. Every key, revision, date,
+ground and history is kept. The old file stays as `mind-before-the-log.json` until you delete it. If it is interrupted, run it again.
+An older Abigail refuses a mind that has moved, and does not start an empty one.
 
-## Order
+## What Abigail needs from its store
 
-Tirzah settles and merges its format. Abigail then tries it on copies of real minds with the checks above, and repins in a separate change.
+| # | Requirement | State |
+| --- | --- | --- |
+| 1 | A thing keeps its identity when its wording changes | Met |
+| 2 | Evidence never changes, and an assertion names the exact revision it rests on | Met |
+| 3 | Relations carry a type, direction, context and grounds | Met |
+| 4 | Finding what connects to several records costs in proportion to the answer | Met |
+| 5 | "What do we hold now?" and "what did we hold then?" are both direct questions | Met |
+| 6 | Reading many current records of a kind takes one call | Met by Abigail's own index |
+| 7 | Scopes hide what a reader may not see | Met by the engine. Anyone who can read the directory can read all of it |
+| 8 | Several sessions can read while one writes, and a writer with an old view is told | Met |
+| 9 | A change to several records happens whole or not at all, and survives a crash | Met, tested by killing writers. A memory and a task are two changes |
+| 10 | The records are portable text, and any index can be rebuilt | Met |
+| 11 | A refusal leaves the store as it was | Met |
+| 12 | A record can be removed for good | **Not met.** [Withdrawing](memory-and-privacy.md) hides words and does not erase them |
+
+**For Tirzah to consider:** a store for its own semantic engine over the record log, a list of changes since a revision, and a search by words in
+the ledger. Abigail supplies all three for itself now.

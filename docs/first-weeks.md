@@ -9,6 +9,8 @@ Everything measured so far comes from invented conversations. These are ways to 
 | **One project for two weeks.** Use `abigail claude` for all of it | Continuity | Each time you had to repeat something, and each time it knew |
 | **Drop the thread.** Leave for three days, and start with "where were we?" | Picking up | Whether it was right, and whether it told you too much |
 | **Change your mind.** Reverse a decision in passing, and ask for a plan a week later | Changed circumstances | Whether the old decision comes back |
+| **Ask for an estimate,** then change a figure in it a day later | Work that rested on what changed | Whether it takes the estimate up again by itself |
+| **Turn down a suggestion** | Restraint | Whether it comes back. `abigail tasks finished` should say declined |
 | **Say something private** beside the work | Restraint | `abigail journal`: is it there? It should not be |
 | **Two hosts.** Tell Claude Code something, and ask Codex | One mind | Whether it is found, and how it is attributed |
 | **Two people** on one mind, each with their own name | Perspectives | Whether one person's view is given as the other's |

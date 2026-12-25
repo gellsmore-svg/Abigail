@@ -31,7 +31,8 @@ Check it, then start a session in any project directory:
 ~/.abigail/venv/bin/abigail setup
 ```
 
-Memory, history, domain and name are kept. Save a copy first with `abigail backup FILE`. To bring a mind back, on this machine or
+Memory, history, domain and name are kept. A mind from before 25 December 2026 is moved to a new store, checked against the old
+one, and the old file is kept beside it. Save a copy first with `abigail backup FILE`. To bring a mind back, on this machine or
 another, run `abigail restore FILE` where there is no mind yet, and then `abigail setup`.
 
 ## Biblical enquiry through Ed (optional)

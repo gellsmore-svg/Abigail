@@ -145,6 +145,18 @@ def test_changed_understanding_brings_finished_work_back_as_a_question(mind):
     assert "outcome realised" in history and "reconsideration pertinent" in history
 
 
+def test_a_refinement_asks_again_only_where_it_stands_against_what_was_held(mind):
+    length = keep(mind, "The open day lasts ninety minutes.")
+    work = tasks.open_tasks(mind)
+    task = suggest(work, "Time the open day.", ["abigail"], say(mind, "Time it."), evidence=[length], found="Three parts of thirty.")["task"]
+    keep(mind, "The open day starts at ten.", relates=[{"key": length, "relation": "refines"}])
+    assert work.catch_up() == [] and work.standing(task) == "realised"
+    text = "The open day has to end after an hour."
+    retention.retain(mind, text, "experience", "speaker", {"dissonance": "It was ninety minutes."}, turn=say(mind, text), quote=text,
+                     relates=[{"key": length, "relation": "refines"}])
+    assert work.catch_up() == [task] and work.standing(task) == "to reconsider"
+
+
 def test_an_answer_brings_forward_the_work_that_waited_for_it(mind):
     question = keep(mind, "Is the borehole licensed?", "question", own=True)
     work = tasks.open_tasks(mind)

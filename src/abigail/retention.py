@@ -145,10 +145,10 @@ def _kept(mind, handle: str) -> None:
 def ask(turn: str) -> str:
     """What the mind is told once its answer has been delivered."""
     return (f"The person has your answer. Now settle what this turn leaves to retain, and pass turn '{turn}'. Send every "
-            "retain, define and task call together in one step, retain first. If you told them something would be remembered, retain it. If nothing "
-            "is pertinent, retain nothing. The person sees whatever you write now under your answer, so do not go back to the "
+            "retain, define and task call together in one step, retain first. If you told them something would be remembered, "
+            "retain it. If nothing is pertinent, retain nothing. The person sees whatever you write now under your answer, so do not go back to the "
             "subject: write only 'Noted.' if something was kept, or 'Nothing to note.' if not. If a call is refused, correct "
-            "it, and if it still fails say in one sentence what was not kept.")
+            "it, and if something they said still cannot be kept say in one sentence what was not. A refused task change needs no mention.")
 
 
 def _visible_turn(mind, handle: str) -> dict | None:
@@ -367,7 +367,7 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         if current is None or prior is None:
             return {"status": "refused", "reason": "Only retained understanding can be corrected here."}
         if (attribution is None or attribution != current["attribution"]
-                or (reported_source or "").casefold() != (current.get("reported_source") or "").casefold()):
+                or current.get("reported_source") and (reported_source or "").casefold() != current["reported_source"].casefold()):
             return {"status": "refused", "reason": "That report came from another person or another source, so it is kept. "
                     "Retain a separate challenge or clarification with a relationship."}
         if (alias is not None and engine.read(ADMIN, alias)["payload"]["key"] != key
@@ -595,7 +595,8 @@ for a grounded reusable conceptual contribution, even when its wording changes.
 Judge pertinence qualitatively: intentionality (serves an intent), consequentiality (affects other understanding),
 dissonance (bears on a contradiction), substantiation (fills a significant gap), discrimination (distinguishes
 alternatives). Give a short reason under the dimensions that apply. Retain new independent grounds or a consequential relationship even when the statement recurs.
-Use supersedes only for a speaker correcting their own known report or your own inference.
+Use supersedes when a speaker corrects or updates something they told you, also when the facts themselves have changed, and for your own
+inference. Never use it for another person's report.
 Do not retain small talk, repeats, or material outside the domain. Retaining is memory, not truth: never treat a person's claim as established,
 and never take an external action because something was retained.
 Memory that may bear on a message comes with it. Answer from that, and recall only what you need and do not have.
