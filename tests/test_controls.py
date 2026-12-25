@@ -3,6 +3,8 @@
 import io
 import json
 import os
+import subprocess
+import sys
 import tarfile
 from pathlib import Path
 
@@ -124,8 +126,6 @@ def test_backup_and_restore_bring_back_the_same_mind(mind, monkeypatch, tmp_path
 
 
 def test_a_full_mind_says_so_and_still_recalls(mind, monkeypatch):
-    import sys
-
     key = keep(mind, monkeypatch, "Hana", "The skip comes at eight.")
     before = (mind.home / "mind.json").read_bytes()
     store = sys.modules["tirzah.experimental.semantic_store"]
@@ -159,3 +159,20 @@ def test_a_host_that_can_continue_a_turn_is_asked_once_and_only_if_nothing_was_r
     assert mind.event({**stop, "hook_event_name": "Stop"}) is None  # already settled in the turn
     turn, _ = say(mind, monkeypatch, "Hana", "The gate sticks.", "codex")  # a host that names its turns otherwise
     assert mind.event({"hook_event_name": "Stop", "session_id": "codex", "turn_id": "The gate sticks."}) is None
+
+
+def test_the_commands_run_as_a_person_types_them(mind, monkeypatch, tmp_path):
+    def run(*words):
+        done = subprocess.run([sys.executable, "-m", "abigail.interactive", "--mind", str(mind.home), *words], capture_output=True, text=True)
+        assert done.returncode == 0, done.stderr
+        return done.stdout
+
+    key = keep(mind, monkeypatch, "Hana", "The skip comes at eight.")
+    for name in ("status", "doctor"):
+        seen = json.loads(run(name))
+        assert 0 < seen["store"]["full"] < 0.1 and seen["retention"]["enabled"] and seen["events"]
+    assert key in run("journal")
+    assert json.loads(run("correct", key, "The skip comes at nine."))["status"] == "corrected"
+    assert json.loads(run("show", key))["revision"] == 2
+    assert json.loads(run("withdraw", key))["status"] == "withdrawn" and key not in run("journal")
+    assert json.loads(run("backup", str(tmp_path / "b.tgz")))["status"] == "saved"

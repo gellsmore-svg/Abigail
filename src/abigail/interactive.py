@@ -940,6 +940,8 @@ def main(argv=None):
                 engine.read(READER, ref) for ref in engine.list_latest(READER, PROPOSALS, "work", limit=16)
             ]
         else:
+            from . import retention
+
             data = {
                 "mind": str(mind.home),
                 "paused": mind.paused.exists(),
