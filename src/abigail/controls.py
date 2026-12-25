@@ -6,6 +6,7 @@ file on disk. A withdrawn record is no longer recalled, listed or used as a grou
 
 from __future__ import annotations
 
+import contextlib
 import io
 import json
 import os
@@ -109,14 +110,21 @@ def withdraw_said(mind, key: str, turn: str) -> dict:
 
 
 def backup(mind, target: Path) -> dict:
-    """Copy a whole mind into one file, while nothing is writing to it."""
-    from . import tasks
+    """Copy a whole mind into one file, while nothing is writing to it.
+
+    It needs no supplier, so a copy can still be made after Abigail was upgraded and before 'abigail setup'. The records of
+    the mind and of its tasks are held still with the lock file that Tirzah keeps beside each.
+    """
     from .interactive import exclusive_lock
 
     if target.exists():
         raise ValueError(f"{target} already exists.")
-    _, engine = mind.open()
-    with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"), engine.store.reading(), tasks.reading(mind):
+    if not mind.profile.is_file():
+        raise ValueError(f"There is no mind at {mind.home}.")
+    with contextlib.ExitStack() as holding:
+        for lock in ("authority.lock", "init.lock", "log/lock", "tasks/lock"):
+            if (mind.home / lock).parent.is_dir():
+                holding.enter_context(exclusive_lock(mind.home / lock))
         held = io.BytesIO()
         with tarfile.open(fileobj=held, mode="w:gz") as archive:
             for path in sorted(mind.home.rglob("*")):

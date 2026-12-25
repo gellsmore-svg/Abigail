@@ -1,11 +1,13 @@
 """What a person can do to a mind's memory, and what the mind says when it is full or broken."""
 
+import fcntl
 import io
 import json
 import os
 import subprocess
 import sys
 import tarfile
+import threading
 from pathlib import Path
 
 import pytest
@@ -123,6 +125,23 @@ def test_backup_and_restore_bring_back_the_same_mind(mind, monkeypatch, tmp_path
     with pytest.raises(ValueError, match="not a backup"):
         controls.restore(LocalMind(tmp_path / "third"), tmp_path / "wrong.tgz")
     assert not (tmp_path / "third").exists() or not any((tmp_path / "third").iterdir())
+
+
+def test_a_copy_can_be_made_before_the_suppliers_are_updated(mind, monkeypatch, tmp_path):
+    keep(mind, monkeypatch, "Hana", "The skip comes at eight.")
+    profile = json.loads(mind.profile.read_text())
+    mind.profile.write_text(json.dumps({**profile, "tirzah": str(tmp_path / "gone"), "suppliers": {}}))
+    writing = threading.Event()
+    with open(mind.log / "lock", "a+") as held:  # as Tirzah does while it writes
+        fcntl.flock(held, fcntl.LOCK_EX)
+        saving = threading.Thread(target=lambda: (controls.backup(LocalMind(mind.home), tmp_path / "saved.tgz"), writing.set()))
+        saving.start()
+        assert not writing.wait(0.3)
+    saving.join(10)
+    with tarfile.open(tmp_path / "saved.tgz") as archive:
+        assert archive.extractfile("log/records.jsonl").read() == (mind.log / "records.jsonl").read_bytes()
+    with pytest.raises(ValueError, match="no mind"):
+        controls.backup(LocalMind(tmp_path / "none"), tmp_path / "none.tgz")
 
 
 def test_a_full_disk_is_reported_and_leaves_the_mind_as_it_was(mind, monkeypatch):

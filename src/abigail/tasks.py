@@ -1009,16 +1009,6 @@ class Tasks:
         return not late or self.held["tasks"][task]["created_at"][:19] < at[:19]
 
 
-@contextmanager
-def reading(mind):
-    """Hold the tasks as they are, if there are any and their supplier is here."""
-    if not begun(mind) or not root(mind):
-        yield
-        return
-    with open_tasks(mind).store.log.reading():
-        yield
-
-
 def arising(mind, kind: str, identifier: str) -> list[dict]:
     """The tasks that arose from something in this mind, if there are any tasks."""
     if not begun(mind) or not root(mind):
