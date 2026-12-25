@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import agenda, enquiry, installer, optional, retention, suppliers
+from . import agenda, controls, enquiry, installer, optional, retention, suppliers
 from .interactive import ADMIN, MEMORY, READER, LocalMind, atomic, exclusive_lock
 
 COGNITION = ("mahalath", "milcah", "deborah")
@@ -124,7 +124,7 @@ def claude_command(mind: LocalMind, arguments=()) -> list[str]:
     files = mind.claude_files(mind.home / "host" / "claude", **_ready(mind))
     allowed = ",".join("mcp__abigail__abigail_" + name for name in
                        ("recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny",
-                        "finish_scrutiny", *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide"))
+                        "finish_scrutiny", "withdraw", *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide"))
     # The = forms matter: the host reads a separate word after these options as another value.
     return ["claude", f"--mcp-config={files['mcp']}", f"--settings={files['settings']}",
             f"--append-system-prompt-file={files['guidance']}", f"--allowedTools={allowed}", *arguments]
@@ -190,10 +190,18 @@ def commands(actions) -> None:
     second.add_argument("--project", type=Path, default=Path.cwd())
     actions.add_parser("journal", help="Read what this mind retained lately.").add_argument(
         "--limit", type=int, default=20)
+    for name, help_text in (("show", "Read one memory with its grounds and earlier versions."),
+                            ("correct", "Put one memory right."), ("withdraw", "Stop using one memory.")):
+        command = actions.add_parser(name, help=help_text)
+        command.add_argument("key")
+        if name == "correct":
+            command.add_argument("statement")
+    actions.add_parser("backup", help="Save this mind in one file.").add_argument("file", type=Path)
+    actions.add_parser("restore", help="Bring a mind back from a backup.").add_argument("file", type=Path)
     agenda.commands(actions)
 
 
-ACTIONS = ("setup", "claude", "codex", "journal", "agenda")
+ACTIONS = ("setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
 
 
 def execute(mind: LocalMind, args, rest) -> None:
@@ -204,6 +212,12 @@ def execute(mind: LocalMind, args, rest) -> None:
                                    directory=args.suppliers, ed=args.ed, corpus=args.ed_corpus), indent=2, ensure_ascii=False))
         elif args.action == "agenda":
             print(json.dumps(agenda.execute(mind, args), indent=2, ensure_ascii=False))
+        elif args.action in ("show", "withdraw"):
+            print(json.dumps(getattr(controls, args.action)(mind, args.key), indent=2, ensure_ascii=False))
+        elif args.action == "correct":
+            print(json.dumps(controls.correct(mind, args.key, args.statement), indent=2, ensure_ascii=False))
+        elif args.action in ("backup", "restore"):
+            print(json.dumps(getattr(controls, args.action)(mind, args.file.expanduser()), indent=2))
         elif args.action == "claude":
             claude(mind, rest)
         elif args.action == "codex":

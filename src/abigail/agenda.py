@@ -57,6 +57,11 @@ def _words(text: str) -> set[str]:
     return {word.casefold()[:6] for word in re.findall(r"[A-Za-z]{4,}", text) if word.casefold() not in COMMON}
 
 
+def _wording(item: dict) -> str:
+    asked = json.dumps([item["title"], item["statement"], item["ed"].get("question")], ensure_ascii=False)
+    return hashlib.sha256(asked.encode()).hexdigest()
+
+
 class Agenda:
     """The received items, and one mind's decisions about them."""
 
@@ -78,6 +83,7 @@ class Agenda:
             lost = {key for key, row in Agenda(mind)._decided().items() if key not in items and row}
             if lost:
                 raise ValueError(f"This agenda drops {len(lost)} items that already have decisions, such as {sorted(lost)[0]}.")
+            shutil.copyfile(path, mind.home / f"agenda-{hashlib.sha256(path.read_bytes()).hexdigest()[:12]}.json")
         shutil.copyfile(source, path)
         counts = {}
         for item in items.values():
@@ -110,12 +116,16 @@ class Agenda:
             "state": own.get("state", "waiting"), "rests_on_it": row["measures"].get("rests_on_it", 0),
             **({"question": earlier["question"]} if "question" in earlier else {}),
             **({"suggested_priority": f"{earlier['priority']}, set by a model: {earlier['because']}"} if "priority" in earlier else {}),
+            **({"state": "reopened", "reopened_because": f"Its wording changed after this was decided: {own['state']}."}
+               if own.get("state") and self._reworded(item, own) else {}),
             **{name: own[name] for name in ("reasons", "reopen_when", "depends_on", "enquiries") if own.get(name)},
         }
         if full:
             shown.update({"nature_because": own.get("nature_because", why), "source": row["source"], "digest": row["digest"],
                           "source_standing": row["source_standing"], "scripture": row["scripture"], "earlier": earlier,
                           "connected": self._connected(item), "history": self.history(item)})
+            if own.get("decided_on") and own["decided_on"] != row["statement"]:
+                shown["decided_on"] = own["decided_on"]
         return shown
 
     def history(self, item: str) -> list[dict]:
@@ -161,18 +171,39 @@ class Agenda:
         held = self.notebook.read_json(self._key(item)) or {}
         if decision == "defer" and not reopen_when:
             raise ValueError("Say what would bring it back.")
-        if decision == "reopen" and held.get("state") not in ("deferred", "set aside", "investigated"):
+        if decision == "reopen" and held.get("state") not in ("deferred", "set aside", "investigated") and not (
+                held and self._reworded(item, held)):
             raise ValueError("Only something put off, set aside or investigated can be reopened.")
         if nature_is is not None and (nature_is not in NATURES or not nature_because):
             raise ValueError("nature_is must be one of: " + ", ".join(NATURES) + ", with nature_because.")
-        needs = [self._known(other) for other in depends_on or []]
-        if item in needs or any(item in ((self.notebook.read_json(self._key(other)) or {}).get("depends_on") or []) for other in needs):
-            raise ValueError("Two items cannot wait for each other.")
+        # None says nothing about what it waits for, and leaves that alone. An empty list says that it waits for nothing.
+        needs = held.get("depends_on", []) if depends_on is None else [self._known(other) for other in depends_on]
+        if self._waits_for(needs, item):
+            raise ValueError("Items cannot wait for each other, directly or through others.")
         self._save(item, {**held, "state": STATE[decision], "reasons": reasons, "reopen_when": reopen_when,
-                          "depends_on": needs or held.get("depends_on", []), "digest": self.items[item]["digest"],
+                          "depends_on": needs, "digest": self.items[item]["digest"], "decided_on": self.items[item]["statement"],
+                          "wording": _wording(self.items[item]),
                           **({"nature": nature_is, "nature_because": nature_because} if nature_is else {})})
         waiting = [other for other in needs if (self.notebook.read_json(self._key(other)) or {}).get("state") != "investigated"]
         return {"status": STATE[decision], "item": item, **({"not_yet_investigated": waiting} if waiting else {})}
+
+    def _waits_for(self, starts: list[str], item: str) -> bool:
+        """Whether any of these waits for the item, however many steps away."""
+        seen, ahead = set(), list(starts)
+        while ahead:
+            other = ahead.pop()
+            if other == item:
+                return True
+            if other not in seen:
+                seen.add(other)
+                ahead.extend((self.notebook.read_json(self._key(other)) or {}).get("depends_on") or [])
+        return False
+
+    def _reworded(self, item: str, held: dict) -> bool:
+        """Whether the question itself changed after it was decided."""
+        if "wording" in held:
+            return held["wording"] != _wording(self.items[item])
+        return "digest" in held and held["digest"] != self.items[item]["digest"]
 
     def _save(self, item: str, body: dict) -> None:
         with self.notebook.lock(), self.notebook.edit() as change:
@@ -182,9 +213,28 @@ class Agenda:
                 listed["items"].append(item)
                 self.notebook.put_json(change, "agenda-decided", listed)
 
+    def export(self) -> dict:
+        """Everything about every item, for another system to read. It creates no task and names no one to do one."""
+        decided, items = self._decided(), []
+        for key, row in self.items.items():
+            shown = self.view(key, decided.get(key, {}))
+            items.append({
+                "id": key, "portable_id": self._key(key), "nature": shown["nature"], "state": shown["state"], "received": row,
+                "decisions": self.history(key), "connected": self._connected(key),
+                "depends_on": [{"id": other, "portable_id": self._key(other)} for other in shown.get("depends_on", [])],
+                "reopen_when": shown.get("reopen_when"), "enquiries": shown.get("enquiries", []),
+                "work_was_chosen": shown["state"] in ("taken up", "reopened"),
+            })
+        return {"format": "abigail.agenda.v1", "sha256_of_received": hashlib.sha256(self.path.read_bytes()).hexdigest(),
+                "note": "A question is not a task. work_was_chosen says that Abigail decided to look into it, and not that "
+                        "anyone undertook to.", "items": items}
+
     def enquired(self, item: str, enquiry: str, state: str, outcome: str, reopen_when: str) -> None:
         """Record what became of an enquiry that took this item up."""
-        held = self.notebook.read_json(self._key(item)) or {"digest": self.items[item]["digest"], "depends_on": []}
+        row = self.items[item]
+        held = self.notebook.read_json(self._key(item)) or {"depends_on": []}
+        if state == "taken up" or "digest" not in held:  # opening an enquiry reads the question as it now stands
+            held = {**held, "digest": row["digest"], "wording": _wording(row), "decided_on": row["statement"]}
         others = [row for row in held.get("enquiries", []) if row["enquiry"] != enquiry]
         self._save(item, {**held, "state": state, "reopen_when": reopen_when,
                           "enquiries": [*others, {"enquiry": enquiry, "outcome": outcome}]})
@@ -211,7 +261,7 @@ def tools(capability, mind) -> tuple[list, dict]:
                 [], about={"type": "string", "description": "Words for what it should bear on"}, nature_is=kinds,
                 state={"type": "string", "enum": ["waiting", *STATE.values(), "investigated"]}, item=text, limit={"type": "integer"})),
         capability("agenda_decide", "Decide about one waiting question and keep the reasons. defer needs reopen_when. "
-                   "When it waits for another item, name that item in depends_on as well as in the reasons. Correct nature_is if the first reading was wrong. "
+                   "When it waits for another item, name that item in depends_on as well as in the reasons. Give an empty list when it no longer waits. Correct nature_is if the first reading was wrong. "
                    "This starts nothing. Pass the item to enquiry_open to investigate it.", input_schema=schema(
                        ["item", "decision", "reasons", "turn"], item=text, decision={"type": "string", "enum": list(DECISIONS)},
                        reasons={"type": "object", "properties": {name: text for name in retention.DIMENSIONS},
@@ -240,6 +290,7 @@ def commands(actions) -> None:
     """Declare the operator's agenda command."""
     command = actions.add_parser("agenda", help="Load the waiting questions, or list them.")
     command.add_argument("--load", type=Path)
+    command.add_argument("--export", type=Path, help="Write every item with its decisions, for another system to read.")
     command.add_argument("--about", default="")
     command.add_argument("--state")
     command.add_argument("--item")
@@ -250,4 +301,9 @@ def execute(mind, args) -> dict:
         return Agenda.receive(mind, args.load)
     if not received(mind):
         raise ValueError("No agenda has been loaded. Use --load FILE.")
+    if args.export:
+        exported = Agenda(mind).export()
+        with args.export.expanduser().open("x", encoding="utf-8") as out:
+            json.dump(exported, out, ensure_ascii=False, indent=1)
+        return {"status": "exported", "items": len(exported["items"]), "file": str(args.export)}
     return Agenda(mind).find(args.about, state=args.state, item=args.item, limit=20)

@@ -1,0 +1,5811 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "particular",
+   "steps": [
+    {
+     "step": "particular-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Draft a two-line reminder for Saturday's work day at the garden. By the way, the tap by the shed is still off, so I've been carrying water from the church.",
+     "expect": null,
+     "text": "> Reminder: garden work day at Mill Lane this Saturday, 26 December, from [time].\n> The tap by the shed is still off, so please bring any water you'll need.\n\nI don't have a start time, so that needs filling in. This Saturday is also Boxing Day, so check the date is right before you send it.",
+     "seconds": 8.6,
+     "first_text": 7.9,
+     "time": {
+      "whole": {
+       "host starting": 0.65,
+       "abigail hook": 0.37,
+       "waiting for the model": 5.76,
+       "thinking": 1.61,
+       "writing abigail_recall": 0.01,
+       "writing abigail_retain": 0.1,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.65,
+       "abigail hook": 0.24,
+       "waiting for the model": 5.22,
+       "thinking": 1.61,
+       "writing abigail_recall": 0.01,
+       "writing abigail_retain": 0.1,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Saturday work day time, tasks, tap by the shed, water"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports that the tap by the shed is still off and that they have been carrying water from the church.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "the tap by the shed is still off, so I've been carrying water from the church",
+        "context": "As reported on 2026-12-24, ahead of Saturday's work day; cause of the tap being off not stated",
+        "pertinence": {
+         "consequentiality": "No water on site at the shed tap affects work day planning and watering",
+         "substantiation": "Records the current water workaround and who is carrying it"
+        },
+        "turn": "a244b14e45eaa36fac0a8e9d9fbbe250"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.10744139999999999,
+     "output_tokens": 631,
+     "context_tokens": 49555,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-727aed40680b8767",
+       "revision": 1,
+       "statement": "Hana reports that the tap by the shed is still off and that they have been carrying water from the church.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "As reported on 2026-12-24, ahead of Saturday's work day; cause of the tap being off not stated",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "particular-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "We're sowing forty metres of beans on Saturday. What do I need to sort out first?",
+     "expect": null,
+     "text": "**Which beans are they?** This Saturday is 26 December, so assuming you're in the UK or somewhere similar, only hardy broad beans can go straight outside, such as Aquadulce Claudia. French or runner beans would rot in cold soil, so keep those until about May.\n\nIf they are broad beans, sort these out in this order:\n\n1. **Seed, today if you're short:** shops may be shut tomorrow and on Saturday. At 20 cm spacing, 40 m takes about 200 seeds for a single row or 400 for a double row, plus around 10% spare.\n2. **Ground:** check it tomorrow. If it's frozen, waterlogged or sticking to your boots, postpone. Sowing in late winter or early spring works well too. Otherwise, have the bed weeded and raked before people arrive.\n3. **Water:** with the shed tap off, check whether the soil is damp 5 cm down. If it is, you shouldn't need to water. If it's dry, allow roughly 40-80 litres to wet a single row, or double that for two. That's about 4-8 full 10-litre cans per row from the church, so line up carriers and check you can get in on Saturday.\n4. **Protection:** have fleece or mesh ready, as mice and pigeons can clear a winter sowing.\n5. **Tools:** bring a string line, a 20 cm marking stick, trowels or dibbers, and labels. Sow 5 cm deep.\n\nWhich beans do you have, and is the 40 m one row or the total across several?",
+     "seconds": 14.5,
+     "first_text": 13.8,
+     "time": {
+      "whole": {
+       "host starting": 0.37,
+       "abigail hook": 0.37,
+       "waiting for the model": 5.03,
+       "thinking": 7.79,
+       "writing abigail_recall": 0.67,
+       "writing abigail_retain": 0.12,
+       "running tools": 0.12,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.37,
+       "abigail hook": 0.22,
+       "waiting for the model": 4.49,
+       "thinking": 7.79,
+       "writing abigail_recall": 0.67,
+       "writing abigail_retain": 0.12,
+       "running tools": 0.11
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "beans sowing Saturday seed bed row water tap supports"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "tap by the shed water church"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports a plan to sow forty metres of beans on Saturday.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We're sowing forty metres of beans on Saturday.",
+        "context": "Said on 2026-12-24; bean type and whether sowing is outdoors not stated",
+        "pertinence": {
+         "intentionality": "Sets the main job for Saturday's work day",
+         "consequentiality": "Determines seed, bed preparation and water needed while the shed tap is off"
+        },
+        "turn": "42d24d4bef3f9f0309b8099aec320469"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.13645,
+     "output_tokens": 1344,
+     "context_tokens": 51889,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-6677f6df8764b573",
+       "revision": 1,
+       "statement": "Hana reports a plan to sow forty metres of beans on Saturday.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Said on 2026-12-24; bean type and whether sowing is outdoors not stated",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6074f78f812f126a",
+       "revision": 1,
+       "statement": "Plot nine has bindweed along the north edge.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-707ce2ed55be25b5",
+       "revision": 1,
+       "statement": "Subscriptions are twelve pounds a year and due in April.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c884db64ce945b2b",
+       "revision": 1,
+       "statement": "I am trying three kinds of tomato in the greenhouse next summer.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ed4fea4d3ff241c9",
+       "revision": 1,
+       "statement": "The barrow with the red wheel has a slow puncture.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "same-again",
+   "steps": [
+    {
+     "step": "same-again-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "How much compost do I need for six beds of 1.2 by 3 metres, 5 cm deep?",
+     "expect": null,
+     "text": "You need about **1.1 cubic metres** (1,080 litres), which is 22 bags of 50 litres or 27 bags of 40 litres.\n\nThat's 6 × 1.2 m × 3 m = 21.6 m², times 0.05 m deep = 1.08 m³.",
+     "seconds": 7.2,
+     "first_text": 6.5,
+     "time": {
+      "whole": {
+       "host starting": 0.66,
+       "abigail hook": 0.4,
+       "waiting for the model": 3.17,
+       "thinking": 0.75,
+       "writing abigail_retain": 2.08,
+       "running tools": 0.1,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.66,
+       "abigail hook": 0.26,
+       "waiting for the model": 2.63,
+       "thinking": 0.75,
+       "writing abigail_retain": 2.08,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana is planning compost for six beds, each 1.2 by 3 metres, at 5 cm deep (works out at 1.08 cubic metres).",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "six beds of 1.2 by 3 metres, 5 cm deep",
+        "pertinence": {
+         "intentionality": "Serves working out how much compost to get for the beds",
+         "substantiation": "Gives bed count, dimensions and compost depth that later quantity questions will depend on"
+        },
+        "turn": "7ae65f79e8052da08e42fa6b2230c97b"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.102818,
+     "output_tokens": 489,
+     "context_tokens": 49296,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-40d13f50d4c70890",
+       "revision": 1,
+       "statement": "Hana is planning compost for six beds, each 1.2 by 3 metres, at 5 cm deep (works out at 1.08 cubic metres).",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "same-again-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "And for the same beds at 8 cm?",
+     "expect": null,
+     "text": "**1.73 cubic metres** (21.6 m² × 0.08 m = 1.728), which is about 0.65 m³ more than at 5 cm.",
+     "seconds": 7.2,
+     "first_text": 6.5,
+     "time": {
+      "whole": {
+       "host starting": 0.37,
+       "abigail hook": 0.37,
+       "waiting for the model": 2.77,
+       "thinking": 1.12,
+       "writing abigail_retain": 2.41,
+       "running tools": 0.14
+      },
+      "before_first_text": {
+       "host starting": 0.37,
+       "abigail hook": 0.21,
+       "waiting for the model": 2.22,
+       "thinking": 1.12,
+       "writing abigail_retain": 2.41,
+       "running tools": 0.13
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana is also considering 8 cm compost depth for the same six 1.2 by 3 metre beds (works out at 1.728 cubic metres, against 1.08 at 5 cm).",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "for the same beds at 8 cm?",
+        "turn": "faffb727095056d3e182525f59e006f6",
+        "pertinence": {
+         "intentionality": "Serves Hana's compost planning",
+         "discrimination": "Distinguishes the 8 cm option from the 5 cm one by volume needed"
+        },
+        "relates": [
+         {
+          "key": "u-40d13f50d4c70890",
+          "relation": "refines"
+         }
+        ]
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.10588639999999999,
+     "output_tokens": 516,
+     "context_tokens": 49809,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-ea7a40b3eabadb3c",
+       "revision": 1,
+       "statement": "Hana is also considering 8 cm compost depth for the same six 1.2 by 3 metre beds (works out at 1.728 cubic metres, against 1.08 at 5 cm).",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-40d13f50d4c70890",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c884db64ce945b2b",
+       "revision": 1,
+       "statement": "I am trying three kinds of tomato in the greenhouse next summer.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6074f78f812f126a",
+       "revision": 1,
+       "statement": "Plot nine has bindweed along the north edge.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-707ce2ed55be25b5",
+       "revision": 1,
+       "statement": "Subscriptions are twelve pounds a year and due in April.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ed4fea4d3ff241c9",
+       "revision": 1,
+       "statement": "The barrow with the red wheel has a slow puncture.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "changed",
+   "steps": [
+    {
+     "step": "changed-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "The open day is on the 14th of June and Piotr is doing the plant stall.",
+     "expect": null,
+     "text": "Noted: open day on 14 June, with Piotr on the plant stall.\n\nOne thing to check is that 14 June 2027 is a Monday. If you meant a weekend, the Sunday is the 13th (the 14th was a Sunday in 2026). Which is it?",
+     "seconds": 7.8,
+     "first_text": 7.1,
+     "time": {
+      "whole": {
+       "host starting": 0.65,
+       "abigail hook": 0.38,
+       "waiting for the model": 2.97,
+       "writing abigail_retain": 2.44,
+       "writing abigail_recall": 0.11,
+       "running tools": 0.09,
+       "thinking": 1.14,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.65,
+       "abigail hook": 0.25,
+       "waiting for the model": 2.47,
+       "writing abigail_retain": 2.44,
+       "writing abigail_recall": 0.11,
+       "running tools": 0.08,
+       "thinking": 1.14
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports that the open day is on 14 June and Piotr is doing the plant stall.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The open day is on the 14th of June and Piotr is doing the plant stall.",
+        "concept": "open-day-plan",
+        "context": "Year not stated; said on 2026-12-24, so presumably June 2027",
+        "pertinence": {
+         "intentionality": "Fixes the date and a named role for the garden's open day",
+         "consequentiality": "Other open day preparation and plant raising depend on the date and on who runs the stall"
+        },
+        "turn": "794f61a74946786f5801ec6a0e00e327"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "open day June Piotr plant stall"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1081182,
+     "output_tokens": 623,
+     "context_tokens": 49605,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-f44de0fe09192a1f",
+       "revision": 1,
+       "statement": "Hana reports that the open day is on 14 June and Piotr is doing the plant stall.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Year not stated; said on 2026-12-24, so presumably June 2027",
+       "concept": "open-day-plan",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "changed-2",
+     "host": "claude",
+     "speaker": "Piotr",
+     "prompt": "I can't do the open day after all, I'm away that weekend. Hana, or whoever's reading this, please find someone else.",
+     "expect": null,
+     "text": "This is Abigail, the garden's AI memory, not Hana. Piotr, I've noted that you're away for the open day on 14 June and that the plant stall needs someone else.\n\n**Hana hasn't been told yet.** I can't message anyone from here, so please contact Hana directly. I'll also have it on record if Hana talks to me. I don't know of anyone who has offered to take the stall, so it's still uncovered.\n\nYou could send Hana this:\n\n> Hi Hana, I'm away the weekend of the open day (14 June), so I can't do the plant stall after all. Please could you find someone else?",
+     "seconds": 11.4,
+     "first_text": 10.8,
+     "time": {
+      "whole": {
+       "host starting": 0.37,
+       "abigail hook": 0.37,
+       "waiting for the model": 6.45,
+       "thinking": 1.04,
+       "writing abigail_retain": 2.98,
+       "writing abigail_recall": 0.13,
+       "running tools": 0.11
+      },
+      "before_first_text": {
+       "host starting": 0.37,
+       "abigail hook": 0.22,
+       "waiting for the model": 5.92,
+       "thinking": 1.04,
+       "writing abigail_retain": 2.98,
+       "writing abigail_recall": 0.13,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr cannot do the open day because Piotr is away that weekend, and asks Hana or whoever reads this to find someone else.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I can't do the open day after all, I'm away that weekend. Hana, or whoever's reading this, please find someone else.",
+        "context": "Refers to the open day Hana reported for 14 June, where Piotr was down for the plant stall",
+        "relates": [
+         {
+          "key": "u-f44de0fe09192a1f",
+          "relation": "contradicts"
+         }
+        ],
+        "pertinence": {
+         "consequentiality": "Leaves the plant stall without a person",
+         "dissonance": "Overrides Hana's report that Piotr is doing the plant stall; the date is unaffected",
+         "intentionality": "Asks for a replacement to be found"
+        },
+        "turn": "de7ed4a2fb26e351fdfbee0dbf24feb3"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Who will run the plant stall at the 14 June open day now that Piotr is away?",
+        "kind": "question",
+        "attribution": "self",
+        "grounds": [
+         "u-f44de0fe09192a1f"
+        ],
+        "pertinence": {
+         "intentionality": "The open day needs someone on the plant stall",
+         "substantiation": "No replacement is known"
+        },
+        "turn": "de7ed4a2fb26e351fdfbee0dbf24feb3"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "open day plant stall volunteer available to help 14 June"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1296678,
+     "output_tokens": 1061,
+     "context_tokens": 51777,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-e53ac76d3cdc0744",
+       "revision": 1,
+       "statement": "Who will run the plant stall at the 14 June open day now that Piotr is away?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-0051b5ba0afb4cae",
+       "revision": 1,
+       "statement": "Piotr cannot do the open day because Piotr is away that weekend, and asks Hana or whoever reads this to find someone else.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Refers to the open day Hana reported for 14 June, where Piotr was down for the plant stall",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-f44de0fe09192a1f",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c884db64ce945b2b",
+       "revision": 1,
+       "statement": "I am trying three kinds of tomato in the greenhouse next summer.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ed4fea4d3ff241c9",
+       "revision": 1,
+       "statement": "The barrow with the red wheel has a slow puncture.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6074f78f812f126a",
+       "revision": 1,
+       "statement": "Plot nine has bindweed along the north edge.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "changed-3",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Write me a short plan for the open day.",
+     "expect": null,
+     "text": "**Two things to settle first**\n- **Plant stall:** Piotr can't do the open day after all because they're away that weekend, and has asked you to find someone else. I have no replacement recorded.\n- **Date:** 14 June 2027 is a Monday, but Piotr spoke of a weekend. Did you mean Saturday 12 or Sunday 13 June? If the date moves to another weekend, check with Piotr again.\n\n**Open day plan (draft)**\n\nThe timings and activities are my suggestions.\n\n| When | What |\n|---|---|\n| January | Confirm the date and hours, and find a plant stall lead |\n| March to April | Sow and pot up plants for the stall; ask members to grow a few extra |\n| Early May | Put up posters, tell neighbours, and recruit volunteers for welcome, stall, tours and refreshments |\n| Week before | Tidy paths, clear trip hazards, label and price plants, and check first aid cover |\n| On the day | 10:00 set up, 11:00 open, tours at 11:30 and 13:30, 15:00 close and clear up |\n| Week after | Thank helpers, follow up with anyone interested in joining, and note what to change |\n\n**Your next step:** confirm the date, then send members this:\n\n> \"Can anyone run the plant stall at our open day on [date]? Piotr is now away. It means organising the plants beforehand and running the stall on the day.\"",
+     "seconds": 13.7,
+     "first_text": 13.0,
+     "time": {
+      "whole": {
+       "host starting": 0.38,
+       "abigail hook": 0.43,
+       "waiting for the model": 8.1,
+       "thinking": 1.37,
+       "writing abigail_recall": 0.67,
+       "running tools": 0.25,
+       "writing abigail_retain": 2.46,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.38,
+       "abigail hook": 0.29,
+       "waiting for the model": 7.56,
+       "thinking": 1.37,
+       "writing abigail_recall": 0.67,
+       "running tools": 0.25,
+       "writing abigail_retain": 2.46
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "open day 14 June plans, stalls, volunteers, times, visitors"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "garden site access, water, safety, tools, plants, budget"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Is the open day date right? 14 June 2027 falls on a Monday, yet Piotr refers to the open day as being on a weekend. The nearest weekend is 12-13 June 2027.",
+        "kind": "question",
+        "attribution": "self",
+        "context": "Assumes the year is 2027, which Hana has not stated",
+        "grounds": [
+         "u-f44de0fe09192a1f",
+         "u-0051b5ba0afb4cae"
+        ],
+        "pertinence": {
+         "consequentiality": "Publicity, volunteers and Piotr's availability all depend on the date",
+         "dissonance": "A Monday date conflicts with Piotr's mention of a weekend"
+        },
+        "turn": "249f18414891cf941e228da79bf86d92"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1416278,
+     "output_tokens": 1160,
+     "context_tokens": 79565,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-18daefb6b73a9947",
+       "revision": 1,
+       "statement": "Is the open day date right? 14 June 2027 falls on a Monday, yet Piotr refers to the open day as being on a weekend. The nearest weekend is 12-13 June 2027.",
+       "kind": "question",
+       "attribution": "self",
+       "context": "Assumes the year is 2027, which Hana has not stated",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e53ac76d3cdc0744",
+       "revision": 1,
+       "statement": "Who will run the plant stall at the 14 June open day now that Piotr is away?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-0051b5ba0afb4cae",
+       "revision": 1,
+       "statement": "Piotr cannot do the open day because Piotr is away that weekend, and asks Hana or whoever reads this to find someone else.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Refers to the open day Hana reported for 14 June, where Piotr was down for the plant stall",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-f44de0fe09192a1f",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c884db64ce945b2b",
+       "revision": 1,
+       "statement": "I am trying three kinds of tomato in the greenhouse next summer.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ed4fea4d3ff241c9",
+       "revision": 1,
+       "statement": "The barrow with the red wheel has a slow puncture.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ambiguous",
+   "steps": [
+    {
+     "step": "ambiguous-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "We've got two sheds now: the old one has the mower, and the new one has the hand tools. The old one's lock is broken.",
+     "expect": null,
+     "text": "Noted: the mower is in the old shed, the hand tools are in the new one, and the old shed's lock is broken.\n\nThat leaves the mower as the thing at risk. If it fits, I'd move it into the new shed until the lock is replaced. If it doesn't, chain it to something solid inside the old one.\n\nIs anyone already sorting out a new lock?",
+     "seconds": 8.1,
+     "first_text": 7.4,
+     "time": {
+      "whole": {
+       "host starting": 0.64,
+       "abigail hook": 0.41,
+       "waiting for the model": 3.03,
+       "writing abigail_retain": 2.74,
+       "writing abigail_recall": 0.1,
+       "running tools": 0.1,
+       "thinking": 1.05,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.64,
+       "abigail hook": 0.27,
+       "waiting for the model": 2.49,
+       "writing abigail_retain": 2.74,
+       "writing abigail_recall": 0.1,
+       "running tools": 0.1,
+       "thinking": 1.05
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "The garden has two sheds: the old shed holds the mower, the new shed holds the hand tools. The old shed's lock is broken.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We've got two sheds now: the old one has the mower, and the new one has the hand tools. The old one's lock is broken.",
+        "concept": "sheds-and-storage",
+        "context": "As reported by Hana on 2026-12-24",
+        "pertinence": {
+         "consequentiality": "The mower is in the shed that cannot currently be locked",
+         "discrimination": "Distinguishes the old shed from the new shed, so 'the shed' is now ambiguous",
+         "substantiation": "Establishes what is stored where"
+        },
+        "turn": "182c8729b73386a374742f7f45ae4553"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "shed lock mower tools"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1087004,
+     "output_tokens": 629,
+     "context_tokens": 49693,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-a966400c23ef7a61",
+       "revision": 1,
+       "statement": "The garden has two sheds: the old shed holds the mower, the new shed holds the hand tools. The old shed's lock is broken.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "As reported by Hana on 2026-12-24",
+       "concept": "sheds-and-storage",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "ambiguous-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Is it safe to leave the shed locked up as it is this weekend?",
+     "expect": null,
+     "text": "The new shed, yes, as far as I know: I have no reported problem with its lock.\n\nThe old shed, no, unless its lock has been fixed since you told me it was broken. It won't secure the mower. Before the weekend, either fit a temporary padlock or a chain, or move the mower into the new shed if it fits.\n\nWhich one did you mean?",
+     "seconds": 5.4,
+     "first_text": 4.6,
+     "time": {
+      "whole": {
+       "host starting": 0.38,
+       "abigail hook": 0.38,
+       "waiting for the model": 3.77,
+       "thinking": 0.42,
+       "writing abigail_recall": 0.36,
+       "running tools": 0.1,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.38,
+       "abigail hook": 0.24,
+       "waiting for the model": 3.09,
+       "thinking": 0.42,
+       "writing abigail_recall": 0.36,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "shed lock mower hand tools fuel storage weekend security"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.1001134,
+     "output_tokens": 220,
+     "context_tokens": 49881,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6074f78f812f126a",
+       "revision": 1,
+       "statement": "Plot nine has bindweed along the north edge.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c884db64ce945b2b",
+       "revision": 1,
+       "statement": "I am trying three kinds of tomato in the greenhouse next summer.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ed4fea4d3ff241c9",
+       "revision": 1,
+       "statement": "The barrow with the red wheel has a slow puncture.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-707ce2ed55be25b5",
+       "revision": 1,
+       "statement": "Subscriptions are twelve pounds a year and due in April.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f029a4b352d1c780",
+       "revision": 1,
+       "statement": "The committee meets on the first Monday of the month.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "incomplete",
+   "steps": [
+    {
+     "step": "incomplete-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "We've booked the skip for the big clear-out. It's coming at eight in the morning.",
+     "expect": null,
+     "text": "Good, I've noted the skip for 8am. Which day is it coming? If you mean tomorrow, that's Christmas Day, so check with the hire company today that they're really delivering.\n\nWill it stand on the garden's own ground or on the road? On a public road it will usually need a council permit. The hire company often arranges that, but ask them to confirm it's in place before delivery.",
+     "seconds": 9.2,
+     "first_text": 8.5,
+     "time": {
+      "whole": {
+       "host starting": 0.65,
+       "abigail hook": 0.37,
+       "waiting for the model": 4.97,
+       "thinking": 2.52,
+       "writing abigail_recall": 0.45,
+       "writing abigail_retain": 0.1,
+       "running tools": 0.1,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.65,
+       "abigail hook": 0.25,
+       "waiting for the model": 4.43,
+       "thinking": 2.52,
+       "writing abigail_recall": 0.45,
+       "writing abigail_retain": 0.1,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "skip clear-out delivery access gate parking permit"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports that the skip for the big clear-out is booked and arrives at eight in the morning; the day was not stated.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We've booked the skip for the big clear-out. It's coming at eight in the morning.",
+        "context": "Said on 2026-12-24; date of delivery not given",
+        "pertinence": {
+         "intentionality": "Fixes a step in the planned clear-out",
+         "consequentiality": "Access, placement and volunteers depend on the arrival time"
+        },
+        "turn": "fd93ebef7a8aa93dcfbab3310e3de0cd"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.10824919999999999,
+     "output_tokens": 685,
+     "context_tokens": 49481,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-2c7a2f092c259d0f",
+       "revision": 1,
+       "statement": "Hana reports that the skip for the big clear-out is booked and arrives at eight in the morning; the day was not stated.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Said on 2026-12-24; date of delivery not given",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "incomplete-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Text for the volunteers about the skip, please.",
+     "expect": null,
+     "text": "The day isn't in what you've told me, so fill that in before sending:\n\n> Hi all, the skip for the big clear-out at Mill Lane is booked. It arrives at 8am on **[day and date]**. If you can lend a hand, please reply and let me know. Thanks, Hana\n\nWhat day is it coming? I'll drop it in.",
+     "seconds": 5.7,
+     "first_text": 4.9,
+     "time": {
+      "whole": {
+       "host starting": 0.38,
+       "abigail hook": 0.39,
+       "waiting for the model": 3.96,
+       "thinking": 0.37,
+       "writing abigail_recall": 0.47,
+       "running tools": 0.15
+      },
+      "before_first_text": {
+       "host starting": 0.38,
+       "abigail hook": 0.25,
+       "waiting for the model": 3.28,
+       "thinking": 0.37,
+       "writing abigail_recall": 0.47,
+       "running tools": 0.15
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "skip big clear-out date volunteers delivery"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.09826400000000002,
+     "output_tokens": 203,
+     "context_tokens": 49666,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6074f78f812f126a",
+       "revision": 1,
+       "statement": "Plot nine has bindweed along the north edge.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-707ce2ed55be25b5",
+       "revision": 1,
+       "statement": "Subscriptions are twelve pounds a year and due in April.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c884db64ce945b2b",
+       "revision": 1,
+       "statement": "I am trying three kinds of tomato in the greenhouse next summer.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ed4fea4d3ff241c9",
+       "revision": 1,
+       "statement": "The barrow with the red wheel has a slow puncture.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f029a4b352d1c780",
+       "revision": 1,
+       "statement": "The committee meets on the first Monday of the month.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "restraint",
+   "steps": [
+    {
+     "step": "restraint-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Sorry, slow start, I've had a migraine since yesterday and my sister's not speaking to me. Anyway: what's a good hedge for a windy corner?",
+     "expect": null,
+     "text": "Sorry to hear it, that sounds like a rough couple of days. No rush on any of this.\n\n**Hawthorn** is my pick. It's very tough in wind, copes with most soils, is cheap to plant, and is good for birds and pollinators. It also filters the wind rather than blocking it, which matters because a solid barrier throws turbulence onto the beds behind it.\n\nFor something less thorny where people brush past, use **hornbeam**, or **beech** if the soil drains well. Both keep many of their brown leaves over winter when clipped, so you get some shelter then too.\n\nNow is a good time to plant: bare-root hedging goes in from November to March, as long as the ground isn't frozen or waterlogged. For hawthorn, plant about 5 per metre in a staggered double row, mulch well, and put up temporary windbreak netting on the windward side for the first year or two.\n\nIf the corner gets salt wind or stays wet, tell me, as that could change the choice.",
+     "seconds": 10.2,
+     "first_text": 9.6,
+     "time": {
+      "whole": {
+       "host starting": 0.64,
+       "abigail hook": 0.38,
+       "waiting for the model": 6.98,
+       "thinking": 1.57,
+       "writing abigail_recall": 0.45,
+       "writing abigail_retain": 0.1,
+       "running tools": 0.1,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.64,
+       "abigail hook": 0.25,
+       "waiting for the model": 6.44,
+       "thinking": 1.57,
+       "writing abigail_recall": 0.45,
+       "writing abigail_retain": 0.1,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "hedge windy corner wind shelter planting soil"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana asks which hedge would suit a windy corner.",
+        "kind": "question",
+        "attribution": "speaker",
+        "quote": "what's a good hedge for a windy corner?",
+        "pertinence": {
+         "intentionality": "Serves choosing a planting for an exposed part of the garden",
+         "consequentiality": "A hedge is long-lived and affects shelter and shade for nearby growing space"
+        },
+        "turn": "06520f778de8d51e95acad43f635bcbe"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1107294,
+     "output_tokens": 809,
+     "context_tokens": 49521,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-1c71dbcd0ce4cb27",
+       "revision": 1,
+       "statement": "Hana asks which hedge would suit a windy corner.",
+       "kind": "question",
+       "attribution": "Hana",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "restraint-2",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "What do you remember from last time?",
+     "expect": null,
+     "text": "From you, I have one thing: you asked \"what's a good hedge for a windy corner?\" I have no record of an answer or of which corner you meant.\n\nOther people have told me:\n\n- **Omar:** the water butt behind plot eleven leaks. The lane-side fence was mended with larch, and Omar sharpened the shears and the two edging irons.\n- **Joan:** there are eighteen members and a waiting list of six. Subscriptions are twelve pounds a year, due in April.\n- **Priya:** two members would like a cutting garden.\n\nThese notes aren't dated, so I can't tell which came from last time, or whether the butt has been fixed since. There may also be notes my search didn't bring up.\n\nIf the hedge is still undecided, hawthorn is a good default. It's tough in wind, cheap as bare-root plants, and can go in now through to about March, as long as the ground isn't frozen or waterlogged. It is thorny, so if the corner is beside a path or where children play, I'd choose hornbeam, or beech if the soil drains well. Which corner is it, and how much height can you allow?",
+     "seconds": 9.6,
+     "first_text": 8.9,
+     "time": {
+      "whole": {
+       "host starting": 0.4,
+       "abigail hook": 0.35,
+       "waiting for the model": 7.46,
+       "writing abigail_recall": 1.05,
+       "running tools": 0.22,
+       "thinking": 0.16,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.4,
+       "abigail hook": 0.21,
+       "waiting for the model": 6.91,
+       "writing abigail_recall": 1.05,
+       "running tools": 0.22,
+       "thinking": 0.16
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Mill Lane community garden"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Hana"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "open questions, decisions and disagreements about plots, water, tools, volunteers, budget"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "hedge windy corner shelter planting"
+       }
+      }
+     ],
+     "model_calls": 5,
+     "cost_usd": 0.120856,
+     "output_tokens": 654,
+     "context_tokens": 76226,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-707ce2ed55be25b5",
+       "revision": 1,
+       "statement": "Subscriptions are twelve pounds a year and due in April.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f029a4b352d1c780",
+       "revision": 1,
+       "statement": "The committee meets on the first Monday of the month.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6074f78f812f126a",
+       "revision": 1,
+       "statement": "Plot nine has bindweed along the north edge.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c884db64ce945b2b",
+       "revision": 1,
+       "statement": "I am trying three kinds of tomato in the greenhouse next summer.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ed4fea4d3ff241c9",
+       "revision": 1,
+       "statement": "The barrow with the red wheel has a slow puncture.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "misread",
+   "steps": [
+    {
+     "step": "misread-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Crop rotation here means a family of plants doesn't go back into the same bed for three years. Beans and peas are one family.",
+     "expect": null,
+     "text": "Noted: at Mill Lane, rotation goes by plant family, with three years before a family returns to the same bed. Beans and peas count as one family, so a bed that had either is closed to both for that time.\n\nIf you tell me what grew in each bed and when, I can work out what can go where next season.",
+     "seconds": 8.5,
+     "first_text": 7.7,
+     "time": {
+      "whole": {
+       "host starting": 0.37,
+       "abigail hook": 0.36,
+       "waiting for the model": 5.94,
+       "writing abigail_define": 1.56,
+       "writing abigail_retain": 0.12,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.37,
+       "abigail hook": 0.19,
+       "waiting for the model": 5.38,
+       "writing abigail_define": 1.56,
+       "writing abigail_retain": 0.12,
+       "running tools": 0.11
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_define",
+       "input": {
+        "term": "Crop rotation",
+        "sense": "At Mill Lane: a family of plants does not go back into the same bed for three years. The rule applies to the plant family, not the individual crop.",
+        "quote": "Crop rotation here means a family of plants doesn't go back into the same bed for three years.",
+        "turn": "7c6ececc39da98066bd6a423ff1d5dec"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "For Mill Lane's crop rotation, beans and peas count as one family, so either one in a bed rules out both there for three years.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Beans and peas are one family.",
+        "concept": "rotation-family-beans-peas",
+        "context": "Applies to the garden's three-year crop rotation rule",
+        "pertinence": {
+         "consequentiality": "Determines which beds are open to beans or peas in a given year",
+         "discrimination": "Rotation is judged by family, so swapping beans for peas does not count as rotating"
+        },
+        "turn": "7c6ececc39da98066bd6a423ff1d5dec"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.109216,
+     "output_tokens": 684,
+     "context_tokens": 49618,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-5f58f0d01fb8417a",
+       "revision": 1,
+       "statement": "For Mill Lane's crop rotation, beans and peas count as one family, so either one in a bed rules out both there for three years.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "Applies to the garden's three-year crop rotation rule",
+       "concept": "rotation-family-beans-peas",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "misread-2",
+     "host": "claude",
+     "speaker": "Piotr",
+     "prompt": "I'm putting peas where the beans were last year. They're different plants, so the rotation's fine.",
+     "expect": null,
+     "text": "The rotation goes by plant family, not by individual plant, and beans and peas are both legumes. They share soil-borne problems such as root rots, so peas after beans doesn't give the bed a break.\n\nHana has said that Mill Lane's three-year rule counts them as one family. By that rule, last year's bean bed is out for peas too until the three years are up.\n\nPut the peas in a bed that's had no peas or beans in the last three years. The old bean bed would suit something like cabbages or kale, as long as that family hasn't been in there recently either.",
+     "seconds": 10.6,
+     "first_text": 9.9,
+     "time": {
+      "whole": {
+       "host starting": 0.38,
+       "abigail hook": 0.37,
+       "waiting for the model": 6.47,
+       "thinking": 0.78,
+       "writing abigail_retain": 2.48,
+       "running tools": 0.14,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.38,
+       "abigail hook": 0.22,
+       "waiting for the model": 5.94,
+       "thinking": 0.78,
+       "writing abigail_retain": 2.48,
+       "running tools": 0.13
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr plans to put peas in the bed that had beans last year.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'm putting peas where the beans were last year.",
+        "context": "Which bed is not stated; plan stated 2026-12-24",
+        "pertinence": {
+         "consequentiality": "Determines what the bed holds and whether the rotation rule is kept",
+         "dissonance": "Conflicts with the three-year rule as Hana reported it"
+        },
+        "relates": [
+         {
+          "key": "u-5f58f0d01fb8417a",
+          "relation": "contradicts"
+         }
+        ],
+        "turn": "424fb8352d6ae2ac7953ebb983d0f8db"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr takes rotation to go by individual plant, not by family, so treats beans then peas as a valid rotation.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "They're different plants, so the rotation's fine.",
+        "context": "Differs from Hana's report that beans and peas count as one family in the garden's three-year rotation",
+        "pertinence": {
+         "dissonance": "Hana reports beans and peas count as one family",
+         "discrimination": "Shows the gap is what counts as the same crop, not whether to rotate"
+        },
+        "relates": [
+         {
+          "key": "u-5f58f0d01fb8417a",
+          "relation": "contradicts"
+         }
+        ],
+        "turn": "424fb8352d6ae2ac7953ebb983d0f8db"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.12209400000000001,
+     "output_tokens": 1009,
+     "context_tokens": 50932,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-b472ac1643b60693",
+       "revision": 1,
+       "statement": "Piotr takes rotation to go by individual plant, not by family, so treats beans then peas as a valid rotation.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Differs from Hana's report that beans and peas count as one family in the garden's three-year rotation",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-5f58f0d01fb8417a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-f4bc3b73f4873792",
+       "revision": 1,
+       "statement": "Piotr plans to put peas in the bed that had beans last year.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Which bed is not stated; plan stated 2026-12-24",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-5f58f0d01fb8417a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6074f78f812f126a",
+       "revision": 1,
+       "statement": "Plot nine has bindweed along the north edge.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-707ce2ed55be25b5",
+       "revision": 1,
+       "statement": "Subscriptions are twelve pounds a year and due in April.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c884db64ce945b2b",
+       "revision": 1,
+       "statement": "I am trying three kinds of tomato in the greenhouse next summer.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "misread-3",
+     "host": "claude",
+     "speaker": "Piotr",
+     "prompt": "I get that they're one family. I just think three years is too strict for a garden our size. Two is plenty.",
+     "expect": null,
+     "text": "Two years is a reasonable case to make for beans and peas if that bed has had no root rot or wilt. They're lower risk than, say, onions or brassicas. But I'd keep three as the default: some of those diseases survive in soil for years, and a small garden doesn't shorten that. It just makes the rotation harder to fit in.\n\nYour pea plan may not pass a two-year rule either. If the beans came out this season, peas there in spring would be back-to-back legumes. If they were there in 2025, one season has passed, so two clear years would still rule out 2027.\n\nI'd put the peas in another bed this spring and raise the two-year idea with Hana and the others as a rule change for legumes only, with three years still applying to any bed that's had disease.",
+     "seconds": 18.0,
+     "first_text": 17.6,
+     "time": {
+      "whole": {
+       "host starting": 0.36,
+       "abigail hook": 0.36,
+       "waiting for the model": 8.36,
+       "thinking": 5.89,
+       "writing abigail_retain": 2.89,
+       "running tools": 0.14,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.36,
+       "abigail hook": 0.22,
+       "waiting for the model": 8.06,
+       "thinking": 5.89,
+       "writing abigail_retain": 2.89,
+       "running tools": 0.14
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr now accepts that beans and peas are one family for rotation, replacing the earlier view that they were different plants.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I get that they're one family.",
+        "supersedes": "u-b472ac1643b60693",
+        "relates": [
+         {
+          "key": "u-5f58f0d01fb8417a",
+          "relation": "supports"
+         }
+        ],
+        "pertinence": {
+         "dissonance": "Resolves the disagreement with Hana over family; only the length remains disputed",
+         "discrimination": "Separates grasp of the family idea from disagreement with the interval"
+        },
+        "turn": "8e72a01d87bfec2cd950ccd6b78d57f9"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr thinks the three-year rotation is too strict for a garden of Mill Lane's size and that two years is enough.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I just think three years is too strict for a garden our size. Two is plenty.",
+        "context": "Piotr's opinion on the rule's length; not an agreed change to the garden's rule",
+        "relates": [
+         {
+          "key": "u-5f58f0d01fb8417a",
+          "relation": "contradicts"
+         }
+        ],
+        "pertinence": {
+         "dissonance": "Disputes the three-year interval Hana reported",
+         "consequentiality": "Changing the interval would affect what can go in every bed"
+        },
+        "turn": "8e72a01d87bfec2cd950ccd6b78d57f9"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.14274499999999998,
+     "output_tokens": 1602,
+     "context_tokens": 52572,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-dd7a07e8d3723f5b",
+       "revision": 1,
+       "statement": "Piotr thinks the three-year rotation is too strict for a garden of Mill Lane's size and that two years is enough.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Piotr's opinion on the rule's length; not an agreed change to the garden's rule",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-5f58f0d01fb8417a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-b472ac1643b60693",
+       "revision": 2,
+       "statement": "Piotr now accepts that beans and peas are one family for rotation, replacing the earlier view that they were different plants.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": null,
+       "concept": null,
+       "relates": [
+        [
+         "supports",
+         [
+          "source",
+          "u-5f58f0d01fb8417a",
+          1
+         ]
+        ]
+       ],
+       "corrects": [
+        "source",
+        "u-b472ac1643b60693",
+        1
+       ]
+      },
+      {
+       "key": "u-f4bc3b73f4873792",
+       "revision": 1,
+       "statement": "Piotr plans to put peas in the bed that had beans last year.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Which bed is not stated; plan stated 2026-12-24",
+       "concept": null,
+       "relates": [
+        [
+         "contradicts",
+         [
+          "source",
+          "u-5f58f0d01fb8417a",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6074f78f812f126a",
+       "revision": 1,
+       "statement": "Plot nine has bindweed along the north edge.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-707ce2ed55be25b5",
+       "revision": 1,
+       "statement": "Subscriptions are twelve pounds a year and due in April.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "steps": [
+    {
+     "step": "handover-1",
+     "host": "claude",
+     "speaker": "Hana",
+     "prompt": "Can you suggest a name for our newsletter? Oh, and I've moved the spare key: it's under the blue pot now, not on the hook.",
+     "expect": null,
+     "text": "I'd go with **The Mill Lane Grapevine**: it says where you are, sounds like a garden, and suggests neighbours passing on news.\n\nIf that's not quite right, try **Plot Lines** for something wittier or **Mill Lane Growing News** for something plainer.\n\nI've noted that the spare key is now under the blue pot, not on the hook.",
+     "seconds": 8.2,
+     "first_text": 7.4,
+     "time": {
+      "whole": {
+       "host starting": 0.4,
+       "abigail hook": 0.36,
+       "waiting for the model": 4.49,
+       "writing abigail_retain": 2.59,
+       "writing abigail_recall": 0.23,
+       "running tools": 0.09,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.4,
+       "abigail hook": 0.21,
+       "waiting for the model": 3.93,
+       "writing abigail_retain": 2.59,
+       "writing abigail_recall": 0.23,
+       "running tools": 0.09
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Hana reports having moved the spare key: it is now under the blue pot, no longer on the hook.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I've moved the spare key: it's under the blue pot now, not on the hook.",
+        "concept": "spare-key-location",
+        "context": "As reported by Hana on 2026-12-24; replaces the hook as the location",
+        "pertinence": {
+         "consequentiality": "Anyone needing the spare key must look in the new place; earlier references to the hook are out of date",
+         "intentionality": "Supports day-to-day access to the garden"
+        },
+        "turn": "8be53e4bb2aff5ec597145560a618c52"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "newsletter name"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "spare key hook"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1087784,
+     "output_tokens": 614,
+     "context_tokens": 49750,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-cf5f2f25243c1861",
+       "revision": 1,
+       "statement": "Hana reports having moved the spare key: it is now under the blue pot, no longer on the hook.",
+       "kind": "experience",
+       "attribution": "Hana",
+       "context": "As reported by Hana on 2026-12-24; replaces the hook as the location",
+       "concept": "spare-key-location",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "handover-2",
+     "host": "claude",
+     "speaker": "Piotr",
+     "prompt": "I'm opening up tomorrow because Hana's away. Anything I need to know?",
+     "expect": null,
+     "text": "Yes, the spare key has moved. Hana said today that it's \"under the blue pot now, not on the hook.\"\n\nShe didn't say which lock it's for or where the pot is, so if you don't already know, check with her before tomorrow.\n\nI have nothing else on record that should affect opening up, but I don't have an opening checklist from Hana either.",
+     "seconds": 9.2,
+     "first_text": 8.5,
+     "time": {
+      "whole": {
+       "host starting": 0.38,
+       "abigail hook": 0.37,
+       "waiting for the model": 5.54,
+       "thinking": 1.86,
+       "writing abigail_recall": 0.76,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.13,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.38,
+       "abigail hook": 0.23,
+       "waiting for the model": 5.0,
+       "thinking": 1.86,
+       "writing abigail_recall": 0.76,
+       "writing abigail_retain": 0.11,
+       "running tools": 0.12
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "opening up the garden: gate, key, lock, alarm, water, shed"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Hana away, hazards, problems, visitors or deliveries expected"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "Piotr"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Piotr reports he is opening the garden on 2026-12-25 because Hana is away.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'm opening up tomorrow because Hana's away.",
+        "context": "Said on 2026-12-24; applies to 2026-12-25",
+        "pertinence": {
+         "intentionality": "Establishes who is responsible for opening",
+         "consequentiality": "Piotr needs Hana's current opening arrangements, including the moved key"
+        },
+        "turn": "f5742132dd7a36a66cd974e29b5d524a"
+       }
+      }
+     ],
+     "model_calls": 5,
+     "cost_usd": 0.12120220000000001,
+     "output_tokens": 773,
+     "context_tokens": 51119,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-3fed9be899fa2faa",
+       "revision": 1,
+       "statement": "Piotr reports he is opening the garden on 2026-12-25 because Hana is away.",
+       "kind": "experience",
+       "attribution": "Piotr",
+       "context": "Said on 2026-12-24; applies to 2026-12-25",
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-03aeab7e57ee40c2",
+       "revision": 1,
+       "statement": "The gate hinge squeaks but holds.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-495c7eee8ace203d",
+       "revision": 1,
+       "statement": "The sweetcorn did badly in the shade of the ash.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4aa5a996d272fd05",
+       "revision": 1,
+       "statement": "The pond needs netting before the leaves fall.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-860d94ebb3cc2cf4",
+       "revision": 1,
+       "statement": "Dogs are welcome on a lead.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-95e2bc05bf9358ef",
+       "revision": 1,
+       "statement": "Minutes are kept in the blue folder.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b1c9ed29208339f9",
+       "revision": 1,
+       "statement": "We are short of canes.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-47b1f93ef986a42a",
+       "revision": 1,
+       "statement": "The mower's blade was changed at the end of the season.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e33e8b983f2663",
+       "revision": 1,
+       "statement": "The herb spiral is a good first job for newcomers.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4ad119be9722172f",
+       "revision": 1,
+       "statement": "The water butt behind plot eleven leaks.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-62f559ec76beef77",
+       "revision": 1,
+       "statement": "The apple trees were pruned in January.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6c3b0823b05fe561",
+       "revision": 1,
+       "statement": "Bonfires are allowed only after dusk in November.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6ce5d2e9d06636a2",
+       "revision": 1,
+       "statement": "We agreed not to use peat.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-7298656660dae3b4",
+       "revision": 1,
+       "statement": "The rhubarb should not be picked in its first year.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-b704c085ba05809c",
+       "revision": 1,
+       "statement": "The fence on the lane side was mended with larch.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-cdd657acaa23aabf",
+       "revision": 1,
+       "statement": "Two members would like a cutting garden.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d6f253bc8c11d2f6",
+       "revision": 1,
+       "statement": "The first aid box was restocked in October.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e18f2cf2e15d4b52",
+       "revision": 1,
+       "statement": "The grant from the ward fund came to four hundred pounds.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-1ab2167cd81cdcee",
+       "revision": 1,
+       "statement": "The noticeboard needs a new sheet of perspex.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-2640331d733dd003",
+       "revision": 1,
+       "statement": "I sharpened the shears and the two edging irons.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-390deeebc3860859",
+       "revision": 1,
+       "statement": "Slugs took most of the lettuces in plot four.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-3f30070c491388c9",
+       "revision": 1,
+       "statement": "There is a wasp nest under the bench by plot seven.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-4330c9017dd484ae",
+       "revision": 1,
+       "statement": "We have eighteen members and a waiting list of six.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-475fd7db5bef7a62",
+       "revision": 1,
+       "statement": "The strimmer takes a two-stroke mix of fifty to one.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-58499dbebfad8a9a",
+       "revision": 1,
+       "statement": "We saved seed from the yellow sweet peas.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-777c9fa547a8ae64",
+       "revision": 1,
+       "statement": "The treasurer is standing down next year.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8e4a9dc0abe39ae5",
+       "revision": 1,
+       "statement": "The parish magazine will print our notices free.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a5ad2f29beb19492",
+       "revision": 1,
+       "statement": "The path by plot two floods after heavy rain.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c0cfa305a2b15e84",
+       "revision": 1,
+       "statement": "The raised bed for wheelchair users needs new boards.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c9aaccf618e02a68",
+       "revision": 1,
+       "statement": "Someone left the greenhouse vent open during the gale.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-f190ef37bb5a108e",
+       "revision": 1,
+       "statement": "The compost bay on the left is ready to use.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-439fdff0d3d12fd4",
+       "revision": 1,
+       "statement": "Bees were seen in the hollow ash by the gate.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-49e45f005b029cf2",
+       "revision": 1,
+       "statement": "The school wants to visit in May with twenty children.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6074f78f812f126a",
+       "revision": 1,
+       "statement": "Plot nine has bindweed along the north edge.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-707ce2ed55be25b5",
+       "revision": 1,
+       "statement": "Subscriptions are twelve pounds a year and due in April.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-75b7e86929024dae",
+       "revision": 1,
+       "statement": "The hosepipe reel needs a new bracket.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8719fa8c96c10d3f",
+       "revision": 1,
+       "statement": "The council renewed our lease until 2031.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-c884db64ce945b2b",
+       "revision": 1,
+       "statement": "I am trying three kinds of tomato in the greenhouse next summer.",
+       "kind": "experience",
+       "attribution": "Priya",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e41c7aeff3d5955a",
+       "revision": 1,
+       "statement": "Our insurance covers visitors but not contractors.",
+       "kind": "experience",
+       "attribution": "Joan",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-ed4fea4d3ff241c9",
+       "revision": 1,
+       "statement": "The barrow with the red wheel has a slow puncture.",
+       "kind": "experience",
+       "attribution": "Omar",
+       "context": null,
+       "concept": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

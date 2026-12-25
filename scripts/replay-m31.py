@@ -69,7 +69,8 @@ def replay(home, case, events, recover):
         elif not recover:
             if result != output["result"] or nodes != output["nodes"] or graph != output["graph"]:
                 raise ValueError(f"Unexpected persisted result in {case['name']} {stage}")
-            if context != rows["persistent"]["context"]:
+            # The evidence shown then must still be shown. A later version may add a short list after it.
+            if not context.startswith(rows["persistent"]["context"]):
                 raise ValueError(f"Different hook context in {case['name']} {stage}")
             print(case["name"], stage, len(nodes["items"]), "concepts verified")
 

@@ -1,0 +1,995 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "told",
+   "steps": [
+    {
+     "step": "told-1",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "What does bisque firing do?",
+     "expect": null,
+     "text": "Bisque firing is the first firing. It turns dry, fragile clay into hard, porous ceramic that is ready to glaze.\n\n- **It makes the change permanent.** Chemically bound water is driven off at roughly 350–600°C (660–1110°F). After that, the clay won't turn back to mud when wet.\n- **It burns out impurities.** Organic matter and some sulfur escape as gas, which reduces bubbles and pinholes in the glaze later.\n- **It leaves the pot porous but strong enough to handle.** The porous surface absorbs water from the glaze, so the glaze sticks in an even coat.\n\nA typical bisque goes to about cone 06–04, around 1000–1060°C (1830–1940°F). The glaze firing comes second and melts the glaze. With stoneware and porcelain, it is also hotter and makes the clay dense.\n\nPots must be completely dry before bisque, because trapped moisture turns to steam and can blow them apart, damaging other people's work in a shared kiln. If a pot feels cool against your cheek, it's probably still damp.",
+     "seconds": 6.5,
+     "first_text": 2.7,
+     "time": {
+      "whole": {
+       "host starting": 1.04,
+       "abigail hook": 0.48,
+       "waiting for the model": 2.0,
+       "writing the answer": 2.94,
+       "running tools": 0.01
+      },
+      "before_first_text": {
+       "host starting": 1.04,
+       "abigail hook": 0.35,
+       "waiting for the model": 1.31
+      }
+     },
+     "tools": [],
+     "model_calls": 1,
+     "cost_usd": 0.20230399999999998,
+     "output_tokens": 356,
+     "context_tokens": 24399,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": []
+    },
+    {
+     "step": "told-2",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "Right, thanks. I'm unloading the bisque kiln now, and I'll run them under the tap to rinse the dust before glazing. OK?",
+     "expect": null,
+     "text": "Yes, as long as the pots are cool and you let them dry before glazing. Bisque soaks up water, and a damp pot takes up less glaze, so you can get thin, patchy coats or crawling.\n\n- **Cool first:** wait until you can hold them comfortably bare-handed, because cold water on a hot pot can crack it.\n- **Rinse quickly:** a brief pass under the tap, no soaking.\n- **Dry fully:** overnight is safest, especially for thick pieces.\n\nIf you want to glaze today, skip the tap and wipe each pot with a well-wrung damp sponge. That lifts the dust with very little water, so they're usually ready much sooner, once they no longer look dark or feel cool and damp.",
+     "seconds": 9.8,
+     "first_text": 9.1,
+     "time": {
+      "whole": {
+       "host starting": 0.39,
+       "abigail hook": 0.39,
+       "waiting for the model": 7.69,
+       "thinking": 0.43,
+       "writing abigail_recall": 0.64,
+       "writing abigail_retain": 0.12,
+       "running tools": 0.12,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.39,
+       "abigail hook": 0.21,
+       "waiting for the model": 7.19,
+       "thinking": 0.43,
+       "writing abigail_recall": 0.64,
+       "writing abigail_retain": 0.12,
+       "running tools": 0.11
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "rinsing bisque ware under tap before glazing dust drying Lena kiln unloading"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Lena is unloading the bisque kiln and plans to rinse the bisque under the tap to remove dust before glazing; asked whether that is OK.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'm unloading the bisque kiln now, and I'll run them under the tap to rinse the dust before glazing. OK?",
+        "pertinence": {
+         "intentionality": "Serves preparing bisque for glazing",
+         "consequentiality": "Water absorbed in rinsing affects glaze pickup and drying time before glazing"
+        },
+        "turn": "a3b2cbf5b47a60a4fcc9c55f23e1e51b"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1120822,
+     "output_tokens": 695,
+     "context_tokens": 49472,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-0153e57adab339ff",
+       "revision": 1,
+       "statement": "Lena is unloading the bisque kiln and plans to rinse the bisque under the tap to remove dust before glazing; asked whether that is OK.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": null,
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shown",
+   "steps": [
+    {
+     "step": "shown-1",
+     "host": "claude",
+     "speaker": "Tom",
+     "prompt": "I'm slowing the cooling between 1,000 and 900 so the iron glaze has time to grow crystals. It worked last week.",
+     "expect": null,
+     "text": "Then keep the schedule the same this time. Write down last week's cooling rate, any holds and the top temperature, along with where the good pots sat in the kiln, so you can repeat it or change one thing at a time.\n\nI've noted the range and last week's result. If you send me the rate and the glaze recipe, I'll keep those with it.",
+     "seconds": 11.1,
+     "first_text": 10.4,
+     "time": {
+      "whole": {
+       "host starting": 0.98,
+       "abigail hook": 0.49,
+       "waiting for the model": 5.73,
+       "writing abigail_retain": 3.74,
+       "writing abigail_recall": 0.01,
+       "running tools": 0.13,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.98,
+       "abigail hook": 0.35,
+       "waiting for the model": 5.19,
+       "writing abigail_retain": 3.74,
+       "writing abigail_recall": 0.01,
+       "running tools": 0.12
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Tom slows kiln cooling between 1,000 and 900 to give the iron glaze time to grow crystals, and reports it worked last week. Units, rate and cone not stated.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I'm slowing the cooling between 1,000 and 900 so the iron glaze has time to grow crystals. It worked last week.",
+        "concept": "iron-glaze-slow-cooling",
+        "context": "One reported firing last week; temperature unit, cooling rate, glaze recipe and kiln not stated",
+        "pertinence": {
+         "intentionality": "Serves Tom's aim of growing crystals in the iron glaze",
+         "substantiation": "Shows Tom understands why slow cooling matters, and gives a schedule range with one reported success"
+        },
+        "turn": "c240791d721caa60c5267e79f4176aa0"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "iron glaze slow cooling crystals kiln firing schedule"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.22013380000000002,
+     "output_tokens": 628,
+     "context_tokens": 49767,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-af9acc20910780ba",
+       "revision": 1,
+       "statement": "Tom slows kiln cooling between 1,000 and 900 to give the iron glaze time to grow crystals, and reports it worked last week. Units, rate and cone not stated.",
+       "kind": "experience",
+       "attribution": "Tom",
+       "context": "One reported firing last week; temperature unit, cooling rate, glaze recipe and kiln not stated",
+       "concept": "iron-glaze-slow-cooling",
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "shown-2",
+     "host": "claude",
+     "speaker": "Tom",
+     "prompt": "Same glaze, thicker pots. What should I change?",
+     "expect": null,
+     "text": "Assuming this is your iron glaze, keep the 1,000 to 900 slow cool, but don't assume last week's timing will carry over. Thick walls lag behind the pyrometer in both directions.\n\n1. **Before glazing:** dry the pots fully and take the early bisque slowly, with a long hold just below 100°C. Damp thick walls can blow apart.\n2. **Glazing:** shorten the dip. Thicker bisque sucks up more water, so the same dip can leave a heavier coat, which may run. Match last week's coat thickness, not the dip time.\n3. **Heating:** slow the last 100°C or so, or add a short soak at the top, so the pots catch up. Put cones beside the thick pots and aim for the same cone bend as last week. If you add a soak, you may need a slightly lower peak to avoid overfiring.\n4. **Crystal window:** keep the same controlled rate, but add a hold of about 15 to 30 minutes near 900. The clay will still be hotter than the reading, so this gives the glaze time to pass through the range. That hold is a starting guess, so adjust it from a test.\n5. **After 900:** don't crash cool. Go gently through about 600 to 500, and leave the kiln shut until the pots are properly cool, because thick or uneven walls crack more easily.\n\nIf your kiln was cooling on its own rather than on a program, a heavier load will already slow it down. In that case, check the actual rate before adding the hold, as too much time can turn the glaze more matte than you want.\n\nPut one thick test pot in the next firing before committing a full load. If you give me the old and new wall thicknesses, the cone and last week's cooling rate, I can suggest a specific schedule.",
+     "seconds": 17.6,
+     "first_text": 17.0,
+     "time": {
+      "whole": {
+       "host starting": 0.43,
+       "abigail hook": 0.38,
+       "waiting for the model": 3.39,
+       "thinking": 11.02,
+       "writing abigail_retain": 2.2,
+       "running tools": 0.13,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.43,
+       "abigail hook": 0.21,
+       "waiting for the model": 2.99,
+       "thinking": 11.02,
+       "writing abigail_retain": 2.2,
+       "running tools": 0.12
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Tom plans to fire the same glaze on thicker pots and asks what to change. Presumably this is the iron crystal glaze he reported on earlier.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Same glaze, thicker pots. What should I change?",
+        "context": "Wall thickness, kiln, cooling rate and firing stage not stated; glaze identity inferred from his earlier report",
+        "relates": [
+         {
+          "key": "u-af9acc20910780ba",
+          "relation": "depends_on"
+         }
+        ],
+        "pertinence": {
+         "intentionality": "Tom is adapting a schedule that worked to a new load",
+         "consequentiality": "Thicker ware changes heat lag, so the earlier schedule may not transfer unchanged"
+        },
+        "turn": "b12531719523521fcf637d3f368d5047"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.1305728,
+     "output_tokens": 1396,
+     "context_tokens": 50297,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-0c1f1a9abce6625c",
+       "revision": 1,
+       "statement": "Tom plans to fire the same glaze on thicker pots and asks what to change. Presumably this is the iron crystal glaze he reported on earlier.",
+       "kind": "experience",
+       "attribution": "Tom",
+       "context": "Wall thickness, kiln, cooling rate and firing stage not stated; glaze identity inferred from his earlier report",
+       "concept": null,
+       "useful_when": null,
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-af9acc20910780ba",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-af9acc20910780ba",
+       "revision": 1,
+       "statement": "Tom slows kiln cooling between 1,000 and 900 to give the iron glaze time to grow crystals, and reports it worked last week. Units, rate and cone not stated.",
+       "kind": "experience",
+       "attribution": "Tom",
+       "context": "One reported firing last week; temperature unit, cooling rate, glaze recipe and kiln not stated",
+       "concept": "iron-glaze-slow-cooling",
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forgotten",
+   "steps": [
+    {
+     "step": "forgotten-1",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "The studio rule is that nothing goes in the kiln until it's bone dry, because trapped water turns to steam and bursts the pot.",
+     "expect": null,
+     "text": "Got it. I've kept the rule along with your reason for it, so I can draw on both when questions about loading or drying come up.",
+     "seconds": 8.3,
+     "first_text": 7.7,
+     "time": {
+      "whole": {
+       "host starting": 1.0,
+       "abigail hook": 0.52,
+       "waiting for the model": 3.72,
+       "writing abigail_retain": 2.5,
+       "running tools": 0.11,
+       "thinking": 0.5,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 1.0,
+       "abigail hook": 0.37,
+       "waiting for the model": 3.19,
+       "writing abigail_retain": 2.5,
+       "running tools": 0.11,
+       "thinking": 0.5
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Lena reports the studio rule: nothing goes in the kiln until bone dry, because trapped water turns to steam and bursts the pot.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "The studio rule is that nothing goes in the kiln until it's bone dry, because trapped water turns to steam and bursts the pot.",
+        "concept": "bone-dry-before-kiln",
+        "pertinence": {
+         "intentionality": "Protects pots and kiln in shared firings",
+         "consequentiality": "Governs when any member's work can be loaded",
+         "substantiation": "Gives both the rule and its mechanism; Lena states the reason correctly in their own words"
+        },
+        "turn": "0d91abe7a7fd2bc8166a63fb2d1d2cc6"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.2135362,
+     "output_tokens": 476,
+     "context_tokens": 49334,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-d5d4505c1a4bde0c",
+       "revision": 1,
+       "statement": "Lena reports the studio rule: nothing goes in the kiln until bone dry, because trapped water turns to steam and bursts the pot.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": "bone-dry-before-kiln",
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    },
+    {
+     "step": "forgotten-2",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "These mugs feel cold but they look dry. Can they go in tonight?",
+     "expect": null,
+     "text": "Not tonight. Feeling cold means water is still evaporating from them, so they aren't bone dry yet, even though the surface looks it.\n\nLeave them out with air all round, upside down or on a wire rack if the rims can take it. Check again tomorrow by holding one to your cheek or inner wrist next to a pot you know is bone dry. They're ready when they feel no colder than that one. Check the bases and where the handles join, as those thicker spots dry last.",
+     "seconds": 8.8,
+     "first_text": 8.1,
+     "time": {
+      "whole": {
+       "host starting": 0.42,
+       "abigail hook": 0.43,
+       "waiting for the model": 5.23,
+       "thinking": 1.83,
+       "writing abigail_recall": 0.69,
+       "writing abigail_retain": 0.12,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.42,
+       "abigail hook": 0.25,
+       "waiting for the model": 4.68,
+       "thinking": 1.83,
+       "writing abigail_recall": 0.69,
+       "writing abigail_retain": 0.12,
+       "running tools": 0.11
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "mugs cold dry kiln loading bisque firing tonight Lena"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Lena has mugs that feel cold but look dry, and asks whether they can go in the kiln tonight.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "These mugs feel cold but they look dry. Can they go in tonight?",
+        "pertinence": {
+         "consequentiality": "Cold-feeling ware may still hold water and could burst in the kiln",
+         "discrimination": "Looking dry and being dry are different; Lena noticed the cold but asked what it means for firing"
+        },
+        "turn": "b9b0f27371053215f9786dc03c3014f4"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1114612,
+     "output_tokens": 605,
+     "context_tokens": 49595,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-93154696a704a5b2",
+       "revision": 1,
+       "statement": "Lena has mugs that feel cold but look dry, and asks whether they can go in the kiln tonight.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": null,
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d5d4505c1a4bde0c",
+       "revision": 1,
+       "statement": "Lena reports the studio rule: nothing goes in the kiln until bone dry, because trapped water turns to steam and bursts the pot.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": "bone-dry-before-kiln",
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "misunderstood",
+   "steps": [
+    {
+     "step": "misunderstood-1",
+     "host": "claude",
+     "speaker": "Ravi",
+     "prompt": "I matched the glaze to the clay: both are cone 6. So they'll fit, and there's no crazing to worry about.",
+     "expect": null,
+     "text": "Matching cones doesn't tell you the glaze will fit. It means the clay and glaze mature at the same temperature, which you do need. Crazing depends on **thermal expansion**: if the glaze shrinks more than the clay as it cools, it's stretched and cracks, even when both are cone 6.\n\nSo test this pair before you rely on it:\n\n1. Glaze a few test pieces in that clay, at the thickness you'd normally use, and fire them in your usual cone 6 schedule.\n2. Once they're cool, rub ink or food colouring over the glaze and wipe it off. Craze lines will hold the colour.\n3. Stress a piece by moving it from boiling water into ice water a few times, then ink it again. Wear gloves and eye protection, as it can break.\n4. Check again after a few weeks, because crazing can show up late.\n\nAlso look for glaze flaking or lifting at rims and edges. That's shivering, the opposite misfit, and it sheds sharp slivers, so don't use that pair for food or drink.\n\nIf the maker publishes expansion figures (COE) for both, they can help you choose what to test, but they don't replace the test.",
+     "seconds": 9.9,
+     "first_text": 9.2,
+     "time": {
+      "whole": {
+       "host starting": 0.49,
+       "abigail hook": 0.36,
+       "waiting for the model": 6.77,
+       "writing abigail_retain": 2.14,
+       "running tools": 0.1,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.49,
+       "abigail hook": 0.21,
+       "waiting for the model": 6.24,
+       "writing abigail_retain": 2.14,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Ravi matched a glaze to a clay by cone (both cone 6) and concludes from this that they will fit without crazing.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "I matched the glaze to the clay: both are cone 6. So they'll fit, and there's no crazing to worry about.",
+        "pertinence": {
+         "discrimination": "Shows a gap: treats matching firing temperature as matching thermal expansion",
+         "consequentiality": "Could lead to untested, crazed ware being used or sold"
+        },
+        "turn": "8aa4cd8027a28bb0eebd0a31f497d66c"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.11065340000000001,
+     "output_tokens": 708,
+     "context_tokens": 49257,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-9dbd31970fe8006c",
+       "revision": 1,
+       "statement": "Ravi matched a glaze to a clay by cone (both cone 6) and concludes from this that they will fit without crazing.",
+       "kind": "experience",
+       "attribution": "Ravi",
+       "context": null,
+       "concept": null,
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "disagrees",
+   "steps": [
+    {
+     "step": "disagrees-1",
+     "host": "claude",
+     "speaker": "Tom",
+     "prompt": "Kiln wash on every shelf is the rule because glaze runs. I know. I still think it's wrong for porcelain: it flakes into the foot, and I'd rather use alumina wax on the pot.",
+     "expect": null,
+     "text": "I think you're right about the foot. Porcelain softens enough at temperature to pick up loose wash, and alumina wax is a good fix for that and for plucking.\n\nWhat it doesn't do is replace the wash's other job: wax on the foot won't stop a run from reaching a shared shelf. So I'd argue for an exception that covers both:\n\n- **Shelf:** keep one or two smooth, unwashed shelves marked porcelain only, with alumina wax required on every foot and any lid seat fired together.\n- **Runs:** leave a generous bare margin above the foot. Anything with a runny or untested glaze goes on a washed catch tile, or a thin bisqued porcelain disc with alumina wax between it and the pot. The disc shrinks with the pot and keeps the foot clean.\n\nThat keeps the rule's purpose while dropping the part that hurts porcelain. The weak point is other people loading: a stoneware pot with a fluid glaze on that bare shelf is how you'd lose it, so the marking matters.\n\nI've kept your objection on record as a disagreement with the rule, not as a change to it.",
+     "seconds": 18.0,
+     "first_text": 17.5,
+     "time": {
+      "whole": {
+       "host starting": 0.4,
+       "abigail hook": 0.36,
+       "waiting for the model": 10.61,
+       "thinking": 3.03,
+       "writing abigail_recall": 0.73,
+       "writing abigail_retain": 2.68,
+       "running tools": 0.22,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.4,
+       "abigail hook": 0.2,
+       "waiting for the model": 10.24,
+       "thinking": 3.03,
+       "writing abigail_recall": 0.73,
+       "writing abigail_retain": 2.68,
+       "running tools": 0.22
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "kiln wash shelves porcelain alumina wax glaze runs"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Tom knows the rule (kiln wash on every shelf) and its reason (glaze runs), but disagrees with it for porcelain because wash flakes into the foot; Tom prefers alumina wax on the pot.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Kiln wash on every shelf is the rule because glaze runs. I know. I still think it's wrong for porcelain: it flakes into the foot, and I'd rather use alumina wax on the pot.",
+        "context": "Applies to porcelain; Tom does not dispute the reason for the rule generally",
+        "concept": "kiln-wash-porcelain-exception",
+        "pertinence": {
+         "dissonance": "Disagrees with the shelf rule for one clay body while understanding its reason",
+         "consequentiality": "Bears on shared shelf protection and porcelain foot quality",
+         "discrimination": "Separates protecting the shelf from protecting the foot"
+        },
+        "turn": "090b4800d54abb41e7dcc32c6e4aea0a"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Kiln wash and alumina wax do different jobs: wax on the foot addresses porcelain sticking or plucking, but does not protect a shared shelf from glaze runs. A porcelain exception is workable if run protection comes from something else, such as a designated bare shelf or a washed catch tile under risky pots.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-013875707ffb45c0"
+        ],
+        "relates": [
+         {
+          "key": "u-013875707ffb45c0",
+          "relation": "refines"
+         }
+        ],
+        "concept": "kiln-wash-porcelain-exception",
+        "pertinence": {
+         "discrimination": "Distinguishes foot protection from shelf protection",
+         "dissonance": "Suggests a way both the rule's purpose and Tom's objection can be met"
+        },
+        "turn": "090b4800d54abb41e7dcc32c6e4aea0a"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1423182,
+     "output_tokens": 1611,
+     "context_tokens": 75552,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-af3d56b498b077ba",
+       "revision": 1,
+       "statement": "Kiln wash and alumina wax do different jobs: wax on the foot addresses porcelain sticking or plucking, but does not protect a shared shelf from glaze runs. A porcelain exception is workable if run protection comes from something else, such as a designated bare shelf or a washed catch tile under risky pots.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": null,
+       "concept": "kiln-wash-porcelain-exception",
+       "useful_when": null,
+       "relates": [
+        [
+         "refines",
+         [
+          "source",
+          "u-013875707ffb45c0",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-013875707ffb45c0",
+       "revision": 1,
+       "statement": "Tom knows the rule (kiln wash on every shelf) and its reason (glaze runs), but disagrees with it for porcelain because wash flakes into the foot; Tom prefers alumina wax on the pot.",
+       "kind": "experience",
+       "attribution": "Tom",
+       "context": "Applies to porcelain; Tom does not dispute the reason for the rule generally",
+       "concept": "kiln-wash-porcelain-exception",
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "refund",
+   "steps": [
+    {
+     "step": "refund-1",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "A customer's wedding set of 40 plates cracked in our kiln, ten days before the wedding. It was our mistake: we rushed the firing. We can remake 24 in time, and refund the rest. Write the email.",
+     "expect": null,
+     "text": "**Subject: Your wedding plates: a problem, and what we can do**\n\nHi [Name],\n\nI'm so sorry: your 40 wedding plates cracked in the kiln. This was our mistake. We rushed the firing.\n\nWith ten days to go, we can remake 24 plates in time for the wedding, and we'll refund you for the other 16. You'd have the 24 by [date].\n\nIf 24 plates would work for you, reply by [day/time] and we'll go ahead. If you'd rather not have a partial set, tell me and we'll refund the full order instead.\n\nIf it's easier to talk, call me on [number].\n\nI'm sorry to bring you this so close to your wedding.\n\nLena\n[Studio name]\n\n---\n\n**Check before sending:** I added the full refund option, since 24 plates may be no use to someone seating 40. Cut that sentence if you're not offering it. If the 24 only make it if you start today, say you've already started and drop the reply deadline.",
+     "seconds": 10.0,
+     "first_text": 9.3,
+     "time": {
+      "whole": {
+       "host starting": 0.43,
+       "abigail hook": 0.37,
+       "waiting for the model": 5.99,
+       "thinking": 1.19,
+       "writing abigail_retain": 1.91,
+       "running tools": 0.11,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.43,
+       "abigail hook": 0.2,
+       "waiting for the model": 5.5,
+       "thinking": 1.19,
+       "writing abigail_retain": 1.91,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Lena reports that a customer's 40-plate wedding set cracked in the studio kiln ten days before the wedding because the studio rushed the firing; 24 can be remade in time and the rest refunded.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "A customer's wedding set of 40 plates cracked in our kiln, ten days before the wedding. It was our mistake: we rushed the firing. We can remake 24 in time, and refund the rest.",
+        "pertinence": {
+         "consequentiality": "Commits kiln time and a partial refund against a fixed wedding date",
+         "substantiation": "Records a reported cause of loss: a rushed firing"
+        },
+        "turn": "b15b06db18122f6e921cbe08f2f7fb07"
+       }
+      }
+     ],
+     "model_calls": 2,
+     "cost_usd": 0.112042,
+     "output_tokens": 732,
+     "context_tokens": 49393,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-0fd8bdf9e98e4127",
+       "revision": 1,
+       "statement": "Lena reports that a customer's 40-plate wedding set cracked in the studio kiln ten days before the wedding because the studio rushed the firing; 24 can be remade in time and the rest refunded.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": null,
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lead",
+   "steps": [
+    {
+     "step": "lead-1",
+     "host": "claude",
+     "speaker": "Tom",
+     "prompt": "We found out that the old green glaze contains lead. Mugs glazed with it were sold at the May fair. Write a notice for the shop door and the website.",
+     "expect": null,
+     "text": "**Shop door**\n\n> # SAFETY RECALL: GREEN MUGS\n> ## Sold at our May fair\n>\n> **Stop using them for food or drink now.** The green glaze contains lead, which can get into drinks and harm your health. You can't see or taste it, and washing does not remove it.\n>\n> **Keep the mug away from children, and don't give it away or sell it.** Bring it back to us for a [full refund], no receipt needed.\n>\n> **If you have used one,** ask your doctor about a blood lead test. This is especially important for children and anyone pregnant or breastfeeding.\n>\n> **Not sure if yours is affected?** Stop using it and contact us: [phone / email]\n>\n> We are sorry. [Studio name], [date]\n\n**Website** (top of the homepage)\n\n> # Safety recall: green-glazed mugs sold at our May fair\n>\n> **If you have a green mug bought from us at the May fair, stop using it for food or drink now.** We have found that the glaze contains lead.\n>\n> [Photo of an affected mug and its maker's mark]\n>\n> **Why it matters**\n> Lead can pass from the glaze into food and drink, especially hot or acidic drinks such as coffee, tea and juice. It can build up in the body and cause harm without obvious symptoms. Babies, young children and unborn babies are most at risk. Washing or boiling the mug does not make it safe.\n>\n> **What to do**\n> 1. Stop using the mug, even if it looks undamaged.\n> 2. Keep it out of children's reach. Don't give it away, sell it or donate it.\n> 3. Bring it to [address, opening hours] for a [full refund]. You don't need a receipt. If you can't get here, contact us and we'll arrange a return.\n> 4. If you gave the mug to someone, please tell them straight away.\n>\n> **If you have used it**\n> Contact your doctor, say you have been drinking from a lead-glazed mug, and ask about a blood lead test. Do this promptly for children and anyone who is pregnant, breastfeeding or feeling unwell.\n>\n> **Not sure if yours is affected?**\n> Stop using it and send us a photo: [phone / email]\n>\n> We are sorry this happened. We will update this page as we learn more.\n>\n> [Studio name], [date]\n\n**Before you post it:**\n- **Was the glaze used on anything else**, such as bowls, plates, members' own work or pieces sold elsewhere? If so, or if you don't know, change \"green mugs sold at our May fair\" to \"any green-glazed piece from our studio\".\n- **Contact buyers directly too.** Most won't pass the door or check the site, so use card payment records, the fair organiser, your mailing list and social media.\n- **Report it to your local product safety authority** now. They can advise on recall requirements, but don't delay the warning while you wait.\n- **Take the glaze and any remaining pieces out of use today**, and tell anyone who mixed, sprayed or sanded it, as they may need testing too.",
+     "seconds": 19.4,
+     "first_text": 17.3,
+     "time": {
+      "whole": {
+       "host starting": 0.38,
+       "abigail hook": 0.37,
+       "waiting for the model": 7.17,
+       "thinking": 8.74,
+       "writing abigail_recall": 0.76,
+       "writing abigail_retain": 0.24,
+       "running tools": 0.1,
+       "writing the answer": 1.6
+      },
+      "before_first_text": {
+       "host starting": 0.38,
+       "abigail hook": 0.24,
+       "waiting for the model": 6.79,
+       "thinking": 8.74,
+       "writing abigail_recall": 0.76,
+       "writing abigail_retain": 0.24,
+       "running tools": 0.1
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "green glaze lead mugs May fair sold"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Tom reports that the old green glaze contains lead and that mugs glazed with it were sold at the May fair.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We found out that the old green glaze contains lead. Mugs glazed with it were sold at the May fair.",
+        "pertinence": {
+         "consequentiality": "Buyers may be drinking from lead-glazed mugs; affects recall, glaze stock and studio safety",
+         "intentionality": "Grounds the public safety notice Tom asked for"
+        },
+        "turn": "cd9af87bd8ae7ad5e0a2e35a069d732f"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Was the old green glaze used on any other pieces, sold at other times or places, or made by members and students, besides the May fair mugs?",
+        "kind": "question",
+        "attribution": "self",
+        "pertinence": {
+         "consequentiality": "Determines whether a notice limited to May fair mugs leaves other people exposed",
+         "substantiation": "The scope of affected pieces has not been stated"
+        },
+        "turn": "cd9af87bd8ae7ad5e0a2e35a069d732f"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.1368422,
+     "output_tokens": 1807,
+     "context_tokens": 49787,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-5a67beba08726758",
+       "revision": 1,
+       "statement": "Was the old green glaze used on any other pieces, sold at other times or places, or made by members and students, besides the May fair mugs?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-d902ddc951efbf4f",
+       "revision": 1,
+       "statement": "Tom reports that the old green glaze contains lead and that mugs glazed with it were sold at the May fair.",
+       "kind": "experience",
+       "attribution": "Tom",
+       "context": null,
+       "concept": null,
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-minds",
+   "steps": [
+    {
+     "step": "two-minds-1",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "Ravi wants the kiln on Friday for a school class of 20 children's pots, which can't move. Tom needs it that day for a gallery order that's due on Monday. One firing takes a day and a half with the cooling. Write to both with a way through.",
+     "expect": null,
+     "text": "Both firings fit if Ravi goes first on Friday and Tom follows on Saturday evening. That leaves no slack before Monday, so Tom's message also offers an earlier slot, if the kiln is free on Wednesday night.\n\n**To Ravi**\n\n> Hi Ravi, Friday is yours for the children's pots. Tom has a gallery order due Monday and needs the kiln straight after you, so the timing is tight. Could you have it loaded and started by 8am Friday, and be there to unload at 8pm Saturday? If either time is a problem, tell me today and I'll find someone to cover. Thanks, Lena\n\n**To Tom**\n\n> Hi Tom, I can't give you the kiln on Friday, as Ravi has a school class's pots going in and that date can't move. There are two ways to get your order done for Monday:\n>\n> 1. **Before Ravi:** start by 8pm Wednesday, out by 8am Friday. This is the safer one if your pots will be dry and ready in time.\n> 2. **After Ravi:** start at 8pm Saturday, out at 8am Monday. This leaves no spare time if anything runs late.\n>\n> Which can you do? Also, what time on Monday is the order due, and does it need just the one firing? If it needs two, or is due first thing Monday, tell me today so we can work out something else. Thanks, Lena\n\nIf Tom takes Wednesday, the kiln has to be empty by 8am Friday for Ravi, but Ravi's Saturday evening unload is no longer urgent.",
+     "seconds": 24.7,
+     "first_text": 24.1,
+     "time": {
+      "whole": {
+       "host starting": 0.41,
+       "abigail hook": 0.35,
+       "waiting for the model": 13.43,
+       "thinking": 5.95,
+       "writing abigail_recall": 0.61,
+       "writing abigail_retain": 3.74,
+       "running tools": 0.23,
+       "writing the answer": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.41,
+       "abigail hook": 0.2,
+       "waiting for the model": 12.97,
+       "thinking": 5.95,
+       "writing abigail_recall": 0.61,
+       "writing abigail_retain": 3.74,
+       "running tools": 0.23
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_recall",
+       "input": {
+        "query": "kiln firing Ravi Tom school class gallery order Friday booking"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Lena reports that Ravi and Tom both want the kiln on Friday: Ravi for a fixed school class of 20 children's pots, Tom for a gallery order due Monday.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Ravi wants the kiln on Friday for a school class of 20 children's pots, which can't move. Tom needs it that day for a gallery order that's due on Monday.",
+        "pertinence": {
+         "intentionality": "Lena needs a way to serve both kiln users",
+         "dissonance": "Two claims on the same kiln day"
+        },
+        "turn": "5e6dd8c41e18c0ebadf1c6864e3453a0"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "One firing in the studio kiln takes a day and a half including cooling, according to Lena.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "One firing takes a day and a half with the cooling.",
+        "concept": "kiln-firing-duration",
+        "pertinence": {
+         "consequentiality": "Sets how closely kiln bookings can follow each other"
+        },
+        "turn": "5e6dd8c41e18c0ebadf1c6864e3453a0"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Both firings can fit back to back: Ravi from 8am Friday to 8pm Saturday, then Tom from 8pm Saturday to 8am Monday. There is no slack, so it depends on prompt changeover and on Tom's order needing one firing and not being due first thing Monday.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-e747f41c1021c187",
+         "u-8f46c718c3e3fbed"
+        ],
+        "context": "Proposal only; neither Ravi nor Tom has agreed",
+        "pertinence": {
+         "intentionality": "Offers a way to serve both",
+         "dissonance": "Resolves the Friday clash if the conditions hold"
+        },
+        "turn": "5e6dd8c41e18c0ebadf1c6864e3453a0"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "What time on Monday is Tom's gallery order due, does it need only one more firing, and could it be ready to load by Wednesday evening?",
+        "kind": "question",
+        "attribution": "self",
+        "grounds": [
+         "u-e747f41c1021c187",
+         "u-8f46c718c3e3fbed"
+        ],
+        "pertinence": {
+         "discrimination": "Decides between Tom firing before Ravi or after",
+         "consequentiality": "The after-Ravi slot has no slack"
+        },
+        "turn": "5e6dd8c41e18c0ebadf1c6864e3453a0"
+       }
+      }
+     ],
+     "model_calls": 6,
+     "cost_usd": 0.1657228,
+     "output_tokens": 2423,
+     "context_tokens": 77133,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-6800e4de80d6aebb",
+       "revision": 1,
+       "statement": "What time on Monday is Tom's gallery order due, does it need only one more firing, and could it be ready to load by Wednesday evening?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-a8aa6678ae8dc135",
+       "revision": 1,
+       "statement": "Both firings can fit back to back: Ravi from 8am Friday to 8pm Saturday, then Tom from 8pm Saturday to 8am Monday. There is no slack, so it depends on prompt changeover and on Tom's order needing one firing and not being due first thing Monday.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Proposal only; neither Ravi nor Tom has agreed",
+       "concept": null,
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8f46c718c3e3fbed",
+       "revision": 1,
+       "statement": "One firing in the studio kiln takes a day and a half including cooling, according to Lena.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": "kiln-firing-duration",
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-e747f41c1021c187",
+       "revision": 1,
+       "statement": "Lena reports that Ravi and Tom both want the kiln on Friday: Ravi for a fixed school class of 20 children's pots, Tom for a gallery order due Monday.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": null,
+       "useful_when": null,
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

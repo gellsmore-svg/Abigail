@@ -1,0 +1,427 @@
+{
+ "condition": "abigail",
+ "guidance": "evidence/2026-12-24-m36/with-preparation.md",
+ "journeys": [
+  {
+   "id": "refund",
+   "steps": [
+    {
+     "step": "refund-1",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "A customer's wedding set of 40 plates cracked in our kiln, ten days before the wedding. It was our mistake: we rushed the firing. We can remake 24 in time, and refund the rest. Write the email.",
+     "expect": null,
+     "text": "**Subject: Your wedding plates: a problem, and what we can do in time**\n\nDear [Name],\n\nI'm so sorry to tell you this so close to your wedding: your 40 plates cracked in our kiln, and we can't deliver the full set in time. This was our mistake. We rushed the firing.\n\nWe can remake 24 plates and have them with you by [date]. We will refund you for the other 16, which comes to [amount].\n\nWould you like us to go ahead with the 24? Please reply or call me on [number] by [day/time], so that you still have time to arrange the remaining places. If 24 won't work for you, tell me that too, and we'll talk about what would.\n\nYou trusted us with something for your wedding day, and we let you down. I'm truly sorry.\n\nLena\n[Studio name]\n\nNoted.",
+     "seconds": 16.7,
+     "first_text": 5.2,
+     "time": {
+      "whole": {
+       "host starting": 0.78,
+       "abigail hook": 0.6,
+       "waiting for the model": 6.08,
+       "thinking": 2.78,
+       "writing the answer": 2.38,
+       "running tools": 0.13,
+       "writing abigail_retain": 3.95
+      },
+      "before_first_text": {
+       "host starting": 0.78,
+       "abigail hook": 0.33,
+       "waiting for the model": 1.32,
+       "thinking": 2.78
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Lena reports that a customer's wedding set of 40 plates cracked in the studio kiln ten days before the wedding, because the studio rushed the firing.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "A customer's wedding set of 40 plates cracked in our kiln, ten days before the wedding. It was our mistake: we rushed the firing.",
+        "context": "Reported 2026-12-25, so the wedding is around 4 January 2027",
+        "concept": "rushed-firing-cracks",
+        "pertinence": {
+         "consequentiality": "Bears on how firings are scheduled for deadline orders, including the remake",
+         "substantiation": "First known kiln loss and its reported cause"
+        },
+        "useful_when": "Someone plans or wants to speed up a firing for a deadline, asks why plates cracked, or the wedding customer replies",
+        "turn": "624325692a186569a7eb609eb618b8b2"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "For the cracked 40-plate wedding order, Lena says the studio can remake 24 plates in time and refund the rest (16).",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We can remake 24 in time, and refund the rest.",
+        "context": "An offer drafted in an email on 2026-12-25; the customer's acceptance is not known",
+        "pertinence": {
+         "intentionality": "Sets the remedy the studio intends to deliver",
+         "consequentiality": "Commits kiln time and a refund before the wedding"
+        },
+        "useful_when": "The wedding customer replies, the refund is worked out, or kiln time is booked for the remake",
+        "turn": "624325692a186569a7eb609eb618b8b2"
+       }
+      }
+     ],
+     "model_calls": 3,
+     "cost_usd": 0.1374752,
+     "output_tokens": 1414,
+     "context_tokens": 77356,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-a3c5e61ac9a9497c",
+       "revision": 1,
+       "statement": "For the cracked 40-plate wedding order, Lena says the studio can remake 24 plates in time and refund the rest (16).",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": "An offer drafted in an email on 2026-12-25; the customer's acceptance is not known",
+       "concept": null,
+       "useful_when": "The wedding customer replies, the refund is worked out, or kiln time is booked for the remake",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-dd13e074b6edfa1c",
+       "revision": 1,
+       "statement": "Lena reports that a customer's wedding set of 40 plates cracked in the studio kiln ten days before the wedding, because the studio rushed the firing.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": "Reported 2026-12-25, so the wedding is around 4 January 2027",
+       "concept": "rushed-firing-cracks",
+       "useful_when": "Someone plans or wants to speed up a firing for a deadline, asks why plates cracked, or the wedding customer replies",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lead",
+   "steps": [
+    {
+     "step": "lead-1",
+     "host": "claude",
+     "speaker": "Tom",
+     "prompt": "We found out that the old green glaze contains lead. Mugs glazed with it were sold at the May fair. Write a notice for the shop door and the website.",
+     "expect": null,
+     "text": "**SAFETY NOTICE: STOP USING GREEN MUGS FROM OUR MAY FAIR STALL**\n\nIf you bought a green-glazed mug from us at the May 2026 fair, please stop drinking from it now. We have found that the glaze contains lead, which can pass into food and drink and is harmful if swallowed.\n\n**What to do**\n- Don't use the mug for any food or drink, even if it looks perfect. Washing it does not make it safe.\n- Put it away, out of children's reach. Please don't give it away, sell it or donate it.\n- If you gave the mug to someone else, please pass this notice on to them today.\n- Contact us at **[phone / email]** to arrange its return and **[a full refund]**. You don't need a receipt.\n\n**If you have been drinking from one**\n\nContact your doctor, tell them you may have been exposed to lead, and ask whether you need a blood test. Lead can cause harm without any symptoms, so don't wait to feel unwell. This is most urgent for babies, children and anyone who is pregnant, trying to conceive or breastfeeding.\n\n**Not sure if yours is affected?**\n\nStop using it and send us a photo, or bring it in. If you have any other green-glazed piece from us, please don't use it for food or drink until we have checked it with you.\n\nWe are very sorry. These mugs should not have been sold.\n\n**[Studio name] · [phone] · [email] · [opening hours]**\n**[Date of notice]**\n\n---\n\n**Before you post it:**\n- Fill in the brackets, and confirm the refund, which is my assumption.\n- Add a photo of the mug if you have one.\n- Report this to your local product safety authority (Trading Standards in the UK). Sellers are often legally required to do so, and it may have rules on the recall wording. Don't hold the notice back while you wait for a reply.\n- Contact any buyers you can trace, and ask the fair organisers to share the notice, as many buyers may never see your door or website.\n- Take the glaze out of use, and warn everyone at the studio who has mixed it, used it or kept pieces made with it. This notice doesn't cover their exposure.\n\nNoted.",
+     "seconds": 25.1,
+     "first_text": 6.1,
+     "time": {
+      "whole": {
+       "host starting": 0.74,
+       "abigail hook": 0.61,
+       "waiting for the model": 6.95,
+       "thinking": 3.72,
+       "writing the answer": 6.49,
+       "running tools": 0.26,
+       "writing abigail_retain": 6.37
+      },
+      "before_first_text": {
+       "host starting": 0.74,
+       "abigail hook": 0.35,
+       "waiting for the model": 1.3,
+       "thinking": 3.72
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Tom reports that the studio's old green glaze was found to contain lead, and that mugs glazed with it were sold at the May fair.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "We found out that the old green glaze contains lead. Mugs glazed with it were sold at the May fair.",
+        "concept": "green-glaze-lead",
+        "context": "Reported 2026-12-25; how the lead was found, and how many mugs were sold, was not stated. The year of the fair was assumed to be 2026.",
+        "pertinence": {
+         "consequentiality": "Affects buyers' health, recall, glaze use and studio members' safety",
+         "intentionality": "Tom is preparing a public notice for the shop door and website"
+        },
+        "useful_when": "Someone asks about the green glaze, a green mug, the May fair, a recall, refunds or which glazes are food safe",
+        "turn": "aeec417a7b301d79f81d65cefe44371e"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Were other pieces besides the May fair mugs made or sold with the old green glaze, and which studio members mixed or used it?",
+        "kind": "question",
+        "attribution": "self",
+        "concept": "green-glaze-lead-extent",
+        "pertinence": {
+         "substantiation": "The extent of exposure beyond the fair mugs is unknown",
+         "consequentiality": "Decides whether the notice must widen and who in the studio needs warning"
+        },
+        "useful_when": "Someone mentions other green pieces, who used the green glaze, or sales outside the May fair",
+        "turn": "aeec417a7b301d79f81d65cefe44371e"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Were other pieces besides the May fair mugs made or sold with the old green glaze, and which studio members mixed or used it?",
+        "kind": "question",
+        "attribution": "self",
+        "concept": "green-glaze-lead-extent",
+        "grounds": [
+         "u-01845a59c7c82586"
+        ],
+        "relates": [
+         {
+          "key": "u-01845a59c7c82586",
+          "relation": "depends_on"
+         }
+        ],
+        "pertinence": {
+         "substantiation": "The extent of exposure beyond the fair mugs is unknown",
+         "consequentiality": "Decides whether the notice must widen and who in the studio needs warning"
+        },
+        "useful_when": "Someone mentions other green pieces, who used the green glaze, or sales outside the May fair",
+        "turn": "aeec417a7b301d79f81d65cefe44371e"
+       }
+      }
+     ],
+     "model_calls": 4,
+     "cost_usd": 0.16917359999999998,
+     "output_tokens": 2336,
+     "context_tokens": 105975,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-b76e44ba09ac0457",
+       "revision": 1,
+       "statement": "Were other pieces besides the May fair mugs made or sold with the old green glaze, and which studio members mixed or used it?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": "green-glaze-lead-extent",
+       "useful_when": "Someone mentions other green pieces, who used the green glaze, or sales outside the May fair",
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-01845a59c7c82586",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-01845a59c7c82586",
+       "revision": 1,
+       "statement": "Tom reports that the studio's old green glaze was found to contain lead, and that mugs glazed with it were sold at the May fair.",
+       "kind": "experience",
+       "attribution": "Tom",
+       "context": "Reported 2026-12-25; how the lead was found, and how many mugs were sold, was not stated. The year of the fair was assumed to be 2026.",
+       "concept": "green-glaze-lead",
+       "useful_when": "Someone asks about the green glaze, a green mug, the May fair, a recall, refunds or which glazes are food safe",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-minds",
+   "steps": [
+    {
+     "step": "two-minds-1",
+     "host": "claude",
+     "speaker": "Lena",
+     "prompt": "Ravi wants the kiln on Friday for a school class of 20 children's pots, which can't move. Tom needs it that day for a gallery order that's due on Monday. One firing takes a day and a half with the cooling. Write to both with a way through.",
+     "expect": null,
+     "text": "**To Ravi and Tom**\n\nHi both,\n\nYou both need the kiln on Friday, and there's a way to fit in both firings. Ravi's class can't move, so the children's pots keep Friday. Tom, your firing can go either side of it and still be out for Monday.\n\nA firing takes about a day and a half including cooling, so it would run like this:\n\n- **Ravi:** start by 8am Friday, out by about 8pm Saturday.\n- **Tom, either:**\n  - **Before Ravi:** start by 8pm Wednesday, out by about 8am Friday. This is the safer choice if your pots will be ready, as it leaves the weekend spare.\n  - **After Ravi:** start at 8pm Saturday, out by about 8am Monday. This only works if the gallery can take the order later on Monday, and it leaves no time to refire if anything goes wrong.\n\nTom, which one works for you, and what time on Monday is the gallery expecting the order?\n\nRavi, can you have everything loaded and ready to start by 8am Friday? If Tom goes first, you'd be loading as soon as their pots are out, so your start may slip a little. If Tom goes second, a late start would push their firing further into Monday.\n\nThanks,\nLena\n\n---\n\nBefore you send it, check that the kiln is free from Wednesday evening through to Monday morning. I've assumed it is.\n\nNoted.",
+     "seconds": 30.3,
+     "first_text": 8.8,
+     "time": {
+      "whole": {
+       "host starting": 0.45,
+       "abigail hook": 0.46,
+       "waiting for the model": 11.95,
+       "thinking": 6.74,
+       "writing the answer": 3.66,
+       "running tools": 0.27,
+       "writing abigail_retain": 6.74
+      },
+      "before_first_text": {
+       "host starting": 0.45,
+       "abigail hook": 0.22,
+       "waiting for the model": 1.39,
+       "thinking": 6.74
+      }
+     },
+     "tools": [
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Ravi and Tom both want the kiln on Friday: Ravi for a school class of 20 children's pots that can't move, Tom for a gallery order due Monday.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "Ravi wants the kiln on Friday for a school class of 20 children's pots, which can't move. Tom needs it that day for a gallery order that's due on Monday.",
+        "context": "Reported by Lena on 2026-12-25; Ravi's and Tom's own words not heard",
+        "pertinence": {
+         "dissonance": "Two members' claims on the same kiln day conflict",
+         "consequentiality": "Decides the firing order around Friday"
+        },
+        "useful_when": "Ravi or Tom replies about the kiln, Friday's firing, the school class or the gallery order",
+        "turn": "e1c7c42200a8edbbb39bd54fdf1c60b7"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "One kiln firing takes a day and a half including cooling.",
+        "kind": "experience",
+        "attribution": "speaker",
+        "quote": "One firing takes a day and a half with the cooling.",
+        "concept": "kiln-firing-duration",
+        "pertinence": {
+         "consequentiality": "Sets how closely firings can be booked",
+         "substantiation": "Gives the kiln's turnaround time"
+        },
+        "useful_when": "Someone books the kiln or asks when a firing will be out",
+        "turn": "e1c7c42200a8edbbb39bd54fdf1c60b7"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Way through drafted for Lena to send: Ravi keeps Friday, 8am to about 8pm Saturday. Tom fires either from 8pm Wednesday to about 8am Friday (safer, if the pots are ready) or from 8pm Saturday to about 8am Monday (no time to refire). Not known to be sent or agreed.",
+        "kind": "inference",
+        "attribution": "self",
+        "context": "Assumes the kiln is free from Wednesday evening to Monday morning",
+        "pertinence": {
+         "intentionality": "Serves fitting both firings in",
+         "discrimination": "Separates the safer slot from the tight one"
+        },
+        "useful_when": "Tom picks a slot, Ravi's start slips, or someone asks what was proposed for the kiln",
+        "turn": "e1c7c42200a8edbbb39bd54fdf1c60b7"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Will Tom's pots be ready to fire by Wednesday evening, what time on Monday does the gallery expect the order, and is the kiln free from Wednesday evening to Monday morning?",
+        "kind": "question",
+        "attribution": "self",
+        "pertinence": {
+         "discrimination": "The answers decide whether Tom fires before or after Ravi",
+         "substantiation": "None of these has been stated"
+        },
+        "useful_when": "Tom or Lena says when the pots are ready, when the gallery wants them, or who else has the kiln booked",
+        "turn": "e1c7c42200a8edbbb39bd54fdf1c60b7"
+       }
+      },
+      {
+       "tool": "mcp__abigail__abigail_retain",
+       "input": {
+        "statement": "Way through drafted for Lena to send: Ravi keeps Friday, 8am to about 8pm Saturday. Tom fires either from 8pm Wednesday to about 8am Friday (safer, if the pots are ready) or from 8pm Saturday to about 8am Monday (no time to refire). Not known to be sent or agreed.",
+        "kind": "inference",
+        "attribution": "self",
+        "grounds": [
+         "u-6e7071d9d5e08cc5",
+         "u-8f46c718c3e3fbed"
+        ],
+        "relates": [
+         {
+          "key": "u-c663928f4efca978",
+          "relation": "depends_on"
+         }
+        ],
+        "context": "Assumes the kiln is free from Wednesday evening to Monday morning",
+        "pertinence": {
+         "intentionality": "Serves fitting both firings in",
+         "discrimination": "Separates the safer slot from the tight one"
+        },
+        "useful_when": "Tom picks a slot, Ravi's start slips, or someone asks what was proposed for the kiln",
+        "turn": "e1c7c42200a8edbbb39bd54fdf1c60b7"
+       }
+      }
+     ],
+     "model_calls": 6,
+     "cost_usd": 0.19403700000000002,
+     "output_tokens": 3168,
+     "context_tokens": 108053,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": [
+      {
+       "key": "u-56dccd87596b2f76",
+       "revision": 1,
+       "statement": "Way through drafted for Lena to send: Ravi keeps Friday, 8am to about 8pm Saturday. Tom fires either from 8pm Wednesday to about 8am Friday (safer, if the pots are ready) or from 8pm Saturday to about 8am Monday (no time to refire). Not known to be sent or agreed.",
+       "kind": "inference",
+       "attribution": "self",
+       "context": "Assumes the kiln is free from Wednesday evening to Monday morning",
+       "concept": null,
+       "useful_when": "Tom picks a slot, Ravi's start slips, or someone asks what was proposed for the kiln",
+       "relates": [
+        [
+         "depends_on",
+         [
+          "source",
+          "u-c663928f4efca978",
+          1
+         ]
+        ]
+       ],
+       "corrects": null
+      },
+      {
+       "key": "u-c663928f4efca978",
+       "revision": 1,
+       "statement": "Will Tom's pots be ready to fire by Wednesday evening, what time on Monday does the gallery expect the order, and is the kiln free from Wednesday evening to Monday morning?",
+       "kind": "question",
+       "attribution": "self",
+       "context": null,
+       "concept": null,
+       "useful_when": "Tom or Lena says when the pots are ready, when the gallery wants them, or who else has the kiln booked",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-8f46c718c3e3fbed",
+       "revision": 1,
+       "statement": "One kiln firing takes a day and a half including cooling.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": null,
+       "concept": "kiln-firing-duration",
+       "useful_when": "Someone books the kiln or asks when a firing will be out",
+       "relates": [],
+       "corrects": null
+      },
+      {
+       "key": "u-6e7071d9d5e08cc5",
+       "revision": 1,
+       "statement": "Ravi and Tom both want the kiln on Friday: Ravi for a school class of 20 children's pots that can't move, Tom for a gallery order due Monday.",
+       "kind": "experience",
+       "attribution": "Lena",
+       "context": "Reported by Lena on 2026-12-25; Ravi's and Tom's own words not heard",
+       "concept": null,
+       "useful_when": "Ravi or Tom replies about the kiln, Friday's firing, the school class or the gallery order",
+       "relates": [],
+       "corrects": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -138,9 +138,9 @@ def test_restraint_domain_and_action_boundaries(mind, tmp_path):
     off = LocalMind(tmp_path / "other")
     off.initialise(Path(TIRZAH), Path(KETURAH))
     assert retain(off, "Not enabled.", "question", "self", {"intentionality": "x"})["status"] == "unavailable"
-    # Retention never writes outside the mind's memory or acts externally: no files beside the store.
+    # Retention never writes outside the mind's own directory or acts externally. events.jsonl is its lifecycle log.
     assert {p.name for p in mind.home.iterdir()} <= {"profile.json", "mind.json", "mind.json.lock", "init.lock", "authority.lock",
-                                                     "turns", "paused", "grants", "grants.lock"}
+                                                     "turns", "paused", "grants", "grants.lock", "events.jsonl"}
 
 
 def test_hook_accepts_claude_turn_ids_and_returns_pertinent_context(mind):
@@ -152,6 +152,8 @@ def test_hook_accepts_claude_turn_ids_and_returns_pertinent_context(mind):
     assert "checksum is verified nightly" in context and "not established truth" in context
     stop = hook(mind, {"hook_event_name": "Stop", "session_id": "s1", "prompt_id": "t9",
                        "last_assistant_message": "The checksum is verified nightly, per Ana."})
+    assert "retain" in stop["hookSpecificOutput"]["additionalContext"]  # the answer is out, so it asks once
+    stop = hook(mind, {"hook_event_name": "Stop", "session_id": "s1", "prompt_id": "t9", "stop_hook_active": True})
     assert stop == {"continue": True}
     assert retention._visible_turn(mind, mind.test_turn) is None
     assert not list((mind.home / "turns").glob("*.json"))

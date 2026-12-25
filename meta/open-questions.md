@@ -300,7 +300,7 @@ This is the only independent list. Refer to a question by its ID.
 
 - ID: OQ-022
 - Question: Should Abigail keep particulars a person mentions in passing, so that a later session can continue from them?
-- Context: In trials a person gave a pond level in one session and expected it in the next. Abigail had not kept it. Keeping more would help continuity. It would also store more of what people say, including things that are not pertinent to the domain.
+- Context: In trials a person gave a pond level in one session and expected it in the next, and Abigail had not kept it. Since M3.6 it keeps such a particular when it can name the later situation that would call for it, and leaves out private troubles that do not bear on the domain. That is a working choice and not an answer: it stores more of what people say. A few weeks of real use would show whether the line is in the right place.
 - Raised by: Claude Opus 5.6
 - Date raised: 2026-12-24
 - Status: open

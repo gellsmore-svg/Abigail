@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -71,3 +72,63 @@ def test_an_enquiry_reports_back_to_the_item_it_took_up(mind):  # noqa: F811
     mind.corpus.write_text(json.dumps(corpus))
     work(mind).read(job, check=True, turn=turn(mind))
     assert Agenda(mind).view(CREATOR)["state"] == "reopened"
+
+
+def small(tmp_path, name, **changed):
+    """An agenda of three received items, with one item's fields changed."""
+    items = {key: dict(ITEMS[key]) for key in (LIGHT, CREATOR, "agenda:cbo-concepts:bara-acts")}
+    items[LIGHT].update(changed)
+    path = tmp_path / name
+    path.write_text(json.dumps({**json.loads(SOURCE.read_text()), "items": items}))
+    return path
+
+
+@needs_suppliers
+def test_longer_circles_of_waiting_are_refused_and_cleared_waits_stay_cleared(mind):  # noqa: F811
+    Agenda.receive(mind, SOURCE)
+    agenda, handle, third = Agenda(mind), turn(mind), "agenda:cbo-concepts:bara-acts"
+
+    def wait(item, *others):
+        return agenda.decide(item, "defer", {"discrimination": "Order."}, handle, reopen_when="Later.", depends_on=list(others))
+
+    wait(LIGHT, CREATOR)
+    wait(CREATOR, third)
+    with pytest.raises(ValueError, match="wait for each other"):
+        wait(third, LIGHT)
+    agenda.decide(LIGHT, "defer", {"discrimination": "Still later."}, handle, reopen_when="Later.")
+    assert agenda.view(LIGHT)["depends_on"] == [CREATOR], "saying nothing about waits leaves them"
+    wait(LIGHT)
+    assert "depends_on" not in agenda.view(LIGHT), "an empty list removes them"
+    assert wait(third, LIGHT)["status"] == "deferred"
+
+
+@needs_suppliers
+def test_a_reworded_question_does_not_keep_its_old_decision(mind, tmp_path):  # noqa: F811
+    Agenda.receive(mind, small(tmp_path, "first.json"))
+    handle = turn(mind)
+    Agenda(mind).decide(LIGHT, "set aside", {"consequentiality": "Nothing rests on it."}, handle)
+    Agenda.receive(mind, small(tmp_path, "second.json", statement="Paul treats the first light as a pattern of Christ's light."))
+    shown = Agenda(mind).view(LIGHT)
+    assert shown["state"] == "reopened" and "wording changed" in shown["reopened_because"]
+    assert Agenda(mind).find(state="set aside")["found"] == 0
+    full = Agenda(mind).find(item=LIGHT)
+    assert full["history"][0]["state"] == "set aside" and full["decided_on"] == ITEMS[LIGHT]["statement"]
+    Agenda(mind).decide(LIGHT, "take up", {"dissonance": "It now claims more."}, handle)
+    assert Agenda(mind).view(LIGHT)["state"] == "taken up"
+
+
+@needs_suppliers
+def test_an_export_keeps_everything_and_makes_no_task(mind):  # noqa: F811
+    Agenda.receive(mind, SOURCE)
+    agenda, handle = Agenda(mind), turn(mind)
+    agenda.decide(LIGHT, "defer", {"substantiation": "It leans on another item."}, handle,
+                  reopen_when="The creator and creature question is settled.", depends_on=[CREATOR])
+    agenda.decide(CREATOR, "take up", {"consequentiality": "Another item waits for it."}, handle)
+    out = agenda.export()
+    rows = {row["id"]: row for row in out["items"]}
+    assert out["sha256_of_received"] == RECEIVED and {key: row["received"] for key, row in rows.items()} == ITEMS
+    assert len({row["portable_id"] for row in rows.values()}) == 438
+    assert all(re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,79}", row["portable_id"]) for row in rows.values())  # Jethro's form
+    assert [key for key, row in rows.items() if row["work_was_chosen"]] == [CREATOR]
+    assert rows[LIGHT]["depends_on"] == [{"id": CREATOR, "portable_id": rows[CREATOR]["portable_id"]}]
+    assert rows[LIGHT]["decisions"][0]["reasons"] == {"substantiation": "It leans on another item."}

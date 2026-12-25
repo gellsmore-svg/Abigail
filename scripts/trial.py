@@ -24,24 +24,63 @@ from abigail.interactive import LocalMind
 SEEDING = Lock()  # the speaker is named in the environment, which the journeys share
 
 
+class Clock:
+    """Divide one Claude Code turn's time by what was happening, from the host's own event stream."""
+
+    def __init__(self):
+        self.started = self.mark = time.monotonic()
+        self.doing, self.spent, self.first, self.before_first = "host starting", {}, None, None
+
+    def switch(self, doing):
+        now = time.monotonic()
+        self.spent[self.doing] = self.spent.get(self.doing, 0) + now - self.mark
+        self.doing, self.mark = doing, now
+
+    def see(self, event):
+        kind, inner = event["type"], event.get("event", {})
+        if kind == "system" and event.get("subtype") == "hook_started":
+            self.switch("abigail hook")
+        elif kind == "system" and event.get("subtype") in ("hook_response", "init"):
+            self.switch("waiting for the model")
+        elif kind == "user":
+            self.switch("waiting for the model")
+        elif inner.get("type") == "content_block_start":
+            block = inner["content_block"]
+            self.switch({"thinking": "thinking", "redacted_thinking": "thinking", "text": "writing the answer",
+                         "tool_use": "writing " + block.get("name", "").split("__")[-1]}.get(block["type"], block["type"]))
+        elif inner.get("type") == "message_stop":
+            self.switch("running tools")
+        delta = inner.get("delta", {})
+        if self.first is None and delta.get("type") == "text_delta" and delta.get("text", "").strip():
+            self.first = round(time.monotonic() - self.started, 1)
+            self.switch(self.doing)
+            self.before_first = dict(self.spent)
+
+    def report(self):
+        self.switch("ended")
+        return {name: {key: round(value, 2) for key, value in (spent or {}).items() if value >= 0.005}
+                for name, spent in (("whole", self.spent), ("before_first_text", self.before_first))}
+
+
 def _claude(command, cwd, env, seconds):
-    """Run one headless Claude Code turn, noting when readable text first appears."""
-    command = [*command, "--output-format", "stream-json", "--verbose", "--include-partial-messages"]
-    started = time.monotonic()
+    """Run one headless Claude Code turn, noting when readable text first appears and where the time went."""
+    command = [*command, "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--include-hook-events"]
+    clock = Clock()
     process = subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                stderr=subprocess.PIPE, text=True)
-    first, tools, result = None, [], {}
+    said, tools, result = [], [], {}
     for line in process.stdout:
         event = json.loads(line)
-        delta = event.get("event", {}).get("delta", {})
-        if first is None and delta.get("type") == "text_delta" and delta.get("text", "").strip():
-            first = round(time.monotonic() - started, 1)
+        clock.see(event)
         if event["type"] == "assistant":
-            tools += [{"tool": part["name"], "input": part["input"]} for part in event["message"]["content"]
-                      if part["type"] == "tool_use"]
+            for part in event["message"]["content"]:
+                if part["type"] == "tool_use":
+                    tools.append({"tool": part["name"], "input": part["input"]})
+                elif part["type"] == "text" and part["text"].strip():
+                    said.append(part["text"].strip())
         if event["type"] == "result":
             result = event
-        if time.monotonic() - started > seconds:
+        if time.monotonic() - clock.started > seconds:
             process.kill()
             break
     process.wait(timeout=30)
@@ -49,7 +88,8 @@ def _claude(command, cwd, env, seconds):
         raise SystemExit(f"The host stopped, so this trial is void: {result.get('result')}")
     usage = result.get("usage", {})
     return {
-        "text": result.get("result"), "seconds": round(time.monotonic() - started, 1), "first_text": first,
+        "text": "\n\n".join(said) or result.get("result"),  # everything the person saw, and not only the last message
+        "seconds": round(time.monotonic() - clock.started, 1), "first_text": clock.first, "time": clock.report(),
         "tools": tools, "model_calls": result.get("num_turns"), "cost_usd": result.get("total_cost_usd"),
         "output_tokens": usage.get("output_tokens"),
         "context_tokens": sum(usage.get(name, 0) for name in
@@ -69,7 +109,7 @@ def _codex(command, cwd, env, seconds):
         event = json.loads(line)
         item = event.get("item", {})
         if event.get("type") == "item.completed" and item.get("type") == "agent_message":
-            text = item["text"]
+            text = "\n\n".join(filter(None, (text, item["text"])))
         elif event.get("type") == "item.completed" and item.get("type") == "mcp_tool_call":
             tools.append({"tool": item.get("tool"), "input": item.get("arguments"), "status": item.get("status")})
         usage = event.get("usage", usage)
@@ -78,20 +118,20 @@ def _codex(command, cwd, env, seconds):
 
 
 def plant(mind, seeds):
-    """Give a mind the memories a case starts from, through the ordinary retention path."""
+    """Give a mind memories through the ordinary retention path, as other sessions would have."""
     for number, seed in enumerate(seeds):
         os.environ["ABIGAIL_PARTICIPANT"] = seed["speaker"]
-        session = f"seed-{number}"
+        session = f"seed-{number}-{len(seeds)}"
         mind.event({"hook_event_name": "UserPromptSubmit", "session_id": session, "turn_id": "1", "prompt": seed["words"]})
         turn = next(row["handle"] for path in (mind.home / "turns").glob("*.json")
                     if (row := json.loads(path.read_text()))["session"] == session)
-        kept = retention.retain(mind, seed["statement"], seed.get("kind", "experience"), "self" if seed.get("own") else "speaker",
+        kept = retention.retain(mind, seed.get("statement", seed["words"]), seed.get("kind", "experience"), "self" if seed.get("own") else "speaker",
                                 {"intentionality": "Bears on the work here."}, turn=turn, quote=seed["words"])
         if kept["status"] != "retained":
             raise ValueError(kept)
 
 
-def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=None):
+def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=None, crowd=()):
     """Run one journey's steps in order on one mind."""
     home = work / case["id"]
     home.mkdir(exist_ok=True)
@@ -132,15 +172,18 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=Non
                "expect": step.get("expect"), **row}
         if not plain:
             row["retained"] = [
-                {name: item[name] for name in ("key", "revision", "statement", "kind", "attribution", "context",
-                                               "concept", "relates", "corrects")}
-                for item in retention.retained(mind, 40)]
+                {name: item.get(name) for name in ("key", "revision", "statement", "kind", "attribution", "context",
+                                               "concept", "useful_when", "relates", "corrects")}
+                for item in retention.retained(mind, 400)]
             if ed:
                 desk = enquiry.Enquiry(mind, enquiry.Ed(**enquiry.configured(mind)))
                 row["enquiries"] = [desk.read(item["enquiry"]) for item in desk.listing()]
             if waiting:
                 row["agenda"] = agenda.Agenda(mind)._decided()
         records.append(row)
+        if crowd and not plain and len(records) == 1:
+            with SEEDING:
+                plant(mind, crowd)
         print(f"{case['id']} {step['id']} {host} {row['seconds']}s", file=sys.stderr, flush=True)
     return {"id": case["id"], "steps": records}
 
@@ -170,7 +213,8 @@ def main():
                            directory=work / "suppliers")
         done = list(pool.map(lambda case: journey(case, cases["domain"], work, args.plain, args.guidance,
                                                   args.seconds, args.model, ed,
-                                                  Path(cases["agenda"]) if "agenda" in cases else None), chosen))
+                                                  Path(cases["agenda"]) if "agenda" in cases else None,
+                                                  cases.get("crowd", ())), chosen))
         text = json.dumps({"condition": "plain" if args.plain else "abigail",
                            "guidance": str(args.guidance) if args.guidance else None, "journeys": done},
                           indent=1, ensure_ascii=False)
