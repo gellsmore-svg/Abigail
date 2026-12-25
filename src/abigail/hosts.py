@@ -22,6 +22,8 @@ from . import minds, retention, suppliers
 from .files import read_json
 
 ENTRY = Path(__file__).resolve().parents[2]  # the distribution's version folder, if there is one
+KIRO_ROOM = 3000  # characters that Kiro CLI adds to its context from one hook
+MORE = "More bears on this than fits here. Use abigail.recall before you answer, if the answer depends on it."
 KIRO_FILES = {"hooks": "hooks/abigail.json", "guidance": "steering/abigail.md", "mcp": "settings/mcp.json"}
 
 
@@ -120,4 +122,11 @@ def for_kiro(event: dict, context: str | None) -> str:
     """What to print for Kiro: words are added to its context, and a finished answer is only continued by a decision."""
     if not context:
         return ""
+    if len(context) > KIRO_ROOM:  # Kiro would show the beginning and put the rest in a file. Whole lines are left out here instead
+        kept, left = [], KIRO_ROOM - len(MORE) - 1
+        for line in context.splitlines():
+            if len(line) < left:
+                kept.append(line)
+                left -= len(line) + 1
+        context = "\n".join([*kept, MORE])
     return json.dumps({"decision": "block", "reason": context}) if event["hook_event_name"] == "Stop" else context

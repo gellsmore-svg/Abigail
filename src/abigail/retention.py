@@ -26,6 +26,7 @@ import os
 import re
 import secrets
 import time
+import unicodedata
 
 from .files import read_json, remove
 from .retrieval import WITHDRAWN
@@ -74,9 +75,9 @@ def configure(mind, enabled: bool, domain: str | None = None) -> dict:
 
 def checked_name(name: str) -> str:
     """A participant's name, short and plain enough to appear in a prompt."""
-    name = name.strip()
-    if name and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}", name):
-        raise ValueError("A participant needs a short plain name.")
+    name = unicodedata.normalize("NFC", name).strip()
+    if name and not re.fullmatch(r"[^\W_][\w .'’-]{0,39}", name):
+        raise ValueError("A participant needs a name of at most 40 letters, digits, spaces, hyphens and apostrophes.")
     return name
 
 
@@ -135,9 +136,10 @@ def _to_ask(event: dict, turn: dict) -> bool:
     """Whether to ask what a finished answer leaves to retain: once, and only if nothing was retained.
 
     Claude Code continues a turn when its Stop hook adds context, and marks that it did. It names the turn
-    prompt_id. Another host has not been shown to do this, so there the mind retains before it answers.
+    prompt_id. Another host has not been shown to do this, so there the mind retains before it answers. The same goes for
+    a host started to print one answer, since it would print what came after that answer and not the answer.
     """
-    return "prompt_id" in event and not (event.get("stop_hook_active") or turn.get("asked") or turn.get("kept"))
+    return "prompt_id" in event and not os.environ.get("ABIGAIL_ONE_ANSWER") and not (event.get("stop_hook_active") or turn.get("asked") or turn.get("kept"))
 
 
 def _kept(mind, handle: str) -> None:

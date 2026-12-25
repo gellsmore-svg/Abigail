@@ -69,13 +69,14 @@ The first experimental realisation was cross-document intent discovery and conso
 
 ## Project status
 
-Abigail runs today inside Claude Code or Codex. It remembers what is pertinent to a domain you choose, recalls it unprompted in
+Abigail runs today inside Claude Code or Codex, on Linux, WSL and Windows. It remembers what is pertinent to a domain you choose, recalls it unprompted in
 later sessions, takes corrections, and keeps its history. It keeps the work that arises from what it understands, and asks again
 when that changes. Noah shows all of it in the browser. With [Ed](https://github.com/gellsmore-svg/Ed) connected it can conduct
 grounded enquiries into the biblical text. It is experimental, and used by few people so far.
 
 - [Install it](INSTALL.md), then see [everyday use](docs/everyday.md).
-- [What it has been shown to do, and where it falls short](evidence/2026-12-25-m38/REPORT.md)
+- [What it has been shown to do, and where it falls short](evidence/2026-12-25-m40/REPORT.md)
+- [Platforms and hosts](docs/platforms-and-hosts.md)
 - [Current development direction](BUILD-NEXT.md)
 
 ## Licence

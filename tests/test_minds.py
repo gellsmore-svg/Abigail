@@ -202,3 +202,10 @@ def test_the_commands_a_host_is_given_name_this_program(monkeypatch, tmp_path):
     monkeypatch.setattr(hosts, "ENTRY", tmp_path / "versions" / "1")
     assert hosts.program()[-1] == str(tmp_path / "versions" / "1" / "abigail.py")
     assert hosts.program(lasting=True)[-1] == str(tmp_path / "current" / "abigail.py")
+
+
+def test_kiro_is_given_whole_lines_that_fit(monkeypatch):
+    lines = ["Who is speaking.", "A" * 1500, "B" * 1400, "C" * 900, "last"]
+    given = hosts.for_kiro({"hook_event_name": "UserPromptSubmit"}, "\n".join(lines))
+    assert len(given) <= hosts.KIRO_ROOM and given.splitlines() == [lines[0], lines[1], lines[3], lines[4], hosts.MORE]
+    assert hosts.for_kiro({"hook_event_name": "UserPromptSubmit"}, "short") == "short"

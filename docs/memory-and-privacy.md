@@ -6,7 +6,7 @@ What Abigail keeps, who can see it, and how to change that.
 
 | Thing | In Abigail | What it is not |
 | --- | --- | --- |
-| Mind | One directory, `~/.abigail/mind` unless you name another | Not tied to a host. Claude Code and Codex can share it |
+| Mind | One directory, `~/.abigail/minds/NAME`. The first mind of an earlier installation is `~/.abigail/mind` | Not tied to a host. Claude Code and Codex can share it |
 | Participant | A name you give in the launch, with `--participant` or `ABIGAIL_PARTICIPANT` | Not a login. Nobody checks that the name is true |
 | Session | An identifier from the host | Not a person |
 | Attribution | Each memory says whose words it holds, or that Abigail concluded it | Not proof of who was typing |
@@ -18,14 +18,20 @@ So **everyone who uses a mind shares everything in it**. A name keeps positions 
 
 ## Keeping things apart
 
-Use one mind for each audience. A mind never reads another.
+Use one mind for each audience. Each has its own identity, memory, tasks, agenda, settings and history of copies. A mind never reads another, and a reference from
+one is not looked up in another, even where both have something under the same key.
 
 ```bash
-abigail --mind ~/.abigail/family setup --domain "Family plans" --participant "Your name"
-abigail --mind ~/.abigail/family claude
+abigail new family --domain "Family plans" --participant "Your name"
+abigail --mind family claude
 ```
 
-Setting `ABIGAIL_MIND` does the same for a whole shell. If you want one thing kept out of an open session, run `abigail pause` first.
+**A copy is not a new mind.** `abigail backup FILE` and `abigail restore FILE --as NAME` bring back the same mind, with the same identity. Two copies of one mind would drift
+apart while their references looked alike, so `restore` refuses while that mind is still here. For an independent mind, use `abigail new`.
+
+There is no command that carries memories from one mind to another. If you tell one mind what another holds, that is your decision, and it is kept as your words.
+
+Setting `ABIGAIL_MIND=family` does the same for a whole shell. If you want one thing kept out of an open session, run `abigail pause` first.
 Every session on that mind then stops remembering and recalling, on either host, until `abigail resume`.
 
 ### Why one mind cannot yet show different people different things

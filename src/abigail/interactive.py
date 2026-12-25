@@ -356,7 +356,7 @@ class LocalMind:
         return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:],
                                            "alwaysLoad": True}}}
 
-    def claude_files(self, directory: Path, *, mahalath=None, milcah=None, deborah=None) -> dict:
+    def claude_files(self, directory: Path, *, mahalath=None, milcah=None, deborah=None, afterwards=True) -> dict:
         """Write opt-in Claude Code configuration for the same local mind."""
         from . import retention
 
@@ -371,7 +371,7 @@ class LocalMind:
                  "guidance": directory / "abigail-guidance.md"}
         atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, milcah=milcah, deborah=deborah))
         atomic(files["settings"], settings)
-        files["guidance"].write_text(retention.guidance(self, afterwards=True) + "\n", encoding="utf-8")
+        files["guidance"].write_text(retention.guidance(self, afterwards=afterwards) + "\n", encoding="utf-8")
         return {name: str(path) for name, path in files.items()}
 
     def command(self, action: str) -> list[str]:

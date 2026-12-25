@@ -163,9 +163,15 @@ def _ready(mind: LocalMind) -> dict[str, Path]:
     return {name: found[name] for name in COGNITION}
 
 
+def prints_one_answer(arguments) -> bool:
+    """Whether Claude Code is asked to print its last message and end. A stream shows every message."""
+    return bool({"-p", "--print"} & set(arguments)) and not any("stream-json" in word for word in arguments)
+
+
 def claude_command(mind: LocalMind, arguments=()) -> list[str]:
     """Claude Code with this mind attached. The person's own settings and servers still apply."""
-    files = mind.claude_files(mind.home / "host" / "claude", **_ready(mind))
+    once = prints_one_answer(arguments)
+    files = mind.claude_files(mind.home / "host" / ("claude-print" if once else "claude"), afterwards=not once, **_ready(mind))
     allowed = ",".join("mcp__abigail__abigail_" + name for name in
                        ("recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny",
                         "finish_scrutiny", "withdraw", *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide",
@@ -179,7 +185,7 @@ def claude(mind: LocalMind, arguments) -> None:
     """Replace this process with Claude Code."""
     command = claude_command(mind, arguments)
     print(banner(mind), file=sys.stderr)
-    hosts.start(command, _environment(mind))
+    hosts.start(command, {**_environment(mind), **({"ABIGAIL_ONE_ANSWER": "1"} if prints_one_answer(arguments) else {})})
 
 
 def codex(mind: LocalMind, arguments, project: Path) -> None:
