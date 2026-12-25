@@ -1307,5 +1307,54 @@
     "to": "system-jethro-tasks",
     "rationale": "Takes part when it is connected.",
     "id": "model-question-led-research-involves-system-jethro-tasks"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-explained-work",
+    "to": "model-harness-cognitive-intervention",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-explained-work-specifies-model-harness-cognitive-intervention"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-suggestion-not-commitment",
+    "to": "model-harness-cognitive-intervention",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-suggestion-not-commitment-specifies-model-harness-cognitive-intervention"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-realisation-reconsidered",
+    "to": "model-revisit-understanding",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-realisation-reconsidered-specifies-model-revisit-understanding"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-attention-without-repetition",
+    "to": "model-harness-cognitive-intervention",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-attention-without-repetition-specifies-model-harness-cognitive-intervention"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-indexed-mind",
+    "to": "model-revisit-understanding",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-indexed-mind-specifies-model-revisit-understanding"
+  },
+  {
+    "type": "involves",
+    "from": "model-harness-cognitive-intervention",
+    "to": "system-jethro-tasks",
+    "rationale": "Keeps the work that a session gives rise to.",
+    "id": "model-harness-cognitive-intervention-involves-system-jethro-tasks"
+  },
+  {
+    "type": "involves",
+    "from": "model-revisit-understanding",
+    "to": "system-jethro-tasks",
+    "rationale": "Keeps what is to be reconsidered.",
+    "id": "model-revisit-understanding-involves-system-jethro-tasks"
   }
 ]

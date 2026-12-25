@@ -1,0 +1,337 @@
+{
+  "title": "M3.7: work that arises from understanding, attention, navigation and a store that scales",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m37-report-20261225",
+        "path": "evidence/2026-12-25-m37/REPORT.md",
+        "ref": "2bd96f344ff4e0dd4b60975e512a4317c260c379"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m37-tasks-20261225",
+        "path": "docs/jethro-and-the-agenda.md",
+        "ref": "2bd96f344ff4e0dd4b60975e512a4317c260c379"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m37-storage-20261225",
+        "path": "docs/persistence-requirements.md",
+        "ref": "2bd96f344ff4e0dd4b60975e512a4317c260c379"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m37-navigation-20261225",
+        "path": "docs/navigation.md",
+        "ref": "2bd96f344ff4e0dd4b60975e512a4317c260c379"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m37-task-tests-20261225",
+        "path": "tests/test_tasks.py",
+        "ref": "2bd96f344ff4e0dd4b60975e512a4317c260c379"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m37-navigation-tests-20261225",
+        "path": "tests/test_navigation.py",
+        "ref": "2bd96f344ff4e0dd4b60975e512a4317c260c379"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m37-log-tests-20261225",
+        "path": "tests/test_mind_log.py",
+        "ref": "2bd96f344ff4e0dd4b60975e512a4317c260c379"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m37-retention-tests-20261225",
+        "path": "tests/test_retention.py",
+        "ref": "2bd96f344ff4e0dd4b60975e512a4317c260c379"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m37-control-tests-20261225",
+        "path": "tests/test_controls.py",
+        "ref": "2bd96f344ff4e0dd4b60975e512a4317c260c379"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-explained-work",
+        "type": "Requirement",
+        "name": "Explain every task",
+        "description": "Abigail SHALL propose work only when understanding makes it pertinent. Each task SHALL say why it is pertinent and to whom, which intent and outcome it serves, the exact revisions of what gave rise to it, what would be enough, and what it waits for or must keep to.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A task without grounds, or resting on something the mind does not hold, is refused. From a task a reader reaches the memories and the question it came from.",
+          "evidence": [
+            "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#What a task says",
+            "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_abigails_own_work_and_what_it_may_claim"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.7 mandate of 25 December 2026.",
+          "gaps": "Shown on four invented stories, once or twice each, with the person's part scripted."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-explained-work",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-explained-work-specifies-model-harness-cognitive-intervention"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-suggestion-not-commitment",
+        "type": "Requirement",
+        "name": "Never turn a suggestion into a commitment",
+        "description": "Abigail SHALL present work for a person as a suggestion. Only the person speaking SHALL be able to take it on, decline it or report on it, and their exact words SHALL be kept with the change. A declined suggestion SHALL NOT be raised again unless something changes.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "Taking work on for someone who is not speaking, or without their exact words from the current message, is refused. A declined suggestion does not appear among what is on that person's plate.",
+          "evidence": [
+            "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#Three rules",
+            "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_a_suggestion_is_not_a_commitment_until_that_person_says_so",
+            "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_a_declined_suggestion_stays_declined"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.7 mandate of 25 December 2026.",
+          "gaps": "Code checks the words. Whether they mean yes is the model's judgement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-suggestion-not-commitment",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-suggestion-not-commitment-specifies-model-harness-cognitive-intervention"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-realisation-reconsidered",
+        "type": "Requirement",
+        "name": "Ask again when the grounds change",
+        "description": "When something that finished work rests on is corrected, withdrawn or contradicted, Abigail SHALL ask whether the result still stands, with the reason. It SHALL NOT undo the result or call it wrong. That work was carried out SHALL be kept apart from that it was enough.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A correction reaches the finished task directly or through an inference, once. An unrelated memory does not. The task is confirmed or realised again, and its history shows both results.",
+          "evidence": [
+            "abigail-m37-report-20261225:evidence/2026-12-25-m37/REPORT.md#The whole loop",
+            "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_changed_understanding_brings_finished_work_back_as_a_question"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.7 mandate of 25 December 2026.",
+          "gaps": "Shown on four invented stories, once or twice each, with the person's part scripted."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-realisation-reconsidered",
+        "to": "model-revisit-understanding",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-realisation-reconsidered-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-attention-without-repetition",
+        "type": "Requirement",
+        "name": "Raise what is new, and count the rest",
+        "description": "With each message Abigail SHALL give the memories and tasks that bear on it, and tasks that changed and concern the person speaking. It SHALL NOT give the same thing twice in a conversation unless it changed, and SHALL say how much more the wider mind holds.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A suggestion is put to a person once, and again only when a message bears on it or it changes. If tasks cannot be read, memory still comes and the failure is stated.",
+          "evidence": [
+            "abigail-m37-navigation-tests-20261225:tests/test_navigation.py#test_a_conversation_is_given_each_thing_once_and_told_when_it_changes"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.7 mandate of 25 December 2026.",
+          "gaps": "Whether suggestions come at welcome moments is not known without real use."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-attention-without-repetition",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-attention-without-repetition-specifies-model-harness-cognitive-intervention"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-indexed-mind",
+        "type": "Requirement",
+        "name": "Keep the cost of a message independent of the size of the mind",
+        "description": "Abigail SHALL keep a mind as a portable, append-only log with indexes that can be rebuilt from it, and SHALL read only what a message calls for. Moving an older mind SHALL keep every identity, revision, ground and date, and SHALL either finish whole or leave the older mind in use.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "With 10,000 memories the hook takes no more than twice as long as with 400. A moved mind compares equal to the original. An interrupted move can be repeated, and a killed writer loses no finished change.",
+          "evidence": [
+            "abigail-m37-storage-20261225:docs/persistence-requirements.md#Where it is now",
+            "abigail-m37-storage-20261225:docs/persistence-requirements.md#Moving an existing mind",
+            "abigail-m37-log-tests-20261225:tests/test_mind_log.py#def test_"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.7 mandate of 25 December 2026."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-indexed-mind",
+        "to": "model-revisit-understanding",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-indexed-mind-specifies-model-revisit-understanding"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-no-silent-loss",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "acceptance": "When the disk refuses a write, nothing is changed, the person is told what was not kept, and recall still works.",
+          "evidence": [
+            "abigail-m37-storage-20261225:docs/persistence-requirements.md#What Abigail needs from its store"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026."
+        },
+        "description": "When something cannot be kept, Abigail SHALL say so in the same answer, leave the store as it was, and go on recalling. It SHALL say when memory or tasks could not be read."
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-question-is-not-task",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "acceptance": "A question and the tasks that arise from it name each other. Loading or exporting the 438 questions creates no task.",
+          "evidence": [
+            "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#Who does what",
+            "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#The 438 questions",
+            "abigail-m37-navigation-tests-20261225:tests/test_navigation.py#test_one_can_walk_from_a_task_to_everything_that_explains_it_and_back"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-navigable-understanding",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "derived",
+          "acceptance": "From one memory a reader reaches its grounds, what rests on it and each earlier version, without reading the store.",
+          "evidence": [
+            "abigail-navigation-20261225:docs/navigation.md#Rules for the interface",
+            "abigail-m37-navigation-20261225:docs/navigation.md#What comes back",
+            "abigail-m37-navigation-tests-20261225:tests/test_navigation.py#test_a_walk_is_bounded_and_says_so"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "gaps": "SCL, Deborah and Ed are named and cannot be followed yet."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-portable-mind",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "acceptance": "A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there.",
+          "evidence": [
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind",
+            "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_tasks_survive_a_restart_and_a_backup"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "system-jethro-tasks",
+      "patch": {
+        "status": "planned",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#Who does what"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-harness-cognitive-intervention",
+        "to": "system-jethro-tasks",
+        "rationale": "Keeps the work that a session gives rise to.",
+        "id": "model-harness-cognitive-intervention-involves-system-jethro-tasks"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-revisit-understanding",
+        "to": "system-jethro-tasks",
+        "rationale": "Keeps what is to be reconsidered.",
+        "id": "model-revisit-understanding-involves-system-jethro-tasks"
+      }
+    }
+  ],
+  "base_revision": "6a0e0945f1c51a5486afe14eff6cf1c6b3e4ccb0aa58cbccd9ce6ea6a22e7da2",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "rejected",
+  "id": "proposal-1e968cd018c5aedb9b7f8528",
+  "rejection": {
+    "reason": "A cited test was missing. Replaced by proposal-7774c2ad03f0932db8c95cf5.",
+    "authority": "caller-withdrawal; not a human review attestation"
+  }
+}
