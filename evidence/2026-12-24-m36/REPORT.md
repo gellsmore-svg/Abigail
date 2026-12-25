@@ -8,7 +8,7 @@ was shown on invented conversations. Nobody has yet used it for real work over w
 
 ## What was measured
 
-Two sets of conversations, written before any run: [a community garden](cases.json) over 18 turns in eight threads, with 39 unrelated memories
+Two sets of conversations, written before any run: [a community garden](cases.json) over 18 turns in eight threads, with 40 unrelated memories
 added after the first session, and [a pottery studio](recipients.json) over 11 turns, which no guidance was tuned on. The model was Opus in
 Claude Code. A judge that did not know which version it was reading scored each reply. The judge was the same model, so its verdicts are not independent.
 
