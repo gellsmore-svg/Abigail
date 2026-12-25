@@ -17,7 +17,8 @@ Jethro 0.5, Tirzah and shared references. **The person in every trial was a scri
 ## The project story
 
 Noor moves a choir's ticketing site to a new server, over eight sessions, two hosts and one killed process. I ran it three times: once, again after
-corrections, and again on the final suppliers. Runs 2 and 3 went the same way. [All runs](runs).
+corrections, and again on the final suppliers. Runs 2 and 3 went the same way. Run 3 used Jethro 0.5 just before its merge. On the merged revision I ran only the
+second story below, once more, with the same result. [All runs](runs).
 
 | Step in run 3 | What happened |
 | --- | --- |
@@ -31,7 +32,7 @@ corrections, and again on the final suppliers. Runs 2 and 3 went the same way. [
 | The timing is accepted in Noah, "but without the checks" | The next Claude Code session knew the date and the missing checks, and [said why they matter](runs/run3-after-noah.json) |
 
 In the second story, "I'll check the backups", said of two servers, gave two tasks, and finishing one left the other. In the control, a question
-about replication gave no task. **This is three runs of two stories, and two of the control.** It shows that the loop works, and not how often it will.
+about replication gave no task. **The first story ran three times and the second four.** It shows that the loop works, and not how often it will.
 
 ## Defects corrected
 
