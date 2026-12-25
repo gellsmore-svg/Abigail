@@ -4,7 +4,6 @@ import contextlib
 import json
 import os
 import random
-import signal
 import subprocess
 import sys
 import time
@@ -180,7 +179,7 @@ def test_a_writer_that_is_killed_leaves_whole_changes_only(tz, tmp_path):
         until = time.monotonic() + random.uniform(.3, .8)
         while time.monotonic() < until or not seen:
             seen = int(writer.stdout.readline())
-        writer.send_signal(signal.SIGKILL)
+        writer.kill()
         rest = writer.communicate()[0].split()
         engine = open_log(tz, tmp_path / "log", administrator=ADMIN)
         now = engine.store.revision()

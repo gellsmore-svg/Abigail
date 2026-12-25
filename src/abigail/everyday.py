@@ -13,39 +13,37 @@ import sys
 from pathlib import Path
 
 from . import (
+    __version__,
     agenda,
     controls,
     enquiry,
+    hosts,
     installer,
+    minds,
     navigation,
     optional,
     overview,
     refs,
+    reports,
     retention,
     suppliers,
     tasks,
     view,
 )
+from .files import read_json
 from .interactive import ADMIN, MEMORY, READER, LocalMind, atomic, exclusive_lock
 
 COGNITION = ("mahalath", "milcah", "deborah")
 
 
-def base() -> Path:
-    """Where an ordinary installation lives."""
-    return Path(os.environ.get("ABIGAIL_HOME", Path.home() / ".abigail")).expanduser()
-
-
-def default_mind() -> Path:
-    """The mind used when no ``--mind`` is given."""
-    return Path(os.environ.get("ABIGAIL_MIND", base() / "mind")).expanduser()
+base = minds.base
 
 
 def roots(mind: LocalMind) -> dict[str, Path]:
     """The supplier checkouts recorded by setup. Empty for a mind configured by hand."""
     if not mind.profile.is_file():
         return {}
-    return {name: Path(path) for name, path in json.loads(mind.profile.read_text()).get("suppliers", {}).items()}
+    return {name: Path(path) for name, path in mind.configured().get("suppliers", {}).items()}
 
 
 def export_roots(mind: LocalMind, *, replace: bool = False) -> None:
@@ -102,7 +100,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
     else:
         mind.initialise(found["tirzah"], found["keturah"])
     with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"):
-        profile = json.loads(mind.profile.read_text())
+        profile = read_json(mind.profile)
         profile["suppliers"] = {name: str(path) for name, path in found.items()}
         if participant is not None:
             profile["participant"] = participant.strip()
@@ -113,21 +111,46 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
     if domain or not existing:
         retention.configure(mind, True, domain)
     open_meanings(mind, found["mahalath"])
+    if existing and not any(row.get("version") == __version__ for row in minds.cared(mind)[-1:]):
+        minds.care(mind, "made ready", version=__version__)
     return {
         "status": "updated" if existing else "created", "mind": str(mind.home),
         "domain": retention.settings(mind).get("domain"), "retention": retention.settings(mind)["enabled"],
-        "participant": json.loads(mind.profile.read_text()).get("participant"),
+        "participant": read_json(mind.profile).get("participant"),
         "suppliers": {name: suppliers.revision(name) for name in found}, "ed": enquiry.configured(mind),
         **({"moved": moved} if moved else {}),
         **({} if "jethro" in found else {"without": "Jethro could not be fetched, so this mind keeps no tasks. Everything else works. "
                                          + suppliers.MANIFEST["jethro"]["may_be_missing"] + " " + missing.get("jethro", "")}),
-        "next": "Run 'abigail claude' or 'abigail codex' in a project directory.",
+        "name": minds.name_of(mind), "next": "Run 'abigail claude' or 'abigail codex' in a project directory.",
     }
+
+
+def new(name: str, domain: str, participant: str | None = None, *, trial: bool = False, **rest) -> dict:
+    """Begin an independent mind. It starts with nothing, and with an identity of its own."""
+    first = not minds.known()
+    mind = LocalMind(minds.free(name))
+    found = setup(mind, domain=domain, participant=participant, **rest)
+    if trial:
+        with exclusive_lock(mind.home / "init.lock"):
+            atomic(mind.profile, {**read_json(mind.profile), "trial": True})
+    if first:
+        minds.select(name)
+    minds.care(mind, "begun", version=__version__)
+    chosen = minds.selected()
+    return {**found, "opens_by_default": chosen == name,
+            "next": found["next"] if chosen == name else f"'abigail use {name}' makes it the one that opens. '--mind {name}' opens it once."}
+
+
+def banner(mind: LocalMind) -> str:
+    """Which mind this is, for the person who opened it."""
+    remembers, name = retention.settings(mind).get("domain"), read_json(mind.profile).get("participant")
+    return (f"Digital Mind: {minds.name_of(mind)}" + (f", with {name}" if name else "")
+            + (". Paused, so nothing is kept." if mind.paused.exists() else f". It may remember: {remembers}" if remembers else ". It keeps nothing."))
 
 
 def _environment(mind: LocalMind) -> dict[str, str]:
     environment = dict(os.environ)
-    name = json.loads(mind.profile.read_text()).get("participant")
+    name = read_json(mind.profile).get("participant")
     if name:
         environment.setdefault("ABIGAIL_PARTICIPANT", name)
     return environment
@@ -140,9 +163,15 @@ def _ready(mind: LocalMind) -> dict[str, Path]:
     return {name: found[name] for name in COGNITION}
 
 
+def prints_one_answer(arguments) -> bool:
+    """Whether Claude Code is asked to print its last message and end. A stream shows every message."""
+    return bool({"-p", "--print"} & set(arguments)) and not any("stream-json" in word for word in arguments)
+
+
 def claude_command(mind: LocalMind, arguments=()) -> list[str]:
     """Claude Code with this mind attached. The person's own settings and servers still apply."""
-    files = mind.claude_files(mind.home / "host" / "claude", **_ready(mind))
+    once = prints_one_answer(arguments)
+    files = mind.claude_files(mind.home / "host" / ("claude-print" if once else "claude"), afterwards=not once, **_ready(mind))
     allowed = ",".join("mcp__abigail__abigail_" + name for name in
                        ("recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny",
                         "finish_scrutiny", "withdraw", *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide",
@@ -155,7 +184,8 @@ def claude_command(mind: LocalMind, arguments=()) -> list[str]:
 def claude(mind: LocalMind, arguments) -> None:
     """Replace this process with Claude Code."""
     command = claude_command(mind, arguments)
-    os.execvpe(command[0], command, _environment(mind))
+    print(banner(mind), file=sys.stderr)
+    hosts.start(command, {**_environment(mind), **({"ABIGAIL_ONE_ANSWER": "1"} if prints_one_answer(arguments) else {})})
 
 
 def codex(mind: LocalMind, arguments, project: Path) -> None:
@@ -165,6 +195,7 @@ def codex(mind: LocalMind, arguments, project: Path) -> None:
     """
     found = _ready(mind)
     os.environ.update(_environment(mind))
+    print(banner(mind), file=sys.stderr)
     # Codex reads TOML here. JSON strings are valid TOML strings.
     hooks = [option for name, entry in mind.entries().items() for option in
              ("-c", "hooks.{}=[{{hooks=[{{type=\"command\",command={},timeout={}}}]}}]".format(
@@ -218,8 +249,27 @@ def commands(actions) -> None:
         command.add_argument("key")
         if name == "correct":
             command.add_argument("statement")
+    begin = actions.add_parser("new", help="Begin an independent mind.")
+    begin.add_argument("name")
+    begin.add_argument("--domain", required=True, help="What it may remember, in a sentence.")
+    begin.add_argument("--participant", help="Your name, so your statements are attributed to you.")
+    begin.add_argument("--trial", action="store_true", help="One to try things on, which 'abigail discard' can delete.")
+    actions.add_parser("minds", help="List the minds here.").add_argument("--json", action="store_true")
+    actions.add_parser("use", help="Choose the mind that opens when none is named.").add_argument("name")
+    actions.add_parser("discard", help="Delete a mind that was begun with --trial.").add_argument("name")
+    connect = actions.add_parser("kiro", help="Connect the Kiro of one project to this mind.")
+    connect.add_argument("--project", type=Path, default=Path.cwd())
+    connect.add_argument("--ask-afterwards", action="store_true", help="Kiro CLI only: ask after each answer what it leaves to keep. This costs a second request.")
+    connect.add_argument("--remove", action="store_true")
     actions.add_parser("backup", help="Save this mind in one file.").add_argument("file", type=Path)
-    actions.add_parser("restore", help="Bring a mind back from a backup.").add_argument("file", type=Path)
+    bring = actions.add_parser("restore", help="Bring a mind back from a backup.")
+    bring.add_argument("file", type=Path)
+    bring.add_argument("--as", dest="name", help="What to call it here.")
+    told = actions.add_parser("report", help="Say what Abigail did badly, or well. It stays on this machine.")
+    told.add_argument("kind", choices=tuple(reports.KINDS))
+    told.add_argument("words")
+    told.add_argument("--about", help="The memory or task it concerns, as a whole reference.")
+    actions.add_parser("reports", help="Read what you reported, as text you can pass on.").add_argument("--json", action="store_true")
     actions.add_parser("now", help="What this mind understands, attends to, does and suggests.").add_argument("--json", action="store_true")
     look = actions.add_parser("look", help="Look at one thing, and what it is tied to.")
     look.add_argument("ref", help="A memory key, a task, an agenda item, or a full reference.")
@@ -255,7 +305,26 @@ def answer(mind: LocalMind, args) -> str:
     return "\n".join(lines + [f"  {row['at'][:16].replace('T', ' ')}  {row['what']}: {row['because']}" for row in seen["history"]])
 
 
-ACTIONS = ("view", "now", "look", "tasks", "task", "setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
+WITHOUT_A_MIND = ("new", "minds", "use", "discard")
+
+
+def arrange(args) -> None:
+    """The commands about which minds there are."""
+    try:
+        if args.action == "new":
+            print(json.dumps(new(args.name, args.domain, args.participant, trial=args.trial), indent=2, ensure_ascii=False))
+        elif args.action == "minds":
+            print(json.dumps(minds.listed(), indent=2, ensure_ascii=False) if args.json else minds.written(minds.listed()))
+        elif args.action == "use":
+            minds.select(args.name)
+            print(banner(LocalMind(minds.place(args.name))))
+        else:
+            print(f"Deleted {minds.discard(args.name)}.")
+    except (ValueError, OSError) as error:
+        sys.exit(f"abigail: {error}")
+
+
+ACTIONS = ("kiro", "report", "reports", "view", "now", "look", "tasks", "task", "setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
 
 
 def execute(mind: LocalMind, args, rest) -> None:
@@ -266,6 +335,12 @@ def execute(mind: LocalMind, args, rest) -> None:
                                    directory=args.suppliers, ed=args.ed, corpus=args.ed_corpus), indent=2, ensure_ascii=False))
         elif args.action == "view":
             view.start(mind)
+        elif args.action == "kiro":
+            print(json.dumps(hosts.connect_kiro(mind, args.project, afterwards=args.ask_afterwards, remove=args.remove), indent=2, ensure_ascii=False))
+        elif args.action == "report":
+            print(json.dumps(reports.report(mind, args.kind, args.words, args.about), indent=2, ensure_ascii=False))
+        elif args.action == "reports":
+            print(json.dumps(reports.reported(mind), indent=2, ensure_ascii=False) if args.json else reports.shared(reports.reported(mind)))
         elif args.action == "now":
             found = overview.now(mind)
             print(json.dumps(found, indent=2, ensure_ascii=False) if args.json else overview.written(found))
@@ -290,8 +365,10 @@ def execute(mind: LocalMind, args, rest) -> None:
             print(json.dumps(getattr(controls, args.action)(mind, args.key), indent=2, ensure_ascii=False))
         elif args.action == "correct":
             print(json.dumps(controls.correct(mind, args.key, args.statement), indent=2, ensure_ascii=False))
-        elif args.action in ("backup", "restore"):
-            print(json.dumps(getattr(controls, args.action)(mind, args.file.expanduser()), indent=2))
+        elif args.action == "backup":
+            print(json.dumps(controls.backup(mind, args.file.expanduser()), indent=2))
+        elif args.action == "restore":
+            print(json.dumps(controls.restore(mind, args.file.expanduser()), indent=2))
         elif args.action == "claude":
             claude(mind, rest)
         elif args.action == "codex":

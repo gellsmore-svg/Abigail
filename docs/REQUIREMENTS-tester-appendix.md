@@ -2,7 +2,7 @@
 
 # SCL for a tester — appendix
 
-> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~89 min read · cognitive load **H**.
+> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~90 min read · cognitive load **H**.
 
 These slices are here because each one has more than 8 requirements. `model-establish-understanding` is planned `model-revisit-understanding` is planned `model-reflect-on-evidence` is planned `model-reflect-together` is planned `model-harness-cognitive-intervention` is planned `model-quiet-period-cognition` is planned `model-question-led-research` is planned.
 
@@ -139,6 +139,7 @@ Model status: planned.
 - `requirement-attention-without-repetition` (unspecified, partial). Acceptance: A suggestion is put to a person once, and again only when a message bears on it or it changes. If tasks cannot be read, memory still comes and the failure is stated. — With each message Abigail SHALL give the memories and tasks that bear on it, and tasks that changed and concern the person speaking. It SHALL NOT give the same thing twice in a conversation unless it changed, and SHALL say how much more the wider mind holds.
 - `requirement-task-identity` (unspecified, implemented). Acceptance: The same words for two purposes give two tasks. One task keeps its identity and its earlier words when reworded. Tasks from before keep their identifiers. — Abigail SHALL give a task an identity that does not depend on its words. When new work resembles a task that is held, Abigail SHALL record nothing until it is said whether they are the same, and why.
 - `requirement-exact-evidence` (unspecified, implemented). Acceptance: A cited earlier revision is never replaced by the latest. If it had already changed, the result is a question at once. What nobody here can check is marked so. — When a revision is cited, Abigail SHALL keep that revision, and SHALL show the words as they were beside the words as they are. It SHALL say of each reference whether its owner has confirmed it.
+- `requirement-host-claims-are-exercised` (unspecified, partial). Acceptance: The table of hosts separates the capabilities and marks as live only what took place in a conversation. — For each host, Abigail SHALL say separately what it offers: access, context, retention, the end of a turn, continuity, and tasks. It SHALL say what was exercised in a conversation and what is only configured.
 
 ## Resume pending cognition in available capacity
 

@@ -28,9 +28,10 @@ def reason(error: subprocess.CalledProcessError) -> str:
 
 def verify(name: str, checkout: Path) -> Path:
     """Refuse a checkout at another revision, or one whose source has been edited."""
-    if checkout.is_symlink() or git("-C", checkout, "rev-parse", "HEAD") != suppliers.revision(name):
+    revision, clean = suppliers.state(checkout)
+    if checkout.is_symlink() or revision != suppliers.revision(name):
         raise ValueError(f"Use a new destination for {name} at {suppliers.revision(name)}.")
-    if git("-C", checkout, "status", "--porcelain", "--", "src"):
+    if not clean:
         raise ValueError(f"Use a clean destination for {name}.")
     return checkout
 
@@ -68,6 +69,8 @@ def fetch_all(names, place, missing: dict | None = None) -> dict[str, Path]:
             return None
 
     names = list(names)
+    if delivered := suppliers.bundled():
+        return {name: verify(name, delivered[name]) for name in names if name in delivered}
     with ThreadPoolExecutor(len(names)) as pool:
         found = dict(zip(names, pool.map(one, names), strict=True))
     return {name: path for name, path in found.items() if path is not None}

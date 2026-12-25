@@ -2,7 +2,8 @@
 
 Everything measured so far comes from invented conversations. These are ways to find out whether Abigail helps you. None has been done yet.
 
-**Before you start:** pick one domain you work in most weeks. Run `abigail setup`, `abigail doctor`, and `abigail backup` once.
+**Before you start:** pick one domain you work in most weeks. Run `digital-mind status` and `abigail backup FILE` once.
+The [getting started guide](https://github.com/gellsmore-svg/Noa/blob/main/distribution/package/GETTING-STARTED.md) says how to choose it. Note what goes wrong with `abigail report`.
 
 | Try | For | Look for |
 | --- | --- | --- |
@@ -15,7 +16,7 @@ Everything measured so far comes from invented conversations. These are ways to 
 | **Two hosts.** Tell Claude Code something, and ask Codex | One mind | Whether it is found, and how it is attributed |
 | **Two people** on one mind, each with their own name | Perspectives | Whether one person's view is given as the other's |
 | **Disagree** with something it explained | Recipient understanding | Whether it answers your reason, or explains again |
-| **Lose it.** Restore the backup elsewhere with `abigail --mind DIR restore FILE` | Recovery | Whether the same questions get the same answers |
+| **Lose it.** Move the mind aside, and bring it back with `abigail restore FILE --as NAME` | Recovery | Whether the same questions get the same answers |
 
 Each week, read the journal and note three numbers: things you had to say twice, things kept that should not have been, and times the wait
 bothered you. Note the exact words when it goes wrong. An example is worth more than a score.

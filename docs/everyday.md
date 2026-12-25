@@ -1,7 +1,7 @@
 # Everyday use
 
 Start a session with `abigail claude` or `abigail codex`, and work as you normally would. Options after the name go to the
-host, so `abigail claude --continue` works. Both hosts share one mind.
+host, so `abigail claude --continue` works. Both hosts share one mind. The first line says which mind is open.
 
 ## What happens by itself
 
@@ -41,10 +41,14 @@ It does this within your session's own model call. Nothing runs when you are not
 | `abigail withdraw KEY` | Stops one memory from being used |
 | `abigail backup FILE`, `abigail restore FILE` | Saves the whole mind in one file, and brings it back |
 | `abigail doctor` | Checks the mind, its tasks, the suppliers and the hosts |
+| `abigail report KIND "…"` | Notes what Abigail did badly, or well. It stays on this machine. `abigail reports` writes the notes out to pass on, without what the mind holds |
 | `abigail pause`, `abigail resume` | Stops and restarts remembering and recalling |
 | `abigail retention disable` | Stops remembering and keeps what is there |
 | `abigail agenda --state deferred` | Lists waiting questions, here the ones put off |
-| `abigail --mind DIR …` | Uses another mind. `setup` creates it |
+| `abigail new NAME --domain "…"` | Begins an independent mind. With `--trial`, one that `abigail discard NAME` can delete |
+| `abigail minds`, `abigail use NAME` | Lists the minds here, and chooses the one that opens |
+| `abigail --mind NAME …`, `noah --mind NAME` | Opens another mind once |
+| `abigail kiro` | Connects the Kiro of this project to the mind. See [platforms and hosts](platforms-and-hosts.md) |
 
 ## Worth knowing
 

@@ -1,0 +1,414 @@
+{
+  "title": "M4.0: install and look after several minds",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m40-report-20261225",
+        "path": "evidence/2026-12-25-m40/REPORT.md",
+        "ref": "b8f8c8d4bcd33611cd9829de0939916cbbc9e2d8"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m40-install-20261225",
+        "path": "INSTALL.md",
+        "ref": "b8f8c8d4bcd33611cd9829de0939916cbbc9e2d8"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m40-platforms-20261225",
+        "path": "docs/platforms-and-hosts.md",
+        "ref": "b8f8c8d4bcd33611cd9829de0939916cbbc9e2d8"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m40-privacy-20261225",
+        "path": "docs/memory-and-privacy.md",
+        "ref": "b8f8c8d4bcd33611cd9829de0939916cbbc9e2d8"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m40-minds-tests-20261225",
+        "path": "tests/test_minds.py",
+        "ref": "b8f8c8d4bcd33611cd9829de0939916cbbc9e2d8"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m40-windows-tests-20261225",
+        "path": "tests/test_windows.py",
+        "ref": "b8f8c8d4bcd33611cd9829de0939916cbbc9e2d8"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-mind-kept-by-its-person",
+        "type": "Outcome",
+        "name": "A mind its person can install and keep",
+        "description": "A person can put a Digital Mind on their own machine, keep several apart, and change or remove the software without losing what a mind has understood.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "measure": "From a machine without the sources, a person installs one download, begins two minds, upgrades, goes back and removes the software, and each mind still holds everything it did.",
+          "evidence": [
+            "abigail-m40-report-20261225:evidence/2026-12-25-m40/REPORT.md#What the package was put through"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-mind-kept-by-its-person",
+        "to": "intent-continuity",
+        "rationale": "Understanding continues when the software around it changes.",
+        "id": "outcome-mind-kept-by-its-person-delivers-intent-continuity"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-digital-mind-package",
+        "type": "System",
+        "name": "Digital Mind package",
+        "description": "One versioned download with Abigail, Noah and their suppliers at exact revisions, and the manager that installs, checks, upgrades, takes back and removes them. Noa builds it.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "evidence": [
+            "abigail-m40-install-20261225:INSTALL.md#Get the package"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-install-and-look-after-minds",
+        "type": "Model",
+        "name": "Install and look after minds",
+        "interaction": [
+          "human-system"
+        ],
+        "description": "A person installs the package, begins and chooses minds, saves them, and changes the software.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "evidence": [
+            "abigail-m40-install-20261225:INSTALL.md#Install and begin",
+            "abigail-m40-install-20261225:INSTALL.md#Upgrade, go back, remove"
+          ]
+        },
+        "steps": [
+          {
+            "from": "actor-context-participant",
+            "to": "system-digital-mind-package",
+            "message": "Installs or upgrades from one download"
+          },
+          {
+            "from": "system-digital-mind-package",
+            "to": "system-abigail",
+            "message": "Tries the new version on copies of the minds before it is used"
+          },
+          {
+            "from": "actor-context-participant",
+            "to": "system-abigail",
+            "message": "Begins, chooses, saves or brings back a mind"
+          },
+          {
+            "from": "system-abigail",
+            "to": "actor-context-participant",
+            "message": "Says which mind is open"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-install-and-look-after-minds",
+        "to": "outcome-mind-kept-by-its-person",
+        "rationale": "These are the ways in which a person keeps a mind.",
+        "id": "model-install-and-look-after-minds-serves-outcome-mind-kept-by-its-person"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-install-and-look-after-minds",
+        "to": "actor-context-participant",
+        "rationale": "Takes part in installing and looking after minds.",
+        "id": "model-install-and-look-after-minds-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-install-and-look-after-minds",
+        "to": "system-digital-mind-package",
+        "rationale": "Takes part in installing and looking after minds.",
+        "id": "model-install-and-look-after-minds-involves-system-digital-mind-package"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-install-and-look-after-minds",
+        "to": "system-abigail",
+        "rationale": "Takes part in installing and looking after minds.",
+        "id": "model-install-and-look-after-minds-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-install-from-one-download",
+        "type": "Requirement",
+        "name": "Install from one download",
+        "description": "The package SHALL install for one person without an administrator, a repository, Git, a separate Python or a network. It SHALL name the exact revision of every component and the digest of every file, and SHALL hold no credential, personal data or mind.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "acceptance": "A bare container without a network and a Windows machine without Python both go from the download to a working mind. A changed file is refused.",
+          "evidence": [
+            "abigail-m40-install-20261225:INSTALL.md#Install and begin",
+            "abigail-m40-report-20261225:evidence/2026-12-25-m40/REPORT.md#What the package was put through",
+            "abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_sealed_supplier_needs_no_git_and_notices_a_change"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-install-from-one-download",
+        "to": "model-install-and-look-after-minds",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-install-from-one-download-specifies-model-install-and-look-after-minds"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-upgrade-leaves-a-usable-version",
+        "type": "Requirement",
+        "name": "Never lose a mind to an upgrade",
+        "description": "Before a new version is used, every mind SHALL be saved and a copy of each SHALL be opened with it. A failure or an interruption SHALL leave the version in use as it was. Going back SHALL be refused where the earlier version could not read the minds.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "acceptance": "Damaged, faulty, unfit, older and half-downloaded versions are refused, and a killed upgrade can be run again, with both minds whole each time.",
+          "evidence": [
+            "abigail-m40-report-20261225:evidence/2026-12-25-m40/REPORT.md#What the package was put through"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-upgrade-leaves-a-usable-version",
+        "to": "model-install-and-look-after-minds",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-upgrade-leaves-a-usable-version-specifies-model-install-and-look-after-minds"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-independent-minds",
+        "type": "Requirement",
+        "name": "Keep minds apart",
+        "description": "Each mind SHALL have its own identity, memory, tasks, agenda, evidence, settings and history of copies. Abigail SHALL pass nothing between minds, SHALL show which one is open, and SHALL not let a copy stand beside the mind it is a copy of.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "acceptance": "What one mind holds is not found, shown, corrected or answered through another, also under the same key. A copy brought back has the same identity, and a new mind has its own.",
+          "evidence": [
+            "abigail-m40-privacy-20261225:docs/memory-and-privacy.md#Keeping things apart",
+            "abigail-m40-minds-tests-20261225:tests/test_minds.py#test_two_minds_share_nothing",
+            "abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_copy_brought_back_is_the_same_mind_and_a_new_one_is_not"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-independent-minds",
+        "to": "model-install-and-look-after-minds",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-independent-minds-specifies-model-install-and-look-after-minds"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-same-promises-on-each-platform",
+        "type": "Requirement",
+        "name": "The same promises on each platform",
+        "description": "Abigail SHALL keep the same guarantees of locking and durable writing on every platform for which it is packaged.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "acceptance": "Competing writers, killed writers, readers during a replacement and a damaged index in use pass the same tests on Linux and on Windows.",
+          "evidence": [
+            "abigail-m40-platforms-20261225:docs/platforms-and-hosts.md#Platforms",
+            "abigail-m40-windows-tests-20261225:tests/test_windows.py#test_a_mind_survives_writers_that_compete_and_writers_that_are_killed",
+            "abigail-m40-windows-tests-20261225:tests/test_windows.py#test_no_write_is_lost_between_processes_while_others_read"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-same-promises-on-each-platform",
+        "to": "model-install-and-look-after-minds",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-same-promises-on-each-platform-specifies-model-install-and-look-after-minds"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-host-claims-are-exercised",
+        "type": "Requirement",
+        "name": "Claim only the hosts that were tried",
+        "description": "For each host, Abigail SHALL say separately what it offers: access, context, retention, the end of a turn, continuity, and tasks. It SHALL say what was exercised in a conversation and what is only configured.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "acceptance": "The table of hosts separates the capabilities and marks as live only what took place in a conversation.",
+          "evidence": [
+            "abigail-m40-platforms-20261225:docs/platforms-and-hosts.md#Hosts"
+          ],
+          "gaps": "Kiro is configured from its documentation, and no conversation has taken place in it."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-host-claims-are-exercised",
+        "to": "model-harness-cognitive-intervention",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-host-claims-are-exercised-specifies-model-harness-cognitive-intervention"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-reports-of-behaviour",
+        "type": "Requirement",
+        "name": "Let a person say what went wrong",
+        "description": "A person SHALL be able to note, in a few words, how Abigail behaved badly or well. The note SHALL be kept beside the mind and not in it, SHALL stay on the machine, and SHALL be passed on only by that person.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "acceptance": "A report changes no memory, and the text to pass on holds nothing that the mind holds.",
+          "evidence": [
+            "abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_report_is_about_abigail_and_carries_nothing_from_the_mind"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-reports-of-behaviour",
+        "to": "model-look-around-and-answer",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-reports-of-behaviour-specifies-model-look-around-and-answer"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-reference-goes-to-its-own-mind",
+        "type": "Requirement",
+        "name": "Follow a reference to its own mind only",
+        "description": "A window on several providers SHALL send a reference only to the provider that holds that owner and that mind. It SHALL never use the same key in another mind instead, and SHALL refuse to act on what is held elsewhere. A provider that is lost SHALL not hold up the others.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "acceptance": "With two minds open that hold the same key, each reference reaches its own. With one provider lost or hanging, the others answer at once.",
+          "evidence": [
+            "abigail-m40-report-20261225:evidence/2026-12-25-m40/REPORT.md#Defects found by running it, and corrected"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-reference-goes-to-its-own-mind",
+        "to": "model-look-around-and-answer",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-reference-goes-to-its-own-mind-specifies-model-look-around-and-answer"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-portable-mind",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "acceptance": "A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there.",
+          "evidence": [
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind",
+            "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_tasks_survive_a_restart_and_a_backup",
+            "abigail-m38-control-tests-20261225:tests/test_controls.py#test_a_copy_can_be_made_before_the_suppliers_are_updated",
+            "abigail-m38-supplier-tests-20261225:tests/test_suppliers.py#test_an_update_that_would_lose_sight_of_tasks_changes_nothing",
+            "abigail-m38-install-20261225:INSTALL.md#Update",
+            "abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_copy_brought_back_is_the_same_mind_and_a_new_one_is_not",
+            "abigail-m40-install-20261225:INSTALL.md#Upgrade, go back, remove"
+          ],
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026."
+        }
+      }
+    }
+  ],
+  "base_revision": "d7001d390c1a083730d6c152c52cbb257864bf5f0c1097b5ebfa120cd1f66166",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "rejected",
+  "id": "proposal-26e8708a3c83674d0a3df3d3",
+  "rejection": {
+    "reason": "Withdrawn by its author: it kept a citation to a heading that INSTALL.md no longer has.",
+    "authority": "caller-withdrawal; not a human review attestation"
+  }
+}

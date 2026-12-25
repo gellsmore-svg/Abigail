@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from abigail import hosts
 from abigail.interactive import ADMIN, MEMORY, READER, LocalMind
 
 
@@ -21,7 +22,7 @@ def test_install_is_repeatable_and_removes_only_its_entries(tmp_path):
     assert config_file.read_bytes() == previous
     data = json.loads(previous)
     old = mind.entries()["SessionStart"]
-    old["hooks"][0]["command"] = old["hooks"][0]["command"].replace(mind.command("hook")[0], "/old/bin/python")
+    old["hooks"][0]["command"] = hosts.quoted([str((tmp_path / "old" / "python").absolute()), *mind.command("hook")[1:]])
     data["hooks"]["SessionStart"].append(old)
     config_file.write_text(json.dumps(data))
     mind.install(project)

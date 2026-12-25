@@ -26,7 +26,9 @@ import os
 import re
 import secrets
 import time
+import unicodedata
 
+from .files import read_json, remove
 from .retrieval import WITHDRAWN
 
 DIMENSIONS = ("intentionality", "consequentiality", "dissonance", "substantiation", "discrimination")
@@ -48,7 +50,7 @@ def normalise(text: str) -> str:
 # --- configuration -----------------------------------------------------------------
 
 def settings(mind) -> dict:
-    profile = json.loads(mind.profile.read_text())
+    profile = read_json(mind.profile)
     return profile.get("retention") or {"enabled": False}
 
 
@@ -57,7 +59,7 @@ def configure(mind, enabled: bool, domain: str | None = None) -> dict:
     from .interactive import atomic, exclusive_lock
 
     with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"):
-        profile = json.loads(mind.profile.read_text())
+        profile = read_json(mind.profile)
         previous = profile.get("retention") or {}
         selected = domain.strip() if domain is not None else previous.get("domain")
         if enabled and (not selected or len(selected) > 200):
@@ -67,15 +69,15 @@ def configure(mind, enabled: bool, domain: str | None = None) -> dict:
         atomic(mind.profile, profile)
         if not enabled or selected != previous.get("domain"):
             for path in (mind.home / "turns").glob("*.json"):
-                path.unlink(missing_ok=True)
+                remove(path)
     return profile["retention"]
 
 
 def checked_name(name: str) -> str:
     """A participant's name, short and plain enough to appear in a prompt."""
-    name = name.strip()
-    if name and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}", name):
-        raise ValueError("A participant needs a short plain name.")
+    name = unicodedata.normalize("NFC", name).strip()
+    if name and not re.fullmatch(r"[^\W_][\w .'’-]{0,39}", name):
+        raise ValueError("A participant needs a name of at most 40 letters, digits, spaces, hyphens and apostrophes.")
     return name
 
 
@@ -103,17 +105,17 @@ def observe(mind, event: dict) -> str | None:
         now = time.time()
         for old in path.glob("*.json"):
             if now - old.stat().st_mtime > TURN_TTL:
-                old.unlink(missing_ok=True)
+                remove(old)
         if event_name == "Stop":
             if active.exists():
-                existing = json.loads(active.read_text())
+                existing = read_json(active)
                 if not isinstance(existing, dict) or existing["turn"] == turn:
                     if isinstance(existing, dict) and _to_ask(event, existing):
                         atomic(active, {**existing, "asked": True})
                         return existing["handle"]
-                    active.unlink()
+                    remove(active)
             return None
-        active.unlink(missing_ok=True)
+        remove(active)
         prompt = event.get("prompt")
         if not isinstance(prompt, str) or not prompt.strip():
             return None
@@ -123,13 +125,21 @@ def observe(mind, event: dict) -> str | None:
         return handle
 
 
+def open_turn(mind, session: str) -> str | None:
+    """The turn that a session has open, for a host that does not name turns."""
+    active = mind.home / "turns" / (hashlib.sha256(session.encode()).hexdigest()[:24] + ".json")
+    held = read_json(active) if active.exists() else None
+    return held["turn"] if isinstance(held, dict) else None
+
+
 def _to_ask(event: dict, turn: dict) -> bool:
     """Whether to ask what a finished answer leaves to retain: once, and only if nothing was retained.
 
     Claude Code continues a turn when its Stop hook adds context, and marks that it did. It names the turn
-    prompt_id. Another host has not been shown to do this, so there the mind retains before it answers.
+    prompt_id. Another host has not been shown to do this, so there the mind retains before it answers. The same goes for
+    a host started to print one answer, since it would print what came after that answer and not the answer.
     """
-    return "prompt_id" in event and not (event.get("stop_hook_active") or turn.get("asked") or turn.get("kept"))
+    return "prompt_id" in event and not os.environ.get("ABIGAIL_ONE_ANSWER") and not (event.get("stop_hook_active") or turn.get("asked") or turn.get("kept"))
 
 
 def _kept(mind, handle: str) -> None:
@@ -137,7 +147,7 @@ def _kept(mind, handle: str) -> None:
     from .interactive import atomic
 
     for path in (mind.home / "turns").glob("*.json"):
-        turn = json.loads(path.read_text())
+        turn = read_json(path)
         if isinstance(turn, dict) and turn.get("handle") == handle and not turn.get("kept"):
             atomic(path, {**turn, "kept": True})
 
@@ -156,7 +166,7 @@ def _visible_turn(mind, handle: str) -> dict | None:
         return None
     now = time.time()
     for path in (mind.home / "turns").glob("*.json"):
-        turn = json.loads(path.read_text())
+        turn = read_json(path)
         if isinstance(turn, dict) and turn.get("handle") == handle and now - turn["time"] <= TURN_TTL:
             return turn
     return None

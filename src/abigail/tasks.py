@@ -23,6 +23,7 @@ from importlib import import_module
 from pathlib import Path
 
 from . import refs, retention, suppliers
+from .files import read_json
 
 ME = "abigail"
 RESPECTS = {"discrimination": "discriminating_potential"}  # Jethro's name for one of the five
@@ -36,7 +37,7 @@ ALIKE = 0.6  # share of telling words that two wordings have in common before Ab
 
 def root(mind) -> Path | None:
     """Where the pinned Jethro is, if this mind has it."""
-    named = os.environ.get("ABIGAIL_M2_JETHRO_ROOT") or json.loads(mind.profile.read_text()).get("suppliers", {}).get("jethro")
+    named = os.environ.get("ABIGAIL_M2_JETHRO_ROOT") or mind.configured().get("suppliers", {}).get("jethro")
     return Path(named) if named else None
 
 
@@ -84,7 +85,7 @@ class Tasks:
         from .optional import _load
 
         # Jethro names things with Keturah's reference contract, so Keturah has to be found first.
-        _load("keturah.reference", Path(json.loads(mind.profile.read_text())["keturah"]), suppliers.revision("keturah"))
+        _load("keturah.reference", Path(mind.configured()["keturah"]), suppliers.revision("keturah"))
         _load("jethro", found, suppliers.revision("jethro"))
         self.errors = import_module("jethro.errors").JethroError
         self._engine, self._caller = import_module("jethro.engine").Engine, import_module("jethro.caller").Caller
@@ -924,7 +925,7 @@ class Tasks:
         """How far Jethro has read this mind's changes. It saves that together with what they did. Until M3.8 a file said it."""
         position, path = self.engine.feed(self._mind_named())["position"], self.mind.home / "tasks" / "seen.json"
         if position is None and path.exists():
-            return {"revision": json.loads(path.read_text())["mind_revision"]}
+            return {"revision": read_json(path)["mind_revision"]}
         return position or {}
 
     def _mind_named(self) -> str:

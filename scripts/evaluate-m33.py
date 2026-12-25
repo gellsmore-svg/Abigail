@@ -125,7 +125,7 @@ class Trial:
 
 
 def develop(args, runner, case):
-    with tempfile.TemporaryDirectory() as directory:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
         trial = Trial(Path(directory), args.provider, case)
         for stage in range(len(case["stages"]) if args.arm == "hybrid" else 1):
             trial.load(stage)
