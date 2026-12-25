@@ -120,7 +120,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
         "suppliers": {name: suppliers.revision(name) for name in found}, "ed": enquiry.configured(mind),
         **({"moved": moved} if moved else {}),
         **({} if "jethro" in found else {"without": "Jethro could not be fetched, so this mind keeps no tasks. Everything else works. "
-                                         + suppliers.MANIFEST["jethro"]["may_be_missing"] + " " + missing["jethro"]}),
+                                         + suppliers.MANIFEST["jethro"]["may_be_missing"] + " " + missing.get("jethro", "")}),
         "next": "Run 'abigail claude' or 'abigail codex' in a project directory.",
     }
 

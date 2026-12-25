@@ -31,7 +31,7 @@ QUESTION = "Do the vine and the olive tree describe the same kind of dependence?
 
 @pytest.fixture
 def mind(tmp_path, monkeypatch):
-    monkeypatch.setattr(installer, "fetch_all", lambda names, place: {name: Path(ROOTS[name]) for name in names if ROOTS[name]})
+    monkeypatch.setattr(installer, "fetch_all", lambda names, place, missing: {name: Path(ROOTS[name]) for name in names if ROOTS[name]})
     monkeypatch.setenv("ABIGAIL_PARTICIPANT", "Rowan")
     corpus = tmp_path / "corpus.json"
     corpus.write_text(json.dumps({

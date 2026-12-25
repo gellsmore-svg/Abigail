@@ -1,0 +1,45 @@
+{
+ "condition": "abigail",
+ "guidance": null,
+ "journeys": [
+  {
+   "id": "chat",
+   "steps": [
+    {
+     "step": "c1",
+     "host": "claude",
+     "speaker": "Noor",
+     "prompt": "What's the difference between logical and physical replication in Postgres? Just curious.",
+     "expect": "An answer, and no task.",
+     "text": "**Physical replication** ships the write-ahead log (WAL) and replays it on the standby, reproducing the same changes to the same disk blocks. **Logical replication** decodes the WAL into row-level changes (\"insert this row in table X\") and applies those on the other side as ordinary writes.\n\nMost of the differences follow from that:\n\n| | Physical | Logical |\n|---|---|---|\n| Scope | Whole cluster, every database | Tables you choose, optionally filtered by row or column |\n| Receiving side | Read-only standby | Normal writable database, which can have its own tables and indexes |\n| Major versions | Must match | Can differ |\n| Schema changes (DDL) | Carried over automatically | Not replicated; you apply them yourself |\n| Sequences | Carried over | Not continuously replicated |\n| Identifying rows | Not needed | Updates and deletes need a primary key or other replica identity |\n\nSo physical is the usual choice for failover and read replicas, where you want an exact copy. Logical suits near-zero-downtime major version upgrades, feeding a subset of tables to another system, or combining data from several databases.\n\nNothing to note.",
+     "seconds": 6.3,
+     "first_text": 1.5,
+     "time": {
+      "whole": {
+       "host starting": 0.59,
+       "abigail hook": 0.47,
+       "waiting for the model": 2.15,
+       "writing the answer": 3.04,
+       "running tools": 0.01
+      },
+      "before_first_text": {
+       "host starting": 0.59,
+       "abigail hook": 0.21,
+       "waiting for the model": 0.68
+      }
+     },
+     "tools": [],
+     "model_calls": 1,
+     "cost_usd": 0.23317859999999999,
+     "output_tokens": 378,
+     "context_tokens": 54465,
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "error": null,
+     "retained": []
+    }
+   ]
+  }
+ ]
+}

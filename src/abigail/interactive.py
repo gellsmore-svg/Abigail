@@ -564,7 +564,8 @@ class LocalMind:
                         "turn": {"type": "string", "description": "The current turn reference supplied by the prompt hook"},
                         "pertinence": {"type": "object", "properties": {d: text for d in retention.DIMENSIONS}},
                         "grounds": {"type": "array", "items": text, "description": "record keys from recall or "
-                                    "earlier retains (e.g. u-3bdbe56ed4cbe34f), not prose"},
+                                    "earlier retains (e.g. u-3bdbe56ed4cbe34f), or 'this turn' for what was "
+                                    "just retained from this message. Not prose"},
                         "relates": {"type": "array", "items": {"type": "object", "properties": {
                             "key": text, "relation": {"type": "string", "enum": list(retention.RELATIONS)}}}},
                         "supersedes": text,

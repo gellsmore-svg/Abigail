@@ -336,3 +336,24 @@ def test_a_change_of_reasons_is_told_although_the_task_looks_the_same(mind):
     told = hook("Back again.", "four")
     assert f"- {task} [undertaken" in told and "theirs, and this has changed: what it rests on" in told
     assert f"- {task}" not in hook("What a day.", "five")  # and once is enough
+
+
+def test_results_come_in_order_and_only_the_last_says_that_it_is_enough(mind):
+    load = keep(mind, "The load is 40 boxes.")
+    work = tasks.open_tasks(mind)
+    task = suggest(work, "Estimate the trips.", ["abigail"], say(mind, "Go."), evidence=[load], found="Four trips.")["task"]
+    for text, found in (("The load is 90 boxes.", "Nine trips."), ("The load is 11 boxes.", "Two trips.")):
+        correct(mind, load, text)
+        work.catch_up()
+        work.change(task, "realised", "Looked again.", say(mind, "Again."), "abigail", found=found, evidence=[load])
+    assert [(row["found"], row["status"]) for row in work.results(task)] == [
+        ("Four trips.", "judged enough at the time"), ("Nine trips.", "judged enough at the time"), ("Two trips.", "judged enough")]
+
+
+def test_a_conclusion_can_rest_on_what_was_just_said(mind):
+    turn = say(mind, "The load is 40 boxes.")
+    early = retention.retain(mind, "Four trips are needed.", "inference", "self", {"consequentiality": "x"}, turn=turn, grounds=["this turn"])
+    assert early["status"] == "refused" and "Nothing has been retained from this message yet" in early["reason"]
+    said = retention.retain(mind, "The load is 40 boxes.", "experience", "speaker", {"consequentiality": "x"}, turn=turn, quote="The load is 40 boxes.")
+    drawn = retention.retain(mind, "Four trips are needed.", "inference", "self", {"consequentiality": "x"}, turn=turn, grounds=["this turn"])
+    assert drawn["status"] == "retained" and said["reference"][1] in json.dumps(controls.show(mind, drawn["reference"][1])["grounds"])

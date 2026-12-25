@@ -306,6 +306,13 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         raise ValueError("Grounds must be record keys.")
     if relates is not None and not isinstance(relates, list):
         raise ValueError("Relationships must be a list.")
+    if grounds and "this turn" in grounds:
+        from .attention import of_turn
+
+        kept = [f"{row['key']}@{row['revision']}" for row in of_turn(mind, visible)]
+        if not kept:
+            return {"status": "refused", "reason": "Nothing has been retained from this message yet. Retain what they said first, then this."}
+        grounds = list(dict.fromkeys([*(ground for ground in grounds if ground != "this turn"), *kept]))[:6]
     if len(grounds or []) > 6 or len(relates or []) > 6:
         raise ValueError("Use at most six grounds and six relationships.")
     grounds = list(grounds or [])

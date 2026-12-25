@@ -131,6 +131,27 @@ def plant(mind, seeds):
             raise ValueError(kept)
 
 
+STOPPED = """
+import os, signal, sys
+from pathlib import Path
+from abigail import controls, tasks
+from abigail.interactive import LocalMind
+tasks.Tasks._follow = lambda *_, **__: os.kill(os.getpid(), signal.SIGKILL)
+mind = LocalMind(Path(sys.argv[1]))
+controls.correct(mind, sys.argv[2], sys.argv[3])
+tasks.open_tasks(mind).catch_up()
+"""
+
+
+def interrupted(mind, step):
+    """Correct a memory by hand in a process that is killed after the mind has changed and before the tasks have followed."""
+    held = retention.retained(mind, 400)
+    chosen = next(row for row in held if step["find"].casefold() in row["statement"].casefold() and row["attribution"] != "self")
+    done = subprocess.run([sys.executable, "-c", STOPPED, str(mind.home), chosen["key"], step["say"]], capture_output=True, text=True, timeout=60)
+    return {"step": step["id"], "host": "none", "did": "corrected by hand, and killed before the tasks followed", "was": chosen["statement"], "says": step["say"],
+            "exit": done.returncode, "error": done.stderr[-300:], "not_yet_followed": tasks.Tasks(mind).behind(), "seconds": 0}
+
+
 def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=None, crowd=()):
     """Run one journey's steps in order on one mind."""
     home = work / case["id"]
@@ -146,6 +167,9 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=Non
     records = []
     project = home
     for step in case["steps"]:
+        if "find" in step:
+            records.append(interrupted(mind, step))
+            continue
         project = project if step.get("same_session") else home / step["id"]
         project.mkdir(exist_ok=True)
         env = {**os.environ, "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}

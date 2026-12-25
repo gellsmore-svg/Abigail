@@ -229,13 +229,11 @@ class Tasks:
 
     def _of_turn(self, visible) -> list[str]:
         """What was retained from the message being answered."""
-        from .attention import lately
+        from .attention import of_turn
 
         if visible is None:
             return []
-        kept = [row for row in lately(self.mind, 12) if row["session"] == visible["session"] and row["turn"] == visible["turn"]]
-        known = [row for row in kept if row["kind"] != "question"] or kept  # a doubt raised beside it is not what it rests on
-        return [refs.of(self.mind, "memory", row["key"], row["revision"]) for row in known]
+        return [refs.of(self.mind, "memory", row["key"], row["revision"]) for row in of_turn(self.mind, visible)]
 
     def _rest_on(self, task, evidence, because, kind="rests_on"):
         """Relate a task to exactly these things, so that a change to one is noticed here."""
@@ -725,7 +723,13 @@ class Tasks:
                 "evidenced_by": rel["id"], **({"execution_ids": row["execution_ids"]} if "execution_ids" in row else {}), "status": "awaiting judgement"})
             held["evidence"] = held["evidence"] or rel["detail"].get("rests_on", [])  # until M3.8 it was named beside the result
             held["status"] = "judged enough" if enough else held["status"]
-        return list(found.values())
+        rows, realised = sorted(found.values(), key=lambda row: row["at"]), self.held["realisations"]
+        for_all = realised.get(task, {})
+        now = {row.get("evidence_id") for row in (for_all, *(realised[key] for key in for_all.get("contextual") or []))}
+        for row in rows:
+            if row["status"] == "judged enough" and row["id"] not in now and row is not rows[-1]:
+                row["status"] = "judged enough at the time"
+        return rows
 
     def standing(self, task) -> str:
         """Where a task has got to, in one phrase."""
@@ -1033,6 +1037,7 @@ answer is not such work. For yourself, take on only work you can do in these ses
 when the turn allows. For a person it is a suggestion. Never word it as something they must do or have agreed to. When they accept,
 decline, change or report on it, record that with task_change and their exact words, and
 if they take on only part of it, or another way of doing it, give that as what. "Maybe", "sounds good" or thanks is not taking it on.
+When they say of their own accord that they will do something here, record it in the same way: suggest it, then undertake with their words.
 If they put it off, record defer. If they say that you took their words wrongly, record misread with their words, and it is put right. And do
 not raise it again once they have answered. A task is not its wording: when you are told that something like it is already held, say
 whether it is the same task (same_as), or another one and why (distinct_because).

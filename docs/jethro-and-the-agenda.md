@@ -1,6 +1,6 @@
 # Abigail, Jethro and the waiting questions
 
-How Abigail uses Jethro 0.3 (`jethro.public.v2`) at the revision in `src/abigail/data/suppliers.json`. This runs, in `src/abigail/tasks.py`.
+How Abigail uses Jethro 0.4 (`jethro.public.v3`) at the revision in `src/abigail/data/suppliers.json`. This runs, in `src/abigail/tasks.py`.
 
 ## Who does what
 
@@ -21,7 +21,7 @@ Abigail, means to spend effort on it. The task then names the question it came f
 | What for? | The intent it serves, and the outcome that would be enough |
 | What gave rise to it? | References to exact revisions of memories. A task without grounds is refused |
 | What does it wait for, or keep to? | Dependencies, conditions, and constraints on the outcome |
-| Where does it stand? | Suggested, undertaken, in progress, done, realised, waiting, declined, set aside or to reconsider. Worked out when asked, and not stored |
+| Where does it stand? | Suggested, undertaken, in progress, done, realised, waiting, declined, put off, let go, set aside or to reconsider. Worked out when asked, and not stored |
 
 ## Three rules
 
@@ -39,14 +39,34 @@ enough, or does it again. An answer to a question brings forward the work that w
 
 They stay questions. None was turned into a task, and none will be in bulk. `abigail agenda --export FILE` still writes everything about each.
 
-## What Jethro 0.3 does not give, and what Abigail does meanwhile
+## What Jethro 0.4 took over
 
-These are for Jethro to consider. Abigail did not change it.
+Each of these was a workaround in Abigail until M3.8.
 
-| Missing | Meanwhile |
+| Now done by Jethro | How Abigail uses it |
+| --- | --- |
+| Who is acting | The launch names the participant. The model cannot. What is typed in Noah or at the command line is marked as such |
+| What a task rests on | A reference with its exact revision, and what it is for |
+| Following a change | One delivery for each change of the mind. Jethro takes it once, however often it is sent |
+| Results, and evidence for a judgement | Kept on the task, with the references that show it |
+| Enough for one purpose and not another | A judgement that names the purpose. The task stays open for the rest |
+| Working together | One task that several join, each with their own part |
+
+## Two tasks, or one?
+
+A task has its own identity. Its words can change, and the earlier words stay in its history. When new work looks like a task that is already
+held, by its words or by what it is for, Abigail records nothing yet. It is shown the task and asked: is this the same one, a different one, or
+one that follows from it? The answer needs a reason. So "check the backups" can be two tasks for two servers, and one task can be worded three ways.
+
+## After an interruption
+
+The mind is saved first, and the tasks follow. If the program is stopped between the two, the next command or session follows the change then. `abigail
+doctor` says how many changes are still to be followed. How far a change reaches is found through Tirzah, whole or not at all: if it could not all be
+followed, the task says so.
+
+## What Abigail still does itself
+
+| Missing in Jethro 0.4 | Meanwhile |
 | --- | --- |
 | A way to decline a proposal | The proposal is retired with "Declined" and the person's words |
-| Evidence on a realisation | A separate `evidenced_by` relation to the result |
-| A place for constraints | In the detail of the relation to the outcome |
-| An end to an execution once the task is realised | Its standing is read from the realisation |
-| Reading a few tasks without loading the workspace | The whole is loaded. Fine for hundreds of tasks, see the [report](../evidence/2026-12-25-m37/REPORT.md) |
+| Reading a few tasks without loading the workspace | The whole is loaded. Fine for hundreds of tasks, see the [report](../evidence/2026-12-25-m38/REPORT.md) |

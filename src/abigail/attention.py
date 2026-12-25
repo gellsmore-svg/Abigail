@@ -62,6 +62,12 @@ def lately(mind, limit: int, kinds=()) -> list[dict]:
         return read(mind, index.lately(limit, kinds=kinds))
 
 
+def of_turn(mind, visible) -> list[dict]:
+    """What was retained from the message being answered. A doubt raised beside it is not what anything rests on."""
+    kept = [row for row in lately(mind, 12) if row["session"] == visible["session"] and row["turn"] == visible["turn"]]
+    return [row for row in kept if row["kind"] != "question"] or kept
+
+
 def attend(mind, message: str, speaker: str | None) -> list[tuple[dict, str]]:
     """The memories that may bear on a message, each with the reason it came to mind."""
     asked = words(message)
