@@ -978,7 +978,10 @@ def main(argv=None):
             if action == "doctor":
                 data["store"] |= engine.store.check()
                 if tasks.begun(mind) and tasks.root(mind):
-                    data["tasks"] = tasks.open_tasks(mind).engine.store.verify()
+                    work = tasks.open_tasks(mind)
+                    data["tasks"] = {**work.engine.store.verify(), "not_yet_followed": work.behind()}
+                elif tasks.begun(mind):
+                    data["tasks"] = "This mind has tasks, and Jethro, which keeps them, is not here. Run 'abigail setup'."
                 supplier(json.loads(mind.profile.read_text())["keturah"], KETURAH)
                 data["hosts"] = everyday.host_versions()
                 data["suppliers"] = {name: str(installer.verify(name, path))

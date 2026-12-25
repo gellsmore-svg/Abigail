@@ -24,6 +24,7 @@ from . import (
     retention,
     suppliers,
     tasks,
+    view,
 )
 from .interactive import ADMIN, MEMORY, READER, LocalMind, atomic, exclusive_lock
 
@@ -91,7 +92,11 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
     if ed is not None and not (os.access(ed, os.X_OK) and Path(corpus).is_file()):
         raise ValueError("--ed must name a program and --ed-corpus an existing database.")
     directory = Path(directory) if directory else base() / "suppliers"
-    found = installer.fetch_all(suppliers.RUNTIME, lambda name: directory / f"{name}-{suppliers.revision(name)[:12]}")
+    missing: dict[str, str] = {}
+    found = installer.fetch_all(suppliers.RUNTIME, lambda name: directory / f"{name}-{suppliers.revision(name)[:12]}", missing)
+    if "jethro" in missing and tasks.begun(mind):
+        raise ValueError("This mind has tasks, and the version of Jethro that keeps them could not be fetched: " + missing["jethro"]
+                         + " Nothing was changed.")
     if existing:
         moved = mind.upgrade_suppliers(found["tirzah"], found["keturah"])
     else:
@@ -115,7 +120,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
         "suppliers": {name: suppliers.revision(name) for name in found}, "ed": enquiry.configured(mind),
         **({"moved": moved} if moved else {}),
         **({} if "jethro" in found else {"without": "Jethro could not be fetched, so this mind keeps no tasks. Everything else works. "
-                                         + suppliers.MANIFEST["jethro"]["may_be_missing"]}),
+                                         + suppliers.MANIFEST["jethro"]["may_be_missing"] + " " + missing["jethro"]}),
         "next": "Run 'abigail claude' or 'abigail codex' in a project directory.",
     }
 
@@ -228,6 +233,7 @@ def commands(actions) -> None:
     one.add_argument("task")
     one.add_argument("answer", nargs="?", choices=tuple(ANSWERS))
     one.add_argument("words", nargs="?", help="Your reason, or what you did.")
+    actions.add_parser("view", help="Answer a program that shows this mind, such as Noah, over standard input and output.")
     agenda.commands(actions)
 
 
@@ -249,7 +255,7 @@ def answer(mind: LocalMind, args) -> str:
     return "\n".join(lines + [f"  {row['at'][:16].replace('T', ' ')}  {row['what']}: {row['because']}" for row in seen["history"]])
 
 
-ACTIONS = ("now", "look", "tasks", "task", "setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
+ACTIONS = ("view", "now", "look", "tasks", "task", "setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
 
 
 def execute(mind: LocalMind, args, rest) -> None:
@@ -258,6 +264,8 @@ def execute(mind: LocalMind, args, rest) -> None:
         if args.action == "setup":
             print(json.dumps(setup(mind, domain=args.domain, participant=args.participant,
                                    directory=args.suppliers, ed=args.ed, corpus=args.ed_corpus), indent=2, ensure_ascii=False))
+        elif args.action == "view":
+            view.start(mind)
         elif args.action == "now":
             found = overview.now(mind)
             print(json.dumps(found, indent=2, ensure_ascii=False) if args.json else overview.written(found))

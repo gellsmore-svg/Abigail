@@ -19,7 +19,7 @@ pytestmark = pytest.mark.skipif(not all(NEEDED.values()), reason="set the five A
 def mind(tmp_path, monkeypatch):
     fetched = []
 
-    def fetch_all(names, place):
+    def fetch_all(names, place, missing):
         fetched.extend(place(name).name for name in names)
         return {name: Path(ROOTS[name]) for name in names if ROOTS[name]}
 
@@ -60,9 +60,14 @@ def test_setup_then_update_keeps_memory_domain_and_name(mind, monkeypatch, capsy
 
 def test_a_mind_works_without_jethro_and_says_what_is_missing(mind, monkeypatch):
     monkeypatch.delenv("ABIGAIL_M2_JETHRO_ROOT", raising=False)
-    monkeypatch.setattr(installer, "fetch_all", lambda names, place: {name: Path(NEEDED[name]) for name in NEEDED})
+
+    def fetch_all(names, place, missing):
+        missing["jethro"] = "It was refused."
+        return {name: Path(NEEDED[name]) for name in NEEDED}
+
+    monkeypatch.setattr(installer, "fetch_all", fetch_all)
     made = everyday.setup(mind, domain="gardening")
-    assert "keeps no tasks" in made["without"] and "jethro" not in made["suppliers"]
+    assert "keeps no tasks" in made["without"] and "It was refused." in made["without"] and "jethro" not in made["suppliers"]
     assert "task_" not in retention.guidance(mind)
     retention.retain(mind, "The tap is off.", "experience", "speaker", {"consequentiality": "No water."},
                      turn=say(mind, "The tap is off."), quote="The tap is off.")

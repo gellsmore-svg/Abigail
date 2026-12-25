@@ -546,6 +546,17 @@ class Tasks:
             raise ValueError("Quote their exact words from this message. A suggestion is not a commitment until they make it one.")
         return f"{because} In their words: “{quote.strip()}”"
 
+    def can(self, task, change, participant) -> bool:
+        """Whether this change is open to someone now, so that nobody is offered what would be refused."""
+        offered, undertaken = bool(self._holds("proposed_for", task, participant)), bool(self._holds("undertaken_by", task, participant))
+        standing, begun = self.standing(task), self._open_run(task, participant)
+        going = undertaken and standing not in ("realised", "set aside")
+        return {"undertake": offered or not undertaken and ME in self.whose(task) and standing not in CLOSED, "decline": offered,
+                "defer": (offered or undertaken) and standing not in (*CLOSED, "put off"), "begin": going and not begun, "done": going and standing != "to reconsider",
+                "realised": going, "still enough": undertaken and standing == "to reconsider", "release": undertaken and standing != "set aside",
+                "misread": undertaken or standing in ("declined", "put off") and any(
+                    rel["kind"] == "proposed_for" and rel["target"] == participant for rel in self._ever(task))}.get(change, False)
+
     def _open_run(self, task, participant) -> dict | None:
         return next((row for row in self.held["executions"].values() if row["task_id"] == task and row["participant_id"] == participant
                      and row["status"] in ("in_progress", "paused")), None)

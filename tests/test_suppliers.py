@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from abigail import installer, interactive, optional, suppliers
+from abigail import everyday, installer, interactive, optional, suppliers
 from abigail.tirzah_pin import TIRZAH_PIN
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,5 +67,31 @@ def test_only_a_supplier_that_may_be_missing_can_be(tmp_path, monkeypatch):
     found = installer.fetch_all(suppliers.RUNTIME, lambda name: tmp_path / name)
     assert set(found) == set(suppliers.RUNTIME) - {"jethro"}
     unreachable = {"tirzah"}
-    with pytest.raises(subprocess.CalledProcessError):
+    with pytest.raises(ValueError, match="tirzah could not be fetched"):
         installer.fetch_all(suppliers.RUNTIME, lambda name: tmp_path / name)
+
+
+def test_a_refused_fetch_says_why_and_what_to_do(tmp_path, monkeypatch):
+    def refuse(name, checkout):
+        raise subprocess.CalledProcessError(128, "git", stderr="remote: x\nfatal: could not read Username for 'https://github.com'\n")
+
+    missing = {}
+    monkeypatch.setattr(installer, "fetch", lambda name, path: refuse(name, path) if name == "jethro" else path)
+    installer.fetch_all(suppliers.RUNTIME, lambda name: tmp_path / name, missing)
+    assert "gh auth setup-git" in missing["jethro"] and "could not read Username" in missing["jethro"]
+
+
+def test_an_update_that_would_lose_sight_of_tasks_changes_nothing(tmp_path, monkeypatch):
+    mind = interactive.LocalMind(tmp_path / "mind")
+    (mind.home / "tasks").mkdir(parents=True)
+    (mind.home / "tasks" / "records.jsonl").write_text("")
+    mind.profile.write_text("{}")
+
+    def fetch_all(names, place, missing):
+        missing["jethro"] = "not found."
+        return {}
+
+    monkeypatch.setattr(installer, "fetch_all", fetch_all)
+    with pytest.raises(ValueError, match="has tasks.*Nothing was changed"):
+        everyday.setup(mind)
+    assert mind.profile.read_text() == "{}"
