@@ -548,12 +548,15 @@ class LocalMind:
                 input_schema={
                     "type": "object",
                     "properties": {
-                        "statement": text, "kind": {"type": "string", "enum": list(retention.KINDS)},
+                        "statement": {"type": "string", "description": f"One understanding, in at most {retention.MAX_STATEMENT} "
+                                      "characters. Work that is longer is kept as several"}, "kind": {"type": "string", "enum": list(retention.KINDS)},
                         "attribution": {"type": "string", "description": "'speaker' for the person in this "
                                         "conversation (quote their exact words) or 'self' for your own understanding"},
                         "quote": text,
-                        "reported_source": text,
-                        "context": {"type": "string", "description": "A material scope or applicability qualification"},
+                        "reported_source": {"type": "string", "description": "Whoever told the speaker, as named in the quote. Give the "
+                                            "same one when their report is corrected"},
+                        "context": {"type": "string", "description": "A material scope or applicability qualification, "
+                                    f"in at most {retention.MAX_CONTEXT} characters"},
                         "useful_when": {"type": "string", "description": "A later situation that would call for this, "
                                         "in the words someone might use then"},
                         "concept": {"type": "string", "pattern": "^" + retention.CONCEPT.pattern + "$",

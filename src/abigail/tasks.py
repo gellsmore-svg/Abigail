@@ -73,11 +73,21 @@ class Tasks:
         self.engine = import_module("jethro.engine").Engine(store)
         self._arranged: dict | None = None
         self._writes = 0
+        self._still: dict | None = None
 
     @property
     def held(self) -> dict:
         """Jethro's workspace as it now stands. It is read and never written to here."""
-        return self.engine.store.borrow()
+        return self.engine.store.borrow() if self._still is None else self._still
+
+    @contextmanager
+    def still(self):
+        """Read many things from one state of the workspace, which is then looked up once. Nothing may be written inside."""
+        outer, self._still = self._still, self.held
+        try:
+            yield self
+        finally:
+            self._still = outer
 
     @contextmanager
     def _writing(self, turn: str | None):
@@ -164,8 +174,11 @@ class Tasks:
     # --- suggesting ---------------------------------------------------------------
 
     def suggest(self, what, whom, because, serves, enough_when, evidence, turn=None, waits_for=None, awaits=None,
-                constraints=None, came_from=None, respects=None, quote=None):
-        """Record work that has become pertinent. For Abigail it is undertaken. For a person it is only suggested."""
+                constraints=None, came_from=None, respects=None, quote=None, found=None):
+        """Record work that has become pertinent. For Abigail it is undertaken. For a person it is only suggested.
+
+        With ``found``, Abigail has done it already, in answering this message, and the evidence shows that it is enough.
+        """
         what, because = _text(what, "what"), _text(because, "because")
         serves, enough_when = _text(serves, "serves"), _text(enough_when, "enough_when")
         if not isinstance(whom, list) or not whom:
@@ -179,6 +192,8 @@ class Tasks:
             if not rests_on:
                 raise ValueError("Say what understanding gives rise to this: memory keys, or 'this turn' for what was just retained.")
             people = list(dict.fromkeys(self._named(name, visible) for name in whom))
+            if found and (people != [ME] or waits_for or awaits):
+                raise ValueError("Only your own finished work can be recorded with what it found.")
             task = _made("task", what)
             if task in self.held["tasks"]:
                 return {"status": "already known", **self.describe(task)}
@@ -207,6 +222,9 @@ class Tasks:
                     self.engine.undertake(task, ME, because=because)
                 else:
                     self.engine.propose_for(task, participant, because=because)
+            if found:
+                self.engine.record_realisation(task, summary=_text(found, "found"), because=because)
+                self._rest(task, self.held["realisations"][task]["evidence_id"], rests_on)
         return {"status": "recorded", **self.describe(task)}
 
     def _intent(self, serves: str) -> str:
@@ -462,6 +480,10 @@ class Tasks:
 
     def find(self, view="open", about="", task=None, limit=10, speaker=None):
         """A projection of the tasks. It lists, and changes nothing."""
+        with self.still():
+            return self._find(view, about, task, limit, speaker)
+
+    def _find(self, view, about, task, limit, speaker):
         if task is not None:
             return self.describe(self._task(task), full=True)
         if view not in VIEWS:
@@ -628,11 +650,13 @@ def open_tasks(mind) -> Tasks:
 GUIDANCE = """
 Work can become pertinent as understanding changes. Most things need no task: a question to hold, a doubt or an idea stays in
 memory. Use task_suggest only when an action would serve someone's intent and they would plausibly want it kept, and say what it
-rests on and what would be enough. For yourself, take on only work you can do in these sessions with the tools you have, and then do it
+rests on and what would be enough. When someone asks you for a piece of work that they will come back to or act on, such as an estimate,
+a comparison or a draft, record it as yours in one call with 'found', so that you both learn if what it rested on changes. An ordinary
+answer is not such work. For yourself, take on only work you can do in these sessions with the tools you have, and then do it
 when the turn allows. For a person it is a suggestion. Never word it as something they must do or have agreed to. When they accept,
 decline, change or report on it, record that with task_change and their exact words, and do not raise it again once they have answered.
 That work was carried out (done) and that it was enough (realised) are different. When what a result rested on changes, look again:
-say 'still enough' with your reason, or begin again."""
+say 'still enough' with your reason, or do it again and record it as realised with what you now find."""
 
 
 def tools(capability, mind) -> tuple[list, dict]:
@@ -657,7 +681,8 @@ def tools(capability, mind) -> tuple[list, dict]:
                        constraints=several, came_from={"type": "string", "description": "The question or agenda item it arose from"},
                        respects={"type": "object", "properties": {name: text for name in retention.DIMENSIONS},
                                  "additionalProperties": False},
-                       quote={"type": "string", "description": "Their exact words, if they asked for this"})),
+                       quote={"type": "string", "description": "Their exact words, if they asked for this"},
+                       found={"type": "string", "description": "For your own work that this answer completes: what it found"})),
         capability("task_change", "Record what happened to a task. For the speaker's own part give who 'speaker' and quote their exact "
                    "words. done: the work was carried out. realised: it is enough, and evidence shows it. still enough: looked at "
                    "again, and it holds. wait: with waits_for or awaits.", input_schema=schema(

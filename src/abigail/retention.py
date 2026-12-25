@@ -278,7 +278,7 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
     if not isinstance(statement, str) or not statement.strip() or len(statement) > MAX_STATEMENT:
         raise ValueError(f"A retained statement needs 1-{MAX_STATEMENT} characters.")
     if context is not None and (not isinstance(context, str) or not context.strip() or len(context) > MAX_CONTEXT):
-        raise ValueError("Context needs a short description of applicability.")
+        raise ValueError(f"Context needs a short description of applicability, in at most {MAX_CONTEXT} characters.")
     context = context.strip() if context else None
     if useful_when is not None and (not isinstance(useful_when, str) or len(useful_when) > MAX_USE):
         raise ValueError(f"useful_when names a later situation in at most {MAX_USE} characters.")
@@ -299,7 +299,7 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         return {"status": "refused", "reason": "Use an exact excerpt of the current visible prompt."}
     if reported_source is not None and (not quote or not isinstance(reported_source, str) or
                                         not reported_source.strip() or len(reported_source) > 80
-                                        or reported_source not in quote):
+                                        or reported_source.casefold() not in quote.casefold()):
         return {"status": "refused", "reason": "Name an original source only if named in the quoted report."}
     if (grounds is not None and (not isinstance(grounds, list) or
                                  not all(isinstance(ground, str) for ground in grounds))):
@@ -367,8 +367,8 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         if current is None or prior is None:
             return {"status": "refused", "reason": "Only retained understanding can be corrected here."}
         if (attribution is None or attribution != current["attribution"]
-                or reported_source != current.get("reported_source")):
-            return {"status": "refused", "reason": "Preserve another or unknown speaker's original report. "
+                or (reported_source or "").casefold() != (current.get("reported_source") or "").casefold()):
+            return {"status": "refused", "reason": "That report came from another person or another source, so it is kept. "
                     "Retain a separate challenge or clarification with a relationship."}
         if (alias is not None and engine.read(ADMIN, alias)["payload"]["key"] != key
                 or identity != key and _latest(tz, engine, ADMIN, MEMORY, "source", identity) is not None):

@@ -27,15 +27,16 @@ def now(mind, limit: int = 6) -> dict:
     if tasks.begun(mind) and tasks.root(mind):
         work = tasks.open_tasks(mind)
         work.catch_up()
-        for task in sorted(work.held["tasks"], key=lambda key: work.held["tasks"][key]["updated_at"], reverse=True):
-            standing, whose = work.standing(task), [rel["target"] for rel in work._active("undertaken_by", task)]
-            place = ("to_reconsider" if standing == "to reconsider" else "finished_lately" if standing in tasks.CLOSED
-                     else "undertaking" if tasks.ME in whose else "undertaken_by_others" if whose else "suggested")
-            if len(found[place]) < limit:
-                found[place].append(work.describe(task))
-        changes += [{"at": event["at"], "what": f"{event['kind'].replace('_', ' ')}: {work.held['tasks'][event['task_id']]['statement']}",
-                     "because": event["reason"], "ref": refs.of(mind, "task", event["task_id"], service="jethro")}
-                    for event in work.held["events"][-60:] if event.get("task_id") and event["kind"] in SHOWN]
+        with work.still():
+            for task in sorted(work.held["tasks"], key=lambda key: work.held["tasks"][key]["updated_at"], reverse=True):
+                standing, whose = work.standing(task), [rel["target"] for rel in work._active("undertaken_by", task)]
+                place = ("to_reconsider" if standing == "to reconsider" else "finished_lately" if standing in tasks.CLOSED
+                         else "undertaking" if tasks.ME in whose else "undertaken_by_others" if whose else "suggested")
+                if len(found[place]) < limit:
+                    found[place].append(work.describe(task))
+            changes += [{"at": event["at"], "what": f"{event['kind'].replace('_', ' ')}: {work.held['tasks'][event['task_id']]['statement']}",
+                         "because": event["reason"], "ref": refs.of(mind, "task", event["task_id"], service="jethro")}
+                        for event in work.held["events"][-60:] if event.get("task_id") and event["kind"] in SHOWN]
     if agenda.received(mind):
         listed = agenda.Agenda(mind)
         found["looking_into"] = [{"question": listed.items[item]["statement"], "state": listed.view(item, row or {})["state"],

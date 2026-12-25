@@ -133,12 +133,19 @@ class Given:
 
 def _work(mind, message: str, speaker: str | None, near: set[str], given: Given) -> list[str]:
     """Tasks worth a thought now, each with the reason, and a count of the rest."""
-    from . import refs, tasks
+    from . import tasks
 
     if not tasks.begun(mind) or not tasks.root(mind):
         return []
     work = tasks.open_tasks(mind)
     work.catch_up()
+    with work.still():
+        return _in_view(mind, work, message, speaker, near, given)
+
+
+def _in_view(mind, work, message, speaker, near, given) -> list[str]:
+    from . import refs, tasks
+
     asked, them = words(message), tasks.person(speaker) if speaker else None
     now, again, rest = [], [], 0
     for task in work.held["tasks"]:

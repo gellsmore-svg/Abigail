@@ -105,7 +105,12 @@ def test_abigails_own_work_and_what_it_may_claim(mind):
         work.change(task, "realised", "Finished.", turn, found="Beans, then peas.")
     order = keep(mind, "Beans, then peas, then the rest.", "inference", own=True, turn=turn, grounds=[tap])
     assert work.change(task, "realised", "It answers the question.", turn, found="Beans, then peas.", evidence=[order])["standing"] == "realised"
-    assert not [name for name in work.held["participants"] if name.startswith("person-")]  # no person was given anything
+    done = suggest(work, "Estimate the water used.", ["abigail"], say(mind, "How much water is that?"), evidence=[order], found="40 litres.")
+    assert done["standing"] == "realised" and done["found"] == ["40 litres."]
+    with pytest.raises(ValueError, match="your own finished work"):
+        suggest(work, "Fill the butt.", ["speaker"], say(mind, "And the butt?"), evidence=[order], found="It is full.")
+    assert work.held["participants"].keys() <= {"abigail", "person-hana"}
+    assert not [rel for rel in work.held["relationships"].values() if rel["target"] == "person-hana"]  # no person was given anything
 
 
 def test_changed_understanding_brings_finished_work_back_as_a_question(mind):

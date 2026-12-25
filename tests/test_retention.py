@@ -173,6 +173,16 @@ def test_speaker_and_self_aliases_resolve_from_the_host_not_the_model(mind):
     assert "current speaker is dara" in reply["hookSpecificOutput"]["additionalContext"]
 
 
+def test_a_speaker_corrects_what_the_same_source_told_them(mind):
+    prompt(mind, "The electrician told me the fuse is 100 amps.", participant="dara")
+    first = retain(mind, "The fuse is 100 amps.", "experience", "speaker", {"consequentiality": "Limits the load."},
+                   quote="The electrician told me the fuse is 100 amps.", reported_source="the electrician")
+    prompt(mind, "Sorry, the electrician now says 60.", participant="dara", turn="t2")
+    mended = retain(mind, "The fuse is 60 amps.", "experience", "speaker", {"dissonance": "It was 100."},
+                    quote="the electrician now says 60", reported_source="The electrician", supersedes=first["reference"][1])
+    assert mended["reference"][1:] == [first["reference"][1], 2]
+
+
 def test_prose_grounds_are_refused_with_guidance_not_an_exception(mind):
     prompt(mind, "Review the scheduled job.")
     result = retain(mind, "The job should keep running.", "inference", "self", {"intentionality": "x"},

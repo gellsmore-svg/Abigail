@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+from contextlib import nullcontext
 
 from . import refs, retention, tasks
 from .interactive import ADMIN, MEMORY, READER, LocalMind
@@ -47,7 +48,7 @@ class Navigator:
         serve = getattr(self, f"_{ref.service}_{ref.kind.replace('-', '_')}", None)
         if serve is None:
             return self._elsewhere(ref, HELD_ELSEWHERE.get(ref.service, "No service here knows that kind of thing."))
-        with self.engine.store.reading():
+        with self.engine.store.reading(), self.tasks.still() if self.tasks else nullcontext():
             title, current, about, links = serve(ref)
         links = [link for link in links if link["to"] != str(ref)]
         links = list({(link["type"], link["to"]): link for link in links}.values())
