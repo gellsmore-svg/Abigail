@@ -10,7 +10,7 @@ Jethro 0.5, Tirzah and shared references. **The person in every trial was a scri
 
 | Kind | What it covers |
 | --- | --- |
-| Tests on the real suppliers | 258 pass, 1 skipped, and Noah's 5. Interruptions are real killed processes |
+| Tests on the real suppliers | 261 pass, 1 skipped, and Noah's 5. Interruptions are real killed processes |
 | Live models | Claude Code (Opus) and Codex, installed as a person would. Nothing told them about tools, tasks or memories |
 | Simulated people | Every message was [written beforehand](cases.json), and Noah's page was clicked by a script. Agreement and refusal here say nothing about real people |
 
@@ -44,6 +44,8 @@ about replication gave no task. **This is three runs of two stories, and two of 
 | `backup` was refused after upgrading and before `setup`, when a copy is most wanted | It needs no supplier |
 | `setup` without access to Jethro left a mind's tasks out of sight | It refuses, says why, and changes nothing |
 | Results were listed out of order, and all of them as "enough" | In order. Only the last is called enough. Seen in Noah, on the live mind |
+| After the mind's files alone were put back to an earlier state, new corrections could be taken for old ones, or stop the tasks from following | Such a mind is recognised by its commit, compared with its tasks, and followed from there |
+| A reason that had been answered was still shown beside a new one | Only the open reasons are shown |
 | "I'll ask the treasurer" was kept as a memory only (run 1) | Recorded as an undertaking in runs 2 and 3 |
 | A conclusion could not rest on what had just been said, which cost a second try (run 1) | It can |
 
@@ -51,7 +53,7 @@ about replication gave no task. **This is three runs of two stories, and two of 
 
 | Supplier | Revision | Used for |
 | --- | --- | --- |
-| Jethro 0.5 | `3061c6c`, pull request 3, **not yet merged** | Who acts, undertakings, results, sufficiency for a purpose, reconsideration, joint work, and how far the mind's changes were read |
+| Jethro 0.5 | `6bf3627`, main | Who acts, undertakings, results, sufficiency for a purpose, reconsideration, joint work, and how far the mind's changes were read |
 | Tirzah | `f061df9`, main | The log of each mind, and what a change reaches |
 | Keturah | `592f12d`, main | The shared reference form, and the tool server |
 | Mahalath, Milcah, Deborah | unchanged | As in M3.7 |
@@ -79,9 +81,9 @@ One machine, middle of 3 to 7 runs. `scripts/measure-m37.py` and `scripts/measur
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 3,000 | 0 | 50 ms | | | | |
 | 10,000 | 0 | 65 ms | | | | |
-| 3,000 | 100 | 98 ms | 34 ms | 60 ms | 31 ms | 158 ms |
-| 3,000 | 300 | 159 ms | 46 ms | 66 ms | 92 ms | 465 ms |
-| 10,000 | 300 | 165 ms | 59 ms | 85 ms | 92 ms | 489 ms |
+| 3,000 | 100 | 98 ms | 40 ms | 66 ms | 28 ms | 176 ms |
+| 3,000 | 300 | 159 ms | 57 ms | 63 ms | 131 ms | 455 ms |
+| 10,000 | 300 | 173 ms | 63 ms | 92 ms | 93 ms | 466 ms |
 
 M3.7 took 80 and 151 ms with 100 and 300 tasks. Starting the process adds about 0.2 s. Tasks take about 19 KB each on disk. In run 3, first words came after
 1.4 to 10.4 s in Claude Code. Codex shows nothing until it has finished, which took 31 and 50 s.
@@ -101,7 +103,6 @@ M3.7 took 80 and 151 ms with 100 and 300 tasks. Starting the process adds about 
 ## Next, from what was seen
 
 1. **Use it on one real project for two weeks.** Everything else on this list is a guess until then.
-2. **Merge Jethro 0.5** and pin the merge.
-3. **Narrow what "this turn" ties a result to,** if real use shows needless questions.
-4. **Ask Tirzah for removal for good.** It is the only privacy promise that cannot be kept.
-5. **Let Noah open Ed's passages and SCL's records,** if someone gets as far as wanting to.
+2. **Narrow what "this turn" ties a result to,** if real use shows needless questions.
+3. **Ask Tirzah for removal for good.** It is the only privacy promise that cannot be kept.
+4. **Let Noah open Ed's passages and SCL's records,** if someone gets as far as wanting to.

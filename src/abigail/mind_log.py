@@ -16,6 +16,7 @@ One edit is one Tirzah transaction. The log is authoritative. Tirzah's index and
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Mapping, Sequence
 from contextlib import contextmanager
@@ -196,6 +197,32 @@ class LogStore:
             if not self.log.has_instance(INSTANCE):
                 return 0
             return self._pointer("mind", "revision")["literal"]["revision"]
+
+    def position(self) -> dict:
+        """Where this mind has got to, with the commit that led there, since a number alone can come round again after a restore."""
+        with self.reading():
+            if not self.log.has_instance(INSTANCE):
+                return {"revision": 0}
+            at = self.log.position(INSTANCE)
+            return {"revision": self.revision(), "record": at["revision"], "commit": at["commit"]}
+
+    def leads_on(self, position: dict) -> bool:
+        """Whether the changes since a position lead to what is held now. Without a commit, only the number can tell."""
+        with self.reading():
+            if position.get("revision", 0) > self.revision():
+                return False
+            if position.get("commit") is None:
+                return True
+            try:
+                self.log.changes(INSTANCE, position["record"], through=position["record"], commit=position["commit"])
+            except ValueError:  # Tirzah's PositionLost and LedgerError
+                return False
+            return True
+
+    def written_as(self, revision: int) -> str:
+        """A short name for the content of one saved change. The same number can hold another change after a restore."""
+        payload = self.log.get_entity(INSTANCE, f"change:{revision:012d}")["payload"]
+        return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:12]
 
     def changes(self, since: int = 0) -> list[dict]:
         """The saved changes after a revision, oldest first."""

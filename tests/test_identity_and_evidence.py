@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -384,3 +385,43 @@ def test_a_mind_put_back_to_an_earlier_state_is_compared_and_not_replayed(mind):
     assert again.catch_up() == [] and again.behind() == 0
     ground = again.describe(task)["rests_on"][0]
     assert ground["stands"] == "no longer held" and ground["says"] is None and ground["now"]["says"] == "The main fuse is 100 amps."
+
+
+@pytest.mark.parametrize("looked", [True, False])
+def test_a_revision_number_that_comes_round_again_is_not_taken_for_the_old_one(mind, looked, monkeypatch):
+    """The log is put back and grows past the old number, with or without a look at the tasks in between."""
+    fuse = keep(mind, "The main fuse is 100 amps.")
+    earlier = shutil.copytree(mind.log, mind.home.parent / "earlier")
+    correct(mind, fuse, "The main fuse is 60 amps.")
+    work = tasks.open_tasks(mind)
+    task = suggest(work, "Size the oven.", ["abigail"], say(mind, "Size it."), evidence=[fuse], found="Five kilowatts.")["task"]
+    work.catch_up()
+    assert work.standing(task) == "realised"
+    shutil.rmtree(mind.log)
+    shutil.copytree(earlier, mind.log)
+    time.sleep(1.1)  # memories are dated to the second
+    if looked:
+        assert tasks.Tasks(LocalMind(mind.home)).catch_up() == [task]
+        tasks.Tasks(LocalMind(mind.home)).change(task, "still enough", "It is.", None, "abigail")
+    again = LocalMind(mind.home)
+    with monkeypatch.context() as patched:
+        if not looked:
+            patched.setattr(tasks.Tasks, "catch_up", lambda self: [])
+        correct(again, fuse, "The main fuse is 80 amps.")
+        keep(again, "The oven door sticks.")
+    work = tasks.Tasks(LocalMind(mind.home))
+    work.catch_up()
+    assert work.standing(task) == "to reconsider" and work.behind() == 0
+    assert work.catch_up() == []
+
+
+def test_only_the_reasons_that_are_still_open_are_given(mind):
+    fuse, load = keep(mind, "The main fuse is 100 amps."), keep(mind, "The load is 40 boxes.")
+    work = tasks.open_tasks(mind)
+    task = suggest(work, "Plan the day.", ["abigail"], say(mind, "Plan."), evidence=[fuse, load], found="Two trips.")["task"]
+    correct(mind, fuse, "The main fuse is 60 amps.")
+    work.catch_up()
+    work.change(task, "still enough", "The fuse does not matter here.", say(mind, "Fine."), "abigail")
+    correct(mind, load, "The load is 90 boxes.")
+    work.catch_up()
+    assert [("90 boxes" in why) for why in work.describe(task)["reconsider_because"]] == [True]

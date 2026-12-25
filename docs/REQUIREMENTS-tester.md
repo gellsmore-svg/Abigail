@@ -2,7 +2,7 @@
 
 # SCL for a tester
 
-> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~26 min read · cognitive load **H**.
+> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~27 min read · cognitive load **H**.
 
 The model is the source of truth. This narrative is generated from it.
 
@@ -90,6 +90,14 @@ Model status: planned.
 - `requirement-recipient-understanding-evidence` (unspecified, partial). Acceptance: Given one person who applied an idea correctly and another who was only told it, the first is not given an explanation and the second gets a brief cue. When a person corrects an assumption about their experience, the next session follows the correction. — Abigail SHALL distinguish understanding a person has demonstrated from familiarity they state, earlier exposure, inference from a role, and agreement or silence. It SHALL keep such a judgement scoped to that person and topic, with its grounds, and SHALL revise it when the person shows it to be wrong.
 - `requirement-answer-adds-what-is-needed` (unspecified, partial). Acceptance: A newcomer about to act is told the safety prerequisite first. A misapplied idea gets a targeted correction. A one-line answer keeps the qualification that decides the matter. — Abigail SHALL lead with what serves the current request, omit what the person has shown they know, and supply a missing prerequisite. It SHALL keep a qualification that would change what the person does, however brief the answer. When an idea is misapplied, it SHALL correct that point and return to the request.
 - `requirement-bounded-response-preparation` (unspecified, implemented). Acceptance: Median model calls and time do not rise compared with the earlier behaviour on the same cases. — Preparation for a recipient SHALL happen within the ordinary model call. Abigail SHALL NOT add a separate model call or rehearsal unless the person asks for it or the consequence warrants it.
+
+## Look around a mind and answer
+
+Outcomes: `outcome-inspectable-understanding` ⚖.
+
+A person opens Noah, sees what is understood, what work it gives rise to and how things are related, and answers for their own part or puts something right.
+
+- `requirement-window-holds-nothing` (unspecified, partial). Acceptance: A change made in a session appears in the window without copying. A request without the run's key, from another site or under another host name is refused. The launch, and never a request, says who is looking. — A program that shows a mind SHALL ask its owners each time, and SHALL keep no memories or tasks of its own. It SHALL be reachable only from the machine and by the page that the person opened. What a person answers SHALL go to the owner in that person's words.
 
 ## Longer slices
 

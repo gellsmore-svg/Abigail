@@ -669,7 +669,7 @@ class Tasks:
             asked = {note["task_id"] for note in held["reconsiderations"].values() if note["status"] == "pertinent"}
             asked |= {row["task_id"] for row in held["realisations"].values() if row["status"] == "under_reconsideration"}
             things = {self._thing(row): resting.get(key, []) for key, row in held["references"].items()}
-            self._arranged = {"revision": held["revision"], "reconsider": asked, "things": things, **found}
+            self._arranged = {"revision": held["revision"], "reconsider": asked, "questions": {}, "things": things, **found}
         return self._arranged
 
     @staticmethod
@@ -806,15 +806,15 @@ class Tasks:
 
     def questions(self, task) -> list[dict]:
         """Why a result is in question, with the exact evidence that raised it and how it was reached."""
-        held, found = self.held, []
-        for note in held["reconsiderations"].values():
-            if note["task_id"] != task or note["status"] != "pertinent":
-                continue
-            grounds = [row for row in held["grounds"].values() if row["episode"] == note["episode"] and row["position"] >= note["from_ground"]]
-            origin = held["references"].get(note["origin_reference_id"] or "")
-            found.append({"id": note["id"], "from": str(self._thing(origin)) if origin else note["origin_task_id"],
-                          "reasons": [{"because": row["because"], "evidence": row["evidence"], "at": row["at"]} for row in grounds]})
-        return found
+        arranged = self._by_task()
+        if task not in arranged["reconsider"]:  # Jethro is asked only where a question is open, since it reads the whole task to answer
+            return []
+        if task not in arranged["questions"]:
+            arranged["questions"][task] = [
+                {"id": note["id"], "from": str(refs.parse(note["origin"]).thing) if refs.written(note["origin"] or "") else note["origin"],
+                 "reasons": [{key: row[key] for key in ("because", "evidence", "at")} for row in note["grounds"]]}
+                for note in self.engine.navigate(task, history_limit=1)["reconsiderations"] if note["grounds"]]
+        return arranged["questions"][task]
 
     def describe(self, task, *, full: bool = False) -> dict:
         """One task, with the reasons a person would ask for. Every part comes from what was recorded."""
@@ -917,13 +917,15 @@ class Tasks:
     # --- when understanding changes ------------------------------------------------
 
     def behind(self) -> int:
-        """How many saved changes of the mind the tasks have not followed yet, as after an interruption."""
-        return self.engine_of_mind.store.revision() - (self._followed() or 0) if self.held["tasks"] else 0
+        """How many changes of the mind the tasks have not followed yet."""
+        return max(0, self.engine_of_mind.store.revision() - self._followed().get("revision", 0)) if self.held["tasks"] else 0
 
-    def _followed(self) -> int | None:
+    def _followed(self) -> dict:
         """How far Jethro has read this mind's changes. It saves that together with what they did. Until M3.8 a file said it."""
         position, path = self.engine.feed(self._mind_named())["position"], self.mind.home / "tasks" / "seen.json"
-        return position if position is not None or not path.exists() else json.loads(path.read_text())["mind_revision"]
+        if position is None and path.exists():
+            return {"revision": json.loads(path.read_text())["mind_revision"]}
+        return position or {}
 
     def _mind_named(self) -> str:
         return f"abigail:{refs.instance(self.mind)}"
@@ -938,16 +940,16 @@ class Tasks:
         from .interactive import exclusive_lock
 
         store = self.engine_of_mind.store
-        if self._followed() == store.revision() or self.mind.paused.exists():
+        if self._followed() == store.position() or self.mind.paused.exists():
             return []
         with exclusive_lock(self.mind.home / "authority.lock"):
-            seen, now, source = self._followed(), store.revision(), self._mind_named()
+            seen, now, source = self._followed(), store.position(), self._mind_named()
             with self._saving():
                 self._carry_over()
-                if seen is not None and seen > now:  # the mind was put back to an earlier state than the tasks have read
+                if not store.leads_on(seen):  # the mind was put back to an earlier state, and may have grown since
                     return self._put_back(source, now)
-                planned = [step for change in store.changes(seen or 0) if f"mind-{change['revision']}" not in self.held["deliveries"]
-                           for step in self._follow(change, late=seen is None)] if self.held["tasks"] else []
+                planned = [step for change in store.changes(seen.get("revision", 0))
+                           for step in self._follow(change, late=not seen)] if self.held["tasks"] else []
                 done = self.engine.take_up(source, planned, after=self.engine.feed(source)["position"], through=now,
                                            because="The tasks have followed the mind this far.")
         moved = [row["task_id"] for result in done["results"] for row in (result["reconsiderations"] if isinstance(result, dict) else result)]
@@ -956,9 +958,21 @@ class Tasks:
     def _put_back(self, source, now) -> list[str]:
         """Compare what the tasks rest on with what the mind holds, when its changes no longer lead from one to the other."""
         ours = [thing for thing in self._by_task()["things"] if refs.mine(self.mind, str(thing), "memory")]
-        held = self._now([thing.id for thing in ours])
-        return self.engine.reconcile(source, {str(thing): held.get(thing.id) for thing in ours}, position=now,
-                                     because="This mind was brought back to an earlier state.")["asked"]
+        held, because = self._now([thing.id for thing in ours]), "This mind was brought back to an earlier state."
+        asked = self.engine.reconcile(source, {str(thing): held.get(thing.id) for thing in ours}, position=now, because=because)["asked"]
+        for thing in ours:  # a revision number can have come round again, with other words
+            again = held.get(thing.id) and self._said(thing.id, held[thing.id])["retained_at"][:19]
+            for task in self._by_task()["things"][thing] if again else []:
+                if task not in asked and self._concluded(task) and self._relied_before(task, thing, held[thing.id], again):
+                    self.engine.reconsider(task, because=f"{because} What it rests on was written again since.",
+                                           evidence=[refs.of(self.mind, "memory", thing.id, held[thing.id])])
+                    asked.append(task)
+        return asked
+
+    def _relied_before(self, task, thing, revision, written) -> bool:
+        """Whether the task relied on a revision of this number before the one that has it now was written."""
+        return any(rel["kind"] == "rests_on" and rel["at"][:19] < written and rel["detail"].get("revision") == str(revision)
+                   and self._thing(self.held["references"][rel["target"]]) == thing for rel in self._by_task()["relationships"].get(task, []))
 
     def arising(self, source: str) -> list[dict]:
         """The tasks that arose from one thing, such as a question on the agenda."""
@@ -967,7 +981,7 @@ class Tasks:
 
     def _follow(self, change, late) -> list[dict]:
         """What to tell Jethro about one change of the mind. Nothing is saved here."""
-        planned, delivery = [], f"mind-{change['revision']}"
+        planned, delivery = [], f"mind-{change['revision']}-{self.engine_of_mind.store.written_as(change['revision'])}"
         for key, revision, because, answered, against, at in filter(None, (self._news(*ref) for ref in change["refs"])):
             reached = self.engine_of_mind.store.reaching([key, *against]) if because else {"complete": True, "items": []}
             if not reached["complete"]:
@@ -980,18 +994,24 @@ class Tasks:
                 if not resting:
                     continue
                 reason, name = because, f"{delivery}-{hashlib.sha256(item['key'].encode()).hexdigest()[:12]}"
-                if item["key"] == key:  # Jethro asks only those who rest on an earlier revision
+                if item["key"] == key and not self._came_round(ref):  # Jethro asks only those who rest on an earlier revision
                     planned.append(_step("reference_changed", name, because, reference=news, evidence=[news], counted=True))
                     continue
-                if held := self._now([item["key"]]).get(item["key"]):
+                if item["key"] != key and (held := self._now([item["key"]]).get(item["key"])):
                     reason += f" It bears on this through “{self._said(item['key'], held)['statement']}”"
-                if set(resting) == set(everyone):
+                if set(resting) == set(everyone) and item["key"] != key:
                     planned.append(_step("reference_changed", name, reason, reference=str(ref), evidence=[news]))
                 else:  # some already rest on the changed thing, and need no question
                     planned += [_step("reconsider", f"{name}-{task}", reason, task_id=task, evidence=[news]) for task in resting if self._concluded(task)]
             planned += [_step("apply_event", f"{delivery}-{hashlib.sha256(target.encode()).hexdigest()[:12]}-answer", f"{news} answers it.", kind="answered", ref=target)
                         for target in answered if any(row["status"] == "waiting" and row["when"]["ref"] == target for row in self.held["conditions"].values())]
         return planned
+
+    def _came_round(self, ref) -> bool:
+        """Whether this memory was once put back, so that its revision numbers no longer say which came first."""
+        held = {key for key, row in self.held["references"].items() if self._thing(row).thing == ref.thing}
+        return any(row["reference_id"] in held and (row["basis"] == "returned" or any(int(one) > int(then) for one, then in row["order"]))
+                   for row in self.held["known_revisions"].values())
 
     def _judged(self, task) -> list[dict]:
         """Every judgement of whether a task's result is enough: the general one, and one for each purpose."""
@@ -1029,7 +1049,7 @@ class Tasks:
         """Whether the task still rests on what stood before this change."""
         relied = next((found.number for found, kind in self._references(task) if kind == "rests_on" and found.thing == ref.thing), None)
         if revision and relied is not None:
-            return relied < revision
+            return relied < revision or self._relied_before(task, ref.thing, relied, at[:19])
         return not late or self.held["tasks"][task]["created_at"][:19] < at[:19]
 
 
