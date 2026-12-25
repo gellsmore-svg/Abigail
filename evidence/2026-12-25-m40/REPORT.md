@@ -9,7 +9,7 @@ It can hold several independent minds, be upgraded, go back, and be removed with
 
 | Kind | What it covers |
 | --- | --- |
-| Tests on the real suppliers | Linux: 287 pass and 1 is skipped. Windows 11: WINRESULT. Noah: 9. The package's builder and manager: 11, with stand-ins |
+| Tests on the real suppliers | Linux: 287 pass and 1 is skipped. Windows 11: 283 pass and 5 are skipped. The lint check was not run there. Noah: 9. The package's builder and manager: 11, with stand-ins |
 | Rehearsals of the real package | 24 checks on each system, [on Ubuntu](runs/rehearsal-linux.txt) in a container with no network, Python or Git, and [on Windows 11](runs/rehearsal-windows.txt). No model takes part |
 | Live models | Six conversations through the installed package on WSL, five in Claude Code and one in Codex. [Everything that was said](runs/onboarding.txt) |
 | A simulated person | "Rowan" is a script. That they accept or correct something says nothing about real people |
@@ -72,7 +72,7 @@ The growth with thousands of memories and hundreds of tasks was measured in [M3.
 - **Undertaken, or only said?** "I have to find out" was recorded as Rowan's undertaking. Whether a real person agrees is worth watching.
 - **Rolling back between formats** was tried with a changed manifest, since only one format exists so far.
 - **Windows support lives in Abigail** and adapts two functions of the pinned Tirzah. It should move there.
-- **Three tests are skipped on Windows** because they move files that they hold open themselves.
+- **Five tests are skipped on Windows,** each with its reason in the test.
 
 ## Next, from what was seen
 

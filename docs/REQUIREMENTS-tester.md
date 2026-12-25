@@ -2,7 +2,7 @@
 
 # SCL for a tester
 
-> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~27 min read · cognitive load **H**.
+> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~29 min read · cognitive load **H**.
 
 The model is the source of truth. This narrative is generated from it.
 
@@ -98,6 +98,19 @@ Outcomes: `outcome-inspectable-understanding` ⚖.
 A person opens Noah, sees what is understood, what work it gives rise to and how things are related, and answers for their own part or puts something right.
 
 - `requirement-window-holds-nothing` (unspecified, partial). Acceptance: A change made in a session appears in the window without copying. A request without the run's key, from another site or under another host name is refused. The launch, and never a request, says who is looking. — A program that shows a mind SHALL ask its owners each time, and SHALL keep no memories or tasks of its own. It SHALL be reachable only from the machine and by the page that the person opened. What a person answers SHALL go to the owner in that person's words.
+- `requirement-reports-of-behaviour` (unspecified, implemented). Acceptance: A report changes no memory, and the text to pass on holds nothing that the mind holds. — A person SHALL be able to note, in a few words, how Abigail behaved badly or well. The note SHALL be kept beside the mind and not in it, SHALL stay on the machine, and SHALL be passed on only by that person.
+- `requirement-reference-goes-to-its-own-mind` (unspecified, implemented). Acceptance: With two minds open that hold the same key, each reference reaches its own. With one provider lost or hanging, the others answer at once. — A window on several providers SHALL send a reference only to the provider that holds that owner and that mind. It SHALL never use the same key in another mind instead, and SHALL refuse to act on what is held elsewhere. A provider that is lost SHALL not hold up the others.
+
+## Install and look after minds
+
+Outcomes: `outcome-mind-kept-by-its-person`.
+
+A person installs the package, begins and chooses minds, saves them, and changes the software.
+
+- `requirement-install-from-one-download` (unspecified, implemented). Acceptance: A bare container without a network and a Windows machine without Python both go from the download to a working mind. A changed file is refused. — The package SHALL install for one person without an administrator, a repository, Git, a separate Python or a network. It SHALL name the exact revision of every component and the digest of every file, and SHALL hold no credential, personal data or mind.
+- `requirement-upgrade-leaves-a-usable-version` (unspecified, implemented). Acceptance: Damaged, faulty, unfit, older and half-downloaded versions are refused, and a killed upgrade can be run again, with both minds whole each time. — Before a new version is used, every mind SHALL be saved and a copy of each SHALL be opened with it. A failure or an interruption SHALL leave the version in use as it was. Going back SHALL be refused where the earlier version could not read the minds.
+- `requirement-independent-minds` (unspecified, implemented). Acceptance: What one mind holds is not found, shown, corrected or answered through another, also under the same key. A copy brought back has the same identity, and a new mind has its own. — Each mind SHALL have its own identity, memory, tasks, agenda, evidence, settings and history of copies. Abigail SHALL pass nothing between minds, SHALL show which one is open, and SHALL not let a copy stand beside the mind it is a copy of.
+- `requirement-same-promises-on-each-platform` (unspecified, implemented). Acceptance: Competing writers, killed writers, readers during a replacement and a damaged index in use pass the same tests on Linux and on Windows. — Abigail SHALL keep the same guarantees of locking and durable writing on every platform for which it is packaged.
 
 ## Longer slices
 
