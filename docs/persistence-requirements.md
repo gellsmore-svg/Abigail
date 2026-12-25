@@ -42,10 +42,10 @@ An older Abigail refuses a mind that has moved, and does not start an empty one.
 | 6 | Reading many current records of a kind takes one call | Met by Abigail's own index |
 | 7 | Scopes hide what a reader may not see | Met by the engine. Anyone who can read the directory can read all of it |
 | 8 | Several sessions can read while one writes, and a writer with an old view is told | Met |
-| 9 | A change to several records happens whole or not at all, and survives a crash | Met, tested by killing writers. A memory and a task are two changes |
+| 9 | A change to several records happens whole or not at all, and survives a crash | Met, tested by killing writers. A memory and a task are two changes, and an interruption between them is [made good](jethro-and-the-agenda.md) |
 | 10 | The records are portable text, and any index can be rebuilt | Met |
 | 11 | A refusal leaves the store as it was | Met |
 | 12 | A record can be removed for good | **Not met.** [Withdrawing](memory-and-privacy.md) hides words and does not erase them |
 
-**For Tirzah to consider:** a store for its own semantic engine over the record log, a list of changes since a revision, and a search by words in
-the ledger. Abigail supplies all three for itself now.
+**For Tirzah to consider:** removal for good, a store for its own semantic engine over the record log, and a search by words in the ledger. Abigail
+supplies the last two for itself. What a change reaches now comes from Tirzah.

@@ -50,6 +50,7 @@ Abigail is intended to integrate complementary, independently useful capabilitie
 | [Deborah](https://github.com/gellsmore-svg/Deborah) | Process modelling and orchestration. |
 | [Milcah](https://github.com/gellsmore-svg/Milcah) | Scrutiny of whether an argument holds together. |
 | [Jethro](https://github.com/gellsmore-svg/Jethro) | Tasks, who undertakes them, and when they need another look. |
+| [Noah](https://github.com/gellsmore-svg/Noah) | A window on a mind and its work, in the browser. |
 | [Keturah](https://github.com/gellsmore-svg/keturah) | Capability discovery and exposure. |
 | [Ed](https://github.com/gellsmore-svg/Ed) | Biblical text, words and grammar, as evidence. Optional. |
 
@@ -70,11 +71,11 @@ The first experimental realisation was cross-document intent discovery and conso
 
 Abigail runs today inside Claude Code or Codex. It remembers what is pertinent to a domain you choose, recalls it unprompted in
 later sessions, takes corrections, and keeps its history. It keeps the work that arises from what it understands, and asks again
-when that changes. With [Ed](https://github.com/gellsmore-svg/Ed) connected it can conduct
+when that changes. Noah shows all of it in the browser. With [Ed](https://github.com/gellsmore-svg/Ed) connected it can conduct
 grounded enquiries into the biblical text. It is experimental, and used by few people so far.
 
 - [Install it](INSTALL.md), then see [everyday use](docs/everyday.md).
-- [What it has been shown to do, and where it falls short](evidence/2026-12-25-m37/REPORT.md)
+- [What it has been shown to do, and where it falls short](evidence/2026-12-25-m38/REPORT.md)
 - [Current development direction](BUILD-NEXT.md)
 
 ## Licence
