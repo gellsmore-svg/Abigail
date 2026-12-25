@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 from . import retention
+from .retrieval import WITHDRAWN
 
 LEFT_OUT = ("turns", "host")  # open turns, and launch files that the next launch writes again
 
@@ -50,16 +51,18 @@ def show(mind, key: str) -> dict:
 
 
 def _revise(mind, key, statement, **changes):
+    from . import ontology
     from .interactive import ADMIN, MEMORY, exclusive_lock
 
     with exclusive_lock(mind.home / "authority.lock"):
         tz, engine, key, ref, source, record = _held(mind, key)
         record = {**record, "statement": statement or record["statement"], "corrects": source.data(),
                   "retained_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **changes}
-        text = ("Withdrawn by the person who keeps this mind." if record.get("withdrawn") else retention.rendered(record))
+        text = (WITHDRAWN if record.get("withdrawn") else retention.rendered(record))
         with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
             kept = change.source(key, MEMORY, text, prior=source)
             change.source(retention._record_key(key), retention.UNDERSTANDING, json.dumps(record, sort_keys=True), prior=ref)
+            ontology.changed(tz, engine, change, kept, record["domain"])  # so that earlier readings are examined again
         return kept.data()
 
 

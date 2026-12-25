@@ -27,6 +27,8 @@ import re
 import secrets
 import time
 
+from .retrieval import WITHDRAWN
+
 DIMENSIONS = ("intentionality", "consequentiality", "dissonance", "substantiation", "discrimination")
 KINDS = ("experience", "observation", "inference", "question", "dissonance", "learning", "reopening")
 RELATIONS = ("supports", "contradicts", "refines", "depends_on", "answers", "reopens_when")
@@ -106,6 +108,9 @@ def observe(mind, event: dict) -> str | None:
             if active.exists():
                 existing = json.loads(active.read_text())
                 if not isinstance(existing, dict) or existing["turn"] == turn:
+                    if isinstance(existing, dict) and _to_ask(event, existing):
+                        atomic(active, {**existing, "asked": True})
+                        return existing["handle"]
                     active.unlink()
             return None
         active.unlink(missing_ok=True)
@@ -116,6 +121,34 @@ def observe(mind, event: dict) -> str | None:
         atomic(active, {"handle": handle, "speaker": participant(), "text": prompt[:MAX_TEXT],
                         "time": now, "session": session, "turn": turn})
         return handle
+
+
+def _to_ask(event: dict, turn: dict) -> bool:
+    """Whether to ask what a finished answer leaves to retain: once, and only if nothing was retained.
+
+    Claude Code continues a turn when its Stop hook adds context, and marks that it did. It names the turn
+    prompt_id. Another host has not been shown to do this, so there the mind retains before it answers.
+    """
+    return "prompt_id" in event and not (event.get("stop_hook_active") or turn.get("asked") or turn.get("kept"))
+
+
+def _kept(mind, handle: str) -> None:
+    """Mark that this turn has retained something, so that nobody asks for it again."""
+    from .interactive import atomic
+
+    for path in (mind.home / "turns").glob("*.json"):
+        turn = json.loads(path.read_text())
+        if isinstance(turn, dict) and turn.get("handle") == handle and not turn.get("kept"):
+            atomic(path, {**turn, "kept": True})
+
+
+def ask(turn: str) -> str:
+    """What the mind is told once its answer has been delivered."""
+    return (f"The person has your answer. Now settle what this turn leaves to retain, and pass turn '{turn}'. Send every "
+            "retain and define call together in one step. If you told them something would be remembered, retain it. If nothing "
+            "is pertinent, retain nothing. The person sees whatever you write now under your answer, so do not go back to the "
+            "subject: write only 'Noted.' if something was kept, or 'Nothing to note.' if not. If a call is refused, correct "
+            "it, and if it still fails say in one sentence what was not kept.")
 
 
 def _visible_turn(mind, handle: str) -> dict | None:
@@ -234,8 +267,11 @@ def retain(mind, statement: str, kind: str, attribution: str, pertinence: dict, 
     from .interactive import exclusive_lock
 
     with exclusive_lock(mind.home / "authority.lock"):
-        return _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds, relates,
+        done = _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds, relates,
                        supersedes, reported_source, context, concept, useful_when)
+        if done["status"] in ("retained", "developed", "corrected", "unchanged"):
+            _kept(mind, turn)
+        return done
 
 
 def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds, relates,
@@ -309,7 +345,7 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
     for item in grounds:
         key = str(item).split("@", 1)[0]
         ref = _latest(tz, engine, READER, MEMORY, "source", key)
-        if ref is None or ("@" in item and item != f"{key}@{ref.revision}"):
+        if ref is None or engine.read(READER, ref)["text"] == WITHDRAWN or ("@" in item and item != f"{key}@{ref.revision}"):
             return {"status": "refused", "reason": f"ground {key} is not a current record"}
         grounded.append(ref.data())
     if (kind in ("inference", "dissonance", "learning") or concept) and own and not (quote or grounded):
@@ -319,7 +355,7 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         if not isinstance(item, dict) or item.get("relation") not in RELATIONS or not item.get("key"):
             raise ValueError("Each relation needs a key and one of: " + ", ".join(RELATIONS))
         target = _latest(tz, engine, READER, MEMORY, "source", item["key"])
-        if target is None:
+        if target is None or engine.read(READER, target)["text"] == WITHDRAWN:
             return {"status": "refused", "reason": f"related record {item['key']} is not current"}
         links.append((item["relation"], target))
 
@@ -371,7 +407,8 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
                 return {"status": "refused", "reason": "That key is occupied by a different source."}
             return {"status": "unchanged", "reference": prior.data()}
         current = None
-    if current is not None and same_claim and _same_evidence(current, quote, grounded, related, context):
+    returned = bool(current and current.get("withdrawn"))  # said again after being withdrawn, so it counts again
+    if current is not None and same_claim and not returned and _same_evidence(current, quote, grounded, related, context):
         return {"status": "unchanged", "reference": prior.data()}
 
     corrected = bool(supersedes and not same_claim)
@@ -557,6 +594,7 @@ def pertinent_context(mind, prompt: str, turn: str, limit: int = 3, *, graph: bo
 
 GUIDANCE = """You are the cognition of Abigail, one AI mind with durable memory in the domain: {domain}.
 Several people may talk to you; keep who said what, and keep disagreements as disagreements.
+Say "they" of a person whose pronouns nobody has stated.
 When something in this turn is pertinent to the domain, retain it yourself with the abigail retain tool,
 without asking permission: new information someone states (kind experience, quote their exact words),
 an understanding you derived (inference, with grounds), an open question, a dissonance between positions,
@@ -573,7 +611,9 @@ Use supersedes only for a speaker correcting their own known report or your own 
 Do not retain small talk, repeats, or material outside the domain. Retaining is memory, not truth: never treat a person's claim as established,
 and never take an external action because something was retained.
 Memory that may bear on a message comes with it. Answer from that, and recall only what you need and do not have.
-When something should be retained, first send every retain and define call together in one step, and then answer. When nothing
+"""
+
+BEFORE = """When something should be retained, first send every retain and define call together in one step, and then answer. When nothing
 should be, answer at once. Never say that you noted, recorded or will remember something unless a retain call did it."""
 
 RECIPIENT = """
@@ -585,10 +625,16 @@ point and rejects it disagrees: answer their reason, and do not explain the poin
 When someone shows an understanding or a gap, or gives particulars they are likely to come back to, retain it with their words."""
 
 
-def guidance(mind) -> str:
-    """The standing guidance for a host session with this mind."""
+AFTERWARDS = """Do not retain before you answer: when the answer is delivered, you are asked what this turn leaves to retain.
+Give the answer alone. Leave out advice, alternatives, further steps and offers that the person did not ask for, unless leaving
+one out would do harm or let them down. Being told a fact calls for a sentence, and not for a plan. Do not say in the answer that something has been noted or recorded. Retain or look into something first only when
+your answer depends on the result."""
+
+
+def guidance(mind, *, afterwards: bool = False) -> str:
+    """The standing guidance for a host session. ``afterwards`` is for a host that asks for retention after the answer."""
     from . import agenda, enquiry
 
     domain = settings(mind).get("domain") or "(retention not enabled)"
-    return GUIDANCE.format(domain=domain) + RECIPIENT + (
+    return GUIDANCE.format(domain=domain) + (AFTERWARDS if afterwards else BEFORE) + RECIPIENT + (
         enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "")

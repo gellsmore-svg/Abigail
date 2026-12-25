@@ -300,7 +300,9 @@ class LocalMind:
         context = None
         if retention.settings(self).get("enabled"):
             handle = retention.observe(self, event)
-            if handle:
+            if handle and name == "Stop":
+                context = retention.ask(handle)
+            elif handle:
                 context = retention.pertinent_context(self, event["prompt"], handle,
                                                       graph=os.environ.get("ABIGAIL_LEXICAL_ONLY") != "1")
                 if root := os.environ.get("ABIGAIL_HOOK_MAHALATH"):
@@ -374,7 +376,7 @@ class LocalMind:
                  "guidance": directory / "abigail-guidance.md"}
         atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, milcah=milcah, deborah=deborah))
         atomic(files["settings"], settings)
-        files["guidance"].write_text(retention.guidance(self) + "\n", encoding="utf-8")
+        files["guidance"].write_text(retention.guidance(self, afterwards=True) + "\n", encoding="utf-8")
         return {name: str(path) for name, path in files.items()}
 
     def command(self, action: str) -> list[str]:
@@ -858,7 +860,7 @@ def main(argv=None):
                            "briefly, and answer without it. 'abigail doctor' may show why.")
         if context:
             print(json.dumps({"continue": True, "hookSpecificOutput": {
-                "hookEventName": "UserPromptSubmit", "additionalContext": context}}))
+                "hookEventName": event["hook_event_name"], "additionalContext": context}}))
         else:
             print('{"continue":true}')
         return

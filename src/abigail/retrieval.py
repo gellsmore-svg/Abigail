@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 
+WITHDRAWN = "Withdrawn by the person who keeps this mind."  # what remains current when a memory is taken back
 WHOLE = 1500  # a record this short is returned entire, so that no qualification is cut off
 
 
@@ -45,6 +46,9 @@ def recall(tz, engine, principal, scope, query, *, graph=True, context=()):
             pass
 
     found = []
+    lexical = tuple(span for span in lexical if engine.read(principal, span.source)["text"] != WITHDRAWN)
+    if not lexical:
+        return {"status": "available", "candidates": []}
     try:
         exact = engine.read_exact(principal, *(span.source for span in lexical), scopes=(scope,), current=True)
         found.extend(_result(span, record) for span, record in zip(lexical, exact, strict=True))
@@ -62,7 +66,7 @@ def recall(tz, engine, principal, scope, query, *, graph=True, context=()):
             )
         except (tz.Unavailable, tz.Bounds):
             continue
-        if record["scope"] != scope:
+        if record["scope"] != scope or record["text"] == WITHDRAWN:
             continue
         matches = [
             entry["span"] for assertion in grounds

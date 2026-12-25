@@ -172,8 +172,8 @@ def journey(case, domain, work, plain, guidance, seconds, model, ed, waiting=Non
                "expect": step.get("expect"), **row}
         if not plain:
             row["retained"] = [
-                {name: item[name] for name in ("key", "revision", "statement", "kind", "attribution", "context",
-                                               "concept", "relates", "corrects")}
+                {name: item.get(name) for name in ("key", "revision", "statement", "kind", "attribution", "context",
+                                               "concept", "useful_when", "relates", "corrects")}
                 for item in retention.retained(mind, 400)]
             if ed:
                 desk = enquiry.Enquiry(mind, enquiry.Ed(**enquiry.configured(mind)))
