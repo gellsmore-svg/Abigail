@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -114,3 +115,20 @@ def test_a_reworded_question_does_not_keep_its_old_decision(mind, tmp_path):  # 
     assert full["history"][0]["state"] == "set aside" and full["decided_on"] == ITEMS[LIGHT]["statement"]
     Agenda(mind).decide(LIGHT, "take up", {"dissonance": "It now claims more."}, handle)
     assert Agenda(mind).view(LIGHT)["state"] == "taken up"
+
+
+@needs_suppliers
+def test_an_export_keeps_everything_and_makes_no_task(mind):  # noqa: F811
+    Agenda.receive(mind, SOURCE)
+    agenda, handle = Agenda(mind), turn(mind)
+    agenda.decide(LIGHT, "defer", {"substantiation": "It leans on another item."}, handle,
+                  reopen_when="The creator and creature question is settled.", depends_on=[CREATOR])
+    agenda.decide(CREATOR, "take up", {"consequentiality": "Another item waits for it."}, handle)
+    out = agenda.export()
+    rows = {row["id"]: row for row in out["items"]}
+    assert out["sha256_of_received"] == RECEIVED and {key: row["received"] for key, row in rows.items()} == ITEMS
+    assert len({row["portable_id"] for row in rows.values()}) == 438
+    assert all(re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,79}", row["portable_id"]) for row in rows.values())  # Jethro's form
+    assert [key for key, row in rows.items() if row["work_was_chosen"]] == [CREATOR]
+    assert rows[LIGHT]["depends_on"] == [{"id": CREATOR, "portable_id": rows[CREATOR]["portable_id"]}]
+    assert rows[LIGHT]["decisions"][0]["reasons"] == {"substantiation": "It leans on another item."}

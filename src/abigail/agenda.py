@@ -213,6 +213,22 @@ class Agenda:
                 listed["items"].append(item)
                 self.notebook.put_json(change, "agenda-decided", listed)
 
+    def export(self) -> dict:
+        """Everything about every item, for another system to read. It creates no task and names no one to do one."""
+        decided, items = self._decided(), []
+        for key, row in self.items.items():
+            shown = self.view(key, decided.get(key, {}))
+            items.append({
+                "id": key, "portable_id": self._key(key), "nature": shown["nature"], "state": shown["state"], "received": row,
+                "decisions": self.history(key), "connected": self._connected(key),
+                "depends_on": [{"id": other, "portable_id": self._key(other)} for other in shown.get("depends_on", [])],
+                "reopen_when": shown.get("reopen_when"), "enquiries": shown.get("enquiries", []),
+                "work_was_chosen": shown["state"] in ("taken up", "reopened"),
+            })
+        return {"format": "abigail.agenda.v1", "sha256_of_received": hashlib.sha256(self.path.read_bytes()).hexdigest(),
+                "note": "A question is not a task. work_was_chosen says that Abigail decided to look into it, and not that "
+                        "anyone undertook to.", "items": items}
+
     def enquired(self, item: str, enquiry: str, state: str, outcome: str, reopen_when: str) -> None:
         """Record what became of an enquiry that took this item up."""
         row = self.items[item]
@@ -274,6 +290,7 @@ def commands(actions) -> None:
     """Declare the operator's agenda command."""
     command = actions.add_parser("agenda", help="Load the waiting questions, or list them.")
     command.add_argument("--load", type=Path)
+    command.add_argument("--export", type=Path, help="Write every item with its decisions, for another system to read.")
     command.add_argument("--about", default="")
     command.add_argument("--state")
     command.add_argument("--item")
@@ -284,4 +301,9 @@ def execute(mind, args) -> dict:
         return Agenda.receive(mind, args.load)
     if not received(mind):
         raise ValueError("No agenda has been loaded. Use --load FILE.")
+    if args.export:
+        exported = Agenda(mind).export()
+        with args.export.expanduser().open("x", encoding="utf-8") as out:
+            json.dump(exported, out, ensure_ascii=False, indent=1)
+        return {"status": "exported", "items": len(exported["items"]), "file": str(args.export)}
     return Agenda(mind).find(args.about, state=args.state, item=args.item, limit=20)

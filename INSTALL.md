@@ -31,7 +31,8 @@ Check it, then start a session in any project directory:
 ~/.abigail/venv/bin/abigail setup
 ```
 
-Memory, history, domain and name are kept. To keep a copy first, close open sessions and copy `~/.abigail/mind`.
+Memory, history, domain and name are kept. Save a copy first with `abigail backup FILE`. To bring a mind back, on this machine or
+another, run `abigail restore FILE` where there is no mind yet, and then `abigail setup`.
 
 ## Biblical enquiry through Ed (optional)
 
@@ -64,4 +65,4 @@ its arguments end with `mcp --read-only`. That gives explicit recall only.
 - Report the versions, the mind's location, what `doctor` printed, and anything that did not work.
 - Do not call a host supported because its configuration loads. Show one thing remembered in one session and used in another.
 
-Uninstall by deleting `~/.abigail`. That deletes the mind too.
+Uninstall by deleting `~/.abigail`. That deletes the mind too, and not any backup you saved elsewhere.
