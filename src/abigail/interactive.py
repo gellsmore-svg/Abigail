@@ -3,24 +3,21 @@
 from __future__ import annotations
 
 import argparse
-import fcntl
 import hashlib
 import json
 import os
 import re
 import secrets
-import shlex
 import shutil
 import subprocess
 import sys
-import tempfile
 import threading
 import time
-from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 
-from . import __version__, installer, suppliers
+from . import __version__, hosts, installer, suppliers
+from .files import atomic, exclusive_lock, read_json, remove
 from .tirzah_pin import TIRZAH_PIN as TIRZAH
 from .tirzah_pin import load_consumer
 
@@ -40,35 +37,6 @@ contribution capability is available. Preserve its pending status in your answer
 HOOKS = ("SessionStart", "UserPromptSubmit", "Stop")
 MAX_HOOK_BYTES = 65536
 HOOK_WAIT = 15  # seconds. A machine that scans every file it opens can need several for the first message
-
-
-@contextmanager
-def exclusive_lock(path: Path):
-    """Hold an inter-process lock on a local file, refusing a symlink."""
-    if not hasattr(os, "O_NOFOLLOW") and Path(path).is_symlink():
-        raise OSError(f"{path} is a symbolic link.")
-    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0), 0o600), "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        yield
-
-
-def atomic(path: Path, data: dict) -> None:
-    """Replace a JSON file whole, so a reader never sees a partial write."""
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as out:
-        json.dump(data, out, indent=2, ensure_ascii=False)
-        out.write("\n")
-        out.flush()
-        os.fsync(out.fileno())
-    temporary = Path(out.name)
-    try:
-        if sys.platform == "win32":  # refused while another process is reading the file
-            from .windows import patiently
-
-            patiently(lambda: temporary.replace(path))
-        else:
-            temporary.replace(path)
-    finally:
-        temporary.unlink(missing_ok=True)
 
 
 @lru_cache(maxsize=64)
@@ -96,7 +64,7 @@ class LocalMind:
 
     def configured(self) -> dict:
         """This mind's settings. In a distribution its suppliers are the ones delivered with this Abigail, whatever it was used with before."""
-        config = json.loads(self.profile.read_text(encoding="utf-8"))
+        config = read_json(self.profile)
         if delivered := {name: str(path) for name, path in suppliers.bundled().items()}:
             config |= {"tirzah": delivered["tirzah"], "keturah": delivered["keturah"], "suppliers": delivered}
         return config
@@ -126,7 +94,7 @@ class LocalMind:
         self.home.mkdir(mode=0o700, parents=True, exist_ok=True)
         with exclusive_lock(self.home / "init.lock"):
             if self.profile.exists():
-                previous = json.loads(self.profile.read_text())
+                previous = read_json(self.profile)
                 if any(previous.get(name) != root for name, root in config.items()):
                     raise ValueError("This mind already has a different supplier configuration.")
                 return
@@ -143,7 +111,7 @@ class LocalMind:
         supplier(config["tirzah"], TIRZAH)
         supplier(config["keturah"], KETURAH)
         with exclusive_lock(self.home / "authority.lock"), exclusive_lock(self.home / "init.lock"):
-            profile = json.loads(self.profile.read_text())
+            profile = read_json(self.profile)
             consumer = load_consumer(tirzah)
             from .moving import move
 
@@ -293,9 +261,9 @@ class LocalMind:
             if paused:
                 self.paused.touch(mode=0o600)
                 for path in (self.home / "turns").glob("*.json"):
-                    path.unlink(missing_ok=True)
+                    remove(path)
             else:
-                self.paused.unlink(missing_ok=True)
+                remove(self.paused)
 
     def related(self, key: str, revision: int):
         if self.paused.exists():
@@ -407,15 +375,11 @@ class LocalMind:
         return {name: str(path) for name, path in files.items()}
 
     def command(self, action: str) -> list[str]:
-        from .hosts import program
-
-        return [*program(), "--mind", str(self.home), action]
+        return [*hosts.program(), "--mind", str(self.home), action]
 
     def entries(self):
-        from .hosts import quoted
-
         return {
-            name: {"hooks": [{"type": "command", "command": quoted(self.command("hook")), "timeout": HOOK_WAIT}]}
+            name: {"hooks": [{"type": "command", "command": hosts.quoted(self.command("hook")), "timeout": HOOK_WAIT}]}
             for name in HOOKS
         }
 
@@ -431,10 +395,7 @@ class LocalMind:
         command = hook["command"]
         if not isinstance(command, str):
             return False
-        try:
-            words = shlex.split(command)
-        except ValueError:
-            return False
+        words = hosts.words(command)
         return (
             len(words) == len(self.command("hook")) and Path(words[0]).is_absolute() and Path(words[0]).name.startswith("python")
             and words[1:] == self.command("hook")[1:]
@@ -451,7 +412,7 @@ class LocalMind:
         with exclusive_lock(directory / ".abigail-install.lock"):
             if path.is_symlink():
                 raise ValueError("Refusing to replace a symlinked hooks file.")
-            current = json.loads(path.read_text()) if path.exists() else {}
+            current = read_json(path) if path.exists() else {}
             hooks = current.setdefault("hooks", {})
             before = json.dumps(hooks)
             for name, entry in self.entries().items():
@@ -762,9 +723,7 @@ class LocalMind:
         if mahalath is not None:
             env["ABIGAIL_HOOK_MAHALATH"] = str(mahalath.resolve())
         env["ABIGAIL_LEXICAL_ONLY"] = "0" if graph else "1"
-        from .hosts import start
-
-        start(executable, env)
+        hosts.start(executable, env)
 
 
 def main(argv=None):
@@ -907,8 +866,6 @@ def main(argv=None):
                 raise ValueError("Lifecycle event exceeds its size limit.")
             event = json.loads(data)
             if args.host:
-                from . import hosts
-
                 os.environ.update(everyday._environment(mind))
                 event = hosts.from_kiro(mind, event, afterwards=args.afterwards)
             if root := args.mahalath_root or args.host and everyday.roots(mind).get("mahalath"):

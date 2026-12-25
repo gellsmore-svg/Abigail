@@ -24,7 +24,7 @@ def base() -> Path:
 
 def known() -> dict[str, Path]:
     """Every mind kept in the usual place, by name."""
-    places = [base() / FIRST, *sorted((base() / "minds").glob("*"))]
+    places = [base() / FIRST, *sorted((base() / "minds").glob("[!.]*"))]
     return {path.name: path for path in places if (path / "profile.json").is_file()}
 
 
@@ -115,7 +115,12 @@ def discard(name: str) -> str:
         raise ValueError(_unknown(name))
     if not described(here[name])["trial"]:
         raise ValueError(f"{name} was not begun as a trial, so Abigail does not delete it. Back it up, and then delete {here[name]} yourself if you mean to.")
-    shutil.rmtree(here[name])
+    leaving = here[name].with_name(f".leaving-{name}-{os.getpid()}")
+    try:
+        here[name].rename(leaving)  # all of it or none, so that no half of a mind is left
+    except PermissionError as error:
+        raise ValueError(f"{name} is still open somewhere. Close that session or window first. Nothing was deleted.") from error
+    shutil.rmtree(leaving)
     if (base() / "selected").is_file() and (base() / "selected").read_text(encoding="utf-8").strip() == name:
         (base() / "selected").unlink()
     return str(here[name])

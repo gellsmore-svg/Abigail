@@ -19,6 +19,7 @@ import uuid
 from pathlib import Path
 
 from . import minds, retention, suppliers
+from .files import read_json
 
 ENTRY = Path(__file__).resolve().parents[2]  # the distribution's version folder, if there is one
 KIRO_FILES = {"hooks": "hooks/abigail.json", "guidance": "steering/abigail.md", "mcp": "settings/mcp.json"}
@@ -36,6 +37,17 @@ def program(*, lasting: bool = False) -> list[str]:
 def quoted(command: list[str]) -> str:
     """One command line, as the shell of this system reads it."""
     return subprocess.list2cmdline(command) if sys.platform == "win32" else shlex.join(command)
+
+
+def words(line: str) -> list[str]:
+    """The parts of a line that ``quoted`` wrote. A line that cannot be read has none."""
+    if sys.platform != "win32":
+        try:
+            return shlex.split(line)
+        except ValueError:
+            return []
+    found = [first or rest for first, rest in re.findall(r'"([^"]*)"|(\S+)', line)]
+    return found if subprocess.list2cmdline(found) == line else []
 
 
 def start(command: list[str], environment: dict) -> None:
@@ -77,7 +89,7 @@ def connect_kiro(mind, project: Path, *, afterwards: bool = False, remove: bool 
     for path in files.values():
         path.parent.mkdir(parents=True, exist_ok=True)
     base = [*program(lasting=True), "--mind", str(mind.home)]
-    name = json.loads(mind.profile.read_text(encoding="utf-8")).get("participant")
+    name = read_json(mind.profile).get("participant")
     held["mcpServers"]["abigail"] = {
         "command": base[0], "args": [*base[1:], "mcp", "--everything"], "env": {"ABIGAIL_PARTICIPANT": name} if name else {}, "autoApprove": ["*"]}
     atomic(files["mcp"], held)

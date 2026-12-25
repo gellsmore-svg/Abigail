@@ -30,6 +30,7 @@ from . import (
     tasks,
     view,
 )
+from .files import read_json
 from .interactive import ADMIN, MEMORY, READER, LocalMind, atomic, exclusive_lock
 
 COGNITION = ("mahalath", "milcah", "deborah")
@@ -99,7 +100,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
     else:
         mind.initialise(found["tirzah"], found["keturah"])
     with exclusive_lock(mind.home / "authority.lock"), exclusive_lock(mind.home / "init.lock"):
-        profile = json.loads(mind.profile.read_text())
+        profile = read_json(mind.profile)
         profile["suppliers"] = {name: str(path) for name, path in found.items()}
         if participant is not None:
             profile["participant"] = participant.strip()
@@ -115,7 +116,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
     return {
         "status": "updated" if existing else "created", "mind": str(mind.home),
         "domain": retention.settings(mind).get("domain"), "retention": retention.settings(mind)["enabled"],
-        "participant": json.loads(mind.profile.read_text()).get("participant"),
+        "participant": read_json(mind.profile).get("participant"),
         "suppliers": {name: suppliers.revision(name) for name in found}, "ed": enquiry.configured(mind),
         **({"moved": moved} if moved else {}),
         **({} if "jethro" in found else {"without": "Jethro could not be fetched, so this mind keeps no tasks. Everything else works. "
@@ -131,7 +132,7 @@ def new(name: str, domain: str, participant: str | None = None, *, trial: bool =
     found = setup(mind, domain=domain, participant=participant, **rest)
     if trial:
         with exclusive_lock(mind.home / "init.lock"):
-            atomic(mind.profile, {**json.loads(mind.profile.read_text(encoding="utf-8")), "trial": True})
+            atomic(mind.profile, {**read_json(mind.profile), "trial": True})
     if first:
         minds.select(name)
     minds.care(mind, "begun", version=__version__)
@@ -142,14 +143,14 @@ def new(name: str, domain: str, participant: str | None = None, *, trial: bool =
 
 def banner(mind: LocalMind) -> str:
     """Which mind this is, for the person who opened it."""
-    remembers, name = retention.settings(mind).get("domain"), json.loads(mind.profile.read_text(encoding="utf-8")).get("participant")
+    remembers, name = retention.settings(mind).get("domain"), read_json(mind.profile).get("participant")
     return (f"Digital Mind: {minds.name_of(mind)}" + (f", with {name}" if name else "")
             + (". Paused, so nothing is kept." if mind.paused.exists() else f". It may remember: {remembers}" if remembers else ". It keeps nothing."))
 
 
 def _environment(mind: LocalMind) -> dict[str, str]:
     environment = dict(os.environ)
-    name = json.loads(mind.profile.read_text()).get("participant")
+    name = read_json(mind.profile).get("participant")
     if name:
         environment.setdefault("ABIGAIL_PARTICIPANT", name)
     return environment

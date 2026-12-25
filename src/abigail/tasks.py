@@ -23,6 +23,7 @@ from importlib import import_module
 from pathlib import Path
 
 from . import refs, retention, suppliers
+from .files import read_json
 
 ME = "abigail"
 RESPECTS = {"discrimination": "discriminating_potential"}  # Jethro's name for one of the five
@@ -924,7 +925,7 @@ class Tasks:
         """How far Jethro has read this mind's changes. It saves that together with what they did. Until M3.8 a file said it."""
         position, path = self.engine.feed(self._mind_named())["position"], self.mind.home / "tasks" / "seen.json"
         if position is None and path.exists():
-            return {"revision": json.loads(path.read_text())["mind_revision"]}
+            return {"revision": read_json(path)["mind_revision"]}
         return position or {}
 
     def _mind_named(self) -> str:

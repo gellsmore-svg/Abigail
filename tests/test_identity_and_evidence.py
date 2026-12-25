@@ -369,6 +369,7 @@ def test_what_was_enough_is_asked_again_for_a_purpose_added_later(mind):
     assert work.standing(task) == "realised"
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="it moves files that this process has open, which Windows does not allow")
 def test_a_mind_put_back_to_an_earlier_state_is_compared_and_not_replayed(mind):
     fuse = keep(mind, "The main fuse is 100 amps.")
     work = tasks.open_tasks(mind)
@@ -388,6 +389,7 @@ def test_a_mind_put_back_to_an_earlier_state_is_compared_and_not_replayed(mind):
 
 
 @pytest.mark.parametrize("looked", [True, False])
+@pytest.mark.skipif(sys.platform == "win32", reason="it moves files that this process has open, which Windows does not allow")
 def test_a_revision_number_that_comes_round_again_is_not_taken_for_the_old_one(mind, looked, monkeypatch):
     """The log is put back and grows past the old number, with or without a look at the tasks in between."""
     fuse = keep(mind, "The main fuse is 100 amps.")

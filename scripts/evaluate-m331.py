@@ -273,7 +273,7 @@ def main():
     parser.add_argument("--provider", choices=("codex", "claude"), required=True)
     args = parser.parse_args()
     path = ROOT / f"{args.provider}-correction.jsonl"
-    with tempfile.TemporaryDirectory() as directory:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
         checks = run(args.provider, Path(directory), path)
     print(json.dumps({"provider": args.provider, "evidence": str(path), "checks": checks}, indent=2))
 

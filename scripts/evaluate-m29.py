@@ -307,5 +307,5 @@ if __name__ == "__main__":
         root = args.codex_replay.resolve()
         print(json.dumps(evaluate(LocalMind(root / "mind"), False, replay_project=root / "project")))
     else:
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
             print(json.dumps(evaluate(LocalMind(Path(directory)), args.native, args.codex_model)))

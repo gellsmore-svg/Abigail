@@ -60,7 +60,12 @@ class Index:
     def _discard(self):
         self.db.close()
         for ending in ("", "-wal", "-shm"):
-            Path(str(self.path) + ending).unlink(missing_ok=True)
+            try:
+                Path(str(self.path) + ending).unlink(missing_ok=True)
+            except PermissionError:  # on Windows, while another session has it open
+                from .windows import empty
+
+                return empty(self.path)
 
     def close(self):
         self.db.close()

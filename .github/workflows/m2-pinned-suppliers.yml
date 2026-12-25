@@ -34,3 +34,31 @@ jobs:
           python scripts/bootstrap-m2.py "$RUNNER_TEMP/suppliers" --env >> "$GITHUB_ENV"
       - run: python -m pip install '.[dev]' ruff
       - run: python scripts/check.py --workers 4
+
+  windows:
+    # The same suite on Windows, whose locks and file rules differ. Jethro is private, so its tests are skipped here without the key.
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Check out the exact supplier revisions from the manifest
+        env:
+          JETHRO_READ_TOKEN: ${{ secrets.JETHRO_READ_TOKEN }}
+        run: |
+          if [ -n "$JETHRO_READ_TOKEN" ]; then
+            export GIT_CONFIG_COUNT=1 GIT_CONFIG_VALUE_0=https://github.com/gellsmore-svg/Jethro.git
+            export GIT_CONFIG_KEY_0="url.https://x-access-token:$JETHRO_READ_TOKEN@github.com/gellsmore-svg/Jethro.git.insteadOf"
+          fi
+          python scripts/bootstrap-m2.py "$RUNNER_TEMP/suppliers" --env >> "$GITHUB_ENV"
+      - run: python -m pip install '.[dev]' ruff
+      - run: python scripts/check.py --workers 4

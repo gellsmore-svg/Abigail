@@ -88,7 +88,7 @@ def main():
             filename = "follow-up" if args.follow_up else case["name"]
             saved = json.loads((DIRECTORY / (filename + ".json")).read_text())
             trial = Trial(response=saved["response"])
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
             outcome = run(Path(directory) / "mind", case, trial, focus)
         if args.replay:
             for item in outcome["items"]:

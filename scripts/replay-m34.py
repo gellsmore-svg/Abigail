@@ -499,7 +499,7 @@ def cycle(home):
 def main():
     import tempfile
 
-    with tempfile.TemporaryDirectory() as home:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as home:
         summary = cycle(home)
     destination = ROOT / "evidence/2026-12-20-m341/replay.json"
     destination.parent.mkdir(parents=True, exist_ok=True)

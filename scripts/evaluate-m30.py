@@ -208,7 +208,7 @@ def main():
         parser.error("Unknown scenario.")
     for case in cases:
         if not args.case or args.case == case["id"]:
-            with tempfile.TemporaryDirectory() as directory:
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
                 if args.live:
                     evaluate(Path(directory) / "mind", case, args)
                 else:

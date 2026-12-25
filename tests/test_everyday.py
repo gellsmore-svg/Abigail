@@ -7,7 +7,17 @@ from pathlib import Path
 
 import pytest
 
-from abigail import everyday, installer, interactive, minds, native_cognition, overview, retention, suppliers
+from abigail import (
+    everyday,
+    hosts,
+    installer,
+    interactive,
+    minds,
+    native_cognition,
+    overview,
+    retention,
+    suppliers,
+)
 from abigail.interactive import LocalMind
 
 ROOTS = {name: os.environ.get(f"ABIGAIL_M2_{name.upper()}_ROOT") for name in suppliers.RUNTIME}
@@ -102,7 +112,7 @@ def test_claude_command_attaches_every_capability_and_passes_arguments(mind, mon
         everyday.claude_command(mind) if mind.profile.exists() else everyday._ready(mind)
     everyday.setup(mind, domain="Harbour study", participant="Rowan")
     ran = {}
-    monkeypatch.setattr(os, "execvpe", lambda file, args, env: ran.update(file=file, args=args, env=env))
+    monkeypatch.setattr(hosts, "start", lambda args, env: ran.update(file=args[0], args=args, env=env))
     interactive.main(["claude", "-p", "What limits spring access?", "--model", "opus"])
     assert ran["file"] == "claude" and ran["args"][-4:] == ["-p", "What limits spring access?", "--model", "opus"]
     assert ran["env"]["ABIGAIL_PARTICIPANT"] == "Rowan"
@@ -117,13 +127,13 @@ def test_codex_launch_carries_its_hooks_and_leaves_the_project_alone(mind, tmp_p
     project = tmp_path / "project"
     project.mkdir()
     ran = {}
-    monkeypatch.setattr(os, "execvpe", lambda file, args, env: ran.update(file=file, args=args))
+    monkeypatch.setattr(hosts, "start", lambda args, env: ran.update(file=args[0], args=args))
     interactive.main(["codex", "--project", str(project), "exec", "hello"])
     assert ran["file"] == "codex" and ran["args"][-2:] == ["exec", "hello"]
     assert list(project.iterdir()) == []
     given = [tomllib.loads(item)["hooks"] for item in ran["args"] if item.startswith("hooks.")]
     assert {name for item in given for name in item} == {"SessionStart", "UserPromptSubmit", "Stop"}
-    assert str(mind.home) in given[0]["SessionStart"][0]["hooks"][0]["command"]
+    assert str(mind.home) in hosts.words(given[0]["SessionStart"][0]["hooks"][0]["command"])
     assert any(item.startswith("developer_instructions=") for item in ran["args"])
 
 

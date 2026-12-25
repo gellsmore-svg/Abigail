@@ -4,8 +4,8 @@ Tirzah and Jethro lock files with ``fcntl.flock``, which Windows does not have. 
 shared and exclusive locks between processes and between handles, waiting or refusing at once, released by the system
 when a process dies. This module offers it under the same name, before anything imports ``fcntl``.
 
-Two more habits of Tirzah's record log do not work on Windows: syncing a directory, and deleting an index that another
-session still has open. ``adapt`` replaces those two functions of the pinned revision, and refuses if they are not there.
+Two more habits of Tirzah do not work on Windows: syncing a directory, and deleting an index that another session still
+has open. ``adapt`` replaces those functions of the pinned revision, and refuses if they are not there.
 It is used on Windows only.
 """
 
@@ -14,9 +14,9 @@ from __future__ import annotations
 import contextlib
 import ctypes
 import errno
+import os
 import sqlite3
 import sys
-import time
 import types
 
 LOCK_SH, LOCK_EX, LOCK_NB, LOCK_UN = 1, 2, 4, 8
@@ -57,18 +57,6 @@ def offer() -> None:
     sys.modules.setdefault("fcntl", module)
 
 
-def patiently(act, wait: float = 5.0):
-    """Do something to a file that another program, such as a virus scanner, may hold for a moment."""
-    until = time.monotonic() + wait
-    while True:
-        try:
-            return act()
-        except PermissionError:
-            if time.monotonic() > until:
-                raise
-            time.sleep(0.02)
-
-
 def empty(path) -> None:
     """Make a database file as good as new without deleting it. Sessions that have it open go on with the new content."""
     with contextlib.closing(sqlite3.connect(path, timeout=30, isolation_level=None)) as db:
@@ -77,14 +65,37 @@ def empty(path) -> None:
         db.setconfig(sqlite3.SQLITE_DBCONFIG_RESET_DATABASE, False)
 
 
+class _System:
+    """``os`` for one module of Tirzah that syncs a directory after it replaces a file."""
+
+    def __getattr__(self, name):
+        return getattr(os, name)
+
+    @staticmethod
+    def open(path, flags, *mode):
+        return -1 if os.path.isdir(path) else os.open(path, flags, *mode)
+
+    @staticmethod
+    def fsync(handle):
+        if handle != -1:
+            os.fsync(handle)
+
+    @staticmethod
+    def close(handle):
+        if handle != -1:
+            os.close(handle)
+
+
 def adapt() -> None:
-    """Fit Tirzah's record log to Windows. NTFS records a new name in its own journal, so a directory needs no sync."""
+    """Fit Tirzah's stores to Windows. NTFS records a new name in its own journal, so a directory needs no sync."""
     from tirzah import record_log
+    from tirzah.experimental import semantic_store
 
     if getattr(record_log, "_fitted", False):
         return
     discard = record_log._discard_index
-    assert callable(record_log._sync_directory) and callable(discard)
+    if not callable(record_log._sync_directory) or semantic_store.os is not os:
+        raise RuntimeError("This Tirzah is not the one that Abigail was fitted to on Windows.")
 
     def discard_index(path):
         try:
@@ -92,4 +103,5 @@ def adapt() -> None:
         except PermissionError:
             empty(path)
 
+    semantic_store.os = _System()
     record_log._sync_directory, record_log._discard_index, record_log._fitted = lambda path: None, discard_index, True
