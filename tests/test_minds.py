@@ -196,4 +196,4 @@ def test_the_commands_a_host_is_given_name_this_program(monkeypatch, tmp_path):
     monkeypatch.setattr(suppliers, "bundled", lambda: {"tirzah": tmp_path})
     monkeypatch.setattr(hosts, "ENTRY", tmp_path / "versions" / "1")
     assert hosts.program()[-1] == str(tmp_path / "versions" / "1" / "abigail.py")
-    assert hosts.program(lasting=True)[-1] == str(tmp_path / "bin" / "abigail.py")
+    assert hosts.program(lasting=True)[-1] == str(tmp_path / "current" / "abigail.py")

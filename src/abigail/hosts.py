@@ -26,11 +26,11 @@ KIRO_FILES = {"hooks": "hooks/abigail.json", "guidance": "steering/abigail.md", 
 
 def program(*, lasting: bool = False) -> list[str]:
     """The command that runs this Abigail. ``lasting`` gives the one that still works after an upgrade."""
-    utf8 = ["-X", "utf8"] if sys.platform == "win32" or suppliers.bundled() else []
     if not suppliers.bundled():
-        return [sys.executable, *utf8, "-m", "abigail.interactive"]
-    chosen = ENTRY.parents[1] / "bin" / "abigail.py" if lasting else ENTRY / "abigail.py"
-    return [sys.executable, *utf8, str(chosen)]
+        return [sys.executable, *(["-X", "utf8"] if sys.platform == "win32" else []), "-m", "abigail.interactive"]
+    here = ENTRY.parents[1] / "current" if lasting else ENTRY  # a session keeps the version it began with
+    python = here / "python" / ("python.exe" if sys.platform == "win32" else "bin/python3")
+    return [str(python), "-I", "-X", "utf8", str(here / "abigail.py")]
 
 
 def quoted(command: list[str]) -> str:

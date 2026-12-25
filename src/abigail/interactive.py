@@ -11,6 +11,7 @@ import re
 import secrets
 import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -1019,6 +1020,9 @@ def main(argv=None):
                 "events": mind.events(),
             }
             if action == "doctor":
+                wrong = [str(name) for name, path in everyday.roots(mind).items() if not _sound(name, path)]
+                if wrong:
+                    sys.exit(f"abigail: {', '.join(wrong)} cannot be used as this version needs. Run 'abigail setup'.")
                 data["store"] |= engine.store.check()
                 if tasks.begun(mind) and tasks.root(mind):
                     work = tasks.open_tasks(mind)
@@ -1030,6 +1034,14 @@ def main(argv=None):
                 data["suppliers"] = {name: str(installer.verify(name, path))
                                      for name, path in everyday.roots(mind).items()}
         print(json.dumps(data))
+
+
+def _sound(name: str, path: Path) -> bool:
+    try:
+        installer.verify(name, path)
+    except (ValueError, OSError, KeyError, subprocess.SubprocessError):
+        return False
+    return True
 
 
 if __name__ == "__main__":

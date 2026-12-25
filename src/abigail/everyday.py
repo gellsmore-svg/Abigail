@@ -110,6 +110,8 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
     if domain or not existing:
         retention.configure(mind, True, domain)
     open_meanings(mind, found["mahalath"])
+    if existing and not any(row.get("version") == __version__ for row in minds.cared(mind)[-1:]):
+        minds.care(mind, "made ready", version=__version__)
     return {
         "status": "updated" if existing else "created", "mind": str(mind.home),
         "domain": retention.settings(mind).get("domain"), "retention": retention.settings(mind)["enabled"],
