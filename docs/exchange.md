@@ -80,7 +80,7 @@ tasks that she undertook, and tasks that are only suggested to you. It names the
 | `--returns exchanged` or `related` | What an answer may hold: only what went through this folder, which is the usual setting, or also what is directly tied to it |
 | `--never KEY` | A memory that is never to leave, with all that rests on it |
 | `--no-answer` | Take in, and send nothing |
-| `--sessions-a-day 20`, `--tokens-a-day N`, `--minutes 20` | What it may use. Tokens are counted as the host reports them, those that it reads from its cache included. A conversation of a page took 70,000 to 130,000 |
+| `--sessions-a-day 20`, `--tokens-a-day N`, `--minutes 20` | What it may use. Tokens are counted as the host reports them, those that it reads from its cache included. A conversation of a page took 40,000 to 200,000 |
 | `--attempts 3` | How often a conversation is tried that fails for its own reasons, before it waits for you |
 | `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook because of a conversation. 0 means that she records them and does not carry them out. She has no web and no files there |
 
@@ -89,7 +89,7 @@ tasks that she undertook, and tasks that are only suggested to you. It names the
 Two more commands use no model. `abigail exchange check` says whether everything is in place: folder, host, sign-in and process. `abigail exchange answer` answers what was taken in before you turned
 this on, once, without reading it again. Such an answer holds all that came of that conversation, also what you may have sent in a briefing.
 
-**On Windows, one command does all of this** for a mind that has a folder: it upgrades, sets a careful first allowance (6 sessions and 600,000 tokens a day), answers what was taken in before, and starts. Run again, it keeps your settings.
+**On Windows, one command does all of this** for a mind that has a folder: it upgrades, sets a careful first allowance (6 sessions and 1,000,000 tokens a day), answers what was taken in before, and starts. Run again, it keeps your settings.
 
 ```powershell
 irm https://github.com/gellsmore-svg/Noah/releases/latest/download/update.ps1 | iex
