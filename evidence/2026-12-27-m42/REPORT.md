@@ -67,6 +67,7 @@ Codex's own configuration is not read for this, so a withdrawn model in it does 
 
 The earlier way of following what a memory rests on could end too early where memories rest on each other in a circle, and then let something out. It was replaced before anything was sent by itself, and is
 [tested](../../tests/test_bounds.py) with circles, long chains, several ways to the same source, earlier wordings, corrections made elsewhere, tasks and what they rest on, and against a plain search on random graphs.
+**A defect remained and was found afterwards:** what rested on something recognised by its likeness alone could still leave, depending on what was asked about first. [0.6.1 corrects it](../2026-12-27-m421/REPORT.md).
 
 ## Defects found by running it, and corrected
 

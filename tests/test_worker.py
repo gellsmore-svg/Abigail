@@ -85,7 +85,7 @@ def settle(one, rounds=40):
 
 
 def receipt(place, name="chat-1"):
-    return next(data for path in (place / "Receipts").iterdir() if (data := json.loads(path.read_text(encoding="utf-8")))["id"] == name)
+    return next(data for path in (place / "Receipts").glob("*.json") if (data := json.loads(path.read_text(encoding="utf-8")))["id"] == name)
 
 
 def answers(place):
@@ -133,7 +133,7 @@ def test_a_file_that_is_still_arriving_waits_and_duplicates_are_read_once(at_wor
     whole, one = json.dumps(talk()), made()
     put(place, whole[: len(whole) // 2])
     settle(one)
-    assert not one.session.asked and not list((place / "Receipts").iterdir())
+    assert not one.session.asked and not list((place / "Receipts").glob("*.json"))
     put(place, whole)
     put(place, whole, "a (1).json")
     settle(one)
@@ -178,7 +178,7 @@ def test_what_may_not_leave_is_taken_in_and_not_repeated_by_the_answer(at_work):
     put(place, talk(boundaries={"may_leave_this_mind": False}))
     settle(made())
     assert held(mind) and "acknowledgement" in answers(place)[0]
-    assert "larch" not in json.dumps(answers(place)) + "".join(path.read_text(encoding="utf-8") for path in (place / "Receipts").iterdir())
+    assert "larch" not in json.dumps(answers(place)) + "".join(path.read_text(encoding="utf-8") for path in (place / "Receipts").glob("*.json"))
 
 
 def test_what_was_there_before_it_was_turned_on_is_not_answered_afterwards(pair, monkeypatch):  # noqa: F811
@@ -603,7 +603,7 @@ def test_what_a_host_says_of_its_failure_stays_here(stand_in, monkeypatch, capsy
     with pytest.raises(SystemExit) as error:
         run(capsys, "exchange", "process", "--host", "codex")
     assert "does not offer the model" in str(error.value) and "gpt-5.5" in str(error.value)
-    assert "gpt-5.5" not in (place / "Receipts").iterdir().__next__().read_text(encoding="utf-8")
+    assert "gpt-5.5" not in (place / "Receipts").glob("*.json").__next__().read_text(encoding="utf-8")
     monkeypatch.setenv("STAND_IN", "read")
     assert "Read with codex." in run(capsys, "exchange", "process", "--host", "codex") and receipt(place)["status"] == "processed" and not answers(place)
     assert "gpt-5.5" in run(capsys, "exchange", "log")
@@ -620,9 +620,9 @@ def test_the_process_starts_once_does_its_work_and_stops(pair, monkeypatch, caps
         assert json.loads(run(capsys, "exchange", "start", "--json"))["automatic"]["running"]
         assert worker.start(mind) == {"status": "runs already"} and "runs already" in worker.serve(mind).lower()
         until = time.monotonic() + 20
-        while not list((place / "Receipts").iterdir()) and time.monotonic() < until:
+        while not list((place / "Receipts").glob("*.json")) and time.monotonic() < until:
             time.sleep(0.2)
-        assert "refused" in next((place / "Receipts").iterdir()).name
+        assert "refused" in next((place / "Receipts").glob("*.json")).name
         assert "Abigail looks by itself" in (place / "START-HERE.md").read_text(encoding="utf-8")
     finally:
         assert worker.stop(mind)["status"] == "stopped"
