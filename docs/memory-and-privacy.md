@@ -66,7 +66,7 @@ A task that quotes your words keeps them too, in the tasks' own history. Withdra
 
 - **To the model provider.** The memories shown to a session are sent to the provider of the host you use, under your account's
   terms with them. With Claude Code that is Anthropic, and with Codex it is OpenAI. Using both hosts on one mind sends to both.
-- **Into an exchange folder, if you connect one,** and then only the briefings that you send and receipts without content. If a company keeps that folder in step, it has them too.
+- **Into an exchange folder, if you connect one,** and then only the briefings that you send, the answers that go by themselves if you turned that on, and receipts without content. If a company keeps that folder in step, it has them too.
   See [what leaves](exchange.md#what-leaves).
 - **Nowhere else.** Abigail has no server and sends no usage data. `setup` fetches code from GitHub.
 - **On your disk, unencrypted.** Backups too. Keep a backup where you would keep the mind.

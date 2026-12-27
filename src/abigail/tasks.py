@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import threading
 from contextlib import contextmanager
 from dataclasses import replace
@@ -71,6 +72,9 @@ def _text(value, name: str, limit: int = TEXT) -> str:
 def mark(value) -> str:
     """A short mark that differs when the value does."""
     return hashlib.sha256(json.dumps(value, ensure_ascii=False).encode()).hexdigest()[:10]
+
+
+ANSWERED = re.compile(r"abigail:\S+ answers it\.")  # how that is recorded, which says nothing to a person
 
 
 class Tasks:
@@ -860,7 +864,7 @@ class Tasks:
                    if row["task_id"] == task and row["status"] == "waiting"]
         shown = {
             "task": task, "what": card["task"]["statement"], "standing": self.standing(task), **people,
-            "why": list(dict.fromkeys(row["because"] for row in assessments)),
+            "why": list(dict.fromkeys(ANSWERED.sub("What it waited for has been answered.", row["because"]) for row in assessments)),
             "serves": [held["intents"][rel["target"]]["statement"] for rel in self._active("serves_intent", task)],
             "enough_when": [held["outcomes"][rel["target"]]["statement"] for rel in needed],
             "rests_on": self.grounds(task),

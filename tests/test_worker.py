@@ -269,6 +269,7 @@ def test_a_day_takes_no_more_than_was_allowed(at_work, monkeypatch):
     settle(one)
     monkeypatch.setattr(worker.time, "time", clock)
     assert len(one.session.asked) == 2 and "used up" in " ".join(worker.status(mind)["attention"])
+    assert "used up" in worker.told(mind, next(row for row in exchange.conversations(mind) if row["status"] == "imported"))["processing"]["why"]
     clock.now += 80_000
     settle(one)
     assert len(one.session.asked) == 2

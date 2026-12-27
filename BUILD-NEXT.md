@@ -14,8 +14,8 @@ The [product model](TRACEABILITY.md) says what Abigail is for. Its [open questio
 
 ## Next
 
-1. **Make the first genuine exchange** with an assistant outside, as [the exchange](docs/exchange.md) says, and see what the file that it writes gets wrong. Then keep doing it: the journal and the
-   Exchange page show whether Abigail keeps too much of a conversation, or too little.
+1. **Use [the exchange](docs/exchange.md) as it goes by itself now**, for real conversations, and see what an answer says that was not worth saying, what it leaves out that was wanted, and how much of a day's
+   allowance it takes.
 2. **Use it for real**, from the package, for a few weeks on one domain, with [Noah](https://github.com/gellsmore-svg/Noah) open beside it. [First weeks](docs/first-weeks.md)
    says what to try. `abigail report` keeps what goes wrong, and what is reported decides what is built next.
 3. **Settle how much to keep** (OQ-022), with a few weeks of the journal to look at.
@@ -28,5 +28,5 @@ Take up anything else when use shows the need.
 
 ## Not now
 
-Watching an exchange folder, taking a conversation in without being asked, sending briefings by themselves, an interface to Google or OpenAI, unattended research, a continuously running service, approval of each memory, scores for coherence or pertinence, a second list of
+An interface to Google or OpenAI, unattended research, anything that keeps an AI busy while it waits, approval of each memory, scores for coherence or pertinence, a second list of
 tasks in Abigail, a second store in Noah, turning the waiting questions into tasks in bulk, and calling a host supported before somebody has talked with Abigail in it.

@@ -503,8 +503,10 @@ def told(mind, row: dict) -> dict:
             found["processing"] = {"state": "will be tried again", "tries": tried["count"], "why": _why(tried["why"], runs[-1]["host"] if runs else None), "not_before": _iso(tried["next"])}
         elif preferred and preferred["until"] > now:
             found["processing"] = {"state": "needs a person" if preferred["why"] in unattended.FOR_THE_PERSON else "will be tried again", "why": _why(preferred["why"], chosen["host"]), "not_before": _iso(preferred["until"])}
-        else:
+        elif chosen["paused"] or (room := Worker(mind).room(held, chosen, now)) <= now:
             found["processing"] = {"state": "paused" if chosen["paused"] else "waits its turn"}
+        else:
+            found["processing"] = {"state": "waits its turn", "why": "What a day may take is used up.", "not_before": _iso(room)}
     from . import briefing
 
     if answer := briefing.answered(mind, row):

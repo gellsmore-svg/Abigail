@@ -48,7 +48,7 @@ It does this within your session's own model call. Nothing runs when you are not
 | `abigail new NAME --domain "…"` | Begins an independent mind. With `--trial`, one that `abigail discard NAME` can delete |
 | `abigail minds`, `abigail use NAME` | Lists the minds here, and chooses the one that opens |
 | `abigail --mind NAME …`, `noah --mind NAME` | Opens another mind once |
-| `abigail exchange …` | Takes in conversations you held with another assistant, and sends it briefings. See [the exchange](exchange.md) |
+| `abigail exchange …` | Takes in conversations you held with another assistant and answers them, by itself if you turn that on. See [the exchange](exchange.md) |
 | `abigail kiro` | Connects the Kiro of this project to the mind. See [platforms and hosts](platforms-and-hosts.md) |
 
 ## Worth knowing
