@@ -296,6 +296,36 @@ def test_another_host_goes_on_only_if_it_was_named_and_that_is_said(at_work):
     assert worker.status(mind)["sessions"][0]["instead_of"] == "claude" and len(answers(place)) == 1
 
 
+def test_naming_another_model_ends_what_the_wrong_one_caused(at_work):
+    mind, place, made, clock = at_work
+    worker.configure(mind, model=[("claude", "no-such-model")])
+    put(place, talk())
+    one = made("model", "read")
+    settle(one)
+    assert worker.status(mind)["hosts"]
+    worker.configure(mind, model=[("claude", "")])
+    assert not worker.status(mind)["hosts"]
+    settle(one)
+    assert len(answers(place)) == 1
+
+
+def test_a_session_is_told_what_the_answer_cannot_hold(at_work):
+    mind, place, made, _ = at_work
+    put(place, talk("private", boundaries={"may_leave_this_mind": False}))
+    settle(one := made())
+    secret = exchange.drawn(mind, exchange.conversations(mind)[0]["key"])
+    seen = []
+
+    def look(ask, run):
+        seen.append(exchange.next_part(mind, conversation=ask.split("'")[1], run=run))
+
+    put(place, talk("open"))
+    one.session.then = [look]
+    settle(one)
+    assert secret and seen[0]["what_the_answer_can_hold"]["may_not_be_told"] == sorted(secret)
+    assert "what_the_answer_can_hold" not in exchange.next_part(mind)  # somebody who is there can say it
+
+
 def test_a_host_that_stops_half_way_is_followed_by_one_that_goes_on_from_there(at_work):
     mind, place, made, clock = at_work
     long = [{"id": str(number), "by": "p", "kind": "transcript", "text": f"Plank {number} is {'sound ' * 400}"} for number in range(6)]

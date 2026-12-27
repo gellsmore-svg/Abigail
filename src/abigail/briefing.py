@@ -300,7 +300,7 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=()) -> 
     if not something:
         data["acknowledgement"] = (
             "Abigail has taken this conversation in. Its file says that what comes of it may not leave this mind, so nothing is said about it here." if not open_here else
-            "Abigail has taken this conversation in. It led to nothing that was not already said here.")
+            "Abigail has taken this conversation in. There is nothing new to say about it here.")
     return {"briefing": data, "something": something, "holds": {"memories": here, "tasks": {item["task"]: marks[item["task"]] for item in work}},
             "left_out": {"may_not_leave": stayed, "did_not_fit": left}}
 

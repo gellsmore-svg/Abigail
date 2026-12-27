@@ -230,7 +230,7 @@ def test_an_answer_says_only_what_was_not_said_there_before(pair):  # noqa: F811
     exchange.next_part(mind, done=turn)
     second = briefing.send_answer(mind, exchange.named(mind, "chat-2"))
     data = briefing.content(mind, second["id"])
-    assert not second["something"] and "nothing that was not already said" in data["acknowledgement"] and not data["understanding"]
+    assert not second["something"] and "nothing new to say" in data["acknowledgement"] and not data["understanding"]
     assert briefing.send_answer(mind, key, further=True) is None
 
 

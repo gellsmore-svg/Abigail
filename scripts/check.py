@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPLAYS = ("replay-m31", "replay-m32", "replay-m33", "replay-m331", "replay-m34")
 EVIDENCE = ("verify-native-evidence", "verify-m26-evidence")
 TIMEOUT = 600
+PARTS = {"tests/test_worker.py": 4, "tests/test_exchange.py": 2, "tests/test_identity_and_evidence.py": 2}  # files that would keep all others waiting
 
 
 def plan(quick, temporary):
@@ -29,9 +30,13 @@ def plan(quick, temporary):
     checks = {}
     for path in sorted(ROOT.glob("tests/**/test_*.py"), key=lambda item: -item.stat().st_size):
         name = path.relative_to(ROOT).as_posix()
-        command = [*python, "-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider", name,
-                   "--basetemp", str(Path(temporary) / name.replace("/", "_"))]
-        checks[name] = [*command, "-m", "not slow"] if quick else command
+        tests, parts = re.findall(r"^def (test_\w+)", path.read_text(encoding="utf-8"), re.M), PARTS.get(name, 1)
+        for part in range(parts):
+            called = f"{name} {part + 1}/{parts}" if parts > 1 else name
+            chosen = [f"{name}::{test}" for test in tests[part::parts]] if parts > 1 else [name]
+            command = [*python, "-m", "pytest", "-q", "-rs", "-p", "no:cacheprovider", *chosen,
+                       "--basetemp", str(Path(temporary) / re.sub(r"\W", "_", called))]
+            checks[called] = [*command, "-m", "not slow"] if quick else command
     for name in EVIDENCE if quick else (*REPLAYS, *EVIDENCE):
         checks[name] = [*python, f"scripts/{name}.py"]
     checks["ruff"] = [*python, "-m", "ruff", "check", "src", "tests", "scripts"]

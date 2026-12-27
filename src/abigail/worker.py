@@ -36,7 +36,8 @@ AGAIN = {  # seconds before a host is tried again, doubled each time, and the mo
 
 READ = ("Nobody is watching this session, and nobody will answer you. Take in the conversation {key}, and no other: call exchange_next first with conversation '{key}', and work "
         "through every part until none is left. Where something of your own rests on an earlier memory, or came to mind because of one, name that memory in grounds or relates. What may be "
-        "told elsewhere is decided by it. Record work that has become pertinent, and do not carry it out in this session. If nothing in it matters to this mind, keep nothing. "
+        "told elsewhere is decided by it. The answer to that conversation is put together from what you keep, and what you say at the end is not sent. So if somebody in it asks you something, or "
+        "waits for something you know, keep what you can say to it as your own inference, in full and with its reasons. Record work that has become pertinent, and do not carry it out in this session. If nothing in it matters to this mind, keep nothing. "
         "At the end say in a few sentences what it changed in what you understand, what does not fit together, and what is open.")
 WORK = ("Nobody is watching this session, and nobody will answer you. You undertook the task {task}. Look at it with task_find, and do now what can be done of it with the tools you have here. "
         "There is no web and there are no files. Pass turn '{turn}' to every tool that takes one. Quote nobody. Keep what you find as your own inference, with grounds. If it is enough, "
@@ -55,7 +56,7 @@ def configure(mind, **changes) -> dict:
     unknown = set(changes) - set(DEFAULTS) - {"model"}
     if unknown:
         raise ValueError(f"There is no such setting: {', '.join(sorted(unknown))}.")
-    now = settings(mind)
+    now, was = settings(mind), settings(mind)
     if changes.get("on") and not exchange.endpoints(mind):
         raise ValueError("No folder is connected to this mind. 'abigail exchange connect FOLDER' does that.")
     for name, text in changes.pop("model", None) or []:
@@ -72,7 +73,6 @@ def configure(mind, **changes) -> dict:
         raise ValueError(f"returns is {EXCHANGED!r} or {RELATED!r}.")
     if any(not retention.KEY.fullmatch(key) for key in changes.get("never") or []):
         raise ValueError("What is never to leave is given as memory keys, such as u-3bdbe56ed4cbe34f.")
-    was = dict(now)
     now |= changes
     now["fallback"] = [name for name in dict.fromkeys(now["fallback"]) if name != now["host"]]
     if now["on"] and not now["host"]:

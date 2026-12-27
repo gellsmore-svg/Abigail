@@ -689,6 +689,20 @@ def tasks_of(mind, key: str) -> list[tuple[str, str]]:
                 if task in here or any((ref := refs.mine(mind, text, "memory")) and ref.id in came for text in [*work.cited(task), *work.arose_from(task)])]
 
 
+def _tellable(mind, key: str, name: str) -> dict | None:
+    """What a session has to know so that something useful is left when the answer leaves out what may not go there."""
+    from . import bounds, worker
+
+    chosen = worker.settings(mind)
+    if not chosen["answer"] or not open_to_others(mind, key):
+        return None
+    look = bounds.Bounds(mind, chosen["never"], name if chosen["returns"] == bounds.EXCHANGED else None)
+    rule = "Whatever rests on something that may not be told there is left out of the answer whole. So keep what can be said without it as a memory of its own that names no such thing, and what needs it as another."
+    if look.from_there is not None:
+        rule += " Only what was exchanged through this folder may be told there, and what rests on that alone."
+    return {"rule": rule, **({"may_not_be_told": sorted(look.seeds)[:60]} if look.seeds else {})}
+
+
 def _part(mind, key: str, run: str | None = None) -> dict:
     from . import attention
     from .interactive import ADMIN
@@ -753,6 +767,7 @@ def _part(mind, key: str, run: str | None = None) -> dict:
         "note_on_boundaries": exchange["boundaries"]["note"],
         "leaves_this_mind": "What comes of it is left out of every briefing." if not open_to_others(mind, key) else None,
         "meant_for_domain": exchange["to"]["domain"],
+        "what_the_answer_can_hold": _tellable(mind, key, state["exchange"]) if run else None,
     }
     for name, value in optional.items():
         if value:
