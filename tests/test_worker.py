@@ -78,6 +78,7 @@ def settle(one, rounds=40):
     """Go on until there is nothing more to do at this time."""
     for _ in range(rounds):
         if one.step() and one.before and not one.changed:
+            assert not [row for name, row in one.journal.read()["tries"].items() if name.startswith("answer:")], one.journal.read()["tries"]
             return
     raise AssertionError("It never came to rest.")
 
@@ -163,6 +164,14 @@ def test_a_correction_from_there_is_read_again_and_answered_as_a_correction(at_w
     assert last["corrections"][0]["was"] == LARCH and last["corrections"][0]["now"].startswith("It is oak")
 
 
+def test_a_clock_that_is_put_back_loses_no_answer(at_work, monkeypatch):
+    mind, place, made, _ = at_work
+    monkeypatch.setattr(exchange, "_now", lambda: "2001-01-01T00:00:00Z")
+    put(place, talk())
+    settle(made())
+    assert len(answers(place)) == 1
+
+
 def test_what_may_not_leave_is_taken_in_and_not_repeated_by_the_answer(at_work):
     mind, place, made, _ = at_work
     put(place, talk(boundaries={"may_leave_this_mind": False}))
@@ -176,7 +185,6 @@ def test_what_was_there_before_it_was_turned_on_is_not_answered_afterwards(pair,
     put(place, talk())
     turn = exchange.next_part(mind)["turn"]
     exchange.next_part(mind, done=turn)
-    monkeypatch.setattr(exchange, "_now", lambda: "2099-01-01T00:00:00Z")
     monkeypatch.setattr(hosts, "find", lambda name, path=None: name)
     worker.configure(mind, on=True, host="codex")
     settle(worker.Worker(mind, session=Host(mind)))
@@ -267,10 +275,10 @@ def test_a_day_takes_no_more_than_was_allowed(at_work, monkeypatch):
     clock.now += 7_000
     settle(one)
     assert len(one.session.asked) == 4
-    worker.configure(mind, sessions_a_day=50, tokens_a_day=4000)
+    worker.configure(mind, sessions_a_day=50, tokens_a_day=2000)
     put(place, talk("chat-9"), "9.json")
     settle(one)
-    assert len(one.session.asked) == 4  # four sessions of a thousand each
+    assert len(one.session.asked) == 4  # two of a thousand each lie within the last day
 
 
 def test_another_host_goes_on_only_if_it_was_named_and_that_is_said(at_work):
@@ -500,7 +508,7 @@ def test_a_session_really_started_reads_through_the_tools(stand_in, host, monkey
     mind, place = stand_in
     put(place, talk())
     done = worker.configure(mind, on=True, host=host)
-    assert done["answer_since"]
+    assert done["done_before"] == {}
     settle(worker.Worker(mind))
     assert receipt(place)["taken_in_by"] == {"host": unattended.CALLED[host]} and LARCH in [row["statement"] for row in held(mind).values()] and len(answers(place)) == 1
     row = worker.status(mind)["sessions"][0]
@@ -586,11 +594,11 @@ def test_the_window_shows_and_steers_it(at_work, monkeypatch):
     monkeypatch.setattr(worker, "start", lambda _: {"status": "started"})
     for action in ("pause", "resume", "retry", "start"):
         assert "automatic" in seen.steer(action)
-    assert seen.arrange({"returns": "related", "minutes": 5})["automatic"]["settings"]["minutes"] == 5
+    assert seen.arrange('{"returns": "related", "minutes": 5}')["automatic"]["settings"]["minutes"] == 5
     with pytest.raises(ValueError):
         seen.steer("format the disk")
     with pytest.raises(ValueError):
-        seen.arrange({"answer_since": "2000-01-01"})
+        seen.arrange('{"done_before": {}}')
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="Windows keeps this in the registry, which a test leaves alone.")

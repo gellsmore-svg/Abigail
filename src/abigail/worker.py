@@ -27,7 +27,7 @@ from .bounds import EXCHANGED, RELATED
 from .files import atomic, exclusive_lock, read_json, remove
 
 DEFAULTS = {
-    "on": False, "paused": False, "host": None, "fallback": [], "models": {}, "answer": True, "answer_since": None, "returns": EXCHANGED, "never": [],
+    "on": False, "paused": False, "host": None, "fallback": [], "models": {}, "answer": True, "done_before": {}, "returns": EXCHANGED, "never": [],
     "sessions_a_day": 20, "tokens_a_day": None, "minutes": 20, "attempts": 3, "own_work_a_day": 0, "every": 5}
 LIMITS = {"sessions_a_day": (1, 200), "tokens_a_day": (1000, 10**9), "minutes": (1, 120), "attempts": (1, 10), "own_work_a_day": (0, 50), "every": (2, 3600)}
 DAY, SETTLE, KEEP_RUNS = 86400, 3, 200
@@ -81,7 +81,8 @@ def configure(mind, **changes) -> dict:
             raise ValueError("Say with --host which one is to do this: claude or codex." if here else "Neither Claude Code nor Codex was found here. Install one and sign in.")
         now["host"] = here[0]
     if now["on"] and now["answer"] and not (was["on"] and was["answer"]):
-        now["answer_since"] = exchange._now()  # what was taken in before that was not asked to be answered
+        # What was taken in before this was not asked to be answered. It is named, since a clock can be put back.
+        now["done_before"] = {row["key"]: row["processed_at"] for row in exchange.conversations(mind) if row["status"] == "processed"}
     with exclusive_lock(mind.home / "init.lock"):
         atomic(mind.profile, {**read_json(mind.profile), "automatic": now})
     if any(now[name] != was[name] for name in ("host", "fallback", "models")):
@@ -218,7 +219,7 @@ class Worker:
         if (now := self.signature()) != self.before:
             self.before, self.changed = now, True
             return min(SETTLE, chosen["every"])  # nothing is read until it has stopped changing
-        if not self.changed and self.clock() < self.wake:
+        if not self.changed and self.clock() < self.wake <= self.clock() + 3600:  # further off than that, the clock was put back
             return chosen["every"]
         self.wake = self.clock() + 3600
         self._look()
@@ -249,7 +250,7 @@ class Worker:
             from . import briefing
 
             for row in rows:
-                if row["status"] == "processed" and row["exchange"] in exchange.endpoints(self.mind) and row["processed_at"] >= (chosen["answer_since"] or "") and not briefing.answered(self.mind, row):
+                if row["status"] == "processed" and row["exchange"] in exchange.endpoints(self.mind) and self._since(chosen, row) and not briefing.answered(self.mind, row):
                     if self._may(held, "answer:" + row["key"], row["revision"], now):
                         return "answer", row["key"]
         waiting = [row for row in rows if row["status"] == "imported"]
@@ -269,13 +270,18 @@ class Worker:
             return None
         return ("read", ready[0]["key"]) if ready else ("work", *work)
 
+    @staticmethod
+    def _since(chosen: dict, row: dict) -> bool:
+        """Whether a conversation was taken in after this was turned on."""
+        return chosen["done_before"].get(row["key"]) != row["processed_at"]
+
     def _may(self, held: dict, name: str, revision: int, now: float) -> bool:
         tried = held["tries"].get(name)
         if not tried or tried["revision"] != revision:
             return True
         if tried["stopped"]:
             return False
-        if tried["next"] > now:
+        if now < tried["next"] <= now + 120 * 4 ** tried["count"]:
             self._later(tried["next"])
             return False
         return True
@@ -304,7 +310,7 @@ class Worker:
         because = None
         for name in filter(None, [chosen["host"], *chosen["fallback"]]):
             state = held["hosts"].get(name)
-            if state and state["until"] > now:
+            if state and now < state["until"] <= now + AGAIN[state["why"]][1]:
                 self._later(state["until"])
             elif state and not state.get("checked") and (state["why"] == "signed out" and unattended.signed_in(name) is False or state["why"] == "missing" and hosts.find(name) is None):
                 self._host_failed(name, state["why"], now)  # seen without starting a session
@@ -329,7 +335,7 @@ class Worker:
         work.catch_up()
         with work.still():
             for row in rows:
-                if row["status"] != "processed" or row["processed_at"] < (chosen["answer_since"] or ""):
+                if row["status"] != "processed" or not self._since(chosen, row):
                     continue
                 for task, _ in exchange.tasks_of(self.mind, row["key"]):
                     if work.whose(task) == {tasks.ME} and work.standing(task) in ("undertaken", "in progress", "to reconsider") and held["work"].get(task) != self._mark(work, task):
@@ -655,7 +661,7 @@ def stop(mind) -> dict:
     if not running(mind):
         return {"status": "it did not run"}
     (_folder(mind) / "stop").touch()
-    if not _until(lambda: not running(mind), 40):
+    if not _until(lambda: not running(mind), 25):
         raise ValueError("It has been told to stop, and has not done so yet. Look again in a moment with 'abigail exchange status'.")
     return {"status": "stopped"}
 
