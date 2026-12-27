@@ -111,7 +111,8 @@ def test_only_a_trial_can_be_deleted_by_command(home, capsys):
     real, trial = begin("garden"), begin("try", trial=True)
     with pytest.raises(SystemExit, match="not begun as a trial"):
         interactive.main(["discard", "garden"])
-    if sys.platform == "win32":  # this process has it open, and Windows keeps what is open
+    if sys.platform == "win32":  # Windows keeps what is open
+        trial.recall("anything")
         with pytest.raises(SystemExit, match="still open somewhere.*Nothing was deleted"):
             interactive.main(["discard", "try"])
         assert trial.recall("anything")["candidates"] == [] and "try" in minds.known()
