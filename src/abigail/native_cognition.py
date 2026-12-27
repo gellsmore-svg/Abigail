@@ -119,6 +119,7 @@ def define(mind, root, term, sense, quote, turn, refines=None):
     import hashlib
 
     from . import retention
+    from .exchange import heard
     from .interactive import ADMIN, exclusive_lock
 
     term, sense = term.strip(), sense.strip()
@@ -128,6 +129,7 @@ def define(mind, root, term, sense, quote, turn, refines=None):
         visible = retention._visible_turn(mind, turn)
         if mind.paused.exists() or visible is None:
             return {"status": "refused", "reason": "Use the current turn reference from the trusted prompt hook."}
+        visible = heard(visible, quote)
         if quote not in visible["text"] or term.casefold() not in quote.casefold():
             return {"status": "refused", "reason": "Quote the exact words of this prompt that contain the term."}
         tz, engine = mind.open()

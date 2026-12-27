@@ -17,6 +17,8 @@ from . import (
     agenda,
     controls,
     enquiry,
+    exchange,
+    exchange_cli,
     hosts,
     installer,
     minds,
@@ -125,7 +127,7 @@ def setup(mind: LocalMind, *, domain=None, participant=None, directory=None, ed=
     }
 
 
-def new(name: str, domain: str, participant: str | None = None, *, trial: bool = False, **rest) -> dict:
+def new(name: str, domain: str, participant: str | None = None, *, trial: bool = False, folder: str | None = None, **rest) -> dict:
     """Begin an independent mind. It starts with nothing, and with an identity of its own."""
     first = not minds.known()
     mind = LocalMind(minds.free(name))
@@ -137,6 +139,11 @@ def new(name: str, domain: str, participant: str | None = None, *, trial: bool =
         minds.select(name)
     minds.care(mind, "begun", version=__version__)
     chosen = minds.selected()
+    if folder:
+        try:
+            found["exchange"] = exchange.connect(mind, folder)
+        except ValueError as error:
+            found["exchange"] = {"status": "not connected", "why": str(error), "next": f"The mind is ready. 'abigail --mind {name} exchange connect FOLDER' tries again."}
     return {**found, "opens_by_default": chosen == name,
             "next": found["next"] if chosen == name else f"'abigail use {name}' makes it the one that opens. '--mind {name}' opens it once."}
 
@@ -175,7 +182,7 @@ def claude_command(mind: LocalMind, arguments=()) -> list[str]:
     allowed = ",".join("mcp__abigail__abigail_" + name for name in
                        ("recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny",
                         "finish_scrutiny", "withdraw", *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide",
-                        "task_suggest", "task_change", "task_find"))
+                        "task_suggest", "task_change", "task_find", *(["exchange_next"] if exchange.endpoints(mind) else [])))
     # The = forms matter: the host reads a separate word after these options as another value.
     return ["claude", f"--mcp-config={files['mcp']}", f"--settings={files['settings']}",
             f"--append-system-prompt-file={files['guidance']}", f"--allowedTools={allowed}", *arguments]
@@ -253,6 +260,7 @@ def commands(actions) -> None:
     begin.add_argument("name")
     begin.add_argument("--domain", required=True, help="What it may remember, in a sentence.")
     begin.add_argument("--participant", help="Your name, so your statements are attributed to you.")
+    begin.add_argument("--exchange", help="A folder through which it exchanges conversations with other assistants.")
     begin.add_argument("--trial", action="store_true", help="One to try things on, which 'abigail discard' can delete.")
     actions.add_parser("minds", help="List the minds here.").add_argument("--json", action="store_true")
     actions.add_parser("use", help="Choose the mind that opens when none is named.").add_argument("name")
@@ -285,6 +293,7 @@ def commands(actions) -> None:
     one.add_argument("words", nargs="?", help="Your reason, or what you did.")
     actions.add_parser("view", help="Answer a program that shows this mind, such as Noah, over standard input and output.")
     agenda.commands(actions)
+    exchange_cli.commands(actions)
 
 
 ANSWERS = {"accept": "undertake", "decline": "decline", "later": "defer", "done": "done", "enough": "realised", "release": "release",
@@ -312,7 +321,7 @@ def arrange(args) -> None:
     """The commands about which minds there are."""
     try:
         if args.action == "new":
-            print(json.dumps(new(args.name, args.domain, args.participant, trial=args.trial), indent=2, ensure_ascii=False))
+            print(json.dumps(new(args.name, args.domain, args.participant, trial=args.trial, folder=args.exchange), indent=2, ensure_ascii=False))
         elif args.action == "minds":
             print(json.dumps(minds.listed(), indent=2, ensure_ascii=False) if args.json else minds.written(minds.listed()))
         elif args.action == "use":
@@ -324,7 +333,7 @@ def arrange(args) -> None:
         sys.exit(f"abigail: {error}")
 
 
-ACTIONS = ("kiro", "report", "reports", "view", "now", "look", "tasks", "task", "setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
+ACTIONS = ("exchange", "kiro", "report", "reports", "view", "now", "look", "tasks", "task", "setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
 
 
 def execute(mind: LocalMind, args, rest) -> None:
@@ -333,6 +342,10 @@ def execute(mind: LocalMind, args, rest) -> None:
         if args.action == "setup":
             print(json.dumps(setup(mind, domain=args.domain, participant=args.participant,
                                    directory=args.suppliers, ed=args.ed, corpus=args.ed_corpus), indent=2, ensure_ascii=False))
+        elif args.action == "exchange":
+            if not mind.profile.is_file():
+                raise ValueError("There is no such mind yet. 'abigail new NAME --domain \"...\"' begins one.")
+            exchange_cli.execute(mind, args)
         elif args.action == "view":
             view.start(mind)
         elif args.action == "kiro":

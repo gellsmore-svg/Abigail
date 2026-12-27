@@ -274,8 +274,15 @@ def retain(mind, statement: str, kind: str, attribution: str, pertinence: dict, 
         return done
 
 
+def _heard_there(record, visible) -> bool:
+    """Whether a memory already names the conversation, and the place in it, where this was heard."""
+    place = visible.get("heard")
+    return not place or any((row["key"], row["contribution"]) == (place["key"], place["contribution"]) for row in record.get("heard_in", []))
+
+
 def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds, relates,
             supersedes, reported_source, context, concept, useful_when=None):
+    from .exchange import drew, heard, held_already
     from .interactive import ADMIN, MEMORY, READER
 
     config = settings(mind)
@@ -304,6 +311,8 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
     visible = _visible_turn(mind, turn)
     if visible is None:
         return {"status": "refused", "reason": "Use the current turn reference from the trusted prompt hook."}
+    if quote is None or isinstance(quote, str):
+        visible = heard(visible, quote, None if attribution.strip().casefold() in SELF else attribution.strip())
     if quote is not None and (not isinstance(quote, str) or not quote.strip() or
                              len(quote) > 600 or quote not in visible["text"]):
         return {"status": "refused", "reason": "Use an exact excerpt of the current visible prompt."}
@@ -415,8 +424,10 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
                 return {"status": "refused", "reason": "That key is occupied by a different source."}
             return {"status": "unchanged", "reference": prior.data()}
         current = None
+    if visible.get("heard") and supersedes is None and (before := held_already(mind, visible, statement, kind, attribution, key)):
+        return before
     returned = bool(current and current.get("withdrawn"))  # said again after being withdrawn, so it counts again
-    if current is not None and same_claim and not returned and _same_evidence(current, quote, grounded, related, context):
+    if current is not None and same_claim and not returned and _same_evidence(current, quote, grounded, related, context) and _heard_there(current, visible):
         return {"status": "unchanged", "reference": prior.data()}
 
     corrected = bool(supersedes and not same_claim)
@@ -442,6 +453,9 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
               "observation": {"quote": quote, "span": [visible["text"].index(quote),
                               visible["text"].index(quote) + len(quote)] if quote else None},
               "retained_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    if places := _extend((current or {}).get("heard_in", []), [visible["heard"]] if visible.get("heard") else []):
+        record["heard_in"] = places  # a correction keeps where the earlier wording was heard
+        text = rendered(record)
     live_links = {}
     for relation, value in all_related:
         target = tz.Ref(*value)
@@ -456,6 +470,8 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
             from . import ontology
 
             ontology.changed(tz, engine, change, source, record["domain"])
+            if visible.get("heard"):
+                drew(tz, engine, change, visible, key)
             if prior or concept or grounded or related or kind in {"inference", "learning", "dissonance", "question", "reopening"}:
                 from .maturation import enqueue
 
@@ -491,6 +507,8 @@ def rendered(record: dict) -> str:
     who = ("the mind's own understanding" if record["attribution"] == "self"
            else f"reported by {record['attribution'] or 'an unnamed speaker'}")
     text = f"{record['statement']}\n[{record['kind']}; {who}"
+    if record.get("heard_in"):
+        text += f"; from a conversation in {record['heard_in'][-1]['platform']}"
     for name, label in (("context", "applicable context"), ("useful_when", "useful when")):
         if record.get(name):
             text += f"; {label}: {record[name]}"
@@ -640,8 +658,9 @@ your answer depends on the result."""
 
 def guidance(mind, *, afterwards: bool = False) -> str:
     """The standing guidance for a host session. ``afterwards`` is for a host that asks for retention after the answer."""
-    from . import agenda, enquiry, tasks
+    from . import agenda, enquiry, exchange, tasks
 
     domain = settings(mind).get("domain") or "(retention not enabled)"
     return GUIDANCE.format(domain=domain) + (AFTERWARDS if afterwards else BEFORE) + RECIPIENT + (
-        tasks.GUIDANCE if tasks.root(mind) else "") + (enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "")
+        tasks.GUIDANCE if tasks.root(mind) else "") + (enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "") + (
+        exchange.GUIDANCE if exchange.endpoints(mind) else "")

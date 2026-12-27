@@ -103,6 +103,8 @@ def withdraw_said(mind, key: str, turn: str) -> dict:
     visible = retention._visible_turn(mind, turn)
     if mind.paused.exists() or visible is None:
         return {"status": "refused", "reason": "Use the current turn reference from the trusted prompt hook."}
+    if "exchange" in visible:
+        return {"status": "refused", "reason": "Only a person who is here can have something forgotten. Tell them what was asked for in that conversation."}
     record = _held(mind, key)[-1]
     if record["attribution"] not in ("self", visible["speaker"]):
         return {"status": "refused", "reason": "Another person said this. Keep their account, and retain the objection beside it."}

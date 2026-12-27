@@ -31,7 +31,9 @@ def program(*, lasting: bool = False) -> list[str]:
     """The command that runs this Abigail. ``lasting`` gives the one that still works after an upgrade."""
     if not suppliers.bundled():
         return [sys.executable, *(["-X", "utf8"] if sys.platform == "win32" else []), "-m", "abigail.interactive"]
-    here = ENTRY.parents[1] / "current" if lasting else ENTRY  # a session keeps the version it began with
+    here = ENTRY  # a session keeps the version it began with
+    if lasting and ENTRY.parent.name == "versions" and (ENTRY.parents[1] / "current").exists():  # and not a folder that was only unpacked
+        here = ENTRY.parents[1] / "current"
     python = here / "python" / ("python.exe" if sys.platform == "win32" else "bin/python3")
     return [str(python), "-I", "-X", "utf8", str(here / "abigail.py")]
 

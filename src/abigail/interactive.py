@@ -61,6 +61,7 @@ class LocalMind:
         self.document = self.home / "mind.json"  # where a mind was kept before the record log
         self.log = self.home / "log"
         self._engines: dict = {}
+        self.arrived: tuple[str, str] | None = None  # what the start of this session found in an exchange
 
     def configured(self) -> dict:
         """This mind's settings. In a distribution its suppliers are the ones delivered with this Abigail, whatever it was used with before."""
@@ -201,7 +202,7 @@ class LocalMind:
                 engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
             if (name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}
-                    or name.startswith(("abigail.enquiry_", "abigail.agenda_", "abigail.task_"))):
+                    or name.startswith(("abigail.enquiry_", "abigail.agenda_", "abigail.task_", "abigail.exchange_"))):
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 
@@ -295,7 +296,7 @@ class LocalMind:
             turn = event.get("prompt_id")  # Claude Code names the turn identifier prompt_id
         if name != "SessionStart" and (not isinstance(turn, str) or not 1 <= len(turn) <= 120):
             raise ValueError("Turn-scoped events require a turn identifier.")
-        from . import minds, retention
+        from . import exchange, minds, retention
 
         started, context = time.monotonic(), None
         if name == "SessionStart":
@@ -303,6 +304,12 @@ class LocalMind:
 
             Given.forget(self, session)
             context = f"This conversation is with the Digital Mind called '{minds.name_of(self)}'. Say so if someone asks which mind this is."
+            try:
+                self.arrived = exchange.at_start(self)
+            except Exception as error:  # a folder that something else keeps in step may fail in many ways, and none may stop a session
+                self.arrived = (f"The exchange folder could not be looked at ({type(error).__name__}: {error})",) * 2
+            if self.arrived:
+                context += " " + self.arrived[1]
         if retention.settings(self).get("enabled"):
             handle = retention.observe(self, event)
             if handle and name == "Stop":
@@ -636,8 +643,12 @@ class LocalMind:
                         return {"status": "refused", "reason": str(error)}
 
                 handlers["abigail.select_inquiry"] = select
-        from . import agenda, enquiry, everyday, tasks
+        from . import agenda, enquiry, everyday, exchange, tasks
 
+        if not read_only and retention.settings(self).get("enabled") and exchange.endpoints(self):
+            declared, handled = exchange.tools(capability, self)
+            tools.extend(declared)
+            handlers.update(handled)
         if not read_only and retention.settings(self).get("enabled") and tasks.root(self):
             declared, handled = tasks.tools(capability, self)
             tools.extend(declared)
@@ -678,7 +689,7 @@ class LocalMind:
         mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
         deborah: Path | None = None,
     ):
-        from . import enquiry
+        from . import enquiry, exchange
 
         command = self.command("mcp")
         if session is not None:
@@ -693,7 +704,7 @@ class LocalMind:
         options = {
             "command": command[0],
             "args": command[1:],
-            "tool_timeout_sec": 120 if enquiry.configured(self) else 5,
+            "tool_timeout_sec": 120 if enquiry.configured(self) else 60 if exchange.endpoints(self) else 5,
             "default_tools_approval_mode": "prompt",
         }
         config = [
@@ -712,7 +723,7 @@ class LocalMind:
             if enquiry.configured(self):
                 automatic.extend(f"abigail.enquiry_{name}" for name in enquiry.ACTIONS)
             automatic.extend(("abigail.agenda_find", "abigail.agenda_decide", "abigail.task_suggest", "abigail.task_change",
-                              "abigail.task_find"))
+                              "abigail.task_find", *(["abigail.exchange_next"] if exchange.endpoints(self) else [])))
             overrides = ",".join(f'"{tool}"={{approval_mode="approve"}}' for tool in automatic)
             config.extend(("-c", "mcp_servers.abigail.tools={" + overrides + "}"))
         executable = [
@@ -880,7 +891,7 @@ def main(argv=None):
         if args.host:
             print(hosts.for_kiro(event, context))
         elif context:
-            shown = {"systemMessage": everyday.banner(mind)} if event["hook_event_name"] == "SessionStart" else {}
+            shown = {"systemMessage": "\n".join([everyday.banner(mind), *(mind.arrived or ())[:1]])} if event["hook_event_name"] == "SessionStart" else {}
             print(json.dumps({"continue": True, **shown, "hookSpecificOutput": {
                 "hookEventName": event["hook_event_name"], "additionalContext": context}}))
         else:
