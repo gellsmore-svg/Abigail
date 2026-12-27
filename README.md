@@ -6,6 +6,16 @@ Abigail is a portable, persistent and evolving digital mind architecture, intend
 
 Its fundamental responsibility is **understanding**: not merely remembering information, but progressively understanding what that information means, how it relates to other information, why it matters and how that understanding changes over time.
 
+## Try the Digital Mind
+
+[Download the latest public package](https://github.com/gellsmore-svg/Noah/releases) for native Windows, Linux or WSL. It includes Abigail, Noah, Jethro and the pinned suppliers, with a bundled Python. Install it for one user or run it in portable mode; neither requires MongoDB or Docker. You bring your own signed-in AI host.
+
+- [Installation and upgrades](INSTALL.md) · [Everyday use](docs/everyday.md)
+- [Conversation exchange](docs/exchange.md): bring conversations from another assistant into a mind using a shared or synchronised folder, and return briefings. See the release notes for automatic exchange support and its limitations.
+- [Noah](https://github.com/gellsmore-svg/Noah) lets you browse understanding, follow relationships and manage the work arising from it.
+
+This is an experimental product. Start with one non-confidential domain, and report what it remembers or projects poorly. The software and mind data are separate; the mind stays local, although the chosen AI host receives the context it needs to reason.
+
 ## Vision
 
 Each Abigail instance is one mind. It can preserve understanding across many aspects of experience and distinguish its own understanding from perspectives expressed by people or organisations. The attribution and applicability of a perspective depend on the available evidence and authority.
