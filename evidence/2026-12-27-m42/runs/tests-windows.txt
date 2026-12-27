@@ -1,0 +1,51 @@
+ok     33.7s tests/test_research_cycle.py
+ok     72.8s tests/test_exchange.py 1/2
+     SKIPPED [1] tests\test_exchange.py:149: a Windows path is the usual one there
+ok     36.2s tests/test_exchange.py 2/2
+ok    132.3s tests/test_worker.py 1/4
+ok    103.7s tests/test_worker.py 2/4
+ok     69.3s tests/test_worker.py 3/4
+ok    149.5s tests/test_worker.py 4/4
+     SKIPPED [1] tests\test_worker.py:635: Windows keeps this in the registry, which a test leaves alone.
+ok     44.8s tests/test_identity_and_evidence.py 1/2
+     SKIPPED [1] tests\test_identity_and_evidence.py:372: it moves files that this process has open, which Windows does not allow
+ok     84.5s tests/test_identity_and_evidence.py 2/2
+     SKIPPED [2] tests\test_identity_and_evidence.py:391: it moves files that this process has open, which Windows does not allow
+ok     62.1s tests/test_retention.py
+ok     69.4s tests/test_maturation.py
+ok     74.0s tests/test_intent.py
+     SKIPPED [1] tests\test_intent.py:252: Provide the reviewed SCL checkout
+ok     29.3s tests/test_tasks.py
+ok     60.9s tests/test_mind_log.py
+ok     73.5s tests/test_bounds.py
+ok     55.4s tests/test_relations.py
+ok     83.9s tests/test_consolidation.py
+ok     20.3s tests/test_minds.py
+ok     91.9s tests/test_bridge.py
+ok     81.5s tests/test_ontology.py
+ok      1.8s tests/test_research_boundary.py
+ok     33.2s tests/test_enquiry.py
+ok     35.3s tests/test_controls.py
+ok      9.1s tests/test_everyday.py
+ok     40.1s tests/test_navigation.py
+ok      5.2s tests/test_inquiry.py
+ok     12.4s tests/test_fixture.py
+     SKIPPED [1] tests\test_fixture.py:204: set ABIGAIL_MODEL to run against a local Ollama model
+ok     13.0s tests/test_agenda.py
+ok     11.5s tests/test_windows.py
+ok     31.7s tests/test_reauthorise.py
+ok      1.7s tests/test_interface_acceptance.py
+ok     28.5s tests/test_view.py
+ok      3.9s tests/test_interactive.py
+ok      4.4s tests/test_suppliers.py
+ok      1.8s tests/test_harness_worker.py
+ok      1.7s tests/test_mind.py
+ok     30.2s replay-m31
+ok     49.5s replay-m32
+ok     47.6s replay-m33
+ok     13.4s replay-m331
+ok     13.0s replay-m34
+ok      0.1s verify-native-evidence
+ok      0.1s verify-m26-evidence
+ok      1.3s ruff
+{'passed': 367, 'failed': 0, 'skipped': 7, 'error': 0} failures=[] in 223.4s
