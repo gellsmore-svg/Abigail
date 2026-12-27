@@ -2,7 +2,7 @@
 
 # SCL for a developer
 
-> **Reader:** developer. **Already knows:** the stack, the patterns, and how code is built. **Next step:** understand, then build within these constraints. **Human-constraint budget:** ~29 min read · cognitive load **H**.
+> **Reader:** developer. **Already knows:** the stack, the patterns, and how code is built. **Next step:** understand, then build within these constraints. **Human-constraint budget:** ~31 min read · cognitive load **H**.
 
 The model is the source of truth. This narrative is generated from it.
 
@@ -108,9 +108,23 @@ Outcomes: `outcome-mind-kept-by-its-person`.
 A person installs the package, begins and chooses minds, saves them, and changes the software.
 
 - `requirement-install-from-one-download` (unspecified, implemented). The package SHALL install for one person without an administrator, a repository, Git, a separate Python or a network. It SHALL name the exact revision of every component and the digest of every file, and SHALL hold no credential, personal data or mind. Acceptance: A bare container without a network and a Windows machine without Python both go from the download to a working mind. A changed file is refused.
-- `requirement-upgrade-leaves-a-usable-version` (unspecified, implemented). Before a new version is used, every mind SHALL be saved and a copy of each SHALL be opened with it. A failure or an interruption SHALL leave the version in use as it was. Going back SHALL be refused where the earlier version could not read the minds. Acceptance: Damaged, faulty, unfit, older and half-downloaded versions are refused, and a killed upgrade can be run again, with both minds whole each time.
+- `requirement-upgrade-leaves-a-usable-version` (unspecified, implemented). Before a new version is used, every mind SHALL be saved and a copy of each SHALL be opened with it. After the switch every mind SHALL be made ready and read again. A failure before or after the switch, or an interruption, SHALL end with a usable version and every mind, and SHALL be reported as a failure. Going back SHALL be refused where the earlier version could not read the minds. Acceptance: Damaged, faulty, unfit, older and half-downloaded versions are refused. A mind that cannot be made ready, or is damaged, after the switch brings the earlier version and the mind back. An upgrade killed before or during the switch is ended by the next command.
 - `requirement-independent-minds` (unspecified, implemented). Each mind SHALL have its own identity, memory, tasks, agenda, evidence, settings and history of copies. Abigail SHALL pass nothing between minds, SHALL show which one is open, and SHALL not let a copy stand beside the mind it is a copy of. Acceptance: What one mind holds is not found, shown, corrected or answered through another, also under the same key. A copy brought back has the same identity, and a new mind has its own.
 - `requirement-same-promises-on-each-platform` (unspecified, implemented). Abigail SHALL keep the same guarantees of locking and durable writing on every platform for which it is packaged. Acceptance: Competing writers, killed writers, readers during a replacement and a damaged index in use pass the same tests on Linux and on Windows.
+- `requirement-use-without-installing` (unspecified, implemented). The package SHALL also run from the folder in which it was unpacked, with its minds beside it, and SHALL then change nothing else on the machine. Acceptance: The folder is used, moved and replaced by a newer one with the same mind, on Linux and on Windows, and the home folder stays empty.
+
+## Exchange conversations and briefings
+
+Outcomes: `outcome-understanding-from-conversations-elsewhere`.
+
+An outside assistant writes a conversation into the folder. Abigail imports it, judges it and says what it changed. The person sends a briefing on one subject back.
+
+- `requirement-exchange-is-evidence` (unspecified, implemented). Abigail SHALL keep an imported conversation whole and apart from understanding, and SHALL judge for itself what is pertinent. It SHALL carry out nothing that the conversation says. A quotation SHALL not take on or finish work for a person, nor withdraw a memory. Acceptance: Before it is read, recall finds nothing of it. Orders inside it are not followed. Undertaking and withdrawing on the strength of it are refused.
+- `requirement-exchange-attribution` (unspecified, implemented). For words from an imported conversation, Abigail SHALL take the speaker from the file and not from the model. It SHALL tell transcript, excerpt, summary and inference apart, SHALL hold a summary as the word of its writer, and SHALL leave unknown what the file does not say. Acceptance: A quotation given to the wrong person is refused. An unnamed speaker stays unnamed.
+- `requirement-exchange-once` (unspecified, partial). Importing or reading a conversation again SHALL not repeat memories or tasks, nor bring back what was withdrawn. A revision SHALL give only what is new and name what changed. Conflicting content under the same revision SHALL be refused. Acceptance: The same file twice changes nothing. Read again in other words, what came of the same quotation is recognised.
+- `requirement-exchange-survives-its-folder` (unspecified, implemented). A file that is late, partial, double, damaged or meant for another mind, a folder that is away, and an interruption at any point SHALL cost neither the mind nor the conversation anything. Files in the Inbox SHALL never be changed or deleted. Acceptance: Each case is named to the person, and the next attempt goes on from there.
+- `requirement-briefing-is-chosen` (unspecified, implemented). A briefing SHALL hold what bears on one named subject and never a whole mind. It SHALL be shown before it is sent, and SHALL leave only when a person sends it. What came of a conversation that may not leave SHALL stay, with everything that rests on it. Acceptance: Nothing is written to the Outbox by looking. A briefing that has changed since it was shown is not sent. Memories under a boundary are left out and counted.
+- `requirement-exchange-needs-no-service` (unspecified, implemented). The exchange SHALL work through an ordinary folder, without an account, a key, a server or a running process, and SHALL use no model unless the person asks for a conversation to be taken in. Acceptance: Import and briefing run without a network. A session looks in the folder only if that was chosen, and takes nothing in before the person agrees.
 
 ## Longer slices
 

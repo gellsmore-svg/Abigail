@@ -1503,5 +1503,103 @@
     "to": "model-look-around-and-answer",
     "rationale": "Constrains this interaction.",
     "id": "requirement-reference-goes-to-its-own-mind-specifies-model-look-around-and-answer"
+  },
+  {
+    "type": "delivers",
+    "from": "outcome-understanding-from-conversations-elsewhere",
+    "to": "intent-continuity",
+    "rationale": "Understanding continues across conversations that take place outside the host.",
+    "id": "outcome-understanding-from-conversations-elsewhere-delivers-intent-continuity"
+  },
+  {
+    "type": "delivers",
+    "from": "outcome-understanding-from-conversations-elsewhere",
+    "to": "intent-evolving-understanding",
+    "rationale": "Conversations held elsewhere are part of what a person learns.",
+    "id": "outcome-understanding-from-conversations-elsewhere-delivers-intent-evolving-understanding"
+  },
+  {
+    "type": "serves",
+    "from": "model-exchange-conversations",
+    "to": "outcome-understanding-from-conversations-elsewhere",
+    "rationale": "This is how conversations and briefings pass between the two.",
+    "id": "model-exchange-conversations-serves-outcome-understanding-from-conversations-elsewhere"
+  },
+  {
+    "type": "involves",
+    "from": "model-exchange-conversations",
+    "to": "actor-context-participant",
+    "rationale": "Takes part in exchanging conversations and briefings.",
+    "id": "model-exchange-conversations-involves-actor-context-participant"
+  },
+  {
+    "type": "involves",
+    "from": "model-exchange-conversations",
+    "to": "actor-outside-assistant",
+    "rationale": "Takes part in exchanging conversations and briefings.",
+    "id": "model-exchange-conversations-involves-actor-outside-assistant"
+  },
+  {
+    "type": "involves",
+    "from": "model-exchange-conversations",
+    "to": "system-exchange-folder",
+    "rationale": "Takes part in exchanging conversations and briefings.",
+    "id": "model-exchange-conversations-involves-system-exchange-folder"
+  },
+  {
+    "type": "involves",
+    "from": "model-exchange-conversations",
+    "to": "system-abigail",
+    "rationale": "Takes part in exchanging conversations and briefings.",
+    "id": "model-exchange-conversations-involves-system-abigail"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-exchange-is-evidence",
+    "to": "model-exchange-conversations",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-exchange-is-evidence-specifies-model-exchange-conversations"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-exchange-attribution",
+    "to": "model-exchange-conversations",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-exchange-attribution-specifies-model-exchange-conversations"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-exchange-once",
+    "to": "model-exchange-conversations",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-exchange-once-specifies-model-exchange-conversations"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-exchange-survives-its-folder",
+    "to": "model-exchange-conversations",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-exchange-survives-its-folder-specifies-model-exchange-conversations"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-briefing-is-chosen",
+    "to": "model-exchange-conversations",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-briefing-is-chosen-specifies-model-exchange-conversations"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-exchange-needs-no-service",
+    "to": "model-exchange-conversations",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-exchange-needs-no-service-specifies-model-exchange-conversations"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-use-without-installing",
+    "to": "model-install-and-look-after-minds",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-use-without-installing-specifies-model-install-and-look-after-minds"
   }
 ]
