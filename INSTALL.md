@@ -7,8 +7,7 @@ You need 64-bit Linux, WSL or Windows 10 or later, and one AI host already signe
 
 ## Get the package
 
-It holds private components, so it is released only in the private repository [Noah](https://github.com/gellsmore-svg/Noah/releases). Whoever can read
-that repository can download it, in the browser or with GitHub's own tool, and may pass the file to the person who installs it:
+It is released in [Noah](https://github.com/gellsmore-svg/Noah/releases):
 
 ```bash
 gh release download digital-mind-0.5.0 -R gellsmore-svg/Noah -p '*linux-x64.tar.gz' -p SHA256SUMS      # Linux and WSL
@@ -88,7 +87,7 @@ Ed records each search that Abigail makes in that corpus. Point to a copy if you
 
 ## From source, to work on Abigail
 
-This needs Python 3.11 or later, Git, and access to the private repository Jethro if you want tasks (`gh auth login && gh auth setup-git`).
+This needs Python 3.11 or later and Git.
 
 ```bash
 python3 -m venv ~/abigail-dev && ~/abigail-dev/bin/pip install "git+https://github.com/gellsmore-svg/Abigail"
