@@ -6,6 +6,7 @@ The passages are real. What the assertions say is only as much as each test need
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -43,7 +44,11 @@ def mind(tmp_path, monkeypatch):
         "resembling": [{"from": "Rom.11.18", "score": 20.0, "above_chance": True, "shared": ["κλάδος (2798)"]}],
     }))
     local = LocalMind(tmp_path / "mind")
-    everyday.setup(local, domain="Reading John and Romans", ed=Path(__file__).with_name("fake_ed.py"), corpus=corpus)
+    program = Path(__file__).with_name("fake_ed.py")
+    if sys.platform == "win32":  # which starts no script by its first line
+        (tmp_path / "fake_ed.cmd").write_text(f'@"{sys.executable}" "{program}" %*\n')
+        program = tmp_path / "fake_ed.cmd"
+    everyday.setup(local, domain="Reading John and Romans", ed=program, corpus=corpus)
     local.corpus = corpus
     return local
 

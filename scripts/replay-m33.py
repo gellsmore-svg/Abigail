@@ -39,7 +39,7 @@ def trial_file(path, provenance):
             continue
         if mode in ("directed", "fixed") and case["id"] != "relay":
             continue
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
             trial = None if mode == "baseline" else E["Trial"](Path(directory), provider, case)
             evidence = []
             for stage, new in enumerate(case["stages"]):

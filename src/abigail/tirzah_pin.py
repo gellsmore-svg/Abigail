@@ -38,12 +38,9 @@ def tirzah_root() -> Path:
 def checkout_revision(root: Path) -> str:
     """The commit a supplier checkout is at."""
     try:
-        result = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
-        )
-    except (OSError, subprocess.CalledProcessError) as error:
+        return suppliers.state(root)[0]
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         raise PinError(f"Cannot establish the Tirzah revision at {root}: {error}") from error
-    return result.stdout.strip()
 
 
 def load_consumer(root: Path | None = None) -> ModuleType:
@@ -61,6 +58,10 @@ def load_consumer(root: Path | None = None) -> ModuleType:
         raise PinError(f"tirzah was imported from {loaded_from}, not the pinned checkout {root}.")
     if consumer.API_VERSION != TIRZAH_API_VERSION:
         raise PinError(f"Tirzah consumer API {consumer.API_VERSION}; expected {TIRZAH_API_VERSION}.")
+    if sys.platform == "win32":
+        from . import windows
+
+        windows.adapt()
     return consumer
 
 

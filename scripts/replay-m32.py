@@ -44,7 +44,7 @@ def replay(provider):
         persistent += rows(retries)
     events = []
     for case in EVAL["cases"]():
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
             trial = EVAL["Fixture"](Path(directory), case, provider)
             for stage, cards in EVAL["stages"](case):
                 pair = case["id"], stage

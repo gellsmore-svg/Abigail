@@ -16,6 +16,8 @@ import math
 import re
 import time
 
+from .files import read_json, remove
+
 COMMON = frozenset("""about after again also and any anything are because been before but can could did does doing done for from
 get give good had has have help her here him his how into its just know last like made make many may more most much must need new
 not now off one only other our out over please said same say says she should some something than that the their them then there
@@ -116,7 +118,7 @@ class Given:
     @staticmethod
     def _read(path) -> dict:
         try:
-            return json.loads(path.read_text()) if path else {}
+            return read_json(path) if path else {}
         except (FileNotFoundError, ValueError):
             return {}
 
@@ -134,7 +136,7 @@ class Given:
         folder = mind.home / "given"
         for path in folder.glob("s-*.json"):
             if time.time() - path.stat().st_mtime > KEEP or path == Given(mind, session, None).session:
-                path.unlink(missing_ok=True)
+                remove(path)
 
 
 def _work(mind, message: str, speaker: str | None, near: set[str], given: Given) -> list[str]:

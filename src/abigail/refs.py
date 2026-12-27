@@ -14,10 +14,11 @@ and no claim that the thing is true.
 
 from __future__ import annotations
 
-import json
 import re
 import secrets
 from dataclasses import dataclass, replace
+
+from .files import atomic, exclusive_lock, read_json
 
 CONTRACT = "keturah.reference.v1"
 OWNERS = ("abigail", "jethro", "tirzah", "mahalath", "scl", "ed", "deborah", "milcah", "keturah", "noah")
@@ -94,16 +95,14 @@ def written(text) -> bool:
 
 def instance(mind) -> str:
     """This mind's own identity. It stays with the mind through backup, restore and moving."""
-    from .interactive import atomic, exclusive_lock
-
-    held = json.loads(mind.profile.read_text()).get("instance")
+    held = read_json(mind.profile).get("instance")
     if held:
         return held
     with exclusive_lock(mind.home / "init.lock"):
-        profile = json.loads(mind.profile.read_text())
+        profile = read_json(mind.profile)
         if not profile.get("instance"):
             atomic(mind.profile, {**profile, "instance": "mind-" + secrets.token_hex(4)})
-        return json.loads(mind.profile.read_text())["instance"]
+        return read_json(mind.profile)["instance"]
 
 
 def of(mind, kind: str, identifier: str, revision=None, service: str = "abigail") -> str:

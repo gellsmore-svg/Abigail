@@ -87,7 +87,7 @@ class Store:
     def __init__(self, mind):
         self.mind = mind
         self.tz, self.engine = mind.open()
-        self.keturah = json.loads(mind.profile.read_text())["keturah"]
+        self.keturah = mind.configured()["keturah"]
 
     @cached_property
     def mahalath(self):

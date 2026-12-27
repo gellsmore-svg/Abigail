@@ -1,0 +1,325 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/gellsmore-svg/Abigail/blob/main/src/abigail/data/exchange.schema.json",
+ "title": "A conversation for a Digital Mind, abigail.exchange/1",
+ "description": "Further fields are allowed. They are kept, and not used.",
+ "type": "object",
+ "required": [
+  "format",
+  "kind",
+  "id",
+  "source",
+  "participants",
+  "contributions"
+ ],
+ "properties": {
+  "format": {
+   "type": "string",
+   "pattern": "^abigail\\.exchange/1(\\.\\d+)?$"
+  },
+  "kind": {
+   "const": "conversation"
+  },
+  "id": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "revision": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 100000,
+   "default": 1
+  },
+  "created_at": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 60,
+   "description": "ISO 8601. Leave it out if it is not known."
+  },
+  "to": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [],
+   "properties": {
+    "mind": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 300
+    },
+    "domain": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 300
+    }
+   }
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "platform"
+   ],
+   "properties": {
+    "platform": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "channel": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 300
+    },
+    "model": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 300
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 2000
+    },
+    "written_by": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 300
+    }
+   }
+  },
+  "conversation": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [],
+   "properties": {
+    "id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 300
+    },
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 300
+    },
+    "started_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 60,
+     "description": "ISO 8601. Leave it out if it is not known."
+    },
+    "ended_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 60,
+     "description": "ISO 8601. Leave it out if it is not known."
+    }
+   }
+  },
+  "participants": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "role"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 40,
+      "description": "Null if it is not known."
+     },
+     "role": {
+      "enum": [
+       "human",
+       "assistant",
+       "other"
+      ]
+     }
+    }
+   }
+  },
+  "contributions": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 1000,
+   "items": {
+    "type": "object",
+    "required": [
+     "by",
+     "kind",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "type": [
+       "string",
+       "integer",
+       "null"
+      ],
+      "maxLength": 60
+     },
+     "by": {
+      "type": "string",
+      "description": "The id of a participant."
+     },
+     "kind": {
+      "enum": [
+       "transcript",
+       "excerpt",
+       "summary",
+       "inference"
+      ],
+      "description": "transcript: every word as it was said or typed; excerpt: exact words, with other words around them left out; summary: an account of what was said, in the words of whoever wrote the account; inference: a conclusion that nobody stated, from whoever drew it"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000
+     },
+     "at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 60,
+      "description": "ISO 8601. Leave it out if it is not known."
+     },
+     "message_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 200
+     },
+     "about": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 300
+     },
+     "refs": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "maxItems": 20,
+      "items": {
+       "type": "string",
+       "maxLength": 200
+      }
+     }
+    }
+   }
+  },
+  "relations": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "maxItems": 50,
+   "items": {
+    "type": "object",
+    "required": [
+     "relation",
+     "exchange"
+    ],
+    "properties": {
+     "relation": {
+      "enum": [
+       "continues",
+       "corrects",
+       "responds_to",
+       "refers_to"
+      ]
+     },
+     "exchange": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "revision": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "contribution": {
+      "type": [
+       "string",
+       "integer",
+       "null"
+      ]
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 600
+     }
+    }
+   }
+  },
+  "boundaries": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [],
+   "properties": {
+    "may_leave_this_mind": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 600
+    }
+   }
+  }
+ }
+}

@@ -96,7 +96,7 @@ def main():
         for case in json.loads(corpus.read_text())["cases"]:
             if args.recover_claude_live and case["name"] != "classification":
                 continue
-            with tempfile.TemporaryDirectory() as directory:
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
                 replay(Path(directory) / "mind", case, events, bool(args.recover_claude_live))
 
 

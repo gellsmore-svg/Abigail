@@ -1,0 +1,94 @@
+{
+  "format": "abigail.exchange/1",
+  "kind": "conversation",
+  "id": "chatgpt-2026-12-28-boat",
+  "to": {
+    "mind": "research"
+  },
+  "source": {
+    "platform": "ChatGPT",
+    "channel": "typed"
+  },
+  "conversation": {
+    "title": "Oak hull and two thin stern planks",
+    "started_at": "2026-12-28"
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "name": "Hana",
+      "role": "human"
+    },
+    {
+      "id": "a1",
+      "name": "ChatGPT",
+      "role": "assistant"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "1",
+      "by": "p1",
+      "kind": "transcript",
+      "text": "Two things about the boat. A joiner looked at it and it's oak, not larch. I was wrong about that.",
+      "refs": [
+        "u-79cc9d3847b8120a",
+        "u-d2a587563bf6458a",
+        "task-85766161081b4b83"
+      ]
+    },
+    {
+      "id": "2",
+      "by": "p1",
+      "kind": "transcript",
+      "text": "And I measured the planks: 14 millimetres, but the two at the stern are down to 9.",
+      "refs": [
+        "u-d2a587563bf6458a",
+        "u-20f5065ec92cd540",
+        "task-d8bc2bd33def4a49"
+      ]
+    },
+    {
+      "id": "3",
+      "by": "a1",
+      "kind": "transcript",
+      "text": "At 9 millimetres those two should be replaced and not caulked. My earlier suggestion of caulking alone no longer holds.",
+      "refs": [
+        "u-52e1da254cfb529d",
+        "u-245b0ce1c5b52d0b"
+      ]
+    },
+    {
+      "id": "4",
+      "by": "p1",
+      "kind": "transcript",
+      "text": "OK. I'll order oak for two planks, once I know what it costs.",
+      "refs": [
+        "u-0d223ed9e26200a9",
+        "u-d2a587563bf6458a"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "relation": "responds_to",
+      "exchange": "brief-20261227-389a5e58"
+    },
+    {
+      "relation": "continues",
+      "exchange": "chatgpt-2026-12-27-boat"
+    },
+    {
+      "relation": "corrects",
+      "exchange": "chatgpt-2026-12-27-boat",
+      "contribution": "1",
+      "note": "Hana corrects the larch guess after a joiner identified oak."
+    },
+    {
+      "relation": "corrects",
+      "exchange": "chatgpt-2026-12-27-boat",
+      "contribution": "8",
+      "note": "ChatGPT withdraws its advice to rely on caulking alone."
+    }
+  ]
+}

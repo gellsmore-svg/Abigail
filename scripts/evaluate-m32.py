@@ -256,7 +256,7 @@ def main():
         if args.case and case["id"] != args.case:
             continue
         runner = (ClaudeRunner if args.provider == "claude" else CodexRunner)(args.model)
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
             live_case(case, args, runner, Path(directory))
 
 

@@ -23,6 +23,7 @@ from importlib import import_module
 from pathlib import Path
 
 from . import refs, retention, suppliers
+from .files import read_json
 
 ME = "abigail"
 RESPECTS = {"discrimination": "discriminating_potential"}  # Jethro's name for one of the five
@@ -36,7 +37,7 @@ ALIKE = 0.6  # share of telling words that two wordings have in common before Ab
 
 def root(mind) -> Path | None:
     """Where the pinned Jethro is, if this mind has it."""
-    named = os.environ.get("ABIGAIL_M2_JETHRO_ROOT") or json.loads(mind.profile.read_text()).get("suppliers", {}).get("jethro")
+    named = os.environ.get("ABIGAIL_M2_JETHRO_ROOT") or mind.configured().get("suppliers", {}).get("jethro")
     return Path(named) if named else None
 
 
@@ -84,7 +85,7 @@ class Tasks:
         from .optional import _load
 
         # Jethro names things with Keturah's reference contract, so Keturah has to be found first.
-        _load("keturah.reference", Path(json.loads(mind.profile.read_text())["keturah"]), suppliers.revision("keturah"))
+        _load("keturah.reference", Path(mind.configured()["keturah"]), suppliers.revision("keturah"))
         _load("jethro", found, suppliers.revision("jethro"))
         self.errors = import_module("jethro.errors").JethroError
         self._engine, self._caller = import_module("jethro.engine").Engine, import_module("jethro.caller").Caller
@@ -126,6 +127,9 @@ class Tasks:
                 visible = retention._visible_turn(self.mind, turn)
                 if visible is None:
                     raise ValueError("Use the current turn reference from the trusted prompt hook.")
+                if "exchange" in visible and who.casefold() not in retention.SELF:
+                    raise ValueError("They said this in another conversation, and nobody here can tell that it was them. Suggest the work to them if it is not held yet, "
+                                     "and ask. They take it on, or say that it is done, here or in Noah.")
             participant, usual = self._called(who, visible), self.engine
             if participant != ME:
                 self.engine = self._acting_as(participant, by_hand or "typed at this mind's own command line" if visible is None else
@@ -194,7 +198,7 @@ class Tasks:
         if identifier not in self.held["participants"]:
             if whom.casefold() in retention.SPEAKER:
                 whom = visible["speaker"] if visible else retention.participant()
-            self.engine.add_participant(identifier, whom, "human")
+            self.engine.add_participant(identifier, whom, {"assistant": "digital_mind", "other": "other"}.get((visible or {}).get("role"), "human"))
         return identifier
 
     def _name(self, participant: str) -> str:
@@ -275,6 +279,8 @@ class Tasks:
         With ``same_as``, it is a task that is already held, and has become pertinent in another way. Work that looks like a
         task already held is not recorded until ``same_as`` or ``distinct_because`` says which it is.
         """
+        from .exchange import heard, owner
+
         what, because = _text(what, "what"), _text(because, "because")
         serves, enough_when = _text(serves, "serves"), _text(enough_when, "enough_when")
         if not isinstance(whom, list) or not whom:
@@ -282,6 +288,10 @@ class Tasks:
         if not self.held["tasks"]:
             self.catch_up()  # follow the mind from here, so that the first change after this is not missed
         with self._writing(turn) as visible:
+            if visible is not None and isinstance(quote, str):
+                visible = heard(visible, quote)
+            elif visible is not None and "exchange" in visible:
+                visible = {**visible, **owner(self.mind, visible)}  # a suggestion is made to the person here, unless someone else is named
             if quote is not None and (visible is None or quote not in visible["text"]):
                 raise ValueError("Quote the person's exact words from the current message.")
             rests_on = self._evidence(evidence, visible)
@@ -924,7 +934,7 @@ class Tasks:
         """How far Jethro has read this mind's changes. It saves that together with what they did. Until M3.8 a file said it."""
         position, path = self.engine.feed(self._mind_named())["position"], self.mind.home / "tasks" / "seen.json"
         if position is None and path.exists():
-            return {"revision": json.loads(path.read_text())["mind_revision"]}
+            return {"revision": read_json(path)["mind_revision"]}
         return position or {}
 
     def _mind_named(self) -> str:

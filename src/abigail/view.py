@@ -14,10 +14,28 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
+from pathlib import Path
 
-from . import agenda, controls, navigation, overview, refs, retention, tasks
-from .attention import attend, lately
+from . import (
+    __version__,
+    agenda,
+    briefing,
+    controls,
+    enquiry,
+    exchange,
+    exchange_cli,
+    minds,
+    navigation,
+    overview,
+    refs,
+    reports,
+    retention,
+    suppliers,
+    tasks,
+)
+from .attention import attend, lately, read
 
 SCHEMA = "abigail.view.v1"
 OWNERS = ("abigail", "jethro", "mahalath")
@@ -41,11 +59,31 @@ class View:
         """What this can show, to whom, and whether anything is in the way."""
         settings, work = retention.settings(self.mind), tasks.root(self.mind)
         behind = tasks.open_tasks(self.mind).behind() if work and tasks.begun(self.mind) else 0
+        identity = refs.instance(self.mind)
         return {
-            "schema": SCHEMA, "owners": list(OWNERS), "mind": refs.instance(self.mind), "viewer": self.viewer,
+            "schema": SCHEMA, "owners": list(OWNERS), "instances": {name: [identity] for name in OWNERS}, "mind": identity,
+            "name": minds.name_of(self.mind), "others": [name for name, home in minds.known().items() if home.resolve() != self.mind.home], "version": __version__, "distribution": (suppliers.distribution() or {}).get("version"),
+            "components": self._components(), "care": minds.cared(self.mind)[-5:], "speed": reports.speed(self.mind), "reports": reports.KINDS, "viewer": self.viewer, "exchanges": list(exchange.endpoints(self.mind)),
             "remembers": settings.get("domain"), "paused": self.mind.paused.exists(), "tasks": bool(work), "not_yet_followed": behind,
             "answers": list(ANSWERS), "audience": "Everyone who can open this mind sees all of it. It cannot yet show different people different parts.",
         }
+
+    def _components(self) -> list[dict]:
+        """Whether each part that this mind is made of is here, at the revision it was tested with."""
+        found, roots = [], {name: self.mind.configured().get("suppliers", {}).get(name) for name in suppliers.RUNTIME}
+        for name, root in roots.items():
+            why = None
+            try:
+                at, clean = suppliers.state(Path(root)) if root else (None, False)
+                why = ("It is not installed." if not root else "It is at another revision than this Abigail was tested with."
+                       if at != suppliers.revision(name) else None if clean else "Its files have been changed.")
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+                why = "It cannot be read."
+            found.append({"name": name, "revision": suppliers.revision(name)[:12], "available": why is None, "why": why})
+        if ed := enquiry.configured(self.mind):
+            here = Path(ed["command"]).is_file() and Path(ed["corpus"]).is_file()
+            found.append({"name": "ed", "available": here, "why": None if here else "Its program or its corpus is not where it was."})
+        return found
 
     # --- the mind ---------------------------------------------------------------------
 
@@ -190,6 +228,36 @@ class View:
         work.change(task, ANSWERS[answer], words, who="speaker", found=words, by_hand="typed in Noah, which they opened on this machine")
         return self.look(refs.of(self.mind, "task", work._task(task), service="jethro"))
 
+    def report(self, kind: str, words: str, ref: str = "") -> dict:
+        """Something the viewer noticed about how Abigail behaves. It is kept beside the mind, and changes nothing in it."""
+        return reports.report(self.mind, kind, words, ref or None)
+
+    # --- conversations held elsewhere -----------------------------------------------------
+
+    def exchange(self) -> dict:
+        """The folders, what waits in them, what each conversation led to, and what was sent."""
+        found = exchange_cli.status(self.mind)
+        for row in found["conversations"][:40]:
+            keys = exchange.drawn(self.mind, row["key"])
+            row["memories"] = [self._memory(memory) for memory in read(self.mind, keys)]
+            row["tasks"] = [{"ref": refs.of(self.mind, "task", task, service="jethro"), "says": what} for task, what in exchange.tasks_of(self.mind, row["key"])]
+        return found
+
+    def take_in(self) -> dict:
+        """Import what waits in the folders. No model is used, so nothing is understood by this yet."""
+        done = exchange.take_in(self.mind)
+        return {"imported": sum(len(row["imported"]) for row in done), "problems": [text for row in done for text in row["problems"]], **self.exchange()}
+
+    def brief(self, about: str, to: str = "", changes: str = "") -> dict:
+        """What a briefing would hold. Nothing leaves."""
+        made = briefing.compose(self.mind, about, to=exchange_cli._only(self.mind, to or None), changes=bool(changes))
+        return {"text": briefing.written(made["briefing"]), **{name: made[name] for name in ("digest", "left_out", "nothing_changed")}}
+
+    def send(self, about: str, digest: str, to: str = "", changes: str = "") -> dict:
+        """Send exactly the briefing that was shown."""
+        made = briefing.send(self.mind, exchange_cli._only(self.mind, to or None), about, digest=digest, changes=bool(changes))
+        return {name: made.get(name) for name in ("status", "file", "problems")}
+
     def correct(self, ref: str, words: str) -> dict:
         """Put a memory right by hand. What stood before stays readable, and work that rested on it is looked at again."""
         done = controls.correct(self.mind, ref, words)
@@ -199,7 +267,7 @@ class View:
 
 ANSWERS = {"accept": "undertake", "decline": "decline", "later": "defer", "begin": "begin", "done": "done", "enough": "realised",
            "still enough": "still enough", "release": "release", "that was misread": "misread"}
-OPS = ("hello", "understanding", "work", "look", "around", "answer", "correct")
+OPS = ("hello", "understanding", "work", "look", "around", "answer", "correct", "report", "exchange", "take_in", "brief", "send")
 
 
 def respond(view: View, line: str) -> dict:

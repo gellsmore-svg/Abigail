@@ -142,7 +142,7 @@ class Navigator:
             if body["attribution"] not in (None, "self") and (
                     who := self.tasks.identify(body["attribution"])) in self.tasks.held["participants"]:
                 links.append(self._jethro_link("was said by", "participant", who, "its attribution"))
-        about = {name: body.get(name) for name in ("kind", "attribution", "quote", "context", "useful_when", "pertinence", "concept",
+        about = {name: body.get(name) for name in ("kind", "attribution", "quote", "context", "useful_when", "pertinence", "concept", "heard_in",
                                                    "retained_at", "by_hand", "withdrawn")}
         return body["statement"], record.revision == latest and not body.get("withdrawn"), about, links
 

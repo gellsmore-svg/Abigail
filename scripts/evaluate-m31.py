@@ -107,7 +107,7 @@ def main():
         raise ValueError("Precommitted inputs changed.")
     for case in json.loads(data)["cases"]:
         if not args.case or args.case == case["name"]:
-            with tempfile.TemporaryDirectory() as root:
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as root:
                 evaluate(case, Path(root) / "mind", args)
 
 

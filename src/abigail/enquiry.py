@@ -20,6 +20,7 @@ from datetime import UTC, datetime
 from . import retention
 from .agenda import Agenda, received
 from .boundary import Unavailable, require
+from .files import read_json
 from .intent_store import module
 from .interactive import ADMIN
 from .research_boundary import HARD_LIMITS, validate_candidate
@@ -39,7 +40,7 @@ RELATED = ("parallel", "aligned", "externally_proposed")  # how Ed knows it, whe
 
 def configured(mind) -> dict | None:
     """How to reach Ed, as recorded by setup."""
-    return json.loads(mind.profile.read_text()).get("ed")
+    return read_json(mind.profile).get("ed")
 
 
 class Ed:

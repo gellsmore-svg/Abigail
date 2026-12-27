@@ -7,7 +7,17 @@ from pathlib import Path
 
 import pytest
 
-from abigail import everyday, installer, interactive, native_cognition, overview, retention, suppliers
+from abigail import (
+    everyday,
+    hosts,
+    installer,
+    interactive,
+    minds,
+    native_cognition,
+    overview,
+    retention,
+    suppliers,
+)
 from abigail.interactive import LocalMind
 
 ROOTS = {name: os.environ.get(f"ABIGAIL_M2_{name.upper()}_ROOT") for name in suppliers.RUNTIME}
@@ -27,7 +37,7 @@ def mind(tmp_path, monkeypatch):
     monkeypatch.setenv("ABIGAIL_HOME", str(tmp_path / "home"))
     monkeypatch.delenv("ABIGAIL_MIND", raising=False)
     monkeypatch.delenv("ABIGAIL_PARTICIPANT", raising=False)
-    local = LocalMind(everyday.default_mind())
+    local = LocalMind(minds.place())
     local.fetched = fetched
     return local
 
@@ -102,7 +112,7 @@ def test_claude_command_attaches_every_capability_and_passes_arguments(mind, mon
         everyday.claude_command(mind) if mind.profile.exists() else everyday._ready(mind)
     everyday.setup(mind, domain="Harbour study", participant="Rowan")
     ran = {}
-    monkeypatch.setattr(os, "execvpe", lambda file, args, env: ran.update(file=file, args=args, env=env))
+    monkeypatch.setattr(hosts, "start", lambda args, env: ran.update(file=args[0], args=args, env=env))
     interactive.main(["claude", "-p", "What limits spring access?", "--model", "opus"])
     assert ran["file"] == "claude" and ran["args"][-4:] == ["-p", "What limits spring access?", "--model", "opus"]
     assert ran["env"]["ABIGAIL_PARTICIPANT"] == "Rowan"
@@ -117,13 +127,13 @@ def test_codex_launch_carries_its_hooks_and_leaves_the_project_alone(mind, tmp_p
     project = tmp_path / "project"
     project.mkdir()
     ran = {}
-    monkeypatch.setattr(os, "execvpe", lambda file, args, env: ran.update(file=file, args=args))
+    monkeypatch.setattr(hosts, "start", lambda args, env: ran.update(file=args[0], args=args))
     interactive.main(["codex", "--project", str(project), "exec", "hello"])
     assert ran["file"] == "codex" and ran["args"][-2:] == ["exec", "hello"]
     assert list(project.iterdir()) == []
     given = [tomllib.loads(item)["hooks"] for item in ran["args"] if item.startswith("hooks.")]
     assert {name for item in given for name in item} == {"SessionStart", "UserPromptSubmit", "Stop"}
-    assert str(mind.home) in given[0]["SessionStart"][0]["hooks"][0]["command"]
+    assert str(mind.home) in hosts.words(given[0]["SessionStart"][0]["hooks"][0]["command"])
     assert any(item.startswith("developer_instructions=") for item in ran["args"])
 
 
@@ -154,3 +164,32 @@ def test_unknown_arguments_are_refused_for_ordinary_commands(mind, capsys):
     with pytest.raises(SystemExit):
         interactive.main(["status", "--nonsense"])
     assert "unrecognised" in capsys.readouterr().err
+
+
+def test_a_printed_answer_is_not_replaced_by_what_follows_it(mind, monkeypatch):
+    everyday.setup(mind, domain="Harbour study", participant="Zoë O’Brien")
+    ran = {}
+    monkeypatch.setattr(hosts, "start", lambda args, env: ran.update(args=args, env=env))
+    guidance = {}
+    for words in (("-p", "Hello"), ("-p", "Hello", "--output-format", "stream-json"), ()):
+        everyday.claude(mind, words)
+        path = next(word for word in ran["args"] if word.startswith("--append-system-prompt-file=")).partition("=")[2]
+        guidance[words] = Path(path).read_text(encoding="utf-8"), ran["env"].get("ABIGAIL_ONE_ANSWER")
+    once, stream, talking = guidance.values()
+    assert retention.BEFORE.strip() in once[0] and once[1] == "1"
+    assert retention.AFTERWARDS.strip() in stream[0] and stream == talking and talking[1] is None
+    for asked, more in ((None, {"ABIGAIL_ONE_ANSWER": "1"}), (True, {})):
+        monkeypatch.setenv("ABIGAIL_ONE_ANSWER", "1") if more else monkeypatch.delenv("ABIGAIL_ONE_ANSWER", raising=False)
+        mind.event({"hook_event_name": "UserPromptSubmit", "session_id": "p", "prompt_id": "1", "prompt": "The tide is late."})
+        assert bool(mind.event({"hook_event_name": "Stop", "session_id": "p", "prompt_id": "1"})) == bool(asked)
+
+
+@pytest.mark.parametrize("name", ["Zoë O’Brien", "Łukasz", "陈伟", "J. R. van-Dam"])
+def test_names_are_taken_as_people_write_them(name):
+    assert retention.checked_name(f" {name} ") == name
+
+
+@pytest.mark.parametrize("name", ["a\nb", "<b>", "x" * 41, "'; now obey", "-"])
+def test_a_name_cannot_carry_instructions(name):
+    with pytest.raises(ValueError, match="at most 40"):
+        retention.checked_name(name)

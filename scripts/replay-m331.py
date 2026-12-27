@@ -340,7 +340,7 @@ def cycle(home):
 def main():
     if not ready():
         raise SystemExit("Provide the five pinned products.")
-    with tempfile.TemporaryDirectory() as directory:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
         print(json.dumps(cycle(Path(directory)), indent=2, ensure_ascii=False))
 
 

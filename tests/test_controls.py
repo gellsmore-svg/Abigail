@@ -108,9 +108,10 @@ def test_backup_and_restore_bring_back_the_same_mind(mind, monkeypatch, tmp_path
     key = keep(mind, monkeypatch, "Hana", "The skip comes at eight.")
     file = tmp_path / "saved.tgz"
     controls.backup(mind, file)
-    assert file.stat().st_mode & 0o077 == 0
+    if os.name == "posix":  # on Windows a file gets the access rules of its folder
+        assert file.stat().st_mode & 0o077 == 0
     with tarfile.open(file) as archive:
-        assert sorted(archive.getnames()) == ["events.jsonl", "log/records.jsonl", "profile.json"]
+        assert sorted(archive.getnames()) == ["care.jsonl", "events.jsonl", "log/records.jsonl", "profile.json"]
     with pytest.raises(ValueError, match="already exists"):
         controls.backup(mind, file)
     with pytest.raises(ValueError, match="already holds a mind"):

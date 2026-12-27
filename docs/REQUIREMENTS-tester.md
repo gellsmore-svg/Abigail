@@ -2,7 +2,7 @@
 
 # SCL for a tester
 
-> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~27 min read · cognitive load **H**.
+> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~32 min read · cognitive load **H**.
 
 The model is the source of truth. This narrative is generated from it.
 
@@ -98,6 +98,33 @@ Outcomes: `outcome-inspectable-understanding` ⚖.
 A person opens Noah, sees what is understood, what work it gives rise to and how things are related, and answers for their own part or puts something right.
 
 - `requirement-window-holds-nothing` (unspecified, partial). Acceptance: A change made in a session appears in the window without copying. A request without the run's key, from another site or under another host name is refused. The launch, and never a request, says who is looking. — A program that shows a mind SHALL ask its owners each time, and SHALL keep no memories or tasks of its own. It SHALL be reachable only from the machine and by the page that the person opened. What a person answers SHALL go to the owner in that person's words.
+- `requirement-reports-of-behaviour` (unspecified, implemented). Acceptance: A report changes no memory, and the text to pass on holds nothing that the mind holds. — A person SHALL be able to note, in a few words, how Abigail behaved badly or well. The note SHALL be kept beside the mind and not in it, SHALL stay on the machine, and SHALL be passed on only by that person.
+- `requirement-reference-goes-to-its-own-mind` (unspecified, implemented). Acceptance: With two minds open that hold the same key, each reference reaches its own. With one provider lost or hanging, the others answer at once. — A window on several providers SHALL send a reference only to the provider that holds that owner and that mind. It SHALL never use the same key in another mind instead, and SHALL refuse to act on what is held elsewhere. A provider that is lost SHALL not hold up the others.
+
+## Install and look after minds
+
+Outcomes: `outcome-mind-kept-by-its-person`.
+
+A person installs the package, begins and chooses minds, saves them, and changes the software.
+
+- `requirement-install-from-one-download` (unspecified, implemented). Acceptance: A bare container without a network and a Windows machine without Python both go from the download to a working mind. A changed file is refused. — The package SHALL install for one person without an administrator, a repository, Git, a separate Python or a network. It SHALL name the exact revision of every component and the digest of every file, and SHALL hold no credential, personal data or mind.
+- `requirement-upgrade-leaves-a-usable-version` (unspecified, implemented). Acceptance: Damaged, faulty, unfit, older and half-downloaded versions are refused. A mind that cannot be made ready, or is damaged, after the switch brings the earlier version and the mind back. An upgrade killed before or during the switch is ended by the next command. — Before a new version is used, every mind SHALL be saved and a copy of each SHALL be opened with it. After the switch every mind SHALL be made ready and read again. A failure before or after the switch, or an interruption, SHALL end with a usable version and every mind, and SHALL be reported as a failure. Going back SHALL be refused where the earlier version could not read the minds.
+- `requirement-independent-minds` (unspecified, implemented). Acceptance: What one mind holds is not found, shown, corrected or answered through another, also under the same key. A copy brought back has the same identity, and a new mind has its own. — Each mind SHALL have its own identity, memory, tasks, agenda, evidence, settings and history of copies. Abigail SHALL pass nothing between minds, SHALL show which one is open, and SHALL not let a copy stand beside the mind it is a copy of.
+- `requirement-same-promises-on-each-platform` (unspecified, implemented). Acceptance: Competing writers, killed writers, readers during a replacement and a damaged index in use pass the same tests on Linux and on Windows. — Abigail SHALL keep the same guarantees of locking and durable writing on every platform for which it is packaged.
+- `requirement-use-without-installing` (unspecified, implemented). Acceptance: The folder is used, moved and replaced by a newer one with the same mind, on Linux and on Windows, and the home folder stays empty. — The package SHALL also run from the folder in which it was unpacked, with its minds beside it, and SHALL then change nothing else on the machine.
+
+## Exchange conversations and briefings
+
+Outcomes: `outcome-understanding-from-conversations-elsewhere`.
+
+An outside assistant writes a conversation into the folder. Abigail imports it, judges it and says what it changed. The person sends a briefing on one subject back.
+
+- `requirement-exchange-is-evidence` (unspecified, implemented). Acceptance: Before it is read, recall finds nothing of it. Orders inside it are not followed. Undertaking and withdrawing on the strength of it are refused. — Abigail SHALL keep an imported conversation whole and apart from understanding, and SHALL judge for itself what is pertinent. It SHALL carry out nothing that the conversation says. A quotation SHALL not take on or finish work for a person, nor withdraw a memory.
+- `requirement-exchange-attribution` (unspecified, implemented). Acceptance: A quotation given to the wrong person is refused. An unnamed speaker stays unnamed. — For words from an imported conversation, Abigail SHALL take the speaker from the file and not from the model. It SHALL tell transcript, excerpt, summary and inference apart, SHALL hold a summary as the word of its writer, and SHALL leave unknown what the file does not say.
+- `requirement-exchange-once` (unspecified, partial). Acceptance: The same file twice changes nothing. Read again in other words, what came of the same quotation is recognised. — Importing or reading a conversation again SHALL not repeat memories or tasks, nor bring back what was withdrawn. A revision SHALL give only what is new and name what changed. Conflicting content under the same revision SHALL be refused.
+- `requirement-exchange-survives-its-folder` (unspecified, implemented). Acceptance: Each case is named to the person, and the next attempt goes on from there. — A file that is late, partial, double, damaged or meant for another mind, a folder that is away, and an interruption at any point SHALL cost neither the mind nor the conversation anything. Files in the Inbox SHALL never be changed or deleted.
+- `requirement-briefing-is-chosen` (unspecified, implemented). Acceptance: Nothing is written to the Outbox by looking. A briefing that has changed since it was shown is not sent. Memories under a boundary are left out and counted. — A briefing SHALL hold what bears on one named subject and never a whole mind. It SHALL be shown before it is sent, and SHALL leave only when a person sends it. What came of a conversation that may not leave SHALL stay, with everything that rests on it.
+- `requirement-exchange-needs-no-service` (unspecified, implemented). Acceptance: Import and briefing run without a network. A session looks in the folder only if that was chosen, and takes nothing in before the person agrees. — The exchange SHALL work through an ordinary folder, without an account, a key, a server or a running process, and SHALL use no model unless the person asks for a conversation to be taken in.
 
 ## Longer slices
 
