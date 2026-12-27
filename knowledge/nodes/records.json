@@ -5015,33 +5015,39 @@
     "id": "requirement-boundaries-follow-everything",
     "type": "Requirement",
     "name": "Follow everything that something rests on",
-    "description": "Before anything leaves by itself, whatever rests on something that may not leave SHALL stay, at any distance, by any path, in circles, and through earlier wordings, tasks and their evidence. What cannot be read SHALL stay.",
+    "description": "Before anything leaves by itself, whatever rests on something that may not leave SHALL stay, at any distance, by any path, in circles, and through earlier wordings, tasks and their evidence. What repeats such a thing in much the same words SHALL count like what says so. The result SHALL not depend on the order in which things are looked at. What cannot be read SHALL stay.",
     "status": "partial",
     "metadata": {
       "basis": "derived",
       "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
-      "acceptance": "The result equals a plain search on random graphs. Circles, long chains, corrections made elsewhere and tasks are each covered.",
+      "acceptance": "The result equals a plain search on random graphs with links and likeness mixed, in any order. The files written to the Outbox hold nothing that has to stay.",
       "evidence": [
         "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#What may leave",
-        "abigail-m42-bounds-tests-20261227:tests/test_bounds.py#def test_"
+        "abigail-m42-bounds-tests-20261227:tests/test_bounds.py#def test_",
+        "abigail-m421-bounds-tests-20261227:tests/test_bounds.py#test_what_rests_on_a_repetition_stays_whichever_is_asked_about_first",
+        "abigail-m421-bounds-tests-20261227:tests/test_bounds.py#test_a_task_stays_if_it_rests_on_a_repetition_or_is_one",
+        "abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#What could leave and should not have"
       ],
-      "gaps": "It follows what was recorded and similar words. Something private that is used in quite other words, without saying what it rests on, is not found.",
+      "gaps": "Likeness is of words and not of meaning, and is no guarantee of secrecy. Something private in quite other words, without a recorded link, is not found.",
       "provenance": [
         {
-          "proposal_id": "proposal-08c533a6204bfc6b7fa13b9d",
-          "change_digest": "469214d02ab4608a4281f2f87fc5e75cc7148528db597f7864a9e68b0a5f6ea7",
+          "proposal_id": "proposal-9f7a3b1c95e1b92eef801c57",
+          "change_digest": "5a9cdb6c957fbb6d4b2bdeef1137200375a21fe41b11afc87af4398f85239760",
           "origin": "ai-inferred",
           "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "partial",
           "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
           "evidence": [
             "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#What may leave",
-            "abigail-m42-bounds-tests-20261227:tests/test_bounds.py#def test_"
+            "abigail-m42-bounds-tests-20261227:tests/test_bounds.py#def test_",
+            "abigail-m421-bounds-tests-20261227:tests/test_bounds.py#test_what_rests_on_a_repetition_stays_whichever_is_asked_about_first",
+            "abigail-m421-bounds-tests-20261227:tests/test_bounds.py#test_a_task_stays_if_it_rests_on_a_repetition_or_is_one",
+            "abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#What could leave and should not have"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.2 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.2.1 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": "e1cfeb7956a563b765af700712b6bdc6b2d15b54b17c4f618c891d7cbf4c6c9c"
         }
       ]
     }
@@ -5075,6 +5081,74 @@
             "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows"
           ],
           "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.2 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-one-command-to-begin",
+    "type": "Requirement",
+    "name": "Begin with one command",
+    "description": "On Windows, one command SHALL bring an installed Digital Mind up to date after comparing the download with its checksum, turn on the exchange of the mind that has a folder within careful limits, start it, have it start at sign-in and say whether it works. Run again, it SHALL keep what was set and send nothing twice.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2.1 mandate of 27 December 2026.",
+      "acceptance": "From the released 0.5.0 the command ends with a running process and the same memories and folder. A damaged download changes nothing. A second run keeps a changed limit.",
+      "evidence": [
+        "abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#One command",
+        "abigail-m421-exchange-20261227:docs/exchange.md#By itself"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-9f7a3b1c95e1b92eef801c57",
+          "change_digest": "5a9cdb6c957fbb6d4b2bdeef1137200375a21fe41b11afc87af4398f85239760",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2.1 mandate of 27 December 2026.",
+          "evidence": [
+            "abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#One command",
+            "abigail-m421-exchange-20261227:docs/exchange.md#By itself"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.2.1 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-answer-what-was-taken-in-before",
+    "type": "Requirement",
+    "name": "Answer what was taken in before",
+    "description": "A conversation that was taken in before answers went by themselves SHALL be answered when the person asks, once, without a model and without being imported or read again.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2.1 mandate of 27 December 2026.",
+      "acceptance": "The memories, the conversation and the file are the same before and after. Asking twice sends one answer.",
+      "evidence": [
+        "abigail-m421-worker-tests-20261227:tests/test_worker.py#test_what_was_taken_in_before_is_answered_when_asked_without_reading_it_again",
+        "abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#One command"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-9f7a3b1c95e1b92eef801c57",
+          "change_digest": "5a9cdb6c957fbb6d4b2bdeef1137200375a21fe41b11afc87af4398f85239760",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2.1 mandate of 27 December 2026.",
+          "evidence": [
+            "abigail-m421-worker-tests-20261227:tests/test_worker.py#test_what_was_taken_in_before_is_answered_when_asked_without_reading_it_again",
+            "abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#One command"
+          ],
+          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.2.1 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
           "previous_record_digest": null
         }
       ]

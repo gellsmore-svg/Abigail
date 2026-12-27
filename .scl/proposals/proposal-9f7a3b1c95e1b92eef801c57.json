@@ -1,0 +1,125 @@
+{
+  "title": "M4.2.1: likeness counts like a link, and one command to begin",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m421-report-20261227",
+        "path": "evidence/2026-12-27-m421/REPORT.md",
+        "ref": "10dae97fa8300d2f5925b749be03eaaef628486d"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m421-bounds-tests-20261227",
+        "path": "tests/test_bounds.py",
+        "ref": "10dae97fa8300d2f5925b749be03eaaef628486d"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m421-worker-tests-20261227",
+        "path": "tests/test_worker.py",
+        "ref": "10dae97fa8300d2f5925b749be03eaaef628486d"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m421-exchange-20261227",
+        "path": "docs/exchange.md",
+        "ref": "10dae97fa8300d2f5925b749be03eaaef628486d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-boundaries-follow-everything",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "acceptance": "The result equals a plain search on random graphs with links and likeness mixed, in any order. The files written to the Outbox hold nothing that has to stay.",
+          "evidence": [
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#What may leave",
+            "abigail-m42-bounds-tests-20261227:tests/test_bounds.py#def test_",
+            "abigail-m421-bounds-tests-20261227:tests/test_bounds.py#test_what_rests_on_a_repetition_stays_whichever_is_asked_about_first",
+            "abigail-m421-bounds-tests-20261227:tests/test_bounds.py#test_a_task_stays_if_it_rests_on_a_repetition_or_is_one",
+            "abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#What could leave and should not have"
+          ],
+          "gaps": "Likeness is of words and not of meaning, and is no guarantee of secrecy. Something private in quite other words, without a recorded link, is not found."
+        },
+        "description": "Before anything leaves by itself, whatever rests on something that may not leave SHALL stay, at any distance, by any path, in circles, and through earlier wordings, tasks and their evidence. What repeats such a thing in much the same words SHALL count like what says so. The result SHALL not depend on the order in which things are looked at. What cannot be read SHALL stay."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-one-command-to-begin",
+        "type": "Requirement",
+        "name": "Begin with one command",
+        "description": "On Windows, one command SHALL bring an installed Digital Mind up to date after comparing the download with its checksum, turn on the exchange of the mind that has a folder within careful limits, start it, have it start at sign-in and say whether it works. Run again, it SHALL keep what was set and send nothing twice.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2.1 mandate of 27 December 2026.",
+          "acceptance": "From the released 0.5.0 the command ends with a running process and the same memories and folder. A damaged download changes nothing. A second run keeps a changed limit.",
+          "evidence": [
+            "abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#One command",
+            "abigail-m421-exchange-20261227:docs/exchange.md#By itself"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-one-command-to-begin",
+        "to": "model-install-and-look-after-minds",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-one-command-to-begin-specifies-model-install-and-look-after-minds"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-answer-what-was-taken-in-before",
+        "type": "Requirement",
+        "name": "Answer what was taken in before",
+        "description": "A conversation that was taken in before answers went by themselves SHALL be answered when the person asks, once, without a model and without being imported or read again.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2.1 mandate of 27 December 2026.",
+          "acceptance": "The memories, the conversation and the file are the same before and after. Asking twice sends one answer.",
+          "evidence": [
+            "abigail-m421-worker-tests-20261227:tests/test_worker.py#test_what_was_taken_in_before_is_answered_when_asked_without_reading_it_again",
+            "abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#One command"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-answer-what-was-taken-in-before",
+        "to": "model-converse-by-itself",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-answer-what-was-taken-in-before-specifies-model-converse-by-itself"
+      }
+    }
+  ],
+  "base_revision": "02a2655445e74548506256fd257d846875c4631a94a289aa8d5a2e084f08388e",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "committed",
+  "id": "proposal-9f7a3b1c95e1b92eef801c57",
+  "approval": {
+    "identity": "Claude Opus 5.6, applying the agreed model content under Graham's M4.2.1 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one."
+  },
+  "committed_revision": "b0e2ee99e547680a4fbf06fd0c27fe1cbf91caaf7b3e186519ab3a7d1709d02c"
+}

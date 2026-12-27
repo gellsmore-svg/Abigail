@@ -57,6 +57,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-answer-adds-what-is-needed` (partial) Add what the recipient needs and lacks
 - `requirement-answer-before-consolidation` (partial) Answer before consolidating
 - `requirement-answer-is-what-came-of-it` (implemented) Answer with what came of the conversation
+- `requirement-answer-what-was-taken-in-before` (implemented) Answer what was taken in before
 - `requirement-attention-without-repetition` (partial) Raise what is new, and count the rest
 - `requirement-automatic-pertinent-retention` (partial) Automatic pertinent retention
 - `requirement-autonomous-cognition` (planned) Automatic cognitive retention and progress
@@ -105,6 +106,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-interruption-made-good` (implemented) Make an interruption good
 - `requirement-navigable-understanding` (partial) Make a mind navigable
 - `requirement-no-silent-loss` (implemented) Lose nothing silently
+- `requirement-one-command-to-begin` (implemented) Begin with one command
 - `requirement-one-mind` (partial) One mind across participants
 - `requirement-own-work-is-bounded` (implemented) Carry out work only as far as was allowed
 - `requirement-person-controls-memory` (partial) Let a person correct and withdraw
@@ -263,6 +265,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-answer-adds-what-is-needed-specifies-model-prepare-response` specifies: `requirement-answer-adds-what-is-needed` → `model-prepare-response`
 - `requirement-answer-before-consolidation-specifies-model-harness-cognitive-intervention` specifies: `requirement-answer-before-consolidation` → `model-harness-cognitive-intervention`
 - `requirement-answer-is-what-came-of-it-specifies-model-converse-by-itself` specifies: `requirement-answer-is-what-came-of-it` → `model-converse-by-itself`
+- `requirement-answer-what-was-taken-in-before-specifies-model-converse-by-itself` specifies: `requirement-answer-what-was-taken-in-before` → `model-converse-by-itself`
 - `requirement-attention-without-repetition-specifies-model-harness-cognitive-intervention` specifies: `requirement-attention-without-repetition` → `model-harness-cognitive-intervention`
 - `requirement-automatic-pertinent-retention-specifies-model-reflect-on-evidence` specifies: `requirement-automatic-pertinent-retention` → `model-reflect-on-evidence`
 - `requirement-automatic-pertinent-retention-specifies-model-revisit-understanding` specifies: `requirement-automatic-pertinent-retention` → `model-revisit-understanding`
@@ -357,6 +360,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-interruption-made-good-specifies-model-revisit-understanding` specifies: `requirement-interruption-made-good` → `model-revisit-understanding`
 - `requirement-navigable-understanding-specifies-model-revisit-understanding` specifies: `requirement-navigable-understanding` → `model-revisit-understanding`
 - `requirement-no-silent-loss-specifies-model-revisit-understanding` specifies: `requirement-no-silent-loss` → `model-revisit-understanding`
+- `requirement-one-command-to-begin-specifies-model-install-and-look-after-minds` specifies: `requirement-one-command-to-begin` → `model-install-and-look-after-minds`
 - `requirement-one-mind-specifies-model-establish-understanding` specifies: `requirement-one-mind` → `model-establish-understanding`
 - `requirement-one-mind-specifies-model-revisit-understanding` specifies: `requirement-one-mind` → `model-revisit-understanding`
 - `requirement-own-work-is-bounded-specifies-model-converse-by-itself` specifies: `requirement-own-work-is-bounded` → `model-converse-by-itself`
