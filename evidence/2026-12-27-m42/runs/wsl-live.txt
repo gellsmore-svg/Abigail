@@ -1,0 +1,46 @@
+  abigail new personal --domain "My own research and projects" --participant YOUR-NAME
+Then read /dev/shm/dm40/lx/soft/current/GETTING-STARTED.md
+By itself: not running
+  With Claude Code. An answer holds what was exchanged there.
+Starts when you sign in here. In WSL that is when the distribution starts, and Windows does not start it by itself.
+By itself: not running
+  With Claude Code. An answer holds what was exchanged there.
+  In the last day: 0 of at most 20 sessions, 0 tokens
+  Starts when you sign in: yes
+  Needs you: It is turned on, and does not run at present. 'abigail exchange start' starts it.
+[Unit]
+Description=Digital Mind: conversations from elsewhere, for wslboat
+
+[Service]
+ExecStart="/dev/shm/dm40/lx/soft/current/python/bin/python3" "-I" "-X" "utf8" "/dev/shm/dm40/lx/soft/current/abigail.py" "--mind" "/dev/shm/dm40/lx/minds/minds/wslboat" "exchange" "worker"
+Environment="PATH=…"
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target
+By itself: waiting for something to arrive
+  With Claude Code. An answer holds what was exchanged there.
+  In the last day: 0 of at most 20 sessions, 0 tokens
+  Starts when you sign in: yes
+16:48:00
+16:49:28
+45
+By itself: not running
+By itself: waiting for something to arrive
+  With Claude Code. An answer holds what was exchanged there.
+  In the last day: 1 of at most 20 sessions, 98,657 tokens
+  Starts when you sign in: yes
+ 7.1 30764 /dev/shm/dm40/lx/soft/current/python/bin/python3 -I -X utf8 /dev/shm/dm40/lx/soft/current/abigail.py --mind /dev/shm/dm40/lx/minds/minds/wslboat exchange worker
+No longer starts by itself.
+By itself: waiting for something to arrive
+  With Claude Code. An answer holds what was exchanged there.
+  In the last day: 1 of at most 20 sessions, 98,657 tokens
+  Starts when you sign in: no
+Stopped.
+By itself: not running
+  With Claude Code. An answer holds what was exchanged there.
+  In the last day: 1 of at most 20 sessions, 98,657 tokens
+  Starts when you sign in: no
+  Needs you: It is turned on, and does not run at present. 'abigail exchange start' starts it.
+inactive

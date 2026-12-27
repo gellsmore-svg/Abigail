@@ -34,6 +34,7 @@ from . import (
     retention,
     suppliers,
     tasks,
+    worker,
 )
 from .attention import attend, lately, read
 
@@ -241,12 +242,38 @@ class View:
             keys = exchange.drawn(self.mind, row["key"])
             row["memories"] = [self._memory(memory) for memory in read(self.mind, keys)]
             row["tasks"] = [{"ref": refs.of(self.mind, "task", task, service="jethro"), "says": what} for task, what in exchange.tasks_of(self.mind, row["key"])]
+            if answer := briefing.answered(self.mind, row):
+                row["answer"] = {"at": answer["at"], "file": answer["file"] + ".md", "published": answer["published"], "something": answer["something"],
+                                 "left_out": answer["left_out"], "text": briefing.written(briefing.content(self.mind, answer["id"]))}
+            row |= {name: value for name, value in worker.told(self.mind, row).items() if name in ("processing", "taken_in_by")}
         return found
 
     def take_in(self) -> dict:
         """Import what waits in the folders. No model is used, so nothing is understood by this yet."""
         done = exchange.take_in(self.mind)
         return {"imported": sum(len(row["imported"]) for row in done), "problems": [text for row in done for text in row["problems"]], **self.exchange()}
+
+    def steer(self, action: str, state: str = "") -> dict:
+        """Start, stop, pause or resume what goes by itself, or have it try again what was left."""
+        if action in ("pause", "resume"):
+            worker.configure(self.mind, paused=action == "pause")
+        elif action in ("start", "stop", "retry"):
+            getattr(worker, action)(self.mind)
+        elif action == "at-login":
+            worker.set_at_login(self.mind, state == "on")
+        else:
+            raise ValueError("action must be one of: start, stop, pause, resume, retry, at-login")
+        return self.exchange()
+
+    def arrange(self, settings: str) -> dict:
+        """Change how it goes by itself, given as JSON. What is not named stays."""
+        settings = json.loads(settings)
+        allowed = ("on", "host", "fallback", "answer", "returns", "never", "sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day")
+        if not isinstance(settings, dict) or set(settings) - set(allowed):
+            raise ValueError("Only these can be set here: " + ", ".join(allowed))
+        worker.configure(self.mind, **settings)
+        exchange.refresh(self.mind)
+        return self.exchange()
 
     def brief(self, about: str, to: str = "", changes: str = "") -> dict:
         """What a briefing would hold. Nothing leaves."""
@@ -267,7 +294,7 @@ class View:
 
 ANSWERS = {"accept": "undertake", "decline": "decline", "later": "defer", "begin": "begin", "done": "done", "enough": "realised",
            "still enough": "still enough", "release": "release", "that was misread": "misread"}
-OPS = ("hello", "understanding", "work", "look", "around", "answer", "correct", "report", "exchange", "take_in", "brief", "send")
+OPS = ("hello", "understanding", "work", "look", "around", "answer", "correct", "report", "exchange", "take_in", "brief", "send", "steer", "arrange")
 
 
 def respond(view: View, line: str) -> dict:

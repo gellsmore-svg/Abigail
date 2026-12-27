@@ -1,0 +1,380 @@
+{
+  "title": "M4.2: take conversations in and answer them without being asked",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m42-report-20261227",
+        "path": "evidence/2026-12-27-m42/REPORT.md",
+        "ref": "c8a0486971dce37ea25f33bf2a89ddbb538228d2"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m42-exchange-20261227",
+        "path": "docs/exchange.md",
+        "ref": "c8a0486971dce37ea25f33bf2a89ddbb538228d2"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m42-worker-tests-20261227",
+        "path": "tests/test_worker.py",
+        "ref": "c8a0486971dce37ea25f33bf2a89ddbb538228d2"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m42-bounds-tests-20261227",
+        "path": "tests/test_bounds.py",
+        "ref": "c8a0486971dce37ea25f33bf2a89ddbb538228d2"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-converse-by-itself",
+        "type": "Model",
+        "name": "Converse through the folder by itself",
+        "interaction": [
+          "human-system"
+        ],
+        "description": "Once a person has turned it on, a conversation that arrives is taken in by the chosen AI host and answered, and nobody has to act on the computer that holds the mind.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "gaps": "Shown live with invented conversations on Windows and WSL. A genuine conversation with ChatGPT and a folder that a company keeps in step have not been part of it.",
+          "evidence": [
+            "abigail-m42-exchange-20261227:docs/exchange.md#By itself",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows"
+          ]
+        },
+        "steps": [
+          {
+            "from": "actor-outside-assistant",
+            "to": "system-exchange-folder",
+            "message": "Writes a conversation"
+          },
+          {
+            "from": "system-exchange-folder",
+            "to": "system-abigail",
+            "message": "Shows that a whole file is there"
+          },
+          {
+            "from": "system-abigail",
+            "to": "system-exchange-folder",
+            "message": "Publishes a receipt, and an answer from what was kept"
+          },
+          {
+            "from": "system-exchange-folder",
+            "to": "actor-outside-assistant",
+            "message": "Gives the answer, and the talk goes on"
+          },
+          {
+            "from": "system-abigail",
+            "to": "actor-context-participant",
+            "message": "Says how it stands and what needs a person"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-converse-by-itself",
+        "to": "outcome-understanding-from-conversations-elsewhere",
+        "rationale": "It makes the way there and back possible without work at the computer.",
+        "id": "model-converse-by-itself-serves-outcome-understanding-from-conversations-elsewhere"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-converse-by-itself",
+        "to": "actor-context-participant",
+        "rationale": "Takes part in the conversation that goes by itself.",
+        "id": "model-converse-by-itself-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-converse-by-itself",
+        "to": "actor-outside-assistant",
+        "rationale": "Takes part in the conversation that goes by itself.",
+        "id": "model-converse-by-itself-involves-actor-outside-assistant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-converse-by-itself",
+        "to": "system-exchange-folder",
+        "rationale": "Takes part in the conversation that goes by itself.",
+        "id": "model-converse-by-itself-involves-system-exchange-folder"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-converse-by-itself",
+        "to": "system-abigail",
+        "rationale": "Takes part in the conversation that goes by itself.",
+        "id": "model-converse-by-itself-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-exchange-waits-without-a-model",
+        "type": "Requirement",
+        "name": "Use no model while waiting",
+        "description": "While nothing new has arrived, the exchange SHALL use no model and next to no processor time. Sessions and tokens in a day, minutes in a session and attempts at a conversation SHALL be limited, and the person SHALL be able to set the limits.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "acceptance": "Waiting is measured on both systems. When the allowance is used up, nothing more is taken in and the person is told when it goes on.",
+          "evidence": [
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_waiting_uses_no_host_and_does_not_open_the_mind",
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_day_takes_no_more_than_was_allowed",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-exchange-waits-without-a-model",
+        "to": "model-converse-by-itself",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-exchange-waits-without-a-model-specifies-model-converse-by-itself"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-exchange-goes-on-after-failures",
+        "type": "Requirement",
+        "name": "Go on after an interruption, once",
+        "description": "After a restart, a crash, a lost network, a limit or a failed host the exchange SHALL go on from the last part that was finished, and SHALL neither take in nor answer a conversation twice. What keeps failing SHALL be left, with its reason, until a person acts.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "acceptance": "A process killed in a session, a duplicate file and a host that stops half way each end with one reading and one answer. A session that was left behind can change nothing.",
+          "evidence": [
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_crash_in_the_middle_counts_and_is_made_good",
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_session_that_was_left_behind_can_change_nothing",
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_conversation_that_keeps_failing_is_left_to_a_person",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows"
+          ],
+          "gaps": "A real loss of the network, a real usage limit and a restart of Windows were simulated and not lived through."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-exchange-goes-on-after-failures",
+        "to": "model-converse-by-itself",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-exchange-goes-on-after-failures-specifies-model-converse-by-itself"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-hosts-share-one-contract",
+        "type": "Requirement",
+        "name": "Give every host the same task and the same tools",
+        "description": "For a conversation that is taken in by itself, each host SHALL receive the same request, the same tools and the same limits, and no others that reach files, commands, the network or a connected account. Whether it is done SHALL be read from the mind. Another host SHALL be used only if the person named it, and that SHALL be said.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "acceptance": "The same mind is carried on by Claude Code and by Codex in turn on native Windows. A host that fails is replaced by the named one, and the receipt says so.",
+          "evidence": [
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_both_hosts_are_given_the_same_and_nothing_else",
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_another_host_goes_on_only_if_it_was_named_and_that_is_said",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#Codex on native Windows"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-hosts-share-one-contract",
+        "to": "model-converse-by-itself",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-hosts-share-one-contract-specifies-model-converse-by-itself"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-answer-is-what-came-of-it",
+        "type": "Requirement",
+        "name": "Answer with what came of the conversation",
+        "description": "An answer SHALL name the conversation it belongs to, and SHALL hold what is new because of it: understanding, corrections, what does not fit, questions, and work, with suggestions to people kept apart from what they agreed to. It SHALL be made from what was recorded and not from what a model says at the end. Where nothing came of it, it SHALL say so and no more.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "acceptance": "What was said there before is not repeated. Small talk is acknowledged in one line. A correction is given with its earlier wording.",
+          "evidence": [
+            "abigail-m42-exchange-20261227:docs/exchange.md#By itself",
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_correction_from_there_is_read_again_and_answered_as_a_correction",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-answer-is-what-came-of-it",
+        "to": "model-converse-by-itself",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-answer-is-what-came-of-it-specifies-model-converse-by-itself"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-boundaries-follow-everything",
+        "type": "Requirement",
+        "name": "Follow everything that something rests on",
+        "description": "Before anything leaves by itself, whatever rests on something that may not leave SHALL stay, at any distance, by any path, in circles, and through earlier wordings, tasks and their evidence. What cannot be read SHALL stay.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "acceptance": "The result equals a plain search on random graphs. Circles, long chains, corrections made elsewhere and tasks are each covered.",
+          "evidence": [
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#What may leave",
+            "abigail-m42-bounds-tests-20261227:tests/test_bounds.py#def test_"
+          ],
+          "gaps": "It follows what was recorded and similar words. Something private that is used in quite other words, without saying what it rests on, is not found."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-boundaries-follow-everything",
+        "to": "model-converse-by-itself",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-boundaries-follow-everything-specifies-model-converse-by-itself"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-own-work-is-bounded",
+        "type": "Requirement",
+        "name": "Carry out work only as far as was allowed",
+        "description": "Abigail SHALL record work that a conversation gives rise to, and SHALL carry it out by itself only within a number of sessions that the person set, which is none unless they change it. What came of it SHALL be told as a further answer.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "acceptance": "With none allowed, the task is recorded and not carried out. With one allowed, one is, and its result is sent once.",
+          "evidence": [
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_work_of_her_own_is_done_only_as_far_as_was_allowed_and_then_told",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-own-work-is-bounded",
+        "to": "model-converse-by-itself",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-own-work-is-bounded-specifies-model-converse-by-itself"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-briefing-is-chosen",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.1 mandate of 27 December 2026.",
+          "acceptance": "Nothing is written to the Outbox by looking. A briefing that has changed since it was shown is not sent. Memories under a boundary are left out and counted.",
+          "evidence": [
+            "abigail-m41-exchange-20261227:docs/exchange.md#What leaves",
+            "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_what_may_not_leave_stays_with_all_that_rests_on_it",
+            "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_the_window_shows_and_sends_exactly_what_was_looked_at",
+            "abigail-m42-exchange-20261227:docs/exchange.md#By itself"
+          ]
+        },
+        "description": "A briefing SHALL hold what bears on one named subject and never a whole mind. It SHALL be shown before it is sent, and SHALL leave only when a person sends it. An answer to a conversation SHALL leave by itself only if a person turned that on for the folder. What came of a conversation that may not leave SHALL stay, with everything that rests on it."
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-exchange-needs-no-service",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.1 mandate of 27 December 2026.",
+          "acceptance": "Import and briefing run without a network. A session looks in the folder only if that was chosen, and takes nothing in before the person agrees.",
+          "evidence": [
+            "abigail-m41-exchange-20261227:docs/exchange.md#The first exchange",
+            "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_a_session_looks_in_the_inbox_only_if_that_was_chosen",
+            "abigail-m42-exchange-20261227:docs/exchange.md#By itself"
+          ]
+        },
+        "description": "The exchange SHALL work through an ordinary folder, without an account, a key or a server. It SHALL start no process and use no model unless the person asks for a conversation to be taken in, or has turned on that it goes by itself."
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "outcome-understanding-from-conversations-elsewhere",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.1 mandate of 27 December 2026.",
+          "measure": "A conversation held elsewhere is taken in, a later one corrects it, and the briefing after that gives the other assistant the corrected understanding, what is open and what is suggested.",
+          "gaps": "Shown with invented conversations. The person who uses it has exchanged a genuine conversation by hand. None has gone the automatic way.",
+          "evidence": [
+            "abigail-m41-report-20261227:evidence/2026-12-27-m41/REPORT.md#The circle, live",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows"
+          ]
+        }
+      }
+    }
+  ],
+  "base_revision": "d76195aab870e3b02634e69baa22479bff76373765accd96e800e87ab46f51aa",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "committed",
+  "id": "proposal-08c533a6204bfc6b7fa13b9d",
+  "approval": {
+    "identity": "Claude Opus 5.6, applying the agreed model content under Graham's M4.2 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one."
+  },
+  "committed_revision": "b425076d81a2871ce8158eb93dc233f5949949e21a14c6ad5cfd85fba36df81b"
+}

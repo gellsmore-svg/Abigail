@@ -3,12 +3,9 @@
 from __future__ import annotations
 
 import json
-import os
-import shutil
 import sys
-from pathlib import Path
 
-from . import briefing, exchange, exchange_format
+from . import briefing, exchange, exchange_format, unattended, worker
 
 STATES = {"new": "new, not taken in yet", "imported": "imported now", "here": "here already", "older": "an older revision", "waiting": "still arriving", "refused": "refused"}
 
@@ -32,11 +29,37 @@ def commands(actions) -> None:
     group.add_argument("--check-at-start", action="store_true", default=None, help="Look in the Inbox whenever a session with this mind starts.")
     group.add_argument("--no-check-at-start", dest="check_at_start", action="store_false")
     add("disconnect", "Forget a folder. Its files stay.", (["name"], {}))
+    how = add("automatic", "Have what arrives taken in and answered by itself, and set how. Without anything, show how it is set.",
+              (["state"], {"nargs": "?", "choices": ("on", "off")}), (["--host"], {"choices": tuple(unattended.CALLED), "help": "Which AI host does it, with your own sign-in there."}),
+              (["--fallback"], {"action": "append", "choices": (*unattended.CALLED, "none"), "help": "Another host for when that one cannot be used. Without this, it waits for the first."}),
+              (["--model"], {"action": "append", "metavar": "HOST=MODEL", "help": "A model for one host. HOST= leaves it to the host again."}),
+              (["--returns"], {"choices": ("exchanged", "related"), "help": "What an answer may hold: only what was exchanged through that folder (the usual), or also what this mind holds that is directly tied to it."}),
+              (["--never"], {"action": "append", "metavar": "KEY", "help": "A memory that no answer may hold, nor anything that rests on it. 'none' empties the list."}),
+              (["--sessions-a-day"], {"type": int, "help": "How many sessions of the host a day may take. Usually 20."}),
+              (["--tokens-a-day"], {"type": int, "help": "How many tokens a day may take, as the host counts them. 0 for no such limit."}),
+              (["--minutes"], {"type": int, "help": "How long one session may take. Usually 20."}),
+              (["--attempts"], {"type": int, "help": "How often one conversation is tried before it is left to you. Usually 3."}),
+              (["--own-work-a-day"], {"type": int, "help": "How many sessions a day Abigail may use for tasks she undertook because of a conversation. Usually 0."}),
+              (["--every"], {"type": int, "metavar": "SECONDS", "help": "How often the folder is looked at. Usually 5. This uses no model."}))
+    group = how.add_mutually_exclusive_group()
+    group.add_argument("--answer", action="store_true", default=None, help="Put an answer in the Outbox for every conversation. This is usual.")
+    group.add_argument("--no-answer", dest="answer", action="store_false")
+    add("start", "Turn it on, and start it. It goes on when this terminal closes.")
+    add("stop", "End it. A session that is at work is ended too.")
+    add("pause", "Leave what arrives where it is for now. This stays so after a restart.")
+    add("resume", "Go on after a pause.")
+    add("retry", "Try again what was left or put off, after you have mended the cause.")
+    add("at-login", "Whether it starts when you sign in to this computer.", (["state"], {"choices": ("on", "off")}))
+    add("answer", "Put the answer to what was taken in already in the Outbox, once, without reading it again. No model is used.",
+        (["conversation"], {"nargs": "?", "help": "One conversation, by its key, id or title. Without it, every one that has no answer yet."}))
+    add("check", "Whether everything is in place for it to go by itself: folder, host, sign-in and process. No model is used.")
+    add("log", "What each session did, with a host's own words about a failure.")
+    add("worker", "Do the work in this terminal, until Ctrl-C. 'start' does the same out of sight.", machine=False)
     add("status", "The folders, what waits in them, what was taken in and what was sent.")
     add("inbox", "Look at what waits, and change nothing.")
     add("import", "Take new files into this mind's record. No model is used.")
-    add("process", "Have Abigail take in what was imported. This opens your AI host once.", (["conversation"], {"nargs": "?", "help": "One conversation, by its key, id or title."}),
-        (["--again"], {"action": "store_true", "help": "Read it again, though it was taken in already."}), (["--host"], {"choices": ("claude", "codex")}), machine=False)
+    add("process", "Have Abigail take in now what waits, whether or not it is set to happen by itself.", (["conversation"], {"nargs": "?", "help": "One conversation, by its key, id or title."}),
+        (["--again"], {"action": "store_true", "help": "Read it again, though it was taken in already."}), (["--host"], {"choices": tuple(unattended.CALLED)}))
     add("show", "Read an imported conversation, or a briefing that was sent.", (["name"], {}))
     add("brief", "Show a briefing about one subject. Nothing leaves without --send.", (["--about"], {"required": True, "help": "The subject, in a few telling words."}),
         (["--send"], {"action": "store_true", "help": "Put it in the Outbox."}), (["--changes"], {"action": "store_true", "help": "Only what changed since the last one about exactly this."}),
@@ -66,12 +89,34 @@ def _files(rows: list[dict]) -> list[str]:
 
 def status(mind) -> dict:
     """Everything about this mind's exchanges."""
-    return {"exchanges": exchange.seen(mind), "conversations": exchange.conversations(mind),
+    return {"automatic": worker.status(mind), "exchanges": exchange.seen(mind), "conversations": exchange.conversations(mind),
             "briefings": [{name: row[name] for name in ("id", "to", "about", "at", "published", "file")} for row in briefing.sent(mind)]}
 
 
+def _by_itself(found: dict) -> list[str]:
+    """How it goes by itself, for a person."""
+    chosen = found["settings"]
+    if not chosen["on"]:
+        return ["Nothing is taken in by itself. 'abigail exchange start' changes that."]
+    lines = ["By itself: " + ("paused" if chosen["paused"] else "taking a conversation in now" if found["busy"] else "waiting for something to arrive" if found["running"] else "not running"),
+             f"  With {unattended.CALLED[chosen['host']]}" + (f", or else {' or '.join(unattended.CALLED[name] for name in chosen['fallback'])}" if chosen["fallback"] else "")
+             + (f". An answer holds {'what was exchanged there' if chosen['returns'] == 'exchanged' else 'what was exchanged there and what is directly tied to it'}." if chosen["answer"] else ". No answer is sent."),
+             f"  In the last day: {found['last_day']['sessions']} of at most {chosen['sessions_a_day']} sessions, {found['last_day']['tokens']:,} tokens" + (f" of at most {chosen['tokens_a_day']:,}" if chosen["tokens_a_day"] else ""),
+             "  Starts when you sign in: " + ("yes" if found["at_login"] else "no")]
+    return lines + [f"  Problem: {text}" for text in found["problems"]] + [f"  Needs you: {text}" for text in found["attention"]]
+
+
+def _log(found: dict) -> str:
+    lines = []
+    for row in found["sessions"]:
+        lines.append(f"{row['at'][:16].replace('T', ' ')}  {unattended.CALLED[row['host']]}, {row['kind']}: {row['about']}  ({row['seconds']} s, {row['tokens']:,} tokens)\n    {row['outcome']}")
+        lines += [f"    Its own words: {row['detail']}"] if row["detail"] else []
+        lines += ["    " + line for line in (row["said"] or "").splitlines() if line.strip()]
+    return "\n".join(lines) or "No session was started yet."
+
+
 def _written(found: dict) -> str:
-    lines = [] if found["exchanges"] else ["No folder is connected to this mind."]
+    lines = [*_by_itself(found["automatic"]), ""] if found["exchanges"] else ["No folder is connected to this mind."]
     for row in found["exchanges"]:
         lines += [f"{row['exchange']}: {row['folder']}" + (" (looked at when a session starts)" if row["check_at_start"] else ""), *(f"  Problem: {text}" for text in row["problems"])]
         waiting = [item for item in row["files"] if item["state"] not in ("here", "older")]
@@ -82,39 +127,129 @@ def _written(found: dict) -> str:
         state = f"taken in, {row['drawn']} memories came of it" if row["status"] == "processed" else "imported, and not taken in yet: 'abigail exchange process'"
         lines.append(f"  {row['title'] or row['id']} [{row['platform']}, {row['contributions']} contributions, revision {row['revision']}; {row['key']}]\n      {state}")
     if found["briefings"]:
-        lines += ["", "Briefings", *(f"  {row['about']} [{row['at'][:16].replace('T', ' ')}, to {row['to']}; {row['id']}]" + ("" if row["published"] else " still to be written to the Outbox") for row in found["briefings"][:20])]
+        lines += ["", "Briefings and answers", *(f"  {row['about']} [{row['at'][:16].replace('T', ' ')}, to {row['to']}; {row['id']}]" + ("" if row["published"] else " still to be written to the Outbox") for row in found["briefings"][:20])]
     return "\n".join(lines)
 
 
-def process(mind, conversation: str | None, again: bool, host: str | None) -> None:
-    """Open the person's AI host once, to take in what waits. Nothing is started when nothing waits."""
-    from . import everyday
-
+def process(mind, conversation: str | None, again: bool, host: str | None, say=print) -> list[dict]:
+    """Take in now what waits, one session for each conversation, in the same way as when it happens by itself."""
     for row in exchange.take_in(mind):
-        for text in row["problems"]:
-            print(f"{row['exchange']}: {text}", file=sys.stderr)
-        for line in _files([item for item in row["files"] if item["state"] in ("refused", "waiting")]):
-            print(line, file=sys.stderr)
+        for text in [*(f"{row['exchange']}: {text}" for text in row["problems"]), *_files([item for item in row["files"] if item["state"] in ("refused", "waiting")])]:
+            print(text, file=sys.stderr)
     if again and not conversation:
         raise ValueError("Name the conversation to read again.")
-    waiting = [row for row in exchange.conversations(mind) if row["status"] == "imported"]
-    ask = exchange.PROMPT
+    keys = [row["key"] for row in reversed(exchange.conversations(mind)) if row["status"] == "imported"]
     if conversation:
         key = exchange.named(mind, conversation)
-        if not again and key not in [row["key"] for row in waiting]:
-            print("That conversation was taken in already. With --again Abigail reads it anew.")
-            return
-        ask += f" Take in only the conversation {key}: call exchange_next first with conversation '{key}'" + (" and again true." if again else ".")
-    elif not waiting:
-        print("Nothing waits to be taken in.")
-        return
-    host = host or next((name for name in ("claude", "codex") if shutil.which(name)), None)
+        if again:
+            if worker.busy(mind):
+                raise ValueError("Abigail is taking something in at this moment. Wait until that is done.")
+            exchange.unread(mind, key)
+        elif key not in keys:
+            say("That conversation was taken in already. With --again Abigail reads it anew.")
+            return []
+        keys = [key]
+    elif not keys:
+        say("Nothing waits to be taken in.")
+        return []
+    chosen = worker.settings(mind)
+    host = host or chosen["host"] or next((name for name in unattended.CALLED if unattended.hosts.find(name)), None)
     if host is None:
         raise ValueError("Neither Claude Code nor Codex was found here. In another host, ask Abigail to take in the exchange.")
-    if host == "claude":
-        everyday.claude(mind, ["-p", ask])
-    else:
-        everyday.codex(mind, ["exec", "--skip-git-repo-check", ask], Path.cwd())
+    chosen = {**chosen, "host": host, "fallback": []}
+    with worker.Journal(mind).changing() as held:  # whoever asks now does not want to wait for a time that was set before
+        held["hosts"].pop(host, None)
+        for key in keys:
+            held["tries"].pop(key, None)
+    done, one = [], worker.Worker(mind)
+    for key in keys:
+        say(f"{unattended.CALLED[host]} takes in “{one._row(key)['title'] or key}”. This can take a few minutes.")
+        ended = one.read(key, chosen)
+        if ended["why"] == "busy":
+            raise ValueError("Abigail is taking something in at this moment, in another session. 'abigail exchange status' shows when that is done.")
+        if not ended["done"]:
+            raise ValueError(worker._why(ended["why"], host) + (f" It said: {ended['detail'][:300]}" if ended.get("detail") else ""))
+        if chosen["on"] and chosen["answer"] and (made := one._answer(key, chosen)):
+            ended["answer"] = made["file"]
+        say("\n".join(filter(None, [ended["said"], f"Answer: {ended['answer']}" if ended.get("answer") else ""])))
+        done.append(ended)
+    return done
+
+
+def answer(mind, conversation: str | None) -> list[dict]:
+    """Answer what was taken in and has no answer, such as from before answers went by themselves."""
+    chosen, rows = worker.settings(mind), exchange.conversations(mind)
+    if conversation:
+        key = exchange.named(mind, conversation)
+        rows = [row for row in rows if row["key"] == key]
+        if rows[0]["status"] != "processed":
+            raise ValueError("That conversation was not taken in yet. 'abigail exchange process' does that.")
+    done = []
+    for row in reversed(rows):
+        if row["status"] != "processed" or row["exchange"] not in exchange.endpoints(mind):
+            continue
+        before = briefing.answered(mind, row)
+        if before and before["published"] and not conversation:
+            continue
+        made = briefing.send_answer(mind, row["key"], returns=chosen["returns"], without=chosen["never"], whole=True)
+        exchange.receipts(mind, row["key"])
+        done.append({**made, "conversation": row["title"] or row["id"], "status": "was answered already" if before and before["published"] else made["status"]})
+    return done
+
+
+def check(mind) -> dict:
+    """Whether a conversation that arrives now would be taken in and answered, and if not, why."""
+    found, wrong = worker.status(mind), []
+    chosen, folders = found["settings"], exchange.seen(mind)
+    told = {}
+    for name in filter(None, [chosen["host"], *chosen["fallback"]]):
+        there = unattended.hosts.find(name) is not None
+        told[name] = {"found": there, "signed_in": unattended.signed_in(name) if there else None}
+    if not folders:
+        wrong.append("No folder is connected to this mind.")
+    wrong += [f"{row['exchange']}: {text}" for row in folders for text in row["problems"]]
+    if not chosen["on"]:
+        wrong.append("It is not turned on. 'abigail exchange start' does that.")
+    elif chosen["paused"]:
+        wrong.append("It is paused. 'abigail exchange resume' goes on.")
+    if chosen["on"] and not found["running"]:
+        wrong.append("The process does not run. 'abigail exchange start' starts it.")
+    usable = [name for name, row in told.items() if row["found"] and row["signed_in"] is not False]
+    if told and not usable:
+        wrong.append(f"{' and '.join(unattended.CALLED[name] for name in told)} cannot be used: not found here, or not signed in.")
+    notes = [f"{unattended.CALLED[name]} {'was not found here' if not row['found'] else 'is not signed in'}." for name, row in told.items() if usable and name not in usable]
+    return {"ready": not wrong, "wrong": wrong, "notes": notes + [text for text in found["problems"] + found["attention"] if text not in wrong], "running": found["running"], "at_login": found["at_login"], "hosts": told,
+            "folders": [row["folder"] for row in folders], "limits": {name: chosen[name] for name in ("sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day")}, "last_day": found["last_day"]}
+
+
+def _checked(found: dict) -> str:
+    limits = found["limits"]
+    lines = ["Ready. What arrives is taken in and answered." if found["ready"] else "Not ready."]
+    lines += [f"  Wrong: {text}" for text in found["wrong"]] + [f"  Note: {text}" for text in found["notes"]]
+    lines += [f"  Folder: {place}" for place in found["folders"]]
+    lines += [f"  {unattended.CALLED[name]}: " + ("not found" if not row["found"] else {True: "signed in", False: "not signed in", None: "does not say whether it is signed in"}[row["signed_in"]]) for name, row in found["hosts"].items()]
+    return "\n".join([*lines, f"  A day takes at most {limits['sessions_a_day']} sessions" + (f" and {limits['tokens_a_day']:,} tokens" if limits["tokens_a_day"] else "")
+                      + f". So far: {found['last_day']['sessions']} and {found['last_day']['tokens']:,}.", "  Starts when you sign in: " + ("yes" if found["at_login"] else "no")])
+
+
+def _automatic(mind, args) -> dict:
+    """Change what was named, and nothing else."""
+    changes = {name: getattr(args, name) for name in ("host", "returns", "answer", "sessions_a_day", "minutes", "attempts", "own_work_a_day", "every") if getattr(args, name) is not None}
+    if args.state:
+        changes["on"] = args.state == "on"
+    if args.fallback:
+        changes["fallback"] = [name for name in args.fallback if name != "none"]
+    if args.never:
+        held = [] if "none" in args.never else worker.settings(mind)["never"]
+        changes["never"] = list(dict.fromkeys([*held, *(key.split("@")[0].rsplit("/", 1)[-1] for key in args.never if key != "none")]))
+    if args.model:
+        changes["model"] = [tuple(text.partition("=")[::2]) for text in args.model]
+    if args.tokens_a_day is not None:
+        changes["tokens_a_day"] = args.tokens_a_day or None
+    if changes:
+        worker.configure(mind, **changes)
+        exchange.refresh(mind)
+    return worker.status(mind)
 
 
 def execute(mind, args) -> None:
@@ -148,8 +283,34 @@ def execute(mind, args) -> None:
             sys.exit(1)
         return None
     if action == "process":
-        os.environ.pop("ABIGAIL_ONE_ANSWER", None)
-        return process(mind, args.conversation, args.again, args.host)
+        done = process(mind, args.conversation, args.again, args.host, (lambda text: print(text, file=sys.stderr)) if machine else print)
+        return tell([{name: row.get(name) for name in ("key", "host", "tokens", "seconds", "said", "answer")} for row in done]) if machine else None
+    if action == "answer":
+        done = answer(mind, args.conversation)
+        return tell(done, "\n".join(f"“{row['conversation']}”: {row['status']}. {row['file']}" for row in done) or "Everything that was taken in has its answer.")
+    if action == "check":
+        tell(found := check(mind), _checked(found))
+        return None if found["ready"] else sys.exit(1)
+    if action == "automatic":
+        found = _automatic(mind, args)
+        return tell(found, "\n".join(_by_itself(found)))
+    if action == "worker":
+        return print(worker.serve(mind))
+    if action in ("start", "stop", "pause", "resume", "retry", "at-login"):
+        if action == "at-login":
+            done = worker.set_at_login(mind, args.state == "on")
+        elif action in ("pause", "resume"):
+            worker.configure(mind, paused=action == "pause")
+            done = {"status": "paused" if action == "pause" else "goes on"}
+        else:
+            done = getattr(worker, action)(mind)
+        if action == "start":
+            exchange.refresh(mind)
+        found = {**done, "automatic": worker.status(mind)}
+        return tell(found, "\n".join([done["status"][:1].upper() + done["status"][1:] + ".", *_by_itself(found["automatic"])]))
+    if action == "log":
+        found = worker.status(mind)
+        return tell(found["sessions"], _log(found))
     if action == "show":
         if args.name.startswith("brief-"):
             found = briefing.content(mind, args.name)

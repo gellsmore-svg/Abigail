@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import threading
 from contextlib import contextmanager
 from dataclasses import replace
@@ -71,6 +72,9 @@ def _text(value, name: str, limit: int = TEXT) -> str:
 def mark(value) -> str:
     """A short mark that differs when the value does."""
     return hashlib.sha256(json.dumps(value, ensure_ascii=False).encode()).hexdigest()[:10]
+
+
+ANSWERED = re.compile(r"abigail:\S+ answers it\.")  # how that is recorded, which says nothing to a person
 
 
 class Tasks:
@@ -279,7 +283,7 @@ class Tasks:
         With ``same_as``, it is a task that is already held, and has become pertinent in another way. Work that looks like a
         task already held is not recorded until ``same_as`` or ``distinct_because`` says which it is.
         """
-        from .exchange import heard, owner
+        from .exchange import heard, owner, worked_on
 
         what, because = _text(what, "what"), _text(because, "because")
         serves, enough_when = _text(serves, "serves"), _text(enough_when, "enough_when")
@@ -331,6 +335,7 @@ class Tasks:
                 self._pertinent(task, participant, intent if further else None, because, rests_on, respects, awaits, len(people) > 1, existing)
             if found:
                 self._realise(task, ME, because, found, rests_on, None)
+            worked_on(self.mind, visible, task)
         return {"status": "added to" if existing else "recorded", **self.describe(task)}
 
     def _pertinent(self, task, participant, intent, because, evidence, respects, awaits, together, existing):
@@ -473,6 +478,8 @@ class Tasks:
     def change(self, task, change, because, turn=None, who="abigail", quote=None, what=None, found=None, evidence=None,
                waits_for=None, awaits=None, enough_for=None, by_hand=None):
         """Record one thing that happened to a task. A person's part needs that person's own words."""
+        from .exchange import worked_on
+
         if change not in CHANGES:
             raise ValueError("change must be one of: " + ", ".join(CHANGES))
         because = _text(because, "because")
@@ -557,6 +564,7 @@ class Tasks:
                     raise ValueError(f"{self._name(others[0])} undertook this. Suggest that it is no longer needed, and let them say.")
                 for name in {row["context"]["participant"] for row in self._assessments(task)}:
                     self._assess(task, name, because, [], "unnecessary")
+            worked_on(self.mind, visible, task)
         if visible is not None:
             from .attention import witnessed
 
@@ -735,6 +743,28 @@ class Tasks:
         source = self.held["tasks"][task]["origin"]["source"]
         return [str(ref) for ref, kind in self._references(task) if kind == "arises_from"] or ([str(refs.parse(source))] if refs.written(source) else [])
 
+    def behind_task(self, task) -> tuple[set[str], set[str]]:
+        """All that a task ever cited, came from, found or waited for, whether or not it still does, and the tasks it came after."""
+        held, cited, others = self.held, set(self._cited_before(task)) | set(self.arose_from(task)), set()
+        for rel in self._ever(task):
+            if rel["target"] in held["references"]:
+                cited.add(str(replace(self._thing(held["references"][rel["target"]]), revision=rel["detail"].get("revision"))))
+            elif rel["target"] in held["tasks"]:
+                others.add(rel["target"])
+            cited |= {text for text in rel["detail"].get("rests_on", []) if refs.written(text)}
+            if rel["kind"] == "evidenced_by" and (row := held["results"].get(rel["target"]) or held["runs"].get(rel["target"])):
+                cited |= {text for text in row.get("evidence") or [] if refs.written(text)}
+        for row in held["conditions"].values():
+            if row["task_id"] == task and (key := row["when"].get("ref")):
+                cited.add(key if refs.written(key) else self._memory(key))
+        for note in self.questions(task):
+            cited |= {text for row in note["reasons"] for text in row["evidence"] or [] if refs.written(text)}
+        return cited, others
+
+    def said_of(self, task) -> list[str]:
+        """What was written about a task in free words: how it was ever worded, why it was judged so, and what was found."""
+        return [*self.wordings(task), *(row["because"] for row in self._assessments(task) if row["because"]), *(row["found"] for row in self.results(task) if row["found"])]
+
     def _as_it_now_stands(self, task) -> list[str]:
         """The same grounds at their present revisions, once someone has looked at them again."""
         cited = [refs.mine(self.mind, text, "memory") for text in self.cited(task)]
@@ -838,7 +868,7 @@ class Tasks:
                    if row["task_id"] == task and row["status"] == "waiting"]
         shown = {
             "task": task, "what": card["task"]["statement"], "standing": self.standing(task), **people,
-            "why": list(dict.fromkeys(row["because"] for row in assessments)),
+            "why": list(dict.fromkeys(ANSWERED.sub("What it waited for has been answered.", row["because"]) for row in assessments)),
             "serves": [held["intents"][rel["target"]]["statement"] for rel in self._active("serves_intent", task)],
             "enough_when": [held["outcomes"][rel["target"]]["statement"] for rel in needed],
             "rests_on": self.grounds(task),

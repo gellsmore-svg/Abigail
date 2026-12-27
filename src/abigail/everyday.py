@@ -175,17 +175,21 @@ def prints_one_answer(arguments) -> bool:
     return bool({"-p", "--print"} & set(arguments)) and not any("stream-json" in word for word in arguments)
 
 
+def allowed(mind: LocalMind, *, unattended: bool = False) -> list[str]:
+    """The tools of Abigail's that no host has to ask about. It is one list for every host. Without a person there, nothing is withdrawn."""
+    return ["recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny", "finish_scrutiny", *([] if unattended else ["withdraw"]),
+            *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide", "task_suggest", "task_change", "task_find",
+            *(["exchange_next"] if exchange.endpoints(mind) else [])]
+
+
 def claude_command(mind: LocalMind, arguments=()) -> list[str]:
     """Claude Code with this mind attached. The person's own settings and servers still apply."""
     once = prints_one_answer(arguments)
     files = mind.claude_files(mind.home / "host" / ("claude-print" if once else "claude"), afterwards=not once, **_ready(mind))
-    allowed = ",".join("mcp__abigail__abigail_" + name for name in
-                       ("recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny",
-                        "finish_scrutiny", "withdraw", *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide",
-                        "task_suggest", "task_change", "task_find", *(["exchange_next"] if exchange.endpoints(mind) else [])))
+    tools = ",".join("mcp__abigail__abigail_" + name for name in allowed(mind))
     # The = forms matter: the host reads a separate word after these options as another value.
     return ["claude", f"--mcp-config={files['mcp']}", f"--settings={files['settings']}",
-            f"--append-system-prompt-file={files['guidance']}", f"--allowedTools={allowed}", *arguments]
+            f"--append-system-prompt-file={files['guidance']}", f"--allowedTools={tools}", *arguments]
 
 
 def claude(mind: LocalMind, arguments) -> None:

@@ -1,0 +1,68 @@
+== windows failures
+ok   two minds each keep something
+ok   a package that was changed after it was built is refused, and 0.6.1 stays in use with both minds
+ok   a version that does not work is refused, and 0.6.1 stays in use with both minds
+ok   a version that cannot open the minds that are here is refused, and 0.6.1 stays in use with both minds
+ok   a download that stopped half way is refused
+ok   an older package is refused
+ok   nothing is left lying about
+failures: all of it, in 62 s
+== windows undone
+ok   two minds each keep something
+ok   a mind that cannot be made ready after the switch brings 0.6.1 and both minds back
+ok   a mind that the new version spoils after the switch brings 0.6.1 and both minds back
+ok   a kill during the switch is reported
+ok   and it is then finished, with both minds
+ok   a lost link is mended
+undone: all of it, in 92 s
+== windows life
+ok   two minds each keep something
+ok   a later session in the same mind is reminded
+ok   the other mind knows nothing of it
+ok   a task is suggested, and not taken on for the person
+ok   an upgrade that is killed leaves the version in use whole
+ok   the same upgrade then succeeds
+ok   the session that was open goes on
+ok   the upgraded mind remembers, and still has its task
+ok   a copy of each mind was made first
+ok   the new version keeps more
+ok   going back keeps what was learned since
+ok   going back is refused when the earlier version could not read the minds
+ok   a copy cannot stand beside the mind it is a copy of
+ok   a lost mind comes back from its copy
+ok   removal asks first
+ok   the software is gone, and the minds are not
+ok   installed again, it finds them
+life: all of it, in 120 s
+== windows portable
+ok   a mind keeps something, and is kept beside the folder
+ok   moved elsewhere, it still knows it
+ok   a newer folder beside it goes on with the same mind
+ok   Noah starts from it too
+ok   nothing was installed, and nothing is in the home folder
+portable: all of it, in 21 s
+== windows exchange
+ok   two minds each keep something
+ok   a conversation is imported once, read once, and understood
+ok   its receipt says so, and the file is still there
+ok   a briefing about it is in the Outbox
+ok   the other mind has nothing of it
+exchange: all of it, in 24 s
+== windows alone
+ok   two minds each keep something
+ok   while it is paused it leaves everything where it is
+ok   what was taken in is answered without anybody asking, and without a host
+ok   a kill is seen
+ok   started again, it does not answer twice
+ok   an upgrade stops it for the moment, and has it go on
+ok   so does going back
+ok   and it ends when the software is removed
+alone: all of it, in 97 s
+== windows earlier
+ok   two minds each keep something
+ok   the command that is replaced while it runs ends well
+ok   0.5.0 goes up to 0.6.1 with both minds
+ok   and back to 0.5.0, with what was learned since
+ok   what goes by itself stayed as it was set, and was not left running under the version that lacks it
+ok   and forth again
+earlier: all of it, in 64 s

@@ -76,7 +76,7 @@ grounded enquiries into the biblical text. It is experimental, and used by few p
 
 - [Install it](INSTALL.md), then see [everyday use](docs/everyday.md).
 - [What it has been shown to do, and where it falls short](evidence/2026-12-27-m41/REPORT.md)
-- [Conversations held elsewhere](docs/exchange.md), for example with ChatGPT: how they reach Abigail, and how a briefing goes back
+- [Conversations held elsewhere](docs/exchange.md), for example with ChatGPT: how they reach Abigail, and how she answers without being asked each time
 - [Platforms and hosts](docs/platforms-and-hosts.md)
 - [Current development direction](BUILD-NEXT.md)
 

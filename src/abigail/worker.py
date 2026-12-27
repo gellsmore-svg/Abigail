@@ -1,0 +1,734 @@
+"""Taking in what other assistants send, and answering it, without anybody having to ask.
+
+One small process for one mind, which a person turns on. It looks at the names and sizes in the Inbox every few seconds. It opens the
+mind only when something there or in the mind has changed, and starts an AI host only when a whole conversation waits. Folders that a
+drive keeps in step, and Windows folders seen from WSL, do not report changes dependably, so they are looked at and not listened to.
+
+What was taken in, what came of it and what was sent stand in the mind's own record, as they do when it is done by hand. Kept beside it, in
+``exchange-worker``, is only how the work went: sessions, failures, and when to try again. Losing that folder loses no understanding.
+
+Only one session reads for a mind at a time. Its tools ask before every call whether it is still that one, so a host that was left
+behind by a crash can change nothing. Another host is used only if the person named one for that, and it goes on where the first stopped.
+"""
+
+from __future__ import annotations
+
+import fcntl
+import os
+import secrets
+import subprocess
+import sys
+import time
+from contextlib import contextmanager, suppress
+from pathlib import Path
+
+from . import exchange, hosts, retention, tasks, unattended
+from .bounds import EXCHANGED, RELATED
+from .files import atomic, exclusive_lock, read_json, remove
+
+DEFAULTS = {
+    "on": False, "paused": False, "host": None, "fallback": [], "models": {}, "answer": True, "done_before": {}, "returns": EXCHANGED, "never": [],
+    "sessions_a_day": 20, "tokens_a_day": None, "minutes": 20, "attempts": 3, "own_work_a_day": 0, "every": 5}
+LIMITS = {"sessions_a_day": (1, 200), "tokens_a_day": (1000, 10**9), "minutes": (1, 120), "attempts": (1, 10), "own_work_a_day": (0, 50), "every": (2, 3600)}
+DAY, SETTLE, KEEP_RUNS = 86400, 3, 200
+AGAIN = {  # seconds before a host is tried again, doubled each time, and the most
+    "limit": (1800, 21600), "network": (60, 3600), "tools": (300, 21600), "missing": (300, 21600), "signed out": (300, 3600), "model": (3600, 21600)}
+
+READ = ("Nobody is watching this session, and nobody will answer you. Take in the conversation {key}, and no other: call exchange_next first with conversation '{key}', and work "
+        "through every part until none is left. Where something of your own rests on an earlier memory, or came to mind because of one, name that memory in grounds or relates. What may be "
+        "told elsewhere is decided by it. The answer to that conversation is put together from what you keep, and what you say at the end is not sent. So if somebody in it asks you something, or "
+        "waits for something you know, keep what you can say to it as your own inference, in full and with its reasons. Record work that has become pertinent, and do not carry it out in this session. If nothing in it matters to this mind, keep nothing. "
+        "At the end say in a few sentences what it changed in what you understand, what does not fit together, and what is open.")
+WORK = ("Nobody is watching this session, and nobody will answer you. You undertook the task {task}. Look at it with task_find, and do now what can be done of it with the tools you have here. "
+        "There is no web and there are no files. Pass turn '{turn}' to every tool that takes one. Quote nobody. Keep what you find as your own inference, with grounds. If it is enough, "
+        "record that with task_change, giving what you found and the evidence. If it is not, or you lack what it needs, say with task_change what it waits for. Take up nothing else.")
+
+
+# --- what a person chose --------------------------------------------------------------------
+
+def settings(mind) -> dict:
+    held = read_json(mind.profile).get("automatic") if mind.profile.is_file() else None
+    return {**DEFAULTS, **(held or {})}
+
+
+def configure(mind, **changes) -> dict:
+    """Change some settings. What is not named stays as it was."""
+    unknown = set(changes) - set(DEFAULTS) - {"model"}
+    if unknown:
+        raise ValueError(f"There is no such setting: {', '.join(sorted(unknown))}.")
+    now, was = settings(mind), settings(mind)
+    if changes.get("on") and not exchange.endpoints(mind):
+        raise ValueError("No folder is connected to this mind. 'abigail exchange connect FOLDER' does that.")
+    for name, text in changes.pop("model", None) or []:
+        if name not in unattended.CALLED:
+            raise ValueError("Give a model as claude=NAME or codex=NAME.")
+        now["models"] = {**{key: value for key, value in now["models"].items() if key != name}, **({name: text} if text else {})}
+    for name, (least, most) in LIMITS.items():
+        if (value := changes.get(name)) is not None and not (type(value) is int and least <= value <= most):
+            raise ValueError(f"{name.replace('_', ' ')} can be {least} to {most}.")
+    for name in [changes.get("host"), *(changes.get("fallback") or [])]:
+        if name is not None and name not in unattended.CALLED:
+            raise ValueError(f"A host is one of: {', '.join(unattended.CALLED)}.")
+    if changes.get("returns", EXCHANGED) not in (EXCHANGED, RELATED):
+        raise ValueError(f"returns is {EXCHANGED!r} or {RELATED!r}.")
+    if any(not retention.KEY.fullmatch(key) for key in changes.get("never") or []):
+        raise ValueError("What is never to leave is given as memory keys, such as u-3bdbe56ed4cbe34f.")
+    now |= changes
+    now["fallback"] = [name for name in dict.fromkeys(now["fallback"]) if name != now["host"]]
+    if now["on"] and not now["host"]:
+        here = [name for name in unattended.CALLED if hosts.find(name)]
+        if len(here) != 1:
+            raise ValueError("Say with --host which one is to do this: claude or codex." if here else "Neither Claude Code nor Codex was found here. Install one and sign in.")
+        now["host"] = here[0]
+    if now["on"] and now["answer"] and not (was["on"] and was["answer"]):
+        # What was taken in before this was not asked to be answered. It is named, since a clock can be put back.
+        now["done_before"] = {row["key"]: row["processed_at"] for row in exchange.conversations(mind) if row["status"] == "processed"}
+    with exclusive_lock(mind.home / "init.lock"):
+        atomic(mind.profile, {**read_json(mind.profile), "automatic": now})
+    if any(now[name] != was[name] for name in ("host", "fallback", "models")):
+        with Journal(mind).changing() as held:  # a failure of the earlier choice says nothing about this one
+            held["hosts"] = {}
+    return now
+
+
+# --- how the work went ----------------------------------------------------------------------
+
+def _folder(mind) -> Path:
+    path = mind.home / "exchange-worker"
+    path.mkdir(mode=0o700, exist_ok=True)
+    return path
+
+
+class Journal:
+    """Sessions, failures and times to try again. It is written before a session starts, so that a crash counts as a try."""
+
+    def __init__(self, mind):
+        self.mind, self.path = mind, mind.home / "exchange-worker" / "state.json"
+
+    def read(self) -> dict:
+        empty = {"runs": [], "tries": {}, "hosts": {}, "work": {}}
+        try:
+            held = read_json(self.path)
+            return {**empty, **held} if isinstance(held, dict) else empty
+        except FileNotFoundError:
+            return empty
+        except ValueError:  # it says only how the work went, so it is begun again rather than stopping the work
+            return empty
+
+    @contextmanager
+    def changing(self):
+        _folder(self.mind)
+        with exclusive_lock(self.path.with_name("state.lock")):
+            held = self.read()
+            yield held
+            held["runs"] = held["runs"][-KEEP_RUNS:]
+            for row in held["runs"][:-20]:
+                row.pop("said", None)
+            atomic(self.path, held)
+
+
+@contextmanager
+def _alone(path: Path, wait: float = 0):
+    """Hold a lock for as long as this lasts, or learn at once that another has it."""
+    with open(path, "a") as lock:
+        until = time.monotonic() + wait
+        while True:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except OSError:
+                if time.monotonic() >= until:
+                    yield False
+                    return
+                time.sleep(0.05)
+        yield True
+
+
+def _held(path: Path) -> bool:
+    """Whether somebody holds that lock. Looking does not take it from anyone."""
+    if not path.exists():
+        return False
+    with open(path, "a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            return False
+        except OSError:
+            return True
+
+
+def running(mind) -> bool:
+    return _held(mind.home / "exchange-worker" / "worker.lock")
+
+
+def busy(mind) -> bool:
+    """Whether a session is reading for this mind that nobody watches."""
+    return _held(mind.home / "exchange-worker" / "run.lock")
+
+
+def worked_for(mind) -> str:
+    """The conversation that the session at work was started for."""
+    return read_json(mind.home / "exchange-worker" / "run.json")["key"]
+
+
+def fenced(mind, run: str, act):
+    """A tool that works only while its session is the one that is meant to be at work."""
+    def call(**arguments):
+        try:
+            mine = read_json(mind.home / "exchange-worker" / "run.json")["id"] == run and busy(mind)
+        except (OSError, ValueError, KeyError):
+            mine = False
+        return act(**arguments) if mine else {"status": "refused", "reason": "This session has ended, and nothing it does counts any more. Stop here."}
+    return call
+
+
+# --- the work ---------------------------------------------------------------------------------
+
+class Worker:
+    """What there is to do for one mind, and doing it, one thing at a time."""
+
+    def __init__(self, mind, *, clock=None, session=None):
+        self.mind, self.clock, self.session = mind, clock or time.time, session or unattended.session
+        self.journal = Journal(mind)
+        self.before, self.changed, self.wake = None, True, 0.0
+        self.problems: list[str] = []
+        self.stopping = lambda: False
+
+    # --- noticing ---
+
+    def signature(self) -> list:
+        """What would differ if there were something new. It opens no file."""
+        seen = []
+        for name, about in exchange.endpoints(self.mind).items():
+            try:
+                with os.scandir(Path(about["folder"]) / exchange.INBOX) as found:
+                    seen.append([name, sorted((entry.name, (state := entry.stat()).st_size, state.st_mtime_ns) for entry in found if exchange._waiting(entry.name))])
+            except OSError:
+                seen.append([name, None])
+        for path in (self.mind.profile, self.mind.log / "records.jsonl", self.journal.path, self.mind.paused):
+            with suppress(OSError):
+                state = path.stat()
+                seen.append([path.name, state.st_size, state.st_mtime_ns])
+        return seen
+
+    def step(self) -> float:
+        """Do at most one thing. How many seconds may pass before the next look."""
+        chosen = settings(self.mind)
+        if not chosen["on"] or chosen["paused"] or self.mind.paused.exists() or not retention.settings(self.mind).get("enabled"):
+            self.before = None
+            return chosen["every"]
+        if (now := self.signature()) != self.before:
+            self.before, self.changed = now, True
+            return min(SETTLE, chosen["every"])  # nothing is read until it has stopped changing
+        if not self.changed and self.clock() < self.wake <= self.clock() + 3600:  # further off than that, the clock was put back
+            return chosen["every"]
+        self.wake = self.clock() + 3600
+        self._look()
+        if (action := self.next(chosen)) is not None:
+            self.do(action, chosen)
+            self.before, self.changed = self.signature(), True  # there may be more to do, such as an answer to what was just taken in
+            return 0
+        self.changed, self.before = False, self.signature()
+        return chosen["every"]
+
+    def _later(self, when: float) -> None:
+        self.wake = min(self.wake, max(when, self.clock() + 1))
+
+    def _look(self) -> None:
+        self.problems = []
+        for row in exchange.take_in(self.mind):
+            self.problems += [f"{row['exchange']}: {text}" for text in row["problems"]]
+            if row["problems"] or any(item["state"] == "waiting" for item in row["files"]):
+                self._later(self.clock() + 20)
+
+    # --- choosing ---
+
+    def next(self, chosen: dict) -> tuple | None:
+        """The next thing to do: an answer that is owed, a conversation that waits, or work that Abigail took on."""
+        now, held = self.clock(), self.journal.read()
+        rows = list(reversed(exchange.conversations(self.mind)))
+        if chosen["answer"]:
+            from . import briefing
+
+            for row in rows:
+                if row["status"] == "processed" and row["exchange"] in exchange.endpoints(self.mind) and self._since(chosen, row) and not briefing.answered(self.mind, row):
+                    if self._may(held, "answer:" + row["key"], row["revision"], now):
+                        return "answer", row["key"]
+        waiting = [row for row in rows if row["status"] == "imported"]
+        ready = []
+        for row in waiting:
+            if exchange.being_read(self.mind, row["key"]):
+                self._later(now + 60)
+            elif self._may(held, row["key"], row["revision"], now):
+                ready.append(row)
+        work = None if ready else self._own_work(held, chosen, rows, now)
+        if not ready and work is None:
+            return None
+        if (room := self.room(held, chosen, now)) > now:
+            self._later(room)
+            return None
+        if self.host(held, chosen, now)[0] is None:
+            return None
+        return ("read", ready[0]["key"]) if ready else ("work", *work)
+
+    @staticmethod
+    def _since(chosen: dict, row: dict) -> bool:
+        """Whether a conversation was taken in after this was turned on."""
+        return chosen["done_before"].get(row["key"]) != row["processed_at"]
+
+    def _may(self, held: dict, name: str, revision: int, now: float) -> bool:
+        tried = held["tries"].get(name)
+        if not tried or tried["revision"] != revision:
+            return True
+        if tried["stopped"]:
+            return False
+        if now < tried["next"] <= now + 120 * 4 ** tried["count"]:
+            self._later(tried["next"])
+            return False
+        return True
+
+    @staticmethod
+    def _counts(row: dict) -> bool:
+        return not (row["why"] in unattended.OF_THE_HOST and not row["tokens"])  # a host that never began has used nothing
+
+    def room(self, held: dict, chosen: dict, now: float) -> float:
+        """When there is room for another session within what a day may take."""
+        lately = [row for row in held["runs"] if row["at"] > now - DAY and self._counts(row)]
+        free = now
+        if len(lately) >= chosen["sessions_a_day"]:
+            free = lately[-chosen["sessions_a_day"]]["at"] + DAY
+        if chosen["tokens_a_day"]:
+            used = 0
+            for row in reversed(lately):
+                used += row["tokens"]
+                if used >= chosen["tokens_a_day"]:
+                    free = max(free, row["at"] + DAY)
+                    break
+        return free
+
+    def host(self, held: dict, chosen: dict, now: float) -> tuple[str | None, str | None]:
+        """The host to use now, and why it is not the preferred one."""
+        because = None
+        for name in filter(None, [chosen["host"], *chosen["fallback"]]):
+            state = held["hosts"].get(name)
+            if state and now < state["until"] <= now + AGAIN[state["why"]][1]:
+                self._later(state["until"])
+            elif state and not state.get("checked") and (state["why"] == "signed out" and unattended.signed_in(name) is False or state["why"] == "missing" and hosts.find(name) is None):
+                self._host_failed(name, state["why"], now)  # seen without starting a session
+                self._later(now + 300)
+            else:
+                if state:  # it may be back, and a session will show that
+                    with self.journal.changing() as again:
+                        again["hosts"][name] = {**state, "checked": True}
+                return name, because
+            because = because or (state["why"] if state else None)
+        return None, because
+
+    def _own_work(self, held: dict, chosen: dict, rows: list[dict], now: float) -> tuple[str, str] | None:
+        """A task that Abigail undertook because of a conversation, if she may carry such work out by herself. Each is tried once as it stands."""
+        if not chosen["own_work_a_day"] or not tasks.begun(self.mind) or not tasks.root(self.mind):
+            return None
+        done = [row for row in held["runs"] if row["at"] > now - DAY and row["kind"] == "work"]
+        if len(done) >= chosen["own_work_a_day"]:
+            self._later(done[-chosen["own_work_a_day"]]["at"] + DAY)
+            return None
+        work = tasks.open_tasks(self.mind)
+        work.catch_up()
+        with work.still():
+            for row in rows:
+                if row["status"] != "processed" or not self._since(chosen, row):
+                    continue
+                for task, _ in exchange.tasks_of(self.mind, row["key"]):
+                    if work.whose(task) == {tasks.ME} and work.standing(task) in ("undertaken", "in progress", "to reconsider") and held["work"].get(task) != self._mark(work, task):
+                        return row["key"], task
+        return None
+
+    @staticmethod
+    def _mark(work, task: str) -> str:
+        return tasks.mark([work.wording(task), sorted(work.cited(task))])
+
+    # --- doing ---
+
+    def do(self, action: tuple, chosen: dict) -> dict | None:
+        kind, key, *more = action
+        if kind == "answer":
+            return self._answer(key, chosen)
+        if kind == "work":
+            return self._carry_out(key, more[0], chosen)
+        return self.read(key, chosen)
+
+    def _answer(self, key: str, chosen: dict, *, further: bool = False) -> dict | None:
+        from . import briefing
+
+        row = self._row(key)
+        try:
+            made = briefing.send_answer(self.mind, key, returns=chosen["returns"], without=chosen["never"], further=further)
+        except Exception as error:  # nothing was sent, and the reason has to be seen
+            self._tried("answer:" + key, row["revision"], chosen, f"The answer could not be made: {error}"[:300])
+            return None
+        with self.journal.changing() as held:
+            held["tries"].pop("answer:" + key, None)
+        exchange.receipts(self.mind, key)
+        return made
+
+    def _row(self, key: str) -> dict:
+        return next(row for row in exchange.conversations(self.mind) if row["key"] == key)
+
+    def _tried(self, name: str, revision: int, chosen: dict, why: str) -> None:
+        """One more failure that is this conversation's own. After as many as were allowed, it waits for a person."""
+        with self.journal.changing() as held:
+            before = held["tries"].get(name)
+            count = 1 + (before["count"] if before and before["revision"] == revision else 0)
+            held["tries"][name] = {"revision": revision, "count": count, "why": why, "stopped": count >= chosen["attempts"], "next": self.clock() + 120 * 4 ** (count - 1)}
+
+    def _host_failed(self, host: str, why: str, now: float) -> None:
+        with self.journal.changing() as held:
+            count = 1 + (held["hosts"].get(host) or {"count": 0})["count"]
+            first, most = AGAIN[why]
+            held["hosts"][host] = {"why": why, "count": count, "until": now + min(most, first * 2 ** (count - 1))}
+
+    def read(self, key: str, chosen: dict) -> dict:
+        """Have one conversation taken in. Whether that is done is seen from the mind's record, and not from what the host says."""
+        before = len(self._state(key)["read"])
+        ended = self._run("read", key, lambda run: READ.format(key=key), chosen)
+        if ended is None:
+            return {"why": "busy"}
+        row, state = self._row(key), self._state(key)
+        done = row["status"] == "processed"
+        with self.journal.changing() as held:
+            if not done and ended["why"] is None:
+                next(one for one in held["runs"] if one["id"] == ended["id"])["why"] = ended["why"] = "unfinished"
+            if done or len(state["read"]) > before:
+                held["tries"].pop(key, None)  # it is getting somewhere
+        if not done and len(state["read"]) == before and ended["why"] not in (*unattended.OF_THE_HOST, "stopped"):
+            self._tried(key, row["revision"], chosen, ended["why"])
+        exchange.receipts(self.mind, key)
+        return {**ended, "done": done}
+
+    def _state(self, key: str) -> dict:
+        return exchange._kept(*self.mind.open(), key + "-state")
+
+    def _carry_out(self, key: str, task: str, chosen: dict) -> dict:
+        work = tasks.open_tasks(self.mind)
+        with self.journal.changing() as held:
+            held["work"][task] = self._mark(work, task)
+        ended = self._run("work", key, lambda run: WORK.format(task=task, turn=exchange.turn_for_work(self.mind, key, task, run)), chosen, task=task)
+        if ended is None or ended["why"] in unattended.OF_THE_HOST:
+            with self.journal.changing() as held:
+                held["work"].pop(task, None)
+            return ended or {"why": "busy"}
+        with self.journal.changing() as held:
+            held["work"][task] = self._mark(tasks.open_tasks(self.mind), task)
+        if chosen["answer"]:
+            self._answer(key, chosen, further=True)
+        return ended
+
+    def _run(self, kind: str, key: str, ask, chosen: dict, **about) -> dict | None:
+        """One session of the host whose turn it is. None if another session is at work."""
+        now, folder = self.clock(), _folder(self.mind)
+        host, because = self.host(self.journal.read(), chosen, now)
+        if host is None:
+            return {"id": None, "why": because or "missing", "host": chosen["host"], "said": ""}
+        with _alone(folder / "run.lock", 2) as mine:
+            if not mine:
+                self._later(now + 15)
+                return None
+            self._interrupted(chosen)
+            row = {"id": secrets.token_hex(8), "at": now, "kind": kind, "key": key, "host": host, "ended": None, "why": None, "tokens": 0, "seconds": 0, **about,
+                   **({"instead_of": chosen["host"], "because": because} if host != chosen["host"] else {})}
+            with self.journal.changing() as held:
+                held["runs"].append(row)
+            atomic(folder / "run.json", {"id": row["id"], "key": key, "host": host})
+            exchange.receipts(self.mind, key)
+            ended = self.session(self.mind, host, ask(row["id"]), row["id"], minutes=chosen["minutes"], model=chosen["models"].get(host), stop=self.stopping)
+            remove(folder / "run.json")
+            with self.journal.changing() as held:
+                row = next(one for one in held["runs"] if one["id"] == row["id"])
+                row |= {"ended": self.clock(), "why": ended.why, "detail": ended.detail, "said": ended.said, "tokens": ended.tokens, "seconds": ended.seconds}
+                if ended.refused:
+                    row["refused_tools"] = ended.refused[:10]
+                if ended.why is None:
+                    held["hosts"].pop(host, None)
+            if ended.why in unattended.OF_THE_HOST:
+                self._host_failed(host, ended.why, self.clock())
+            return dict(row)
+
+    def _interrupted(self, chosen: dict) -> None:
+        """Sessions that a crash cut off. Only whoever holds the lock may say so. Each counts as a try."""
+        with self.journal.changing() as held:
+            lost = [row for row in held["runs"] if row["ended"] is None]
+            for row in lost:
+                row |= {"ended": self.clock(), "why": "interrupted"}
+        rows = {row["key"]: row for row in exchange.conversations(self.mind)}
+        for row in lost:
+            if row["kind"] == "read" and (there := rows.get(row["key"])) and there["status"] == "imported":
+                self._tried(row["key"], there["revision"], chosen, "interrupted")
+
+    def recover(self) -> None:
+        """After a start: settle what was cut off."""
+        with _alone(_folder(self.mind) / "run.lock") as mine:
+            if mine:
+                self._interrupted(settings(self.mind))
+                remove(_folder(self.mind) / "run.json")
+
+
+# --- what is told ---------------------------------------------------------------------------------
+
+def _iso(when: float) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(when))
+
+
+def _why(why: str, host: str | None) -> str:
+    if why == "interrupted":
+        return "The session was cut off, as by a restart of the computer."
+    return unattended.advice(host or "", why) if why in (*unattended.OF_THE_HOST, "time", "unfinished", "stopped", "other") else why
+
+
+def told(mind, row: dict) -> dict:
+    """What a receipt says of how a conversation is getting on. It names no memory and repeats nothing that a host said."""
+    held, chosen, now = Journal(mind).read(), settings(mind), time.time()
+    runs = [one for one in held["runs"] if one["key"] == row["key"] and one["kind"] == "read"]
+    if not chosen["on"] and not runs:
+        return {}
+    found = {}
+    if runs and row["status"] == "processed":
+        last = runs[-1]
+        found["taken_in_by"] = {"host": unattended.CALLED[last["host"]], **({"instead_of": unattended.CALLED.get(last["instead_of"]), "because": _why(last["because"], last["instead_of"])} if last.get("instead_of") else {})}
+    elif row["status"] == "imported":
+        tried, preferred = held["tries"].get(row["key"]), held["hosts"].get(chosen["host"])
+        if runs and runs[-1]["ended"] is None:
+            found["processing"] = {"state": "being taken in", "since": _iso(runs[-1]["at"])}
+        elif tried and tried["revision"] == row["revision"] and tried["stopped"]:
+            found["processing"] = {"state": "stopped, and needs a person", "tries": tried["count"], "why": _why(tried["why"], runs[-1]["host"] if runs else None), "to_go_on": "abigail exchange retry"}
+        elif tried and tried["revision"] == row["revision"]:
+            found["processing"] = {"state": "will be tried again", "tries": tried["count"], "why": _why(tried["why"], runs[-1]["host"] if runs else None), "not_before": _iso(tried["next"])}
+        elif preferred and preferred["until"] > now:
+            found["processing"] = {"state": "needs a person" if preferred["why"] in unattended.FOR_THE_PERSON else "will be tried again", "why": _why(preferred["why"], chosen["host"]), "not_before": _iso(preferred["until"])}
+        elif chosen["paused"] or (room := Worker(mind).room(held, chosen, now)) <= now:
+            found["processing"] = {"state": "paused" if chosen["paused"] else "waits its turn"}
+        else:
+            found["processing"] = {"state": "waits its turn", "why": "What a day may take is used up.", "not_before": _iso(room)}
+    from . import briefing
+
+    if answer := briefing.answered(mind, row):
+        found["answer"] = {"id": answer["id"], "file": answer["file"] + ".md", "something_new": answer.get("something", True)}
+    return found
+
+
+def status(mind) -> dict:
+    """How it is set up, whether it runs, what it did lately, and what needs a person."""
+    chosen, held, now = settings(mind), Journal(mind).read(), time.time()
+    worker = Worker(mind)
+    lately = [row for row in held["runs"] if row["at"] > now - DAY]
+    names = {row["key"]: row for row in exchange.conversations(mind)}
+    attention = []
+    for name, state in held["hosts"].items():
+        if name in (chosen["host"], *chosen["fallback"]) and state["why"] in unattended.FOR_THE_PERSON:
+            attention.append(_why(state["why"], name))
+    for name, tried in held["tries"].items():
+        row = names.get(name.removeprefix("answer:"))
+        if row and tried["stopped"] and tried["revision"] == row["revision"]:
+            last = next((run["host"] for run in reversed(held["runs"]) if run["key"] == row["key"]), None)
+            attention.append(f"“{row['title'] or row['id']}” was tried {tried['count']} times and then left. {_why(tried['why'], last)} 'abigail exchange retry' tries it again.")
+    alive = running(mind)
+    if chosen["on"] and not alive:
+        attention.append("It is turned on, and does not run at present. 'abigail exchange start' starts it.")
+    room = worker.room(held, chosen, now)
+    if room > now and any(row["status"] == "imported" for row in names.values()):
+        attention.append(f"What a day may take is used up. It goes on at {_iso(room)}.")
+    about = {}
+    with suppress(OSError, ValueError):
+        about = read_json(mind.home / "exchange-worker" / "worker.json") if alive else {}
+    return {"running": alive, **({"since": about.get("since"), "process": about.get("pid"), "problems": about.get("problems") or []} if alive else {"problems": []}),
+            "busy": busy(mind), "settings": chosen, "at_login": at_login(mind), "attention": attention,
+            "hosts": {name: {"why": _why(state["why"], name), "not_before": _iso(state["until"])} for name, state in held["hosts"].items()},
+            "last_day": {"sessions": sum(worker._counts(row) for row in lately), "tokens": sum(row["tokens"] for row in lately)},
+            "sessions": [{**{name: row.get(name) for name in ("kind", "key", "task", "host", "instead_of", "tokens", "seconds", "said", "detail")}, "at": _iso(row["at"]),
+                          "about": (names.get(row["key"]) or {}).get("title") or row["key"], "outcome": "still going" if row["ended"] is None and busy(mind) else _why(row["why"], row["host"]) if row["why"] else "done"}
+                         for row in reversed(held["runs"][-20:])]}
+
+
+def retry(mind) -> dict:
+    """Try again whatever was left or put off."""
+    with Journal(mind).changing() as held:
+        count = len(held["tries"]) + len(held["hosts"])
+        held["tries"], held["hosts"], held["work"] = {}, {}, {}
+    for row in exchange.conversations(mind):
+        if row["status"] == "imported" and row["exchange"] in exchange.endpoints(mind):
+            exchange.receipts(mind, row["key"])
+    return {"status": "will be tried again" if count else "nothing was put off", "running": running(mind)}
+
+
+# --- the process ----------------------------------------------------------------------------------
+
+def _outdated() -> bool:
+    """Whether another version was installed since this process started, and is ready."""
+    if hosts.ENTRY.parent.name != "versions":
+        return False
+    place = hosts.ENTRY.parents[1]
+    try:
+        return (place / "current").resolve() != hosts.ENTRY.resolve() and "pending" not in read_json(place / "installed.json") and (place / "current" / "manifest.json").is_file()
+    except (OSError, ValueError):
+        return False
+
+
+def serve(mind) -> str:
+    """Work until told to stop."""
+    from .everyday import _environment
+
+    if not mind.profile.is_file():
+        raise ValueError("There is no such mind.")
+    folder = _folder(mind)
+    os.environ.update(_environment(mind))
+    os.environ.pop("ABIGAIL_ONE_ANSWER", None)
+    with _alone(folder / "worker.lock", 2) as mine:
+        if not mine:
+            return "It runs already."
+        remove(folder / "stop")
+        about = {"pid": os.getpid(), "since": exchange._now(), "problems": []}
+        atomic(folder / "worker.json", about)
+        worker, faults, newer = Worker(mind), 0, False
+        worker.stopping = lambda: (folder / "stop").exists()
+        with suppress(ValueError, OSError):
+            exchange.refresh(mind)
+        while not worker.stopping():
+            try:
+                if worker.before is None:
+                    worker.recover()
+                wait, faults = worker.step(), 0
+                problems = worker.problems
+            except Exception as error:  # it must not end because of one bad moment, nor try the same without a pause
+                faults += 1
+                wait, problems = min(600, 10 * 2 ** min(faults, 6)), [f"{type(error).__name__}: {error}"[:300]]
+                print(exchange._now(), problems[0], file=sys.stderr, flush=True)
+            if problems != about["problems"]:
+                about["problems"] = problems
+                with suppress(OSError):
+                    atomic(folder / "worker.json", about)
+            if wait and (newer := _outdated()):
+                break
+            until = time.monotonic() + wait
+            while time.monotonic() < until and not worker.stopping():
+                time.sleep(min(1.0, max(0.0, until - time.monotonic())))
+        remove(folder / "worker.json")
+        remove(folder / "stop")
+    if newer:
+        _spawn(mind)
+        return "Another version was installed, and goes on."
+    return "Stopped."
+
+
+def _spawn(mind) -> None:
+    """Start the process on its own, so that it stays when this terminal closes."""
+    folder = _folder(mind)
+    log = folder / "worker.log"
+    if log.exists() and log.stat().st_size > 200_000:
+        log.unlink()
+    command = [*hosts.program(lasting=True), "--mind", str(mind.home), "exchange", "worker"]
+    environment = {name: value for name, value in os.environ.items() if name not in ("ABIGAIL_PARTICIPANT", "ABIGAIL_ONE_ANSWER", "CLAUDECODE")}
+    with open(log, "a", encoding="utf-8") as out:
+        given = {"stdin": subprocess.DEVNULL, "stdout": out, "stderr": out, "cwd": str(folder), "env": environment}
+        if sys.platform != "win32":
+            subprocess.Popen(command, start_new_session=True, **given)
+            return
+        flags = unattended.NO_WINDOW | unattended.NEW_GROUP
+        try:
+            subprocess.Popen(command, creationflags=flags | 0x01000000, **given)  # apart from the job of this terminal, where that is allowed
+        except OSError:
+            subprocess.Popen(command, creationflags=flags, **given)
+
+
+def _until(true, seconds: float) -> bool:
+    until = time.monotonic() + seconds
+    while not true():
+        if time.monotonic() > until:
+            return False
+        time.sleep(0.1)
+    return True
+
+
+def start(mind) -> dict:
+    """Turn it on if it was not, and see that it runs."""
+    if not settings(mind)["on"]:
+        configure(mind, on=True)
+    if running(mind):
+        return {"status": "runs already"}
+    _spawn(mind)
+    if not _until(lambda: running(mind), 20):
+        raise ValueError(f"It did not start. {mind.home / 'exchange-worker' / 'worker.log'} may say why.")
+    return {"status": "started"}
+
+
+def stop(mind) -> dict:
+    """End it. A session that is at work is ended too, and what it has read stays read."""
+    if not running(mind):
+        return {"status": "it did not run"}
+    (_folder(mind) / "stop").touch()
+    if not _until(lambda: not running(mind), 25):
+        raise ValueError("It has been told to stop, and has not done so yet. Look again in a moment with 'abigail exchange status'.")
+    return {"status": "stopped"}
+
+
+# --- starting with the computer -------------------------------------------------------------------
+
+RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+
+
+def _entry(mind) -> str:
+    from . import minds
+
+    return f"digital-mind-exchange-{minds.name_of(mind)}"
+
+
+def _unit(mind) -> Path:
+    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "systemd" / "user" / f"{_entry(mind)}.service"
+
+
+def at_login(mind) -> bool:
+    """Whether it starts when this person signs in."""
+    if sys.platform != "win32":
+        return _unit(mind).is_file()
+    import winreg
+
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
+            return bool(winreg.QueryValueEx(key, _entry(mind))[0])
+    except OSError:
+        return False
+
+
+def set_at_login(mind, wanted: bool) -> dict:
+    """Have it start whenever this person signs in, or no longer. It needs no administrator, and uses their own sign-in to the host."""
+    if wanted and not settings(mind)["on"]:
+        raise ValueError("Turn it on first, with 'abigail exchange start'.")
+    command = [*hosts.program(lasting=True), "--mind", str(mind.home), "exchange"]
+    if wanted and hosts.suppliers.bundled() and not (hosts.ENTRY.parent.name == "versions"):
+        raise ValueError("This copy is used from the folder that it was unpacked into, which may be moved. Start it by hand, or install the package.")
+    if sys.platform == "win32":
+        import winreg
+
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
+            if wanted:
+                silent = Path(command[0]).with_name("pythonw.exe")  # it opens no window
+                winreg.SetValueEx(key, _entry(mind), 0, winreg.REG_SZ, subprocess.list2cmdline([str(silent if silent.is_file() else command[0]), *command[1:], "start"]))
+            else:
+                with suppress(FileNotFoundError):
+                    winreg.DeleteValue(key, _entry(mind))
+        return {"status": "starts when you sign in to Windows" if wanted else "no longer starts by itself"}
+    unit = _unit(mind)
+    try:
+        if wanted:
+            unit.parent.mkdir(parents=True, exist_ok=True)
+            words = " ".join('"' + part.replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%").replace("$", "$$") + '"' for part in [*command, "worker"])
+            unit.write_text(f"[Unit]\nDescription=Digital Mind: conversations from elsewhere, for {mind.home.name}\n\n[Service]\nExecStart={words}\nEnvironment=\"PATH={os.environ.get('PATH', '')}\"\n"
+                            "Restart=on-failure\nRestartSec=30\n\n[Install]\nWantedBy=default.target\n", encoding="utf-8")
+        elif not unit.exists():
+            return {"status": "it did not start by itself"}
+        for words in ([["daemon-reload"], ["enable", unit.name]] if wanted else [["disable", unit.name]]):
+            subprocess.run(["systemctl", "--user", *words], check=True, capture_output=True, timeout=30)
+        if not wanted:
+            unit.unlink(missing_ok=True)
+    except (OSError, subprocess.SubprocessError) as error:
+        if wanted:
+            unit.unlink(missing_ok=True)
+        raise ValueError("systemd does not answer for this user here, so nothing can be started at sign-in. Start it by hand with 'abigail exchange start'.") from error
+    return {"status": "starts when you sign in here. In WSL that is when the distribution starts, and Windows does not start it by itself" if wanted else "no longer starts by itself"}

@@ -1,7 +1,7 @@
 # Conversations held elsewhere
 
 You may think a subject through with another assistant, for example with ChatGPT on your phone. The exchange brings such a conversation to one mind of
-Abigail's, and takes a briefing on one subject back. It uses a folder. Google Drive or OneDrive may keep that folder in step, and an ordinary folder works as well.
+Abigail's, and takes her answer back, [by itself](#by-itself) once you turn that on. It uses a folder. Google Drive or OneDrive may keep that folder in step, and an ordinary folder works as well.
 Abigail does not talk to Google, Microsoft or OpenAI for this, and needs no key or account.
 
 This is not the [bridge between two minds](memory-and-privacy.md) of Abigail's, which carries understanding from one to the other.
@@ -26,6 +26,8 @@ Files that are there already stay. The folder now belongs to this mind, and no o
 
 **4. The assistant** writes one `.json` file into `Inbox`. If it can only give you a file, save it there yourself. A Google Doc does not work: it has to be a plain file.
 
+From here on it can go [by itself](#by-itself). By hand it goes like this:
+
 **5. You: look, and take it in.** Wait until the folder is in step, then:
 
 ```bash
@@ -48,6 +50,75 @@ abigail --mind research exchange brief --about "A FEW TELLING WORDS" --send    #
 
 **8. Go on with the other assistant:** *"Read the newest briefing in Outbox. What is still open?"* When you have talked further, step 3 again. Afterwards `--changes` sends only what is new on that subject.
 
+## By itself
+
+Turn it on once for a mind:
+
+```bash
+abigail --mind research exchange automatic on --host claude --fallback codex    # without --fallback only the one host is ever used
+abigail --mind research exchange start
+abigail --mind research exchange at-login on     # start it whenever you sign in to this computer
+```
+
+Then nothing has to be done on this computer for a conversation. One that arrives in `Inbox` is imported, taken in by your AI host with your own sign-in, and answered in `Outbox`. The other assistant reads
+the answer, you go on talking, and what you send next is taken in with what came before.
+
+**While it waits it uses no AI.** A small process looks at the names, sizes and times in `Inbox` every five seconds, and asks a model only when a whole new conversation is there. It looks instead of listening for file events,
+because folders that a company keeps in step do not announce them reliably.
+
+**The answer** is put together from what Abigail kept, and not from what the model said at the end. It holds what is new because of this conversation: understanding, corrections, what does not fit, open questions and what she asks you,
+tasks that she undertook, and tasks that are only suggested to you. It names the conversation that it answers. What was said through this folder before is not said again. If nothing came of it, it says so in one line.
+
+### What you can set
+
+`abigail exchange automatic` shows it all. **Exchange** in Noah has the same settings and buttons.
+
+| | |
+| --- | --- |
+| `--host claude`, `--fallback codex` | Who does it, and who may step in if the first cannot be used. Another host is never used unless you named it, and the receipt says when it was |
+| `--model claude=NAME` | A model. Without it the host uses its own usual one. **Your own Codex configuration, its model included, is not read for this** |
+| `--returns exchanged` or `related` | What an answer may hold: only what went through this folder, which is the usual setting, or also what is directly tied to it |
+| `--never KEY` | A memory that is never to leave, with all that rests on it |
+| `--no-answer` | Take in, and send nothing |
+| `--sessions-a-day 20`, `--tokens-a-day N`, `--minutes 20` | What it may use. Tokens are counted as the host reports them, those that it reads from its cache included. A conversation of a page took 40,000 to 200,000 |
+| `--attempts 3` | How often a conversation is tried that fails for its own reasons, before it waits for you |
+| `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook because of a conversation. 0 means that she records them and does not carry them out. She has no web and no files there |
+
+`pause` and `resume`, `start` and `stop`, `status`, `log` and `retry` do what they say.
+
+Two more commands use no model. `abigail exchange check` says whether everything is in place: folder, host, sign-in and process. `abigail exchange answer` answers what was taken in before you turned
+this on, once, without reading it again. Such an answer holds all that came of that conversation, also what you may have sent in a briefing.
+
+**On Windows, one command does all of this** for a mind that has a folder: it upgrades, sets a careful first allowance (6 sessions and 1,000,000 tokens a day), answers what was taken in before, and starts. Run again, it keeps your settings.
+
+```powershell
+irm https://github.com/gellsmore-svg/Noah/releases/latest/download/update.ps1 | iex
+```
+
+### What it can do, and what it cannot
+
+The session that reads a conversation has Abigail's tools and no others: no files of yours, no commands, no web, and none of the services that your Claude or ChatGPT account is connected to. This matters, since the text comes from outside.
+It is started without your own settings, hooks and plugins, and closes when it is done.
+
+**What may not leave this mind stays**, with everything that rests on it, however far away and also in a circle. The session is told which memories those are, so that it keeps apart what can be said without them.
+Two things find them: the links that were recorded, and, as a safety net, likeness of words. What Abigail words much like something that came of such a conversation, or that you named with `--never`, stays too, with all that rests on it.
+**This is no guarantee of secrecy.** Words are compared and not meaning. A session that says something private in quite other words, and does not say what it rests on, is not caught. Nor is Abigail's own rewording of
+something that was only never said through this folder, unless she recorded what it rests on. Use a separate mind for what must never reach that folder.
+
+### When something goes wrong
+
+| What happens | What it does |
+| --- | --- |
+| The computer restarts, or the process is ended | It goes on from the last part that was finished. With `at-login` it starts by itself |
+| No network, or the host's own limit is reached | It waits, longer each time, up to a few hours. Or the fallback does it |
+| The host is signed out | It looks now and then whether you have signed in, which costs nothing, and says so in `status`, in Noah and in the receipt |
+| The day's allowance is used up | It says when it goes on |
+| A conversation fails three times | It is left, and says why. `abigail exchange retry` tries again |
+| A file arrives twice, or is announced twice | It is taken in once, and answered once |
+
+**In WSL** it can start when the distribution starts, and Windows does not start that by itself. If you use Windows, install the Windows package and run it there. One mind runs in one place.
+A folder that you use without installing (`digital-mind portable`) is started by hand.
+
 ## What Abigail does with a conversation
 
 - **It is evidence.** It is kept whole, as it arrived, in a part of her record that recall does not search. She reads it in parts, and keeps what is pertinent to the mind's domain.
@@ -57,12 +128,12 @@ abigail --mind research exchange brief --about "A FEW TELLING WORDS" --send    #
 - **The same conversation is taken in once.** If it is read again (`process NAME --again`), what came of the same words is recognised, even in other wording, and what you withdrew stays withdrawn.
   This compares the quoted words and not the meaning, so two different quotations can still lead to two memories that say much the same.
 
-No model is used to import or to brief, and none starts by itself. With `exchange connect FOLDER --check-at-start` a session looks in the Inbox when it opens, imports what is new, and tells you.
+No model is used to import, to brief or to put an answer together. None starts by itself unless you turned that on. If you did not, with `exchange connect FOLDER --check-at-start` a session looks in the Inbox when it opens, imports what is new, and tells you.
 It takes nothing in until you agree.
 
 ## What leaves
 
-Only a briefing that you send, and receipts. A briefing has what shares telling words with your subject, what that is directly tied to, and the tasks that rest on it: 30 memories at most, unless you say `--limit`.
+Only a briefing that you send, the [answers](#by-itself) if they go by themselves, and receipts. A briefing has what shares telling words with your subject, what that is directly tied to, and the tasks that rest on it: 30 memories at most, unless you say `--limit`.
 It is put together without a model, so read it before you send it. `--without KEY` leaves out a memory and everything that rests on it.
 
 If a file says `"boundaries": {"may_leave_this_mind": false}`, whatever comes of that conversation stays out of every briefing, and so does whatever rests on it. The command says how many were left out.
