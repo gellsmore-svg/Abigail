@@ -1,6 +1,6 @@
 # Platforms and hosts
 
-What the Digital Mind 0.4.0 has been run on, on 25 December 2026, and what is only written down. [The report](../evidence/2026-12-25-m40/REPORT.md) has the results.
+What the Digital Mind 0.5.0 has been run on, on 27 December 2026, and what is only written down. The reports on [installing](../evidence/2026-12-25-m40/REPORT.md) and on [the exchange](../evidence/2026-12-27-m41/REPORT.md) have the results.
 
 ## Platforms
 

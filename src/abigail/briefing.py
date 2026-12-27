@@ -44,6 +44,11 @@ def _pertinent(mind, about: str, limit: int) -> list[str]:
         for _, target, _ in [*(ref for _, ref in row["relates"]), *row["grounds"]]:
             if target not in chosen and len(chosen) < limit:
                 chosen.append(target)
+    with engine.store.indexed() as index:  # and what is open, in doubt or concluded about them
+        leaning = dict.fromkeys(key for target in chosen[:12] for key in index.leaning_on(target))
+    for row in read(mind, list(leaning)):
+        if row["kind"] in (*OPEN, *CLASH, "inference") and row["key"] not in chosen and len(chosen) < limit:
+            chosen.append(row["key"])
     return chosen
 
 
@@ -105,7 +110,7 @@ def compose(mind, about: str, *, followed: bool = False, to: str | None = None, 
     if before:
         rows = [row for row in rows if before["memories"].get(row["key"]) != row["revision"]]
         work = [row for row in work if before["tasks"].get(row["task"]) != marks[row["task"]]]
-    shown = [_memory(mind, row, before) for row in rows]
+    shown = [_memory(mind, row, before, bounds) for row in rows]
     data = {
         "format": exchange_format.FORMAT, "kind": "briefing", "id": f"brief-{time.strftime('%Y%m%d', time.gmtime())}-{secrets.token_hex(4)}", "created_at": exchange._now(),
         "from": {"mind": minds.name_of(mind)}, "scope": {"about": about, "full": before is None, "since": before and before["id"]}, "how_to_read": USE,
@@ -132,11 +137,25 @@ def compose(mind, about: str, *, followed: bool = False, to: str | None = None, 
             "left_out": {"may_not_leave": stayed + kept_back, "did_not_fit": left}}
 
 
-def _memory(mind, row: dict, before: dict | None) -> dict:
+def _answers(mind, row: dict, bounds: _Bounds) -> list[str]:
+    """What was linked to a question as an answer. It may still be open whether that settles it."""
+    from .attention import read
+
+    if row["kind"] not in OPEN:
+        return []
+    _, engine = mind.open()
+    with engine.store.indexed() as index:
+        leaning = index.leaning_on(row["key"])
+    return [one["key"] for one in read(mind, leaning) if not bounds.stays(one["key"]) and any(
+        relation == "answers" and ref[1] == row["key"] for relation, ref in one["relates"])]
+
+
+def _memory(mind, row: dict, before: dict | None, bounds: _Bounds) -> dict:
     who = "Abigail" if row["attribution"] == "self" else row["attribution"] or "someone unnamed"
     heard = [{"exchange": place["id"], "contribution": place["contribution"]} for place in row.get("heard_in", [])][-1:]
     return {"memory": row["key"], "revision": row["revision"], "says": row["statement"], "kind": row["kind"], "from": who, "as_of": row["retained_at"][:10],
             **({"applies": row["context"]} if row.get("context") else {}), **({"heard_in": heard[0]} if heard else {}),
+            **({"answered_by": answers} if (answers := _answers(mind, row, bounds)) else {}),
             **({"change": "changed" if row["key"] in before["memories"] else "new"} if before else {})}
 
 
@@ -270,7 +289,8 @@ def written(data: dict) -> str:
 
     def memory(row):
         marks = [row["kind"], f"from {row['from']}", row["as_of"], *([row["change"]] if "change" in row else [])]
-        return [f"- {row['says']} *({', '.join(marks)}; `{row['memory']}`)*", *([f"  - Applies: {row['applies']}"] if "applies" in row else [])]
+        return [f"- {row['says']} *({', '.join(marks)}; `{row['memory']}`)*", *([f"  - Applies: {row['applies']}"] if "applies" in row else []),
+                *([f"  - An answer was given: {', '.join(f'`{key}`' for key in row['answered_by'])}"] if "answered_by" in row else [])]
 
     def task(row):
         who = "; ".join(f"{part.replace('_', ' ')} {', '.join(row[part])}" for part in ("undertaken_by", "suggested_to") if part in row)

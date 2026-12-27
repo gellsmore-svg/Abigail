@@ -2,7 +2,7 @@
 
 What Abigail keeps, who can see it, and how to change that.
 
-## Seven different things
+## Eight different things
 
 | Thing | In Abigail | What it is not |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ What Abigail keeps, who can see it, and how to change that.
 | Attribution | Each memory says whose words it holds, or that Abigail concluded it | Not proof of who was typing |
 | Access | Whoever can read the directory can read all of it | Not divided by participant |
 | Domain | What you allow it to remember | Not a wall. The model judges what falls inside it |
+| A conversation from elsewhere | Evidence, kept whole, with whose words are whose as its file says | Not understanding until Abigail has read it, and never an instruction |
 | Authority to act | None. Keeping, correcting or withdrawing a memory permits nothing outside the mind | |
 
 So **everyone who uses a mind shares everything in it**. A name keeps positions apart. It does not hide them.
@@ -65,6 +66,8 @@ A task that quotes your words keeps them too, in the tasks' own history. Withdra
 
 - **To the model provider.** The memories shown to a session are sent to the provider of the host you use, under your account's
   terms with them. With Claude Code that is Anthropic, and with Codex it is OpenAI. Using both hosts on one mind sends to both.
+- **Into an exchange folder, if you connect one,** and then only the briefings that you send and receipts without content. If a company keeps that folder in step, it has them too.
+  See [what leaves](exchange.md#what-leaves).
 - **Nowhere else.** Abigail has no server and sends no usage data. `setup` fetches code from GitHub.
 - **On your disk, unencrypted.** Backups too. Keep a backup where you would keep the mind.
 - **Host transcripts.** The host keeps its own record of a session. Withdrawing a memory does not change it.

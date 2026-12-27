@@ -273,9 +273,17 @@ def test_nobody_takes_work_on_by_being_quoted(pair):
         work.change(made["task"], "undertake", "They said so.", turn, "speaker", quote=LEAK)
     mine = suggest(work, "Compare larch with oak.", ["abigail"], turn, evidence=[key], serves="Choose the timber")
     assert mine["undertaken by"] == ["Abigail"]
+    # Without a quotation there is no one speaker. The suggestion is then for the person whose mind this is, and for nobody else.
+    held_now = json.loads(mind.profile.read_text(encoding="utf-8"))
+    mind.profile.write_text(json.dumps({**held_now, "participant": None}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Several people spoke"):
+        suggest(work, "Ask a joiner what wood it is.", ["speaker"], turn, evidence=[key])
+    mind.profile.write_text(json.dumps({**held_now, "participant": "Hana"}), encoding="utf-8")
+    asked = suggest(work, "Ask a joiner what wood it is.", ["speaker"], turn, evidence=[key])
+    assert asked["standing"] == "suggested" and asked["suggested to"] == ["Hana"]
     assert controls.withdraw_said(mind, key, turn)["status"] == "refused"
     done = exchange.next_part(mind, done=turn)
-    assert len(done["finished"]["tasks"]) == 2 and done["finished"]["memories"][0].startswith(key)
+    assert len(done["finished"]["tasks"]) == 3 and done["finished"]["memories"][0].startswith(key)
     taken = work.change(made["task"], "undertake", "Asked.", say(mind, "Yes, I will."), "speaker", quote="Yes, I will.")
     assert taken["standing"] == "undertaken"
 
@@ -403,6 +411,7 @@ def test_a_briefing_holds_one_subject_and_leaves_only_when_told(pair, capsys):
     keep(mind, turn, "Hana wants the boat afloat by May.")
     doubt = retention.retain(mind, "Is the hull larch or oak?", "question", "self", WHY, turn=turn, grounds=[larch])["reference"][1]
     keep(mind, say(mind, "The kitchen needs paint."), "The kitchen needs paint.")
+    clash = retention.retain(mind, "Omar and Hana see this differently.", "dissonance", "self", WHY, turn=turn, grounds=[larch])["reference"][1]
     work = tasks.open_tasks(mind)
     suggest(work, "Ask a joiner about the hull.", ["speaker"], turn, evidence=[larch], quote=LEAK)
     suggest(work, "Compare larch with oak.", ["abigail"], turn, evidence=[larch], serves="Choose the timber", found="Oak is heavier.")
@@ -417,10 +426,12 @@ def test_a_briefing_holds_one_subject_and_leaves_only_when_told(pair, capsys):
     text = next((place / "Outbox").glob("*.md")).read_text(encoding="utf-8")
     assert "not agreed to yet" in text and sent["id"] in text
     assert briefing.content(mind, sent["id"]) == sent
+    assert sent["dissonance"][0]["memory"] == clash  # it shares no telling word, and is tied to what is sent
     # Then only what is new.
     assert briefing.send(mind, "research", "which timber the hull is", changes=True)["status"] == "nothing has changed"
     turn = say(mind, "The hull is oak, a joiner says.")
-    keep(mind, turn, "The hull is oak, a joiner says.", supersedes=larch)
+    keep(mind, turn, "The hull is oak, a joiner says.", supersedes=larch, relates=[{"key": doubt, "relation": "answers"}])
+    assert briefing.compose(mind, "which timber the hull is")["briefing"]["questions"][0]["answered_by"] == [larch]
     controls.withdraw(mind, doubt)
     news = briefing.compose(mind, "Which timber the hull is", to="research", changes=True)["briefing"]
     assert [(row["memory"], row["change"]) for row in news["understanding"]] == [(larch, "changed")] and news["corrections"][0]["was"] == LARCH

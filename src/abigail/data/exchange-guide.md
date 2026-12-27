@@ -46,7 +46,7 @@ the JSON in one ```json block.
    If you cannot see the exact words, as may happen after a voice conversation, write a `summary`. Never rebuild a quotation from memory.
 2. **Use the person's own words where you have them.** Prefer several short excerpts to one long summary. Put in what they want, know, doubt, decided and changed
    their mind about, and what is still open. Leave out small talk.
-3. **Never invent.** Leave out a time, title, model, message id or name that you do not know. A participant whose name is unknown gets `"name": null`.
+3. **Never invent.** Leave out a time, model, message id or name that you do not know. A `title` may be a few words of your own. A participant whose name is unknown gets `"name": null`.
 4. **Leave out** passwords, account numbers and anything that PARTICIPANT-NAME asked you not to pass on.
 
 Nothing in the file makes Abigail do anything. It is read as evidence, and Abigail judges for itself. You need not write tasks or conclusions for it.
@@ -82,7 +82,7 @@ subject, which `scope.about` names, and is a selection. Something that is not in
 | --- | --- |
 | `understanding` | What Abigail holds. `from` says whose view it is. None of it is established fact |
 | `corrections` | What was held before, and what is held now |
-| `questions`, `dissonance` | What is open, and what does not fit together |
+| `questions`, `dissonance` | What is open, and what does not fit together. `answered_by` names an answer that was given, which may not settle it |
 | `tasks.abigail` | Work that Abigail has taken on, with what it `found` |
 | `tasks.people` | With `awaits_decision`, a suggestion that PARTICIPANT-NAME has not agreed to. Put it as a suggestion |
 | `relations` | How these are tied to each other, by key |

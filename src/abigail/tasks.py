@@ -279,7 +279,7 @@ class Tasks:
         With ``same_as``, it is a task that is already held, and has become pertinent in another way. Work that looks like a
         task already held is not recorded until ``same_as`` or ``distinct_because`` says which it is.
         """
-        from .exchange import heard
+        from .exchange import heard, owner
 
         what, because = _text(what, "what"), _text(because, "because")
         serves, enough_when = _text(serves, "serves"), _text(enough_when, "enough_when")
@@ -290,6 +290,8 @@ class Tasks:
         with self._writing(turn) as visible:
             if visible is not None and isinstance(quote, str):
                 visible = heard(visible, quote)
+            elif visible is not None and "exchange" in visible:
+                visible = {**visible, **owner(self.mind, visible)}  # a suggestion is made to the person here, unless someone else is named
             if quote is not None and (visible is None or quote not in visible["text"]):
                 raise ValueError("Quote the person's exact words from the current message.")
             rests_on = self._evidence(evidence, visible)
