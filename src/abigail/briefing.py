@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 
 from . import exchange, exchange_format, minds, refs, retention, tasks
+from .bounds import EXCHANGED, Bounds
 from .files import exclusive_lock
 
 BRIEF = re.compile(r"brief-[0-9]{8}-[0-9a-f]{8}")
@@ -52,30 +53,6 @@ def _pertinent(mind, about: str, limit: int) -> list[str]:
     return chosen
 
 
-class _Bounds:
-    """What may not leave, and why."""
-
-    def __init__(self, mind, without):
-        self.mind, self.without = mind, {key.split("@")[0].rsplit("/", 1)[-1] for key in without}
-        self.closed = {row["key"] for row in exchange.conversations(mind) if row["may_leave"] is False}
-        self.known = {key: True for closed in self.closed for key in exchange.drawn(mind, closed)}
-
-    def stays(self, key: str) -> bool:
-        """Whether this memory, or anything it rests on, has to stay."""
-        from .interactive import ADMIN
-
-        if key in self.known:
-            return self.known[key]
-        self.known[key] = False  # memories can rest on each other in a circle
-        tz, engine = self.mind.open()
-        ref = exchange._latest_record(tz, engine, key)
-        if ref is not None:
-            body = retention._body(engine, ADMIN, ref)
-            self.known[key] = key in self.without or any(row["key"] in self.closed for row in body.get("heard_in", [])) or any(
-                self.stays(ground[1]) for ground in body["grounds"])
-        return self.known[key]
-
-
 def _follow(mind) -> None:
     """Let the tasks follow the mind first. This takes the mind's lock, so it cannot be done while that is held."""
     if tasks.begun(mind) and tasks.root(mind):
@@ -95,7 +72,7 @@ def compose(mind, about: str, *, followed: bool = False, to: str | None = None, 
         raise ValueError("This mind is paused.")
     if not followed:
         _follow(mind)
-    bounds = _Bounds(mind, without)
+    bounds = Bounds(mind, without)
     found = _pertinent(mind, about, MOST + 1)
     rows = read(mind, [key for key in found if not bounds.stays(key)][:limit])
     stayed = sum(bounds.stays(key) for key in found)
@@ -110,26 +87,13 @@ def compose(mind, about: str, *, followed: bool = False, to: str | None = None, 
     if before:
         rows = [row for row in rows if before["memories"].get(row["key"]) != row["revision"]]
         work = [row for row in work if before["tasks"].get(row["task"]) != marks[row["task"]]]
-    shown = [_memory(mind, row, before, bounds) for row in rows]
-    data = {
-        "format": exchange_format.FORMAT, "kind": "briefing", "id": f"brief-{time.strftime('%Y%m%d', time.gmtime())}-{secrets.token_hex(4)}", "created_at": exchange._now(),
-        "from": {"mind": minds.name_of(mind)}, "scope": {"about": about, "full": before is None, "since": before and before["id"]}, "how_to_read": USE,
-        "understanding": [row for row in shown if row["kind"] not in OPEN + CLASH], "questions": [row for row in shown if row["kind"] in OPEN],
-        "dissonance": [row for row in shown if row["kind"] in CLASH],
-        "corrections": [row for key in rows if (row := _correction(mind, key))],
-        "relations": [{"from": row["key"], "relation": relation.replace("_", " "), "to": target} for row in rows for relation, target in
-                      [*((name, ref[1]) for name, ref in row["relates"]), *(("rests on", ref[1]) for ref in row["grounds"])] if target in here and target != row["key"]],
-        "tasks": {"abigail": [row for row in work if tasks.ME in row.pop("_whose")], "people": []},
-        "reply": {"put_in": exchange.INBOX, "as": exchange_format.FORMAT, "relations": [{"relation": "responds_to", "exchange": "the id of this briefing"}],
-                  "how": f"{exchange.GUIDE} says how."},
-    }
-    data["tasks"]["people"] = [row for row in work if row not in data["tasks"]["abigail"]]
+    data = _made(mind, about, rows, work, here, before, bounds)
     if before:
         gone = [key for key in before["memories"] if key not in here]
         data["no_longer"] = [{"memory": key, "why": _why_gone(mind, key, bounds)} for key in gone] + [
             {"task": key, "why": "finished or no longer in this selection"} for key in before["tasks"] if key not in marks]
     left = max(0, len([key for key in found if not bounds.stays(key)]) - len(here))
-    nothing = bool(before) and not (shown or work or data["no_longer"])
+    nothing = bool(before) and not (rows or work or data["no_longer"])
     if len(json.dumps(data, ensure_ascii=False).encode()) > ROOM:
         raise ValueError("That is more than one briefing can hold. Name a narrower subject, or give a smaller --limit.")
     return {"briefing": data, "digest": exchange_format.digest({name: value for name, value in data.items() if name not in ("id", "created_at")}),
@@ -137,7 +101,27 @@ def compose(mind, about: str, *, followed: bool = False, to: str | None = None, 
             "left_out": {"may_not_leave": stayed + kept_back, "did_not_fit": left}}
 
 
-def _answers(mind, row: dict, bounds: _Bounds) -> list[str]:
+def _made(mind, about: str, rows, work, here, before: dict | None, bounds: Bounds) -> dict:
+    """The parts of a briefing, from the memories and tasks that were chosen. ``here`` is everything that may be named in it."""
+    shown = [_memory(mind, row, before, bounds) for row in rows]
+    whose = {row["task"]: row["_whose"] for row in work}
+    work = [{name: value for name, value in row.items() if name != "_whose"} for row in work]
+    data = {
+        "format": exchange_format.FORMAT, "kind": "briefing", "id": f"brief-{time.strftime('%Y%m%d', time.gmtime())}-{secrets.token_hex(4)}", "created_at": exchange._now(),
+        "from": {"mind": minds.name_of(mind)}, "scope": {"about": about, "full": before is None, "since": before and before["id"]}, "how_to_read": USE,
+        "understanding": [row for row in shown if row["kind"] not in OPEN + CLASH], "questions": [row for row in shown if row["kind"] in OPEN],
+        "dissonance": [row for row in shown if row["kind"] in CLASH],
+        "corrections": [found for row in rows if (found := _correction(mind, row, bounds))],
+        "relations": [{"from": row["key"], "relation": relation.replace("_", " "), "to": target} for row in rows for relation, target in
+                      [*((name, ref[1]) for name, ref in row["relates"]), *(("rests on", ref[1]) for ref in row["grounds"])] if target in here and target != row["key"]],
+        "tasks": {"abigail": [row for row in work if tasks.ME in whose[row["task"]]], "people": [row for row in work if tasks.ME not in whose[row["task"]]]},
+        "reply": {"put_in": exchange.INBOX, "as": exchange_format.FORMAT, "relations": [{"relation": "responds_to", "exchange": "the id of this briefing"}],
+                  "how": f"{exchange.GUIDE} says how."},
+    }
+    return data
+
+
+def _answers(mind, row: dict, bounds: Bounds) -> list[str]:
     """What was linked to a question as an answer. It may still be open whether that settles it."""
     from .attention import read
 
@@ -150,29 +134,29 @@ def _answers(mind, row: dict, bounds: _Bounds) -> list[str]:
         relation == "answers" and ref[1] == row["key"] for relation, ref in one["relates"])]
 
 
-def _memory(mind, row: dict, before: dict | None, bounds: _Bounds) -> dict:
+def _memory(mind, row: dict, before: dict | None, bounds: Bounds) -> dict:
     who = "Abigail" if row["attribution"] == "self" else row["attribution"] or "someone unnamed"
-    heard = [{"exchange": place["id"], "contribution": place["contribution"]} for place in row.get("heard_in", [])][-1:]
+    heard = [{"exchange": place["id"], "contribution": place["contribution"]} for place in bounds.heard(row)][-1:]
     return {"memory": row["key"], "revision": row["revision"], "says": row["statement"], "kind": row["kind"], "from": who, "as_of": row["retained_at"][:10],
             **({"applies": row["context"]} if row.get("context") else {}), **({"heard_in": heard[0]} if heard else {}),
             **({"answered_by": answers} if (answers := _answers(mind, row, bounds)) else {}),
             **({"change": "changed" if row["key"] in before["memories"] else "new"} if before else {})}
 
 
-def _correction(mind, row: dict) -> dict | None:
+def _correction(mind, row: dict, bounds: Bounds) -> dict | None:
     """What was held before, when the wording of a memory has changed."""
     from .interactive import ADMIN
 
     tz, engine = mind.open()
     for revision in range(row["revision"] - 1, 0, -1):
         body = retention._body(engine, ADMIN, tz.Ref("source", retention._record_key(row["key"]), revision))
-        if body["statement"] != row["statement"] and not body.get("withdrawn"):
+        if body["statement"] != row["statement"] and not body.get("withdrawn") and bounds.said_there(body):
             return {"memory": row["key"], "was": body["statement"], "now": row["statement"], "as_of": row["retained_at"][:10],
                     "by": "Abigail" if row["attribution"] == "self" else row["attribution"] or "someone unnamed"}
     return None
 
 
-def _why_gone(mind, key: str, bounds: _Bounds) -> str:
+def _why_gone(mind, key: str, bounds: Bounds) -> str:
     _, engine = mind.open()
     with engine.store.indexed() as index:
         if not index.held([key]):
@@ -180,7 +164,7 @@ def _why_gone(mind, key: str, bounds: _Bounds) -> str:
     return "no longer part of this selection"
 
 
-def _work(mind, chosen: set[str], about: str, bounds: _Bounds) -> tuple[list[dict], int]:
+def _work(mind, chosen: set[str], about: str, bounds: Bounds) -> tuple[list[dict], int]:
     """The tasks that rest on what is sent, or are about the same, as Jethro holds them. And how many have to stay."""
     from .attention import words
 
@@ -189,21 +173,24 @@ def _work(mind, chosen: set[str], about: str, bounds: _Bounds) -> tuple[list[dic
     work, asked, found, stayed = tasks.open_tasks(mind), words(about), [], 0
     with work.still():
         for task in work.held["tasks"]:
-            standing, whose = work.standing(task), work.whose(task)
+            standing = work.standing(task)
             on = {ref.id for ref in (refs.mine(mind, text, "memory") for text in [*work.cited(task), *work.arose_from(task)]) if ref}
             shared = len(asked & words(work.wording(task)))
             if not on & chosen and shared < min(2, len(asked)) or standing in ("declined", "let go", "set aside"):
                 continue
-            if any(bounds.stays(key) for key in on):
+            if bounds.task_stays(work, task):
                 stayed += 1
                 continue
-            told = work.describe(task)
-            found.append({
-                "task": task, "what": told["what"], "standing": standing, **{name.replace(" ", "_"): told[name] for name in ("undertaken by", "suggested to") if name in told},
-                "awaits_decision": standing == "suggested", "why": told["why"], "serves": told["serves"], "enough_when": told["enough_when"],
-                **{name: told[name] for name in ("found", "awaits", "reconsider_because", "constraints") if name in told},
-                "rests_on": sorted(on & chosen), "_whose": sorted(whose)})
+            found.append(_task(work, task, on & chosen, bounds))
     return found[-MOST:], stayed
+
+
+def _task(work, task: str, on, bounds: Bounds) -> dict:
+    told = work.describe(task)
+    return {"task": task, "what": told["what"], "standing": told["standing"], **{name.replace(" ", "_"): told[name] for name in ("undertaken by", "suggested to") if name in told},
+            "awaits_decision": told["standing"] == "suggested", "why": told["why"], **bounds.purposes(work, task),
+            **{name: told[name] for name in ("found", "awaits", "reconsider_because", "constraints") if name in told},
+            "rests_on": sorted(on), "_whose": sorted(work.whose(task))}
 
 
 # --- sending ---------------------------------------------------------------------------------
@@ -218,13 +205,150 @@ def sent(mind) -> list[dict]:
 
 
 def _before(mind, to: str | None, about: str) -> dict | None:
-    return next((row for row in sent(mind) if row["to"] == to and row["about"].casefold() == about.casefold()), None)
+    return next((row for row in sent(mind) if row["to"] == to and not row.get("answers") and row["about"].casefold() == about.casefold()), None)
+
+
+# --- answering a conversation ------------------------------------------------------------------
+
+def _told(mind, to: str) -> dict:
+    """What was said in all briefings to one place so far: each memory and task as it stood when it was last sent."""
+    found = {"id": None, "memories": {}, "tasks": {}}
+    for row in reversed(sent(mind)):
+        if row["to"] == to:
+            found["memories"] |= row["memories"]
+            found["tasks"] |= row["tasks"]
+    return found
+
+
+def _near(mind, rows: list[dict]) -> list[str]:
+    """What these memories are directly tied to, and what is open, in doubt or concluded about them."""
+    from .attention import read
+
+    _, engine = mind.open()
+    here = {row["key"] for row in rows}
+    found = dict.fromkeys(ref[1] for row in rows for ref in [*(ref for _, ref in row["relates"]), *row["grounds"]])
+    with engine.store.indexed() as index:
+        leaning = dict.fromkeys(key for key in here for key in index.leaning_on(key))
+    found |= dict.fromkeys(row["key"] for row in read(mind, list(leaning)) if row["kind"] in (*OPEN, *CLASH, "inference"))
+    return [key for key in found if key not in here]
+
+
+def _weight(row: dict) -> tuple:
+    """What helps the other side most comes first: what does not fit, what Abigail asks, what she concluded, and then what was heard."""
+    return (0 if row["kind"] in CLASH else 1 if row["kind"] in OPEN else 2 if row["attribution"] == "self" else 3, row["retained_at"])
+
+
+def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=()) -> dict:
+    """What there is to say to one place about one conversation from there. Nothing is sent or kept.
+
+    It is what came of the conversation and what that is directly tied to, without what was said there before and without what has to stay.
+    No model is used, and Abigail's own account of the session is not part of it, since that could speak of anything she holds.
+    """
+    from .attention import read
+
+    row = next(row for row in exchange.conversations(mind) if row["key"] == key)
+    bounds, told = Bounds(mind, without, to if returns == EXCHANGED else None), _told(mind, to)
+    came = read(mind, exchange.drawn(mind, key))
+    all_of_it = [*sorted(came, key=_weight), *sorted(read(mind, _near(mind, came)), key=_weight)[:12]]
+    may = [memory for memory in all_of_it if not bounds.stays(memory["key"])]
+    fresh = [memory for memory in may if told["memories"].get(memory["key"]) != memory["revision"]]
+    work, stayed = [], len(all_of_it) - len(may)
+    if tasks.begun(mind) and tasks.root(mind):
+        held = tasks.open_tasks(mind)
+        with held.still():
+            for task, _ in exchange.tasks_of(mind, key):
+                if held.standing(task) in ("declined", "let go", "set aside") and task not in told["tasks"]:
+                    continue
+                if bounds.task_stays(held, task):
+                    stayed += 1
+                    continue
+                cited = {ref.id for ref in (refs.mine(mind, text, "memory") for text in held.behind_task(task)[0]) if ref}
+                work.append(_task(held, task, cited & {memory["key"] for memory in may}, bounds))
+    marks = {item["task"]: tasks.mark({name: value for name, value in item.items() if name != "rests_on"}) for item in work}
+    work = [item for item in work if told["tasks"].get(item["task"]) != marks[item["task"]]]
+    open_here = exchange.open_to_others(mind, key)
+    present = {memory["key"] for memory in came}
+    gone = [memory for memory in exchange.drawn(mind, key) if memory in told["memories"] and memory not in present] if open_here else []
+    about, before, left = row["title"] or row["id"], {**told, "memories": {name: revision for name, revision in told["memories"].items()}}, 0
+    while True:
+        here = {memory["key"]: memory["revision"] for memory in fresh}
+        data = _made(mind, about, fresh, work, {**{memory["key"]: 0 for memory in may if memory["key"] in told["memories"]}, **here}, before, bounds)
+        if len(json.dumps(data, ensure_ascii=False).encode()) <= ROOM - 2000 or not (fresh or work):
+            break
+        if len(fresh) > 1 or not work:
+            fresh = fresh[:-1]
+        else:
+            work = work[:-1]
+        left += 1
+    data["scope"] = {"about": about, "full": False, "since": None, "answers": {"exchange": row["id"], "revision": row["revision"], "receipt": exchange._receipt_name(row)}}
+    data["relations_to_exchanges"] = [{"relation": "responds_to", "exchange": row["id"]}]
+    data["no_longer"] = [{"memory": name, "why": "withdrawn. Do not rely on it any more"} for name in gone]
+    if left:
+        data["more"] = f"{left} more did not fit. A briefing about a narrower subject can hold them."
+    something = bool(fresh or work or gone)
+    if not something:
+        data["acknowledgement"] = (
+            "Abigail has taken this conversation in. Its file says that what comes of it may not leave this mind, so nothing is said about it here." if not open_here else
+            "Abigail has taken this conversation in. It led to nothing that was not already said here.")
+    return {"briefing": data, "something": something, "holds": {"memories": here, "tasks": {item["task"]: marks[item["task"]] for item in work}},
+            "left_out": {"may_not_leave": stayed, "did_not_fit": left}}
+
+
+def _answer_id(row: dict, more: str = "") -> str:
+    """The same for the same reading of the same revision, so that an interruption does not lead to a second answer."""
+    return f"brief-{row['processed_at'][:10].replace('-', '')}-" + exchange_format.digest([row["key"], row["revision"], row["processed_at"], more])[:8]
+
+
+def answered(mind, row: dict) -> dict | None:
+    """The answer that was sent to what came of this conversation as it was last taken in."""
+    if not row["processed_at"]:
+        return None
+    tz, engine = mind.open()
+    held = exchange._kept(tz, engine, identity := _answer_id(row))
+    return {"id": identity, **held} if held else None
+
+
+def send_answer(mind, key: str, *, returns: str = EXCHANGED, without=(), further: bool = False) -> dict | None:
+    """Put the answer to one conversation in the Outbox that it came through, once.
+
+    ``further`` is for something that came of it later, such as a task that was carried out. Then nothing is sent if there is nothing to say.
+    """
+    row = next(row for row in exchange.conversations(mind) if row["key"] == key)
+    to, place = row["exchange"], exchange.reach(mind, row["exchange"])
+    if further or not answered(mind, row):
+        _follow(mind)
+        with exclusive_lock(mind.home / "authority.lock"):
+            made = answer(mind, to, key, returns=returns, without=without)
+            if further and not made["something"]:
+                return None
+            data = made["briefing"]
+            data["id"] = _answer_id(row, json.dumps(made["holds"], sort_keys=True) if further else "")
+            name = _file_name("answer", data)
+            _keep(mind, data, {"to": to, "about": data["scope"]["about"], "at": data["created_at"], "file": name, "published": False, "answers": key,
+                               "something": made["something"], "left_out": made["left_out"], **made["holds"]})
+    problems = owed(mind, to, place)
+    found = next(sent_row for sent_row in sent(mind) if sent_row.get("answers") == key)
+    return {"status": "kept, and still to be sent" if problems else "sent", "id": found["id"], "file": str(place / exchange.OUTBOX / f"{found['file']}.md"),
+            "something": found["something"], "left_out": found["left_out"], "problems": problems}
+
+
+def _file_name(sort: str, data: dict) -> str:
+    return f"{data['created_at'][:16].replace(':', '').replace('T', '-')}-{sort}-{re.sub(r'[^a-z0-9]+', '-', data['scope']['about'].lower())[:40].strip('-') or 'subject'}-{data['id'][-4:]}"
+
+
+def _keep(mind, data: dict, about: dict) -> None:
+    """Keep what is to be sent. It is kept first and then published, so that an interruption leaves something to finish and not something unknown."""
+    from .interactive import ADMIN
+
+    tz, engine = mind.open()
+    with engine.edit(ADMIN, engine.revision(ADMIN, exchange.SCOPE)) as change:
+        exchange._write(tz, engine, change, data["id"], about)
+        for number, text in enumerate(exchange._chunks(json.dumps(data, ensure_ascii=False)), 1):
+            change.source(f"{data['id']}-p{number:02}", exchange.SCOPE, text)
 
 
 def send(mind, to: str, about: str, *, digest: str | None = None, **how) -> dict:
     """Put a briefing in one Outbox. With ``digest`` it is sent only if it is still what the person was shown."""
-    from .interactive import ADMIN
-
     place = exchange.reach(mind, to)
     _follow(mind)
     with exclusive_lock(mind.home / "authority.lock"):
@@ -234,13 +358,8 @@ def send(mind, to: str, about: str, *, digest: str | None = None, **how) -> dict
         if made["nothing_changed"]:
             return {"status": "nothing has changed", **made}
         data = made["briefing"]
-        name = f"{data['created_at'][:16].replace(':', '').replace('T', '-')}-briefing-{re.sub(r'[^a-z0-9]+', '-', data['scope']['about'].lower())[:40].strip('-') or 'subject'}-{data['id'][-4:]}"
-        tz, engine = mind.open()
-        # It is kept first and then published, so that an interruption leaves something to finish and not something unknown.
-        with engine.edit(ADMIN, engine.revision(ADMIN, exchange.SCOPE)) as change:
-            exchange._write(tz, engine, change, data["id"], {"to": to, "about": data["scope"]["about"], "at": data["created_at"], "file": name, "published": False, **made["holds"]})
-            for number, text in enumerate(exchange._chunks(json.dumps(data, ensure_ascii=False)), 1):
-                change.source(f"{data['id']}-p{number:02}", exchange.SCOPE, text)
+        name = _file_name("briefing", data)
+        _keep(mind, data, {"to": to, "about": data["scope"]["about"], "at": data["created_at"], "file": name, "published": False, **made["holds"]})
         problems = owed(mind, to, place)
     return {"status": "kept, and still to be sent" if problems else "sent", "file": str(place / exchange.OUTBOX / f"{name}.md"), "problems": problems, **made}
 
@@ -279,9 +398,10 @@ def content(mind, identity: str) -> dict:
 
 def written(data: dict) -> str:
     """A briefing as Markdown."""
-    scope = data["scope"]
-    lines = [f"# {'Briefing' if scope['full'] else 'What has changed'}: {scope['about']}", "", f"From the mind “{data['from']['mind']}”, {data['created_at'][:16].replace('T', ' ')} UTC. Briefing `{data['id']}`.",
-             *([f"Only what changed since `{scope['since']}`. Read that one first."] if scope["since"] else []), "", data["how_to_read"]]
+    scope, answers = data["scope"], data["scope"].get("answers")
+    lines = [f"# {'Abigail’s answer' if answers else 'Briefing' if scope['full'] else 'What has changed'}: {scope['about']}", "", f"From the mind “{data['from']['mind']}”, {data['created_at'][:16].replace('T', ' ')} UTC. Briefing `{data['id']}`.",
+             *([f"It answers the conversation `{answers['exchange']}`, revision {answers['revision']}, and leaves out what was said here before."] if answers else []),
+             *([f"Only what changed since `{scope['since']}`. Read that one first."] if scope["since"] else []), "", *([data["acknowledgement"]] if "acknowledgement" in data else [data["how_to_read"]])]
 
     def part(title, rows, make):
         if rows:
@@ -303,12 +423,16 @@ def written(data: dict) -> str:
 
     part("What is understood", data["understanding"], memory)
     part("What was put right", data["corrections"], lambda row: [f"- Before: {row['was']}", f"  - Now: {row['now']} *(by {row['by']}, {row['as_of']}; `{row['memory']}`)*"])
-    part("What is open", data["questions"], memory)
+    asked = [row for row in data["questions"] if row["from"] == "Abigail"]
     part("What does not fit together", data["dissonance"], memory)
+    part("What Abigail asks", asked, memory)
+    part("What others left open", [row for row in data["questions"] if row not in asked], memory)
     part("Abigail’s work", data["tasks"]["abigail"], task)
     part("Suggested to people, or taken on by them", data["tasks"]["people"], task)
     part("How these are tied", data["relations"], lambda row: [f"- `{row['from']}` {row['relation']} `{row['to']}`"])
     part("No longer", data.get("no_longer", []), lambda row: [f"- `{row.get('memory') or row.get('task')}`: {row['why']}"])
+    if "more" in data:
+        lines += ["", data["more"]]
     lines += ["", "## To answer", "", f"Write a conversation file as {exchange.GUIDE} says, with `\"relations\": [{{\"relation\": \"responds_to\", \"exchange\": \"{data['id']}\"}}]`, and save it in {exchange.INBOX}. "
               "Put the keys it is about in `refs`."]
     return "\n".join(lines) + "\n"

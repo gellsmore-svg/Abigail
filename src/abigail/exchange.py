@@ -213,6 +213,34 @@ def drawn(mind, key: str) -> list[str]:
     return (_kept(tz, engine, key + "-drawn") or {"keys": []})["keys"]
 
 
+def worked(mind, key: str) -> list[str]:
+    """The tasks that were suggested or changed while one conversation was read."""
+    tz, engine = mind.open()
+    return (_kept(tz, engine, key + "-worked") or {"tasks": []})["tasks"]
+
+
+def worked_on(mind, visible: dict | None, task: str) -> None:
+    """Note which conversation a task was suggested or changed in. Its wording may come from there, whatever memories it cites."""
+    from .interactive import ADMIN
+
+    if visible is None or "exchange" not in visible:
+        return
+    key = visible["exchange"]["key"]
+    if task not in (held := worked(mind, key)):
+        tz, engine = mind.open()
+        with engine.edit(ADMIN, engine.revision(ADMIN, SCOPE)) as change:
+            _write(tz, engine, change, key + "-worked", {"tasks": [*held, task]})
+
+
+def open_to_others(mind, key: str) -> bool:
+    """Whether what comes of a conversation may leave. What was said of it last counts, and a later revision that says nothing changes nothing."""
+    tz, engine = mind.open()
+    for revision in range(_latest(tz, engine, key).revision, 0, -1):
+        if (said := _kept(tz, engine, key, revision)["may_leave"]) is not None:
+            return said
+    return True
+
+
 def conversations(mind) -> list[dict]:
     """Every imported conversation, newest first, and how far it was taken in."""
     if not mind.profile.is_file():
@@ -221,7 +249,7 @@ def conversations(mind) -> list[dict]:
     found = []
     for key in _keys(engine, CONVERSATION):
         head, state = _kept(tz, engine, key), _kept(tz, engine, key + "-state")
-        found.append({"key": key, **{name: head[name] for name in ("id", "revision", "title", "platform", "contributions", "notes", "may_leave")},
+        found.append({"key": key, **{name: head[name] for name in ("id", "revision", "title", "platform", "contributions", "notes")}, "may_leave": None if open_to_others(mind, key) else False,
                       **{name: state.get(name) for name in ("status", "imported_at", "processed_at", "file", "exchange")}, "drawn": len(drawn(mind, key))})
     return sorted(found, key=lambda row: (row["imported_at"], row["key"]), reverse=True)
 
@@ -602,10 +630,10 @@ def tasks_of(mind, key: str) -> list[tuple[str, str]]:
 
     if not tasks.begun(mind) or not tasks.root(mind):
         return []
-    work, came = tasks.open_tasks(mind), set(drawn(mind, key))
+    work, came, here = tasks.open_tasks(mind), set(drawn(mind, key)), set(worked(mind, key))
     with work.still():
         return [(task, row["statement"]) for task, row in work.held["tasks"].items()
-                if any((ref := refs.mine(mind, text, "memory")) and ref.id in came for text in [*work.cited(task), *work.arose_from(task)])]
+                if task in here or any((ref := refs.mine(mind, text, "memory")) and ref.id in came for text in [*work.cited(task), *work.arose_from(task)])]
 
 
 def _part(mind, key: str) -> dict:
@@ -670,7 +698,7 @@ def _part(mind, key: str) -> dict:
         "relations": [_related(mind, row) for row in exchange["relations"][:6]],
         "refers_to_memories": _referred(mind, chosen),
         "note_on_boundaries": exchange["boundaries"]["note"],
-        "leaves_this_mind": "What comes of it is left out of every briefing." if exchange["boundaries"]["may_leave_this_mind"] is False else None,
+        "leaves_this_mind": "What comes of it is left out of every briefing." if not open_to_others(mind, key) else None,
         "meant_for_domain": exchange["to"]["domain"],
     }
     for name, value in optional.items():
