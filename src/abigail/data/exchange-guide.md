@@ -70,8 +70,24 @@ You may add fields of your own. They are kept and not used.
 
 ## Check that it arrived
 
-A receipt with the same `id` appears in **Receipts** once Abigail has looked, which happens only when PARTICIPANT-NAME runs it. `status` is `imported`, `processed` or
-`refused`. If it is `refused`, `problems` says what to put right. Correct it and save a **new** file with the same `id`.
+A receipt with the same `id` appears in **Receipts**. `status` is `imported`, then `processed`, or it is `refused`. If it is `refused`, `problems` says what to put right.
+Correct it and save a **new** file with the same `id`.
+
+<!--auto-->
+Abigail looks by itself while PARTICIPANT-NAME's computer is on. The receipt usually comes within a minute, and Abigail has read the conversation some minutes later.
+Synchronising takes its own time. While `status` is `imported`, `processing` says how it is getting on. If it needs PARTICIPANT-NAME, tell them what `why` says.
+
+## Read the answer
+
+When `status` is `processed`, `answer.file` names a file in **Outbox**. It is a briefing that answers this one conversation, and `scope.answers` names it. It says what Abigail
+understood, asks, doubts and suggests because of it, and leaves out what was said here before. If it has an `acknowledgement`, nothing new came of the conversation. Say so in a
+sentence, and do not make more of it.
+
+When PARTICIPANT-NAME comes back to a subject, look for an answer that they have not heard yet, and begin with what matters most: what does not fit together, and what Abigail asks.
+<!--/auto-->
+<!--asked-->
+This happens only when PARTICIPANT-NAME has Abigail look.
+<!--/asked-->
 
 ## Read a briefing
 

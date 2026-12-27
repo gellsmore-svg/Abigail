@@ -21,6 +21,7 @@ from abigail import (
     refs,
     retention,
     tasks,
+    unattended,
     view,
 )
 from abigail.exchange_format import Incomplete, NotAnExchange
@@ -505,14 +506,20 @@ def test_the_commands(home, capsys, monkeypatch):  # noqa: F811
     assert "new, not taken in yet" in run(capsys, *base, "inbox") and "imported now" in run(capsys, *base, "import")
     assert "abigail exchange process" in run(capsys, *base, "status") and LARCH in run(capsys, *base, "show", "The hull")
     called = []
-    monkeypatch.setattr("abigail.everyday.claude", lambda mind, rest: called.append(rest))
-    monkeypatch.setattr("abigail.exchange_cli.shutil.which", lambda name: name)
-    run(capsys, *base, "process")
-    assert called[0][0] == "-p" and "exchange_next" in called[0][1]
-    exchange.next_part(mind := interactive.LocalMind(minds.place("research")), done=exchange.next_part(mind)["turn"])
+
+    def session(mind, host, ask, run, **_):
+        called.append((host, ask))
+        exchange.next_part(mind, done=exchange.next_part(mind, conversation=ask.split("'")[1], run=run)["turn"], run=run)
+        return unattended.Ended(host, said="It is done.")
+
+    monkeypatch.setattr(unattended, "session", session)
+    monkeypatch.setattr("abigail.hosts.find", lambda name, path=None: name)
+    assert "It is done." in run(capsys, *base, "process")
+    assert called[0][0] == "claude" and "exchange_next" in called[0][1]
+    mind = interactive.LocalMind(minds.place("research"))
     assert "Nothing waits" in run(capsys, *base, "process") and "already" in run(capsys, *base, "process", "chat-1") and len(called) == 1
     run(capsys, *base, "process", "chat-1", "--again")
-    assert "again true" in called[1][1]
+    assert len(called) == 2
     assert "Inbox" in run(capsys, *base, "guide")
     run(capsys, *base, "disconnect", "research")
     assert (place / "Inbox" / "a.json").is_file() and not (place / "abigail-exchange.json").exists() and len(exchange.conversations(mind)) == 1

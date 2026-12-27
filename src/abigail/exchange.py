@@ -36,6 +36,7 @@ ENDPOINT = "abigail.exchange-endpoint/1"
 MARK, GUIDE, FORM = "abigail-exchange.json", "START-HERE.md", "exchange.schema.json"
 INBOX, OUTBOX, RECEIPTS = "Inbox", "Outbox", "Receipts"
 ARRIVING = 600  # seconds in which a file that ends too early may still be on its way
+READING = 1200  # seconds in which a session that a person has open is left to finish a part
 CHUNK = 60_000  # bytes of one stored piece. Tirzah keeps 64 KiB in one source
 PIECE = 9000  # characters of JSON that are read at one time
 CONVERSATION = re.compile(r"x-[0-9a-f]{16}")
@@ -87,14 +88,10 @@ def connect(mind, folder: str | Path, name: str | None = None, *, at_start: bool
         raise ValueError(f"{place} belongs to the mind called {owner['name']}. Each mind needs a folder of its own. If that mind is gone for good, "
                          f"delete {MARK} there and try again.")
     at_start = held.get(name, {}).get("check_at_start", False) if at_start is None else at_start
-    about = retention.settings(mind).get("domain")
     try:
         for part in (INBOX, OUTBOX, RECEIPTS):
             (place / part).mkdir(parents=True, exist_ok=True)
-        title = exchange_format.guide().split('"')[0]
-        if not (place / GUIDE).exists() or (place / GUIDE).read_text(encoding="utf-8", errors="replace").startswith(title):
-            publish(place / GUIDE, exchange_format.guide(minds.name_of(mind), read_json(mind.profile).get("participant"), about))
-        publish(place / FORM, json.dumps(exchange_format.schema(), indent=1) + "\n")
+        _guide(mind, place)
         publish(place / MARK, json.dumps({"format": ENDPOINT, "mind": {"name": minds.name_of(mind), "identity": identity},
                                           "note": "This folder belongs to one Digital Mind. Leave this file here."}, indent=1) + "\n")
     except OSError as error:
@@ -105,6 +102,22 @@ def connect(mind, folder: str | Path, name: str | None = None, *, at_start: bool
         atomic(mind.profile, profile)
     return {"status": "connected", "mind": minds.name_of(mind), "exchange": name, "folder": str(place), "checked_when_a_session_starts": bool(at_start),
             "next": f"Show {GUIDE} in that folder to the other assistant. It says how to write a conversation into {INBOX}."}
+
+
+def _guide(mind, place: Path) -> None:
+    """The instructions for the other assistant, unless a person put something else there."""
+    title = exchange_format.guide().split('"')[0]
+    if not (place / GUIDE).exists() or (place / GUIDE).read_text(encoding="utf-8", errors="replace").startswith(title):
+        profile = read_json(mind.profile)
+        publish(place / GUIDE, exchange_format.guide(minds.name_of(mind), profile.get("participant"), retention.settings(mind).get("domain"), bool((profile.get("automatic") or {}).get("on"))))
+    publish(place / FORM, json.dumps(exchange_format.schema(), indent=1) + "\n")
+
+
+def refresh(mind) -> None:
+    """Bring the instructions in every folder up to this version and to how this mind is set up. A folder that is away is left for later."""
+    for name in endpoints(mind):
+        with contextlib.suppress(Unavailable, OSError):
+            _guide(mind, reach(mind, name))
 
 
 def disconnect(mind, name: str) -> dict:
@@ -148,6 +161,15 @@ def reach(mind, name: str) -> Path:
     if owner["identity"] != refs.instance(mind):
         raise Unavailable(f"{place} now belongs to the mind called {owner['name']}, so nothing there was read.")
     return place
+
+
+def being_read(mind, key: str) -> bool:
+    """Whether a session that a person has open was given a part of this conversation a short while ago."""
+    try:
+        held = read_json(_turn_file(mind, key))
+    except (OSError, ValueError):
+        return False
+    return not held.get("run") and time.time() - held["time"] < READING
 
 
 def publish(path: Path, text: str) -> bool:
@@ -371,13 +393,15 @@ def _receipt_name(row: dict) -> str:
 
 def _receipts(mind, name: str, place: Path, found: list[dict]) -> list[str]:
     """Say of every conversation and every refused file what became of it, in numbers and reasons, and without anything the mind holds."""
+    from . import worker
+
     problems, head = [], {"format": exchange_format.FORMAT, "kind": "receipt"}
     try:
         for row in conversations(mind):
             if row["exchange"] == name:
                 publish(place / RECEIPTS / _receipt_name(row), json.dumps({
                     **head, **{part: row[part] for part in ("id", "revision", "status", "file", "imported_at", "processed_at", "contributions")},
-                    "memories": row["drawn"], "notes": row["notes"]}, indent=1, ensure_ascii=False) + "\n")
+                    "memories": row["drawn"], "notes": row["notes"], **worker.told(mind, row)}, indent=1, ensure_ascii=False) + "\n")
         for row in found:
             path = place / RECEIPTS / _receipt_name({"file": row["file"]})
             if row["state"] == "refused":
@@ -388,6 +412,13 @@ def _receipts(mind, name: str, place: Path, found: list[dict]) -> list[str]:
     except OSError as error:
         problems.append(f"The receipts could not be written ({error.strerror}). They will be the next time.")
     return problems
+
+
+def receipts(mind, key: str) -> None:
+    """Bring the receipt of one conversation up to date. If the folder is away, that is done the next time it is looked at."""
+    row = next(row for row in conversations(mind) if row["key"] == key)
+    with contextlib.suppress(Unavailable, OSError, KeyError):
+        _receipts(mind, row["exchange"], reach(mind, row["exchange"]), [])
 
 
 def take_in(mind) -> list[dict]:
@@ -432,7 +463,12 @@ def seen(mind) -> list[dict]:
 
 
 def at_start(mind) -> tuple[str, str] | None:
-    """Look in the Inbox of each exchange that is set to be looked at. What to tell the person, and what to tell Abigail."""
+    """What is to be said of the exchange when a session begins, after a look in each Inbox that is set to be looked at then. What to tell the person, and what to tell Abigail."""
+    from . import worker
+
+    if endpoints(mind) and worker.settings(mind)["on"]:  # what waits is taken in without them, so only what needs them is said
+        needed = worker.status(mind)["attention"]
+        return ("Exchange: " + " ".join(needed[:2]), f"The exchange of conversations needs the person. Tell them briefly, in your first answer: {' '.join(needed[:3])}") if needed else None
     chosen = [name for name, about in endpoints(mind).items() if about.get("check_at_start")]
     if not chosen or mind.paused.exists() or not retention.settings(mind).get("enabled"):
         return None
@@ -570,9 +606,8 @@ def _mark_read(mind, turn: str) -> str:
     return key
 
 
-def next_part(mind, done: str | None = None, conversation: str | None = None, again: bool = False) -> dict:
+def next_part(mind, done: str | None = None, conversation: str | None = None, again: bool = False, run: str | None = None) -> dict:
     """The next part of an imported conversation that has not been taken in, with what the mind already has of it."""
-    from .interactive import ADMIN
 
     if mind.paused.exists() or not retention.settings(mind).get("enabled"):
         raise ValueError("This mind keeps nothing at present, so there is no use in reading conversations.")
@@ -586,14 +621,11 @@ def next_part(mind, done: str | None = None, conversation: str | None = None, ag
         if again:
             if done is not None or key is None:
                 raise ValueError("Name the conversation to read again, without 'done'.")
-            tz, engine = mind.open()
-            state = _kept(tz, engine, key + "-state")
-            with engine.edit(ADMIN, engine.revision(ADMIN, SCOPE)) as change:
-                _write(tz, engine, change, key + "-state", {**state, "status": "imported", "read": [], "processed_at": None})
+            unread(mind, key)
         waiting = {row["key"]: row for row in reversed(conversations(mind)) if row["status"] == "imported"}
         if key not in waiting:
-            key = None if conversation and not done else next(iter(waiting), None)
-        part = _part(mind, key) if key else None
+            key = None if run or conversation and not done else next(iter(waiting), None)  # an unwatched session was started for one, and counts as one
+        part = _part(mind, key, run) if key else None
     if finished and finished != (part or {}).get("conversation"):
         for row in take_in(mind):  # the receipt now says that it was taken in
             news.append(row)
@@ -607,6 +639,27 @@ def next_part(mind, done: str | None = None, conversation: str | None = None, ag
             "Name what you left out only if they would expect it. If they said in it that they would do something, ask whether to record it as theirs." if finished else
             "Nothing new was found. Tell the person so, and any problem." if not conversation else "That conversation was taken in already. With again it is read anew.")}
     return {"status": "read this", **ended, **part, **said}
+
+
+def turn_for_work(mind, key: str, task: str, run: str) -> str:
+    """A turn for a session that carries out work arising from a conversation. Nobody spoke, so nobody can be quoted, and what is kept counts as having come of it."""
+    tz, engine = mind.open()
+    head, turn = _kept(tz, engine, key), secrets.token_hex(16)
+    (mind.home / "turns").mkdir(mode=0o700, exist_ok=True)
+    atomic(_turn_file(mind, f"{key}:{task}"), {
+        "handle": turn, "speaker": None, "text": "", "time": time.time(), "session": f"exchange:{key}", "turn": f"{task}:{run}", "asked": True, "run": run, "marks": [],
+        "exchange": {"key": key, "id": head["id"], "revision": head["revision"], "platform": head["platform"]}, "contributions": []})
+    return turn
+
+
+def unread(mind, key: str) -> None:
+    """Have a conversation read again from its beginning."""
+    from .interactive import ADMIN
+
+    tz, engine = mind.open()
+    state = _kept(tz, engine, key + "-state")
+    with engine.edit(ADMIN, engine.revision(ADMIN, SCOPE)) as change:
+        _write(tz, engine, change, key + "-state", {**state, "status": "imported", "read": [], "processed_at": None})
 
 
 def _outcome(mind, key: str) -> dict:
@@ -636,7 +689,7 @@ def tasks_of(mind, key: str) -> list[tuple[str, str]]:
                 if task in here or any((ref := refs.mine(mind, text, "memory")) and ref.id in came for text in [*work.cited(task), *work.arose_from(task)])]
 
 
-def _part(mind, key: str) -> dict:
+def _part(mind, key: str, run: str | None = None) -> dict:
     from . import attention
     from .interactive import ADMIN
 
@@ -675,7 +728,7 @@ def _part(mind, key: str) -> dict:
     (mind.home / "turns").mkdir(mode=0o700, exist_ok=True)
     atomic(_turn_file(mind, key), {
         "handle": turn, "speaker": None, "text": "\n\n".join(piece["text"] for piece in chosen), "time": time.time(), "session": f"exchange:{key}",
-        "turn": f"{key}@{head['revision']}:{len(state['read'])}", "asked": True, "marks": [piece["mark"] for piece in chosen],
+        "turn": f"{key}@{head['revision']}:{len(state['read'])}", "asked": True, "run": run, "marks": [piece["mark"] for piece in chosen],
         "exchange": {"key": key, "id": exchange["id"], "revision": exchange["revision"], "platform": exchange["source"]["platform"]},
         "contributions": [{name: piece[name] for name in ("id", "speaker", "role", "kind", "text", "start")} for piece in chosen]})
     about = {**exchange["conversation"], **exchange["source"]}
@@ -748,7 +801,7 @@ PROMPT = ("Take in the conversations that wait in the exchange. Call exchange_ne
           "understand, what does not fit together, what is open and what you suggest. This request itself is nothing to remember.")
 
 
-def tools(capability, mind) -> tuple[list, dict]:
+def tools(capability, mind, run: str | None = None) -> tuple[list, dict]:
     """The one tool with which a session reads what was imported."""
     declared = [capability(
         "exchange_next", "Take in a conversation that the person held elsewhere. Gives the next part that you have not read, with a turn for retain and the task tools. "
@@ -759,8 +812,14 @@ def tools(capability, mind) -> tuple[list, dict]:
             "required": [], "additionalProperties": False})]
 
     def call(**arguments):
+        from .worker import busy, worked_for
+
+        if run is None and "done" not in arguments and busy(mind):
+            return {"status": "nothing to do", "reason": "Abigail is taking in what waits by herself at this moment, in another session. Tell the person so. It needs nothing from them."}
+        if run is not None and "done" not in arguments:
+            arguments = {"conversation": worked_for(mind)}
         try:
-            return next_part(mind, **arguments)
+            return next_part(mind, **arguments, run=run)
         except ValueError as error:
             return {"status": "refused", "reason": str(error)}
 

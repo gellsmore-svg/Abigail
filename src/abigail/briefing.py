@@ -233,6 +233,17 @@ def _near(mind, rows: list[dict]) -> list[str]:
     return [key for key in found if key not in here]
 
 
+def _known_there(mind, row: dict, revision: int | None) -> bool:
+    """Whether the last thing said there about a memory still says the same. That somebody said it once more is no news."""
+    from .interactive import ADMIN
+
+    if revision is None or revision == row["revision"]:
+        return revision is not None
+    tz, engine = mind.open()
+    then = retention._body(engine, ADMIN, tz.Ref("source", retention._record_key(row["key"]), revision))
+    return all(then.get(name) == row.get(name) for name in ("statement", "kind", "context"))
+
+
 def _weight(row: dict) -> tuple:
     """What helps the other side most comes first: what does not fit, what Abigail asks, what she concluded, and then what was heard."""
     return (0 if row["kind"] in CLASH else 1 if row["kind"] in OPEN else 2 if row["attribution"] == "self" else 3, row["retained_at"])
@@ -251,7 +262,7 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=()) -> 
     came = read(mind, exchange.drawn(mind, key))
     all_of_it = [*sorted(came, key=_weight), *sorted(read(mind, _near(mind, came)), key=_weight)[:12]]
     may = [memory for memory in all_of_it if not bounds.stays(memory["key"])]
-    fresh = [memory for memory in may if told["memories"].get(memory["key"]) != memory["revision"]]
+    fresh = [memory for memory in may if not _known_there(mind, memory, told["memories"].get(memory["key"]))]
     work, stayed = [], len(all_of_it) - len(may)
     if tasks.begun(mind) and tasks.root(mind):
         held = tasks.open_tasks(mind)
@@ -314,7 +325,7 @@ def send_answer(mind, key: str, *, returns: str = EXCHANGED, without=(), further
     ``further`` is for something that came of it later, such as a task that was carried out. Then nothing is sent if there is nothing to say.
     """
     row = next(row for row in exchange.conversations(mind) if row["key"] == key)
-    to, place = row["exchange"], exchange.reach(mind, row["exchange"])
+    to, place, identity = row["exchange"], exchange.reach(mind, row["exchange"]), _answer_id(row)
     if further or not answered(mind, row):
         _follow(mind)
         with exclusive_lock(mind.home / "authority.lock"):
@@ -322,12 +333,12 @@ def send_answer(mind, key: str, *, returns: str = EXCHANGED, without=(), further
             if further and not made["something"]:
                 return None
             data = made["briefing"]
-            data["id"] = _answer_id(row, json.dumps(made["holds"], sort_keys=True) if further else "")
+            data["id"] = identity = _answer_id(row, json.dumps(made["holds"], sort_keys=True)) if further else identity
             name = _file_name("answer", data)
             _keep(mind, data, {"to": to, "about": data["scope"]["about"], "at": data["created_at"], "file": name, "published": False, "answers": key,
                                "something": made["something"], "left_out": made["left_out"], **made["holds"]})
     problems = owed(mind, to, place)
-    found = next(sent_row for sent_row in sent(mind) if sent_row.get("answers") == key)
+    found = next(one for one in sent(mind) if one["id"] == identity)
     return {"status": "kept, and still to be sent" if problems else "sent", "id": found["id"], "file": str(place / exchange.OUTBOX / f"{found['file']}.md"),
             "something": found["something"], "left_out": found["left_out"], "problems": problems}
 

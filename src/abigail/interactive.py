@@ -352,8 +352,10 @@ class LocalMind:
         return {"memories": held, "bytes": (self.log / "records.jsonl").stat().st_size,
                 "revision": engine.store.revision(), "free_bytes": shutil.disk_usage(self.home).free}
 
-    def claude_config(self, *, cognition=False, mahalath=None, milcah=None, deborah=None) -> dict:
+    def claude_config(self, *, cognition=False, mahalath=None, milcah=None, deborah=None, run=None) -> dict:
         command = self.command("mcp")
+        if run:
+            command.extend(("--run", run))
         if not cognition:
             command.append("--read-only")
         for name, root in (("mahalath", mahalath), ("milcah", milcah), ("deborah", deborah)):
@@ -363,7 +365,7 @@ class LocalMind:
         return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:],
                                            "alwaysLoad": True}}}
 
-    def claude_files(self, directory: Path, *, mahalath=None, milcah=None, deborah=None, afterwards=True) -> dict:
+    def claude_files(self, directory: Path, *, mahalath=None, milcah=None, deborah=None, afterwards=True, run=None) -> dict:
         """Write opt-in Claude Code configuration for the same local mind."""
         from . import retention
 
@@ -376,7 +378,7 @@ class LocalMind:
         enabled = retention.settings(self).get("enabled")
         files = {"mcp": directory / "abigail-mcp.json", "settings": directory / "abigail-settings.json",
                  "guidance": directory / "abigail-guidance.md"}
-        atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, milcah=milcah, deborah=deborah))
+        atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, milcah=milcah, deborah=deborah, run=run))
         atomic(files["settings"], settings)
         files["guidance"].write_text(retention.guidance(self, afterwards=afterwards) + "\n", encoding="utf-8")
         return {name: str(path) for name, path in files.items()}
@@ -442,7 +444,7 @@ class LocalMind:
     def mcp(
         self, session: str | None = None, lease: str | None = None, *, graph: bool = True,
         mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
-        deborah: Path | None = None, read_only: bool = False,
+        deborah: Path | None = None, read_only: bool = False, run: str | None = None,
     ):
         config = self.configured()
         supplier(config["keturah"], KETURAH)
@@ -646,7 +648,7 @@ class LocalMind:
         from . import agenda, enquiry, everyday, exchange, tasks
 
         if not read_only and retention.settings(self).get("enabled") and exchange.endpoints(self):
-            declared, handled = exchange.tools(capability, self)
+            declared, handled = exchange.tools(capability, self, run)
             tools.extend(declared)
             handlers.update(handled)
         if not read_only and retention.settings(self).get("enabled") and tasks.root(self):
@@ -662,6 +664,10 @@ class LocalMind:
             declared, handled = enquiry.tools(capability, self)
             tools.extend(declared)
             handlers.update(handled)
+        if run is not None:
+            from .worker import fenced
+
+            handlers = {name: fenced(self, run, handler) for name, handler in handlers.items()}
         registry = Registry([manifest("abigail", version=__version__, capabilities=tools)])
         approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
         def arguments_match(tool, arguments):
@@ -689,7 +695,7 @@ class LocalMind:
         mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
         deborah: Path | None = None,
     ):
-        from . import enquiry, exchange
+        from . import enquiry, everyday, exchange
 
         command = self.command("mcp")
         if session is not None:
@@ -715,16 +721,7 @@ class LocalMind:
         from . import retention
 
         if retention.settings(self).get("enabled"):
-            automatic = ["abigail.retain", "abigail.recall"]
-            if mahalath is not None:
-                automatic.append("abigail.define")
-            if deborah is not None:
-                automatic.append("abigail.select_inquiry")
-            if enquiry.configured(self):
-                automatic.extend(f"abigail.enquiry_{name}" for name in enquiry.ACTIONS)
-            automatic.extend(("abigail.agenda_find", "abigail.agenda_decide", "abigail.task_suggest", "abigail.task_change",
-                              "abigail.task_find", *(["abigail.exchange_next"] if exchange.endpoints(self) else [])))
-            overrides = ",".join(f'"{tool}"={{approval_mode="approve"}}' for tool in automatic)
+            overrides = ",".join(f'"abigail.{tool}"={{approval_mode="approve"}}' for tool in everyday.allowed(self))
             config.extend(("-c", "mcp_servers.abigail.tools={" + overrides + "}"))
         executable = [
             "codex", "-c", 'sandbox_mode="read-only"', "-c", 'approval_policy="on-request"', *config, *args,
@@ -801,6 +798,7 @@ def main(argv=None):
     mcp.add_argument("--proposal-lease")
     mcp.add_argument("--lexical-only", action="store_true")
     mcp.add_argument("--read-only", action="store_true")
+    mcp.add_argument("--run", help=argparse.SUPPRESS)  # one session of the worker's
     mcp.add_argument("--everything", action="store_true", help="Every capability this mind is set up for.")
     launch = actions.add_parser("launch")
     launch.add_argument("--proposal-session")
@@ -931,7 +929,7 @@ def main(argv=None):
             args.mahalath_root, args.milcah_root, args.deborah_root = found["mahalath"], found["milcah"], found["deborah"]
         mind.mcp(args.proposal_session, args.proposal_lease, graph=not args.lexical_only,
                  mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key,
-                 deborah=args.deborah_root, read_only=args.read_only)
+                 deborah=args.deborah_root, read_only=args.read_only, run=args.run)
     elif action == "launch":
         codex_args = args.codex_args[1:] if args.codex_args[:1] == ["--"] else args.codex_args
         mind.launch(codex_args, args.proposal_session, graph=not args.lexical_only,

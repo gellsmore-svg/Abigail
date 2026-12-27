@@ -253,9 +253,10 @@ def written(exchange: dict) -> str:
     return "\n".join(lines)
 
 
-def guide(mind_name: str | None = None, participant: str | None = None, domain: str | None = None) -> str:
+def guide(mind_name: str | None = None, participant: str | None = None, domain: str | None = None, automatic: bool = False) -> str:
     """The instructions for an assistant that writes and reads these files, made out for one mind."""
     text = files("abigail").joinpath("data/exchange-guide.md").read_text(encoding="utf-8")
+    text = re.sub(r"<!--(auto|asked)-->\n(.*?)<!--/\1-->\n", lambda found: found[2] if (found[1] == "auto") is automatic else "", text, flags=re.DOTALL)
     for mark, value in (("RESEARCH-MIND", mind_name or "research"), ("PARTICIPANT-NAME", participant or "Rowan"),
                         ("MIND-DOMAIN", domain or "Restoring a wooden rowing boat")):
         text = text.replace(mark, value.replace("\\", " ").replace('"', "'"))

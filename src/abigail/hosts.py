@@ -54,19 +54,32 @@ def words(line: str) -> list[str]:
     return found if subprocess.list2cmdline(found) == line else []
 
 
+def find(name: str, path: str | None = None) -> str | None:
+    """Where a host's program is. One that was installed a moment ago may not be on the path of this terminal yet, so its usual places are looked in too."""
+    windows, home = sys.platform == "win32", Path.home()
+    places = [Path(os.environ.get("LOCALAPPDATA") or home / "AppData" / "Local") / "Programs" / "OpenAI" / "Codex" / "bin", home / ".local" / "bin",
+              Path(os.environ.get("APPDATA") or home / "AppData" / "Roaming") / "npm"] if windows else [home / ".local" / "bin", Path("/usr/local/bin")]
+    for wanted in ([name + ".exe", name] if windows else [name]):  # a batch file cannot be given every setting
+        for where in (path, *map(str, places)):
+            if found := shutil.which(wanted, path=where):
+                return found
+    return None
+
+
+def fit(command: list[str]) -> None:
+    """Refuse a program that would not be given these words as they are."""
+    if command[0].lower().endswith((".cmd", ".bat")) and any(re.search(r'["%&|<>^\r\n]', part) for part in command[1:]):
+        raise ValueError(f"{command[0]} is a batch file, and Windows cannot pass it these settings unchanged. Install the host's own .exe.")
+
+
 def start(command: list[str], environment: dict) -> None:
     """Hand this terminal to a host. On Windows this process waits beside it, since it cannot be replaced."""
-    missing = f"{command[0]} is not installed here, or is not on the path."
-    if sys.platform != "win32":
-        try:
-            return os.execvpe(command[0], command, environment)
-        except FileNotFoundError as error:
-            raise ValueError(missing) from error
-    found = shutil.which(command[0], path=environment.get("PATH"))
+    found = find(command[0], environment.get("PATH"))
     if found is None:
-        raise ValueError(missing)
-    if found.lower().endswith((".cmd", ".bat")) and any(re.search(r'["%&|<>^\r\n]', part) for part in command[1:]):
-        raise ValueError(f"{found} is a batch file, and Windows cannot pass it these settings unchanged. Install the host's own .exe.")
+        raise ValueError(f"{command[0]} is not installed here, or is not on the path.")
+    if sys.platform != "win32":
+        return os.execvpe(found, [found, *command[1:]], environment)
+    fit([found, *command[1:]])
     signal.signal(signal.SIGINT, signal.SIG_IGN)  # Ctrl-C belongs to the host
     sys.exit(subprocess.run([found, *command[1:]], env=environment).returncode)
 
