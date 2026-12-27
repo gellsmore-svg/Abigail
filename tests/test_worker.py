@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 import pytest
-from test_exchange import LARCH, WHY, held, pair, put, talk  # noqa: F401
+from test_exchange import LARCH, WHY, held, keep, pair, put, talk  # noqa: F401
 from test_minds import home, pytestmark, run, with_tasks  # noqa: F401
 from test_tasks import say, suggest
 
@@ -16,6 +16,7 @@ from abigail import (
     briefing,
     everyday,
     exchange,
+    exchange_cli,
     hosts,
     retention,
     tasks,
@@ -189,6 +190,45 @@ def test_what_was_there_before_it_was_turned_on_is_not_answered_afterwards(pair,
     worker.configure(mind, on=True, host="codex")
     settle(worker.Worker(mind, session=Host(mind)))
     assert not answers(place)
+
+
+def test_what_was_taken_in_before_is_answered_when_asked_without_reading_it_again(pair, monkeypatch, capsys):  # noqa: F811
+    mind, place = pair
+    put(place, talk())
+    turn = exchange.next_part(mind)["turn"]
+    heard = keep(mind, turn, LARCH)["reference"][1]
+    exchange.next_part(mind, done=turn)
+    briefing.send(mind, "research", "larch hull")  # it was told there already, by hand
+    monkeypatch.setattr(hosts, "find", lambda name, path=None: name)
+    worker.configure(mind, on=True, host="claude")
+    before = (exchange.conversations(mind), {key: row["revision"] for key, row in held(mind).items()})
+    made = exchange_cli.answer(mind, None)
+    assert [row["status"] for row in made] == ["sent"] and made[0]["something"]
+    data = answers(place)[-1] if answers(place)[-1]["scope"].get("answers") else answers(place)[0]
+    assert data["scope"]["full"] and [row["memory"] for row in data["understanding"]] == [heard] and receipt(place)["answer"]["id"] == data["id"]
+    assert (exchange.conversations(mind), {key: row["revision"] for key, row in held(mind).items()}) == before
+    # Asking again, or the process going on, sends nothing more. And no host took part.
+    count = len(answers(place))
+    assert exchange_cli.answer(mind, None) == [] and exchange_cli.answer(mind, "chat-1")[0]["status"] == "was answered already"
+    settle(one := worker.Worker(mind, session=Host(mind)))
+    assert len(answers(place)) == count and not one.session.asked and not worker.status(mind)["sessions"]
+
+
+def test_whether_everything_is_in_place(at_work, monkeypatch):
+    mind, place, _, _ = at_work
+    found = exchange_cli.check(mind)
+    assert not found["ready"] and "does not run" in " ".join(found["wrong"]) and found["hosts"] == {"claude": {"found": True, "signed_in": True}}
+    monkeypatch.setattr(worker, "running", lambda mind: True)
+    assert exchange_cli.check(mind)["ready"]
+    worker.configure(mind, fallback=["codex"], sessions_a_day=6, tokens_a_day=600_000)
+    monkeypatch.setattr(unattended, "signed_in", lambda name: name == "claude")
+    found = exchange_cli.check(mind)
+    assert found["ready"] and found["notes"] == ["Codex is not signed in."] and "600,000 tokens" in exchange_cli._checked(found)
+    monkeypatch.setattr(unattended, "signed_in", lambda name: False)
+    assert not exchange_cli.check(mind)["ready"]
+    monkeypatch.setattr(unattended, "signed_in", lambda name: None)  # it does not say, and a session will show it
+    place.rename(place.with_name("away"))
+    assert "is not there" in " ".join(exchange_cli.check(mind)["wrong"])
 
 
 # --- failures ------------------------------------------------------------------------------------------

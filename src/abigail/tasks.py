@@ -761,6 +761,10 @@ class Tasks:
             cited |= {text for row in note["reasons"] for text in row["evidence"] or [] if refs.written(text)}
         return cited, others
 
+    def said_of(self, task) -> list[str]:
+        """What was written about a task in free words: how it was ever worded, why it was judged so, and what was found."""
+        return [*self.wordings(task), *(row["because"] for row in self._assessments(task) if row["because"]), *(row["found"] for row in self.results(task) if row["found"])]
+
     def _as_it_now_stands(self, task) -> list[str]:
         """The same grounds at their present revisions, once someone has looked at them again."""
         cited = [refs.mine(self.mind, text, "memory") for text in self.cited(task)]

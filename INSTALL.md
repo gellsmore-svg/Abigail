@@ -10,19 +10,19 @@ You need 64-bit Linux, WSL or Windows 10 or later, and one AI host already signe
 It is released in [Noah](https://github.com/gellsmore-svg/Noah/releases):
 
 ```bash
-gh release download digital-mind-0.6.0 -R gellsmore-svg/Noah -p '*linux-x64.tar.gz' -p SHA256SUMS      # Linux and WSL
-gh release download digital-mind-0.6.0 -R gellsmore-svg/Noah -p '*windows-x64.zip' -p SHA256SUMS       # Windows
+gh release download digital-mind-0.6.1 -R gellsmore-svg/Noah -p '*linux-x64.tar.gz' -p SHA256SUMS      # Linux and WSL
+gh release download digital-mind-0.6.1 -R gellsmore-svg/Noah -p '*windows-x64.zip' -p SHA256SUMS       # Windows
 sha256sum -c --ignore-missing SHA256SUMS                                                               # Linux and WSL
 ```
 
-In PowerShell, compare `Get-FileHash digital-mind-0.6.0-windows-x64.zip` with the line in `SHA256SUMS`.
+In PowerShell, compare `Get-FileHash digital-mind-0.6.1-windows-x64.zip` with the line in `SHA256SUMS`.
 
 ## Install and begin
 
 **Linux and WSL**
 
 ```bash
-tar xzf digital-mind-0.6.0-linux-x64.tar.gz && ./digital-mind-0.6.0/install.sh
+tar xzf digital-mind-0.6.1-linux-x64.tar.gz && ./digital-mind-0.6.1/install.sh
 ```
 
 **Windows:** unpack the zip file and run `install.cmd` in its folder.
@@ -44,9 +44,9 @@ takes you through the first quarter of an hour. It is also in the package.
 Unpack the package into a folder of its own, for example on a memory stick, and run the commands that are in it:
 
 ```bash
-./digital-mind-0.6.0/digital-mind portable      # Windows: digital-mind-0.6.0\digital-mind portable
-./digital-mind-0.6.0/abigail new personal --domain "What this mind may remember" --participant "Your name"
-./digital-mind-0.6.0/noah
+./digital-mind-0.6.1/digital-mind portable      # Windows: digital-mind-0.6.1\digital-mind portable
+./digital-mind-0.6.1/abigail new personal --domain "What this mind may remember" --participant "Your name"
+./digital-mind-0.6.1/noah
 ```
 
 `portable` checks the package and makes `digital-mind-data` beside it, where the minds of this folder are kept. Nothing is installed, and your home folder and PATH stay as they are. Move the folder that
@@ -69,7 +69,7 @@ After the switch each real mind is made ready and read again. If one of them can
 what was in its place is kept in `~/.abigail/set-aside`.
 
 **If you already have Abigail from an earlier installation,** install the package. It finds your mind, saves it and carries it over. Then take
-`~/.abigail/venv` off your PATH, so that `abigail` means the new one. Check with `abigail --version`, which should say 0.6.0.
+`~/.abigail/venv` off your PATH, so that `abigail` means the new one. Check with `abigail --version`, which should say 0.6.1.
 
 ## Which systems and hosts
 

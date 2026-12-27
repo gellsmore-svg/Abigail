@@ -50,6 +50,9 @@ def commands(actions) -> None:
     add("resume", "Go on after a pause.")
     add("retry", "Try again what was left or put off, after you have mended the cause.")
     add("at-login", "Whether it starts when you sign in to this computer.", (["state"], {"choices": ("on", "off")}))
+    add("answer", "Put the answer to what was taken in already in the Outbox, once, without reading it again. No model is used.",
+        (["conversation"], {"nargs": "?", "help": "One conversation, by its key, id or title. Without it, every one that has no answer yet."}))
+    add("check", "Whether everything is in place for it to go by itself: folder, host, sign-in and process. No model is used.")
     add("log", "What each session did, with a host's own words about a failure.")
     add("worker", "Do the work in this terminal, until Ctrl-C. 'start' does the same out of sight.", machine=False)
     add("status", "The folders, what waits in them, what was taken in and what was sent.")
@@ -173,6 +176,62 @@ def process(mind, conversation: str | None, again: bool, host: str | None, say=p
     return done
 
 
+def answer(mind, conversation: str | None) -> list[dict]:
+    """Answer what was taken in and has no answer, such as from before answers went by themselves."""
+    chosen, rows = worker.settings(mind), exchange.conversations(mind)
+    if conversation:
+        key = exchange.named(mind, conversation)
+        rows = [row for row in rows if row["key"] == key]
+        if rows[0]["status"] != "processed":
+            raise ValueError("That conversation was not taken in yet. 'abigail exchange process' does that.")
+    done = []
+    for row in reversed(rows):
+        if row["status"] != "processed" or row["exchange"] not in exchange.endpoints(mind):
+            continue
+        before = briefing.answered(mind, row)
+        if before and before["published"] and not conversation:
+            continue
+        made = briefing.send_answer(mind, row["key"], returns=chosen["returns"], without=chosen["never"], whole=True)
+        exchange.receipts(mind, row["key"])
+        done.append({**made, "conversation": row["title"] or row["id"], "status": "was answered already" if before and before["published"] else made["status"]})
+    return done
+
+
+def check(mind) -> dict:
+    """Whether a conversation that arrives now would be taken in and answered, and if not, why."""
+    found, wrong = worker.status(mind), []
+    chosen, folders = found["settings"], exchange.seen(mind)
+    told = {}
+    for name in filter(None, [chosen["host"], *chosen["fallback"]]):
+        there = unattended.hosts.find(name) is not None
+        told[name] = {"found": there, "signed_in": unattended.signed_in(name) if there else None}
+    if not folders:
+        wrong.append("No folder is connected to this mind.")
+    wrong += [f"{row['exchange']}: {text}" for row in folders for text in row["problems"]]
+    if not chosen["on"]:
+        wrong.append("It is not turned on. 'abigail exchange start' does that.")
+    elif chosen["paused"]:
+        wrong.append("It is paused. 'abigail exchange resume' goes on.")
+    if chosen["on"] and not found["running"]:
+        wrong.append("The process does not run. 'abigail exchange start' starts it.")
+    usable = [name for name, row in told.items() if row["found"] and row["signed_in"] is not False]
+    if told and not usable:
+        wrong.append(f"{' and '.join(unattended.CALLED[name] for name in told)} cannot be used: not found here, or not signed in.")
+    notes = [f"{unattended.CALLED[name]} {'was not found here' if not row['found'] else 'is not signed in'}." for name, row in told.items() if usable and name not in usable]
+    return {"ready": not wrong, "wrong": wrong, "notes": notes + [text for text in found["problems"] + found["attention"] if text not in wrong], "running": found["running"], "at_login": found["at_login"], "hosts": told,
+            "folders": [row["folder"] for row in folders], "limits": {name: chosen[name] for name in ("sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day")}, "last_day": found["last_day"]}
+
+
+def _checked(found: dict) -> str:
+    limits = found["limits"]
+    lines = ["Ready. What arrives is taken in and answered." if found["ready"] else "Not ready."]
+    lines += [f"  Wrong: {text}" for text in found["wrong"]] + [f"  Note: {text}" for text in found["notes"]]
+    lines += [f"  Folder: {place}" for place in found["folders"]]
+    lines += [f"  {unattended.CALLED[name]}: " + ("not found" if not row["found"] else {True: "signed in", False: "not signed in", None: "does not say whether it is signed in"}[row["signed_in"]]) for name, row in found["hosts"].items()]
+    return "\n".join([*lines, f"  A day takes at most {limits['sessions_a_day']} sessions" + (f" and {limits['tokens_a_day']:,} tokens" if limits["tokens_a_day"] else "")
+                      + f". So far: {found['last_day']['sessions']} and {found['last_day']['tokens']:,}.", "  Starts when you sign in: " + ("yes" if found["at_login"] else "no")])
+
+
 def _automatic(mind, args) -> dict:
     """Change what was named, and nothing else."""
     changes = {name: getattr(args, name) for name in ("host", "returns", "answer", "sessions_a_day", "minutes", "attempts", "own_work_a_day", "every") if getattr(args, name) is not None}
@@ -226,6 +285,12 @@ def execute(mind, args) -> None:
     if action == "process":
         done = process(mind, args.conversation, args.again, args.host, (lambda text: print(text, file=sys.stderr)) if machine else print)
         return tell([{name: row.get(name) for name in ("key", "host", "tokens", "seconds", "said", "answer")} for row in done]) if machine else None
+    if action == "answer":
+        done = answer(mind, args.conversation)
+        return tell(done, "\n".join(f"“{row['conversation']}”: {row['status']}. {row['file']}" for row in done) or "Everything that was taken in has its answer.")
+    if action == "check":
+        tell(found := check(mind), _checked(found))
+        return None if found["ready"] else sys.exit(1)
     if action == "automatic":
         found = _automatic(mind, args)
         return tell(found, "\n".join(_by_itself(found)))

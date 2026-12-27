@@ -36,6 +36,11 @@ class Graph(Bounds):
     def _seen(self, key):
         return key in self.seeds, self.links.get(key, set()) - {key}, []
 
+    alike: frozenset = frozenset()
+
+    def _echoes(self, key):
+        return key in self.alike
+
 
 def reaches(links, seeds, key):
     found = {key}
@@ -62,6 +67,23 @@ def test_any_shape_in_any_order_gives_what_a_plain_search_gives():
         bounds = Graph(links, seeds)
         for name in chance.sample(names, len(names)):
             assert bounds.stays(name) == reaches(links, seeds, name), (links, seeds, name)
+
+
+def test_likeness_counts_as_much_as_a_link_in_any_order():
+    # a rests on b, and only b's words are like what has to stay. Asked about a first, both were let go until 0.6.1.
+    for first, second in (("a", "b"), ("b", "a")):
+        bounds = Graph({"a": {"b"}}, {"secret"})
+        bounds.alike = {"b"}
+        assert (bounds.stays(first), bounds.stays(second)) == (True, True), first
+    chance = random.Random(421)
+    for _ in range(600):
+        names = [str(number) for number in range(chance.randint(2, 14))]
+        links = {name: set(chance.choices(names, k=chance.randint(0, 3))) for name in names}
+        seeds, alike = (set(chance.sample(names, chance.randint(0, 2))) for _ in range(2))
+        bounds = Graph(links, seeds)
+        bounds.alike = alike
+        for name in chance.sample(names, len(names)):
+            assert bounds.stays(name) == reaches(links, seeds | alike, name), (links, seeds, alike, name)
 
 
 def test_a_long_chain_and_a_circle_of_real_memories(pair):  # noqa: F811
@@ -125,6 +147,88 @@ def test_what_repeats_it_without_saying_so_stays(pair):  # noqa: F811
     free = said(mind, "The mast is six metres long.")
     told = think(mind, "In autumn Omar will probably sell the workshop.", [free])
     assert Bounds(mind).stays(told) and not Bounds(mind).stays(free)
+
+
+SALE, ALIKE = "Omar will sell the workshop in autumn.", "In autumn Omar will probably sell the workshop."
+
+
+def outbox(place):
+    """Everything that is really written for the other side."""
+    return "\n".join(path.read_text(encoding="utf-8") for path in sorted((place / "Outbox").iterdir()))
+
+
+def test_what_rests_on_a_repetition_stays_whichever_is_asked_about_first(pair):  # noqa: F811
+    mind, place = pair
+    secret = keep(mind, closed(place, mind, text=SALE), SALE)["reference"][1]
+    free = said(mind, "The mast is six metres long.")
+    alike = think(mind, ALIKE, [free])
+    above = think(mind, "The mast has to be finished by August.", [alike])
+    top = think(mind, "So the mast gets no varnish.", [free, above])
+    linked = think(mind, "The mast needs another shed.", [secret])
+    both = think(mind, "The mast moves twice.", [above, linked])
+    # A circle: the repetition comes to rest on what was concluded from it.
+    think(mind, ALIKE, [top])
+    everything = (free, alike, above, top, linked, both)
+    for order in (everything, everything[::-1], (top, alike, free, both, above, linked), (above, free, both, linked, top, alike)):
+        bounds = Bounds(mind)
+        assert {key: bounds.stays(key) for key in order} == {key: key != free for key in everything}, order
+    made = briefing.send(mind, "research", "the mast")
+    assert list(made["holds"]["memories"]) == [free]
+    text = outbox(place)
+    assert free in text and not any(word in text for word in (*everything[1:], "autumn", "August", "varnish", "another shed", "moves twice"))
+
+
+def test_an_earlier_wording_that_repeats_it_counts_too(pair):  # noqa: F811
+    mind, place = pair
+    keep(mind, closed(place, mind, text=SALE), SALE)
+    free = said(mind, "The mast is six metres long.")
+    was = think(mind, ALIKE, [free])
+    now = retention.retain(mind, "The mast needs a stay on either side.", "inference", "self", WHY, turn=say(mind, "Go on."), grounds=[free], supersedes=was)
+    above = think(mind, "Two stays hold the mast.", [was])
+    assert now["status"] == "corrected" and Bounds(mind).stays(above) and Bounds(mind).stays(was)
+    briefing.send(mind, "research", "the mast and its stays")
+    text = outbox(place)
+    assert free in text and not any(word in text for word in (was, above, "autumn", "either side"))
+
+
+def test_an_answer_holds_nothing_that_rests_on_a_repetition(pair):  # noqa: F811
+    """The answer that goes by itself, from a conversation that is open, after one that is not."""
+    mind, place = pair
+    keep(mind, turn := closed(place, mind, text=SALE), SALE)
+    exchange.next_part(mind, done=turn)
+    put(place, talk("open", [{"id": "1", "by": "p", "kind": "transcript", "text": LARCH}]), "open.json")
+    turn = exchange.next_part(mind, conversation="open")["turn"]
+    heard = keep(mind, turn, LARCH)["reference"][1]
+    alike = think(mind, ALIKE, [heard], turn)
+    above = think(mind, "The hull has to be ready by August.", [alike], turn)
+    plain = think(mind, "Nobody has established the timber.", [heard], turn)
+    exchange.next_part(mind, done=turn)
+    for returns in ("exchanged", "related"):
+        made = briefing.answer(mind, "research", exchange.named(mind, "open"), returns=returns)
+        assert set(made["holds"]["memories"]) == {heard, plain} and made["left_out"]["may_not_leave"] >= 2
+    briefing.send_answer(mind, exchange.named(mind, "open"))
+    text = outbox(place)
+    assert heard in text and plain in text and not any(word in text for word in (alike, above, "autumn", "August"))
+
+
+@with_tasks
+def test_a_task_stays_if_it_rests_on_a_repetition_or_is_one(pair):  # noqa: F811
+    mind, place = pair
+    keep(mind, closed(place, mind, text=SALE), SALE)
+    free = said(mind, "The mast is six metres long.")
+    above = think(mind, "The mast has to be finished by August.", [think(mind, ALIKE, [free])])
+    work = tasks.open_tasks(mind)
+    openly = suggest(work, "Measure the mast", turn=say(mind, "Go on."), evidence=[free])["task"]
+    rests = suggest(work, "Finish the mast by August", turn=say(mind, "Go on."), evidence=[above])["task"]
+    after = suggest(work, "Paint the mast", turn=say(mind, "Go on."), evidence=[free], follows=rests, distinct_because="It comes after that.")["task"]
+    worded = suggest(work, "Clear the mast out before Omar will sell the workshop in autumn", turn=say(mind, "Go on."), evidence=[free])["task"]
+    every = (openly, rests, after, worded)
+    for order in (every, every[::-1], (after, openly, worded, rests)):
+        bounds = Bounds(mind)
+        assert {task: bounds.task_stays(work, task) for task in order} == {task: task != openly for task in every}, order
+    briefing.send(mind, "research", "the mast")
+    text = outbox(place)
+    assert openly in text and not any(word in text for word in (rests, after, worded, "autumn", "August", "Paint"))
 
 
 def test_a_later_revision_closes_and_only_an_outright_word_opens_again(pair):  # noqa: F811

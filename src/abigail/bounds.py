@@ -6,7 +6,8 @@ whether or not things rest on each other in a circle.
 
 A memory rests on the grounds of every revision it ever had, since a correction can still say what the first wording said. What
 Abigail concluded for herself also rests on what she related it to. A task rests on all it ever cited, came from, found or waited for.
-Where something cannot be read, it stays.
+Where something cannot be read, it stays. What Abigail wrote herself also stays if its words are much like those of something that has to,
+with all that rests on it. That is a safety net: it compares words, and does not find the same meaning in other words.
 """
 
 from __future__ import annotations
@@ -72,36 +73,37 @@ class Bounds:
     def stays(self, key: str) -> bool:
         """Whether this memory has to stay, or anything that it rests on at any distance.
 
-        An answer is kept only when it is final. If nothing within reach has to stay, that holds for everything within reach. If
-        something does, it is known for this memory alone, and the others are looked at when they are asked about.
+        A memory that repeats what has to stay counts like one that says so, and is looked at in the same walk. So the answer does not
+        depend on what was asked about before. It is kept only when it is final: if nothing within reach has to stay, that holds
+        for everything within reach. If something does, it is known for this memory alone.
         """
         if key not in self._stays:
             reached, waiting, found = {key}, [key], False
             while waiting and not found:
                 own, behind, _ = self._seen(here := waiting.pop())
-                found = own or self._stays.get(here, False)
+                found = own or self._stays.get(here, False) or self._echoes(here)
                 for other in behind - reached:
                     if self._stays.get(other) is not False:
                         reached.add(other)
                         waiting.append(other)
-            if found:
-                self._stays[key] = True
-            else:
-                self._stays.update(dict.fromkeys(reached, False))
-                if self._echoes(key):
-                    self._stays[key] = True
+            self._stays.update({key: True} if found else dict.fromkeys(reached, False))
         return self._stays[key]
 
     def _echoes(self, key: str) -> bool:
-        """Whether Abigail's own words say much the same as something that has to stay, though she did not say that they rest on it."""
+        """Whether Abigail's own words, now or before, say much the same as something that has to stay, though she did not say that they rest on it."""
+        return any(body["attribution"] == "self" and self._repeats(body["statement"]) for body in self._seen(key)[2])
+
+    def _repeats(self, text: str) -> bool:
+        """Whether a text has most of the telling words of something that has to stay in its own right.
+
+        This finds likeness of words and not of meaning. It is compared only with what was marked, and not with what was found to
+        rest on it: otherwise what Abigail words anew so that it can be told would be held back for being about the same.
+        """
         from .attention import words
 
-        bodies = self._seen(key)[2]
-        if not bodies or bodies[0]["attribution"] != "self" or not self.seeds:
-            return False
         if self._words is None:
             self._words = [found for seed in self.seeds for body in self._seen(seed)[2] if len(found := words(body["statement"])) >= 3]
-        said = words(bodies[0]["statement"])
+        said = words(text) if self._words else set()
         return any(len(said & other) / len(other) >= exchange.SAME for other in self._words)
 
     def said_there(self, body: dict) -> bool:
@@ -122,7 +124,8 @@ class Bounds:
                 here = waiting.pop()
                 cited, others = work.behind_task(here)
                 keys = {ref.id for ref in (refs.mine(self.mind, text, "memory") for text in cited) if ref}
-                found = here in self.kept_tasks or self.from_there is not None and here not in self.tasks_from_there or any(self.stays(key) for key in keys)
+                found = here in self.kept_tasks or self.from_there is not None and here not in self.tasks_from_there or any(self.stays(key) for key in keys) or any(
+                    self._repeats(text) for text in work.said_of(here))
                 waiting += [other for other in others if other not in reached]
                 reached |= others
             self._work[task] = found

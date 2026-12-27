@@ -86,13 +86,24 @@ tasks that she undertook, and tasks that are only suggested to you. It names the
 
 `pause` and `resume`, `start` and `stop`, `status`, `log` and `retry` do what they say.
 
+Two more commands use no model. `abigail exchange check` says whether everything is in place: folder, host, sign-in and process. `abigail exchange answer` answers what was taken in before you turned
+this on, once, without reading it again. Such an answer holds all that came of that conversation, also what you may have sent in a briefing.
+
+**On Windows, one command does all of this** for a mind that has a folder: it upgrades, sets a careful first allowance (6 sessions and 600,000 tokens a day), answers what was taken in before, and starts. Run again, it keeps your settings.
+
+```powershell
+irm https://github.com/gellsmore-svg/Noah/releases/latest/download/update.ps1 | iex
+```
+
 ### What it can do, and what it cannot
 
 The session that reads a conversation has Abigail's tools and no others: no files of yours, no commands, no web, and none of the services that your Claude or ChatGPT account is connected to. This matters, since the text comes from outside.
 It is started without your own settings, hooks and plugins, and closes when it is done.
 
 **What may not leave this mind stays**, with everything that rests on it, however far away and also in a circle. The session is told which memories those are, so that it keeps apart what can be said without them.
-It rests on what was recorded: a session that uses something private in new words, and does not say so, is not always caught. For your own part, use a separate mind for what must never reach that folder.
+Two things find them: the links that were recorded, and, as a safety net, likeness of words. What Abigail words much like something that came of such a conversation, or that you named with `--never`, stays too, with all that rests on it.
+**This is no guarantee of secrecy.** Words are compared and not meaning. A session that says something private in quite other words, and does not say what it rests on, is not caught. Nor is Abigail's own rewording of
+something that was only never said through this folder, unless she recorded what it rests on. Use a separate mind for what must never reach that folder.
 
 ### When something goes wrong
 

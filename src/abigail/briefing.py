@@ -249,20 +249,21 @@ def _weight(row: dict) -> tuple:
     return (0 if row["kind"] in CLASH else 1 if row["kind"] in OPEN else 2 if row["attribution"] == "self" else 3, row["retained_at"])
 
 
-def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=()) -> dict:
+def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), whole: bool = False) -> dict:
     """What there is to say to one place about one conversation from there. Nothing is sent or kept.
 
     It is what came of the conversation and what that is directly tied to, without what was said there before and without what has to stay.
+    With ``whole`` what was said there before is said again, for a conversation that was taken in before answers went by themselves.
     No model is used, and Abigail's own account of the session is not part of it, since that could speak of anything she holds.
     """
     from .attention import read
 
     row = next(row for row in exchange.conversations(mind) if row["key"] == key)
-    bounds, told = Bounds(mind, without, to if returns == EXCHANGED else None), _told(mind, to)
+    bounds, told = Bounds(mind, without, to if returns == EXCHANGED else None), _told(mind, to) if not whole else {"id": None, "memories": {}, "tasks": {}}
     came = read(mind, exchange.drawn(mind, key))
     all_of_it = [*sorted(came, key=_weight), *sorted(read(mind, _near(mind, came)), key=_weight)[:12]]
     may = [memory for memory in all_of_it if not bounds.stays(memory["key"])]
-    fresh = [memory for memory in may if not _known_there(mind, memory, told["memories"].get(memory["key"]))]
+    fresh = [memory for memory in may if whole or not _known_there(mind, memory, told["memories"].get(memory["key"]))]
     work, stayed = [], len(all_of_it) - len(may)
     if tasks.begun(mind) and tasks.root(mind):
         held = tasks.open_tasks(mind)
@@ -283,7 +284,7 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=()) -> 
     about, before, left = row["title"] or row["id"], {**told, "memories": {name: revision for name, revision in told["memories"].items()}}, 0
     while True:
         here = {memory["key"]: memory["revision"] for memory in fresh}
-        data = _made(mind, about, fresh, work, {**{memory["key"]: 0 for memory in may if memory["key"] in told["memories"]}, **here}, before, bounds)
+        data = _made(mind, about, fresh, work, {**{memory["key"]: 0 for memory in may if memory["key"] in told["memories"]}, **here}, None if whole else before, bounds)
         if len(json.dumps(data, ensure_ascii=False).encode()) <= ROOM - 2000 or not (fresh or work):
             break
         if len(fresh) > 1 or not work:
@@ -291,7 +292,7 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=()) -> 
         else:
             work = work[:-1]
         left += 1
-    data["scope"] = {"about": about, "full": False, "since": None, "answers": {"exchange": row["id"], "revision": row["revision"], "receipt": exchange._receipt_name(row)}}
+    data["scope"] = {"about": about, "full": whole, "since": None, "answers": {"exchange": row["id"], "revision": row["revision"], "receipt": exchange._receipt_name(row)}}
     data["relations_to_exchanges"] = [{"relation": "responds_to", "exchange": row["id"]}]
     data["no_longer"] = [{"memory": name, "why": "withdrawn. Do not rely on it any more"} for name in gone]
     if left:
@@ -319,7 +320,7 @@ def answered(mind, row: dict) -> dict | None:
     return {"id": identity, **held} if held else None
 
 
-def send_answer(mind, key: str, *, returns: str = EXCHANGED, without=(), further: bool = False) -> dict | None:
+def send_answer(mind, key: str, *, returns: str = EXCHANGED, without=(), further: bool = False, whole: bool = False) -> dict | None:
     """Put the answer to one conversation in the Outbox that it came through, once.
 
     ``further`` is for something that came of it later, such as a task that was carried out. Then nothing is sent if there is nothing to say.
@@ -329,7 +330,7 @@ def send_answer(mind, key: str, *, returns: str = EXCHANGED, without=(), further
     if further or not answered(mind, row):
         _follow(mind)
         with exclusive_lock(mind.home / "authority.lock"):
-            made = answer(mind, to, key, returns=returns, without=without)
+            made = answer(mind, to, key, returns=returns, without=without, whole=whole)
             if further and not made["something"]:
                 return None
             data = made["briefing"]
@@ -411,7 +412,7 @@ def written(data: dict) -> str:
     """A briefing as Markdown."""
     scope, answers = data["scope"], data["scope"].get("answers")
     lines = [f"# {'Abigail’s answer' if answers else 'Briefing' if scope['full'] else 'What has changed'}: {scope['about']}", "", f"From the mind “{data['from']['mind']}”, {data['created_at'][:16].replace('T', ' ')} UTC. Briefing `{data['id']}`.",
-             *([f"It answers the conversation `{answers['exchange']}`, revision {answers['revision']}, and leaves out what was said here before."] if answers else []),
+             *([f"It answers the conversation `{answers['exchange']}`, revision {answers['revision']}, and " + ("holds all that came of it, said here before or not." if scope["full"] else "leaves out what was said here before.")] if answers else []),
              *([f"Only what changed since `{scope['since']}`. Read that one first."] if scope["since"] else []), "", *([data["acknowledgement"]] if "acknowledgement" in data else [data["how_to_read"]])]
 
     def part(title, rows, make):
