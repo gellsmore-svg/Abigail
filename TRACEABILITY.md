@@ -109,6 +109,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-install-from-one-download` (implemented) Install from one download
 - `requirement-intention-ownership` (planned) Preserve intention ownership
 - `requirement-interruption-made-good` (implemented) Make an interruption good
+- `requirement-limits-are-choices` (implemented) Limits a day are choices of the person
 - `requirement-navigable-understanding` (partial) Make a mind navigable
 - `requirement-no-silent-loss` (implemented) Lose nothing silently
 - `requirement-one-command-to-begin` (implemented) Begin with one command
@@ -380,6 +381,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-intention-ownership-specifies-model-establish-understanding` specifies: `requirement-intention-ownership` → `model-establish-understanding`
 - `requirement-intention-ownership-specifies-model-reflect-on-evidence` specifies: `requirement-intention-ownership` → `model-reflect-on-evidence`
 - `requirement-interruption-made-good-specifies-model-revisit-understanding` specifies: `requirement-interruption-made-good` → `model-revisit-understanding`
+- `requirement-limits-are-choices-specifies-model-converse-by-itself` specifies: `requirement-limits-are-choices` → `model-converse-by-itself`
 - `requirement-navigable-understanding-specifies-model-revisit-understanding` specifies: `requirement-navigable-understanding` → `model-revisit-understanding`
 - `requirement-no-silent-loss-specifies-model-revisit-understanding` specifies: `requirement-no-silent-loss` → `model-revisit-understanding`
 - `requirement-one-command-to-begin-specifies-model-install-and-look-after-minds` specifies: `requirement-one-command-to-begin` → `model-install-and-look-after-minds`
