@@ -22,13 +22,13 @@ import time
 from contextlib import contextmanager, suppress
 from pathlib import Path
 
-from . import exchange, hosts, retention, tasks, unattended
+from . import exchange, findings, hosts, pool, retention, tasks, unattended
 from .bounds import EXCHANGED, RELATED
 from .files import atomic, exclusive_lock, read_json, remove
 
 DEFAULTS = {
     "on": False, "paused": False, "host": None, "fallback": [], "models": {}, "answer": True, "done_before": {}, "returns": EXCHANGED, "never": [],
-    "sessions_a_day": 20, "tokens_a_day": None, "minutes": 20, "attempts": 3, "own_work_a_day": 0, "think_a_day": 0, "every": 5}
+    "sessions_a_day": 20, "tokens_a_day": None, "minutes": 20, "attempts": 3, "own_work_a_day": 0, "think_a_day": 0, "every": 5, "tells": findings.MATTERS}
 LIMITS = {"sessions_a_day": (1, 200), "tokens_a_day": (1000, 10**9), "minutes": (1, 120), "attempts": (1, 10), "own_work_a_day": (0, 50), "think_a_day": (0, 50), "every": (2, 3600)}
 QUOTAS = ("sessions_a_day", "tokens_a_day", "own_work_a_day", "think_a_day")  # each can be a number, or None for no limit. 0 is off, where it is allowed
 DAY, SETTLE, KEEP_RUNS = 86400, 3, 2000
@@ -37,6 +37,7 @@ STUMBLES = 3  # so many failed sessions of her own in a row, and she waits befor
 AGAIN = {  # seconds before a host is tried again, doubled each time, and the most
     "limit": (1800, 3600), "network": (60, 3600), "tools": (300, 21600), "missing": (300, 21600), "signed out": (300, 3600), "model": (3600, 21600)}
 
+ORDER = (" If what you understood shows that something you touched here should go before other work of yours, or after it, record that with work_prefer. If it settled or narrowed something that waits, say so with work_decide.")
 READ = ("Nobody is watching this session, and nobody will answer you. Take in the conversation {key}, and no other: call exchange_next first with conversation '{key}', and work "
         "through every part until none is left. Where something of your own rests on an earlier memory, or came to mind because of one, name that memory in grounds or relates. What may be "
         "told elsewhere is decided by it. The answer to that conversation is put together from what you keep, and what you say at the end is not sent. So if somebody in it asks you something, or "
@@ -44,12 +45,17 @@ READ = ("Nobody is watching this session, and nobody will answer you. Take in th
         "At the end say in a few sentences what it changed in what you understand, what does not fit together, and what is open.")
 WORK = ("Nobody is watching this session, and nobody will answer you. You undertook the task {task}. Look at it with task_find, and do now what can be done of it with the tools you have here. "
         "There is no web and there are no files. Pass turn '{turn}' to every tool that takes one. Quote nobody. Keep what you find as your own inference, with grounds. If it is enough, "
-        "record that with task_change, giving what you found and the evidence. If it is not, or you lack what it needs, say with task_change what it waits for. Take up nothing else.")
+        "record that with task_change, giving what you found and the evidence. If it is not, or you lack what it needs, say with task_change what it waits for. Take up nothing else." + findings.GUIDANCE + ORDER)
 THINK = ("Nobody is watching this session, and nobody will answer you. This time is for your own thinking. {start} Pass turn '{turn}' to every tool that takes one. Quote nobody: what you find is your own inference, with "
          "grounds. Work through one step at a time, and save each finding with cognition_advance before you begin the next, because this session can be cut off at any moment and another model may go on. Look up what was settled before, "
          "and look at every side alike, your own usual answer included. Put what matters into the graph with graph_keep, and retain a conclusion that will be needed later. "
          "What only a person can tell you, you may put to {person} with task_suggest, with what you investigated. {first}End with finish, or with rest that names what should wake it. Take up nothing else. "
-         "At the end say in a few sentences what is understood now that was not before, and what is open.")
+         "At the end say in a few sentences what is understood now that was not before, and what is open." + findings.GUIDANCE + ORDER)
+WEIGH = ("Nobody is watching this session, and nobody will answer you. It is for deciding, and not for doing. Others that came later keep being put ahead of the work named here. That is a reason to look at it again, and no reason to do it. "
+         "Look at each with task_find, recall or cognition_find, and at what became of its subject since. Ask what is lost, and for whom, if it waits longer. Then say with work_decide what becomes of it: next, rest with what wakes it, settled with the memory that shows "
+         "it, or let go with your reason. If only part of it is still worth doing, narrow it first and decide about that part. {waits}Pass turn '{turn}' to every tool that takes one. Quote nobody. Do none of the work itself, and take up nothing else.\n{rows}\n"
+         "At the end say in a few sentences what you decided and why.")
+WAITING_LONG = "Where it says that something waits, find out whether that has happened in another way or can no longer happen. If so, end the waiting with task_change and ready. "
 GO_ON = "Go on with the undertaking {undertaking}: read it with cognition_find, where it stands and what was found."
 TAKE_UP = "Take this up with cognition_begin, process {process}, about {about}: {matter} {because}"
 
@@ -77,7 +83,7 @@ def allowances(chosen: dict, runs: list[dict], now: float) -> dict:
     """What each limit is, in words that cannot be mistaken for each other, and what the last day took."""
     lately = [row for row in runs if row["at"] > now - DAY and Worker._counts(row)]
     used = {"sessions_a_day": len(lately), "tokens_a_day": sum(row["tokens"] for row in lately),
-            "own_work_a_day": sum(row["kind"] == "work" for row in lately), "think_a_day": sum(row["kind"] == "think" for row in lately)}
+            "own_work_a_day": sum(row["kind"] == "work" for row in lately), "think_a_day": sum(row["kind"] in ("think", "weigh") for row in lately)}
     return {name: {"state": "no limit" if chosen[name] is None else "limited" if chosen[name] else "off", **({"at_most": chosen[name]} if chosen[name] else {}), "last_day": used[name]} for name in QUOTAS}
 
 
@@ -103,6 +109,8 @@ def configure(mind, **changes) -> dict:
             raise ValueError(f"A host is one of: {', '.join(unattended.CALLED)}.")
     if changes.get("returns", EXCHANGED) not in (EXCHANGED, RELATED):
         raise ValueError(f"returns is {EXCHANGED!r} or {RELATED!r}.")
+    if changes.get("tells", findings.MATTERS) not in (findings.MATTERS, findings.EVERYTHING, findings.NOTHING):
+        raise ValueError(f"tells is {findings.MATTERS!r}, {findings.EVERYTHING!r} or {findings.NOTHING!r}.")
     if any(not retention.KEY.fullmatch(key) for key in changes.get("never") or []):
         raise ValueError("What is never to leave is given as memory keys, such as u-3bdbe56ed4cbe34f.")
     now |= changes
@@ -139,7 +147,7 @@ class Journal:
         self.mind, self.path = mind, mind.home / "exchange-worker" / "state.json"
 
     def read(self) -> dict:
-        empty = {"runs": [], "tries": {}, "hosts": {}, "work": {}, "thought": {}}
+        empty = {"runs": [], "tries": {}, "hosts": {}, "work": {}, "thought": {}, "passed": {}}
         try:
             held = read_json(self.path)
             return {**empty, **held} if isinstance(held, dict) else empty
@@ -224,6 +232,7 @@ class Worker:
         self.journal = Journal(mind)
         self.before, self.changed, self.wake = None, True, 0.0
         self.problems: list[str] = []
+        self.picked: pool.Picked | None = None  # why the session at work goes before the others
         self.stopping = lambda: False
 
     # --- noticing ---
@@ -276,8 +285,9 @@ class Worker:
     # --- choosing ---
 
     def next(self, chosen: dict) -> tuple | None:
-        """The next thing to do: an answer that is owed, a conversation that waits, or work that Abigail took on."""
+        """The next thing to do: an answer that is owed, since that takes no session, and otherwise what goes first of all that waits."""
         now, held = self.clock(), self.journal.read()
+        self.picked = None
         rows = list(reversed(exchange.conversations(self.mind)))
         if chosen["answer"]:
             from . import briefing
@@ -286,26 +296,86 @@ class Worker:
                 if row["status"] == "processed" and row["exchange"] in exchange.endpoints(self.mind) and self._since(chosen, row) and not briefing.answered(self.mind, row):
                     if self._may(held, "answer:" + row["key"], row["revision"], now):
                         return "answer", row["key"]
-        waiting = [row for row in rows if row["status"] == "imported"]
-        ready = []
-        for row in waiting:
-            if exchange.being_read(self.mind, row["key"]):
-                self._later(now + 60)
-            elif self._may(held, row["key"], row["revision"], now):
-                ready.append(row)
-        work = None if ready else self._own_work(held, chosen, rows, now)
-        thought = None if ready or work else self._thinking(held, chosen, now)
-        if not ready and work is None and thought is None:
-            return None
-        if not ready and (again := self._stumbling(held)) > now:
-            self._later(again)
+        items = self._pool(held, chosen, rows, now)
+        if not items:
             return None
         if (room := self.room(held, chosen, now)) > now:
             self._later(room)
             return None
         if self.host(held, chosen, now)[0] is None:
             return None
-        return ("read", ready[0]["key"]) if ready else ("work", *work) if work else ("think", thought)
+        judged = pool.Order(self.mind)
+        self.picked = pool.choose(items, judged.judgements(now)["hold"], next_by=self._decided(judged, held), passed=held["passed"], before=held["runs"])
+        if not self.picked.waited and (rows := self._overlooked(held, chosen, items, now)):
+            self.picked = None
+            return "weigh", rows
+        return self.picked.item.action
+
+    def _pool(self, held: dict, chosen: dict, rows: list[dict], now: float) -> list[pool.Item]:
+        """All that could be done now, whatever sort it is."""
+        found = []
+        for row in rows:
+            if row["status"] != "imported":
+                continue
+            if exchange.being_read(self.mind, row["key"]):
+                self._later(now + 60)
+            elif self._may(held, row["key"], row["revision"], now):
+                found.append(pool.of_conversation(self.mind, row, ("read", row["key"]), now))
+        own = self._own_work(held, chosen, rows, now) + self._thinking(held, chosen, now)
+        if own and (again := self._stumbling(held)) > now:
+            self._later(again)
+            own = []
+        return found + own
+
+    @staticmethod
+    def _decided(judged: pool.Order, held: dict) -> dict[str, str]:
+        """What Abigail decided goes next, and why, until it has been taken up."""
+        taken = {name: row["at"] for row in held["runs"] for name in row.get("names", [])}
+        return {name: row["because"] for name, row in judged.decided().items() if row["decision"] == "next" and taken.get(name, 0) < pool.when(row["at"], 0) + 1}
+
+    def _overlooked(self, held: dict, chosen: dict, items: list[pool.Item], now: float) -> list[dict]:
+        """What others keep being put ahead of, and what has waited long for something else. Looked at only now and then, and a few at a time."""
+        since = next((number for number, row in enumerate(reversed(held["runs"])) if row["kind"] == "weigh"), pool.APART)
+        if since < pool.APART or not allows(chosen["think_a_day"]) or not self._may_think(held, chosen, now) or not tasks.root(self.mind):
+            return []
+        found = [{"name": item.name, "what": item.what, "passed": held["passed"][item.name]} for item in items
+                 if held["passed"].get(item.name, 0) >= pool.PASSED and ":" not in item.name]  # upkeep of several things at once is nothing to decide about, and has its turn in the end
+        work = tasks.open_tasks(self.mind)
+        with work.still():
+            found += [{"name": task, "what": work.wording(task), "passed": held["passed"][task], "waits": True} for task in work.held["tasks"]
+                      if held["passed"].get(task, 0) >= pool.STALE and work.whose(task) == {tasks.ME} and work.standing(task) == "waiting"]
+        return sorted(found, key=lambda row: -row["passed"])[:pool.AT_ONCE]
+
+    def _pass_over(self, held: dict) -> None:
+        """A session begins for one thing. What has waited longer than that was passed over once more, and the one taken up starts afresh."""
+        one = self.picked
+        if one is None:
+            return
+        passed = held["passed"]
+        waiting = []
+        if tasks.begun(self.mind) and tasks.root(self.mind):
+            work = tasks.open_tasks(self.mind)
+            with work.still():
+                waiting = [task for task in work.held["tasks"] if work.whose(task) == {tasks.ME} and work.standing(task) == "waiting"]
+        for name in {*one.ahead_of, *waiting} - one.item.names:
+            passed[name] = passed.pop(name, 0) + 1
+        for name in one.item.names:
+            passed.pop(name, None)
+        held["passed"] = dict(list(passed.items())[-EVERY_MATTER:])
+
+    def waiting(self, limit: int | None = None) -> dict:
+        """All that waits, in the order in which it would be taken up if nothing changed. Nothing is started or changed."""
+        now, held, chosen = self.clock(), self.journal.read(), settings(self.mind)
+        judged, items = pool.Order(self.mind), self._pool(held, chosen, list(reversed(exchange.conversations(self.mind))), now)
+        seen, before, rows = judged.judgements(now), list(held["runs"]), []
+        ahead, left, total = self._decided(judged, held), list(items), len(items)
+        while left and (limit is None or len(rows) < limit):
+            one = pool.choose(left, seen["hold"], next_by=ahead, passed=held["passed"], before=before)
+            left = [item for item in left if item is not one.item]
+            before.append({"waited": one.waited, "unread": pool.UNREAD in one.item.facts})
+            rows.append({"name": one.item.name, "sort": one.item.sort, "what": one.item.what, "because": one.because, "waiting_since": _iso(one.item.since), **({"put_after_later_ones": times} if (times := held["passed"].get(one.item.name)) else {})})
+        return {"waiting": rows, **({"not_shown": f"{total - len(rows)} more."} if total > len(rows) else {}), "contradictions": pool.arranged(items, seen["hold"])[1], "lapsed": seen["lapsed"], "look_again": seen["look_again"],
+                "note": "Answers that are owed go out first, since they take no session. The order changes when something arrives, is finished or is judged."}
 
     @staticmethod
     def _since(chosen: dict, row: dict) -> bool:
@@ -372,36 +442,39 @@ class Worker:
             because = because or (state["why"] if state else None)
         return None, because
 
-    def _own_work(self, held: dict, chosen: dict, rows: list[dict], now: float) -> tuple[str, str] | None:
-        """A task that Abigail undertook because of a conversation, if she may carry such work out by herself. Each is tried once as it stands."""
+    def _own_work(self, held: dict, chosen: dict, rows: list[dict], now: float) -> list[pool.Item]:
+        """The tasks that Abigail undertook and can carry out by herself, if she may. Each is tried once as it stands. What became an undertaking is gone on with as one."""
         if not allows(chosen["own_work_a_day"]) or not tasks.begun(self.mind) or not tasks.root(self.mind):
-            return None
+            return []
         done = [row for row in held["runs"] if row["at"] > now - DAY and row["kind"] == "work"]
         if chosen["own_work_a_day"] is not None and len(done) >= chosen["own_work_a_day"]:
             self._later(done[-chosen["own_work_a_day"]]["at"] + DAY)
-            return None
+            return []
+        from . import cognition
+
+        thought = {row.get("task") for row in cognition.Cognition(self.mind).listing(cognition.OPEN)} if cognition._root(self.mind) else set()
         work = tasks.open_tasks(self.mind)
         work.catch_up()
         with work.still():
-            for row in rows:
-                if row["status"] != "processed" or not self._since(chosen, row):
-                    continue
-                for task, _ in exchange.tasks_of(self.mind, row["key"]):
-                    if work.whose(task) == {tasks.ME} and work.standing(task) in ("undertaken", "in progress", "to reconsider") and held["work"].get(task) != self._mark(work, task):
-                        return row["key"], task
-        return None
+            since = pool.since_of(work)
+            return [pool.of_task(work, task, ("work", task), since, now) for task in work.held["tasks"]
+                    if task not in thought and work.whose(task) == {tasks.ME} and work.standing(task) in ("undertaken", "in progress", "to reconsider") and held["work"].get(task) != self._mark(work, task)]
 
-    def _thinking(self, held: dict, chosen: dict, now: float) -> dict | None:
+    def _may_think(self, held: dict, chosen: dict, now: float) -> bool:
+        done = [row for row in held["runs"] if row["at"] > now - DAY and row["kind"] in ("think", "weigh") and self._counts(row)]
+        if chosen["think_a_day"] is not None and len(done) >= chosen["think_a_day"]:
+            self._later(done[-chosen["think_a_day"]]["at"] + DAY)
+            return False
+        return True
+
+    def _thinking(self, held: dict, chosen: dict, now: float) -> list[pool.Item]:
         """What Abigail could think about by herself, if she may. A matter at which a session got nowhere waits until something about it changes."""
         from . import cognition
 
-        if not allows(chosen["think_a_day"]) or cognition._root(self.mind) is None:
-            return None
-        done = [row for row in held["runs"] if row["at"] > now - DAY and row["kind"] == "think" and self._counts(row)]
-        if chosen["think_a_day"] is not None and len(done) >= chosen["think_a_day"]:
-            self._later(done[-chosen["think_a_day"]]["at"] + DAY)
-            return None
-        return next((item for item in cognition.Cognition(self.mind).pending(EVERY_MATTER) if "getting_nowhere" not in item and held["thought"].get(self._matter(item)) != self._stands(item)), None)
+        if not allows(chosen["think_a_day"]) or cognition._root(self.mind) is None or not self._may_think(held, chosen, now):
+            return []
+        return [pool.of_matter(self.mind, item, item.get("undertaking") or (item["about"][0].partition("@")[0] if len(item["about"]) == 1 else self._matter(item)), ("think", item), now)
+                for item in cognition.Cognition(self.mind).pending(EVERY_MATTER) if "getting_nowhere" not in item and held["thought"].get(self._matter(item)) != self._stands(item)]
 
     @staticmethod
     def _matter(item: dict) -> str:
@@ -431,6 +504,7 @@ class Worker:
         with self.journal.changing() as held:
             held["thought"][name] = stands  # if nothing about it has changed, it is not tried again
             held["thought"] = dict(list(held["thought"].items())[-EVERY_MATTER:])
+        self._tell(ended["id"], chosen)
         return {**ended, "changes": [before, self.mind.open()[1].store.revision()]}
 
     @staticmethod
@@ -440,21 +514,34 @@ class Worker:
     # --- doing ---
 
     def do(self, action: tuple, chosen: dict) -> dict | None:
-        kind, key, *more = action
-        if kind == "answer":
-            return self._answer(key, chosen)
-        if kind == "work":
-            return self._carry_out(key, more[0], chosen)
-        if kind == "think":
-            return self.think(key, chosen)
-        return self.read(key, chosen)
+        kind, what = action
+        try:
+            return {"answer": self._answer, "work": self._carry_out, "think": self.think, "weigh": self.weigh, "read": self.read}[kind](what, chosen)
+        finally:
+            self.picked = None
 
-    def _answer(self, key: str, chosen: dict, *, further: bool = False) -> dict | None:
+    def weigh(self, rows: list[dict], chosen: dict) -> dict:
+        """One session that decides what becomes of work that others keep being put ahead of. What it leaves undecided goes next in the end."""
+        from . import cognition
+
+        shown = "\n".join(f"- {row['name']}: {row['what'][:300]} ({'It waits for something. ' if row.get('waits') else ''}{row['passed']} that came later were put ahead of it.)" for row in rows)
+        names = [row["name"] for row in rows]
+        ended = self._run("weigh", names[0], lambda run: WEIGH.format(rows=shown, turn=cognition.turn(self.mind, run, []), waits=WAITING_LONG if any(row.get("waits") for row in rows) else ""), chosen, about=f"What becomes of {len(rows)} that others were put ahead of")
+        if ended is None or ended["why"] in unattended.OF_THE_HOST:
+            return ended or {"why": "busy"}
+        decided = pool.Order(self.mind).decided()
+        with self.journal.changing() as held:
+            for row in rows:
+                if row.get("waits") or row["name"] in decided:
+                    held["passed"].pop(row["name"], None)
+        return ended
+
+    def _answer(self, key: str, chosen: dict, *, further: bool = False, only: list[dict] | None = None) -> dict | None:
         from . import briefing
 
         row = self._row(key)
         try:
-            made = briefing.send_answer(self.mind, key, returns=chosen["returns"], without=chosen["never"], further=further)
+            made = briefing.send_answer(self.mind, key, returns=chosen["returns"], without=chosen["never"], further=further, only=only)
         except Exception as error:  # nothing was sent, and the reason has to be seen
             self._tried("answer:" + key, row["revision"], chosen, f"The answer could not be made: {error}"[:300])
             return None
@@ -482,7 +569,7 @@ class Worker:
     def read(self, key: str, chosen: dict) -> dict:
         """Have one conversation taken in. Whether that is done is seen from the mind's record, and not from what the host says."""
         before = len(self._state(key)["read"])
-        ended = self._run("read", key, lambda run: READ.format(key=key), chosen)
+        ended = self._run("read", key, lambda run: READ.format(key=key) + (ORDER if tasks.root(self.mind) else ""), chosen)
         if ended is None:
             return {"why": "busy"}
         row, state = self._row(key), self._state(key)
@@ -500,20 +587,34 @@ class Worker:
     def _state(self, key: str) -> dict:
         return exchange._kept(*self.mind.open(), key + "-state")
 
-    def _carry_out(self, key: str, task: str, chosen: dict) -> dict:
-        work = tasks.open_tasks(self.mind)
+    def _carry_out(self, task: str, chosen: dict) -> dict:
+        from . import cognition
+
+        work, key = tasks.open_tasks(self.mind), findings.place(self.mind, task=task)
         with self.journal.changing() as held:
             held["work"][task] = self._mark(work, task)
-        ended = self._run("work", key, lambda run: WORK.format(task=task, turn=exchange.turn_for_work(self.mind, key, task, run)), chosen, task=task)
+        ended = self._run("work", key or task, lambda run: WORK.format(task=task, turn=exchange.turn_for_work(self.mind, key, task, run) if key else cognition.turn(self.mind, run, [], task)), chosen, task=task, about=work.wording(task)[:200])
         if ended is None or ended["why"] in unattended.OF_THE_HOST:
             with self.journal.changing() as held:
                 held["work"].pop(task, None)
             return ended or {"why": "busy"}
         with self.journal.changing() as held:
-            held["work"][task] = self._mark(tasks.open_tasks(self.mind), task)
-        if chosen["answer"]:
-            self._answer(key, chosen, further=True)
+            held["work"][task] = self._mark(work := tasks.open_tasks(self.mind), task)
+        self._tell(ended["id"], chosen, key if chosen["tells"] == findings.EVERYTHING or pool.ASKED in pool.facts_of(work, task) else None)
         return ended
+
+    def _tell(self, run: str, chosen: dict, key: str | None = None) -> None:
+        """Send what a session of her own found, where it will be used: what she asked to have told, and all that came of it to ``key``, if somebody waits to know it there."""
+        if not chosen["answer"] or chosen["tells"] == findings.NOTHING:
+            return
+        places: dict[str, list[dict]] = {}
+        for row in findings.of_run(self.mind, run):
+            places.setdefault(row["conversation"], []).append(row)
+        for where, rows in places.items():
+            if where != key:
+                self._answer(where, chosen, further=True, only=rows)
+        if key:
+            self._answer(key, chosen, further=True)
 
     def _run(self, kind: str, key: str, ask, chosen: dict, **about) -> dict | None:
         """One session of the host whose turn it is. None if another session is at work."""
@@ -528,10 +629,13 @@ class Worker:
             self._interrupted(chosen)
             row = {"id": secrets.token_hex(8), "at": now, "kind": kind, "key": key, "host": host, "ended": None, "why": None, "tokens": 0, "seconds": 0, **about,
                    **({"instead_of": chosen["host"], "because": because} if host != chosen["host"] else {})}
+            if self.picked:
+                row |= {"names": sorted(self.picked.item.names), "went_first": self.picked.because, "waited": self.picked.waited, "unread": pool.UNREAD in self.picked.item.facts}
             with self.journal.changing() as held:
                 held["runs"].append(row)
+                self._pass_over(held)
             atomic(folder / "run.json", {"id": row["id"], "key": key, "host": host})
-            if kind != "think":
+            if exchange.CONVERSATION.fullmatch(key):
                 exchange.receipts(self.mind, key)
             ended = self.session(self.mind, host, ask(row["id"]), row["id"], minutes=chosen["minutes"], model=chosen["models"].get(host), stop=self.stopping)
             remove(folder / "run.json")
@@ -637,7 +741,7 @@ def status(mind) -> dict:
             "hosts": {name: {"why": _why(state["why"], name), "not_before": _iso(state["until"])} for name, state in held["hosts"].items()},
             "allowances": allowances(chosen, held["runs"], now),
             "last_day": {"sessions": sum(worker._counts(row) for row in lately), "tokens": sum(row["tokens"] for row in lately)},
-            "sessions": [{**{name: row.get(name) for name in ("kind", "key", "task", "host", "instead_of", "tokens", "seconds", "said", "detail")}, "at": _iso(row["at"]),
+            "sessions": [{**{name: row.get(name) for name in ("kind", "key", "task", "host", "instead_of", "tokens", "seconds", "said", "detail", "went_first")}, "at": _iso(row["at"]),
                           "about": row.get("about") or (names.get(row["key"]) or {}).get("title") or row["key"], "outcome": "still going" if row["ended"] is None and busy(mind) else _why(row["why"], row["host"]) if row["why"] else "done"}
                          for row in reversed(held["runs"][-20:])]}
 

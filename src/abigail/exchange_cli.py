@@ -40,7 +40,8 @@ def commands(actions) -> None:
               (["--minutes"], {"type": int, "help": "How long one session may take. Usually 20."}),
               (["--attempts"], {"type": int, "help": "How often one conversation is tried before it is left to you. Usually 3."}),
               (["--think-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many sessions a day Abigail may use for her own thinking. 0 is off, as usual, and none is no limit."}),
-              (["--own-work-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many sessions a day Abigail may use for tasks she undertook because of a conversation. 0 is off, as usual, and none is no limit."}),
+              (["--own-work-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many sessions a day Abigail may use for tasks that she undertook. 0 is off, as usual, and none is no limit."}),
+              (["--tells"], {"choices": ("what-matters", "everything", "nothing"), "help": "Which findings of her own she sends you unasked: what corrects something she told you, answers what you asked or bears on a decision (the usual), all that her tasks found, or nothing."}),
               (["--no-limits"], {"action": "store_true", "help": "None of the four limits above. This also turns on her own thinking and her own tasks."}),
               (["--every"], {"type": int, "metavar": "SECONDS", "help": "How often the folder is looked at. Usually 5. This uses no model."}))
     group = how.add_mutually_exclusive_group()
@@ -95,7 +96,7 @@ def status(mind) -> dict:
             "briefings": [{name: row[name] for name in ("id", "to", "about", "at", "published", "file")} for row in briefing.sent(mind)]}
 
 
-DOING = {"read": "taking a conversation in now", "work": "at work on a task of her own now", "think": "thinking a matter through now"}
+DOING = {"read": "taking a conversation in now", "work": "at work on a task of her own now", "think": "thinking a matter through now", "weigh": "deciding now what becomes of work that others were put ahead of"}
 
 
 def _quota(text: str):
@@ -129,6 +130,7 @@ def _log(found: dict) -> str:
     lines = []
     for row in found["sessions"]:
         lines.append(f"{row['at'][:16].replace('T', ' ')}  {unattended.CALLED[row['host']]}, {row['kind']}: {row['about']}  ({row['seconds']} s, {row['tokens']:,} tokens)\n    {row['outcome']}")
+        lines += [f"    Why it went first: {row['went_first']}"] if row.get("went_first") else []
         lines += [f"    Its own words: {row['detail']}"] if row["detail"] else []
         lines += ["    " + line for line in (row["said"] or "").splitlines() if line.strip()]
     return "\n".join(lines) or "No session was started yet."
@@ -256,6 +258,8 @@ def _automatic(mind, args) -> dict:
         changes["on"] = args.state == "on"
     if args.fallback:
         changes["fallback"] = [name for name in args.fallback if name != "none"]
+    if args.tells:
+        changes["tells"] = args.tells.replace("-", " ")
     if args.never:
         held = [] if "none" in args.never else worker.settings(mind)["never"]
         changes["never"] = list(dict.fromkeys([*held, *(key.split("@")[0].rsplit("/", 1)[-1] for key in args.never if key != "none")]))

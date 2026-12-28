@@ -287,23 +287,27 @@ def _weight(row: dict) -> tuple:
     return (0 if row["kind"] in CLASH else 1 if row["kind"] in OPEN else 2 if row["attribution"] == "self" else 3, row["retained_at"])
 
 
-def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), whole: bool = False) -> dict:
+def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), whole: bool = False, only: list[dict] | None = None) -> dict:
     """What there is to say to one place about one conversation from there. Nothing is sent or kept.
 
     It is what came of the conversation and what that is directly tied to, without what was said there before and without what has to stay.
     With ``whole`` what was said there before is said again, for a conversation that was taken in before answers went by themselves.
+    ``only`` gives findings that are told by themselves, with what they rest on. Otherwise what she kept for when this came up again is brought too.
     No model is used, and Abigail's own account of the session is not part of it, since that could speak of anything she holds.
     """
     from .attention import read
 
     row = next(row for row in exchange.conversations(mind) if row["key"] == key)
     bounds, told = Bounds(mind, without, to if returns == EXCHANGED else None), _told(mind, to) if not whole else {"id": None, "memories": {}, "tasks": {}, "meanings": {}}
-    came = read(mind, exchange.drawn(mind, key))
-    all_of_it = [*sorted(came, key=_weight), *sorted(read(mind, _near(mind, came)), key=_weight)[:12]]
+    from . import findings
+
+    came = read(mind, exchange.drawn(mind, key) if only is None else list(dict.fromkeys(name for one in only for name in one["memories"])))
+    all_of_it = [*sorted(came, key=_weight), *(sorted(read(mind, _near(mind, came)), key=_weight)[:12] if only is None else [])]
+    found = findings.shown(*(findings.about(mind, key, came) if only is None else (only, [])), bounds)
     may = [memory for memory in all_of_it if not bounds.stays(memory["key"])]
     fresh = [memory for memory in may if whole or not _known_there(mind, memory, told["memories"].get(memory["key"]))]
     work, stayed = [], len(all_of_it) - len(may)
-    if tasks.begun(mind) and tasks.root(mind):
+    if only is None and tasks.begun(mind) and tasks.root(mind):
         held = tasks.open_tasks(mind)
         with held.still():
             for task, _ in exchange.tasks_of(mind, key):
@@ -321,13 +325,16 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), who
     work = [item for item in work if told["tasks"].get(item["task"]) != marks[item["task"]]]
     open_here = exchange.open_to_others(mind, key)
     present = {memory["key"] for memory in came}
-    gone = [memory for memory in exchange.drawn(mind, key) if memory in told["memories"] and memory not in present] if open_here else []
+    found = found if open_here else []
+    gone = [memory for memory in exchange.drawn(mind, key) if memory in told["memories"] and memory not in present] if open_here and only is None else []
     about, before, left = row["title"] or row["id"], {**told, "memories": {name: revision for name, revision in told["memories"].items()}}, 0
     while True:
         here = {memory["key"]: memory["revision"] for memory in fresh}
         data = _made(mind, about, fresh, work, {**{memory["key"]: 0 for memory in may if memory["key"] in told["memories"]}, **here}, None if whole else before, bounds)
         if meanings:
             data["meanings"] = meanings
+        if found:
+            data["findings"] = found
         if len(json.dumps(data, ensure_ascii=False).encode()) <= ROOM - 2000 or not (fresh or work or meanings):
             break
         if meanings:
@@ -344,12 +351,12 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), who
     data["no_longer"] = [{"memory": name, "why": "withdrawn. Do not rely on it any more"} for name in gone]
     if left:
         data["more"] = f"{left} more did not fit. A briefing about a narrower subject can hold them."
-    something = bool(fresh or work or gone or meanings)
+    something = bool(fresh or work or gone or meanings or found) if only is None else bool(found)
     if not something:
         data["acknowledgement"] = (
             "Abigail has taken this conversation in. Its file says that what comes of it may not leave this mind, so nothing is said about it here." if not open_here else
             "Abigail has taken this conversation in. There is nothing new to say about it here.")
-    return {"briefing": data, "something": something, "holds": {"memories": here, "tasks": {item["task"]: marks[item["task"]] for item in work}, "meanings": related},
+    return {"briefing": data, "something": something, "findings": found, "holds": {"memories": here, "tasks": {item["task"]: marks[item["task"]] for item in work}, "meanings": related},
             "left_out": {"may_not_leave": stayed, "did_not_fit": left}}
 
 
@@ -367,24 +374,28 @@ def answered(mind, row: dict) -> dict | None:
     return {"id": identity, **held} if held else None
 
 
-def send_answer(mind, key: str, *, returns: str = EXCHANGED, without=(), further: bool = False, whole: bool = False) -> dict | None:
+def send_answer(mind, key: str, *, returns: str = EXCHANGED, without=(), further: bool = False, whole: bool = False, only: list[dict] | None = None) -> dict | None:
     """Put the answer to one conversation in the Outbox that it came through, once.
 
     ``further`` is for something that came of it later, such as a task that was carried out. Then nothing is sent if there is nothing to say.
+    ``only`` gives findings that are told by themselves.
     """
+    from . import findings
+
     row = next(row for row in exchange.conversations(mind) if row["key"] == key)
     to, place, identity = row["exchange"], exchange.reach(mind, row["exchange"]), _answer_id(row)
     if further or not answered(mind, row):
         _follow(mind)
         with exclusive_lock(mind.home / "authority.lock"):
-            made = answer(mind, to, key, returns=returns, without=without, whole=whole)
+            made = answer(mind, to, key, returns=returns, without=without, whole=whole, only=only)
             if further and not made["something"]:
                 return None
             data = made["briefing"]
-            data["id"] = identity = _answer_id(row, json.dumps(made["holds"], sort_keys=True)) if further else identity
+            data["id"] = identity = _answer_id(row, json.dumps([made["holds"], [one["id"] for one in made["findings"]]], sort_keys=True)) if further else identity
             name = _file_name("answer", data)
             _keep(mind, data, {"to": to, "about": data["scope"]["about"], "at": data["created_at"], "file": name, "published": False, "answers": key,
                                "something": made["something"], "left_out": made["left_out"], **made["holds"]})
+            findings.were_told(mind, made["findings"], identity, key)
     problems = owed(mind, to, place)
     found = next(one for one in sent(mind) if one["id"] == identity)
     return {"status": "kept, and still to be sent" if problems else "sent", "id": found["id"], "file": str(place / exchange.OUTBOX / f"{found['file']}.md"),
@@ -482,6 +493,9 @@ def written(data: dict) -> str:
         return found + [f"  - {label}: {done[name]}" for name, label in (("worked_out", "What Abigail found out first"), ("alternatives", "What else she weighed"), ("matters", "What turns on it"), ("remains", "What is still open"),
                                                                           ("why_them", "Why it is asked of you")) if name in done]
 
+    part("What Abigail found", data.get("findings", []), lambda row: [f"- A correction that bears on this was told in full in `{row['told_in_full_in']}`: {row['finding']}"] if "told_in_full_in" in row else [
+        f"- **{row['finding']}** *({row['found_on']}. {row['whose']})*", f"  - The question, and why now: {row['question']} {row['why_now']}", f"  - What it changes: {row['changes']}", f"  - How sure: {row['how_sure']}",
+        *(f"  - {label}: {row[name]}" for name, label in (("not_checked", "Not checked"), ("asks", "What is asked of you")) if name in row), f"  - It rests on: {', '.join(f'`{key}`' for key in row['rests_on'])}"])
     part("What is understood", data["understanding"], memory)
     part("What was put right", data["corrections"], lambda row: [f"- Before: {row['was']}", f"  - Now: {row['now']} *(by {row['by']}, {row['as_of']}; `{row['memory']}`)*"])
     asked = [row for row in data["questions"] if row["from"] == "Abigail"]

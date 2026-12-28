@@ -69,12 +69,12 @@ def named(mind, text: str) -> str:
     return text.replace(found[0], model or "model not named")
 
 
-def turn(mind, run: str, about) -> str:
-    """A turn for a session in which Abigail thinks by herself. Nobody spoke, so nobody can be quoted."""
+def turn(mind, run: str, about, task: str | None = None) -> str:
+    """A turn for a session in which Abigail thinks or works by herself. Nobody spoke, so nobody can be quoted. ``task`` is what she carries out, if that came of no conversation."""
     handle, folder = secrets.token_hex(16), mind.home / "turns"
     folder.mkdir(mode=0o700, exist_ok=True)
     atomic(folder / (hashlib.sha256(f"thinking:{run}".encode()).hexdigest()[:24] + ".json"), {
-        "handle": handle, "speaker": None, "text": "", "time": time.time(), "session": f"thinking:{run}", "turn": run, "asked": True, "run": run, "about": list(about)})
+        "handle": handle, "speaker": None, "text": "", "time": time.time(), "session": f"thinking:{run}", "turn": run, "asked": True, "run": run, "about": list(about), **({"task": task} if task else {})})
     return handle
 
 
@@ -336,14 +336,18 @@ class Cognition:
                               **({"came_out": end.get("account") or end.get("because"), "remains": end.get("remains")} if end else {})})
         return found[:12]
 
-    def standing(self, row, ended=None) -> dict:
-        """Whether a question or dissonance is still live, as far as the record shows. ``ended`` spares reading the undertakings that ended again.
+    def standing(self, row, ended=None, decided=None) -> dict:
+        """Whether a question or dissonance is still live, as far as the record shows. ``ended`` and ``decided`` spare reading the undertakings that ended, and what Abigail decided about single matters, again.
 
         Later understanding of Abigail's own that refines it says how it stands, so that somebody did look into it. Whether that settles it is not known
         from the record. It is not taken up by itself again, and is found among those that were worked on.
         """
         from .attention import read
+        from .pool import Order
 
+        own = (Order(self.mind).decided(row["key"]) if decided is None else decided).get(row["key"])
+        if own and own["decision"] != "next":
+            return {"standing": {"rest": "resting"}.get(own["decision"], own["decision"]), "by": next((key for key in own["stood"] if key != row["key"]), own["by"]), "came_out": own["because"]}
         with self.store.indexed() as index:
             leaning = index.leaning_on(row["key"])
         later, about = None, (row["session"], row["turn"])
@@ -406,9 +410,10 @@ class Cognition:
 
     def _open_matters(self, recent: int, ended=None) -> list[tuple[dict, dict]]:
         from .attention import lately
+        from .pool import Order
 
-        ended = self.listing(("finished", "given up")) if ended is None else ended
-        return [(row, self.standing(row, ended)) for row in reversed(lately(self.mind, recent, ("question", "dissonance"))) if not str(row.get("concept") or "").startswith("decision-")]
+        ended, decided = self.listing(("finished", "given up")) if ended is None else ended, Order(self.mind).decided()
+        return [(row, self.standing(row, ended, decided)) for row in reversed(lately(self.mind, recent, ("question", "dissonance"))) if not str(row.get("concept") or "").startswith("decision-")]
 
     def _new(self, taken: set[str], recent: int, ended) -> list[tuple]:
         """Matters that nobody has taken up."""
@@ -418,7 +423,7 @@ class Cognition:
                 continue
             found.append(((1, 99, 1, row["retained_at"]), {
                 "do": "begin", "process": "recursive_assumption_scrutiny" if row["kind"] == "dissonance" else "research", "matter": row["statement"], "about": [f"{row['key']}@{row['revision']}"], "since": row["retained_at"],
-                "because": ("It does not fit together" if row["kind"] == "dissonance" else "It was asked") + ", and nobody has looked into it."}))
+                **({"asked_by": row["attribution"]} if row["kind"] == "question" and row["attribution"] not in (None, "self") else {}), "because": ("It does not fit together" if row["kind"] == "dissonance" else "It was asked") + ", and nobody has looked into it."}))
         with self.store.indexed() as index:
             changed = [row[0] for row in index.db.execute("SELECT memory.key FROM memory JOIN latest ON latest.kind = 'source' AND latest.key = memory.key || '-record' WHERE latest.revision > 1 ORDER BY kept_at DESC LIMIT 60")]
         for event in {row["key"]: row for row in self.happened(0) if row["what"] == "an understanding changed" and row["key"] in changed}.values():
@@ -438,8 +443,8 @@ class Cognition:
         return found
 
     def _written(self, ref) -> str:
-        """When one revision of a memory was kept."""
-        return json.loads(self.store.entry(ref.kind, ref.key, ref.revision)["text"])["retained_at"]
+        """When one revision of something was kept."""
+        return self.store.entry(ref.kind, ref.key, ref.revision)["recorded_at"]
 
     def _played(self, key: str) -> str | None:
         """The part that a thing plays in an examination, such as a premise. What it is of itself is said by that."""
@@ -460,7 +465,7 @@ class Cognition:
                 (plain, UNPLACED, "dynamic_taxonomy", "Whether these are of any kind that helps, and for what: ", f"{len(plain)} things have no kind.")):
             if len(keys) >= least:
                 named = [self.graph.ref(key) for key in keys[:8]]
-                found.append(((2, 99, 1, ""), {"do": "begin", "since": None, "process": process, "matter": (matter + "; ".join(map(self.graph.title, named)))[:600], "about": [f"{ref.key}@{ref.revision}" for ref in named], "because": because}))
+                found.append(((2, 99, 1, ""), {"do": "begin", "since": min(map(self._written, named)), "process": process, "matter": (matter + "; ".join(map(self.graph.title, named)))[:600], "about": [f"{ref.key}@{ref.revision}" for ref in named], "because": because}))
         return found
 
     def find(self, undertaking: str | None = None, about: str | None = None) -> dict:
@@ -503,7 +508,7 @@ def before_asking(mind, what: str, investigated: dict | None) -> str | None:
     if not isinstance(investigated, dict) or set(investigated) - {*INVESTIGATED, "considered"}:
         raise ValueError("investigated has these parts: " + ", ".join([*INVESTIGATED, "considered"]))
     considered = {str(key).partition("@")[0] for key in investigated.get("considered") or []}
-    settled = [row for row in Cognition(mind).earlier(what) if row["standing"] in ("answered", "worked out", "finished", "put off", "given up") and row["key"].partition("@")[0] not in considered]
+    settled = [row for row in Cognition(mind).earlier(what) if row["standing"] in ("answered", "worked out", "finished", "put off", "given up", "settled", "let go") and row["key"].partition("@")[0] not in considered]
     if settled:
         return ("This was dealt with before, so do not ask it as if it were new. " + " ".join(f"{row['key']} “{row['says'][:120]}” is {row['standing']}: {str(row.get('came_out') or row.get('until') or '')[:200]}" for row in settled[:3])
                 + " If something new makes it worth asking all the same, name these in considered and say in worked_out what is new.")

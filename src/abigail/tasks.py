@@ -566,6 +566,9 @@ class Tasks:
                 if not waits_for and not awaits:
                     raise ValueError("Say what it waits for: tasks in waits_for, or what has to be known in awaits.")
             elif change == "ready":
+                for rel in self._active("depends_on", task):  # what it waited for has happened in another way, or no longer matters to it
+                    if self.held["realisations"].get(rel["target"], {}).get("status") != "realised":
+                        engine.retire_relationship(rel["id"], reason=because)
                 self._assess(task, participant, because, self._evidence(evidence, visible))
             else:  # not needed
                 if participant == ME and others:

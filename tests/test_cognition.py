@@ -269,4 +269,6 @@ def test_a_question_that_was_worked_on_since_is_not_listed_as_if_nobody_had(mind
     assert asked not in json.dumps(thinking.pending()) and beside in json.dumps(thinking.pending())
     row, = thinking.worked_on()
     assert row["about"].startswith(asked) and row["standing"] == "worked on" and "struck while cold" in row["came_out"]
+    controls.correct(mind, asked, "Does a hard frost crack the bell?")
+    assert all(row["since"] for row in thinking.pending())
     assert thinking.find()["worked_on_and_not_settled"] == 1 and thinking.earlier("Does the frost crack the bell?")[0]["standing"] == "worked on"

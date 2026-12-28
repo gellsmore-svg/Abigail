@@ -562,7 +562,7 @@ def test_work_of_her_own_is_done_only_as_far_as_was_allowed_and_then_told(at_wor
     settle(one)
     assert len(one.session.asked) == 1 and len(answers(place)) == 1  # it was taken on, and by itself nothing is carried out
     one.session.then = [does_it]
-    worker.configure(mind, own_work_a_day=1)
+    worker.configure(mind, own_work_a_day=1, tells="everything")
     settle(one)
     assert len(one.session.asked) == 2 and len(answers(place)) == 2
     told = next(row for row in answers(place) if row["tasks"]["abigail"] and row["tasks"]["abigail"][0]["standing"] == "realised")
