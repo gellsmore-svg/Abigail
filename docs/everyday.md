@@ -13,13 +13,16 @@ host, so `abigail claude --continue` works. Both hosts share one mind. The first
 - **Meanings.** Say how you use a word, and that sense is offered when the word comes back. Several senses can stand side by side.
 - **Work.** When you ask for something you will come back to, Abigail keeps the result with what it rested on, and looks again if that
   changes. It may suggest something for you to do. It is yours only if you say so. Say no, and it is not raised again unless something changes.
+- **What does not fit.** Abigail looks into it before she brings it to you: what each side takes for granted, her own usual answer included, and what was settled before.
+  If she asks you something, she shows what she did first. See [meaning and thinking](meaning-and-thinking.md).
 - **Disagreement.** Different people's positions stay separate. Set `ABIGAIL_PARTICIPANT` to say who is speaking.
 
-It does this within your session's own model call. Nothing runs when you are not using it.
+It does this within your session's own model call. Nothing runs when you are not using it, unless you turn that on.
 
 ## What you can ask for
 
 - **"Scrutinise whether this follows."** Abigail sets the claim against its grounds with Milcah.
+- **"What do you hold about this, and what changed?"** She counts from the records and shows the meanings before and after.
 - **"Leave that until …"** It keeps the question, with what would bring it back.
 - **A question about the biblical text**, if Ed is connected. It frames two readings, reads the passages, and keeps a
   provisional position with exact grounds. Ask later whether the evidence still stands, and it checks.
@@ -35,6 +38,8 @@ It does this within your session's own model call. Nothing runs when you are not
 | `abigail task ID accept "…"` | Answers for your own part. Also `decline`, `later`, `done`, `enough`, `still-enough` and `release`. Without an answer, it shows the task |
 | `abigail task ID misread "…"` | Takes back something that Abigail recorded as your answer, and was not |
 | `abigail look KEY` | Shows one thing and what it is tied to. Add `--depth 2` to go further |
+| `abigail semantics` | Shows what things mean to this mind and how they are related. `changes`, `measures`, `find` and `look` go further |
+| `abigail think` | Gives Abigail one session for her own thinking. `--list` shows what is waiting, and uses no model |
 | `abigail journal` | Shows what was kept lately |
 | `abigail show KEY` | Shows one memory: whose it is, its grounds, what rests on it, and every earlier version. `KEY@1` shows it as it first stood |
 | `abigail correct KEY "…"` | Puts one memory right by hand |
@@ -58,7 +63,7 @@ It does this within your session's own model call. Nothing runs when you are not
 - With Claude Code, Abigail answers first and keeps things afterwards. "Noted." under an answer means that something was kept.
   First words took about 4 seconds in trials, and up to 10 when it had to look further. With Codex it keeps things before it answers.
 - A mind can hold many thousands of memories without slowing down. If the disk is full, it still recalls, keeps nothing new, and says so.
-- Work that Abigail takes on is done in a session with you. It does nothing between sessions.
+- Work that Abigail takes on is done in a session with you. It does nothing between sessions unless you allow a number of sessions a day.
 
 The [operator reference](m26-quickstart.md) covers the lower-level commands and the optional quiet work, which stays off
 unless you run it.

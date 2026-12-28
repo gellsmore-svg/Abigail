@@ -496,7 +496,7 @@ class Worker:
             remove(folder / "run.json")
             with self.journal.changing() as held:
                 row = next(one for one in held["runs"] if one["id"] == row["id"])
-                row |= {"ended": self.clock(), "why": ended.why, "detail": ended.detail, "said": ended.said, "tokens": ended.tokens, "seconds": ended.seconds}
+                row |= {"ended": self.clock(), "why": ended.why, "detail": ended.detail, "said": ended.said, "tokens": ended.tokens, "seconds": ended.seconds, **({"model": model} if (model := ended.model or chosen["models"].get(host)) else {})}
                 if ended.refused:
                     row["refused_tools"] = ended.refused[:10]
                 if ended.why is None:
@@ -621,13 +621,16 @@ def think(mind, about: str | None = None, host: str | None = None, session=None)
     chosen["host"] = host or chosen["host"] or next((name for name in unattended.CALLED if hosts.find(name)), None)
     if chosen["host"] is None:
         raise ValueError("Neither Claude Code nor Codex was found here. Install one and sign in.")
+    with Journal(mind).changing() as held:
+        held["hosts"].pop(chosen["host"], None)  # they ask for it now, whatever kept it from working before
     waiting = thinking.pending(60)
     if about:
         name = about.partition("@")[0]
         waiting = [item for item in waiting if name in {item.get("undertaking"), *(key.partition("@")[0] for key in item["about"])}]
     if not waiting:
         return {"status": "nothing to think about", "why": "Nothing is open for that." if about else "Nothing is under way, and no doubt or question is waiting."}
-    return {"matter": waiting[0]["matter"], **Worker(mind, session=session).think(waiting[0], chosen)}
+    done = Worker(mind, session=session).think(waiting[0], chosen)
+    return {"matter": waiting[0]["matter"], **done, **({"trouble": _why(done["why"], done.get("host") or chosen["host"])} if done["why"] else {})}
 
 
 # --- the process ----------------------------------------------------------------------------------

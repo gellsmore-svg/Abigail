@@ -119,7 +119,7 @@ def execute(mind, args) -> None:
         elif args.list:
             print("\n".join(f"- {row['matter']}\n    {row['process'].replace('_', ' ')}, {row['do']}{' ' + row['undertaking'] if 'undertaking' in row else ''}: {row['because']}" for row in found["to_go_on_with"]) or "There is nothing to think about at present.")
         else:
-            print(found.get("matter", ""), found.get("said") or found.get("why") or found.get("status"), sep="\n")
+            print(found.get("matter", ""), found.get("trouble") or found.get("said") or found.get("why") or found.get("status"), sep="\n")
         return
     words = " ".join(args.words)
     if args.what == "export":

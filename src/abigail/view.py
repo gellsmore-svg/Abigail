@@ -220,7 +220,8 @@ class View:
     def graph(self, ref: str = "", find: str = "", follow: str = "", as_of: str = "") -> dict:
         """The catalogue, one thing with what it is related to and how that came about, or what shares words with a search."""
         graph = Graph(self.mind)
-        found = graph.look(ref or None, find or None, history=bool(ref), follow=bool(ref) or bool(follow), as_of=as_of or None)
+        entry = bool(ref) and graph.ref(ref, held=False).key in graph.fixed  # a door leads to all it lists, so nothing would be said by following it
+        found = graph.look(ref or None, find or None, history=bool(ref) and not entry, follow=bool(ref) and not entry or bool(follow), as_of=as_of or None)
         return self._with_refs(graph, found)
 
     def _with_refs(self, graph, found):

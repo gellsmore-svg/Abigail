@@ -131,3 +131,12 @@ def test_the_index_is_only_derived(web):
     held = graph.Graph(mind)
     before = held.look(find="river water")
     assert held.engine.store.check()["index_matches_log"] and held.look(find="river water") == before
+
+
+def test_a_model_cannot_speak_for_the_code(web):
+    from keturah import capability
+
+    mind, _, keys = web
+    _, handlers = graph.tools(capability, mind)
+    for given in ({"_visible": {"session": "x", "turn": "y", "handle": "z"}, "things": [{"name": "a"}]}, {"turn": "t", "things": [{"_key": "s-premises", "name": "a"}]}):
+        assert "There is no _" in handlers["abigail.graph_keep"](**given)["reason"]

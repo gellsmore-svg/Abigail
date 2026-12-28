@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 from . import refs, retention
-from .cognition import SCOPE, reasoner
+from .cognition import SCOPE, named, reasoner
 from .graph import MOST_RELATIONS, MOST_THINGS, Graph, made, normalised
 
 METAPHYSICAL = ("existence", "access")  # what there is and what can be reached. The rest is about knowing, meaning and worth
@@ -50,13 +50,13 @@ class Examinations:
             if key.startswith("exam-"):
                 ref, held = self._read(key)
                 result = held["result"]
-                found.append({"examination": f"{key}@{ref.revision}", "matter": held["request"]["matter"], "finished": result["finished"], "outcome": (result["judgement"].get("outcome") or {}).get("state"),
-                              "rounds": held["rounds"], "missing": result["missing"], "deferred": len(result["deferred"])})
+                found.append({"examination": f"{key}@{ref.revision}", "matter": held["request"]["matter"], "finished": bool(result and result["finished"]), "outcome": (result["judgement"].get("outcome") or {}).get("state") if result else None,
+                              "rounds": [{**row, "by": named(self.mind, row["by"])} for row in held["rounds"]], "missing": result["missing"] if result else ["all of it"], "deferred": len(result["deferred"]) if result else 0})
         return found
 
     def show(self, key: str) -> dict:
         ref, held = self._read(key)
-        return {"examination": f"{ref.key}@{ref.revision}", **held}
+        return {"examination": f"{ref.key}@{ref.revision}", **held, "rounds": [{**row, "by": named(self.mind, row["by"])} for row in held["rounds"]]}
 
     def examine(self, turn: str, matter: str | None = None, sides: list | None = None, examination: str | None = None, judgement: dict | None = None, depth: int = 3) -> dict:
         """Without a judgement: what the examination has to contain. With one: a round of it, checked, kept, and put into the graph."""
@@ -77,6 +77,8 @@ class Examinations:
                 earlier, rounds = held["result"], held["rounds"]
         name = prior.key if prior is not None else key
         if judgement is None:
+            if prior is None:  # it can be gone on with by its key from here on, also by another session
+                self._save(turn, key, {"request": request, "positions": positions, "result": None, "rounds": []}, None)
             guide = milcah.guide(request, earlier)
             return {"examination": name, "status": "finished before" if earlier and earlier["finished"] else "carry on" if earlier else "begin", "sides": request["sides"], **guide,
                     "then": "Work it out, and send it as judgement with this examination or the same matter and sides. It can be done in several rounds. Each sound round is kept."}
@@ -106,12 +108,25 @@ class Examinations:
                     raise ValueError("memory names a retained memory.")
                 body = retention._body(self.engine, self.graph.admin, record)
                 row.setdefault("claims", body.get("quote") or body["statement"])
-                about = {"memory": f"{ref.key}@{ref.revision}", "said_by": None if body["attribution"] == "self" else body["attribution"]}
+                about = {"memory": f"{ref.key}@{record.revision}", "said_by": None if body["attribution"] == "self" else body["attribution"]}
                 if about["said_by"]:
                     row.setdefault("holder", about["said_by"])
+            elif row.get("claims"):
+                about = self._told_in(row["claims"], row.get("holder"))
             plain.append(row)
             positions[row.get("id")] = {**about, "holder": row.get("holder")}
         return {"matter": matter, "sides": plain, "depth": depth}, positions
+
+    def _told_in(self, claims: str, holder: str | None) -> dict:
+        """The memory whose exact words a side repeats, if there is one. It is the side's own only if it was said by its holder, and not told of them."""
+        from .attention import lately
+
+        said = normalised(claims).rstrip(".")
+        for row in lately(self.mind, 40):
+            if row["attribution"] != "self" and said and said in normalised(row.get("quote") or ""):
+                own = not row.get("reported_source") and holder and holder.casefold() == row["attribution"].casefold()
+                return {"memory": f"{row['key']}@{row['revision']}", "said_by": row["attribution"] if own else None}
+        return {}
 
     def _save(self, turn, key, body, prior) -> str:
         from .interactive import ADMIN, exclusive_lock
@@ -141,13 +156,13 @@ class Examinations:
         grounds = [row["memory"] for row in positions.values() if row.get("memory")]
         for side in request["sides"]:
             about = positions[side["id"]]
-            things.append({"as": side["id"], "_key": made("s", name, "side", side["id"]), "name": f"Position: {side['claims']}"[:160], "description": side["claims"][:1500], "because": f"A side of: {request['matter']}"[:600],
+            things.append({"as": side["id"], "_key": made("s", name, "side", side["id"]), "_role": "position", "name": f"Position: {side['claims']}"[:160], "description": side["claims"][:1500], "because": f"A side of: {request['matter']}"[:600],
                            "grounds": [about["memory"]] if about.get("memory") else [], "distinct_because": f"It is a side in {name}."})
             if side.get("holder"):
                 relations.append(self._held_by(name, side, about, because))
         by_id = {row["id"]: row for row in judgement["premises"]}
         for row in judgement["premises"]:
-            things.append({"as": row["id"], "_key": made("s", "premise", normalised(row["says"])), "name": row["says"][:160], "description": row["says"][:1500],
+            things.append({"as": row["id"], "_key": made("s", "premise", normalised(row["says"])), "_role": "premise", "name": row["says"][:160], "description": row["says"][:1500],
                            "because": f"Something that was examined needs it. {because}", "grounds": grounds, "distinct_because": "It is a premise in these words."})
             under = row["under"]
             relations.append({"_key": made("r", name, "under", row["id"], under), "from": row["id"], "to": under, "label": "is taken for granted by" if under in positions else "is what this rests on:",
@@ -161,14 +176,14 @@ class Examinations:
                 relations.append({"_key": made("r", name, "repeats", row["id"]), "from": row["id"], "to": row["repeats"], "label": "comes round again to", "meaning": row["because"], "because": because, "carries": "both ways", "standing": "held", "grounds": grounds})
         for row in judgement["standards"]:
             key = f"standard of {row['side']}"
-            things.append({"as": key, "_key": made("s", "standard", normalised(row["standard"])), "name": row["standard"][:160], "description": f"It can establish: {row['establishes']} It cannot: {row['cannot']}"[:1500], "because": because, "grounds": grounds,
+            things.append({"as": key, "_key": made("s", "standard", normalised(row["standard"])), "_role": "standard", "name": row["standard"][:160], "description": f"It can establish: {row['establishes']} It cannot: {row['cannot']}"[:1500], "because": because, "grounds": grounds,
                            "distinct_because": "It is a standard in these words."})
             relations += [{"_key": made("r", name, "standard", row["side"]), "from": row["side"], "to": key, "label": "judges by", "meaning": f"Applied to itself: {row['on_itself']} Applied to the others: {row['on_the_others']}"[:3900], "because": because,
                            "standing": "inferred", "how_sure": "It is drawn from how the position argues.", "grounds": grounds},
                           {"_key": made("r", made("s", "standard", normalised(row["standard"])), "s-standards"), "from": key, "to": "s-standards", "label": "is a standard listed among", "meaning": "Something was judged by it here.", "because": because, "standing": "held", "grounds": grounds}]
         for row in judgement["distinctions"]:
             names = [f"distinct: {text}" for text in row["between"]]
-            things += [{"as": as_, "_key": made("s", "concept", normalised(text)), "name": text[:160], "description": text[:1500], "because": because, "grounds": grounds, "distinct_because": "It is told apart in these words."} for as_, text in zip(names, row["between"], strict=False)]
+            things += [{"as": as_, "_key": made("s", "concept", normalised(text)), "_role": "distinction", "name": text[:160], "description": text[:1500], "because": because, "grounds": grounds, "distinct_because": "It is told apart in these words."} for as_, text in zip(names, row["between"], strict=False)]
             relations.append({"_key": made("r", name, "distinct", *sorted(map(normalised, row["between"]))), "from": names[0], "to": names[1], "label": "is not the same as", "meaning": row["why"], "standing": "held", "grounds": grounds,
                               "because": because + (f" They were run together in “{row['run_together_in']}”." if row.get("run_together_in") else "")})
         relations += self._tension(name, kept, request, judgement, grounds)

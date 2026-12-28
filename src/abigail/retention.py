@@ -86,6 +86,17 @@ def participant() -> str | None:
     return checked_name(os.environ.get("ABIGAIL_PARTICIPANT", "")) or None
 
 
+def _model_at_work(transcript: str | None) -> str | None:
+    """The model that answers in this conversation, if the host notes it beside its last answer. Nothing else is taken from there."""
+    try:
+        with open(transcript, "rb") as file:
+            file.seek(max(0, file.seek(0, 2) - 400_000))
+            named = [name for name in re.findall(rb'"model":\s?"([A-Za-z0-9][\w.:/\[\]-]{1,79})"', file.read())]
+    except (OSError, TypeError, ValueError):
+        return None
+    return named[-1].decode() if named else None
+
+
 def observe(mind, event: dict) -> str | None:
     """Buffer only the current visible prompt and issue an opaque turn reference."""
     from .interactive import atomic, exclusive_lock
@@ -121,7 +132,8 @@ def observe(mind, event: dict) -> str | None:
             return None
         handle = secrets.token_hex(16)
         atomic(active, {"handle": handle, "speaker": participant(), "text": prompt[:MAX_TEXT],
-                        "time": now, "session": session, "turn": turn, **({"model": model} if (model := mind.model_of(event)) else {})})
+                        "time": now, "session": session, "turn": turn, **({"model": model} if (model := mind.model_of(event)) else {}),
+                        **({"transcript": event["transcript_path"]} if isinstance(event.get("transcript_path"), str) else {})})
         return handle
 
 
@@ -172,8 +184,8 @@ def _visible_turn(mind, handle: str) -> dict | None:
                 os.utime(path)  # a session that nobody watches goes on for as long as it uses its turn
             elif now - turn["time"] > TURN_TTL:
                 continue
-            if turn.get("model"):
-                mind.by["model"] = turn["model"]
+            if model := turn.get("model") or _model_at_work(turn.get("transcript")):
+                mind.by["model"] = model
             return turn
     return None
 

@@ -82,6 +82,7 @@ tasks that she undertook, and tasks that are only suggested to you. It names the
 | `--no-answer` | Take in, and send nothing |
 | `--sessions-a-day 20`, `--tokens-a-day N`, `--minutes 20` | What it may use. Tokens are counted as the host reports them, those that it reads from its cache included. A conversation of a page took 40,000 to 200,000 |
 | `--attempts 3` | How often a conversation is tried that fails for its own reasons, before it waits for you |
+| `--think-a-day 0` | How many sessions a day Abigail may use for her own [thinking](meaning-and-thinking.md). This needs no folder. What she finds stays in the mind |
 | `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook because of a conversation. 0 means that she records them and does not carry them out. She has no web and no files there |
 
 `pause` and `resume`, `start` and `stop`, `status`, `log` and `retry` do what they say.

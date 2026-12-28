@@ -408,7 +408,7 @@ class _Keeping:
     # --- things ---
 
     def _thing(self, row) -> None:
-        unknown = set(row) - {"as", "key", "name", "description", "aliases", "because", "grounds", "distinct_because", "_key"}
+        unknown = set(row) - {"as", "key", "name", "description", "aliases", "because", "grounds", "distinct_because", "_key", "_role"}
         if unknown:
             raise ValueError(f"A thing has no {', '.join(sorted(unknown))}. How it stands to others is said by relationships.")
         because = _words(row.get("because"), "because", BECAUSE)
@@ -426,6 +426,8 @@ class _Keeping:
         said = {"name": name, "description": about, "because": because, "aliases": SPLIT.join(dict.fromkeys(text.strip() for text in aliases)) if aliases is not None else held.get("aliases")}
         if held.get("role"):
             said["role"] = held["role"]
+        elif row.get("_role"):
+            said["role"] = row["_role"]
         if row.get("distinct_because"):
             said["distinct"] = _words(row["distinct_because"], "distinct_because", BECAUSE)
         elif held.get("distinct"):
@@ -654,6 +656,9 @@ def tools(capability, mind) -> tuple[list, dict]:
     def call(name):
         def act(**arguments):
             try:
+                own = [key for row in (arguments, *(arguments.get("things") or []), *(arguments.get("relationships") or [])) if isinstance(row, dict) for key in row if key.startswith("_")]
+                if own:
+                    raise ValueError(f"There is no {own[0]}.")
                 return getattr(Graph(mind), name)(**arguments)
             except (ValueError, TypeError) as error:
                 return {"status": "refused", "reason": str(error)[:600]}

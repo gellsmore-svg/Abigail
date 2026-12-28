@@ -220,8 +220,7 @@ class Navigator:
 
         held = Examinations(self.mind).show(ref.id)
         links = [self._link("examined", self._to(one), self._graph().title(one), f"the side {name}") for name, row in held["positions"].items() if row.get("memory") for one in [self._graph().ref(row["memory"], held=False)]]
-        return held["request"]["matter"], True, {"sides": held["request"]["sides"], **held["result"]["judgement"], "missing": held["result"]["missing"], "deferred": held["result"]["deferred"], "rounds": held["rounds"],
-                                                 "standing": held["result"]["standing"]}, links
+        return held["request"]["matter"], True, {"sides": held["request"]["sides"], "rounds": held["rounds"], **({**held["result"]["judgement"], **{name: held["result"][name] for name in ("missing", "deferred", "standing")}} if held["result"] else {"missing": ["all of it"]})}, links
 
     def _citing(self, key):
         found = []

@@ -55,7 +55,18 @@ def _root(mind) -> Path | None:
 
 def reasoner(mind) -> str:
     """Which model is thinking for Abigail, as far as its host says."""
-    return f"{mind.by.get('host') or 'a host that did not say which'}, {mind.by.get('model') or 'model not named'}"
+    unnamed = f"model not named (session {mind.by['run']})" if mind.by.get("run") else "model not named"
+    return f"{mind.by.get('host') or 'a host that did not say which'}, {mind.by.get('model') or unnamed}"
+
+
+def named(mind, text: str) -> str:
+    """The same with the model, if the host said only at the end of that session which one it was."""
+    if not (found := re.search(r"model not named \(session (\w+)\)", text)):
+        return text
+    from .worker import Journal
+
+    model = next((row.get("model") for row in Journal(mind).read()["runs"] if row["id"] == found[1]), None)
+    return text.replace(found[0], model or "model not named")
 
 
 def turn(mind, run: str, about) -> str:
@@ -295,7 +306,7 @@ class Cognition:
                         found.append({"what": "an understanding changed", "key": name})
                 elif kind == "relationship" and entry["scope"] == SEMANTICS and revision > 1:
                     found.append({"what": "a relationship changed", "key": key})
-                elif kind == "source" and entry["scope"] == SCOPE and key.startswith("exam-") and json.loads(entry["text"])["result"]["finished"]:
+                elif kind == "source" and entry["scope"] == SCOPE and key.startswith("exam-") and (json.loads(entry["text"])["result"] or {}).get("finished"):
                     found.append({"what": "an examination was finished", "key": key})
         return found
 
@@ -381,7 +392,7 @@ class Cognition:
         from .attention import lately
 
         found = []
-        for row in reversed(lately(self.mind, 60, UNRESOLVED)):
+        for row in reversed(lately(self.mind, 60, ("question", "dissonance"))):  # what is to be reopened waits for its own condition
             if row["key"] in taken or str(row.get("concept") or "").startswith("decision-") or self.standing(row)["standing"] != "live":
                 continue
             rests = len(self.store.reaching([row["key"]])["items"]) - 1
@@ -396,8 +407,19 @@ class Cognition:
             if reached and not any(f"{now.key}@{now.revision}" in row["about"] for row in self.listing()):
                 found.append(((1, 99, -len(reached), ""), {"do": "begin", "process": "global_coherence", "matter": f"What follows from the change to: {self.graph.title(now)}"[:600], "about": [f"{now.key}@{now.revision}"],
                                                            "because": f"It was put otherwise, and at least {len(reached)} other things may bear on it."}))
+        for key in self.store.keys("source", SCOPE):
+            if key.startswith("exam-"):
+                held = self._kept(key)[1]
+                about = [row["memory"] for row in held["positions"].values() if row.get("memory")]
+                if not (held["result"] or {}).get("finished") and about and not taken & {name.partition("@")[0] for name in about}:
+                    found.append(((1, 98, 0, ""), {"do": "begin", "process": "recursive_assumption_scrutiny", "matter": held["request"]["matter"][:600], "about": about,
+                                                   "because": f"The examination {key} was begun and is not finished."}))
         found += self._unplaced(taken)
         return found
+
+    def _played(self, key: str) -> str | None:
+        """The part that a thing plays in an examination, such as a premise. What it is of itself is said by that."""
+        return self.store.entry("entity", key, self.store.count("entity", key))["attributes"].get("role")
 
     def _unplaced(self, taken) -> list[tuple]:
         """Things that hang from nothing, and things without a kind once there are several."""
@@ -408,7 +430,7 @@ class Cognition:
         kinded = {row["subject"][1] for row in live if row["object"][1] in kinds} | kinds
         people = {row["subject"][1] for row in live if row["object"][1] == "s-participants"}
         things = [key for key in self.store.keys("entity", SEMANTICS) if key not in CATALOGUE and key not in taken]
-        loose, plain, found = [key for key in things if key not in joined], [key for key in things if key not in kinded and key not in people and key in joined], []
+        loose, plain, found = [key for key in things if key not in joined], [key for key in things if key not in kinded and key not in people and key in joined and not self._played(key)], []
         for keys, least, process, matter, because in (
                 (loose, 1, "semantic_integration", "How these stand to what is understood already: ", "They were kept, and are not related to anything."),
                 (plain, UNPLACED, "dynamic_taxonomy", "Whether these are of any kind that helps, and for what: ", f"{len(plain)} things have no kind.")):
@@ -422,7 +444,12 @@ class Cognition:
         if undertaking:
             ref, held = self._read(undertaking)
             row = {**held["undertaking"], "text": held["text"], "saved_at_change": held["change"]}
-            return {"key": f"{ref.key}@{ref.revision}", "task": held.get("task"), **self._outlook(row), **({"what_happened": woken} if row["state"] == "resting" and (woken := self.woken(row)) else {})}
+            seen = self._outlook(row)
+            for note in seen["found"]:
+                note["by"] = named(self.mind, note["by"])
+            if seen.get("end"):
+                seen["end"] = {**seen["end"], "by": named(self.mind, seen["end"]["by"])}
+            return {"key": f"{ref.key}@{ref.revision}", "task": held.get("task"), **seen, "worked_on_by": list(dict.fromkeys(named(self.mind, text) for text in seen["worked_on_by"])), **({"what_happened": woken} if row["state"] == "resting" and (woken := self.woken(row)) else {})}
         if about:
             return {"about": about, "earlier": self.earlier(about), "note": "Found by shared words. Look with recall and graph_look as well before you call something new."}
         held = self.listing()

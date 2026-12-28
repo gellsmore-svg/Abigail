@@ -42,7 +42,8 @@ def test_an_examination_is_carried_on_by_another_model_and_goes_into_the_graph(m
     exams = scrutiny.Examinations(mind)
     asked = exams.examine(turn, MATTER, SIDES)
     assert asked["status"] == "begin" and "premises" in asked["form"]
-    held = exams.examine(turn, MATTER, SIDES, judgement=FIRST)
+    assert exams.listing()[0]["missing"] == ["all of it"] and exams.examine(turn, examination=asked["examination"])["status"] == "begin"
+    held = exams.examine(turn, examination=asked["examination"], judgement=FIRST)
     assert held["status"] == "kept, and not finished" and any("usual" in text for text in held["missing"])
     before = graph.Graph(mind).look(find="bell nobody hears still sounds")
     tension = next(row for row in graph.Graph(mind).look()["catalogue"] if row["key"].startswith("s-dissonance"))
@@ -80,6 +81,31 @@ def test_an_uneven_or_presumptuous_examination_is_refused_and_leaves_nothing(min
         refused = exams.examine(turn, MATTER, SIDES, judgement=wrong)
         assert refused["status"] == "put right first" and any(why in text for text in refused["problems"]), (why, refused)
     assert exams.store.revision() == before
+
+
+def test_a_side_is_tied_to_the_memory_that_holds_its_words_and_what_is_told_of_others_stays_told(mind):
+    words = "I say that a bell nobody hears still sounds. My aunt says that it makes no sound."
+    turn = say(mind, words)
+    own = retention.retain(mind, "Hana says an unheard bell still sounds.", "experience", "speaker", {"consequentiality": "x"}, turn=turn, quote="I say that a bell nobody hears still sounds.")["reference"][1]
+    retention.retain(mind, "Hana reports that the aunt denies it.", "experience", "speaker", {"consequentiality": "x"}, turn=turn, quote="My aunt says that it makes no sound.", reported_source="Aunt")
+    exams = scrutiny.Examinations(mind)
+    sides = [{"id": "claim", "holder": "Hana", "claims": "a bell nobody hears still sounds"}, {"id": "usual", "holder": "Aunt", "claims": "it makes no sound"}]
+    exams.examine(turn, MATTER, sides, judgement=FIRST)
+    held = graph.Graph(mind)
+    assert next(row for row in held.look("s-premises")["relationships"] if "whether or not" in row["from"]["is"])["means"][0]["grounds"]
+    standing = {who: next(row for row in held.look(graph.who_key(who))["relationships"] if row["means"][0]["label"] == "is put forward by")["means"][0]["standing"] for who in ("Hana", "Aunt")}
+    assert standing == {"Hana": "stated", "Aunt": "candidate"}
+    waiting, = [row for row in cognition.Cognition(mind).pending() if "is not finished" in row["because"]]
+    assert own in waiting["about"][0]
+
+
+def test_the_model_is_known_from_what_the_host_notes_beside_its_answer(mind, tmp_path):
+    noted = tmp_path / "talk.jsonl"
+    noted.write_text('{"message":{"model":"claude-one","content":"private words"}}\n{"message":{"model":"<synthetic>"}}\n')
+    mind.event({"hook_event_name": "UserPromptSubmit", "session_id": "m", "turn_id": "1", "prompt": "Hello", "transcript_path": str(noted)})
+    handle = next(json.loads(path.read_text())["handle"] for path in (mind.home / "turns").glob("*.json"))
+    keep(mind, "Hello", turn=handle)
+    assert mind.by["model"] == "claude-one"
 
 
 def begun(mind, turn=None, **more):

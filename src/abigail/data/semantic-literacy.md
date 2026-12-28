@@ -1,3 +1,8 @@
+---
+name: semantic-literacy
+description: Read and write a Digital Mind correctly. Use when working with Abigail's tools (graph_keep, graph_look, mind_describe, cognition_*, scrutiny_examine, retain), when reading a briefing or export from a Digital Mind, or when asked what a mind holds, how much, or what changed.
+---
+
 # How to read and write a Digital Mind
 
 For a model that uses the tools of a Digital Mind, and for a person who inspects one. It says what each kind of thing is, so that one is not taken for another.

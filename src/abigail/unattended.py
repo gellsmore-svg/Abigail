@@ -58,6 +58,7 @@ class Ended:
     said: str = ""
     tokens: int = 0
     seconds: int = 0
+    model: str | None = None  # the one that did most of it, if the host says
     refused: list[str] = field(default_factory=list)
 
 
@@ -196,6 +197,12 @@ def _failed(host: str, words: str, code) -> dict:
     return {"why": reason(words), "detail": (words or f"It ended with code {code} and said nothing.")[-600:]}
 
 
+def _most_used(usage) -> str | None:
+    """A host can use a small model beside the one that answers. The one that wrote most is named."""
+    rows = {name: row.get("outputTokens") or 0 for name, row in usage.items() if isinstance(row, dict)} if isinstance(usage, dict) else {}
+    return max(rows, key=rows.get)[:80] if rows else None
+
+
 def _claude(text: str, errors: str, code) -> Ended:
     data = {}
     for line in reversed(text.splitlines()):
@@ -210,7 +217,7 @@ def _claude(text: str, errors: str, code) -> Ended:
     said = str(data.get("result") or "")
     refused = sorted({str(row.get("tool_name")) for row in data.get("permission_denials") or [] if isinstance(row, dict)})
     if code == 0 and data and not data.get("is_error"):
-        return Ended("claude", said=said[:SAID], tokens=tokens, refused=refused)
+        return Ended("claude", said=said[:SAID], tokens=tokens, refused=refused, model=_most_used(data.get("modelUsage")))
     return Ended("claude", **_failed("claude", f"{said} {data.get('api_error_status') or ''} {errors if not said else ''}", code), tokens=tokens, refused=refused)
 
 

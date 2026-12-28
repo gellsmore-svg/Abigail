@@ -712,6 +712,7 @@ def thinks(finish=True):
         from abigail import cognition
 
         def go(ask, run):
+            mind.by.update(host="Claude Code", model=None, run=run)  # as the command names it for its tools
             thinking, turn = cognition.Cognition(mind), ask.split("Pass turn '")[1].split("'")[0]
             if "Go on with the undertaking" in ask:
                 name = ask.split("undertaking ")[1].split(":")[0]
@@ -724,7 +725,7 @@ def thinks(finish=True):
                 while left := [row["step"] for row in thinking.find(name)["next"]]:
                     thinking.advance(turn, name, done=[{"step": left[0], "found": "Worked through."}])
                 thinking.advance(turn, name, finish={"account": "The cold is a sign and not the cause.", "remains": "Nothing."})
-            return Ended("claude", said="Thought.", tokens=700)
+            return Ended("claude", said="Thought.", tokens=700, model="claude-one")
         return go
     return way
 
@@ -742,6 +743,7 @@ def test_she_thinks_by_herself_only_as_often_as_she_may(at_work):
     settle(task)
     assert len(host.asked) == 1
     row, = cognition.Cognition(mind).listing()
+    assert cognition.Cognition(mind).find(row["id"])["worked_on_by"] == ["Claude Code, claude-one"]  # it said so only when it ended
     assert row["state"] == "under way" and len(cognition.Cognition(mind).find(row["id"])["found"]) == 1  # it was cut off after one step, and that step is kept
     clock.now += 86_401
     settle(task)
