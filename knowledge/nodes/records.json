@@ -5577,5 +5577,364 @@
         }
       ]
     }
+  },
+  {
+    "id": "model-choose-by-what-matters",
+    "type": "Model",
+    "name": "Choose the next work by what the records already say",
+    "description": "Abigail chooses among a conversation that has arrived, an answer that is owed, a task she undertook and thinking of her own. She uses what the records already say matters, and how often a ready kind of work was passed over. The kind does not decide. A look says what came of the work, from those records. A development that may leave is written once, where a connected participant can find it.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+      "evidence": [
+        "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#What goes next, among a conversation that has arrived",
+        "abigail-m52-ex-20261228:docs/exchange.md#What came of the work is read from the mind's records, not written by a model",
+        "abigail-m52-ex-20261228:docs/exchange.md#Writing the file, the file being there, somebody looking at it, and it being taken up afterwards are four different facts."
+      ],
+      "gaps": "The first successful session can write one file for each development that may already leave, and does not write those files again. A count of sessions can leave earlier ones out once the journal holds 2,000 runs. The records of what was understood are not cut off with it. The usual look is seven days, and a stretch older than twelve weeks is shown when the look asks to go beyond, or since someone was last taken in. Writing a file and the file being there become true together. Looking, and taking the work up, do not follow from either. Sharing bounds compare words and are not a guarantee of secrecy. A revision names what rests on it. Finished work comes back only when catch-up is asked, and only when that work was finished. The look does not judge whether the reasoning was good.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-f9abd444429a3acb8d07435d",
+          "change_digest": "205b0616119a11b484ba549b5270e6e1d5dfec06895bcc21ae8740a2b39bde20",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+          "evidence": [
+            "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#What goes next, among a conversation that has arrived",
+            "abigail-m52-ex-20261228:docs/exchange.md#What came of the work is read from the mind's records, not written by a model",
+            "abigail-m52-ex-20261228:docs/exchange.md#Writing the file, the file being there, somebody looking at it, and it being taken up afterwards are four different facts."
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    },
+    "interaction": [
+      "human-system"
+    ],
+    "steps": [
+      {
+        "from": "actor-context-participant",
+        "to": "system-abigail",
+        "message": "Turns her on and sets how often she may work"
+      },
+      {
+        "from": "system-abigail",
+        "to": "system-jethro-tasks",
+        "message": "Asks what is ready, what the records say matters, and what was passed over"
+      },
+      {
+        "from": "system-jethro-tasks",
+        "to": "system-abigail",
+        "message": "Returns the work the records put first"
+      },
+      {
+        "from": "system-abigail",
+        "to": "system-exchange-folder",
+        "message": "Writes a development that may leave, once"
+      },
+      {
+        "from": "system-exchange-folder",
+        "to": "actor-context-participant",
+        "message": "Leaves that development and what changed since they were last taken in"
+      },
+      {
+        "from": "system-abigail",
+        "to": "actor-context-participant",
+        "message": "Says when nothing is waiting, which is not a fault in a host"
+      }
+    ]
+  },
+  {
+    "id": "requirement-choose-by-what-the-records-say",
+    "type": "Requirement",
+    "name": "Choose the next work by what the records already say",
+    "description": "Abigail SHALL choose among a conversation that has arrived, an answer that is owed, a task she undertook and thinking of her own by what the records already say matters and by how often a ready kind was passed over. The kind of work SHALL NOT decide. A task that only waits SHALL NOT be a candidate. Undertaking a task SHALL NOT by itself put it ahead of a conversation the records mark as bearing. A kind that is not ready SHALL NOT be given a turn. No model SHALL be asked only in order to choose, and no share of time SHALL be set aside for a kind.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+      "evidence": [
+        "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#What goes next, among a conversation that has arrived",
+        "abigail-m52-wo-20261228:tests/test_worker.py#test_incoming_conversations_do_not_keep_her_own_thinking_waiting",
+        "abigail-m52-wo-20261228:tests/test_worker.py#test_a_pertinent_task_goes_before_a_conversation_that_does_not_bear",
+        "abigail-m52-wo-20261228:tests/test_worker.py#test_what_was_passed_over_goes_next_and_a_kind_that_is_not_ready_is_not_owed_a_turn",
+        "abigail-m52-wo-20261228:tests/test_worker.py#test_undertaking_a_task_does_not_by_itself_put_it_ahead_of_a_conversation",
+        "abigail-m52-wo-20261228:tests/test_worker.py#test_a_task_that_only_waits_is_not_taken_ahead_of_a_conversation"
+      ],
+      "acceptance": "A conversation that keeps arriving does not keep her own thinking waiting. A task the records mark as bearing goes before a conversation that does not bear. After a kind is passed over, that kind goes next while it is still ready. A kind that is not ready is not given a turn. A task that only waits is not taken. Undertaking without that bearing does not beat a conversation that bears.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-f9abd444429a3acb8d07435d",
+          "change_digest": "205b0616119a11b484ba549b5270e6e1d5dfec06895bcc21ae8740a2b39bde20",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+          "evidence": [
+            "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#What goes next, among a conversation that has arrived",
+            "abigail-m52-wo-20261228:tests/test_worker.py#test_incoming_conversations_do_not_keep_her_own_thinking_waiting",
+            "abigail-m52-wo-20261228:tests/test_worker.py#test_a_pertinent_task_goes_before_a_conversation_that_does_not_bear",
+            "abigail-m52-wo-20261228:tests/test_worker.py#test_what_was_passed_over_goes_next_and_a_kind_that_is_not_ready_is_not_owed_a_turn",
+            "abigail-m52-wo-20261228:tests/test_worker.py#test_undertaking_a_task_does_not_by_itself_put_it_ahead_of_a_conversation",
+            "abigail-m52-wo-20261228:tests/test_worker.py#test_a_task_that_only_waits_is_not_taken_ahead_of_a_conversation"
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-a-look-says-what-came-of-the-work",
+    "type": "Requirement",
+    "name": "A look says what came of the work",
+    "description": "A look SHALL say what came of the work from the mind's records, and SHALL keep that apart from the count of sessions. It SHALL name understanding that was developed or put otherwise, a relationship newly recorded, dissonance that is resolved or still open, a finding or a challenge, a question that is new or that changed, and a decision with the grounds that were recorded. Making and reading the look SHALL ask no model. What the records hold SHALL stay findable when the journal of sessions no longer holds the early runs.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+      "evidence": [
+        "abigail-m52-ex-20261228:docs/exchange.md#What came of the work is read from the mind's records, not written by a model",
+        "abigail-m52-ex-20261228:docs/exchange.md#The journal of sessions keeps the last 2,000 runs",
+        "abigail-m52-di-20261228:tests/test_digest.py#test_what_came_of_the_work_stays_when_the_journal_does_not"
+      ],
+      "acceptance": "An earlier statement and its revision are both found after the journal has kept only the last 2,000 runs. The written look names what came of the work. No session is asked to write the look.",
+      "gaps": "A count of sessions can leave earlier ones out once the journal holds 2,000 runs. The usual look is seven days. A stretch older than twelve weeks is shown when the look asks to go beyond, or when it is taken since someone was last taken in. The look does not judge whether the reasoning was good.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-f9abd444429a3acb8d07435d",
+          "change_digest": "205b0616119a11b484ba549b5270e6e1d5dfec06895bcc21ae8740a2b39bde20",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+          "evidence": [
+            "abigail-m52-ex-20261228:docs/exchange.md#What came of the work is read from the mind's records, not written by a model",
+            "abigail-m52-ex-20261228:docs/exchange.md#The journal of sessions keeps the last 2,000 runs",
+            "abigail-m52-di-20261228:tests/test_digest.py#test_what_came_of_the_work_stays_when_the_journal_does_not"
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-a-revision-names-what-rests-on-it",
+    "type": "Requirement",
+    "name": "A revision names what rests on it",
+    "description": "When a conclusion is revised, Abigail SHALL name the understanding that rests on it, and SHALL keep that naming apart from evidence. Finished work that rested on the revised conclusion SHALL be able to come back as a question when catch-up is asked.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+      "evidence": [
+        "abigail-m52-ta-20261228:tests/test_tasks.py#test_changed_understanding_brings_finished_work_back_as_a_question"
+      ],
+      "acceptance": "After a conclusion is revised, the understanding that rested on it is listed, and that list is not evidence. Finished work that rested on it comes back as a question when catch-up is asked.",
+      "gaps": "The naming does not itself reopen the task. Catch-up brings back only work that was finished or realised.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-f9abd444429a3acb8d07435d",
+          "change_digest": "205b0616119a11b484ba549b5270e6e1d5dfec06895bcc21ae8740a2b39bde20",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+          "evidence": [
+            "abigail-m52-ta-20261228:tests/test_tasks.py#test_changed_understanding_brings_finished_work_back_as_a_question"
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-developments-that-may-leave-are-written-once",
+    "type": "Requirement",
+    "name": "Developments that may leave are written once",
+    "description": "When a session has kept a substantive development that may leave this mind, Abigail SHALL write one file for it, once, where a connected participant can find it, and SHALL name the conversations it was heard in, including more than one. A development of a conversation that must stay SHALL NOT be written there. A file that is already there SHALL NOT be written again. No recurring summary SHALL be asked of a model.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+      "evidence": [
+        "abigail-m52-ex-20261228:docs/exchange.md#One development can name more than one conversation",
+        "abigail-m52-ex-20261228:docs/exchange.md#This is no guarantee of secrecy.",
+        "abigail-m52-co-20261228:tests/test_continuity.py#test_a_participant_can_find_a_finding_from_an_earlier_conversation",
+        "abigail-m52-wo-20261228:tests/test_worker.py#test_a_successful_session_leaves_a_finding_where_it_can_be_read"
+      ],
+      "acceptance": "A participant can find a finding from an earlier conversation. A later revision can name both conversations it was heard in. What must stay is absent. A second publication does not rewrite the file. The session that publishes is not asked of a model.",
+      "gaps": "The first successful session can write one file for each development that may already leave, and does not rewrite them. Writing the file and the file being there become true together. Sharing bounds compare words and are not a guarantee of secrecy.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-f9abd444429a3acb8d07435d",
+          "change_digest": "205b0616119a11b484ba549b5270e6e1d5dfec06895bcc21ae8740a2b39bde20",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+          "evidence": [
+            "abigail-m52-ex-20261228:docs/exchange.md#One development can name more than one conversation",
+            "abigail-m52-ex-20261228:docs/exchange.md#This is no guarantee of secrecy.",
+            "abigail-m52-co-20261228:tests/test_continuity.py#test_a_participant_can_find_a_finding_from_an_earlier_conversation",
+            "abigail-m52-wo-20261228:tests/test_worker.py#test_a_successful_session_leaves_a_finding_where_it_can_be_read"
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-writing-arrival-looking-and-taking-up-stay-apart",
+    "type": "Requirement",
+    "name": "Writing, arrival, looking and taking up stay apart",
+    "description": "Abigail SHALL keep four facts apart: that a development was written, that the file is in a named place, that a later contribution refers to it, and that later understanding takes it up. A dependency recorded beforehand SHALL NOT count as taking it up. The file being there SHALL NOT count as looking, and looking SHALL NOT count as taking it up.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+      "evidence": [
+        "abigail-m52-ex-20261228:docs/exchange.md#Writing the file, the file being there, somebody looking at it, and it being taken up afterwards are four different facts.",
+        "abigail-m52-co-20261228:tests/test_continuity.py#test_a_participant_can_find_a_finding_from_an_earlier_conversation"
+      ],
+      "acceptance": "A published file is recorded as written and as present in the named place. A later contribution that refers to it is recorded as looking. A dependency is not recorded as taking it up. An answer that takes it up is.",
+      "gaps": "Looking needs a later contribution that refers to the development. Taking it up needs a later record that answers, refines or contradicts it, or a later rejection or reassessment. A record kept in the same second does not count as later. One conversation being read does not clear another.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-f9abd444429a3acb8d07435d",
+          "change_digest": "205b0616119a11b484ba549b5270e6e1d5dfec06895bcc21ae8740a2b39bde20",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+          "evidence": [
+            "abigail-m52-ex-20261228:docs/exchange.md#Writing the file, the file being there, somebody looking at it, and it being taken up afterwards are four different facts.",
+            "abigail-m52-co-20261228:tests/test_continuity.py#test_a_participant_can_find_a_finding_from_an_earlier_conversation"
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-changes-since-the-last-conversation",
+    "type": "Requirement",
+    "name": "Find what changed since someone was last taken in",
+    "description": "For a person who can be told apart, Abigail SHALL list what has changed since their last taken-in conversation, including older pertinent changes that bear on those conversations and that sit outside the usual look. A person who cannot be told apart SHALL NOT be treated as the same person. What is not listed SHALL remain kept. The list SHALL say it is not itself evidence.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+      "evidence": [
+        "abigail-m52-ex-20261228:docs/exchange.md#abigail exchange digest --since NAME",
+        "abigail-m52-di-20261228:tests/test_digest.py#test_what_changed_since_someone_was_last_taken_in_names_that_person",
+        "abigail-m52-co-20261228:tests/test_continuity.py#test_changes_since_the_last_conversation_include_older_ones_that_bear"
+      ],
+      "acceptance": "A new question is listed since the person was last taken in. An older pertinent change outside the usual look is listed with it. The look says the list is not evidence and that what is not listed is still kept. An unknown person is not treated as the same person.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-f9abd444429a3acb8d07435d",
+          "change_digest": "205b0616119a11b484ba549b5270e6e1d5dfec06895bcc21ae8740a2b39bde20",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+          "evidence": [
+            "abigail-m52-ex-20261228:docs/exchange.md#abigail exchange digest --since NAME",
+            "abigail-m52-di-20261228:tests/test_digest.py#test_what_changed_since_someone_was_last_taken_in_names_that_person",
+            "abigail-m52-co-20261228:tests/test_continuity.py#test_changes_since_the_last_conversation_include_older_ones_that_bear"
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-an-expectation-is-not-evidence",
+    "type": "Requirement",
+    "name": "An expectation is not evidence",
+    "description": "Abigail SHALL keep an expectation of what someone may yet contribute apart from the records. It SHALL NOT be treated as evidence. A wait that runs out SHALL supply none. Only a step that needs that contribution SHALL be held for it.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+      "evidence": [
+        "abigail-m52-ex-20261228:docs/exchange.md#It is not evidence",
+        "abigail-m52-co-20261228:tests/test_continuity.py#test_an_expectation_is_not_evidence_and_a_timeout_supplies_none"
+      ],
+      "acceptance": "An expectation is not evidence. A timeout supplies none and does not write a record.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-f9abd444429a3acb8d07435d",
+          "change_digest": "205b0616119a11b484ba549b5270e6e1d5dfec06895bcc21ae8740a2b39bde20",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+          "evidence": [
+            "abigail-m52-ex-20261228:docs/exchange.md#It is not evidence",
+            "abigail-m52-co-20261228:tests/test_continuity.py#test_an_expectation_is_not_evidence_and_a_timeout_supplies_none"
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-a-shared-subject-is-not-a-dependency",
+    "type": "Requirement",
+    "name": "A shared subject is not a dependency",
+    "description": "Abigail SHALL keep a recorded dependency apart from a connection that was not recorded as one. A shared subject, a support, or something that later rests on a finding SHALL be findable as a connection, and SHALL NOT be turned into a dependency by being found that way.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+      "evidence": [
+        "abigail-m52-co-20261228:tests/test_continuity.py#test_a_participant_can_find_a_finding_from_an_earlier_conversation"
+      ],
+      "acceptance": "Grounds stay dependencies. A support that was not recorded as a dependency is listed as unexpected. A memory drawn from the same conversation is alongside. The note says a shared subject is not a dependency.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-f9abd444429a3acb8d07435d",
+          "change_digest": "205b0616119a11b484ba549b5270e6e1d5dfec06895bcc21ae8740a2b39bde20",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Grok from the tests and product documents at f99d7d8, under Graham's mandate of 28 December 2026 for this working behaviour. The tests show what the code does. They do not judge whether the reasoning was good.",
+          "evidence": [
+            "abigail-m52-co-20261228:tests/test_continuity.py#test_a_participant_can_find_a_finding_from_an_earlier_conversation"
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
   }
 ]
