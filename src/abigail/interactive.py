@@ -17,7 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import __version__, hosts, installer, suppliers
-from .files import atomic, exclusive_lock, read_json, remove
+from .files import atomic, exclusive_lock, own_what_is_made, read_json, remove
 from .tirzah_pin import TIRZAH_PIN as TIRZAH
 from .tirzah_pin import load_consumer
 
@@ -761,6 +761,7 @@ class LocalMind:
 
 
 def main(argv=None):
+    own_what_is_made()
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", action="version", version=f"abigail {__version__}")
     parser.add_argument("--mind", help="A mind's name or folder. Defaults to $ABIGAIL_MIND, then the one chosen with 'abigail use'.")

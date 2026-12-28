@@ -254,4 +254,6 @@ def test_the_mind_counts_what_it_holds_and_says_what_changed(mind):
     assert step["because"] == "The remark was corrected." and step["changed"][0]["changes"]["meaning"]["before"].startswith("In cold air")
     assert found["counts"]["memories_added"] == 0 and any(row["is"] == "Carrying" for row in found["may_bear_on"])
     assert self_description.SelfDescription(mind).changes(str(at + 99))["counts"]["things_added"] == 0
+    today = held.engine.store.entry("entity", made["keys"]["cold"].split("@")[0], 1)["recorded_at"][:10]
+    assert self_description.SelfDescription(mind).changes(today)["counts"]["memories_added"] == 2  # a day counts from its beginning
     assert "conceptual unit of value" in told.describe("literacy")["literacy"].casefold() and told.capabilities()["processes"] and retention.guidance(mind)

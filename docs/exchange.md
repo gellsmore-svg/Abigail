@@ -80,10 +80,11 @@ tasks that she undertook, and tasks that are only suggested to you. It names the
 | `--returns exchanged` or `related` | What an answer may hold: only what went through this folder, which is the usual setting, or also what is directly tied to it |
 | `--never KEY` | A memory that is never to leave, with all that rests on it |
 | `--no-answer` | Take in, and send nothing |
-| `--sessions-a-day 20`, `--tokens-a-day N`, `--minutes 20` | What it may use. Tokens are counted as the host reports them, those that it reads from its cache included. A conversation of a page took 40,000 to 200,000 |
+| `--sessions-a-day 20`, `--tokens-a-day none`, `--minutes 20` | What it may use. `none` is no limit. Tokens are counted as the host reports them, those that it reads from its cache included. A conversation of a page took 40,000 to 200,000 |
 | `--attempts 3` | How often a conversation is tried that fails for its own reasons, before it waits for you |
-| `--think-a-day 0` | How many sessions a day Abigail may use for her own [thinking](meaning-and-thinking.md). This needs no folder. What she finds stays in the mind |
-| `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook because of a conversation. 0 means that she records them and does not carry them out. She has no web and no files there |
+| `--think-a-day 0` | How many sessions a day Abigail may use for her own [thinking](meaning-and-thinking.md). **0 is off, and `none` is no limit.** This needs no folder. What she finds stays in the mind |
+| `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook because of a conversation. 0 is off: she records them and does not carry them out. `none` is no limit. She has no web and no files there |
+| `--no-limits` | None of the four limits a day. It turns her own thinking and tasks on too. Any of them can be set again on its own |
 
 `pause` and `resume`, `start` and `stop`, `status`, `log` and `retry` do what they say.
 

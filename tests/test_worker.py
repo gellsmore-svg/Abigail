@@ -223,7 +223,7 @@ def test_whether_everything_is_in_place(at_work, monkeypatch):
     worker.configure(mind, fallback=["codex"], sessions_a_day=6, tokens_a_day=600_000)
     monkeypatch.setattr(unattended, "signed_in", lambda name: name == "claude")
     found = exchange_cli.check(mind)
-    assert found["ready"] and found["notes"] == ["Codex is not signed in."] and "600,000 tokens" in exchange_cli._checked(found)
+    assert found["ready"] and found["notes"] == ["Codex is not signed in."] and "at most 600,000" in exchange_cli._checked(found)
     monkeypatch.setattr(unattended, "signed_in", lambda name: False)
     assert not exchange_cli.check(mind)["ready"]
     monkeypatch.setattr(unattended, "signed_in", lambda name: None)  # it does not say, and a session will show it
@@ -320,6 +320,47 @@ def test_a_day_takes_no_more_than_was_allowed(at_work, monkeypatch):
     put(place, talk("chat-9"), "9.json")
     settle(one)
     assert len(one.session.asked) == 4  # two of a thousand each lie within the last day
+
+
+def test_without_a_limit_nothing_waits_for_tomorrow(at_work, capsys):
+    mind, place, made, clock = at_work
+    one = made(sessions_a_day=2, tokens_a_day=1500, think_a_day=3)
+    assert {name: row["state"] for name, row in worker.status(mind)["allowances"].items()} == {
+        "sessions_a_day": "limited", "tokens_a_day": "limited", "own_work_a_day": "off", "think_a_day": "limited"}
+    run(capsys, "exchange", "automatic", "--no-limits")
+    chosen = worker.settings(mind)
+    assert [chosen[name] for name in worker.QUOTAS] == [None] * 4 and "Her own tasks: 0, no limit" in run(capsys, "exchange", "automatic")
+    kept = json.loads(mind.profile.read_text(encoding="utf-8"))["automatic"]
+    assert (kept["sessions_a_day"], kept["think_a_day"], kept["own_work_a_day"]) == (2, 3, 0)  # what an earlier version goes by
+    for number in range(8):
+        put(place, talk(f"chat-{number}"), f"{number}.json")
+    settle(one)
+    assert len(one.session.asked) == 8
+    run(capsys, "exchange", "automatic", "--think-a-day", "0", "--sessions-a-day", "9")  # each on its own
+    chosen = worker.settings(mind)
+    assert (chosen["sessions_a_day"], chosen["tokens_a_day"], chosen["own_work_a_day"], chosen["think_a_day"]) == (9, None, None, 0)
+    assert "Her own thinking: 0, off" in run(capsys, "exchange", "automatic")
+    for wrong in (["--sessions-a-day", "0"], ["--minutes", "none"]):
+        with pytest.raises(SystemExit):
+            run(capsys, "exchange", "automatic", *wrong)
+    with pytest.raises(ValueError):
+        worker.configure(mind, minutes=None)
+
+
+def test_her_own_work_pauses_when_it_keeps_failing_and_the_host_is_not_to_blame(at_work):
+    mind, place, made, clock = at_work
+    for number in range(6):
+        retention.retain(mind, f"Does larch number {number} drop its needles because of the cold?", "question", "self", WHY, turn=say(mind, "Hm."))
+    one = made(*["failed"] * 4, think_a_day=None)
+    settle(one)
+    assert len(one.session.asked) == 3
+    put(place, talk())  # what arrives is not held up by it, and one that goes well ends it
+    one.session.then = []
+    clock.now += 60
+    before = len(one.session.asked)
+    one.session.then = ["read"] + [Ended("claude", said="Thought.", tokens=1)] * 9
+    settle(one)
+    assert receipt(place)["status"] == "processed" and len(one.session.asked) == before + 1 + 3
 
 
 def test_another_host_goes_on_only_if_it_was_named_and_that_is_said(at_work):
@@ -638,7 +679,7 @@ def test_the_settings_are_checked_and_the_rest_stays(pair, monkeypatch, capsys):
     with pytest.raises(SystemExit, match="--host"):
         run(capsys, "exchange", "start")
     run(capsys, "exchange", "automatic", "on", "--host", "codex", "--fallback", "claude", "--model", "codex=some-model", "--returns", "related", "--never", "u-1", "--tokens-a-day", "500000", "--no-answer")
-    assert "7 sessions" in run(capsys, "exchange", "automatic", "--sessions-a-day", "7")
+    assert "Sessions: 0, at most 7" in run(capsys, "exchange", "automatic", "--sessions-a-day", "7")
     chosen = worker.settings(mind)
     assert (chosen["host"], chosen["fallback"], chosen["models"], chosen["returns"], chosen["never"], chosen["tokens_a_day"], chosen["sessions_a_day"], chosen["answer"]) == (
         "codex", ["claude"], {"codex": "some-model"}, "related", ["u-1"], 500000, 7, False)
@@ -751,6 +792,20 @@ def test_she_thinks_by_herself_only_as_often_as_she_may(at_work):
     clock.now += 86_401
     settle(task)
     assert len(host.asked) == 2  # it is settled, and nothing brings it up again
+
+
+def test_without_a_limit_she_goes_on_until_nothing_is_open(at_work):
+    from abigail import cognition
+
+    mind, _, made, clock = at_work
+    for number in range(70):  # more than are shown at once, and more than the newest sixty
+        retention.retain(mind, f"Does larch number {number} drop its needles because of the cold?", "question", "self", WHY, turn=say(mind, "Hm."))
+    task = made(think_a_day=None, sessions_a_day=None)
+    task.session.then = [Ended("claude", said="It came to nothing.", tokens=1)] * 100
+    settle(task, rounds=400)
+    assert len(task.session.asked) == 70 and len(cognition.Cognition(mind).pending(500)) == 70  # each was tried once, and none again as it stands
+    settle(task)
+    assert len(task.session.asked) == 70
 
 
 def test_a_matter_that_got_nowhere_waits_for_something_to_change(at_work):

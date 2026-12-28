@@ -58,9 +58,13 @@ abigail think --list             # what there is to think about, and why. No mod
 abigail think                    # one session for the first of these, now
 abigail think --about KEY --host codex
 abigail exchange automatic --think-a-day 2 && abigail exchange start    # by itself, at most twice a day. Usually 0
+abigail exchange automatic --no-limits   # whenever something is open, with no limit a day
 ```
 
-A session on one matter took one and a half to two minutes in trials, and 250,000 to 410,000 tokens as the hosts count them, most of them read from a cache. Start with a small number.
+A session on one matter took one and a half to two minutes in trials, and 250,000 to 410,000 tokens as the hosts count them, most of them read from a cache. Start with a small number, or set no limit if you want her to go on.
+
+Without limits she goes on until each open matter was worked on and nothing about it has changed. What your AI host allows still holds: when it is used up she waits, and tries again within the hour. That is the
+same allowance that you use yourself. New conversations go first, a session is still ended after `--minutes`, and after three failures in a row she waits longer each time.
 
 ## Before a person is asked
 

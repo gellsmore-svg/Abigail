@@ -5510,31 +5510,69 @@
     "id": "requirement-thinking-is-allowed",
     "type": "Requirement",
     "name": "Thinking by itself is allowed and bounded",
-    "description": "Abigail SHALL think by herself only if a person allowed it, at most as often a day as they said, and SHALL leave a matter that got nowhere until something changes. By default she SHALL NOT.",
+    "description": "Abigail SHALL think by herself only if a person allowed it: at most as often a day as they said, or without a limit if they said so. She SHALL leave a matter that got nowhere until something changes, and SHALL wait longer after failures in a row. By default she SHALL NOT think by herself.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
       "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
-      "acceptance": "With two a day allowed, a third session does not start. With none allowed, none does.",
+      "acceptance": "With two a day allowed, a third session does not start. With none allowed, none does. Without a limit each open matter is tried once as it stands, however many there are.",
       "evidence": [
         "abigail-m50-wo-20261228:tests/test_worker.py#test_she_thinks_by_herself_only_as_often_as_she_may",
-        "abigail-m50-wo-20261228:tests/test_worker.py#test_a_matter_that_got_nowhere_waits_for_something_to_change"
+        "abigail-m50-wo-20261228:tests/test_worker.py#test_a_matter_that_got_nowhere_waits_for_something_to_change",
+        "abigail-m51-wo-20261228:tests/test_worker.py#test_without_a_limit_she_goes_on_until_nothing_is_open",
+        "abigail-m51-wo-20261228:tests/test_worker.py#test_her_own_work_pauses_when_it_keeps_failing_and_the_host_is_not_to_blame"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-d1d1eaf6d2a59ff86e430c17",
-          "change_digest": "2779e7e907179bff988e3f74d6d92c6e82f095ea51c4548b597f85a2c6d22256",
+          "proposal_id": "proposal-bfc498bc7f0e138c3798a303",
+          "change_digest": "3cdd7f0a6e0ca32a5d6451f908ddb554b093dc70e2ab2a493f00216ce5ae28e5",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "abigail-m50-wo-20261228:tests/test_worker.py#test_she_thinks_by_herself_only_as_often_as_she_may",
+            "abigail-m50-wo-20261228:tests/test_worker.py#test_a_matter_that_got_nowhere_waits_for_something_to_change",
+            "abigail-m51-wo-20261228:tests/test_worker.py#test_without_a_limit_she_goes_on_until_nothing_is_open",
+            "abigail-m51-wo-20261228:tests/test_worker.py#test_her_own_work_pauses_when_it_keeps_failing_and_the_host_is_not_to_blame"
+          ],
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 for operation without imposed limits. No person reviewed the records one by one.",
+          "previous_record_digest": "620745207e500dd860e9bd18aaaa41c0a38f15522e68059f76dbc1a880b549c0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-limits-are-choices",
+    "type": "Requirement",
+    "name": "Limits a day are choices of the person",
+    "description": "What a day may take in sessions, tokens, thinking and own tasks SHALL each be off where that makes sense, a number, or without a limit, set independently and named in words that cannot be mistaken for each other. Limits of the AI provider, an end to each session, and pauses after failures SHALL hold in every case.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for operation without imposed limits.",
+      "acceptance": "With the four limits removed, eight conversations are taken in on one day. Each limit can be set again on its own. Status says off, at most N, or no limit.",
+      "evidence": [
+        "abigail-m51-wo-20261228:tests/test_worker.py#test_without_a_limit_nothing_waits_for_tomorrow",
+        "abigail-m51-ex-20261228:docs/exchange.md#None of the four limits a day"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-bfc498bc7f0e138c3798a303",
+          "change_digest": "3cdd7f0a6e0ca32a5d6451f908ddb554b093dc70e2ab2a493f00216ce5ae28e5",
           "origin": "ai-inferred",
           "author_claim": "Claude Opus 5.6",
           "original_basis": "inferred",
           "claimed_basis": "inferred",
           "original_status": "implemented",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for operation without imposed limits.",
           "evidence": [
-            "abigail-m50-wo-20261228:tests/test_worker.py#test_she_thinks_by_herself_only_as_often_as_she_may",
-            "abigail-m50-wo-20261228:tests/test_worker.py#test_a_matter_that_got_nowhere_waits_for_something_to_change"
+            "abigail-m51-wo-20261228:tests/test_worker.py#test_without_a_limit_nothing_waits_for_tomorrow",
+            "abigail-m51-ex-20261228:docs/exchange.md#None of the four limits a day"
           ],
-          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 for operation without imposed limits. No person reviewed the records one by one.",
           "previous_record_digest": null
         }
       ]

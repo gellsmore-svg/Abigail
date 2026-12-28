@@ -2,7 +2,7 @@
 
 # SCL for a tester
 
-> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~39 min read · cognitive load **H**.
+> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~40 min read · cognitive load **H**.
 
 The model is the source of truth. This narrative is generated from it.
 
@@ -143,6 +143,7 @@ Known gap: Shown live with invented conversations on Windows and WSL. A genuine 
 - `requirement-boundaries-follow-everything` (unspecified, partial). Acceptance: The result equals a plain search on random graphs with links and likeness mixed, in any order. The files written to the Outbox hold nothing that has to stay. — Before anything leaves by itself, whatever rests on something that may not leave SHALL stay, at any distance, by any path, in circles, and through earlier wordings, tasks and their evidence. What repeats such a thing in much the same words SHALL count like what says so. The result SHALL not depend on the order in which things are looked at. What cannot be read SHALL stay.
 - `requirement-own-work-is-bounded` (unspecified, implemented). Acceptance: With none allowed, the task is recorded and not carried out. With one allowed, one is, and its result is sent once. — Abigail SHALL record work that a conversation gives rise to, and SHALL carry it out by itself only within a number of sessions that the person set, which is none unless they change it. What came of it SHALL be told as a further answer.
 - `requirement-answer-what-was-taken-in-before` (unspecified, implemented). Acceptance: The memories, the conversation and the file are the same before and after. Asking twice sends one answer. — A conversation that was taken in before answers went by themselves SHALL be answered when the person asks, once, without a model and without being imported or read again.
+- `requirement-limits-are-choices` (unspecified, implemented). Acceptance: With the four limits removed, eight conversations are taken in on one day. Each limit can be set again on its own. Status says off, at most N, or no limit. — What a day may take in sessions, tokens, thinking and own tasks SHALL each be off where that makes sense, a number, or without a limit, set independently and named in words that cannot be mistaken for each other. Limits of the AI provider, an end to each session, and pauses after failures SHALL hold in every case.
 
 ## Think a matter through
 
@@ -157,7 +158,7 @@ Known gap: Shown in eight live sessions with one invented mind. The form of the 
 - `requirement-thinking-outlasts-session` (unspecified, implemented). Acceptance: A session is killed after two of four steps, and another model finishes the other two. — What was found SHALL be saved as it is found, with who found it, so that another session or model goes on from it after an interruption. A matter SHALL NOT be called finished while a step is open or something it is about has changed unseen.
 - `requirement-work-before-asking` (unspecified, partial). Acceptance: A bare question is refused. One that was answered before is refused with its answer. — Abigail SHALL NOT put a question or challenge to a person without what she found out first, what she weighed, what turns on it, what exactly is open and why that person can tell. A matter that was settled SHALL be found, and opened again only on new grounds.
 - `requirement-priority-from-understanding` (unspecified, implemented). Acceptance: A changed ground moves what rests on it forward. Saying something again does not. — What Abigail thinks about first, and the order of tasks, SHALL follow recorded dependencies, changes and reasoned judgements at foundational, domain, intentional or situational tier, and SHALL change with them. Repetition or newness alone SHALL NOT move anything forward, and no score SHALL be kept.
-- `requirement-thinking-is-allowed` (unspecified, implemented). Acceptance: With two a day allowed, a third session does not start. With none allowed, none does. — Abigail SHALL think by herself only if a person allowed it, at most as often a day as they said, and SHALL leave a matter that got nowhere until something changes. By default she SHALL NOT.
+- `requirement-thinking-is-allowed` (unspecified, implemented). Acceptance: With two a day allowed, a third session does not start. With none allowed, none does. Without a limit each open matter is tried once as it stands, however many there are. — Abigail SHALL think by herself only if a person allowed it: at most as often a day as they said, or without a limit if they said so. She SHALL leave a matter that got nowhere until something changes, and SHALL wait longer after failures in a row. By default she SHALL NOT think by herself.
 
 ## Explore what things mean to each other
 

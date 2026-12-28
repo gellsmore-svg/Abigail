@@ -1,0 +1,78 @@
+{
+  "title": "M5.1: limits a day are choices of the person",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m51-ex-20261228",
+        "path": "docs/exchange.md",
+        "ref": "b06bae12de9dbe7653e3f605c10ec8af2602864d"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m51-wo-20261228",
+        "path": "tests/test_worker.py",
+        "ref": "b06bae12de9dbe7653e3f605c10ec8af2602864d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-thinking-is-allowed",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "acceptance": "With two a day allowed, a third session does not start. With none allowed, none does. Without a limit each open matter is tried once as it stands, however many there are.",
+          "evidence": [
+            "abigail-m50-wo-20261228:tests/test_worker.py#test_she_thinks_by_herself_only_as_often_as_she_may",
+            "abigail-m50-wo-20261228:tests/test_worker.py#test_a_matter_that_got_nowhere_waits_for_something_to_change",
+            "abigail-m51-wo-20261228:tests/test_worker.py#test_without_a_limit_she_goes_on_until_nothing_is_open",
+            "abigail-m51-wo-20261228:tests/test_worker.py#test_her_own_work_pauses_when_it_keeps_failing_and_the_host_is_not_to_blame"
+          ]
+        },
+        "description": "Abigail SHALL think by herself only if a person allowed it: at most as often a day as they said, or without a limit if they said so. She SHALL leave a matter that got nowhere until something changes, and SHALL wait longer after failures in a row. By default she SHALL NOT think by herself."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-limits-are-choices",
+        "type": "Requirement",
+        "name": "Limits a day are choices of the person",
+        "description": "What a day may take in sessions, tokens, thinking and own tasks SHALL each be off where that makes sense, a number, or without a limit, set independently and named in words that cannot be mistaken for each other. Limits of the AI provider, an end to each session, and pauses after failures SHALL hold in every case.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for operation without imposed limits.",
+          "acceptance": "With the four limits removed, eight conversations are taken in on one day. Each limit can be set again on its own. Status says off, at most N, or no limit.",
+          "evidence": [
+            "abigail-m51-wo-20261228:tests/test_worker.py#test_without_a_limit_nothing_waits_for_tomorrow",
+            "abigail-m51-ex-20261228:docs/exchange.md#None of the four limits a day"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-limits-are-choices",
+        "to": "model-converse-by-itself",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-limits-are-choices-specifies-model-converse-by-itself"
+      }
+    }
+  ],
+  "base_revision": "0406d71becfd884c632b82cd7ef738553d65415ffa562cd28a22543d2562e0ea",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "committed",
+  "id": "proposal-bfc498bc7f0e138c3798a303",
+  "approval": {
+    "identity": "Claude Opus 5.6, at Graham's request of 28 December 2026 for operation without imposed limits. No person reviewed the records one by one."
+  },
+  "committed_revision": "6183ef64d8f5eff89eb49dddf44d412a44fd9f64ac4f82854e7922871d5bb261"
+}
