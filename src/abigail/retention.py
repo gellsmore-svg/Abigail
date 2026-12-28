@@ -354,11 +354,10 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
         raise ValueError("Use at most six grounds and six relationships.")
     grounds = list(grounds or [])
     relates = list(relates or [])
-    keys = [str(g).split("@", 1)[0] for g in grounds] + [r.get("key", "") for r in relates
-                                                          if isinstance(r, dict)]
     if supersedes is not None and not isinstance(supersedes, str):
         raise ValueError("supersedes must be a record key.")
-    keys += [supersedes] if supersedes else []
+    named = [str(g) for g in grounds] + [r.get("key", "") for r in relates if isinstance(r, dict)] + ([supersedes] if supersedes else [])
+    keys = [name.split("@", 1)[0] if isinstance(name, str) else name for name in named]
     bad = [k for k in keys if not isinstance(k, str) or not KEY.fullmatch(k)]
     if bad:
         return {"status": "refused", "reason": "grounds, relates and supersedes take record keys returned by recall "
@@ -367,21 +366,25 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
     tz, engine = mind.open()
 
     expected = engine.revision(ADMIN, MEMORY)
-    named = attribution.strip()
-    own = named.casefold() in SELF
+    whose = attribution.strip()
+    own = whose.casefold() in SELF
     if own:
         attribution = "self"
-    elif (named.casefold() in SPEAKER or named == visible["speaker"]) and quote:
+    elif (whose.casefold() in SPEAKER or whose == visible["speaker"]) and quote:
         attribution = visible["speaker"]
     else:
         return {"status": "refused", "reason": "Use speaker with an exact quote, or self with grounds."}
+    for item, key in zip(named, keys, strict=True):  # a key may come with its revision, as it is shown. Then that has to be the one that is held now
+        held = _latest(tz, engine, READER, MEMORY, "source", key) if "@" in item else None
+        if held is not None and engine.read(READER, held)["text"] != WITHDRAWN and item != f"{key}@{held.revision}":
+            return {"status": "refused", "reason": f"{item} has changed since. A new understanding rests on what is held now, which is {key}@{held.revision}. Read it first."}
+    supersedes = supersedes and supersedes.split("@", 1)[0]
     grounded = []
     for item in grounds:
-        key = str(item).split("@", 1)[0]
+        key = item.split("@", 1)[0]
         ref = _latest(tz, engine, READER, MEMORY, "source", key)
-        if ref is None or engine.read(READER, ref)["text"] == WITHDRAWN or ("@" in item and item != f"{key}@{ref.revision}"):
-            return {"status": "refused", "reason": f"ground {key} is not a current record" if ref is None or engine.read(READER, ref)["text"] == WITHDRAWN
-                    else f"{item} has changed since. A new understanding rests on what is held now, which is {key}@{ref.revision}. Read it first."}
+        if ref is None or engine.read(READER, ref)["text"] == WITHDRAWN:
+            return {"status": "refused", "reason": f"ground {key} is not a current record"}
         grounded.append(ref.data())
     if (kind in ("inference", "dissonance", "learning") or concept) and own and not (quote or grounded):
         return {"status": "refused", "reason": "the mind's own inference needs a quoted excerpt or record grounds"}
@@ -389,7 +392,7 @@ def _retain(mind, statement, kind, attribution, pertinence, turn, quote, grounds
     for item in relates:
         if not isinstance(item, dict) or item.get("relation") not in RELATIONS or not item.get("key"):
             raise ValueError("Each relation needs a key and one of: " + ", ".join(RELATIONS))
-        target = _latest(tz, engine, READER, MEMORY, "source", item["key"])
+        target = _latest(tz, engine, READER, MEMORY, "source", item["key"].split("@", 1)[0])
         if target is None or engine.read(READER, target)["text"] == WITHDRAWN:
             return {"status": "refused", "reason": f"related record {item['key']} is not current"}
         links.append((item["relation"], target))

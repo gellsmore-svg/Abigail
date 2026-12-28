@@ -229,6 +229,21 @@ def test_a_finding_that_no_longer_stands_is_not_told(at_work):
     assert not any(row.get("findings") for row in answers(place)) and "save water" not in str([row["understanding"] for row in answers(place)])
 
 
+def test_the_id_of_a_development_can_be_used_as_it_is_shown(pair):
+    """A thinking session was given `u-…@1`, and the tool that keeps what came of it refused that."""
+    mind, place = pair
+    _, heard = heard_there(mind, place)
+    turn = say(mind, "Hm.")
+    asked = kept(mind, "Where does she fail?", turn, "question", grounds=[f"{heard}@1"])
+    found = kept(mind, "The stern is where it fails.", turn, grounds=[f"{heard}@1"], relates=[{"key": f"{asked}@1", "relation": "answers"}])
+    for number, words in ((1, "The keel is where it fails."), (2, "The rudder post is where it fails.")):
+        done = retention.retain(mind, words, "inference", "self", WHY, turn=turn, grounds=[heard], supersedes=f"{found}@{number}")
+        assert done["status"] == "corrected" and done["reference"][1:] == [found, number + 1]
+    for old in ({"grounds": [f"{found}@1"]}, {"grounds": [heard], "relates": [{"key": f"{found}@1", "relation": "refines"}]}, {"grounds": [heard], "supersedes": f"{found}@1"}):
+        refused = retention.retain(mind, "It is the fourth plank.", "inference", "self", WHY, turn=turn, **old)
+        assert refused["status"] == "refused" and f"is {found}@3. Read it first." in refused["reason"]
+
+
 # --- four facts ----------------------------------------------------------------------------------------------
 
 def test_written_there_looked_at_and_taken_up_are_four_facts(pair, moved):
