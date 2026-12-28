@@ -418,6 +418,7 @@ class Cognition:
     def _new(self, taken: set[str], recent: int, ended) -> list[tuple]:
         """Matters that nobody has taken up."""
         from .continuity import relying
+        from .pool import Order, by_herself
 
         found = []
         for row, seen in self._open_matters(recent, ended):  # what is to be reopened waits for its own condition
@@ -428,13 +429,16 @@ class Cognition:
                 **({"asked_by": row["attribution"]} if row["kind"] == "question" and row["attribution"] not in (None, "self") else {}), "because": ("It does not fit together" if row["kind"] == "dissonance" else "It was asked") + ", and nobody has looked into it."}))
         with self.store.indexed() as index:
             changed = [row[0] for row in index.db.execute("SELECT memory.key FROM memory JOIN latest ON latest.kind = 'source' AND latest.key = memory.key || '-record' WHERE latest.revision > 1 ORDER BY kept_at DESC LIMIT 60")]
+        decided = Order(self.mind).decided()
         for event in {row["key"]: row for row in self.happened(0) if row["what"] == "an understanding changed" and row["key"] in changed}.values():
+            if decided.get(event["key"], {"decision": "next"})["decision"] != "next":
+                continue  # she decided what becomes of it as it stands
             now = self.graph.latest("source", event["key"], self.graph.memory)
             reached = self.graph.bears_on([now], depth=3, limit=8)["items"]
             if reached and not any(f"{now.key}@{now.revision}" in row["about"] for row in self.listing()):
                 rests = [row["key"] for row in relying(self.mind, event["key"])]
                 found.append(((1, 99, 1, self._written(now)), {"do": "begin", "process": "global_coherence", "since": self._written(now), "changed": event["key"], "matter": f"What follows from the change to: {self.graph.title(now)}"[:600], "about": [f"{now.key}@{now.revision}"],
-                                                           **({"relied_on": rests} if rests else {}), "because": "It was put otherwise, and " + (f"{len(rests)} rest{'s' if len(rests) == 1 else ''} on how it was put before: {', '.join(rests[:6])}." if rests else "other things may bear on it.")}))
+                                                           **({"relied_on": rests} if rests else {}), "own": by_herself(self._body(event["key"], now.revision)), "because": "It was put otherwise, and " + (f"{len(rests)} rest{'s' if len(rests) == 1 else ''} on how it was put before: {', '.join(rests[:6])}." if rests else "other things may bear on it.")}))
         found += self._bereft(taken)
         for key in self.store.keys("source", SCOPE):
             if key.startswith("exam-"):
@@ -463,6 +467,13 @@ class Cognition:
             found.append(((1, 99, 1, self._written(now)), {"do": "begin", "process": "recursive_assumption_scrutiny", "since": self._written(now), "matter": f"Whether this still holds without something it rested on: {row['statement']}"[:600],
                                                        "about": [f"{key}@{now.revision}"], "relied_on": [key], "because": f"It rested on {row['revised']}, which was withdrawn."}))
         return found
+
+    def _body(self, key: str, revision: int) -> dict:
+        """A memory as it was kept at one revision."""
+        from .interactive import ADMIN
+
+        tz, engine = self.mind.open()
+        return retention._body(engine, ADMIN, tz.Ref("source", retention._record_key(key), revision))
 
     def _written(self, ref) -> str:
         """When one revision of something was kept."""

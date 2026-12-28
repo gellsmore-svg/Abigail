@@ -867,6 +867,16 @@ class Tasks:
                 for note in self.engine.navigate(task, history_limit=1)["reconsiderations"] if note["grounds"]]
         return arranged["questions"][task]
 
+    def in_question(self, task) -> dict[str, dict]:
+        """Everything that put this result in question and is still open, each under a mark of its own: why, since when, and in which turns of this mind it was kept."""
+        if self.standing(task) != "to reconsider":
+            return {}
+        found = {}
+        for row in (row for note in self.questions(task) for row in note["reasons"]):
+            kept = [ref for ref in (refs.mine(self.mind, text, "memory") for text in row["evidence"]) if ref and ref.number]
+            found[mark([sorted(row["evidence"]), row["at"]])] = {"because": row["because"], "at": row["at"], "kept_in": [{name: body.get(name) for name in ("session", "turn", "by_hand")} for body in (self._said(ref.id, ref.number) for ref in kept)]}
+        return found or {mark(["reopened", [row.get("evidence_id") for row in self._judged(task)]]): {"because": "Its result was taken back.", "at": None, "kept_in": []}}
+
     def describe(self, task, *, full: bool = False) -> dict:
         """One task, with the reasons a person would ask for. Every part comes from what was recorded."""
         from . import cognition

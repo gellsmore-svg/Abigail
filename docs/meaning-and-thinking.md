@@ -94,6 +94,14 @@ Only what was then really said is kept as evidence, and the expectation is met b
 **What rests on what was put otherwise.** When a conclusion is put otherwise or withdrawn, what was concluded from it is named and offered for another look, before matters on which nothing rests. It is not changed by itself. Only a recorded ground counts for this.
 Something that is merely about the same is shown as a connection, and is not taken for a dependency.
 
+**Finished work can come back.** When something that a result rests on is put otherwise, is withdrawn or has something new against it, that task waits again with everything else. It comes back once for each new reason. The session is told what changed, and is asked only whether the result still holds.
+What that session changes itself does not bring the same task back. What somebody else says meanwhile does.
+
+*It does not go round in a circle.* Two results that rest on each other could bring each other back for ever. So it is counted how often in a row only Abigail's own changes brought something back. After three times she decides what becomes of it, and does not do it again. She is asked that once a day at most, and `abigail waiting` names it.
+It goes on when she decides so, or when a person or another assistant brings something new.
+
+*A session that something else ended is begun again.* If you stop her, upgrade, or the computer goes down, the matter still waits afterwards. A task whose session is cut off by a crash three times in a row is left until something about it changes.
+
 ```bash
 abigail waiting                  # all that waits, in the order in which it would be taken up, and why. No model is used
 abigail exchange log             # what each session did, and why it went first
