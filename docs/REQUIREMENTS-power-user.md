@@ -137,6 +137,15 @@ A person opens Noah, sees what is understood, what work it gives rise to and how
 The constraints for this slice are technical and are not restated here.
 What it means: Demonstrate useful coherent understanding without premature infrastructure or false certainty.
 
+## Explore what things mean to each other
+
+Outcomes: `outcome-inspectable-understanding` ⚖.
+
+A participant or a model begins at a stable place or with words, follows relationships with their meanings, premises and history, and sees what changed and how much of what there is.
+
+The constraints for this slice are technical and are not restated here.
+What it means: Demonstrate useful coherent understanding without premature infrastructure or false certainty.
+
 ## Longer slices
 
 These slices are in the appendix so this document stays within the budget. Each one keeps its own status and gaps: `model-revisit-understanding` is planned; `model-reflect-on-evidence` is planned; `model-reflect-together` is planned; `model-quiet-period-cognition` is planned.

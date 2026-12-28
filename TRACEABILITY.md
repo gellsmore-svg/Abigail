@@ -29,6 +29,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `outcome-quiet-cognitive-progress` (planned) Cognitive progress in available quiet periods
 - `outcome-reciprocal-reflection` (planned) Mutual clarification and reflective understanding
 - `outcome-semantic-intake` (planned) Captured semantic enquiries
+- `outcome-thinking-that-advances` (partial) Understanding that advances between conversations
 - `outcome-understanding-evolves` (planned) Revisable and recoverable understanding
 - `outcome-understanding-from-conversations-elsewhere` (partial) Understanding from conversations held elsewhere
 - `outcome-useful-to-recipient` (planned) An answer the recipient can use
@@ -38,6 +39,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `model-converse-by-itself` (partial) Converse through the folder by itself
 - `model-establish-understanding` (planned) Establish cross-document understanding
 - `model-exchange-conversations` (implemented) Exchange conversations and briefings
+- `model-explore-meaning` (implemented) Explore what things mean to each other
 - `model-harness-cognitive-intervention` (planned) Extend the existing frontier interaction
 - `model-inspect-cuv-correspondence` (planned) Develop and revisit semantic correspondence
 - `model-install-and-look-after-minds` (implemented) Install and look after minds
@@ -51,6 +53,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `model-reflect-together` (planned) Reflect and clarify together
 - `model-revisit-understanding` (planned) Revisit an understood subject
 - `model-semantic-intake` (planned) Scan and submit candidate expressions
+- `model-think-a-matter-through` (partial) Think a matter through
 
 ## Requirement
 
@@ -64,6 +67,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-boundaries-follow-everything` (partial) Follow everything that something rests on
 - `requirement-bounded-response-preparation` (implemented) Prepare within the ordinary turn
 - `requirement-briefing-is-chosen` (implemented) Send only what a person has read
+- `requirement-catalogue-is-no-fence` (implemented) The catalogue is a way in and not a fence
 - `requirement-cognitive-chronology` (planned) Preserve cognitive journey
 - `requirement-cognitive-purpose-coherence` (planned) Cognitive intent coherence with product purpose
 - `requirement-concordance-and-substantiation` (partial) Independent concordance and substantiation
@@ -75,6 +79,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-dialogic-pertinence` (planned) Explore pertinence through dialogue
 - `requirement-dissonance-and-gap-enquiry` (partial) Dissonance and substantiation driven enquiry
 - `requirement-distinct-contexts` (partial) One mind, distinct attributed perspectives
+- `requirement-even-scrutiny` (partial) Every side is examined alike
 - `requirement-evidence-grounding` (planned) Ground and distinguish meaning
 - `requirement-evidence-provenance` (planned) Preserve evidence provenance
 - `requirement-exact-evidence` (implemented) Keep the revision that was relied on
@@ -114,6 +119,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-portable-quiet-worker` (planned) Bounded portable quiet-period execution
 - `requirement-position-as-evolving-reasoning` (partial) Position as evolving reasoning
 - `requirement-position-commitment-authority-separation` (planned) Separate position, commitment and governing authority
+- `requirement-priority-from-understanding` (implemented) What goes first follows understanding
 - `requirement-qualitative-pertinence` (planned) Qualitative five-dimensional pertinence
 - `requirement-question-is-not-task` (implemented) Keep questions apart from tasks
 - `requirement-question-led-research` (partial) Question-led research
@@ -123,6 +129,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-reciprocal-correction` (planned) Learn from clarification without overriding agency
 - `requirement-reference-goes-to-its-own-mind` (implemented) Follow a reference to its own mind only
 - `requirement-reflective-contribution` (planned) Support reflective understanding
+- `requirement-relationships-have-meaning` (implemented) Relationships have their own meaning and history
 - `requirement-reports-of-behaviour` (implemented) Let a person say what went wrong
 - `requirement-research-reconsideration` (partial) Reconsider affected research claims
 - `requirement-revisable-understanding` (partial) Revise understanding with evidence
@@ -137,10 +144,14 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-source-assessment` (planned) Assess sources by named dimensions
 - `requirement-suggestion-not-commitment` (partial) Never turn a suggestion into a commitment
 - `requirement-task-identity` (implemented) Tell tasks apart by what they are
+- `requirement-thinking-is-allowed` (implemented) Thinking by itself is allowed and bounded
+- `requirement-thinking-outlasts-session` (implemented) Thinking outlasts its session
+- `requirement-true-self-description` (implemented) A mind describes itself from its records
 - `requirement-upgrade-leaves-a-usable-version` (implemented) Never lose a mind to an upgrade
 - `requirement-use-without-installing` (implemented) Use a mind without installing
 - `requirement-waiting-questions` (partial) Choose among waiting questions by pertinence
 - `requirement-window-holds-nothing` (partial) Show without keeping
+- `requirement-work-before-asking` (partial) Work comes before a question to a person
 
 ## Actor
 
@@ -183,6 +194,10 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `model-exchange-conversations-involves-system-abigail` involves: `model-exchange-conversations` → `system-abigail`
 - `model-exchange-conversations-involves-system-exchange-folder` involves: `model-exchange-conversations` → `system-exchange-folder`
 - `model-exchange-conversations-serves-outcome-understanding-from-conversations-elsewhere` serves: `model-exchange-conversations` → `outcome-understanding-from-conversations-elsewhere`
+- `model-explore-meaning-involves-actor-context-participant` involves: `model-explore-meaning` → `actor-context-participant`
+- `model-explore-meaning-involves-system-abigail` involves: `model-explore-meaning` → `system-abigail`
+- `model-explore-meaning-involves-system-noah` involves: `model-explore-meaning` → `system-noah`
+- `model-explore-meaning-serves-outcome-inspectable-understanding` serves: `model-explore-meaning` → `outcome-inspectable-understanding`
 - `model-harness-cognitive-intervention-involves-system-abigail` involves: `model-harness-cognitive-intervention` → `system-abigail`
 - `model-harness-cognitive-intervention-involves-system-frontier-harness` involves: `model-harness-cognitive-intervention` → `system-frontier-harness`
 - `model-harness-cognitive-intervention-involves-system-jethro-tasks` involves: `model-harness-cognitive-intervention` → `system-jethro-tasks`
@@ -232,6 +247,10 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `model-semantic-intake-involves-system-abigail` involves: `model-semantic-intake` → `system-abigail`
 - `model-semantic-intake-involves-system-semantic-differentiation` involves: `model-semantic-intake` → `system-semantic-differentiation`
 - `model-semantic-intake-serves-outcome-semantic-intake` serves: `model-semantic-intake` → `outcome-semantic-intake`
+- `model-think-a-matter-through-involves-actor-context-participant` involves: `model-think-a-matter-through` → `actor-context-participant`
+- `model-think-a-matter-through-involves-system-abigail` involves: `model-think-a-matter-through` → `system-abigail`
+- `model-think-a-matter-through-involves-system-frontier-harness` involves: `model-think-a-matter-through` → `system-frontier-harness`
+- `model-think-a-matter-through-serves-outcome-thinking-that-advances` serves: `model-think-a-matter-through` → `outcome-thinking-that-advances`
 - `outcome-bounded-understanding-delivers-intent-scope-authority` delivers: `outcome-bounded-understanding` → `intent-scope-authority`
 - `outcome-bounded-understanding-delivers-intent-visible-accessible-understanding` delivers: `outcome-bounded-understanding` → `intent-visible-accessible-understanding`
 - `outcome-contextual-semantic-resolution-delivers-intent-differentiate-meaning` delivers: `outcome-contextual-semantic-resolution` → `intent-differentiate-meaning`
@@ -258,6 +277,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `outcome-reciprocal-reflection-delivers-intent-reciprocal-understanding` delivers: `outcome-reciprocal-reflection` → `intent-reciprocal-understanding`
 - `outcome-semantic-intake-delivers-intent-autonomous-understanding` delivers: `outcome-semantic-intake` → `intent-autonomous-understanding`
 - `outcome-semantic-intake-delivers-intent-differentiate-meaning` delivers: `outcome-semantic-intake` → `intent-differentiate-meaning`
+- `outcome-thinking-that-advances-delivers-intent-autonomous-understanding` delivers: `outcome-thinking-that-advances` → `intent-autonomous-understanding`
 - `outcome-understanding-evolves-delivers-intent-continuity` delivers: `outcome-understanding-evolves` → `intent-continuity`
 - `outcome-understanding-from-conversations-elsewhere-delivers-intent-continuity` delivers: `outcome-understanding-from-conversations-elsewhere` → `intent-continuity`
 - `outcome-understanding-from-conversations-elsewhere-delivers-intent-evolving-understanding` delivers: `outcome-understanding-from-conversations-elsewhere` → `intent-evolving-understanding`
@@ -275,6 +295,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-boundaries-follow-everything-specifies-model-converse-by-itself` specifies: `requirement-boundaries-follow-everything` → `model-converse-by-itself`
 - `requirement-bounded-response-preparation-specifies-model-prepare-response` specifies: `requirement-bounded-response-preparation` → `model-prepare-response`
 - `requirement-briefing-is-chosen-specifies-model-exchange-conversations` specifies: `requirement-briefing-is-chosen` → `model-exchange-conversations`
+- `requirement-catalogue-is-no-fence-specifies-model-explore-meaning` specifies: `requirement-catalogue-is-no-fence` → `model-explore-meaning`
 - `requirement-cognitive-chronology-specifies-model-establish-understanding` specifies: `requirement-cognitive-chronology` → `model-establish-understanding`
 - `requirement-cognitive-chronology-specifies-model-harness-cognitive-intervention` specifies: `requirement-cognitive-chronology` → `model-harness-cognitive-intervention`
 - `requirement-cognitive-chronology-specifies-model-inspect-cuv-correspondence` specifies: `requirement-cognitive-chronology` → `model-inspect-cuv-correspondence`
@@ -309,6 +330,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-distinct-contexts-specifies-model-reflect-on-evidence` specifies: `requirement-distinct-contexts` → `model-reflect-on-evidence`
 - `requirement-distinct-contexts-specifies-model-reflect-together` specifies: `requirement-distinct-contexts` → `model-reflect-together`
 - `requirement-distinct-contexts-specifies-model-revisit-understanding` specifies: `requirement-distinct-contexts` → `model-revisit-understanding`
+- `requirement-even-scrutiny-specifies-model-think-a-matter-through` specifies: `requirement-even-scrutiny` → `model-think-a-matter-through`
 - `requirement-evidence-grounding-specifies-model-establish-understanding` specifies: `requirement-evidence-grounding` → `model-establish-understanding`
 - `requirement-evidence-grounding-specifies-model-query-authorised-understanding` specifies: `requirement-evidence-grounding` → `model-query-authorised-understanding`
 - `requirement-evidence-grounding-specifies-model-reflect-on-evidence` specifies: `requirement-evidence-grounding` → `model-reflect-on-evidence`
@@ -374,6 +396,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-position-commitment-authority-separation-specifies-model-quiet-period-cognition` specifies: `requirement-position-commitment-authority-separation` → `model-quiet-period-cognition`
 - `requirement-position-commitment-authority-separation-specifies-model-reflect-on-evidence` specifies: `requirement-position-commitment-authority-separation` → `model-reflect-on-evidence`
 - `requirement-position-commitment-authority-separation-specifies-model-reflect-together` specifies: `requirement-position-commitment-authority-separation` → `model-reflect-together`
+- `requirement-priority-from-understanding-specifies-model-think-a-matter-through` specifies: `requirement-priority-from-understanding` → `model-think-a-matter-through`
 - `requirement-qualitative-pertinence-specifies-model-reflect-on-evidence` specifies: `requirement-qualitative-pertinence` → `model-reflect-on-evidence`
 - `requirement-question-is-not-task-specifies-model-question-led-research` specifies: `requirement-question-is-not-task` → `model-question-led-research`
 - `requirement-question-led-research-specifies-model-question-led-research` specifies: `requirement-question-led-research` → `model-question-led-research`
@@ -383,6 +406,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-reciprocal-correction-specifies-model-reflect-together` specifies: `requirement-reciprocal-correction` → `model-reflect-together`
 - `requirement-reference-goes-to-its-own-mind-specifies-model-look-around-and-answer` specifies: `requirement-reference-goes-to-its-own-mind` → `model-look-around-and-answer`
 - `requirement-reflective-contribution-specifies-model-reflect-together` specifies: `requirement-reflective-contribution` → `model-reflect-together`
+- `requirement-relationships-have-meaning-specifies-model-explore-meaning` specifies: `requirement-relationships-have-meaning` → `model-explore-meaning`
 - `requirement-reports-of-behaviour-specifies-model-look-around-and-answer` specifies: `requirement-reports-of-behaviour` → `model-look-around-and-answer`
 - `requirement-research-reconsideration-specifies-model-question-led-research` specifies: `requirement-research-reconsideration` → `model-question-led-research`
 - `requirement-revisable-understanding-specifies-model-reflect-on-evidence` specifies: `requirement-revisable-understanding` → `model-reflect-on-evidence`
@@ -400,7 +424,11 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-source-assessment-specifies-model-question-led-research` specifies: `requirement-source-assessment` → `model-question-led-research`
 - `requirement-suggestion-not-commitment-specifies-model-harness-cognitive-intervention` specifies: `requirement-suggestion-not-commitment` → `model-harness-cognitive-intervention`
 - `requirement-task-identity-specifies-model-harness-cognitive-intervention` specifies: `requirement-task-identity` → `model-harness-cognitive-intervention`
+- `requirement-thinking-is-allowed-specifies-model-think-a-matter-through` specifies: `requirement-thinking-is-allowed` → `model-think-a-matter-through`
+- `requirement-thinking-outlasts-session-specifies-model-think-a-matter-through` specifies: `requirement-thinking-outlasts-session` → `model-think-a-matter-through`
+- `requirement-true-self-description-specifies-model-explore-meaning` specifies: `requirement-true-self-description` → `model-explore-meaning`
 - `requirement-upgrade-leaves-a-usable-version-specifies-model-install-and-look-after-minds` specifies: `requirement-upgrade-leaves-a-usable-version` → `model-install-and-look-after-minds`
 - `requirement-use-without-installing-specifies-model-install-and-look-after-minds` specifies: `requirement-use-without-installing` → `model-install-and-look-after-minds`
 - `requirement-waiting-questions-specifies-model-question-led-research` specifies: `requirement-waiting-questions` → `model-question-led-research`
 - `requirement-window-holds-nothing-specifies-model-look-around-and-answer` specifies: `requirement-window-holds-nothing` → `model-look-around-and-answer`
+- `requirement-work-before-asking-specifies-model-think-a-matter-through` specifies: `requirement-work-before-asking` → `model-think-a-matter-through`
