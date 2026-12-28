@@ -64,7 +64,7 @@ abigail exchange automatic --no-limits   # whenever something is open, with no l
 A session on one matter took one and a half to two minutes in trials, and 250,000 to 410,000 tokens as the hosts count them, most of them read from a cache. Start with a small number, or set no limit if you want her to go on.
 
 Without limits she goes on until each open matter was worked on and nothing about it has changed. What your AI host allows still holds: when it is used up she waits, and tries again within the hour. That is the
-same allowance that you use yourself. New conversations go first, a session is still ended after `--minutes`, and after three failures in a row she waits longer each time.
+same allowance that you use yourself. What goes next, among a conversation that has arrived, an answer that is owed, a task she undertook and thinking of her own, is taken from what the records already say matters, and from how often a kind that was ready has been passed over. The kind of work does not decide that. A session still ends after `--minutes`. After three failures of her own work she waits longer each time, and a conversation that arrives is not held up by that.
 
 ## Before a person is asked
 

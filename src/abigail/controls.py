@@ -17,7 +17,11 @@ from pathlib import Path
 from . import refs, retention
 from .retrieval import WITHDRAWN
 
-LEFT_OUT = ("turns", "host", "given")  # open turns, what each conversation was given, and launch files that the next launch writes again
+LEFT_OUT = (
+    "turns",
+    "host",
+    "given",
+)  # open turns, what each conversation was given, and launch files that the next launch writes again
 DERIVED = ("index.sqlite", "recall.sqlite", "manifest.json")  # built again from the record log
 
 
@@ -49,7 +53,9 @@ def leaning_on(mind, key: str) -> list[dict]:
 
     _, engine = mind.open()
     with engine.store.indexed() as index:
-        return [{"key": row["key"], "statement": row["statement"]} for row in read(mind, index.leaning_on(key))]
+        return [
+            {"key": row["key"], "statement": row["statement"]} for row in read(mind, index.leaning_on(key))
+        ]
 
 
 def show(mind, key: str) -> dict:
@@ -57,11 +63,24 @@ def show(mind, key: str) -> dict:
     from .interactive import ADMIN
 
     tz, engine, key, ref, _, record = _held(mind, key)
-    earlier = [retention._body(engine, ADMIN, tz.Ref("source", ref.key, number)) for number in range(1, ref.revision)]
+    earlier = [
+        retention._body(engine, ADMIN, tz.Ref("source", ref.key, number)) for number in range(1, ref.revision)
+    ]
     latest = retention._latest(tz, engine, ADMIN, retention.UNDERSTANDING, "source", ref.key).revision
-    return {"key": key, "revision": ref.revision, **({"no_longer_current": f"The latest is {key}@{latest}."} if latest != ref.revision else {}), **record, "leaning_on_this": leaning_on(mind, key),
-            "earlier": [{name: row.get(name) for name in ("statement", "attribution", "retained_at", "by_hand", "withdrawn")}
-                        for row in earlier]}
+    return {
+        "key": key,
+        "revision": ref.revision,
+        **({"no_longer_current": f"The latest is {key}@{latest}."} if latest != ref.revision else {}),
+        **record,
+        "leaning_on_this": leaning_on(mind, key),
+        "earlier": [
+            {
+                name: row.get(name)
+                for name in ("statement", "attribution", "retained_at", "by_hand", "withdrawn")
+            }
+            for row in earlier
+        ],
+    }
 
 
 def _revise(mind, key, statement, **changes):
@@ -71,14 +90,28 @@ def _revise(mind, key, statement, **changes):
     with exclusive_lock(mind.home / "authority.lock"):
         tz, engine, key, ref, source, record = _held(mind, key)
         if ref != retention._latest(tz, engine, ADMIN, retention.UNDERSTANDING, "source", ref.key):
-            raise ValueError(f"{key}@{ref.revision} has been replaced already. Name the memory without a revision to change it as it now stands.")
-        record = {**record, "statement": statement or record["statement"], "corrects": source.data(),
-                  "retained_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **changes}
-        text = (WITHDRAWN if record.get("withdrawn") else retention.rendered(record))
+            raise ValueError(
+                f"{key}@{ref.revision} has been replaced already. Name the memory without a revision to change it as it now stands."
+            )
+        record = {
+            **record,
+            "statement": statement or record["statement"],
+            "corrects": source.data(),
+            "retained_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            **changes,
+        }
+        text = WITHDRAWN if record.get("withdrawn") else retention.rendered(record)
         with engine.edit(ADMIN, engine.revision(ADMIN, MEMORY)) as change:
             kept = change.source(key, MEMORY, text, prior=source)
-            change.source(retention._record_key(key), retention.UNDERSTANDING, json.dumps(record, sort_keys=True), prior=ref)
-            ontology.changed(tz, engine, change, kept, record["domain"])  # so that earlier readings are examined again
+            change.source(
+                retention._record_key(key),
+                retention.UNDERSTANDING,
+                json.dumps(record, sort_keys=True),
+                prior=ref,
+            )
+            ontology.changed(
+                tz, engine, change, kept, record["domain"]
+            )  # so that earlier readings are examined again
         return kept.data()
 
 
@@ -87,6 +120,9 @@ def correct(mind, key: str, statement: str) -> dict:
     if not statement.strip() or len(statement) > retention.MAX_STATEMENT:
         raise ValueError(f"Give 1-{retention.MAX_STATEMENT} characters.")
     changed = _revise(mind, key, statement.strip(), by_hand=True, withdrawn=False, quote=None)
+    from .continuity import note_revision
+
+    note_revision(mind, changed[1])
     return {"status": "corrected", "reference": changed, "check_these_too": leaning_on(mind, changed[1])}
 
 
@@ -94,8 +130,12 @@ def withdraw(mind, key: str) -> dict:
     """Stop using a memory. What leaned on it is listed, because it may need another look."""
     leaning = leaning_on(mind, _key(mind, key).split("@", 1)[0])
     reference = _revise(mind, key, None, by_hand=True, withdrawn=True)
-    return {"status": "withdrawn", "reference": reference, "check_these_too": leaning,
-            "note": "It is no longer recalled. Earlier versions of the file, and any backup, still contain its words."}
+    return {
+        "status": "withdrawn",
+        "reference": reference,
+        "check_these_too": leaning,
+        "note": "It is no longer recalled. Earlier versions of the file, and any backup, still contain its words.",
+    }
 
 
 def withdraw_said(mind, key: str, turn: str) -> dict:
@@ -104,10 +144,16 @@ def withdraw_said(mind, key: str, turn: str) -> dict:
     if mind.paused.exists() or visible is None:
         return {"status": "refused", "reason": "Use the current turn reference from the trusted prompt hook."}
     if "exchange" in visible:
-        return {"status": "refused", "reason": "Only a person who is here can have something forgotten. Tell them what was asked for in that conversation."}
+        return {
+            "status": "refused",
+            "reason": "Only a person who is here can have something forgotten. Tell them what was asked for in that conversation.",
+        }
     record = _held(mind, key)[-1]
     if record["attribution"] not in ("self", visible["speaker"]):
-        return {"status": "refused", "reason": "Another person said this. Keep their account, and retain the objection beside it."}
+        return {
+            "status": "refused",
+            "reason": "Another person said this. Keep their account, and retain the objection beside it.",
+        }
     return withdraw(mind, key)
 
 
@@ -133,13 +179,20 @@ def backup(mind, target: Path) -> dict:
         with tarfile.open(fileobj=held, mode="w:gz") as archive:
             for path in sorted(mind.home.rglob("*")):
                 inside = path.relative_to(mind.home)
-                if path.is_file() and inside.parts[0] not in LEFT_OUT and not (
-                        path.suffix == ".lock" or path.name == "lock" or path.name.startswith(DERIVED)):
+                if (
+                    path.is_file()
+                    and inside.parts[0] not in LEFT_OUT
+                    and not (path.suffix == ".lock" or path.name == "lock" or path.name.startswith(DERIVED))
+                ):
                     archive.add(path, arcname=str(inside))
     with os.fdopen(os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as out:
         out.write(held.getvalue())
-    return {"status": "saved", "file": str(target), "bytes": target.stat().st_size,
-            "note": "It holds everything this mind remembers, unencrypted."}
+    return {
+        "status": "saved",
+        "file": str(target),
+        "bytes": target.stat().st_size,
+        "note": "It holds everything this mind remembers, unencrypted.",
+    }
 
 
 def restore(mind, source: Path) -> dict:
@@ -147,17 +200,25 @@ def restore(mind, source: Path) -> dict:
     from . import minds
 
     if mind.home.exists() and any(mind.home.iterdir()):
-        raise ValueError(f"{mind.home} already holds a mind. Bring this one back under another name with --as NAME, or move that one first.")
+        raise ValueError(
+            f"{mind.home} already holds a mind. Bring this one back under another name with --as NAME, or move that one first."
+        )
     with tarfile.open(source, "r:gz") as archive:
         names = set(archive.getnames())
         if "profile.json" not in names or not names & {"mind.json", "log/records.jsonl"}:
             raise ValueError("That file is not a backup of a mind.")
         here = minds.twin(json.loads(archive.extractfile("profile.json").read()).get("instance"), mind.home)
         if here:  # the same references would then mean two things
-            raise ValueError(f"This is a copy of the mind called {here}, which is here already. Two copies of one mind would drift apart, so only one can "
-                             f"be here. Move {here} out of the way to go back to this copy. For an independent mind, use 'abigail new'.")
+            raise ValueError(
+                f"This is a copy of the mind called {here}, which is here already. Two copies of one mind would drift apart, so only one can "
+                f"be here. Move {here} out of the way to go back to this copy. For an independent mind, use 'abigail new'."
+            )
         mind.home.mkdir(mode=0o700, parents=True, exist_ok=True)
         archive.extractall(mind.home, filter="data")
     minds.care(mind, "brought back", file=source.name)
-    return {"status": "restored", "mind": str(mind.home), "name": minds.name_of(mind),
-            "next": f"Run 'abigail --mind {minds.name_of(mind)} setup' to make it ready for this version."}
+    return {
+        "status": "restored",
+        "mind": str(mind.home),
+        "name": minds.name_of(mind),
+        "next": f"Run 'abigail --mind {minds.name_of(mind)} setup' to make it ready for this version.",
+    }
