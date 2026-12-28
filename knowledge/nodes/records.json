@@ -5675,17 +5675,18 @@
         "abigail-m52-po-20261228:tests/test_pool.py#test_a_correction_goes_where_the_mistaken_thing_was_told",
         "abigail-m52-po-20261228:tests/test_pool.py#test_a_thought_is_told_only_if_all_that_it_rests_on_may_be",
         "abigail-m52-po-20261228:tests/test_pool.py#test_nothing_is_told_if_the_person_does_not_want_it",
-        "abigail-m52-ex-20261228:docs/exchange.md#What she tells you of her own accord"
+        "abigail-m52-ex-20261228:docs/exchange.md#What she tells you of her own accord",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_an_answer_says_how_much_else_changed_and_where_it_stands"
       ],
-      "gaps": "An answer does not say how much was held back. Whether a finding is worth telling is judged by the model that found it, and has not yet been observed in real use.",
+      "gaps": "Whether a finding is worth telling is judged by the model that found it, and has not yet been observed in real use.",
       "provenance": [
         {
-          "proposal_id": "proposal-6c5e6abc8ef03431fb7ccc6c",
-          "change_digest": "1e695bade8e54134ba7af7e2387f6dd499c79a2fc6b70adfe69f235859e1a194",
+          "proposal_id": "proposal-b6554f51cac6e9bf9b90a50e",
+          "change_digest": "254212c3b6e864f1935a5c2df55c556eecdf02f4d6ea3d30f24e21b374dd7a26",
           "origin": "ai-inferred",
           "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "partial",
           "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for one order of cognitive work, after Abigail was asked for her view.",
           "evidence": [
@@ -5693,10 +5694,11 @@
             "abigail-m52-po-20261228:tests/test_pool.py#test_a_correction_goes_where_the_mistaken_thing_was_told",
             "abigail-m52-po-20261228:tests/test_pool.py#test_a_thought_is_told_only_if_all_that_it_rests_on_may_be",
             "abigail-m52-po-20261228:tests/test_pool.py#test_nothing_is_told_if_the_person_does_not_want_it",
-            "abigail-m52-ex-20261228:docs/exchange.md#What she tells you of her own accord"
+            "abigail-m52-ex-20261228:docs/exchange.md#What she tells you of her own accord",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_an_answer_says_how_much_else_changed_and_where_it_stands"
           ],
-          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 for one order of cognitive work. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 to reconcile the two models through the SCL service. No person reviewed the records one by one.",
+          "previous_record_digest": "18d4bea184157d822e7d5f3881bab407aae38d1683af828db06e73931859fae6"
         }
       ]
     }
@@ -5730,6 +5732,268 @@
             "abigail-m52-po-20261228:tests/test_pool.py#test_each_session_says_why_it_came_first_and_who_was_passed_over"
           ],
           "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 for one order of cognitive work. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "model-find-what-came-of-the-work",
+    "type": "Model",
+    "name": "Find what came of the work",
+    "interaction": [
+      "human-system"
+    ],
+    "description": "Abigail keeps one account of what came of its work, which is its own record of what it understood. What it tells unasked, the log and the look in the folder of an exchange, and the lists at this computer and in a session are views of that account. Somebody who was not there when something was found can find it, say that they looked at it, and take it up.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+      "evidence": [
+        "abigail-m52i-ex-20261228:docs/exchange.md#What came of her work",
+        "abigail-m52i-gu-20261228:src/abigail/data/exchange-guide.md#See what Abigail worked out by itself"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-b6554f51cac6e9bf9b90a50e",
+          "change_digest": "254212c3b6e864f1935a5c2df55c556eecdf02f4d6ea3d30f24e21b374dd7a26",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+          "evidence": [
+            "abigail-m52i-ex-20261228:docs/exchange.md#What came of her work",
+            "abigail-m52i-gu-20261228:src/abigail/data/exchange-guide.md#See what Abigail worked out by itself"
+          ],
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 to reconcile the two models through the SCL service. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-one-account-of-what-came-of-the-work",
+    "type": "Requirement",
+    "name": "One account of what came of the work",
+    "description": "What came of the work SHALL be read from the mind's records, without a model, and SHALL be kept apart from a count of sessions. Everything that tells of it SHALL be a view of that account, with the same id for the same development, and SHALL NOT be a second record. A finding whose ground was put otherwise or withdrawn SHALL NOT be told any more. A list SHALL say how much it leaves out.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+      "acceptance": "A finding that was told and the entry in the log name the same development. When a memory is put otherwise, the finding that rests on it is not told. A look at part of a list gives the number of all.",
+      "evidence": [
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_is_told_and_what_can_be_looked_up_are_the_same_understanding",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_a_finding_that_no_longer_stands_is_not_told",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_the_look_says_what_it_leaves_out",
+        "abigail-m52i-di-20261228:tests/test_digest.py#test_what_came_of_the_work_stays_when_the_journal_does_not"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-b6554f51cac6e9bf9b90a50e",
+          "change_digest": "254212c3b6e864f1935a5c2df55c556eecdf02f4d6ea3d30f24e21b374dd7a26",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+          "evidence": [
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_is_told_and_what_can_be_looked_up_are_the_same_understanding",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_a_finding_that_no_longer_stands_is_not_told",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_the_look_says_what_it_leaves_out",
+            "abigail-m52i-di-20261228:tests/test_digest.py#test_what_came_of_the_work_stays_when_the_journal_does_not"
+          ],
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 to reconcile the two models through the SCL service. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-developments-stand-in-the-folder",
+    "type": "Requirement",
+    "name": "Developments can be found in the folder",
+    "description": "While Abigail answers by itself, each development that may go there SHALL stand once in the folder of the exchange, with whose view it is, what it rests on and which conversations it was heard in, and a look SHALL say how things stand now. What may go there SHALL be decided by the same rules as for an answer. Only what changed SHALL be read and written. Words that were withdrawn, or that may no longer go there, SHALL be taken out of the files. A failure to write SHALL be said. With nothing to be told unasked, nothing SHALL be written.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+      "acceptance": "After a session, what it concluded is in the folder. A second run writes nothing. A full file is left alone. With only what was exchanged there allowed, what was said in a session at this computer is not in the folder. After a withdrawal no file has the words.",
+      "evidence": [
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_somebody_elsewhere_can_find_what_came_of_an_earlier_conversation",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_the_person_set_and_what_a_file_says_hold_for_the_log_too",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_was_withdrawn_is_taken_out_of_every_view",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_a_full_file_is_left_alone_and_only_what_changed_is_read",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_came_of_a_session_can_be_found_and_a_failure_to_write_it_is_said",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_nothing_is_written_there_if_nothing_is_to_be_told_unasked"
+      ],
+      "gaps": "Whether the service that keeps the folder in step carried a file to another computer cannot be known here, and it may keep earlier copies of a file whose words were taken out. That another assistant finds and uses the look has not been observed in real use.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-b6554f51cac6e9bf9b90a50e",
+          "change_digest": "254212c3b6e864f1935a5c2df55c556eecdf02f4d6ea3d30f24e21b374dd7a26",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+          "evidence": [
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_somebody_elsewhere_can_find_what_came_of_an_earlier_conversation",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_the_person_set_and_what_a_file_says_hold_for_the_log_too",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_was_withdrawn_is_taken_out_of_every_view",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_a_full_file_is_left_alone_and_only_what_changed_is_read",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_came_of_a_session_can_be_found_and_a_failure_to_write_it_is_said",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_nothing_is_written_there_if_nothing_is_to_be_told_unasked"
+          ],
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 to reconcile the two models through the SCL service. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-what-became-of-a-development",
+    "type": "Requirement",
+    "name": "What became of a development is four facts",
+    "description": "That a development was written, that its file is there, that somebody looked at it and that later understanding took it up SHALL be four separate facts, each from its own evidence. None SHALL be concluded from another. To rest on something SHALL NOT count as taking it up.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+      "acceptance": "With the file removed, it is written and not there. A reference in a later conversation shows that it was looked at, and not that it was taken up.",
+      "evidence": [
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_written_there_looked_at_and_taken_up_are_four_facts",
+        "abigail-m52i-ex-20261228:docs/exchange.md#What became of a development"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-b6554f51cac6e9bf9b90a50e",
+          "change_digest": "254212c3b6e864f1935a5c2df55c556eecdf02f4d6ea3d30f24e21b374dd7a26",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+          "evidence": [
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_written_there_looked_at_and_taken_up_are_four_facts",
+            "abigail-m52i-ex-20261228:docs/exchange.md#What became of a development"
+          ],
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 to reconcile the two models through the SCL service. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-changes-since-somebody-was-here",
+    "type": "Requirement",
+    "name": "What changed since somebody was here",
+    "description": "For a person who can be told apart, Abigail SHALL give what changed since they were last here, with older changes that bear on their conversations. The person whose mind it is SHALL count as one person on every platform. Anybody else with one name in two places SHALL NOT be taken for one person. An answer SHALL say how many other developments there were since, and which bear on its subject.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+      "acceptance": "A change of forty days ago that bears on the person's conversation is given and named as older. Omar on two platforms is not identified until the platform is said.",
+      "evidence": [
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_changes_since_somebody_was_last_here_with_older_ones_that_bear",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_whose_mind_it_is_is_one_person_everywhere_and_nobody_else_is",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_an_answer_says_how_much_else_changed_and_where_it_stands"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-b6554f51cac6e9bf9b90a50e",
+          "change_digest": "254212c3b6e864f1935a5c2df55c556eecdf02f4d6ea3d30f24e21b374dd7a26",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+          "evidence": [
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_changes_since_somebody_was_last_here_with_older_ones_that_bear",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_whose_mind_it_is_is_one_person_everywhere_and_nobody_else_is",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_an_answer_says_how_much_else_changed_and_where_it_stands"
+          ],
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 to reconcile the two models through the SCL service. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-an-expectation-is-no-evidence",
+    "type": "Requirement",
+    "name": "An expectation is no evidence",
+    "description": "What Abigail expects from somebody SHALL be kept with whom it is expected from, what would be enough, what waits for it and when to look again. It SHALL NOT count as evidence, whatever became of it, and that it has not come SHALL NOT count against anything. It SHALL be met only by a memory of what was then said, and SHALL be open again when that is withdrawn. Other work SHALL go on. A conversation that may bring what other work cannot go on without SHALL be known as that, and what has not come in time SHALL be looked at once.",
+    "status": "partial",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+      "acceptance": "To say that it came without naming a memory is refused. Two new conversations wait, and the one from the assistant of whom something is expected is read first.",
+      "evidence": [
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_is_expected_is_no_evidence_whatever_becomes_of_it",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_a_conversation_that_may_bring_what_is_needed_is_known_as_that",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_has_not_come_in_time_is_looked_at_once",
+        "abigail-m52i-mt-20261228:docs/meaning-and-thinking.md#What is expected of somebody."
+      ],
+      "gaps": "That a conversation may bring it is known by who is in it. Whether it does shows only when it is read. Not yet observed in real use.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-b6554f51cac6e9bf9b90a50e",
+          "change_digest": "254212c3b6e864f1935a5c2df55c556eecdf02f4d6ea3d30f24e21b374dd7a26",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "partial",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+          "evidence": [
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_is_expected_is_no_evidence_whatever_becomes_of_it",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_a_conversation_that_may_bring_what_is_needed_is_known_as_that",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_has_not_come_in_time_is_looked_at_once",
+            "abigail-m52i-mt-20261228:docs/meaning-and-thinking.md#What is expected of somebody."
+          ],
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 to reconcile the two models through the SCL service. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-what-rests-on-a-change-is-named",
+    "type": "Requirement",
+    "name": "What rests on a change is named",
+    "description": "When a conclusion is put otherwise or withdrawn, Abigail SHALL name what was concluded from it and offer it for another look before a change on which nothing rests, and SHALL NOT change it by itself. Only a recorded ground SHALL count as something that it rests on. A shared subject or another link SHALL be shown as a connection and SHALL NOT become a dependency by that.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+      "acceptance": "A conclusion whose ground was withdrawn is offered. A memory that is only linked to the ground is not. After the conclusion was looked at again it is not named any more.",
+      "evidence": [
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_rests_on_something_that_was_put_otherwise_is_looked_at_again",
+        "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_rested_on_something_withdrawn_is_offered_and_not_dropped",
+        "abigail-m52i-mt-20261228:docs/meaning-and-thinking.md#What rests on what was put otherwise."
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-b6554f51cac6e9bf9b90a50e",
+          "change_digest": "254212c3b6e864f1935a5c2df55c556eecdf02f4d6ea3d30f24e21b374dd7a26",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to bring the 0.7.3 development (proposal-f9abd444429a3acb8d07435d, written by Grok) into 0.8.0.",
+          "evidence": [
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_rests_on_something_that_was_put_otherwise_is_looked_at_again",
+            "abigail-m52i-co-20261228:tests/test_continuity.py#test_what_rested_on_something_withdrawn_is_offered_and_not_dropped",
+            "abigail-m52i-mt-20261228:docs/meaning-and-thinking.md#What rests on what was put otherwise."
+          ],
+          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 to reconcile the two models through the SCL service. No person reviewed the records one by one.",
           "previous_record_digest": null
         }
       ]
