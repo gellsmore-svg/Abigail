@@ -97,6 +97,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-explained-work` (partial) Explain every task
 - `requirement-explicit-dissonance` (partial) Preserve explicit dissonance
 - `requirement-findings-go-where-they-are-used` (partial) Findings go where they are used
+- `requirement-finished-work-comes-back` (partial) Finished work comes back when its ground has changed
 - `requirement-focused-inquiry-learning-and-deferral` (partial) Focused inquiry, learning and deferral
 - `requirement-frontier-harness-execution` (partial) Use active authorised frontier model
 - `requirement-grounded-biblical-enquiry` (partial) Ground biblical enquiries in the text
@@ -164,6 +165,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-what-rests-on-a-change-is-named` (implemented) What rests on a change is named
 - `requirement-window-holds-nothing` (partial) Show without keeping
 - `requirement-work-before-asking` (partial) Work comes before a question to a person
+- `requirement-work-does-not-go-round` (implemented) Work does not go round in a circle
 
 ## Actor
 
@@ -374,6 +376,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-explicit-dissonance-specifies-model-reflect-together` specifies: `requirement-explicit-dissonance` → `model-reflect-together`
 - `requirement-explicit-dissonance-specifies-model-revisit-understanding` specifies: `requirement-explicit-dissonance` → `model-revisit-understanding`
 - `requirement-findings-go-where-they-are-used-specifies-model-converse-by-itself` specifies: `requirement-findings-go-where-they-are-used` → `model-converse-by-itself`
+- `requirement-finished-work-comes-back-specifies-model-think-a-matter-through` specifies: `requirement-finished-work-comes-back` → `model-think-a-matter-through`
 - `requirement-focused-inquiry-learning-and-deferral-specifies-model-quiet-period-cognition` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-quiet-period-cognition`
 - `requirement-focused-inquiry-learning-and-deferral-specifies-model-reflect-on-evidence` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-reflect-on-evidence`
 - `requirement-focused-inquiry-learning-and-deferral-specifies-model-revisit-understanding` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-revisit-understanding`
@@ -461,3 +464,4 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-what-rests-on-a-change-is-named-specifies-model-think-a-matter-through` specifies: `requirement-what-rests-on-a-change-is-named` → `model-think-a-matter-through`
 - `requirement-window-holds-nothing-specifies-model-look-around-and-answer` specifies: `requirement-window-holds-nothing` → `model-look-around-and-answer`
 - `requirement-work-before-asking-specifies-model-think-a-matter-through` specifies: `requirement-work-before-asking` → `model-think-a-matter-through`
+- `requirement-work-does-not-go-round-specifies-model-think-a-matter-through` specifies: `requirement-work-does-not-go-round` → `model-think-a-matter-through`
