@@ -6,6 +6,9 @@ Neither depends on hooks. Codex leaves out hooks that nobody has reviewed, and i
 
 The person's own Codex settings are not loaded, so that a model or a server named there cannot make this fail. Their sign-in is used.
 What Codex documents: https://developers.openai.com/codex/noninteractive and https://developers.openai.com/codex/hooks
+
+Grok can be named after those two. A session is given to it when one can be given to it alone, with Abigail's tools and no shell, no web and no
+other connectors. Until then it is skipped, and the next host does the work. No further model is asked to watch whether a host is there.
 """
 
 from __future__ import annotations
@@ -39,9 +42,10 @@ FAULTS = (
      "{host} could not reach its service. It is tried again by itself."),
 )
 MISSING = "{host} is not installed here, or cannot be found. Install it, or choose another host with 'abigail exchange automatic --host NAME'."
-OF_THE_HOST = ("missing", "signed out", "limit", "model", "tools", "network")  # the conversation is not to blame for these
+OF_THE_HOST = ("missing", "signed out", "limit", "model", "tools", "network", "stalled")  # the conversation is not to blame for these
 FOR_THE_PERSON = ("missing", "signed out", "model")  # waiting does not mend these
-CALLED = {"claude": "Claude Code", "codex": "Codex"}
+CALLED = {"claude": "Claude Code", "codex": "Codex", "grok": "Grok"}
+ADAPTERS = frozenset({"claude", "codex"})  # a session can be given to these alone. Grok is named, and waits for the same kind of session
 SIGN_IN = {"claude": "claude auth login", "codex": "codex login"}
 SIGNED_IN = {"claude": ("auth", "status"), "codex": ("login", "status")}  # neither uses a model
 # Everything of Codex's that acts outside this conversation, or costs further requests.
@@ -62,6 +66,11 @@ class Ended:
     refused: list[str] = field(default_factory=list)
 
 
+def supported(host: str) -> bool:
+    """Whether a session can be given to this host alone, with Abigail's tools and nothing else."""
+    return host in ADAPTERS
+
+
 def advice(host: str, why: str | None) -> str:
     """What a failure means, for a person. It holds nothing of what was read."""
     if why == "missing":
@@ -72,6 +81,10 @@ def advice(host: str, why: str | None) -> str:
         text = "{host} ended before everything was read."
     elif why == "stopped":
         text = "The session was ended here before it had finished."
+    elif why == "stalled":
+        text = "{host} had started, and then neither spoke nor wrote anything further. Another host goes on from what was already kept."
+    elif why == "no adapter":
+        text = "That host can be named, and is used when a session can be given to it alone. That is not available for it yet."
     else:
         text = next((text for name, _, text in FAULTS if name == why), "{host} failed for a reason that is not known here. 'abigail exchange log' shows what it said.")
     return text.format(host=CALLED.get(host, host), name=host, sign_in=SIGN_IN.get(host, host))
@@ -82,10 +95,21 @@ def reason(text: str) -> str:
     return next((name for name, form, _ in FAULTS if re.search(form, text, re.IGNORECASE)), "other")
 
 
+def went_quiet(spoke, quiet_seconds, stall_minutes) -> bool:
+    """Whether a session that had already spoken or written has since done neither, for as long as was set.
+
+    Silence from the start is not this. Some hosts say nothing until they finish, and a host that is waiting on its own service can be quiet
+    while it works. 0 and nothing turn this off.
+    """
+    return bool(stall_minutes) and bool(spoke) and quiet_seconds >= float(stall_minutes) * 60
+
+
 def command(mind, host: str, ask: str, run: str, model: str | None = None) -> list[str]:
     """The whole command for one session with this mind, and nothing else, attached."""
     from . import everyday
 
+    if not supported(host):
+        raise FileNotFoundError(host)
     roots = everyday._ready(mind)
     program = hosts.find(host)
     if program is None:
@@ -111,7 +135,7 @@ def command(mind, host: str, ask: str, run: str, model: str | None = None) -> li
 
 def signed_in(host: str) -> bool | None:
     """Whether a host says that it is signed in. This uses no model. None if it does not say."""
-    if (program := hosts.find(host)) is None:
+    if host not in SIGNED_IN or (program := hosts.find(host)) is None:
         return None
     try:
         done = subprocess.run([program, *SIGNED_IN[host]], stdin=subprocess.DEVNULL, capture_output=True, timeout=30, **_hidden())
@@ -121,8 +145,47 @@ def signed_in(host: str) -> bool | None:
     return False if re.search(r"not logged in|\"loggedIn\": *false", said, re.IGNORECASE) else True if done.returncode == 0 else None
 
 
-def session(mind, host: str, ask: str, run: str, *, minutes: float, model: str | None = None, stop=lambda: False) -> Ended:
-    """Start one session, wait for it, and say what became of it. ``stop`` is asked every second whether to end it."""
+def _touched(mind) -> float:
+    """When this mind's own record was last written. The time is read, and the record is not opened."""
+    latest = 0.0
+    for path in (mind.log / "records.jsonl", mind.home / "tasks" / "records.jsonl", mind.log / "index.sqlite"):
+        try:
+            latest = max(latest, path.stat().st_mtime)
+        except OSError:
+            continue
+    return latest
+
+
+def _copy(stream, into: dict, name: str, activity: dict, lock: threading.Lock) -> None:
+    """Read one pipe as it arrives, so a session that has begun to speak can be told from one that has not.
+
+    A buffered ``read`` waits until the buffer is full or the process closes the pipe. A host can write a little and then sit, and that
+    has to be visible while it is still sitting. One read from the pipe returns what has arrived, and nothing means the pipe has closed.
+    """
+    chunks = []
+    fd = stream.fileno()
+    while True:
+        try:
+            block = os.read(fd, 65536)
+        except OSError:
+            break
+        if not block:
+            break
+        chunks.append(block)
+        with lock:
+            activity["io"] = time.monotonic()
+            activity["spoke"] = True
+    into[name] = b"".join(chunks)
+
+
+def session(mind, host: str, ask: str, run: str, *, minutes: float, model: str | None = None, stall_minutes: float | None = None, stop=lambda: False) -> Ended:
+    """Start one session, wait for it, and say what became of it. ``stop`` is asked every second whether to end it.
+
+    ``stall_minutes`` ends a session that had already spoken, or written into the mind, and then did neither for that long. It is off when
+    nothing is passed, which is how a session that speaks only at the end is left to finish.
+    """
+    if not supported(host):
+        return Ended(host, "no adapter")
     began = time.monotonic()
     try:
         line = command(mind, host, ask, run, model)
@@ -136,19 +199,33 @@ def session(mind, host: str, ask: str, run: str, *, minutes: float, model: str |
     environment = {**os.environ, "ABIGAIL_ONE_ANSWER": "1"}
     for name in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT"):  # as when this was started from inside a session
         environment.pop(name, None)
+    last_write = _touched(mind)
     try:
         process = subprocess.Popen(line, cwd=place, env=environment, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                    **(_hidden() if WINDOWS else {"start_new_session": True}))
     except OSError as error:
         return Ended(host, "missing", str(error)[:300])
     out: dict[str, bytes] = {}
-    readers = [threading.Thread(target=lambda name=name, stream=stream: out.__setitem__(name, stream.read()), daemon=True)
+    activity = {"io": 0.0, "spoke": False}
+    lock = threading.Lock()
+    readers = [threading.Thread(target=_copy, args=(stream, out, name, activity, lock), daemon=True)
                for name, stream in (("out", process.stdout), ("err", process.stderr))]
     for reader in readers:
         reader.start()
     why = None
     while process.poll() is None:
-        if time.monotonic() - began > minutes * 60:
+        now_m = time.monotonic()
+        fresh = _touched(mind)
+        if fresh > last_write:
+            last_write = fresh
+            with lock:
+                activity["io"] = now_m
+                activity["spoke"] = True
+        with lock:
+            spoke, heard = activity["spoke"], activity["io"]
+        if went_quiet(spoke, now_m - heard if spoke else 0, stall_minutes):
+            why = "stalled"
+        elif now_m - began > minutes * 60:
             why = "time"
         elif stop():
             why = "stopped"

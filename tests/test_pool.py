@@ -195,6 +195,46 @@ def test_ready_ends_a_waiting_that_has_no_object_any_more(at_work):
     assert work.change(task, "ready", "They chose the larch without saying so.", say(mind, "c"))["standing"] == "undertaken"
 
 
+@with_tasks
+def test_what_nothing_takes_up_by_itself_is_looked_at_after_a_while(at_work):
+    mind, _, made, _ = at_work
+    worker.configure(mind, think_a_day=None, own_work_a_day=None)
+    question, work = her_own(mind), tasks.open_tasks(mind)
+    task = suggest(work, "Say what that tree raises", whom=["abigail"], turn=say(mind, "b"), evidence=[question], awaits="a tree is chosen")["task"]
+    assert work.standing(task) == "waiting"
+    one = made()
+    one.session.then = [Ended("claude", tokens=1)]
+    settle(one)
+    assert one.journal.read()["passed"] == {task: 1}  # one session went by, for something else
+    with one.journal.changing() as held:
+        held["passed"][task] = pool.STALE
+    her_own(mind, "Is the old larch hollow?")
+    kind, rows = one.next(worker.settings(mind))
+    assert kind == "weigh" and rows[0]["name"] == task and rows[0]["stands"] == "waiting"
+    one.session.then = [Ended("claude", tokens=1)]
+    one.do((kind, rows), worker.settings(mind))
+    assert "It stands so: waiting. 20 sessions went by." in one.session.asked[-1][1] and "end the waiting" in one.session.asked[-1][1]
+    assert task not in one.journal.read()["passed"]
+
+
+@with_tasks
+def test_work_that_a_host_left_half_done_goes_on(at_work):
+    """A host reached its limit after it had written something down. The task is still open, so the next session goes on with it."""
+    mind, _, made, _ = at_work
+    question = her_own(mind)
+    task = suggest(tasks.open_tasks(mind), "Compare the leaves", whom=["abigail"], turn=say(mind, "Do."), evidence=[question])["task"]
+    worker.configure(mind, own_work_a_day=None, fallback=["codex"])
+
+    def half(ask, run):
+        turn = ask.split("Pass turn '")[1].split("'")[0]
+        tasks.open_tasks(mind).change(task, "reword", "Only the oak is left.", turn=turn, what="Compare the oak leaves")
+        return "limit"
+
+    one = made(half, Ended("codex", tokens=1))
+    settle(one)
+    assert sum(task in ask for _, ask, _ in one.session.asked) == 2
+
+
 # --- at work ---------------------------------------------------------------------------------------------
 
 @with_tasks
