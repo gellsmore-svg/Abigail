@@ -417,6 +417,8 @@ class Cognition:
 
     def _new(self, taken: set[str], recent: int, ended) -> list[tuple]:
         """Matters that nobody has taken up."""
+        from .continuity import relying
+
         found = []
         for row, seen in self._open_matters(recent, ended):  # what is to be reopened waits for its own condition
             if row["key"] in taken or seen["standing"] != "live":
@@ -430,8 +432,10 @@ class Cognition:
             now = self.graph.latest("source", event["key"], self.graph.memory)
             reached = self.graph.bears_on([now], depth=3, limit=8)["items"]
             if reached and not any(f"{now.key}@{now.revision}" in row["about"] for row in self.listing()):
+                rests = [row["key"] for row in relying(self.mind, event["key"])]
                 found.append(((1, 99, 1, self._written(now)), {"do": "begin", "process": "global_coherence", "since": self._written(now), "changed": event["key"], "matter": f"What follows from the change to: {self.graph.title(now)}"[:600], "about": [f"{now.key}@{now.revision}"],
-                                                           "because": "It was put otherwise, and other things may bear on it."}))
+                                                           **({"relied_on": rests} if rests else {}), "because": "It was put otherwise, and " + (f"{len(rests)} rest{'s' if len(rests) == 1 else ''} on how it was put before: {', '.join(rests[:6])}." if rests else "other things may bear on it.")}))
+        found += self._bereft(taken)
         for key in self.store.keys("source", SCOPE):
             if key.startswith("exam-"):
                 held = self._kept(key)[1]
@@ -440,6 +444,24 @@ class Cognition:
                     found.append(((1, 98, 1, (at := (held["rounds"] or [{}])[-1].get("at") or "")), {"do": "begin", "process": "recursive_assumption_scrutiny", "since": at or None, "matter": held["request"]["matter"][:600], "about": about,
                                                    "because": f"The examination {key} was begun and is not finished."}))
         found += self._unplaced(taken)
+        return found
+
+    def _bereft(self, taken) -> list[tuple]:
+        """What Abigail concluded from something that was withdrawn since. It may still hold on other grounds, and somebody has to look."""
+        from .continuity import relying
+
+        with self.store.indexed() as index:
+            gone = [key for key, _, withdrawn in index.moved() if withdrawn]
+        rests: dict[str, dict] = {}
+        for key in gone:
+            for row in relying(self.mind, key):
+                if row["attribution"] == "self" and row["key"] not in taken:
+                    rests.setdefault(row["key"], row)
+        found = []
+        for key, row in rests.items():
+            now = self.graph.latest("source", key, self.graph.memory)
+            found.append(((1, 99, 1, self._written(now)), {"do": "begin", "process": "recursive_assumption_scrutiny", "since": self._written(now), "matter": f"Whether this still holds without something it rested on: {row['statement']}"[:600],
+                                                       "about": [f"{key}@{now.revision}"], "relied_on": [key], "because": f"It rested on {row['revised']}, which was withdrawn."}))
         return found
 
     def _written(self, ref) -> str:

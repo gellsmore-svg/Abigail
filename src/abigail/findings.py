@@ -7,6 +7,10 @@ that only they can settle. That is a judgement, and she makes it in the session 
 It goes to the conversation in which it will be used, and not to the one that its oldest ground came from: where it was asked, or where the
 mistaken thing was told, or else the latest one about it in which a person speaks. It is told in full once. Whatever she keeps for later is
 brought by the answer to the next conversation about the same. Nothing is told anywhere that rests on something which may not go there.
+
+A finding is no second record of what is understood. It says of memories, each as it was worded then, to whom they matter and why, and what is
+told is told of them. When one of them has been put otherwise or withdrawn since, the finding is not told any more: what is understood now is
+what counts, and Abigail can say anew whether that is worth telling.
 """
 
 from __future__ import annotations
@@ -39,6 +43,34 @@ def _save(mind, key: str, data: dict) -> None:
     tz, engine = mind.open()
     with engine.edit(ADMIN, engine.revision(ADMIN, SCOPE)) as change:
         change.source(key, SCOPE, json.dumps(data, ensure_ascii=False, sort_keys=True), prior=retention._latest(tz, engine, ADMIN, SCOPE, "source", key))
+
+
+def stands(mind, row: dict) -> bool:
+    """Whether everything that a finding is told of still says what it said then."""
+    from .attention import read
+    from .interactive import ADMIN
+
+    now = {one["key"]: one for one in read(mind, row["memories"])}
+    if set(now) != set(row["memories"]):
+        return False
+    tz, engine = mind.open()
+    return all(now[key]["revision"] == then or now[key]["statement"] == retention._body(engine, ADMIN, tz.Ref("source", retention._record_key(key), then))["statement"]
+               for key, then in (row.get("stood") or {}).items())
+
+
+def tellings(mind) -> dict[str, list[dict]]:
+    """What was to be told of each memory, by the exact revision it was told of: why, and in which files it was told. None are named if it is still kept."""
+    rows = _all(mind)
+    if not rows:
+        return {}
+    from . import briefing
+
+    files, found = {row["id"]: row["file"] + ".md" for row in briefing.sent(mind)}, {}
+    for row in rows:
+        for key in row["memories"]:
+            name = f"{key}@{row['stood'][key]}" if key in row.get("stood", {}) else key
+            found.setdefault(name, []).append({"finding": row["id"], "why": WHY[row["why"]], "in": [files.get(one["briefing"], one["briefing"]) for one in row["told"]]})
+    return found
 
 
 # --- where it belongs --------------------------------------------------------------------------------
@@ -103,7 +135,7 @@ def keep(mind, turn: str, finding: str, why: str, question: str, changes: str, h
         name = "finding-" + hashlib.sha256(json.dumps([data["finding"], sorted(keys)]).encode()).hexdigest()[:16]
         if any(row["id"] == name for row in _all(mind)):
             return {"status": "kept already", "finding": name}
-        _save(mind, name, {**data, "memories": keys, "conversation": where, "run": visible.get("run"), "at": exchange._now(), "told": []})
+        _save(mind, name, {**data, "memories": keys, "stood": held, "conversation": where, "run": visible.get("run"), "at": exchange._now(), "told": []})
     if where is None:
         return {"status": "kept", "finding": name, "note": "No conversation is about this. It is brought by the answer to the next one that is."}
     chosen, row = settings(mind), next(row for row in exchange.conversations(mind) if row["key"] == where)
@@ -116,7 +148,7 @@ def keep(mind, turn: str, finding: str, why: str, question: str, changes: str, h
 
 def of_run(mind, run: str) -> list[dict]:
     """What a session asked to have told now."""
-    return [row for row in _all(mind) if row["run"] == run and row["why"] != "later" and not row["told"] and row["conversation"]]
+    return [row for row in _all(mind) if row["run"] == run and row["why"] != "later" and not row["told"] and row["conversation"] and stands(mind, row)]
 
 
 def about(mind, key: str, came: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -126,7 +158,7 @@ def about(mind, key: str, came: list[dict]) -> tuple[list[dict], list[dict]]:
     named = {relation["exchange"] for relation in exchange.loaded(mind, key)["relations"]}
     follows = {exchange_format.key(name) for name in named} | {row["answers"] for name in named if (row := exchange._kept(*mind.open(), name) if retention.KEY.fullmatch(name) else None) and row.get("answers")}
     near = {row["key"] for row in came} | {ref[1] for row in came for ref in [*(ref for _, ref in row["relates"]), *row["grounds"]]}
-    bearing = [row for row in rows if row["conversation"] in {key, *follows} or near & set(row["memories"])]
+    bearing = [row for row in rows if (row["conversation"] in {key, *follows} or near & set(row["memories"])) and stands(mind, row)]
     return [row for row in bearing if not row["told"]][:MOST], [row for row in bearing if row["why"] == "corrects" and row["told"] and key not in {one["conversation"] for one in row["told"]}][:MOST]
 
 
@@ -134,7 +166,7 @@ def shown(rows: list[dict], elsewhere: list[dict], bounds) -> list[dict]:
     """How findings stand in what is sent. One that rests on something which may not go there is left out."""
     may = [row for row in rows if not any(bounds.stays(key) for key in row["memories"]) and not any(bounds._repeats(row[name]) for name in ("finding", "question", "changes") if row.get(name))]
     also = [row for row in elsewhere if not any(bounds.stays(key) for key in row["memories"])]
-    return [{"id": row["id"], "finding": row["finding"], "why_now": WHY[row["why"]], **{name: row[name] for name in ("question", "changes", "how_sure", "not_checked", "asks") if name in row}, "found_on": row["at"][:10], "rests_on": row["memories"],
+    return [{"id": row["id"], "finding": row["finding"], "why_now": WHY[row["why"]], **{name: row[name] for name in ("question", "changes", "how_sure", "not_checked", "asks") if name in row}, "found_on": row["at"][:10], "rests_on": [f"{key}@{row['stood'][key]}" if key in row.get("stood", {}) else key for key in row["memories"]],
              "whose": "Abigail’s own work. Nobody else has agreed to it."} for row in may] + [
         {"id": row["id"], "finding": row["finding"], "told_in_full_in": row["told"][0]["briefing"]} for row in also]
 

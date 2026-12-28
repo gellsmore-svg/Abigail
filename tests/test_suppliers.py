@@ -95,3 +95,22 @@ def test_an_update_that_would_lose_sight_of_tasks_changes_nothing(tmp_path, monk
     with pytest.raises(ValueError, match="has tasks.*Nothing was changed"):
         everyday.setup(mind)
     assert mind.profile.read_text() == "{}"
+
+
+def test_the_revision_of_a_checkout_is_read_as_git_gives_it(tmp_path):
+    """It is asked each time that a mind is opened. On Windows a process for each cost more than the work itself."""
+    import subprocess
+
+    def git(*words, at=tmp_path / "one"):
+        return subprocess.check_output(["git", "-C", str(at), "-c", "user.name=t", "-c", "user.email=t@example.org", *words], text=True, stderr=subprocess.PIPE).strip()
+
+    (tmp_path / "one").mkdir()
+    git("init", "-q", "-b", "main")
+    git("commit", "-q", "--allow-empty", "-m", "first")
+    for step in (["commit", "-q", "--allow-empty", "-m", "second"], ["checkout", "-q", "--detach", "HEAD~1"], ["checkout", "-q", "main"]):
+        git(*step)
+        assert suppliers._checked_out(tmp_path / "one") == suppliers.at(tmp_path / "one") == git("rev-parse", "HEAD")
+    git("worktree", "add", "-q", "--detach", str(tmp_path / "two"))
+    assert suppliers._checked_out(tmp_path / "two") == git("rev-parse", "HEAD", at=tmp_path / "two")
+    git("pack-refs", "--all")
+    assert suppliers._checked_out(tmp_path / "one") is None and suppliers.at(tmp_path / "one") == git("rev-parse", "HEAD")

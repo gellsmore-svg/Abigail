@@ -63,7 +63,7 @@ abigail exchange automatic --no-limits   # whenever something is open, with no l
 A session on one matter took one and a half to two minutes in trials, and 250,000 to 410,000 tokens as the hosts count them, most of them read from a cache. Start with a small number, or set no limit if you want her to go on.
 
 Without limits she goes on until each open matter was worked on and nothing about it has changed. What your AI host allows still holds: when it is used up she waits, and tries again within the hour. That is the
-same allowance that you use yourself. A session is still ended after `--minutes`, and after three failures in a row she waits longer each time.
+same allowance that you use yourself. A session is still ended after `--minutes`, and after three failures in a row she waits longer each time. A conversation that arrives is not held up by that.
 
 ## What goes first
 
@@ -87,6 +87,12 @@ Then this is the order. An answer that is owed goes out at once, since it takes 
 
 **Nothing waits for ever.** Each time something that came later is put ahead, that is counted. After five times, a session looks at it again and decides. There is one such session in every ten at most. If nobody decides, it goes next after ten.
 Work that nothing takes up by itself, such as a task that waits for something, is looked at in the same way after twenty sessions, in case what it waits for has happened in another way.
+
+**What is expected of somebody.** Abigail can note that something will come from a person or another assistant: what, from whom, what would be enough, what waits for it, and when to look again. That is no evidence. It says nothing for a claim that it was expected, and nothing against one that it has not come.
+Only what was then really said is kept as evidence, and the expectation is met by naming it. Other work goes on in the meantime. A conversation that may bring what other work cannot go on without goes before other new ones, and an expectation whose time has passed is looked at once.
+
+**What rests on what was put otherwise.** When a conclusion is put otherwise or withdrawn, what was concluded from it is named and offered for another look, before matters on which nothing rests. It is not changed by itself. Only a recorded ground counts for this.
+Something that is merely about the same is shown as a connection, and is not taken for a dependency.
 
 ```bash
 abigail waiting                  # all that waits, in the order in which it would be taken up, and why. No model is used

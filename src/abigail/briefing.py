@@ -287,7 +287,7 @@ def _weight(row: dict) -> tuple:
     return (0 if row["kind"] in CLASH else 1 if row["kind"] in OPEN else 2 if row["attribution"] == "self" else 3, row["retained_at"])
 
 
-def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), whole: bool = False, only: list[dict] | None = None) -> dict:
+def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), whole: bool = False, only: list[dict] | None = None, further: bool = False) -> dict:
     """What there is to say to one place about one conversation from there. Nothing is sent or kept.
 
     It is what came of the conversation and what that is directly tied to, without what was said there before and without what has to stay.
@@ -351,6 +351,11 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), who
     data["no_longer"] = [{"memory": name, "why": "withdrawn. Do not rely on it any more"} for name in gone]
     if left:
         data["more"] = f"{left} more did not fit. A briefing about a narrower subject can hold them."
+    if only is None and not further and open_here:
+        from .continuity import meanwhile
+
+        if seen := meanwhile(mind, to, key, bounds, set(here)):
+            data["meanwhile"] = seen
     something = bool(fresh or work or gone or meanings or found) if only is None else bool(found)
     if not something:
         data["acknowledgement"] = (
@@ -387,7 +392,7 @@ def send_answer(mind, key: str, *, returns: str = EXCHANGED, without=(), further
     if further or not answered(mind, row):
         _follow(mind)
         with exclusive_lock(mind.home / "authority.lock"):
-            made = answer(mind, to, key, returns=returns, without=without, whole=whole, only=only)
+            made = answer(mind, to, key, returns=returns, without=without, whole=whole, only=only, further=further)
             if further and not made["something"]:
                 return None
             data = made["briefing"]
@@ -510,6 +515,11 @@ def written(data: dict) -> str:
     part("No longer", data.get("no_longer", []), lambda row: [f"- `{row.get('memory') or row.get('task')}`: {row['why']}"])
     if "more" in data:
         lines += ["", data["more"]]
+    if seen := data.get("meanwhile"):
+        lines += ["", "## Meanwhile", "", f"{seen['developments']} other developments since {seen['since'][:16].replace('T', ' ')} UTC, when they were last here, are not said here. They can be looked up in {exchange.OUTBOX}/{seen['where']}."]
+        if seen["bearing_on_this"]:
+            lines += ["These bear on this conversation" + (f", {len(seen['bearing_on_this'])} of {seen['bearing_in_all']}" if seen["bearing_in_all"] > len(seen["bearing_on_this"]) else "") + ":", "",
+                      *(f"- {row['says']} *(`{row['id']}`, in {row['in_file']})*" for row in seen["bearing_on_this"])]
     lines += ["", "## To answer", "", f"Write a conversation file as {exchange.GUIDE} says, with `\"relations\": [{{\"relation\": \"responds_to\", \"exchange\": \"{data['id']}\"}}]`, and save it in {exchange.INBOX}. "
               "Put the keys it is about in `refs`."]
     return "\n".join(lines) + "\n"

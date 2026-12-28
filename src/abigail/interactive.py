@@ -667,9 +667,11 @@ class LocalMind:
         from . import (
             agenda,
             cognition,
+            continuity,
             enquiry,
             everyday,
             exchange,
+            expected,
             findings,
             graph,
             pool,
@@ -689,8 +691,12 @@ class LocalMind:
             declared, handled = exchange.tools(capability, self, run)
             tools.extend(declared)
             handlers.update(handled)
+        if not read_only and retention.settings(self).get("enabled"):
+            declared, handled = continuity.tools(capability, self)
+            tools.extend(declared)
+            handlers.update(handled)
         if not read_only and retention.settings(self).get("enabled") and tasks.root(self):
-            for part in (tasks, pool):
+            for part in (tasks, pool, expected):
                 declared, handled = part.tools(capability, self)
                 tools.extend(declared)
                 handlers.update(handled)

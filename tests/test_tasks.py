@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from abigail import controls, interactive, refs, retention, tasks
+from abigail import continuity, controls, interactive, refs, retention, tasks
 from abigail.interactive import LocalMind
 
 ROOTS = {name: os.environ.get(f"ABIGAIL_M2_{name}_ROOT") for name in ("TIRZAH", "KETURAH", "JETHRO")}
@@ -139,6 +139,7 @@ def test_changed_understanding_brings_finished_work_back_as_a_question(mind):
     turn = say(mind, "Correction: the water main goes off in April.")
     retention.retain(mind, "The water main goes off in April.", "experience", "speaker", {"dissonance": "The plan assumed June."},
                      turn=turn, quote="the water main goes off in April", supersedes=main)
+    assert any(row["key"] == plan and row["revised"] == main and row["evidence"] is False for row in continuity.to_look_at_again(mind))  # named from the record, before anything is asked again
     assert first in work.catch_up()  # reached through what was inferred from it
     shown = work.describe(first)
     assert shown["standing"] == "to reconsider" and "goes off in April" in shown["reconsider_because"][0]

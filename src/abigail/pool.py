@@ -5,7 +5,7 @@ goes first is one question for all of them: what is lost, and for whom, if this 
 is, how much rests on it and how strongly it was put do not answer that by themselves.
 
 What is known without judging is taken from the record: whether a person waits, whether somebody asked for it, whether other work cannot go
-on, whether anybody has read it. What it means, Abigail judges, as a comparison of two things in words or as a decision about one. No score
+on, whether something that she relies on was put otherwise, whether anybody has read it. What it means, Abigail judges, as a comparison of two things in words or as a decision about one. No score
 is kept or computed. A comparison moves only the two that it is about: the second waits for the first, and the first takes the place that the
 second had. Everything else stays where it was.
 
@@ -26,6 +26,7 @@ from .files import exclusive_lock, read_json
 
 SCOPE = "order"
 WAITS, ASKED, NEEDED, UNREAD = "a person waits for an answer", "a person asked for it", "other work cannot go on without it", "nobody has read it yet"
+RELIED = "something that she relies on was put otherwise"
 IN_A_ROW = 3  # so many times a waiting person goes first while other work waits too, and then one of the others has its turn
 PASSED = 5  # so many that came later were put ahead, and it is looked at again
 STALE = 20  # the same for work that is held back, as by something it waits for: does it still?
@@ -294,12 +295,14 @@ class Order:
 
 # --- what is known without judging -----------------------------------------------------------------
 
-def of_conversation(mind, row: dict, action: tuple, now: float) -> Item:
-    """Somebody waits if a person speaks in it. Otherwise it is only known that nobody has read it."""
+def of_conversation(mind, row: dict, action: tuple, now: float, expected=()) -> Item:
+    """Somebody waits if a person speaks in it. Otherwise it is only known that nobody has read it, and perhaps that it may bring what other work needs."""
+    from .expected import may_bring
+
     held = exchange.loaded(mind, row["key"])
     people = {one["id"] for one in held["participants"] if one["role"] == "human"}
-    waits = any(one["by"] in people for one in held["contributions"])
-    return Item("read", row["key"], row["title"] or row["id"], when(row["imported_at"], now), action, facts={WAITS: "A person speaks in it."} if waits else {UNREAD: ""})
+    waits, brings = any(one["by"] in people for one in held["contributions"]), may_bring(mind, row["key"], [one for one in expected if one["holds_up"]])
+    return Item("read", row["key"], row["title"] or row["id"], when(row["imported_at"], now), action, facts={**({WAITS: "A person speaks in it."} if waits else {UNREAD: ""}), **({NEEDED: brings[0]["what"]} if brings else {})})
 
 
 def facts_of(work: tasks.Tasks, task: str, seen: frozenset = frozenset()) -> dict[str, str]:
@@ -317,7 +320,8 @@ def since_of(work: tasks.Tasks) -> dict[str, str]:
 
 
 def of_task(work: tasks.Tasks, task: str, action: tuple, since: dict[str, str], now: float) -> Item:
-    return Item("work", task, work.wording(task), when(since.get(task) or work.held["tasks"][task]["created_at"], now), action, facts=facts_of(work, task))
+    again = {RELIED: "What its result rested on has changed."} if work.standing(task) == "to reconsider" else {}
+    return Item("work", task, work.wording(task), when(since.get(task) or work.held["tasks"][task]["created_at"], now), action, facts=facts_of(work, task) | again)
 
 
 def of_matter(mind, matter: dict, name: str, action: tuple, now: float) -> Item:
@@ -329,6 +333,8 @@ def of_matter(mind, matter: dict, name: str, action: tuple, now: float) -> Item:
     owner = read_json(mind.profile).get("participant")
     if matter.get("asked_by") and (owner is None or matter["asked_by"].casefold() == owner.casefold()):
         facts[ASKED] = matter["matter"]
+    if matter.get("relied_on"):
+        facts[RELIED] = f"{len(matter['relied_on'])} rest on how it was put before."
     return Item("think", name, matter["matter"], when(matter.get("since"), now), action, names, facts)
 
 

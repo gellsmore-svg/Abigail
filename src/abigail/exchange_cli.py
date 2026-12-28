@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import sys
 
-from . import briefing, exchange, exchange_format, unattended, worker
+from . import briefing, digest, exchange, exchange_format, unattended, worker
 
 STATES = {"new": "new, not taken in yet", "imported": "imported now", "here": "here already", "older": "an older revision", "waiting": "still arriving", "refused": "refused"}
 
@@ -68,7 +68,11 @@ def commands(actions) -> None:
         (["--beyond"], {"action": "store_true", "help": "Look further back than the usual twelve weeks. What is there is kept either way."}),
         (["--conversation"], {"help": "Go on from one conversation, by its id or key, when that names one conversation."}),
         (["--participant"], {"help": "Go on from one person, by their id or name, when that names one person."}),
-        (["--application"], {"help": "Go on from one connecting application, as ChatGPT or ChatGPT/mobile voice, when that names one."}))
+        (["--application"], {"help": "Go on from one connecting application, as ChatGPT or ChatGPT/mobile voice, when that names one."}),
+        (["--since"], {"metavar": "NAME", "help": "What has changed since this person was last taken in, by their name or id, including older changes that bear on those conversations."}),
+        (["--about"], {"metavar": "KEY", "help": "The whole course of one understanding: every wording, what rests on it, where it was told and what became of that."}),
+        (["--limit"], {"default": str(digest.SHOWN), "help": f"How many developments are written out. Usually {digest.SHOWN}, and none is no limit. What is left out is counted."}),
+        (["--send"], {"action": "store_true", "help": "Bring what stands in the connected folders up to date now. While it runs by itself, this happens by itself."}))
     add("worker", "Do the work in this terminal, until Ctrl-C. 'start' does the same out of sight.", machine=False)
     add("status", "The folders, what waits in them, what was taken in and what was sent.")
     add("inbox", "Look at what waits, and change nothing.")
@@ -144,6 +148,7 @@ def _by_itself(found: dict) -> list[str]:
              f"  With {unattended.CALLED[chosen['host']]}" + (f", or else {' or '.join(unattended.CALLED[name] for name in chosen['fallback'])}" if chosen["fallback"] else "")
              + (f". An answer holds {'what was exchanged there' if chosen['returns'] == 'exchanged' else 'what was exchanged there and what is directly tied to it'}." if chosen["answer"] else ". No answer is sent."),
              *_limits(found["allowances"]),
+             *(f"  What came of her work: {row['developments']:,} developments stand in {row['exchange']}, last written {row['last_written'][:16].replace('T', ' ')}. {row['look']} is the usual look." for row in found.get("developments", [])),
              "  Starts when you sign in: " + ("yes" if found["at_login"] else "no")]
     if found.get("quiet") == "no host":
         lines.append("  No host can take this just now. It is tried again when that wait is over.")
@@ -381,15 +386,31 @@ def execute(mind, args) -> None:
         found = worker.status(mind)
         return tell(found["sessions"], _log(found))
     if action == "digest":
-        from . import digest
+        from . import continuity
 
+        if args.limit != "none" and not (args.limit.isdigit() and int(args.limit)):
+            raise ValueError("--limit is a number from 1 upward, or none.")
+        limit = None if args.limit == "none" else int(args.limit)
+        if args.send:
+            _only(mind, None if len(exchange.endpoints(mind)) < 2 else next(iter(exchange.endpoints(mind))))
+            done = [continuity.publish(mind, name) for name in exchange.endpoints(mind)]
+            return tell(done, "\n".join(f"{row['exchange']}: {row['status']}." + (f" {row['why']}" if "why" in row else f" {row['developments']} developments, {row['new']} new.") + (f" {row['look']}" if "look" in row else "") for row in done))
+        if args.about:
+            found = continuity.look_back(mind, about=args.about)
+            return tell(found, "\n".join([*(f"{row['at']}  {row['development']}" for row in found["course"]), *(f"Rests on how it was put before: {row['key']} {row['statement']}" for row in found["rests_on_how_it_was_put_before"]),
+                                          "Written: " + (", ".join(f"{row['exchange']}, {row['file']}, number {row['n']}" for row in found["became"]["in"]) or "in no folder") + ". There: " + (", ".join(found["became"]["delivered"]) or "no") +
+                                          ". Looked at: " + (", ".join(f"{row['conversation']} ({row['by']})" for row in found["became"]["inspected"]) or "not known") + ". Taken up: " + (", ".join(row["key"] for row in found["became"]["integrated"]) or "not seen") + ".",
+                                          found["became"]["note"]]))
+        if args.since:
+            found = continuity.since(mind, args.since)
+            return tell(found, continuity.written_since(found, limit))
         if args.conversation or args.participant or args.application:
             found = digest.continuation(mind, conversation=args.conversation, participant=args.participant, application=args.application)
         elif args.preceding:
             found = digest.preceding(mind, days=args.days, before=args.ending, beyond=args.beyond)
         else:
             found = digest.activity(mind, days=args.days, ending=args.ending, beyond=args.beyond)
-        return tell(found, digest.written(found))
+        return tell(found, digest.written(found, limit))
     if action == "show":
         if args.name.startswith("brief-"):
             found = briefing.content(mind, args.name)

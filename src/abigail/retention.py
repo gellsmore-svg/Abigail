@@ -681,10 +681,10 @@ follows and what is open, and leave out the machinery. When asked to inspect, sh
 
 def guidance(mind, *, afterwards: bool = False) -> str:
     """The standing guidance for a host session. ``afterwards`` is for a host that asks for retention after the answer."""
-    from . import agenda, cognition, enquiry, exchange, graph, pool, scrutiny, tasks
+    from . import agenda, cognition, continuity, enquiry, exchange, expected, graph, pool, scrutiny, tasks
 
     domain = settings(mind).get("domain") or "(retention not enabled)"
     thinking = graph.GUIDANCE + (cognition.GUIDANCE + scrutiny.GUIDANCE if cognition._root(mind) else "") + MODES
     return GUIDANCE.format(domain=domain) + (AFTERWARDS if afterwards else BEFORE) + RECIPIENT + thinking + (
-        tasks.GUIDANCE + pool.GUIDANCE if tasks.root(mind) else "") + (enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "") + (
+        tasks.GUIDANCE + pool.GUIDANCE + expected.GUIDANCE if tasks.root(mind) else "") + continuity.GUIDANCE + (enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "") + (
         exchange.GUIDANCE if exchange.endpoints(mind) else "")

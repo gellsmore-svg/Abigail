@@ -8,13 +8,13 @@ direction for Abigail and for its integration with its suppliers.
 ## Where it stands
 
 Abigail holds relationships as things with their own meaning and history, examines what every side of a dissonance takes for granted, thinks matters through over several sessions and models, and asks a
-person only after doing her own work. [Meaning and thinking](docs/meaning-and-thinking.md) says how. The [M5.0 report](evidence/2026-12-28-m50/REPORT.md) says what that was shown to do, and what
+person only after doing her own work. All that waits is one pool, and what comes of the work is one account that can be read at this computer and, in the folder of an exchange, by other assistants. [Meaning and thinking](docs/meaning-and-thinking.md) says how. The [M5.0 report](evidence/2026-12-28-m50/REPORT.md) says what that was shown to do, and what
 it was not. The [M4.2 report](evidence/2026-12-27-m42/REPORT.md) covers conversations held elsewhere, and the [M4.0 report](evidence/2026-12-25-m40/REPORT.md) the package.
 The [product model](TRACEABILITY.md) says what Abigail is for. Its [open questions](meta/open-questions.md) need a person's answer.
 
 ## Next
 
-1. **Bring a mind that is in use to this version** once its owner is ready, from a backup, as the report describes. Until then it stays on 0.6.1.
+1. **Bring a mind that is in use to this version** once its owner is ready, from a backup, as the report describes. Then see whether what Abigail works out by herself is found and used by the people and assistants who read the folder.
 2. **See whether the thinking is any good.** Allow a session or two a day on one real domain. Read what came of each, and note with `abigail report` what was shallow, uneven or not worth its tokens.
 3. **See whether what is asked of people got better**, and what is still asked that Abigail could have found out.
 4. **Watch the web grow.** Whether it stays findable at thousands of things, whether examinations leave more premises than anybody needs, and whether kinds and domains help.

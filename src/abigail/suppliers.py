@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 from functools import lru_cache
 from importlib.resources import files
@@ -48,7 +49,21 @@ def at(root: Path) -> str:
     seal = root / SEAL
     if seal.is_file():
         return json.loads(seal.read_text(encoding="utf-8"))["revision"]
-    return subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True, timeout=30, stderr=subprocess.PIPE).strip()
+    return _checked_out(root) or subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True, timeout=30, stderr=subprocess.PIPE).strip()
+
+
+def _checked_out(root: Path) -> str | None:
+    """The commit that a checkout names itself, or None if only Git can tell. A process of its own for each opening of a mind would cost more than all the rest."""
+    place = root / ".git"
+    try:
+        if place.is_file():  # a worktree says where its own part is
+            place = root / place.read_text(encoding="utf-8").removeprefix("gitdir:").strip()
+        named = (place / "HEAD").read_text(encoding="utf-8").strip()
+        if named.startswith("ref: refs/heads/") and ".." not in named:
+            named = (place / named.removeprefix("ref: ")).read_text(encoding="utf-8").strip()  # where it is there, it goes before any packed one
+    except OSError:
+        return None
+    return named if re.fullmatch(r"[0-9a-f]{40}", named) else None
 
 
 def state(root: Path) -> tuple[str, bool]:
