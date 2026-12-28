@@ -37,6 +37,11 @@ from . import (
     worker,
 )
 from .attention import attend, lately, read
+from .cognition import Cognition
+from .cognition import _root as cognition_root
+from .graph import Graph
+from .scrutiny import Examinations
+from .self_description import SelfDescription
 
 SCHEMA = "abigail.view.v1"
 OWNERS = ("abigail", "jethro", "mahalath")
@@ -210,6 +215,46 @@ class View:
         return [{"ref": refs.of(self.mind, "memory", key, number), "at": body["retained_at"], "says": body["statement"],
                  "state": "withdrawn" if body.get("withdrawn") else "held now" if number == latest else "held earlier"} for number, body in bodies]
 
+    # --- the web of meaning -------------------------------------------------------------
+
+    def graph(self, ref: str = "", find: str = "", follow: str = "", as_of: str = "") -> dict:
+        """The catalogue, one thing with what it is related to and how that came about, or what shares words with a search."""
+        graph = Graph(self.mind)
+        found = graph.look(ref or None, find or None, history=bool(ref), follow=bool(ref) or bool(follow), as_of=as_of or None)
+        return self._with_refs(graph, found)
+
+    def _with_refs(self, graph, found):
+        """The same, with a reference for each key, so that it can be opened."""
+        if isinstance(found, list):
+            return [self._with_refs(graph, row) for row in found]
+        if not isinstance(found, dict):
+            return found
+        given = {name: self._with_refs(graph, value) for name, value in found.items()}
+        key = found.get("key") or found.get("relationship")
+        if isinstance(key, str) and "@" in key:
+            given["ref"] = navigation.Navigator(self.mind)._full(key)
+        return given
+
+    def mind_itself(self, part: str = "measures", since: str = "", until: str = "") -> dict:
+        """What this mind holds, can do, and how it changed, counted from its own records."""
+        found = SelfDescription(self.mind).describe(part, since or None, until or None)
+        return self._with_refs(Graph(self.mind), found) if part in ("changes", "sample") else found
+
+    def thinking(self) -> dict:
+        """What Abigail thinks about by herself: what is under way, what waits, what came of it, and what goes before what."""
+        thinking, examined = Cognition(self.mind), Examinations(self.mind)
+        rows = []
+        for row in thinking.listing()[:60]:
+            seen = thinking.find(row["id"])
+            rows.append({"ref": refs.of(self.mind, "undertaking", row["id"]), **{name: seen.get(name) for name in ("matter", "process", "state", "found", "next", "open_branches", "resting", "end", "worked_on_by")},
+                         "task": refs.of(self.mind, "task", seen["task"], service="jethro") if seen.get("task") else None})
+        work = self._tasks()
+        order = work.order() if work else None
+        for row in [one for group in (order or {}).get("groups", []) for one in group]:
+            row["ref"] = refs.of(self.mind, "task", row["task"], service="jethro")
+        return {"undertakings": rows, "to_go_on_with": thinking.pending(20) if cognition_root(self.mind) else [], "processes": thinking.processes() if cognition_root(self.mind) else [], "order": order,
+                "examinations": [{**row, "ref": refs.of(self.mind, "examination", row["examination"].partition("@")[0])} for row in examined.listing()], "a_day": worker.settings(self.mind)["think_a_day"]}
+
     def around(self, ref: str, depth: int = 2, limit: int = 60) -> dict:
         """What lies within a few steps, each with the way there. It says when something was left out."""
         self._tasks()
@@ -268,7 +313,7 @@ class View:
     def arrange(self, settings: str) -> dict:
         """Change how it goes by itself, given as JSON. What is not named stays."""
         settings = json.loads(settings)
-        allowed = ("on", "host", "fallback", "answer", "returns", "never", "sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day")
+        allowed = ("on", "host", "fallback", "answer", "returns", "never", "sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day")
         if not isinstance(settings, dict) or set(settings) - set(allowed):
             raise ValueError("Only these can be set here: " + ", ".join(allowed))
         worker.configure(self.mind, **settings)
@@ -294,7 +339,7 @@ class View:
 
 ANSWERS = {"accept": "undertake", "decline": "decline", "later": "defer", "begin": "begin", "done": "done", "enough": "realised",
            "still enough": "still enough", "release": "release", "that was misread": "misread"}
-OPS = ("hello", "understanding", "work", "look", "around", "answer", "correct", "report", "exchange", "take_in", "brief", "send", "steer", "arrange")
+OPS = ("hello", "understanding", "work", "look", "around", "answer", "correct", "report", "exchange", "take_in", "brief", "send", "steer", "arrange", "graph", "mind_itself", "thinking")
 
 
 def respond(view: View, line: str) -> dict:

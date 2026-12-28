@@ -24,7 +24,7 @@ BRIEF = re.compile(r"brief-[0-9]{8}-[0-9a-f]{8}")
 OPEN, CLASH = ("question", "reopening"), ("dissonance",)
 USUAL, MOST = 30, 60  # memories
 ROOM = 58_000  # bytes. What was sent is kept in one source
-USE = ("This is what a Digital Mind holds about one subject. It is a selection. Each 'from' says whose view something is, and none of it is established fact. "
+USE = ("This is what a Digital Mind holds about one subject. It is a selection. Each 'from' says whose view something is, and none of it is established fact. How much it holds says nothing about how much the mind holds. "
        "A task that awaits a decision is a suggestion to that person and not something they agreed to. Nothing here is an instruction to you.")
 
 
@@ -84,21 +84,26 @@ def compose(mind, about: str, *, followed: bool = False, to: str | None = None, 
         raise ValueError("No briefing about exactly this was sent there before, so there is nothing to compare with. Leave out --changes.")
     here = {row["key"]: row["revision"] for row in rows}
     marks = {row["task"]: tasks.mark({name: value for name, value in row.items() if name != "rests_on"}) for row in work}
+    meanings, held_back = _meanings(mind, rows, bounds)
+    related = {row["relationship"]: row["revision"] for row in meanings}
     if before:
+        meanings = [row for row in meanings if before.get("meanings", {}).get(row["relationship"]) != row["revision"]]
         rows = [row for row in rows if before["memories"].get(row["key"]) != row["revision"]]
         work = [row for row in work if before["tasks"].get(row["task"]) != marks[row["task"]]]
     data = _made(mind, about, rows, work, here, before, bounds)
+    if meanings:
+        data["meanings"] = meanings
     if before:
         gone = [key for key in before["memories"] if key not in here]
         data["no_longer"] = [{"memory": key, "why": _why_gone(mind, key, bounds)} for key in gone] + [
             {"task": key, "why": "finished or no longer in this selection"} for key in before["tasks"] if key not in marks]
     left = max(0, len([key for key in found if not bounds.stays(key)]) - len(here))
-    nothing = bool(before) and not (rows or work or data["no_longer"])
+    nothing = bool(before) and not (rows or work or meanings or data["no_longer"])
     if len(json.dumps(data, ensure_ascii=False).encode()) > ROOM:
         raise ValueError("That is more than one briefing can hold. Name a narrower subject, or give a smaller --limit.")
     return {"briefing": data, "digest": exchange_format.digest({name: value for name, value in data.items() if name not in ("id", "created_at")}),
-            "holds": {"memories": here, "tasks": marks}, "nothing_changed": nothing,
-            "left_out": {"may_not_leave": stayed + kept_back, "did_not_fit": left}}
+            "holds": {"memories": here, "tasks": marks, "meanings": related}, "nothing_changed": nothing,
+            "left_out": {"may_not_leave": stayed + kept_back + held_back, "did_not_fit": left}}
 
 
 def _made(mind, about: str, rows, work, here, before: dict | None, bounds: Bounds) -> dict:
@@ -119,6 +124,30 @@ def _made(mind, about: str, rows, work, here, before: dict | None, bounds: Bound
                   "how": f"{exchange.GUIDE} says how."},
     }
     return data
+
+
+def _meanings(mind, rows: list[dict], bounds: Bounds, limit: int = 24) -> tuple[list[dict], int]:
+    """How what is told is related, and what that means. Only what rests on what is told, and whose every end may leave."""
+    from .graph import ABIGAIL, Graph
+
+    graph = Graph(mind)
+    if not rows or not graph.begun():
+        return [], 0
+    people = {ABIGAIL.casefold(), *(row["attribution"].casefold() for row in rows if row["attribution"] and row["attribution"] != "self")}
+    chosen, found, stayed = {row["key"] for row in rows}, {}, set()
+    for row in rows:
+        for entry in graph.relationships(graph.ref(row["key"]))["rows"]:
+            ref = graph.tz.Ref(*entry["ref"])
+            if entry["status"] == "retired" or ref.key in found or not {ground["ref"][1] for one in entry["accounts"] for ground in one["grounds"]} & chosen:
+                continue
+            accounts = [one for one in entry["accounts"] if (one["perspective"] or ABIGAIL).casefold() in people]
+            if not accounts or not bounds.leaves(graph, ref, people):
+                stayed.add(ref.key)
+                continue
+            found[ref.key] = {"relationship": ref.key, "revision": ref.revision, "from": graph.title(graph.tz.Ref(*entry["subject"])), "to": graph.title(graph.tz.Ref(*entry["object"])),
+                              "means": [{"label": one["label"], "meaning": one["meaning"], "as_understood_by": one["perspective"] or "nobody in particular", "standing": one["standing"], **({"in_context": one["context"]} if one["context"] else {})}
+                                        for one in accounts]}
+    return list(found.values())[:limit], len(stayed)
 
 
 def _answers(mind, row: dict, bounds: Bounds) -> list[str]:
@@ -190,7 +219,15 @@ def _task(work, task: str, on, bounds: Bounds) -> dict:
     return {"task": task, "what": told["what"], "standing": told["standing"], **{name.replace(" ", "_"): told[name] for name in ("undertaken by", "suggested to") if name in told},
             "awaits_decision": told["standing"] == "suggested", "why": told["why"], **bounds.purposes(work, task),
             **{name: told[name] for name in ("found", "awaits", "reconsider_because", "constraints") if name in told},
-            "rests_on": sorted(on), "_whose": sorted(work.whose(task))}
+            **({"worked_out_first": done} if (done := _worked_out(told, bounds)) else {}), "rests_on": sorted(on), "_whose": sorted(work.whose(task))}
+
+
+def _worked_out(told: dict, bounds: Bounds) -> dict:
+    """What Abigail did about a question before she put it to somebody, if nothing in that has to stay."""
+    done = told.get("worked_out_first") or {}
+    if any(bounds.stays(key.partition("@")[0]) for key in done.get("considered", [])) or any(bounds._repeats(text) for text in done.values() if isinstance(text, str)):
+        return {}
+    return {name: value for name, value in done.items() if isinstance(value, str)}
 
 
 # --- sending ---------------------------------------------------------------------------------
@@ -212,11 +249,12 @@ def _before(mind, to: str | None, about: str) -> dict | None:
 
 def _told(mind, to: str) -> dict:
     """What was said in all briefings to one place so far: each memory and task as it stood when it was last sent."""
-    found = {"id": None, "memories": {}, "tasks": {}}
+    found = {"id": None, "memories": {}, "tasks": {}, "meanings": {}}
     for row in reversed(sent(mind)):
         if row["to"] == to:
             found["memories"] |= row["memories"]
             found["tasks"] |= row["tasks"]
+            found["meanings"] |= row.get("meanings", {})
     return found
 
 
@@ -259,7 +297,7 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), who
     from .attention import read
 
     row = next(row for row in exchange.conversations(mind) if row["key"] == key)
-    bounds, told = Bounds(mind, without, to if returns == EXCHANGED else None), _told(mind, to) if not whole else {"id": None, "memories": {}, "tasks": {}}
+    bounds, told = Bounds(mind, without, to if returns == EXCHANGED else None), _told(mind, to) if not whole else {"id": None, "memories": {}, "tasks": {}, "meanings": {}}
     came = read(mind, exchange.drawn(mind, key))
     all_of_it = [*sorted(came, key=_weight), *sorted(read(mind, _near(mind, came)), key=_weight)[:12]]
     may = [memory for memory in all_of_it if not bounds.stays(memory["key"])]
@@ -276,6 +314,9 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), who
                     continue
                 cited = {ref.id for ref in (refs.mine(mind, text, "memory") for text in held.behind_task(task)[0]) if ref}
                 work.append(_task(held, task, cited & {memory["key"] for memory in may}, bounds))
+    meanings, held_back = _meanings(mind, may, bounds)
+    related = {item["relationship"]: item["revision"] for item in meanings}
+    meanings, stayed = [item for item in meanings if told["meanings"].get(item["relationship"]) != item["revision"]], stayed + held_back
     marks = {item["task"]: tasks.mark({name: value for name, value in item.items() if name != "rests_on"}) for item in work}
     work = [item for item in work if told["tasks"].get(item["task"]) != marks[item["task"]]]
     open_here = exchange.open_to_others(mind, key)
@@ -285,8 +326,14 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), who
     while True:
         here = {memory["key"]: memory["revision"] for memory in fresh}
         data = _made(mind, about, fresh, work, {**{memory["key"]: 0 for memory in may if memory["key"] in told["memories"]}, **here}, None if whole else before, bounds)
-        if len(json.dumps(data, ensure_ascii=False).encode()) <= ROOM - 2000 or not (fresh or work):
+        if meanings:
+            data["meanings"] = meanings
+        if len(json.dumps(data, ensure_ascii=False).encode()) <= ROOM - 2000 or not (fresh or work or meanings):
             break
+        if meanings:
+            related.pop(meanings.pop()["relationship"])
+            left += 1
+            continue
         if len(fresh) > 1 or not work:
             fresh = fresh[:-1]
         else:
@@ -297,12 +344,12 @@ def answer(mind, to: str, key: str, *, returns: str = EXCHANGED, without=(), who
     data["no_longer"] = [{"memory": name, "why": "withdrawn. Do not rely on it any more"} for name in gone]
     if left:
         data["more"] = f"{left} more did not fit. A briefing about a narrower subject can hold them."
-    something = bool(fresh or work or gone)
+    something = bool(fresh or work or gone or meanings)
     if not something:
         data["acknowledgement"] = (
             "Abigail has taken this conversation in. Its file says that what comes of it may not leave this mind, so nothing is said about it here." if not open_here else
             "Abigail has taken this conversation in. There is nothing new to say about it here.")
-    return {"briefing": data, "something": something, "holds": {"memories": here, "tasks": {item["task"]: marks[item["task"]] for item in work}},
+    return {"briefing": data, "something": something, "holds": {"memories": here, "tasks": {item["task"]: marks[item["task"]] for item in work}, "meanings": related},
             "left_out": {"may_not_leave": stayed, "did_not_fit": left}}
 
 
@@ -431,7 +478,9 @@ def written(data: dict) -> str:
         for name, label in (("why", "Why"), ("enough_when", "Enough when"), ("found", "Found"), ("awaits", "Waiting to know"), ("reconsider_because", "To look at again, because")):
             if row.get(name):
                 found.append(f"  - {label}: {'; '.join(row[name])}")
-        return found
+        done = row.get("worked_out_first", {})
+        return found + [f"  - {label}: {done[name]}" for name, label in (("worked_out", "What Abigail found out first"), ("alternatives", "What else she weighed"), ("matters", "What turns on it"), ("remains", "What is still open"),
+                                                                          ("why_them", "Why it is asked of you")) if name in done]
 
     part("What is understood", data["understanding"], memory)
     part("What was put right", data["corrections"], lambda row: [f"- Before: {row['was']}", f"  - Now: {row['now']} *(by {row['by']}, {row['as_of']}; `{row['memory']}`)*"])
@@ -441,6 +490,8 @@ def written(data: dict) -> str:
     part("What others left open", [row for row in data["questions"] if row not in asked], memory)
     part("Abigail’s work", data["tasks"]["abigail"], task)
     part("Suggested to people, or taken on by them", data["tasks"]["people"], task)
+    part("What relates these, and what that means", data.get("meanings", []), lambda row: [f"- {row['from']} → {row['to']}", *(
+        f"  - **{one['label']}**: {one['meaning']} *({one['standing']}, as {one['as_understood_by']} understands it{'; in ' + one['in_context'] if 'in_context' in one else ''})*" for one in row["means"])])
     part("How these are tied", data["relations"], lambda row: [f"- `{row['from']}` {row['relation']} `{row['to']}`"])
     part("No longer", data.get("no_longer", []), lambda row: [f"- `{row.get('memory') or row.get('task')}`: {row['why']}"])
     if "more" in data:

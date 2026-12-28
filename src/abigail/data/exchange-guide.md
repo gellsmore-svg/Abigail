@@ -98,6 +98,7 @@ subject, which `scope.about` names, and is a selection. Something that is not in
 | --- | --- |
 | `understanding` | What Abigail holds. `from` says whose view it is. None of it is established fact |
 | `corrections` | What was held before, and what is held now |
+| `meanings` | How what is told is related. Each relationship can be understood in several ways, and each says what it means, who understands it so, and how settled that is |
 | `questions`, `dissonance` | What is open, and what does not fit together. `answered_by` names an answer that was given, which may not settle it |
 | `tasks.abigail` | Work that Abigail has taken on, with what it `found` |
 | `tasks.people` | With `awaits_decision`, a suggestion that PARTICIPANT-NAME has not agreed to. Put it as a suggestion |

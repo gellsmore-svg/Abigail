@@ -135,6 +135,11 @@ class Graph:
 
     # --- keeping -----------------------------------------------------------------------------
 
+    @property
+    def fixed(self) -> set[str]:
+        """The places to begin from. They are the same in every mind."""
+        return {row[0] for row in CATALOGUE}
+
     def begun(self) -> bool:
         return self.latest("entity", "s-catalogue") is not None
 
