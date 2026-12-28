@@ -49,9 +49,8 @@ An **undertaking** applies one of them to one matter. Each finding is saved as i
 It can rest until something named happens. It cannot be called finished while a step is open, or while something it is about has changed and nobody looked at that.
 What was worked out before is not taken up again without new grounds and what they change.
 
-What comes first is worked out from what was recorded: an undertaking that something woke, what more rests on, what has waited longest, and judgements such as "this before that, because …", kept in
-[Jethro](https://github.com/gellsmore-svg/Jethro) with the tier they belong to (foundational, domain, intentional or situational). That something was said often, or is new, is not enough on its own.
-A judgement is looked at again when what it rested on has changed.
+A question or a tension leaves the list when it was answered, when an undertaking about it ended, when Abigail decided so, or when a later conclusion of her own refines it. In the last case nothing says that it is settled, so
+`cognition_find` counts it apart. What goes first is chosen [together with her other work](#what-goes-first).
 
 ```bash
 abigail think --list             # what there is to think about, and why. No model is used
@@ -64,7 +63,35 @@ abigail exchange automatic --no-limits   # whenever something is open, with no l
 A session on one matter took one and a half to two minutes in trials, and 250,000 to 410,000 tokens as the hosts count them, most of them read from a cache. Start with a small number, or set no limit if you want her to go on.
 
 Without limits she goes on until each open matter was worked on and nothing about it has changed. What your AI host allows still holds: when it is used up she waits, and tries again within the hour. That is the
-same allowance that you use yourself. New conversations go first, a session is still ended after `--minutes`, and after three failures in a row she waits longer each time.
+same allowance that you use yourself. A session is still ended after `--minutes`, and after three failures in a row she waits longer each time.
+
+## What goes first
+
+By herself, Abigail reads conversations, carries out tasks that she undertook, and thinks matters through. These are done in different ways, and wait in **one pool**. What sort of work something is does not decide its place, and no share of time is set aside for any.
+One question is asked of all of it: *what is lost, and for whom, if this waits while the other is done?*
+
+**What the record shows** needs no judgement: that a person speaks in a conversation and waits for an answer, that a person asked for the work, that other work cannot go on without it, that nobody has read it yet.
+
+**What it means** Abigail judges, with a reason in words and never a score. She does that at the end of a session, for the few things it touched.
+
+- *This before that.* It can compare any two, such as a thought and a task. It moves those two and nothing else: the second waits for the first, and the first takes the place that the second had. A later judgement of the same two replaces it, it can lapse
+  at a time, and it is to be made again when what it rests on has changed.
+- *What becomes of this.* It goes next, rests until something named happens, is settled by a memory that shows it, or is let go. Such a matter comes back if what that rested on changes.
+
+Then this is the order. An answer that is owed goes out at once, since it takes no session. After that:
+
+1. what a person waits for. After three of these in a row, something else has its turn;
+2. what Abigail decided goes next;
+3. what nobody has read yet, since its weight is not known, though not twice in a row while other work waits;
+4. all the rest. What a person asked for, or other work needs, goes before what has nothing of the kind, and otherwise what has waited longest goes first.
+
+**Nothing waits for ever.** Each time something that came later is put ahead, that is counted. After five times, a session looks at it again and decides. There is one such session in every ten at most. If nobody decides, it goes next after ten.
+Work that nothing takes up by itself, such as a task that waits for something, is looked at in the same way after twenty sessions, in case what it waits for has happened in another way.
+
+```bash
+abigail waiting                  # all that waits, in the order in which it would be taken up, and why. No model is used
+abigail exchange log             # what each session did, and why it went first
+```
 
 ## Before a person is asked
 

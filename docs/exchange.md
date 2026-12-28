@@ -82,8 +82,9 @@ tasks that she undertook, and tasks that are only suggested to you. It names the
 | `--no-answer` | Take in, and send nothing |
 | `--sessions-a-day 20`, `--tokens-a-day none`, `--minutes 20` | What it may use. `none` is no limit. Tokens are counted as the host reports them, those that it reads from its cache included. A conversation of a page took 40,000 to 200,000 |
 | `--attempts 3` | How often a conversation is tried that fails for its own reasons, before it waits for you |
-| `--think-a-day 0` | How many sessions a day Abigail may use for her own [thinking](meaning-and-thinking.md). **0 is off, and `none` is no limit.** This needs no folder. What she finds stays in the mind |
-| `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook because of a conversation. 0 is off: she records them and does not carry them out. `none` is no limit. She has no web and no files there |
+| `--think-a-day 0` | How many sessions a day Abigail may use for her own [thinking](meaning-and-thinking.md). **0 is off, and `none` is no limit.** This needs no folder. What is told of it, [she says](#what-she-tells-you-of-her-own-accord) |
+| `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook. 0 is off: she records them and does not carry them out. `none` is no limit. She has no web and no files there |
+| `--tells what-matters`, `everything` or `nothing` | Which findings of her own work she sends you [unasked](#what-she-tells-you-of-her-own-accord). `what-matters` is usual |
 | `--no-limits` | None of the four limits a day. It turns her own thinking and tasks on too. Any of them can be set again on its own |
 | `--digest-days 7`, `--horizon-weeks 12` | The usual look at what was done, and how far back a look reaches. `abigail exchange digest` shows it. What is older is kept, and a look can ask to go beyond the usual reach |
 | `--stall-minutes 10` | How long a session that had already spoken, or written into the mind, may then sit with neither before the next host goes on. 0 waits until the session's own time is up. A session that has not spoken yet is left to finish: some hosts speak only at the end |
@@ -101,6 +102,16 @@ this on, once, without reading it again. Such an answer holds all that came of t
 irm https://github.com/gellsmore-svg/Noah/releases/latest/download/update.ps1 | iex
 ```
 
+### What she tells you of her own accord
+
+Most of what Abigail finds by herself is kept, and is there when its subject comes up again. She sends something unasked only if it puts right something that she told you, answers what you asked, bears on a decision that you are making, or
+leaves one point that only you can settle. She judges that herself, in the session in which she found it. A task that you asked for is always answered.
+
+It goes **where you will use it**: to the conversation in which you asked, for a correction to the one in which the mistaken thing was told, and otherwise to the latest one about it in which a person speaks. It is told in full once. It says which question it answers
+and why now, what it changes, how sure she is, what she did not check, and what she asks of you, if anything. What she keeps for later comes with her answer to the next conversation about the same.
+
+`--tells everything` sends all that her tasks found, as earlier versions did, and `--tells nothing` keeps it all until the subject comes up.
+
 ### What it can do, and what it cannot
 
 The session that reads a conversation has Abigail's tools and no others: no files of yours, no commands, no web, and none of the services that your Claude or ChatGPT account is connected to. This matters, since the text comes from outside.
@@ -109,7 +120,7 @@ It is started without your own settings, hooks and plugins, and closes when it i
 **What may not leave this mind stays**, with everything that rests on it, however far away and also in a circle. The session is told which memories those are, so that it keeps apart what can be said without them.
 Two things find them: the links that were recorded, and, as a safety net, likeness of words. What Abigail words much like something that came of such a conversation, or that you named with `--never`, stays too, with all that rests on it.
 **This is no guarantee of secrecy.** Words are compared and not meaning. A session that says something private in quite other words, and does not say what it rests on, is not caught. Nor is Abigail's own rewording of
-something that was only never said through this folder, unless she recorded what it rests on. Use a separate mind for what must never reach that folder.
+something that was only never said through this folder, unless she recorded what it rests on. What she thought through by herself may be told if all that it rests on may be, and stays if she named nothing that it rests on. Use a separate mind for what must never reach that folder.
 
 ### When something goes wrong
 

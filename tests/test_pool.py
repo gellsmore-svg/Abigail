@@ -375,8 +375,10 @@ def test_what_is_kept_for_later_comes_with_the_next_answer_about_it(at_work):
 
 
 @with_tasks
-def test_a_correction_goes_where_the_mistaken_thing_was_told(at_work):
+def test_a_correction_goes_where_the_mistaken_thing_was_told(at_work, monkeypatch):
     mind, place, made, clock = at_work
+    minutes = iter(range(10, 60))
+    monkeypatch.setattr(exchange, "_now", lambda: f"2026-12-28T12:{next(minutes, 59):02}:00Z")  # the two do not arrive in one second
     first, heard = heard_there(mind, place)
     one = made()
     settle(one)
