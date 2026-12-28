@@ -92,6 +92,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-exchange-waits-without-a-model` (implemented) Use no model while waiting
 - `requirement-explained-work` (partial) Explain every task
 - `requirement-explicit-dissonance` (partial) Preserve explicit dissonance
+- `requirement-findings-go-where-they-are-used` (partial) Findings go where they are used
 - `requirement-focused-inquiry-learning-and-deferral` (partial) Focused inquiry, learning and deferral
 - `requirement-frontier-harness-execution` (partial) Use active authorised frontier model
 - `requirement-grounded-biblical-enquiry` (partial) Ground biblical enquiries in the text
@@ -112,8 +113,10 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-limits-are-choices` (implemented) Limits a day are choices of the person
 - `requirement-navigable-understanding` (partial) Make a mind navigable
 - `requirement-no-silent-loss` (implemented) Lose nothing silently
+- `requirement-nothing-waits-for-ever` (implemented) Nothing worthwhile waits for ever
 - `requirement-one-command-to-begin` (implemented) Begin with one command
 - `requirement-one-mind` (partial) One mind across participants
+- `requirement-order-can-be-read` (implemented) The order can be read
 - `requirement-own-work-is-bounded` (implemented) Carry out work only as far as was allowed
 - `requirement-person-controls-memory` (partial) Let a person correct and withdraw
 - `requirement-portable-mind` (implemented) Back up, restore and update a mind
@@ -141,6 +144,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-semantic-intake-context` (planned) Preserve authorised occurrence context
 - `requirement-semantic-negotiation` (planned) Negotiate consequential distinctions
 - `requirement-semantic-revision-continuity` (planned) Preserve semantic chronology
+- `requirement-settled-matters-leave-the-queue` (implemented) What is settled leaves the queue
 - `requirement-situational-recall` (partial) Bring memory to mind for the situation
 - `requirement-source-assessment` (planned) Assess sources by named dimensions
 - `requirement-suggestion-not-commitment` (partial) Never turn a suggestion into a commitment
@@ -353,6 +357,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-explicit-dissonance-specifies-model-reflect-on-evidence` specifies: `requirement-explicit-dissonance` → `model-reflect-on-evidence`
 - `requirement-explicit-dissonance-specifies-model-reflect-together` specifies: `requirement-explicit-dissonance` → `model-reflect-together`
 - `requirement-explicit-dissonance-specifies-model-revisit-understanding` specifies: `requirement-explicit-dissonance` → `model-revisit-understanding`
+- `requirement-findings-go-where-they-are-used-specifies-model-converse-by-itself` specifies: `requirement-findings-go-where-they-are-used` → `model-converse-by-itself`
 - `requirement-focused-inquiry-learning-and-deferral-specifies-model-quiet-period-cognition` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-quiet-period-cognition`
 - `requirement-focused-inquiry-learning-and-deferral-specifies-model-reflect-on-evidence` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-reflect-on-evidence`
 - `requirement-focused-inquiry-learning-and-deferral-specifies-model-revisit-understanding` specifies: `requirement-focused-inquiry-learning-and-deferral` → `model-revisit-understanding`
@@ -384,9 +389,11 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-limits-are-choices-specifies-model-converse-by-itself` specifies: `requirement-limits-are-choices` → `model-converse-by-itself`
 - `requirement-navigable-understanding-specifies-model-revisit-understanding` specifies: `requirement-navigable-understanding` → `model-revisit-understanding`
 - `requirement-no-silent-loss-specifies-model-revisit-understanding` specifies: `requirement-no-silent-loss` → `model-revisit-understanding`
+- `requirement-nothing-waits-for-ever-specifies-model-think-a-matter-through` specifies: `requirement-nothing-waits-for-ever` → `model-think-a-matter-through`
 - `requirement-one-command-to-begin-specifies-model-install-and-look-after-minds` specifies: `requirement-one-command-to-begin` → `model-install-and-look-after-minds`
 - `requirement-one-mind-specifies-model-establish-understanding` specifies: `requirement-one-mind` → `model-establish-understanding`
 - `requirement-one-mind-specifies-model-revisit-understanding` specifies: `requirement-one-mind` → `model-revisit-understanding`
+- `requirement-order-can-be-read-specifies-model-think-a-matter-through` specifies: `requirement-order-can-be-read` → `model-think-a-matter-through`
 - `requirement-own-work-is-bounded-specifies-model-converse-by-itself` specifies: `requirement-own-work-is-bounded` → `model-converse-by-itself`
 - `requirement-person-controls-memory-specifies-model-revisit-understanding` specifies: `requirement-person-controls-memory` → `model-revisit-understanding`
 - `requirement-portable-mind-specifies-model-revisit-understanding` specifies: `requirement-portable-mind` → `model-revisit-understanding`
@@ -422,6 +429,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-semantic-intake-specifies-model-semantic-intake` specifies: `requirement-semantic-intake` → `model-semantic-intake`
 - `requirement-semantic-negotiation-specifies-model-negotiate-meaning` specifies: `requirement-semantic-negotiation` → `model-negotiate-meaning`
 - `requirement-semantic-revision-continuity-specifies-model-inspect-cuv-correspondence` specifies: `requirement-semantic-revision-continuity` → `model-inspect-cuv-correspondence`
+- `requirement-settled-matters-leave-the-queue-specifies-model-think-a-matter-through` specifies: `requirement-settled-matters-leave-the-queue` → `model-think-a-matter-through`
 - `requirement-situational-recall-specifies-model-harness-cognitive-intervention` specifies: `requirement-situational-recall` → `model-harness-cognitive-intervention`
 - `requirement-source-assessment-specifies-model-question-led-research` specifies: `requirement-source-assessment` → `model-question-led-research`
 - `requirement-suggestion-not-commitment-specifies-model-harness-cognitive-intervention` specifies: `requirement-suggestion-not-commitment` → `model-harness-cognitive-intervention`

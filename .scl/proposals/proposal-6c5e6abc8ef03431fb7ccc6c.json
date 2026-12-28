@@ -1,0 +1,222 @@
+{
+  "title": "M5.2: one order for all that waits, and findings told where they are used",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m52-ex-20261228",
+        "path": "docs/exchange.md",
+        "ref": "1b2d45a9173701c5ea84547f3215f7ff9fe91cf4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m52-mt-20261228",
+        "path": "docs/meaning-and-thinking.md",
+        "ref": "1b2d45a9173701c5ea84547f3215f7ff9fe91cf4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m52-po-20261228",
+        "path": "tests/test_pool.py",
+        "ref": "1b2d45a9173701c5ea84547f3215f7ff9fe91cf4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m52-wo-20261228",
+        "path": "tests/test_worker.py",
+        "ref": "1b2d45a9173701c5ea84547f3215f7ff9fe91cf4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m52-ta-20261228",
+        "path": "tests/test_tasks.py",
+        "ref": "1b2d45a9173701c5ea84547f3215f7ff9fe91cf4"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m52-di-20261228",
+        "path": "tests/test_digest.py",
+        "ref": "1b2d45a9173701c5ea84547f3215f7ff9fe91cf4"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-priority-from-understanding",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "acceptance": "A changed ground moves what rests on it forward. Saying something again does not. A comparison of a thought and a task moves those two and nothing else.",
+          "evidence": [
+            "abigail-m50-co-20261228:tests/test_cognition.py#test_what_goes_first_follows_changed_understanding_and_not_repetition",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_thought_can_be_put_before_a_task",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_comparison_moves_the_two_it_is_about_and_nothing_else"
+          ]
+        },
+        "description": "What Abigail does first SHALL be chosen from all that waits, whatever sort of work it is, by what is lost, and for whom, if it waits. It SHALL follow recorded facts, dependencies, changes and reasoned judgements, and SHALL change with them. Sort, repetition or newness alone SHALL NOT move anything forward, and no score SHALL be kept."
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-own-work-is-bounded",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "acceptance": "With none allowed, the task is recorded and not carried out. With one allowed, one is. A task that came of no conversation is carried out too.",
+          "evidence": [
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_work_of_her_own_is_done_only_as_far_as_was_allowed_and_then_told",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_task_that_came_of_no_conversation_is_carried_out_too",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_work_that_a_host_left_half_done_goes_on",
+            "abigail-m52-wo-20261228:tests/test_worker.py#test_work_that_moved_is_not_begun_again"
+          ]
+        },
+        "description": "Abigail SHALL record work that it undertakes, and SHALL carry it out by itself only within a number of sessions that the person set, or without a limit if they said so. It is none unless they change it. Work that was left half done SHALL go on, and work that was done SHALL NOT be begun again."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-nothing-waits-for-ever",
+        "type": "Requirement",
+        "name": "Nothing worthwhile waits for ever",
+        "description": "Work that others are repeatedly put ahead of SHALL be looked at again, and SHALL then be done next, rest until something named happens, be settled or be let go, with a reason. If nobody decides, it SHALL be done next in the end. A person who waits SHALL go first, but not without end while other work waits.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for one order of cognitive work, after Abigail was asked for her view.",
+          "acceptance": "In simulations with new conversations arriving all the time and nobody deciding, every matter is reached. A matter that was let go comes back when its grounds change.",
+          "evidence": [
+            "abigail-m52-po-20261228:tests/test_pool.py#test_nothing_is_put_off_for_ever_even_if_nobody_ever_decides",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_matter_that_was_decided_about_is_not_offered_until_its_grounds_change",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_what_nothing_takes_up_by_itself_is_looked_at_after_a_while",
+            "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#Nothing waits for ever."
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-nothing-waits-for-ever",
+        "to": "model-think-a-matter-through",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-nothing-waits-for-ever-specifies-model-think-a-matter-through"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-settled-matters-leave-the-queue",
+        "type": "Requirement",
+        "name": "What is settled leaves the queue",
+        "description": "A question or a dissonance that was answered, decided or refined by later understanding SHALL NOT be offered again as open, and the difference between settled and only worked on SHALL be shown. New understanding that agrees with a result SHALL NOT reopen it.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for one order of cognitive work, after Abigail was asked for her view.",
+          "acceptance": "A question that was refined is counted apart and not offered. A task is not reopened by a memory that refines the question it rests on, and is by one that contradicts it.",
+          "evidence": [
+            "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#cognition_find` counts it apart",
+            "abigail-m52-ta-20261228:tests/test_tasks.py#test_finished_work_is_not_asked_about_again_because_something_agrees_with_it"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-settled-matters-leave-the-queue",
+        "to": "model-think-a-matter-through",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-settled-matters-leave-the-queue-specifies-model-think-a-matter-through"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-findings-go-where-they-are-used",
+        "type": "Requirement",
+        "name": "Findings go where they are used",
+        "description": "What Abigail finds by itself SHALL be sent unasked only if it judges and says why it matters to somebody now, once, to the conversation in which it will be used. A correction SHALL go to where the mistaken thing was told. A person SHALL be able to have everything told, or nothing. What may not leave the mind SHALL stay in every case.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for one order of cognitive work, after Abigail was asked for her view.",
+          "acceptance": "A finding reaches the conversation it is about and no other, once. A thought is told only if all that it rests on may be told. With nothing chosen, nothing is sent and what was found is kept.",
+          "evidence": [
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_finding_goes_where_it_is_used_and_once",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_correction_goes_where_the_mistaken_thing_was_told",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_thought_is_told_only_if_all_that_it_rests_on_may_be",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_nothing_is_told_if_the_person_does_not_want_it",
+            "abigail-m52-ex-20261228:docs/exchange.md#What she tells you of her own accord"
+          ],
+          "gaps": "An answer does not say how much was held back. Whether a finding is worth telling is judged by the model that found it, and has not yet been observed in real use."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-findings-go-where-they-are-used",
+        "to": "model-converse-by-itself",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-findings-go-where-they-are-used-specifies-model-converse-by-itself"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-order-can-be-read",
+        "type": "Requirement",
+        "name": "The order can be read",
+        "description": "A person SHALL be able to see all that waits in the order in which it would be taken up, with the reason for each, without a model, and why each session went first.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for one order of cognitive work, after Abigail was asked for her view.",
+          "acceptance": "The list names a conversation and a thought together, each with its reason, and the log gives the same reasons afterwards.",
+          "evidence": [
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_person_can_see_what_waits_and_why_and_set_what_is_told",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_each_session_says_why_it_came_first_and_who_was_passed_over"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-order-can-be-read",
+        "to": "model-think-a-matter-through",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-order-can-be-read-specifies-model-think-a-matter-through"
+      }
+    }
+  ],
+  "base_revision": "f23f7e05a4daf7912666e096dcf3e23fe436430c7fed306c40d7a7d82de71ccf",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "committed",
+  "id": "proposal-6c5e6abc8ef03431fb7ccc6c",
+  "approval": {
+    "identity": "Claude Opus 5.6, at Graham's request of 28 December 2026 for one order of cognitive work. No person reviewed the records one by one."
+  },
+  "committed_revision": "4082532d0b138641e1bd2eeae6163548e6dc3ea115a3a43382b0b54eb918d740"
+}
