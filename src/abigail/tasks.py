@@ -32,6 +32,7 @@ RESPECTS = {"discrimination": "discriminating_potential"}  # Jethro's name for o
 CHANGES = ("undertake", "decline", "defer", "begin", "pause", "resume", "release", "done", "realised", "still enough", "reconsider",
            "reword", "wait", "ready", "not needed", "suggest again", "misread")
 CLOSED = ("realised", "set aside", "declined", "let go")
+MOST = 20  # tasks in one answer to a model
 VIEWS = ("mine", "yours", "suggested", "waiting", "reconsider", "finished", "open")
 TEXT = 600
 ALIKE = 0.6  # share of telling words that two wordings have in common before Abigail is asked whether they are one task
@@ -565,6 +566,9 @@ class Tasks:
                 if not waits_for and not awaits:
                     raise ValueError("Say what it waits for: tasks in waits_for, or what has to be known in awaits.")
             elif change == "ready":
+                for rel in self._active("depends_on", task):  # what it waited for has happened in another way, or no longer matters to it
+                    if self.held["realisations"].get(rel["target"], {}).get("status") != "realised":
+                        engine.retire_relationship(rel["id"], reason=because)
                 self._assess(task, participant, because, self._evidence(evidence, visible))
             else:  # not needed
                 if participant == ME and others:
@@ -926,12 +930,12 @@ class Tasks:
             found.append(row)
         return found
 
-    def find(self, view="open", about="", task=None, limit=10, speaker=None):
-        """A projection of the tasks. It lists, and changes nothing."""
+    def find(self, view="open", about="", task=None, limit=10, speaker=None, skip=0):
+        """A projection of the tasks. It lists, and changes nothing. Without a limit (None) it lists them all, and otherwise it says what it leaves out."""
         with self.still():
-            return self._find(view, about, task, limit, speaker)
+            return self._find(view, about, task, limit, speaker, skip)
 
-    def _find(self, view, about, task, limit, speaker):
+    def _find(self, view, about, task, limit, speaker, skip):
         if task is not None:
             return self.describe(self._task(task), full=True)
         if view not in VIEWS:
@@ -955,7 +959,11 @@ class Tasks:
                 continue
             rows.append((-shared, self.held["tasks"][key]["created_at"], key))
         rows.sort()
-        return {"found": len(rows), "tasks": [self.describe(key) for *_, key in rows[:max(1, min(limit, 20))]],
+        skip = max(0, skip)
+        shown = rows[skip:] if limit is None else rows[skip:skip + max(1, min(limit, MOST))]
+        left = len(rows) - skip - len(shown)
+        return {"found": len(rows), **({"not_shown": f"{left} more. Ask again with skip {skip + len(shown)}, or narrow it with view or about."} if left > 0 else {}),
+                "tasks": [self.describe(key) for *_, key in shown],
                 "intents": {key: row["statement"] for key, row in list(self.held["intents"].items())[-8:]}}
 
     def wording(self, task) -> str:
@@ -1124,11 +1132,17 @@ class Tasks:
             elif before["statement"] != record["statement"]:
                 because = f"“{before['statement']}” now reads “{record['statement']}”"
             supported = [ref[1] for relation, ref in before["relates"] if relation == "supports"]  # a correction may have dropped the link
-        doubtful = ("contradicts", "refines") if record["pertinence"].get("dissonance") else ("contradicts",)
-        against = [ref[1] for relation, ref in record["relates"] if relation in doubtful]
+        # Something that refines a question or a dissonance says how that stands. It does not stand against what was found about it.
+        against = [ref[1] for relation, ref in record["relates"] if relation == "contradicts"
+                   or relation == "refines" and record["pertinence"].get("dissonance") and self._sort(ref[1]) not in ("question", "dissonance", "reopening")]
         if because is None and against:
             because = f"New understanding stands against it: “{record['statement']}”"
         return (key, revision, because, answered, against + supported, record["retained_at"]) if because or answered else None
+
+    def _sort(self, key: str) -> str | None:
+        """The kind of a memory as it stands now, or None if it was withdrawn."""
+        held = self._now([key]).get(key)
+        return self._said(key, held)["kind"] if held else None
 
     def _older(self, task, ref, revision, at, late) -> bool:
         """Whether the task still rests on what stood before this change."""
@@ -1213,7 +1227,7 @@ def tools(capability, mind) -> tuple[list, dict]:
                        enough_for={"type": "string", "description": "One intent that it serves, when it is enough for that one and not for all"})),
         capability("task_find", "Look at the work this mind knows of. mine: Abigail's. yours: the speaker's. Give task to see one in "
                    "full, with why it exists, what it rests on and its history.", input_schema=schema(
-                       [], view={"type": "string", "enum": list(VIEWS)}, about=text, task=text, limit={"type": "integer"})),
+                       [], view={"type": "string", "enum": list(VIEWS)}, about=text, task=text, limit={"type": "integer", "description": f"At most {MOST}. not_shown says what was left out"}, skip={"type": "integer", "description": "How many to pass over, for the rest of a long list"})),
     ]
 
     reasons = {"type": "array", "items": schema(["tier", "weighs", "because"], tier={"type": "string", "enum": ["foundational", "domain", "intentional", "situational"]},

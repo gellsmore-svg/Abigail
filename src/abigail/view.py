@@ -314,7 +314,8 @@ class View:
     def arrange(self, settings: str) -> dict:
         """Change how it goes by itself, given as JSON. What is not named stays."""
         settings = json.loads(settings)
-        allowed = ("on", "host", "fallback", "answer", "returns", "never", "sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day")
+        allowed = ("on", "host", "fallback", "answer", "returns", "never", "sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day",
+                   "digest_days", "horizon_weeks", "stall_minutes", "tells")
         if not isinstance(settings, dict) or set(settings) - set(allowed):
             raise ValueError("Only these can be set here: " + ", ".join(allowed))
         worker.configure(self.mind, **settings)

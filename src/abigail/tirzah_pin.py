@@ -38,7 +38,7 @@ def tirzah_root() -> Path:
 def checkout_revision(root: Path) -> str:
     """The commit a supplier checkout is at."""
     try:
-        return suppliers.state(root)[0]
+        return suppliers.at(root)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         raise PinError(f"Cannot establish the Tirzah revision at {root}: {error}") from error
 

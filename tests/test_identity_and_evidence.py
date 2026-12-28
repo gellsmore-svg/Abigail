@@ -401,7 +401,7 @@ def test_a_revision_number_that_comes_round_again_is_not_taken_for_the_old_one(m
     assert work.standing(task) == "realised"
     shutil.rmtree(mind.log)
     shutil.copytree(earlier, mind.log)
-    time.sleep(1.1)  # memories are dated to the second
+    time.sleep(2.5)  # memories are dated to the second, and the clock of WSL can go back by more than one
     if looked:
         assert tasks.Tasks(LocalMind(mind.home)).catch_up() == [task]
         tasks.Tasks(LocalMind(mind.home)).change(task, "still enough", "It is.", None, "abigail")

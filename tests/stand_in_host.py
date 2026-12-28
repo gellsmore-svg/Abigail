@@ -1,6 +1,6 @@
 """Stands in for Claude Code or Codex in tests: it reads the same command line, starts the same tools and calls them. It is no model.
 
-    python stand_in_host.py HOST ARGUMENTS…       what it does is set by STAND_IN: read, fail:WORDS, hang, half, or silent
+    python stand_in_host.py HOST ARGUMENTS…       what it does is set by STAND_IN: read, fail:WORDS, hang, mutter, half, or silent
 """
 
 import json
@@ -28,6 +28,9 @@ def ended(said="", wrong=None, tokens=1000):
 if how.startswith("fail:"):
     ended(wrong=how[5:], tokens=0)
 if how == "hang":
+    time.sleep(600)
+if how == "mutter":  # speaks once, then sits there, so a stall can be told from silence
+    print(json.dumps({"partial": True}), flush=True)
     time.sleep(600)
 if how == "silent":
     ended("I had a look.")

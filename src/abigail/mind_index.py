@@ -206,6 +206,16 @@ class Index:
     def memories(self) -> int:
         return self.db.execute("SELECT COUNT(*) FROM memory").fetchone()[0]
 
+    def kept_by(self, moment: str) -> set[str]:
+        """The memories whose latest wording was kept at a moment or before it. Withdrawn ones are not among them."""
+        return {row[0] for row in self.db.execute("SELECT key FROM memory WHERE kept_at <= ?", (moment,))}
+
+    def moved(self) -> list[tuple[str, int, bool]]:
+        """The memories that have more than one revision, the latest first, with the latest revision and whether they were withdrawn."""
+        return [(key, revision, bool(gone)) for key, revision, gone in self.db.execute(
+            "SELECT substr(latest.key, 1, length(latest.key) - 7), latest.revision, memory.key IS NULL FROM latest LEFT JOIN memory ON memory.key || '-record' = latest.key "
+            "WHERE latest.kind = 'source' AND latest.key LIKE '%-record' AND latest.revision > 1 ORDER BY memory.kept_at DESC, latest.key")]
+
     def held(self, keys) -> dict[str, int]:
         """The current revision of each of these memories that has not been withdrawn."""
         found = {}

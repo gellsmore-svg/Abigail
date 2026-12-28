@@ -40,7 +40,7 @@ class Host:
     def __init__(self, mind, *then):
         self.mind, self.then, self.asked = mind, list(then), []
 
-    def __call__(self, mind, host, ask, run, *, minutes, model=None, stop):
+    def __call__(self, mind, host, ask, run, *, minutes, model=None, stall_minutes=None, stop):
         self.asked.append((host, ask, run))
         way = self.then.pop(0) if self.then else "read"
         if callable(way):
@@ -562,7 +562,7 @@ def test_work_of_her_own_is_done_only_as_far_as_was_allowed_and_then_told(at_wor
     settle(one)
     assert len(one.session.asked) == 1 and len(answers(place)) == 1  # it was taken on, and by itself nothing is carried out
     one.session.then = [does_it]
-    worker.configure(mind, own_work_a_day=1)
+    worker.configure(mind, own_work_a_day=1, tells="everything")
     settle(one)
     assert len(one.session.asked) == 2 and len(answers(place)) == 2
     told = next(row for row in answers(place) if row["tasks"]["abigail"] and row["tasks"]["abigail"][0]["standing"] == "realised")
@@ -839,3 +839,170 @@ def test_thinking_needs_no_folder_and_can_be_asked_for(pair, monkeypatch):  # no
     assert done["why"] is None and done["changes"][1] > done["changes"][0]
     assert worker.think(mind, session=host)["status"] == "nothing to think about"
     assert semantics_cli.export(mind)["undertakings"][0]["end"]["account"].startswith("The cold is a sign")
+
+
+# --- which host, and when nothing is waiting --------------------------------------------------------------
+
+def test_nothing_waiting_asks_no_host(at_work, capsys):
+    mind, _, made, _ = at_work
+    one = made()
+    settle(one)
+    assert not one.session.asked and worker.status(mind)["quiet"] == "nothing to do"
+    assert "Nothing is waiting. That is not a fault in a host." in run(capsys, "exchange", "automatic")
+
+
+def test_the_allowance_is_not_a_fault_in_a_host(at_work, monkeypatch):
+    mind, place, made, clock = at_work
+    monkeypatch.setattr(worker.time, "time", clock)
+    one = made(sessions_a_day=1)
+    put(place, talk())
+    put(place, talk("chat-2"), "b.json")
+    settle(one)
+    assert len(one.session.asked) == 1 and worker.status(mind)["quiet"] == "limit"
+
+
+def test_a_host_without_a_session_of_its_own_is_skipped(at_work):
+    mind, place, made, _ = at_work
+    put(place, talk())
+    one = made("read", host="grok", fallback=["claude"])
+    settle(one)
+    assert [host for host, *_ in one.session.asked] == ["claude"]
+    said = receipt(place)["taken_in_by"]
+    assert said["host"] == "Claude Code" and said["instead_of"] == "Grok" and "alone" in said["because"]
+    assert "grok" not in one.journal.read()["hosts"]
+
+
+def test_turning_on_does_not_pick_a_host_that_has_no_session(pair, monkeypatch):  # noqa: F811
+    mind, _ = pair
+    monkeypatch.setattr(hosts, "find", lambda name, path=None: "/bin/grok" if name == "grok" else None)
+    with pytest.raises(ValueError, match="Neither Claude Code nor Codex"):
+        worker.configure(mind, on=True)
+    monkeypatch.setattr(hosts, "find", lambda name, path=None: f"/bin/{name}" if name in ("claude", "grok") else None)
+    worker.configure(mind, on=True)
+    assert worker.settings(mind)["host"] == "claude"
+
+
+def test_the_preferred_host_is_tried_again_after_its_wait(at_work, monkeypatch):
+    mind, place, made, clock = at_work
+    monkeypatch.setattr(worker.time, "time", clock)
+    put(place, talk())
+    one = made("limit", "read", fallback=["codex"])
+    settle(one)
+    assert [host for host, *_ in one.session.asked] == ["claude", "codex"] and receipt(place)["status"] == "processed"
+    clock.now += 1800
+    put(place, talk("chat-2"), "b.json")
+    one.session.then = ["read"]
+    settle(one)
+    hosts_used = [host for host, *_ in one.session.asked]
+    assert hosts_used[-1] == "claude" and hosts_used.count("claude") == 2
+    second = next(row["key"] for row in exchange.conversations(mind) if row["id"] == "chat-2")
+    assert second in one.session.asked[-1][1] and receipt(place, "chat-2")["status"] == "processed"
+
+
+def test_a_host_that_stalls_is_followed_from_the_remaining_parts(at_work):
+    mind, place, made, _ = at_work
+    long = [{"id": str(number), "by": "p", "kind": "transcript", "text": f"Plank {number} is {'sound ' * 400}"} for number in range(6)]
+    put(place, talk("long", long))
+    read = []
+
+    def part_only(ask, run):
+        part = exchange.next_part(mind, conversation=ask.split("'")[1], run=run)
+        read.extend(row["id"] for row in part["contributions"])
+        exchange.next_part(mind, done=part["turn"], run=run)
+        return "stalled"
+
+    def rest(ask, run):
+        part = exchange.next_part(mind, conversation=ask.split("'")[1], run=run)
+        while part["status"] == "read this":
+            read.extend(row["id"] for row in part["contributions"])
+            part = exchange.next_part(mind, done=part["turn"], run=run)
+        return Ended("codex", tokens=1)
+
+    one = made(part_only, rest, fallback=["codex"])
+    settle(one)
+    assert read == [str(number) for number in range(6)] and receipt(place, "long")["status"] == "processed"
+    assert [host for host, *_ in one.session.asked] == ["claude", "codex"]
+    assert unattended.went_quiet(False, 10_000, 10) is False and unattended.went_quiet(True, 30, None) is False
+    assert unattended.went_quiet(True, 600, 10) is True and unattended.went_quiet(True, 600, 0) is False
+
+
+def test_the_hosts_can_be_named_in_order(at_work, capsys):
+    mind, *_ = at_work
+    run(capsys, "exchange", "automatic", "--hosts", "claude", "--hosts", "codex", "--hosts", "grok")
+    chosen = worker.settings(mind)
+    assert (chosen["host"], chosen["fallback"]) == ("claude", ["codex", "grok"])
+    assert "Claude Code, or else Codex or Grok" in run(capsys, "exchange", "automatic")
+
+
+def test_a_session_that_had_spoken_and_then_stops_is_stalled_and_silence_is_not(stand_in, monkeypatch):
+    mind, _ = stand_in
+    monkeypatch.setenv("STAND_IN", "hang")
+    assert unattended.session(mind, "claude", "Read 'x'.", "r", minutes=0.05, stall_minutes=0.02).why == "time"
+    monkeypatch.setenv("STAND_IN", "mutter")
+    began = time.monotonic()
+    assert unattended.session(mind, "claude", "Read 'x'.", "r", minutes=2, stall_minutes=0.05).why == "stalled"
+    assert time.monotonic() - began < 30
+    monkeypatch.setenv("STAND_IN", "hang")
+    path = mind.log / "records.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("", encoding="utf-8")
+
+    def write_later():
+        time.sleep(0.4)
+        path.write_text("kept\n", encoding="utf-8")
+
+    threading.Thread(target=write_later, daemon=True).start()
+    assert unattended.session(mind, "claude", "Read 'x'.", "r", minutes=2, stall_minutes=0.05).why == "stalled"
+
+
+@with_tasks
+def test_work_that_moved_is_not_begun_again(at_work):
+    mind, place, made, _ = at_work
+    put(place, talk())
+    tasked = []
+
+    def takes_on(ask, run):
+        part = exchange.next_part(mind, conversation=ask.split("'")[1], run=run)
+        key = retention.retain(mind, LARCH, "experience", "speaker", WHY, turn=part["turn"], quote=LARCH)["reference"][1]
+        tasked.append(suggest(tasks.open_tasks(mind), "Compare what is held about larch and oak", whom=["abigail"], turn=part["turn"], evidence=[key])["task"])
+        exchange.next_part(mind, done=part["turn"], run=run)
+        return Ended("claude", tokens=1)
+
+    def moved(ask, run):
+        turn = ask.split("Pass turn '")[1].split("'")[0]
+        key = next(iter(held(mind)))
+        tasks.open_tasks(mind).change(tasked[0], "done", "Compared part of it.", turn=turn, found="Oak is not larch.", evidence=[key])
+        return "limit"
+
+    one = made(takes_on)
+    settle(one)
+    one.session.then = [moved, "read"]
+    worker.configure(mind, own_work_a_day=2, fallback=["codex"])
+    settle(one)
+    assert sum(tasked[0] in ask for _, ask, _ in one.session.asked) == 1
+    assert tasked[0] in one.journal.read()["work"]
+
+
+@with_tasks
+def test_work_that_did_not_move_is_taken_up_by_the_next_host(at_work):
+    mind, place, made, _ = at_work
+    put(place, talk())
+    tasked = []
+
+    def takes_on(ask, run):
+        part = exchange.next_part(mind, conversation=ask.split("'")[1], run=run)
+        key = retention.retain(mind, LARCH, "experience", "speaker", WHY, turn=part["turn"], quote=LARCH)["reference"][1]
+        tasked.append(suggest(tasks.open_tasks(mind), "Compare what is held about larch and oak", whom=["abigail"], turn=part["turn"], evidence=[key])["task"])
+        exchange.next_part(mind, done=part["turn"], run=run)
+        return Ended("claude", tokens=1)
+
+    def does_it(ask, run):
+        assert tasked[0] in ask
+        return Ended("codex", tokens=1)
+
+    one = made(takes_on)
+    settle(one)
+    one.session.then = ["limit", does_it]
+    worker.configure(mind, own_work_a_day=2, fallback=["codex"])
+    settle(one)
+    assert [host for host, ask, _ in one.session.asked if tasked[0] in ask] == ["claude", "codex"]

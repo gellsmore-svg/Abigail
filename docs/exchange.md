@@ -75,20 +75,23 @@ tasks that she undertook, and tasks that are only suggested to you. It names the
 
 | | |
 | --- | --- |
-| `--host claude`, `--fallback codex` | Who does it, and who may step in if the first cannot be used. Another host is never used unless you named it, and the receipt says when it was |
+| `--host claude`, `--fallback codex`, or `--hosts claude --hosts codex --hosts grok` | Who does it, in the order they are tried. Another host is never used unless you named it, and the receipt says when it was. Grok is used when a session can be given to it alone |
 | `--model claude=NAME` | A model. Without it the host uses its own usual one. **Your own Codex configuration, its model included, is not read for this** |
 | `--returns exchanged` or `related` | What an answer may hold: only what went through this folder, which is the usual setting, or also what is directly tied to it |
 | `--never KEY` | A memory that is never to leave, with all that rests on it |
 | `--no-answer` | Take in, and send nothing |
 | `--sessions-a-day 20`, `--tokens-a-day none`, `--minutes 20` | What it may use. `none` is no limit. Tokens are counted as the host reports them, those that it reads from its cache included. A conversation of a page took 40,000 to 200,000 |
 | `--attempts 3` | How often a conversation is tried that fails for its own reasons, before it waits for you |
-| `--think-a-day 0` | How many sessions a day Abigail may use for her own [thinking](meaning-and-thinking.md). **0 is off, and `none` is no limit.** This needs no folder. What she finds stays in the mind |
-| `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook because of a conversation. 0 is off: she records them and does not carry them out. `none` is no limit. She has no web and no files there |
+| `--think-a-day 0` | How many sessions a day Abigail may use for her own [thinking](meaning-and-thinking.md). **0 is off, and `none` is no limit.** This needs no folder. What is told of it, [she says](#what-she-tells-you-of-her-own-accord) |
+| `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook. 0 is off: she records them and does not carry them out. `none` is no limit. She has no web and no files there |
+| `--tells what-matters`, `everything` or `nothing` | Which findings of her own work she sends you [unasked](#what-she-tells-you-of-her-own-accord). `what-matters` is usual |
 | `--no-limits` | None of the four limits a day. It turns her own thinking and tasks on too. Any of them can be set again on its own |
+| `--digest-days 7`, `--horizon-weeks 12` | The usual look at [what came of her work](#what-came-of-her-work), and how far back a look reaches. What is older is kept, and a look can ask to go beyond the usual reach |
+| `--stall-minutes 10` | How long a session that had already spoken, or written into the mind, may then sit with neither before the next host goes on. 0 waits until the session's own time is up. A session that has not spoken yet is left to finish: some hosts speak only at the end |
 
 `pause` and `resume`, `start` and `stop`, `status`, `log` and `retry` do what they say.
 
-Two more commands use no model. `abigail exchange check` says whether everything is in place: folder, host, sign-in and process. `abigail exchange answer` answers what was taken in before you turned
+`abigail exchange digest` shows [what came of it all](#what-came-of-her-work). Two more commands use no model. `abigail exchange check` says whether everything is in place: folder, host, sign-in and process. `abigail exchange answer` answers what was taken in before you turned
 this on, once, without reading it again. Such an answer holds all that came of that conversation, also what you may have sent in a briefing.
 
 **On Windows, one command does all of this** for a mind that has a folder: it upgrades, sets a careful first allowance (6 sessions and 1,000,000 tokens a day), answers what was taken in before, and starts. Run again, it keeps your settings.
@@ -96,6 +99,50 @@ this on, once, without reading it again. Such an answer holds all that came of t
 ```powershell
 irm https://github.com/gellsmore-svg/Noah/releases/latest/download/update.ps1 | iex
 ```
+
+### What she tells you of her own accord
+
+Most of what Abigail finds by herself is kept, and is there when its subject comes up again. She sends something unasked only if it puts right something that she told you, answers what you asked, bears on a decision that you are making, or
+leaves one point that only you can settle. She judges that herself, in the session in which she found it. A task that you asked for is always answered.
+
+It goes **where you will use it**: to the conversation in which you asked, for a correction to the one in which the mistaken thing was told, and otherwise to the latest one about it in which a person speaks. It is told in full once. It says which question it answers
+and why now, what it changes, how sure she is, what she did not check, and what she asks of you, if anything. What she keeps for later comes with her answer to the next conversation about the same.
+
+`--tells everything` sends all that her tasks found, as earlier versions did, and `--tells nothing` keeps it all until the subject comes up. Then nothing is written to the log below either.
+
+A finding is not told any more once what it rests on was put otherwise or withdrawn.
+
+### What came of her work
+
+There is one account of what came of Abigail's work: her own records of what she understood, asked, put otherwise, resolved, found not to fit or withdrew. No model writes it. What she tells you unasked, the log, the look and the lists below are all views of it, and
+each development has the same `id` in all of them, such as `u-1a2b3c4d5e6f7a8b@2`. The number behind the @ is the wording.
+
+**The log and the look, in the folder.** While Abigail works by herself, she keeps `Outbox/developments` up to date. Any assistant that can read the folder finds there what she worked out, also in between two conversations and from other ones:
+
+| | |
+| --- | --- |
+| `what-changed.md` | The look: how things stand now. It begins with the finding and the question that matter most now, if she told of any. Then what does not fit, what is open, what was put otherwise and what is new, and where to find the rest. What is left out is counted |
+| `developments-0001.md`, and so on | The log: each development once, 40 to a file, with whose view it is, what it rests on, and which conversations it was heard in |
+| `index.json` | Which file holds which days and conversations |
+
+Each has a `.json` beside it for programs. A full file is not written again, unless something in it was withdrawn or may no longer go there. Then the words are taken out, and the entry says so. **What may go there is decided as for an answer**: by `--returns`, `--never` and what a
+file says about itself. Google, or whoever keeps the folder in step, may keep earlier copies of a file. That is not in Abigail's hands.
+
+**An answer** says in a line how many other developments there were since you last spoke there, and which bear on its subject, so that you know that there is more.
+
+**At this computer:**
+
+```bash
+abigail exchange digest                     # the last seven days: what came of it, and which sessions there were
+abigail exchange digest --since NAME        # what changed since that person was last here, with older things that bear on their conversations
+abigail exchange digest --about KEY         # one development: how it came about, what rests on it, and what became of it
+abigail exchange digest --send              # bring the log and the look in the folder up to date now
+```
+
+`--limit 100` or `--limit none` writes out more than the usual 40. `--preceding` is the stretch before, `--days` how long a look is, `--ending` where it ends, and `--beyond` goes further back than the usual twelve weeks. `--conversation`, `--participant` and `--application` say where one of those goes on, at its latest revision.
+None of this removes anything. The person whose mind it is counts as one person on every platform. Anybody else with the same name on two platforms is not taken for one: say `"NAME on PLATFORM"`. A session with Abigail can look in the same ways.
+
+**What became of a development** is four separate facts, and none is concluded from another: it was written, the file is there, somebody referred to it or answered what told of it, and later understanding took it up. Whether a file that is there reached another computer, Abigail cannot know.
 
 ### What it can do, and what it cannot
 
@@ -105,18 +152,23 @@ It is started without your own settings, hooks and plugins, and closes when it i
 **What may not leave this mind stays**, with everything that rests on it, however far away and also in a circle. The session is told which memories those are, so that it keeps apart what can be said without them.
 Two things find them: the links that were recorded, and, as a safety net, likeness of words. What Abigail words much like something that came of such a conversation, or that you named with `--never`, stays too, with all that rests on it.
 **This is no guarantee of secrecy.** Words are compared and not meaning. A session that says something private in quite other words, and does not say what it rests on, is not caught. Nor is Abigail's own rewording of
-something that was only never said through this folder, unless she recorded what it rests on. Use a separate mind for what must never reach that folder.
+something that was only never said through this folder, unless she recorded what it rests on. What she thought through by herself may be told if all that it rests on may be, and stays if she named nothing that it rests on. Use a separate mind for what must never reach that folder.
 
 ### When something goes wrong
 
 | What happens | What it does |
 | --- | --- |
 | The computer restarts, or the process is ended | It goes on from the last part that was finished. With `at-login` it starts by itself |
-| No network, or the host's own limit is reached | It waits, longer each time, up to a few hours. Or the fallback does it |
+| Nothing is waiting | It looks every few seconds and asks no host. That is not a fault in a host |
+| No network, the host's own limit, or a session that had started and then neither spoke nor wrote | It waits, or the next named host goes on from what was already kept. The preferred host is tried again at the next session, once its wait is over |
 | The host is signed out | It looks now and then whether you have signed in, which costs nothing, and says so in `status`, in Noah and in the receipt |
-| The day's allowance is used up | It says when it goes on |
+| A named host cannot be given a session on its own | It is skipped. No further model is asked to watch the hosts |
+| The day's allowance is used up | It says when it goes on. That is the allowance, and not a fault in a host |
+| What came of her work cannot be written to the folder | It says so in `status`, and tries again after the next session. Nothing is lost, since the records are in the mind |
+| The journal holds the last 2,000 sessions | A count of sessions can leave earlier ones out. What came of them stays in the records |
 | A conversation fails three times | It is left, and says why. `abigail exchange retry` tries again |
 | A file arrives twice, or is announced twice | It is taken in once, and answered once |
+| Work was partly done when a host stopped | What was kept stays, and that same work is not begun again. Work that did not move can be taken up by the next host |
 
 **In WSL** it can start when the distribution starts, and Windows does not start that by itself. If you use Windows, install the Windows package and run it there. One mind runs in one place.
 A folder that you use without installing (`digital-mind portable`) is started by hand.
@@ -135,7 +187,7 @@ It takes nothing in until you agree.
 
 ## What leaves
 
-Only a briefing that you send, the [answers](#by-itself) if they go by themselves, and receipts. A briefing has what shares telling words with your subject, what that is directly tied to, and the tasks that rest on it: 30 memories at most, unless you say `--limit`.
+Only a briefing that you send, the [answers](#by-itself) and [what came of her work](#what-came-of-her-work) if they go by themselves, and receipts. A briefing has what shares telling words with your subject, what that is directly tied to, and the tasks that rest on it: 30 memories at most, unless you say `--limit`.
 It is put together without a model, so read it before you send it. `--without KEY` leaves out a memory and everything that rests on it.
 
 If a file says `"boundaries": {"may_leave_this_mind": false}`, whatever comes of that conversation stays out of every briefing, and so does whatever rests on it. The command says how many were left out.

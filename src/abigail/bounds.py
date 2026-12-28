@@ -6,7 +6,8 @@ whether or not things rest on each other in a circle.
 
 A memory rests on the grounds of every revision it ever had, since a correction can still say what the first wording said. What
 Abigail concluded for herself also rests on what she related it to. A task rests on all it ever cited, came from, found or waited for.
-Where something cannot be read, it stays. What Abigail wrote herself also stays if its words are much like those of something that has to,
+Where something cannot be read, it stays. What she concluded in a session of her own thinking was never exchanged with anybody, and may go
+wherever all that it rests on may go. If it names nothing that it rests on, it stays. What Abigail wrote herself also stays if its words are much like those of something that has to,
 with all that rests on it. That is a safety net: it compares words, and does not find the same meaning in other words.
 """
 
@@ -15,6 +16,11 @@ from __future__ import annotations
 from . import exchange, refs, retention, tasks
 
 EXCHANGED, RELATED = "exchanged", "related"
+
+
+def _thought(body: dict) -> bool:
+    """Whether Abigail worked this out in a session in which nobody spoke, and says what it rests on. Whether it may go is then decided by that."""
+    return body["attribution"] == "self" and str(body.get("session")).startswith("thinking:") and bool(body["grounds"])
 
 
 class Bounds:
@@ -53,15 +59,16 @@ class Bounds:
         if key not in self._read:
             from .interactive import ADMIN
 
-            own, behind, bodies = key in self.seeds or self.from_there is not None and key not in self.from_there, set(), []
+            own, behind, bodies = key in self.seeds, set(), []
             latest = exchange._latest_record(self.tz, self.engine, key)
             if latest is not None:
                 try:
                     bodies = [retention._body(self.engine, ADMIN, self.tz.Ref("source", latest.key, number)) for number in range(latest.revision, 0, -1)]
                 except (self.tz.Unavailable, KeyError, ValueError):
                     own = True
-            if self.from_there is not None and bodies:  # words that were put right elsewhere were never exchanged there
-                own |= bodies[0]["statement"] not in {body["statement"] for body in bodies if body.get("session") in self.sessions}
+            if self.from_there is not None:  # words that were put right elsewhere were never exchanged there
+                own |= key not in self.from_there and not (bodies and all(map(_thought, bodies)))
+                own |= bool(bodies) and bodies[0]["statement"] not in {body["statement"] for body in bodies if self.said_there(body)}
             for body in bodies:
                 own |= any(place["key"] in self.closed for place in body.get("heard_in", []))
                 behind |= {ground[1] for ground in body["grounds"]}
@@ -108,7 +115,7 @@ class Bounds:
 
     def said_there(self, body: dict) -> bool:
         """Whether this wording may be repeated. One from elsewhere may not, if only what was exchanged there goes back."""
-        return self.from_there is None or body.get("session") in self.sessions
+        return self.from_there is None or body.get("session") in self.sessions or _thought(body)
 
     def heard(self, row: dict) -> list[dict]:
         """Where a memory was heard, without the names of conversations that went another way."""

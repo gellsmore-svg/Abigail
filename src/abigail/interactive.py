@@ -205,7 +205,7 @@ class LocalMind:
                 return True
             if (name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}
                     or name.startswith(("abigail.enquiry_", "abigail.agenda_", "abigail.task_", "abigail.exchange_", "abigail.graph_", "abigail.mind_",
-                                        "abigail.cognition_", "abigail.scrutiny_"))):
+                                        "abigail.cognition_", "abigail.scrutiny_", "abigail.work_"))):
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 
@@ -664,7 +664,21 @@ class LocalMind:
                         return {"status": "refused", "reason": str(error)}
 
                 handlers["abigail.select_inquiry"] = select
-        from . import agenda, cognition, enquiry, everyday, exchange, graph, scrutiny, self_description, tasks
+        from . import (
+            agenda,
+            cognition,
+            continuity,
+            enquiry,
+            everyday,
+            exchange,
+            expected,
+            findings,
+            graph,
+            pool,
+            scrutiny,
+            self_description,
+            tasks,
+        )
 
         if not read_only and retention.settings(self).get("enabled"):
             if mahalath is not None:
@@ -677,8 +691,17 @@ class LocalMind:
             declared, handled = exchange.tools(capability, self, run)
             tools.extend(declared)
             handlers.update(handled)
+        if not read_only and retention.settings(self).get("enabled"):
+            declared, handled = continuity.tools(capability, self)
+            tools.extend(declared)
+            handlers.update(handled)
         if not read_only and retention.settings(self).get("enabled") and tasks.root(self):
-            declared, handled = tasks.tools(capability, self)
+            for part in (tasks, pool, expected):
+                declared, handled = part.tools(capability, self)
+                tools.extend(declared)
+                handlers.update(handled)
+        if run is not None and tasks.root(self) and exchange.endpoints(self):
+            declared, handled = findings.tools(capability, self)
             tools.extend(declared)
             handlers.update(handled)
         if not read_only and retention.settings(self).get("enabled") and agenda.received(self):

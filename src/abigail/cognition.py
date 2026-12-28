@@ -69,12 +69,12 @@ def named(mind, text: str) -> str:
     return text.replace(found[0], model or "model not named")
 
 
-def turn(mind, run: str, about) -> str:
-    """A turn for a session in which Abigail thinks by herself. Nobody spoke, so nobody can be quoted."""
+def turn(mind, run: str, about, task: str | None = None) -> str:
+    """A turn for a session in which Abigail thinks or works by herself. Nobody spoke, so nobody can be quoted. ``task`` is what she carries out, if that came of no conversation."""
     handle, folder = secrets.token_hex(16), mind.home / "turns"
     folder.mkdir(mode=0o700, exist_ok=True)
     atomic(folder / (hashlib.sha256(f"thinking:{run}".encode()).hexdigest()[:24] + ".json"), {
-        "handle": handle, "speaker": None, "text": "", "time": time.time(), "session": f"thinking:{run}", "turn": run, "asked": True, "run": run, "about": list(about)})
+        "handle": handle, "speaker": None, "text": "", "time": time.time(), "session": f"thinking:{run}", "turn": run, "asked": True, "run": run, "about": list(about), **({"task": task} if task else {})})
     return handle
 
 
@@ -190,6 +190,8 @@ class Cognition:
             work = tasks.open_tasks(self.mind)
             made = work.suggest(record["matter"][:tasks.TEXT], [tasks.ME], record["began"]["because"][:tasks.TEXT], definition["purpose"], " ".join(definition["may_stop_when"])[:tasks.TEXT],
                                 [self._reference(key) for key in record["about"]], turn=turn, distinct_because=f"It is the undertaking {record['id']}.")
+            if made.get("task") and work.can(made["task"], "begin", tasks.ME):  # so that it is seen what was taken up ahead of what
+                work.change(made["task"], "begin", "It was taken up.", turn)
             return {"task": made["task"]}
         except (ValueError, KeyError) as error:
             return {"task_was_not_recorded": str(error)[:300]}
@@ -334,31 +336,45 @@ class Cognition:
                               **({"came_out": end.get("account") or end.get("because"), "remains": end.get("remains")} if end else {})})
         return found[:12]
 
-    def standing(self, row) -> dict:
-        """Whether a question or dissonance is still live, as far as the record shows."""
-        from .attention import read
+    def standing(self, row, ended=None, decided=None) -> dict:
+        """Whether a question or dissonance is still live, as far as the record shows. ``ended`` and ``decided`` spare reading the undertakings that ended, and what Abigail decided about single matters, again.
 
+        Later understanding of Abigail's own that refines it says how it stands, so that somebody did look into it. Whether that settles it is not known
+        from the record. It is not taken up by itself again, and is found among those that were worked on.
+        """
+        from .attention import read
+        from .pool import Order
+
+        own = (Order(self.mind).decided(row["key"]) if decided is None else decided).get(row["key"])
+        if own and own["decision"] != "next":
+            return {"standing": {"rest": "resting"}.get(own["decision"], own["decision"]), "by": next((key for key in own["stood"] if key != row["key"]), own["by"]), "came_out": own["because"]}
         with self.store.indexed() as index:
             leaning = index.leaning_on(row["key"])
+        later, about = None, (row["session"], row["turn"])
         for other in reversed(read(self.mind, leaning)):
+            if other["attribution"] == "self" and (other["session"], other["turn"]) != about and other["retained_at"] >= row["retained_at"] and any(relation == "refines" and ref[1] == row["key"] for relation, ref in other["relates"]):
+                later = later or other
             if any(relation == "answers" and ref[1] == row["key"] for relation, ref in other["relates"]):
                 return {"standing": "answered", "by": f"{other['key']}@{other['revision']}", "came_out": other["statement"]}
             if other.get("concept") == f"decision-{row['key']}" and (other.get("context") or "").startswith("defer"):
                 return {"standing": "put off", "until": other["context"]}
-        for work in self.listing(("finished", "given up")):
+        for work in self.listing(("finished", "given up")) if ended is None else ended:
             if row["key"] in {key.partition("@")[0] for key in work["about"]}:
                 return {"standing": "worked out" if work["state"] == "finished" else "given up", "by": work["key"], "came_out": work["end"].get("account") or work["end"].get("because"), "remains": work["end"].get("remains")}
+        if later:
+            return {"standing": "narrowed" if later["kind"] in UNRESOLVED else "worked on", "by": f"{later['key']}@{later['revision']}", "came_out": later["statement"]}
         return {"standing": "live"}
 
     def pending(self, limit: int = 12) -> list[dict]:
-        """What Abigail could go on with or take up now, the first first, each with why. No model is asked.
+        """What Abigail could go on with or take up now, each with why and since when. No model is asked.
 
-        What waits longest is not lost: within a group, what more rests on comes first, and then what has waited longer. That something
-        was said often is not counted.
+        What is under way comes first, then what has waited longest. That something was said often, or that much rests on it, is no reason:
+        what rests on it need not change with the answer. What goes before her other work is judged in ``pool``.
         """
-        rows, held = [], self.listing(OPEN)
+        rows, everything = [], self.listing()
+        held = [row for row in everything if row["state"] in OPEN]
         order = self._order(held)
-        taken = {key.partition("@")[0] for row in self.listing() for key in row["about"]}
+        taken = {key.partition("@")[0] for row in everything for key in row["about"]}
         for row in held:
             woken = self.woken(row) if row["state"] == "resting" else []
             if row["state"] == "resting" and not woken:
@@ -369,10 +385,11 @@ class Cognition:
                 continue
             place = order.get(row.get("task"))
             rows.append(((3 if "getting_nowhere" in seen else 0, place if place is not None else 99, 0 if woken else 1, row["sessions"][-1]["ended"] if row["sessions"] else row["began"]["at"]), {
-                "do": "go on", "undertaking": row["id"], "process": row["process"]["id"], "matter": row["matter"], "about": row["about"],
+                "do": "go on", "undertaking": row["id"], "task": row.get("task"), "process": row["process"]["id"], "matter": row["matter"], "about": row["about"],
+                "since": (row["sessions"] or [{"ended": row["began"]["at"]}])[-1]["ended"],
                 "because": "What it waited for has happened: " + "; ".join(f"{event['what']} ({event['key']})" for event in woken[:4]) if woken else "It is under way and not finished.",
                 **({"placed_by": "a judgement of what goes first"} if place is not None and len(set(order.values())) > 1 else {}), **({"getting_nowhere": seen["getting_nowhere"]} if "getting_nowhere" in seen else {})}))
-        rows += self._new(taken, max(60, limit))
+        rows += self._new(taken, max(60, limit), [row for row in everything if row["state"] not in OPEN])
         return [row for _, row in sorted(rows, key=lambda one: one[0])][:limit]
 
     def _order(self, held) -> dict[str, int]:
@@ -387,35 +404,69 @@ class Cognition:
             return {}
         return {row["task_id"]: place for place, group in enumerate(seen["groups"]) for row in group}
 
-    def _new(self, taken: set[str], recent: int) -> list[tuple]:
-        """Matters that nobody has taken up."""
+    def worked_on(self) -> list[dict]:
+        """Questions and dissonances that later understanding refines, though nothing says that they are answered. They are not taken up by themselves."""
+        return [{"about": f"{row['key']}@{row['revision']}", "matter": row["statement"], **seen} for row, seen in self._open_matters(2000) if seen["standing"] in ("worked on", "narrowed")]
+
+    def _open_matters(self, recent: int, ended=None) -> list[tuple[dict, dict]]:
         from .attention import lately
+        from .pool import Order
+
+        ended, decided = self.listing(("finished", "given up")) if ended is None else ended, Order(self.mind).decided()
+        return [(row, self.standing(row, ended, decided)) for row in reversed(lately(self.mind, recent, ("question", "dissonance"))) if not str(row.get("concept") or "").startswith("decision-")]
+
+    def _new(self, taken: set[str], recent: int, ended) -> list[tuple]:
+        """Matters that nobody has taken up."""
+        from .continuity import relying
 
         found = []
-        for row in reversed(lately(self.mind, recent, ("question", "dissonance"))):  # what is to be reopened waits for its own condition
-            if row["key"] in taken or str(row.get("concept") or "").startswith("decision-") or self.standing(row)["standing"] != "live":
+        for row, seen in self._open_matters(recent, ended):  # what is to be reopened waits for its own condition
+            if row["key"] in taken or seen["standing"] != "live":
                 continue
-            rests = len(self.store.reaching([row["key"]])["items"]) - 1
-            found.append(((1, 99, -max(rests, 0), row["retained_at"]), {
-                "do": "begin", "process": "recursive_assumption_scrutiny" if row["kind"] == "dissonance" else "research", "matter": row["statement"], "about": [f"{row['key']}@{row['revision']}"],
-                "because": ("It does not fit together" if row["kind"] == "dissonance" else "It was asked") + ", and nobody has looked into it" + (f". {rests} more rest on it" if rests > 0 else "") + "."}))
+            found.append(((1, 99, 1, row["retained_at"]), {
+                "do": "begin", "process": "recursive_assumption_scrutiny" if row["kind"] == "dissonance" else "research", "matter": row["statement"], "about": [f"{row['key']}@{row['revision']}"], "since": row["retained_at"],
+                **({"asked_by": row["attribution"]} if row["kind"] == "question" and row["attribution"] not in (None, "self") else {}), "because": ("It does not fit together" if row["kind"] == "dissonance" else "It was asked") + ", and nobody has looked into it."}))
         with self.store.indexed() as index:
             changed = [row[0] for row in index.db.execute("SELECT memory.key FROM memory JOIN latest ON latest.kind = 'source' AND latest.key = memory.key || '-record' WHERE latest.revision > 1 ORDER BY kept_at DESC LIMIT 60")]
         for event in {row["key"]: row for row in self.happened(0) if row["what"] == "an understanding changed" and row["key"] in changed}.values():
             now = self.graph.latest("source", event["key"], self.graph.memory)
             reached = self.graph.bears_on([now], depth=3, limit=8)["items"]
             if reached and not any(f"{now.key}@{now.revision}" in row["about"] for row in self.listing()):
-                found.append(((1, 99, -len(reached), ""), {"do": "begin", "process": "global_coherence", "matter": f"What follows from the change to: {self.graph.title(now)}"[:600], "about": [f"{now.key}@{now.revision}"],
-                                                           "because": f"It was put otherwise, and at least {len(reached)} other things may bear on it."}))
+                rests = [row["key"] for row in relying(self.mind, event["key"])]
+                found.append(((1, 99, 1, self._written(now)), {"do": "begin", "process": "global_coherence", "since": self._written(now), "changed": event["key"], "matter": f"What follows from the change to: {self.graph.title(now)}"[:600], "about": [f"{now.key}@{now.revision}"],
+                                                           **({"relied_on": rests} if rests else {}), "because": "It was put otherwise, and " + (f"{len(rests)} rest{'s' if len(rests) == 1 else ''} on how it was put before: {', '.join(rests[:6])}." if rests else "other things may bear on it.")}))
+        found += self._bereft(taken)
         for key in self.store.keys("source", SCOPE):
             if key.startswith("exam-"):
                 held = self._kept(key)[1]
                 about = [row["memory"] for row in held["positions"].values() if row.get("memory")]
                 if not (held["result"] or {}).get("finished") and about and not taken & {name.partition("@")[0] for name in about}:
-                    found.append(((1, 98, 0, ""), {"do": "begin", "process": "recursive_assumption_scrutiny", "matter": held["request"]["matter"][:600], "about": about,
+                    found.append(((1, 98, 1, (at := (held["rounds"] or [{}])[-1].get("at") or "")), {"do": "begin", "process": "recursive_assumption_scrutiny", "since": at or None, "matter": held["request"]["matter"][:600], "about": about,
                                                    "because": f"The examination {key} was begun and is not finished."}))
         found += self._unplaced(taken)
         return found
+
+    def _bereft(self, taken) -> list[tuple]:
+        """What Abigail concluded from something that was withdrawn since. It may still hold on other grounds, and somebody has to look."""
+        from .continuity import relying
+
+        with self.store.indexed() as index:
+            gone = [key for key, _, withdrawn in index.moved() if withdrawn]
+        rests: dict[str, dict] = {}
+        for key in gone:
+            for row in relying(self.mind, key):
+                if row["attribution"] == "self" and row["key"] not in taken:
+                    rests.setdefault(row["key"], row)
+        found = []
+        for key, row in rests.items():
+            now = self.graph.latest("source", key, self.graph.memory)
+            found.append(((1, 99, 1, self._written(now)), {"do": "begin", "process": "recursive_assumption_scrutiny", "since": self._written(now), "matter": f"Whether this still holds without something it rested on: {row['statement']}"[:600],
+                                                       "about": [f"{key}@{now.revision}"], "relied_on": [key], "because": f"It rested on {row['revised']}, which was withdrawn."}))
+        return found
+
+    def _written(self, ref) -> str:
+        """When one revision of something was kept."""
+        return self.store.entry(ref.kind, ref.key, ref.revision)["recorded_at"]
 
     def _played(self, key: str) -> str | None:
         """The part that a thing plays in an examination, such as a premise. What it is of itself is said by that."""
@@ -436,7 +487,7 @@ class Cognition:
                 (plain, UNPLACED, "dynamic_taxonomy", "Whether these are of any kind that helps, and for what: ", f"{len(plain)} things have no kind.")):
             if len(keys) >= least:
                 named = [self.graph.ref(key) for key in keys[:8]]
-                found.append(((2, 99, 0, ""), {"do": "begin", "process": process, "matter": (matter + "; ".join(map(self.graph.title, named)))[:600], "about": [f"{ref.key}@{ref.revision}" for ref in named], "because": because}))
+                found.append(((2, 99, 1, ""), {"do": "begin", "since": min(map(self._written, named)), "process": process, "matter": (matter + "; ".join(map(self.graph.title, named)))[:600], "about": [f"{ref.key}@{ref.revision}" for ref in named], "because": because}))
         return found
 
     def find(self, undertaking: str | None = None, about: str | None = None) -> dict:
@@ -454,7 +505,7 @@ class Cognition:
             return {"about": about, "earlier": self.earlier(about), "note": "Found by shared words. Look with recall and graph_look as well before you call something new."}
         held = self.listing()
         return {"to_go_on_with": self.pending(), "in_hand": [{"undertaking": row["id"], "process": row["process"]["id"], "matter": row["matter"], "state": row["state"], "last": (row["sessions"] or [{}])[-1].get("by")} for row in held if row["state"] in OPEN][:12],
-                "finished": sum(row["state"] == "finished" for row in held), "processes": [{"id": row["id"], "for": row["purpose"], "arises_when": row["arises_when"]} for row in self.processes()]}
+                "finished": sum(row["state"] == "finished" for row in held), "worked_on_and_not_settled": len(self.worked_on()), "processes": [{"id": row["id"], "for": row["purpose"], "arises_when": row["arises_when"]} for row in self.processes()]}
 
 
 def _cited(row) -> list[str]:
@@ -479,7 +530,7 @@ def before_asking(mind, what: str, investigated: dict | None) -> str | None:
     if not isinstance(investigated, dict) or set(investigated) - {*INVESTIGATED, "considered"}:
         raise ValueError("investigated has these parts: " + ", ".join([*INVESTIGATED, "considered"]))
     considered = {str(key).partition("@")[0] for key in investigated.get("considered") or []}
-    settled = [row for row in Cognition(mind).earlier(what) if row["standing"] in ("answered", "worked out", "finished", "put off", "given up") and row["key"].partition("@")[0] not in considered]
+    settled = [row for row in Cognition(mind).earlier(what) if row["standing"] in ("answered", "worked out", "finished", "put off", "given up", "settled", "let go") and row["key"].partition("@")[0] not in considered]
     if settled:
         return ("This was dealt with before, so do not ask it as if it were new. " + " ".join(f"{row['key']} “{row['says'][:120]}” is {row['standing']}: {str(row.get('came_out') or row.get('until') or '')[:200]}" for row in settled[:3])
                 + " If something new makes it worth asking all the same, name these in considered and say in worked_out what is new.")

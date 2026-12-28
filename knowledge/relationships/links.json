@@ -1818,5 +1818,117 @@
     "to": "model-converse-by-itself",
     "rationale": "Constrains this interaction.",
     "id": "requirement-limits-are-choices-specifies-model-converse-by-itself"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-nothing-waits-for-ever",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-nothing-waits-for-ever-specifies-model-think-a-matter-through"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-settled-matters-leave-the-queue",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-settled-matters-leave-the-queue-specifies-model-think-a-matter-through"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-findings-go-where-they-are-used",
+    "to": "model-converse-by-itself",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-findings-go-where-they-are-used-specifies-model-converse-by-itself"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-order-can-be-read",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-order-can-be-read-specifies-model-think-a-matter-through"
+  },
+  {
+    "type": "serves",
+    "from": "model-find-what-came-of-the-work",
+    "to": "outcome-thinking-that-advances",
+    "rationale": "What was thought through by itself is of use only if somebody can find it.",
+    "id": "model-find-what-came-of-the-work-serves-outcome-thinking-that-advances"
+  },
+  {
+    "type": "serves",
+    "from": "model-find-what-came-of-the-work",
+    "to": "outcome-understanding-from-conversations-elsewhere",
+    "rationale": "A conversation with another assistant can take up what came of other conversations and of work between them.",
+    "id": "model-find-what-came-of-the-work-serves-outcome-understanding-from-conversations-elsewhere"
+  },
+  {
+    "type": "involves",
+    "from": "model-find-what-came-of-the-work",
+    "to": "actor-context-participant",
+    "rationale": "Looks for what is new, and says what they make of it.",
+    "id": "model-find-what-came-of-the-work-involves-actor-context-participant"
+  },
+  {
+    "type": "involves",
+    "from": "model-find-what-came-of-the-work",
+    "to": "system-abigail",
+    "rationale": "Keeps the account and brings the views up to date.",
+    "id": "model-find-what-came-of-the-work-involves-system-abigail"
+  },
+  {
+    "type": "involves",
+    "from": "model-find-what-came-of-the-work",
+    "to": "system-exchange-folder",
+    "rationale": "Holds the log and the look where a connected assistant can read them.",
+    "id": "model-find-what-came-of-the-work-involves-system-exchange-folder"
+  },
+  {
+    "type": "involves",
+    "from": "model-find-what-came-of-the-work",
+    "to": "system-jethro-tasks",
+    "rationale": "Holds which work a development came of, and which waits for something expected.",
+    "id": "model-find-what-came-of-the-work-involves-system-jethro-tasks"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-one-account-of-what-came-of-the-work",
+    "to": "model-find-what-came-of-the-work",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-one-account-of-what-came-of-the-work-specifies-model-find-what-came-of-the-work"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-developments-stand-in-the-folder",
+    "to": "model-find-what-came-of-the-work",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-developments-stand-in-the-folder-specifies-model-find-what-came-of-the-work"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-what-became-of-a-development",
+    "to": "model-find-what-came-of-the-work",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-what-became-of-a-development-specifies-model-find-what-came-of-the-work"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-changes-since-somebody-was-here",
+    "to": "model-find-what-came-of-the-work",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-changes-since-somebody-was-here-specifies-model-find-what-came-of-the-work"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-an-expectation-is-no-evidence",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-an-expectation-is-no-evidence-specifies-model-think-a-matter-through"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-what-rests-on-a-change-is-named",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-what-rests-on-a-change-is-named-specifies-model-think-a-matter-through"
   }
 ]

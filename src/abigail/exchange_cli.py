@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import sys
 
-from . import briefing, exchange, exchange_format, unattended, worker
+from . import briefing, digest, exchange, exchange_format, unattended, worker
 
 STATES = {"new": "new, not taken in yet", "imported": "imported now", "here": "here already", "older": "an older revision", "waiting": "still arriving", "refused": "refused"}
 
@@ -32,6 +32,7 @@ def commands(actions) -> None:
     how = add("automatic", "Have what arrives taken in and answered by itself, and set how. Without anything, show how it is set.",
               (["state"], {"nargs": "?", "choices": ("on", "off")}), (["--host"], {"choices": tuple(unattended.CALLED), "help": "Which AI host does it, with your own sign-in there."}),
               (["--fallback"], {"action": "append", "choices": (*unattended.CALLED, "none"), "help": "Another host for when that one cannot be used. Without this, it waits for the first."}),
+              (["--hosts"], {"action": "append", "choices": tuple(unattended.CALLED), "help": "The hosts in the order they are tried. The first is preferred. Grok is used when a session can be given to it alone."}),
               (["--model"], {"action": "append", "metavar": "HOST=MODEL", "help": "A model for one host. HOST= leaves it to the host again."}),
               (["--returns"], {"choices": ("exchanged", "related"), "help": "What an answer may hold: only what was exchanged through that folder (the usual), or also what this mind holds that is directly tied to it."}),
               (["--never"], {"action": "append", "metavar": "KEY", "help": "A memory that no answer may hold, nor anything that rests on it. 'none' empties the list."}),
@@ -40,9 +41,13 @@ def commands(actions) -> None:
               (["--minutes"], {"type": int, "help": "How long one session may take. Usually 20."}),
               (["--attempts"], {"type": int, "help": "How often one conversation is tried before it is left to you. Usually 3."}),
               (["--think-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many sessions a day Abigail may use for her own thinking. 0 is off, as usual, and none is no limit."}),
-              (["--own-work-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many sessions a day Abigail may use for tasks she undertook because of a conversation. 0 is off, as usual, and none is no limit."}),
+              (["--own-work-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many sessions a day Abigail may use for tasks that she undertook. 0 is off, as usual, and none is no limit."}),
+              (["--tells"], {"choices": ("what-matters", "everything", "nothing"), "help": "Which findings of her own she sends you unasked: what corrects something she told you, answers what you asked or bears on a decision (the usual), all that her tasks found, or nothing."}),
               (["--no-limits"], {"action": "store_true", "help": "None of the four limits above. This also turns on her own thinking and her own tasks."}),
-              (["--every"], {"type": int, "metavar": "SECONDS", "help": "How often the folder is looked at. Usually 5. This uses no model."}))
+              (["--every"], {"type": int, "metavar": "SECONDS", "help": "How often the folder is looked at. Usually 5. This uses no model."}),
+              (["--digest-days"], {"type": int, "help": "How many days the usual look at what was done covers. Usually 7. This does not remove anything older."}),
+              (["--horizon-weeks"], {"type": int, "help": "How many weeks that look reaches, unless a look asks to go beyond. Usually 12. What is older is kept."}),
+              (["--stall-minutes"], {"type": int, "help": "How long a session that had started may sit with nothing said and nothing written before the next host goes on. Usually 10. 0 waits until the session's own time is up."}))
     group = how.add_mutually_exclusive_group()
     group.add_argument("--answer", action="store_true", default=None, help="Put an answer in the Outbox for every conversation. This is usual.")
     group.add_argument("--no-answer", dest="answer", action="store_false")
@@ -56,6 +61,18 @@ def commands(actions) -> None:
         (["conversation"], {"nargs": "?", "help": "One conversation, by its key, id or title. Without it, every one that has no answer yet."}))
     add("check", "Whether everything is in place for it to go by itself: folder, host, sign-in and process. No model is used.")
     add("log", "What each session did, with a host's own words about a failure.")
+    add("digest", "What this mind did over a stretch of time. The usual look is the last seven days, and nothing that was kept is removed.",
+        (["--days"], {"type": int, "help": "How many days this look covers. Usually 7."}),
+        (["--preceding"], {"action": "store_true", "help": "The stretch that ends where the usual look begins."}),
+        (["--ending"], {"help": "When the stretch ends, as 2026-09-01 or 2026-09-01T12:00:00Z. A date includes that whole day."}),
+        (["--beyond"], {"action": "store_true", "help": "Look further back than the usual twelve weeks. What is there is kept either way."}),
+        (["--conversation"], {"help": "Go on from one conversation, by its id or key, when that names one conversation."}),
+        (["--participant"], {"help": "Go on from one person, by their id or name, when that names one person."}),
+        (["--application"], {"help": "Go on from one connecting application, as ChatGPT or ChatGPT/mobile voice, when that names one."}),
+        (["--since"], {"metavar": "NAME", "help": "What has changed since this person was last taken in, by their name or id, including older changes that bear on those conversations."}),
+        (["--about"], {"metavar": "KEY", "help": "The whole course of one understanding: every wording, what rests on it, where it was told and what became of that."}),
+        (["--limit"], {"default": str(digest.SHOWN), "help": f"How many developments are written out. Usually {digest.SHOWN}, and none is no limit. What is left out is counted."}),
+        (["--send"], {"action": "store_true", "help": "Bring what stands in the connected folders up to date now. While it runs by itself, this happens by itself."}))
     add("worker", "Do the work in this terminal, until Ctrl-C. 'start' does the same out of sight.", machine=False)
     add("status", "The folders, what waits in them, what was taken in and what was sent.")
     add("inbox", "Look at what waits, and change nothing.")
@@ -95,7 +112,7 @@ def status(mind) -> dict:
             "briefings": [{name: row[name] for name in ("id", "to", "about", "at", "published", "file")} for row in briefing.sent(mind)]}
 
 
-DOING = {"read": "taking a conversation in now", "work": "at work on a task of her own now", "think": "thinking a matter through now"}
+DOING = {"read": "taking a conversation in now", "work": "at work on a task of her own now", "think": "thinking a matter through now", "weigh": "deciding now what becomes of work that others were put ahead of"}
 
 
 def _quota(text: str):
@@ -117,11 +134,26 @@ def _by_itself(found: dict) -> list[str]:
     chosen = found["settings"]
     if not chosen["on"]:
         return ["Nothing is taken in by itself. 'abigail exchange start' changes that."]
-    lines = ["By itself: " + ("paused" if chosen["paused"] else DOING.get(found["sessions"][0]["kind"] if found["sessions"] else "read") if found["busy"] else "waiting for something to arrive" if found["running"] else "not running"),
+    if found.get("quiet") == "nothing to do":
+        state = "Nothing is waiting. That is not a fault in a host."
+    elif chosen["paused"]:
+        state = "By itself: paused"
+    elif found["busy"]:
+        state = "By itself: " + DOING.get(found["sessions"][0]["kind"] if found["sessions"] else "read", "at work")
+    elif found["running"]:
+        state = "By itself: waiting for something to arrive"
+    else:
+        state = "By itself: not running"
+    lines = [state,
              f"  With {unattended.CALLED[chosen['host']]}" + (f", or else {' or '.join(unattended.CALLED[name] for name in chosen['fallback'])}" if chosen["fallback"] else "")
              + (f". An answer holds {'what was exchanged there' if chosen['returns'] == 'exchanged' else 'what was exchanged there and what is directly tied to it'}." if chosen["answer"] else ". No answer is sent."),
              *_limits(found["allowances"]),
+             *(f"  What came of her work: {row['developments']:,} developments stand in {row['exchange']}, last written {row['last_written'][:16].replace('T', ' ')}. {row['look']} is the usual look." for row in found.get("developments", [])),
              "  Starts when you sign in: " + ("yes" if found["at_login"] else "no")]
+    if found.get("quiet") == "no host":
+        lines.append("  No host can take this just now. It is tried again when that wait is over.")
+    elif found.get("quiet") == "limit":
+        lines.append("  What a day may take is used up. That is the allowance, and not a fault in a host.")
     return lines + [f"  Problem: {text}" for text in found["problems"]] + [f"  Needs you: {text}" for text in found["attention"]]
 
 
@@ -129,6 +161,7 @@ def _log(found: dict) -> str:
     lines = []
     for row in found["sessions"]:
         lines.append(f"{row['at'][:16].replace('T', ' ')}  {unattended.CALLED[row['host']]}, {row['kind']}: {row['about']}  ({row['seconds']} s, {row['tokens']:,} tokens)\n    {row['outcome']}")
+        lines += [f"    Why it went first: {row['went_first']}"] if row.get("went_first") else []
         lines += [f"    Its own words: {row['detail']}"] if row["detail"] else []
         lines += ["    " + line for line in (row["said"] or "").splitlines() if line.strip()]
     return "\n".join(lines) or "No session was started yet."
@@ -172,7 +205,7 @@ def process(mind, conversation: str | None, again: bool, host: str | None, say=p
         say("Nothing waits to be taken in.")
         return []
     chosen = worker.settings(mind)
-    host = host or chosen["host"] or next((name for name in unattended.CALLED if unattended.hosts.find(name)), None)
+    host = host or chosen["host"] or next((name for name in unattended.CALLED if unattended.supported(name) and unattended.hosts.find(name)), None)
     if host is None:
         raise ValueError("Neither Claude Code nor Codex was found here. In another host, ask Abigail to take in the exchange.")
     chosen = {**chosen, "host": host, "fallback": []}
@@ -222,6 +255,9 @@ def check(mind) -> dict:
     chosen, folders = found["settings"], exchange.seen(mind)
     told = {}
     for name in filter(None, [chosen["host"], *chosen["fallback"]]):
+        if not unattended.supported(name):
+            told[name] = {"found": unattended.hosts.find(name) is not None, "signed_in": None, "adapter": False}
+            continue
         there = unattended.hosts.find(name) is not None
         told[name] = {"found": there, "signed_in": unattended.signed_in(name) if there else None}
     if not folders and not worker.allows(chosen["think_a_day"]):
@@ -233,10 +269,18 @@ def check(mind) -> dict:
         wrong.append("It is paused. 'abigail exchange resume' goes on.")
     if chosen["on"] and not found["running"]:
         wrong.append("The process does not run. 'abigail exchange start' starts it.")
-    usable = [name for name, row in told.items() if row["found"] and row["signed_in"] is not False]
+    usable = [name for name, row in told.items() if row.get("adapter", True) and row["found"] and row["signed_in"] is not False]
     if told and not usable:
-        wrong.append(f"{' and '.join(unattended.CALLED[name] for name in told)} cannot be used: not found here, or not signed in.")
-    notes = [f"{unattended.CALLED[name]} {'was not found here' if not row['found'] else 'is not signed in'}." for name, row in told.items() if usable and name not in usable]
+        if any(not row.get("adapter", True) for row in told.values()):
+            wrong.append("No host can be given a session on its own just now.")
+        else:
+            wrong.append(f"{' and '.join(unattended.CALLED[name] for name in told)} cannot be used: not found here, or not signed in.")
+    notes = []
+    for name, row in told.items():
+        if not row.get("adapter", True):
+            notes.append(f"{unattended.CALLED[name]} can be named, and a session cannot be given to it alone yet.")
+        elif usable and name not in usable:
+            notes.append(f"{unattended.CALLED[name]} {'was not found here' if not row['found'] else 'is not signed in'}.")
     return {"ready": not wrong, "wrong": wrong, "notes": notes + [text for text in found["problems"] + found["attention"] if text not in wrong], "running": found["running"], "at_login": found["at_login"], "hosts": told,
             "folders": [row["folder"] for row in folders], "limits": {name: chosen[name] for name in ("sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day")}, "last_day": found["last_day"], "allowances": found["allowances"]}
 
@@ -245,17 +289,27 @@ def _checked(found: dict) -> str:
     lines = ["Ready. What arrives is taken in and answered." if found["ready"] else "Not ready."]
     lines += [f"  Wrong: {text}" for text in found["wrong"]] + [f"  Note: {text}" for text in found["notes"]]
     lines += [f"  Folder: {place}" for place in found["folders"]]
-    lines += [f"  {unattended.CALLED[name]}: " + ("not found" if not row["found"] else {True: "signed in", False: "not signed in", None: "does not say whether it is signed in"}[row["signed_in"]]) for name, row in found["hosts"].items()]
+    for name, row in found["hosts"].items():
+        if not row.get("adapter", True):
+            lines.append(f"  {unattended.CALLED[name]}: a session cannot be given to it alone yet.")
+        else:
+            state = "not found" if not row["found"] else {True: "signed in", False: "not signed in", None: "does not say whether it is signed in"}[row["signed_in"]]
+            lines.append(f"  {unattended.CALLED[name]}: {state}")
     return "\n".join([*lines, *_limits(found["allowances"]), "  Starts when you sign in: " + ("yes" if found["at_login"] else "no")])
 
 
 def _automatic(mind, args) -> dict:
     """Change what was named, and nothing else."""
-    changes = {name: getattr(args, name) for name in ("host", "returns", "answer", "sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day", "every") if getattr(args, name) is not None}
+    changes = {name: getattr(args, name) for name in ("host", "returns", "answer", "sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day", "every", "digest_days", "horizon_weeks", "stall_minutes") if getattr(args, name) is not None}
     if args.state:
         changes["on"] = args.state == "on"
     if args.fallback:
         changes["fallback"] = [name for name in args.fallback if name != "none"]
+    if args.tells:
+        changes["tells"] = args.tells.replace("-", " ")
+    if args.hosts:
+        changes["host"] = args.hosts[0]
+        changes["fallback"] = list(dict.fromkeys(args.hosts[1:]))
     if args.never:
         held = [] if "none" in args.never else worker.settings(mind)["never"]
         changes["never"] = list(dict.fromkeys([*held, *(key.split("@")[0].rsplit("/", 1)[-1] for key in args.never if key != "none")]))
@@ -331,6 +385,32 @@ def execute(mind, args) -> None:
     if action == "log":
         found = worker.status(mind)
         return tell(found["sessions"], _log(found))
+    if action == "digest":
+        from . import continuity
+
+        if args.limit != "none" and not (args.limit.isdigit() and int(args.limit)):
+            raise ValueError("--limit is a number from 1 upward, or none.")
+        limit = None if args.limit == "none" else int(args.limit)
+        if args.send:
+            _only(mind, None if len(exchange.endpoints(mind)) < 2 else next(iter(exchange.endpoints(mind))))
+            done = [continuity.publish(mind, name) for name in exchange.endpoints(mind)]
+            return tell(done, "\n".join(f"{row['exchange']}: {row['status']}." + (f" {row['why']}" if "why" in row else f" {row['developments']} developments, {row['new']} new.") + (f" {row['look']}" if "look" in row else "") for row in done))
+        if args.about:
+            found = continuity.look_back(mind, about=args.about)
+            return tell(found, "\n".join([*(f"{row['at']}  {row['development']}" for row in found["course"]), *(f"Rests on how it was put before: {row['key']} {row['statement']}" for row in found["rests_on_how_it_was_put_before"]),
+                                          "Written: " + (", ".join(f"{row['exchange']}, {row['file']}, number {row['n']}" for row in found["became"]["in"]) or "in no folder") + ". There: " + (", ".join(found["became"]["delivered"]) or "no") +
+                                          ". Looked at: " + (", ".join(f"{row['conversation']} ({row['by']})" for row in found["became"]["inspected"]) or "not known") + ". Taken up: " + (", ".join(row["key"] for row in found["became"]["integrated"]) or "not seen") + ".",
+                                          found["became"]["note"]]))
+        if args.since:
+            found = continuity.since(mind, args.since)
+            return tell(found, continuity.written_since(found, limit))
+        if args.conversation or args.participant or args.application:
+            found = digest.continuation(mind, conversation=args.conversation, participant=args.participant, application=args.application)
+        elif args.preceding:
+            found = digest.preceding(mind, days=args.days, before=args.ending, beyond=args.beyond)
+        else:
+            found = digest.activity(mind, days=args.days, ending=args.ending, beyond=args.beyond)
+        return tell(found, digest.written(found, limit))
     if action == "show":
         if args.name.startswith("brief-"):
             found = briefing.content(mind, args.name)

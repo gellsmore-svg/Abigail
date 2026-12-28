@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import self_description, unattended, worker
+from . import pool, self_description, unattended, worker
 from .cognition import Cognition
 from .graph import Graph
 
@@ -25,6 +25,22 @@ def commands(actions) -> None:
     think.add_argument("--host", choices=tuple(unattended.CALLED))
     think.add_argument("--list", action="store_true", help="Only show what there is. No model is used.")
     think.add_argument("--json", action="store_true")
+    waiting = actions.add_parser("waiting", help="See what waits for Abigail, whatever sort of work it is, in the order in which she would take it up, and why.")
+    waiting.add_argument("--limit", type=int, default=20)
+    waiting.add_argument("--json", action="store_true")
+
+
+SORTS = {"read": "to read", "work": "her own task", "think": "to think through"}
+
+
+def _waits(found: dict) -> str:
+    lines = [line for row in found["waiting"] for line in (
+        f"- {row['what'][:160]}   [{SORTS[row['sort']]}; {row['name']}]", f"    {row['because']} Since {row['waiting_since'][:16].replace('T', ' ')}" + (f". {row['put_after_later_ones']} that came later went ahead" if "put_after_later_ones" in row else "") + ".")]
+    lines += [found["not_shown"]] if "not_shown" in found else []
+    lines += ["Not taken up by herself, since that is turned off: what is marked " + " or ".join(f"'{SORTS[sort]}'" for sort in found["only_when_asked"]) + ". 'abigail exchange automatic' sets it."] if "only_when_asked" in found else []
+    lines += [f"To be judged again, since what it rests on has changed: {row['first']} before {row['then']}. {row['because']}" for row in found["look_again"]]
+    lines += [f"Not followed, since something later says otherwise: {row['first']} before {row['then']}. {row['because']}" for row in found["contradictions"]]
+    return "\n".join(lines) or "Nothing waits."
 
 
 def export(mind) -> dict:
@@ -112,6 +128,10 @@ def _changed(found: dict) -> str:
 
 
 def execute(mind, args) -> None:
+    if args.action == "waiting":
+        found = pool.look(mind, max(1, args.limit))
+        print(json.dumps(found, indent=2, ensure_ascii=False) if args.json else _waits(found))
+        return
     if args.action == "think":
         found = Cognition(mind).find() if args.list else worker.think(mind, args.about, args.host)
         if args.json or args.list and args.json:

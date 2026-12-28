@@ -1,6 +1,7 @@
 """Thinking that is carried on by one model after another. The matter is invented: whether an unheard sound is a sound."""
 
 import json
+import time
 
 import pytest
 from test_tasks import ROOTS, keep, say
@@ -257,3 +258,19 @@ def test_the_mind_counts_what_it_holds_and_says_what_changed(mind):
     today = held.engine.store.entry("entity", made["keys"]["cold"].split("@")[0], 1)["recorded_at"][:10]
     assert self_description.SelfDescription(mind).changes(today)["counts"]["memories_added"] == 2  # a day counts from its beginning
     assert "conceptual unit of value" in told.describe("literacy")["literacy"].casefold() and told.capabilities()["processes"] and retention.guidance(mind)
+
+
+def test_a_question_that_was_worked_on_since_is_not_listed_as_if_nobody_had(mind):
+    asked = keep(mind, "Does the frost crack the bell?", "question", own=True, turn=say(mind, "a"))
+    beside = keep(mind, "Does the heat crack the bell?", "question", own=True, turn=(turn := say(mind, "b")))
+    keep(mind, "It would have to be sudden heat.", "inference", own=True, turn=turn, grounds=[beside], relates=[{"key": beside, "relation": "refines"}])  # a remark beside the question itself
+    thinking = cognition.Cognition(mind)
+    assert {asked, beside} <= {row["about"][0].split("@")[0] for row in thinking.pending()}
+    keep(mind, "Frost cracks a bell only if it is struck while cold.", "inference", own=True, turn=say(mind, "c"), grounds=[asked], relates=[{"key": asked, "relation": "refines"}])
+    assert asked not in json.dumps(thinking.pending()) and beside in json.dumps(thinking.pending())
+    row, = thinking.worked_on()
+    assert row["about"].startswith(asked) and row["standing"] == "worked on" and "struck while cold" in row["came_out"]
+    assert thinking.find()["worked_on_and_not_settled"] == 1 and thinking.earlier("Does the frost crack the bell?")[0]["standing"] == "worked on"
+    time.sleep(2.5)  # memories are dated to the second
+    controls.correct(mind, asked, "Does a hard frost crack the bell?")
+    assert asked in json.dumps(thinking.pending()) and all(row["since"] for row in thinking.pending())  # it was put in other words since, and nobody has looked at those

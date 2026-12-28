@@ -121,7 +121,7 @@ def test_only_a_trial_can_be_deleted_by_command(home, capsys):
     assert real.profile.exists() and not trial.home.exists()
 
 
-def test_a_sealed_supplier_needs_no_git_and_notices_a_change(tmp_path):
+def test_a_sealed_supplier_needs_no_git_and_notices_a_change(tmp_path, monkeypatch):
     root = tmp_path / "thing"
     (root / "src" / "thing").mkdir(parents=True)
     (root / "src" / "thing" / "a.py").write_text("one = 1\n")
@@ -131,6 +131,9 @@ def test_a_sealed_supplier_needs_no_git_and_notices_a_change(tmp_path):
     assert suppliers.state(root) == ("abc", True)
     (root / "src" / "thing" / "b.py").write_text("")
     assert suppliers.state(root) == ("abc", False)
+    with monkeypatch.context() as patched:  # a mind is opened hundreds of times in one look, so that must not read every file
+        patched.setattr(suppliers, "digest", lambda source: pytest.fail("the source was read"))
+        assert suppliers.at(root) == "abc"
 
 
 def test_kiro_is_connected_through_its_documented_files(home, tmp_path, capsys):
@@ -212,3 +215,19 @@ def test_kiro_is_given_whole_lines_that_fit(monkeypatch):
     given = hosts.for_kiro({"hook_event_name": "UserPromptSubmit"}, "\n".join(lines))
     assert len(given) <= hosts.KIRO_ROOM and given.splitlines() == [lines[0], lines[1], lines[3], lines[4], hosts.MORE]
     assert hosts.for_kiro({"hook_event_name": "UserPromptSubmit"}, "short") == "short"
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="this is how Windows is locked")
+def test_locking_leaves_nothing_behind(tmp_path):
+    """The process that works by itself locks its records many thousand times a day. ctypes keeps every pointer type that was ever made."""
+    import _ctypes
+
+    from abigail import windows
+
+    with open(tmp_path / "a.lock", "w") as held:
+        windows.flock(held, windows.LOCK_EX)
+        before = len(_ctypes._pointer_type_cache)
+        for _ in range(50):
+            windows.flock(held, windows.LOCK_UN)
+            windows.flock(held, windows.LOCK_EX)
+        assert len(_ctypes._pointer_type_cache) == before
