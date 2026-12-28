@@ -1129,11 +1129,17 @@ class Tasks:
             elif before["statement"] != record["statement"]:
                 because = f"“{before['statement']}” now reads “{record['statement']}”"
             supported = [ref[1] for relation, ref in before["relates"] if relation == "supports"]  # a correction may have dropped the link
-        doubtful = ("contradicts", "refines") if record["pertinence"].get("dissonance") else ("contradicts",)
-        against = [ref[1] for relation, ref in record["relates"] if relation in doubtful]
+        # Something that refines a question or a dissonance says how that stands. It does not stand against what was found about it.
+        against = [ref[1] for relation, ref in record["relates"] if relation == "contradicts"
+                   or relation == "refines" and record["pertinence"].get("dissonance") and self._sort(ref[1]) not in ("question", "dissonance", "reopening")]
         if because is None and against:
             because = f"New understanding stands against it: “{record['statement']}”"
         return (key, revision, because, answered, against + supported, record["retained_at"]) if because or answered else None
+
+    def _sort(self, key: str) -> str | None:
+        """The kind of a memory as it stands now, or None if it was withdrawn."""
+        held = self._now([key]).get(key)
+        return self._said(key, held)["kind"] if held else None
 
     def _older(self, task, ref, revision, at, late) -> bool:
         """Whether the task still rests on what stood before this change."""

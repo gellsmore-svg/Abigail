@@ -248,3 +248,14 @@ def test_a_long_list_of_tasks_is_whole_for_a_person_and_says_what_it_leaves_out_
         interactive.main(["--mind", str(mind.home), *command])
         out = capsys.readouterr().out
         assert (sum(task in out for task in made) == 23) is whole and ("17 more. 'abigail tasks open' lists them all." in out) is not whole
+
+
+def test_finished_work_is_not_asked_about_again_because_something_agrees_with_it(mind):
+    clash = keep(mind, "The rota and the sign give different hours.", "dissonance")
+    work = tasks.open_tasks(mind)
+    task = suggest(work, "Settle which hours are right.", ["abigail"], say(mind, "Settle it."), evidence=[clash], found="The rota is newer.")["task"]
+    retention.retain(mind, "The difference in hours is largely settled, since the rota is newer.", "inference", "self", {"dissonance": "It settles the clash."}, turn=say(mind, "Go on."),
+                     grounds=[clash], relates=[{"key": clash, "relation": "refines"}])
+    assert work.catch_up() == [] and work.standing(task) == "realised"
+    keep(mind, "The sign was put up last week, after the rota.", own=True, kind="inference", grounds=[clash], relates=[{"key": clash, "relation": "contradicts"}])
+    assert work.catch_up() == [task] and work.standing(task) == "to reconsider"
