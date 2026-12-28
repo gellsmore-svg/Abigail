@@ -14,7 +14,7 @@ dependencies = []
 abigail = "abigail.interactive:main"
 
 [tool.setuptools.package-data]
-abigail = ["data/*.json", "data/*.md"]
+abigail = ["data/*.json", "data/*.md", "data/processes/*.md"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

@@ -91,11 +91,11 @@ def command(mind, host: str, ask: str, run: str, model: str | None = None) -> li
         raise FileNotFoundError(host)
     tools = everyday.allowed(mind, unattended=True)
     if host == "claude":
-        files = mind.claude_files(mind.home / "host" / "claude-unattended", afterwards=False, run=run, **roots)
+        files = mind.claude_files(mind.home / "host" / "claude-unattended", afterwards=False, run=run, model=model, **roots)
         return [program, "-p", ask, "--output-format", "json", "--no-session-persistence", "--setting-sources", "", "--strict-mcp-config", "--tools", "",
                 f"--mcp-config={files['mcp']}", f"--append-system-prompt-file={files['guidance']}",
                 "--allowedTools=" + ",".join("mcp__abigail__abigail_" + name for name in tools), *([f"--model={model}"] if model else [])]
-    server = mind.claude_config(cognition=True, run=run, **roots)["mcpServers"]["abigail"]
+    server = mind.claude_config(cognition=True, run=run, host="Codex", model=model, **roots)["mcpServers"]["abigail"]
     settings = {
         "approval_policy": "never", "sandbox_mode": "read-only", "web_search": "disabled", **{f"features.{name}": False for name in LEFT_OUT},
         "developer_instructions": retention.guidance(mind), "mcp_servers.abigail.command": server["command"], "mcp_servers.abigail.args": server["args"],

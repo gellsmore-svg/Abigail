@@ -3,11 +3,13 @@
 import argparse
 import hashlib
 import json
+import re
 import runpy
 import tempfile
 from pathlib import Path
 
 from abigail import intent_work as rem
+from abigail.optional import MILCAH
 
 E = runpy.run_path(str(Path(__file__).with_name("evaluate-m33.py")))
 ROOT = E["ROOT"]
@@ -16,6 +18,13 @@ ROOT = E["ROOT"]
 def check(ok, field):
     if not ok:
         raise ValueError("Trial mismatch in " + field)
+
+
+def judged_now(recorded):
+    """The record as the pinned Milcah would have signed it. Which revision judged then stays in the evidence. All else has to be equal."""
+    if isinstance(recorded, dict):
+        return {key: MILCAH if key == "supplier" and re.fullmatch("[0-9a-f]{40}", str(value)) else judged_now(value) for key, value in recorded.items()}
+    return [judged_now(value) for value in recorded] if isinstance(recorded, list) else recorded
 
 
 class Replay:
@@ -135,7 +144,7 @@ def trial_file(path, provenance):
                         )
                         entry["answer"] = use.get("failure", "recorded")
                 check(
-                    not model.calls and trace == row["trace"], "public decisions, operations and validation"
+                    not model.calls and trace == judged_now(row["trace"]), "public decisions, operations and validation"
                 )
                 entry["calls"] = len(trace["calls"])
                 entry["operations"] = [
@@ -158,7 +167,7 @@ def main():
     provenance = []
     result = {p.stem: trial_file(p, provenance) for p in sorted(ROOT.glob("*.jsonl"))}
     if (ROOT / "provenance.json").exists():
-        check(provenance == json.loads((ROOT / "provenance.json").read_text()), "provenance")
+        check(provenance == judged_now(json.loads((ROOT / "provenance.json").read_text())), "provenance")
     if (ROOT / "replay.json").exists():
         check(result == json.loads((ROOT / "replay.json").read_text()), "summary")
     print(json.dumps(provenance if args.provenance else result, indent=2, ensure_ascii=False))

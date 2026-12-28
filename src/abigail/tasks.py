@@ -24,6 +24,7 @@ from importlib import import_module
 from pathlib import Path
 
 from . import refs, retention, suppliers
+from .cognition_words import INVESTIGATED
 from .files import read_json
 
 ME = "abigail"
@@ -276,15 +277,19 @@ class Tasks:
 
     def suggest(self, what, whom, because, serves, enough_when, evidence, turn=None, waits_for=None, awaits=None,
                 constraints=None, came_from=None, respects=None, quote=None, found=None, same_as=None, distinct_because=None,
-                follows=None):
+                follows=None, investigated=None):
         """Record work that has become pertinent. For Abigail it is undertaken. For a person it is only suggested.
 
         With ``found``, Abigail has done it already, in answering this message, and the evidence shows that it is enough.
         With ``same_as``, it is a task that is already held, and has become pertinent in another way. Work that looks like a
         task already held is not recorded until ``same_as`` or ``distinct_because`` says which it is.
         """
+        from . import cognition
         from .exchange import heard, owner, worked_on
 
+        if quote is None and isinstance(whom, list) and any(str(name).casefold() not in retention.SELF for name in whom) and cognition._root(self.mind) and (
+                why := cognition.before_asking(self.mind, str(what), investigated)):
+            return {"status": "not yet", "reason": why}
         what, because = _text(what, "what"), _text(because, "because")
         serves, enough_when = _text(serves, "serves"), _text(enough_when, "enough_when")
         if not isinstance(whom, list) or not whom:
@@ -336,6 +341,8 @@ class Tasks:
             if found:
                 self._realise(task, ME, because, found, rests_on, None)
             worked_on(self.mind, visible, task)
+            if investigated:
+                cognition.keep_investigation(self.mind, task, investigated)
         return {"status": "added to" if existing else "recorded", **self.describe(task)}
 
     def _pertinent(self, task, participant, intent, because, evidence, respects, awaits, together, existing):
@@ -858,6 +865,8 @@ class Tasks:
 
     def describe(self, task, *, full: bool = False) -> dict:
         """One task, with the reasons a person would ask for. Every part comes from what was recorded."""
+        from . import cognition
+
         held, card = self.held, self.engine.navigate(task, history_limit=20)
         assessments = self._assessments(task)
         people: dict[str, list[str]] = {}
@@ -887,6 +896,7 @@ class Tasks:
             "follows": card["succession"]["predecessors"],
             "worded_before": self.wordings(task)[1:],
             "relied_on_by": [row["task_id"] for row in card["affects"]],
+            "worked_out_first": cognition.investigation(self.mind, task),
         }
         shown |= {name: value for name, value in optional.items() if value}
         if full:
@@ -994,6 +1004,41 @@ class Tasks:
                                            because="The tasks have followed the mind this far.")
         moved = [row["task_id"] for result in done["results"] for row in (result["reconsiderations"] if isinstance(result, dict) else result)]
         return list(dict.fromkeys(moved))
+
+    # --- what goes first ---------------------------------------------------------------------
+
+    def prefer(self, first, then, because, reasons, turn, intent=None, evidence=None, holds_until=None) -> dict:
+        """Record that one task goes before another, for Abigail. A new judgement of the same two takes the place of the earlier one, which stays in the history."""
+        with self._writing(turn) as visible:
+            cites = self._evidence(evidence, visible) if evidence else []
+            self.engine.prefer(self._task(first), self._task(then), because=_text(because, "because"), reasons=reasons, participant=ME, intent=self._known_intent(intent), evidence=cites, holds_until=holds_until)
+        return {"status": "judged", **self.order(intent=intent)}
+
+    def _known_intent(self, intent) -> str | None:
+        if intent is None or intent in self.held["intents"]:
+            return intent
+        found = [key for key, row in self.held["intents"].items() if retention.normalise(row["statement"]) == retention.normalise(intent)]
+        if len(found) != 1:
+            raise ValueError("Name an intent by the id that task_find gives.")
+        return found[0]
+
+    def order(self, whom="abigail", intent=None) -> dict:
+        """The open work of one participant in groups. Nothing here is a score."""
+        if whom.casefold() not in retention.SELF and whom.casefold() not in retention.SPEAKER:
+            raise ValueError("whom is 'abigail' or 'speaker'.")
+        seen = self.engine.order(participant=self._called(whom, None), intent=self._known_intent(intent), changed=self._moved_on)
+
+        def said(task):
+            return self.held["tasks"][task]["statement"]
+
+        return {"groups": [[{"task": row["task_id"], "what": said(row["task_id"]), "ready": row["ready"], "waiting_since": row["since"], "passed_over_by": row["passed_over"],
+                             "goes_first_because": [{"before": said(one["then"]), "because": one["because"], "reasons": one["reasons"]} for one in row["before"]]} for row in group] for group in seen["groups"]],
+                "next": seen["next"], "contradictions": seen["contradictions"], "lapsed": seen["lapsed"], "look_again": seen["look_again"], "overlooked": seen["overlooked"], "note": seen["note"]}
+
+    def _moved_on(self, text: str) -> bool:
+        """Whether a memory that a judgement cites has been revised or withdrawn since."""
+        named = refs.mine(self.mind, text, "memory")
+        return bool(named and named.number and self._now([named.id]).get(named.id) != named.number)
 
     def _put_back(self, source, now) -> list[str]:
         """Compare what the tasks rest on with what the mind holds, when its changes no longer lead from one to the other."""
@@ -1152,7 +1197,10 @@ def tools(capability, mind) -> tuple[list, dict]:
                        same_as={"type": "string", "description": "A task already held that this is, now pertinent in another way or in other words"},
                        distinct_because={"type": "string", "description": "Why this is another task than one it resembles"},
                        follows={"type": "string", "description": "An earlier task of which this is a further occasion"},
-                       found={"type": "string", "description": "For your own work that this answer completes: what it found"})),
+                       found={"type": "string", "description": "For your own work that this answer completes: what it found"},
+                       investigated={"type": "object", "description": "Needed when you put a question to a person that they did not ask for: what you did about it yourself first",
+                                     "properties": {**{name: {"type": "string", "description": text_} for name, text_ in INVESTIGATED.items()},
+                                                    "considered": {**several, "description": "Keys of earlier answers that you took into account"}}, "additionalProperties": False})),
         capability("task_change", "Record what happened to a task. For the speaker's own part give who 'speaker' and quote their exact "
                    "words. done: the work was carried out. realised: it is enough, and evidence shows it. still enough: looked at "
                    "again, and it holds. wait: with waits_for or awaits. defer: they put it off. misread: their words were taken wrongly.", input_schema=schema(
@@ -1168,6 +1216,16 @@ def tools(capability, mind) -> tuple[list, dict]:
                        [], view={"type": "string", "enum": list(VIEWS)}, about=text, task=text, limit={"type": "integer"})),
     ]
 
+    reasons = {"type": "array", "items": schema(["tier", "weighs", "because"], tier={"type": "string", "enum": ["foundational", "domain", "intentional", "situational"]},
+                                                weighs={"type": "string", "enum": ["dissonance", "value", "dependency", "consequence", "commitment", "timeliness", "readiness", "repetition", "recency", "capacity"]}, because=text)}
+    declared += [
+        capability("task_prefer", "Judge that one task goes before another, here, and why. It is a comparison and no score. That something is new, often said, ready or affordable is told, and is not enough.", input_schema=schema(
+            ["first", "then", "because", "reasons", "turn"], first=text, then=text, because=text, reasons=reasons, turn=text, intent={"type": "string", "description": "The intent for which this holds, if not for all"},
+            evidence=evidence, holds_until={"type": "string", "description": "A time after which it no longer holds"})),
+        capability("task_order", "What goes before what in your own open work, or for one intent: groups from recorded judgements and dependencies, with what contradicts, has lapsed, should be judged again, or keeps being passed over.",
+                   input_schema=schema([], whom={"type": "string", "description": "'abigail' (usual) or 'speaker'"}, intent=text)),
+    ]
+
     def guarded(name):
         def call(**arguments):
             tasks = None
@@ -1181,4 +1239,4 @@ def tools(capability, mind) -> tuple[list, dict]:
                 return {"status": "refused", "reason": str(error)[:400]}
         return call
 
-    return declared, {f"abigail.task_{name}": guarded(name) for name in ("suggest", "change", "find")}
+    return declared, {f"abigail.task_{name}": guarded(name) for name in ("suggest", "change", "find", "prefer", "order")}

@@ -12,7 +12,8 @@ import re
 import sqlite3
 from pathlib import Path
 
-VERSION = 1
+VERSION = 2
+THINGS = ("semantics", "meanings")  # scopes whose entities and relationships are found by their words
 TABLES = ("latest", "word", "memory", "telling", "leaning")
 WORD = re.compile(r"[^\W_]+")
 SCHEMA = """
@@ -107,12 +108,18 @@ class Index:
             raise
 
     def _take(self, entry: dict) -> None:
+        from .attention import words
         from .retention import UNDERSTANDING
 
         kind, key, revision = entry["ref"]
         scope = entry["scope"]
         self.db.execute("INSERT OR REPLACE INTO latest VALUES (?, ?, ?, ?, ?)",
                         (kind, key, scope, revision, entry.get("status")))
+        if kind in ("entity", "relationship") and scope in THINGS:
+            told = [entry["attributes"].get(name) or "" for name in ("name", "label", "aliases", "description", "sense", "definition", "usage")
+                    ] if entry.get("attributes") else [row[name] or "" for row in entry.get("accounts", ()) for name in ("label", "meaning", "context", "perspective")]
+            self.db.execute("DELETE FROM word WHERE key = ?", (key,))
+            self.db.executemany("INSERT INTO word VALUES (?, ?, ?)", [(scope, word, key) for word in words(" ".join(told))])
         if kind != "source":
             return
         self.db.execute("DELETE FROM word WHERE key = ?", (key,))
@@ -171,6 +178,28 @@ class Index:
             f"AND word IN ({marks}) GROUP BY key ORDER BY shared DESC, key LIMIT ?) AS found "
             "JOIN latest ON latest.kind = 'source' AND latest.key = found.key ORDER BY found.shared DESC, found.key",
             (scope, *sorted(terms), limit)).fetchall()
+
+    def named(self, scope: str, terms: set[str], limit: int) -> list[tuple[str, str, int, int]]:
+        """Things and relationships that share words with a query: kind, key, revision and how many words."""
+        if not terms:
+            return []
+        return self.db.execute(
+            f"SELECT latest.kind, latest.key, latest.revision, COUNT(*) AS shared FROM word JOIN latest ON latest.key = word.key AND latest.scope = word.scope "
+            f"WHERE word.scope = ? AND latest.kind IN ('entity', 'relationship') AND word IN ({','.join('?' * len(terms))}) "
+            "GROUP BY latest.kind, latest.key ORDER BY shared DESC, latest.kind, latest.key LIMIT ?", (scope, *sorted(terms), limit)).fetchall()
+
+    def counted(self) -> dict[tuple[str, str, str], int]:
+        """How many records there are of each kind, by scope and status."""
+        return {(scope, kind, status or ""): number for scope, kind, status, number in self.db.execute(
+            "SELECT scope, kind, status, COUNT(*) FROM latest GROUP BY scope, kind, status")}
+
+    def revisions(self, scope: str, kind: str) -> int:
+        """All revisions of all records of one kind."""
+        return self.db.execute("SELECT COALESCE(SUM(revision), 0) FROM latest WHERE scope = ? AND kind = ?", (scope, kind)).fetchone()[0]
+
+    def sorts(self) -> dict[str, int]:
+        """How many memories there are of each kind."""
+        return dict(self.db.execute("SELECT kind, COUNT(*) FROM memory GROUP BY kind"))
 
     # What attention asks.
 

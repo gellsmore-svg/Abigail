@@ -39,6 +39,7 @@ def commands(actions) -> None:
               (["--tokens-a-day"], {"type": int, "help": "How many tokens a day may take, as the host counts them. 0 for no such limit."}),
               (["--minutes"], {"type": int, "help": "How long one session may take. Usually 20."}),
               (["--attempts"], {"type": int, "help": "How often one conversation is tried before it is left to you. Usually 3."}),
+              (["--think-a-day"], {"type": int, "help": "How many sessions a day Abigail may use for her own thinking. Usually 0."}),
               (["--own-work-a-day"], {"type": int, "help": "How many sessions a day Abigail may use for tasks she undertook because of a conversation. Usually 0."}),
               (["--every"], {"type": int, "metavar": "SECONDS", "help": "How often the folder is looked at. Usually 5. This uses no model."}))
     group = how.add_mutually_exclusive_group()
@@ -205,7 +206,7 @@ def check(mind) -> dict:
     for name in filter(None, [chosen["host"], *chosen["fallback"]]):
         there = unattended.hosts.find(name) is not None
         told[name] = {"found": there, "signed_in": unattended.signed_in(name) if there else None}
-    if not folders:
+    if not folders and not chosen["think_a_day"]:
         wrong.append("No folder is connected to this mind.")
     wrong += [f"{row['exchange']}: {text}" for row in folders for text in row["problems"]]
     if not chosen["on"]:
@@ -219,7 +220,7 @@ def check(mind) -> dict:
         wrong.append(f"{' and '.join(unattended.CALLED[name] for name in told)} cannot be used: not found here, or not signed in.")
     notes = [f"{unattended.CALLED[name]} {'was not found here' if not row['found'] else 'is not signed in'}." for name, row in told.items() if usable and name not in usable]
     return {"ready": not wrong, "wrong": wrong, "notes": notes + [text for text in found["problems"] + found["attention"] if text not in wrong], "running": found["running"], "at_login": found["at_login"], "hosts": told,
-            "folders": [row["folder"] for row in folders], "limits": {name: chosen[name] for name in ("sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day")}, "last_day": found["last_day"]}
+            "folders": [row["folder"] for row in folders], "limits": {name: chosen[name] for name in ("sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day")}, "last_day": found["last_day"]}
 
 
 def _checked(found: dict) -> str:
@@ -234,7 +235,7 @@ def _checked(found: dict) -> str:
 
 def _automatic(mind, args) -> dict:
     """Change what was named, and nothing else."""
-    changes = {name: getattr(args, name) for name in ("host", "returns", "answer", "sessions_a_day", "minutes", "attempts", "own_work_a_day", "every") if getattr(args, name) is not None}
+    changes = {name: getattr(args, name) for name in ("host", "returns", "answer", "sessions_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day", "every") if getattr(args, name) is not None}
     if args.state:
         changes["on"] = args.state == "on"
     if args.fallback:

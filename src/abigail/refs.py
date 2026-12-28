@@ -161,6 +161,14 @@ def _abigail(mind, ref):
             known = ref.revision is None or ref.number is not None and 1 <= ref.number <= latest
         elif ref.kind == "question":
             known = agenda.received(mind) and ref.id in agenda.Agenda(mind).items
+        elif ref.kind in ("thing", "relationship"):
+            from .graph import SCOPE
+
+            latest = engine.latest(ADMIN, SCOPE, "entity" if ref.kind == "thing" else "relationship", ref.id).revision
+            known = ref.revision is None or ref.number is not None and 1 <= ref.number <= latest
+        elif ref.kind in ("undertaking", "examination"):
+            engine.latest(ADMIN, "cognition", "source", ref.id)
+            known = True
         elif ref.kind == "change":
             known = ref.id.isdigit() and 1 <= int(ref.id) <= engine.store.revision()
         elif ref.kind == "enquiry":

@@ -564,7 +564,10 @@ def test_both_hosts_are_given_the_same_and_nothing_else(pair, monkeypatch):  # n
     claude, codex = (unattended.command(mind, name, "Read it.", "r1", "m") for name in ("claude", "codex"))
     settings = dict(part.split("=", 1) for flag, part in zip(codex, codex[1:], strict=False) if flag == "-c")
     server = json.loads(Path(next(part.partition("=")[2] for part in claude if part.startswith("--mcp-config="))).read_text(encoding="utf-8"))["mcpServers"]
-    assert list(server) == ["abigail"] and [server["abigail"]["command"], *server["abigail"]["args"]] == [
+    started = [server["abigail"]["command"], *server["abigail"]["args"]]
+    assert started[started.index("--host") + 1] == "Claude Code" and started[started.index("--model") + 1] == "m"  # so that a record can say who worked it out
+    started[started.index("--host") + 1] = "Codex"
+    assert list(server) == ["abigail"] and started == [
         json.loads(settings["mcp_servers.abigail.command"]), *json.loads(settings["mcp_servers.abigail.args"])]
     named = {part.removeprefix("mcp__abigail__abigail_") for part in next(part for part in claude if part.startswith("--allowedTools=")).partition("=")[2].split(",")}
     assert named == {part.split('"')[0] for part in settings["mcp_servers.abigail.tools"].split('"abigail.')[1:]} == set(everyday.allowed(mind, unattended=True))
@@ -695,3 +698,87 @@ def test_a_task_note_does_not_stop_the_answer(at_work):
     put(place, talk("chat-2", [{"id": "1", "by": "p", "kind": "transcript", "text": "The boat needs paint."}]), "b.json")
     settle(one)
     assert "aunt" not in json.dumps(answers(place)) and len(answers(place)) == 2 and briefing.sent(mind)[0]["something"]
+
+
+# --- her own thinking ----------------------------------------------------------------------------
+
+def wonders(mind):
+    return retention.retain(mind, "Do larches drop their needles because of the cold?", "question", "self", WHY, turn=say(mind, "Hm."))["reference"][1]
+
+
+def thinks(finish=True):
+    """What a model does in such a session: takes the matter up, saves what it finds, and ends or is cut off."""
+    def way(mind):
+        from abigail import cognition
+
+        def go(ask, run):
+            thinking, turn = cognition.Cognition(mind), ask.split("Pass turn '")[1].split("'")[0]
+            if "Go on with the undertaking" in ask:
+                name = ask.split("undertaking ")[1].split(":")[0]
+            else:
+                about = ask.split("about ")[1].split(": ")[0].split(", ")
+                name = thinking.begin(turn, "research", "Why larches drop their needles", "It was open.", about)["id"]
+            left = [row["step"] for row in thinking.find(name)["next"]]
+            thinking.advance(turn, name, done=[{"step": left[0], "found": f"Found {left[0]} in {run[:3]}."}])
+            if finish:
+                while left := [row["step"] for row in thinking.find(name)["next"]]:
+                    thinking.advance(turn, name, done=[{"step": left[0], "found": "Worked through."}])
+                thinking.advance(turn, name, finish={"account": "The cold is a sign and not the cause.", "remains": "Nothing."})
+            return Ended("claude", said="Thought.", tokens=700)
+        return go
+    return way
+
+
+def test_she_thinks_by_herself_only_as_often_as_she_may(at_work):
+    from abigail import cognition
+
+    mind, _, made, clock = at_work
+    wonders(mind)
+    task = made(thinks(finish=False)(mind), thinks()(mind))
+    host = task.session
+    settle(task)
+    assert not host.asked  # none are allowed at first
+    worker.configure(mind, think_a_day=1)
+    settle(task)
+    assert len(host.asked) == 1
+    row, = cognition.Cognition(mind).listing()
+    assert row["state"] == "under way" and len(cognition.Cognition(mind).find(row["id"])["found"]) == 1  # it was cut off after one step, and that step is kept
+    clock.now += 86_401
+    settle(task)
+    assert "Go on with the undertaking" in host.asked[1][1] and cognition.Cognition(mind).listing()[0]["state"] == "finished"
+    clock.now += 86_401
+    settle(task)
+    assert len(host.asked) == 2  # it is settled, and nothing brings it up again
+
+
+def test_a_matter_that_got_nowhere_waits_for_something_to_change(at_work):
+    from abigail import controls
+
+    mind, _, made, clock = at_work
+    asked = wonders(mind)
+    task = made("failed", "failed")
+    host = task.session
+    worker.configure(mind, think_a_day=5)
+    settle(task)
+    assert len(host.asked) == 1
+    clock.now += 86_401
+    settle(task)
+    assert len(host.asked) == 1
+    controls.correct(mind, asked, "Do larches drop their needles because the days grow short?")
+    settle(task)
+    assert len(host.asked) == 2
+
+
+def test_thinking_needs_no_folder_and_can_be_asked_for(pair, monkeypatch):  # noqa: F811
+    from abigail import semantics_cli
+
+    mind, _ = pair
+    exchange.disconnect(mind, "research")
+    monkeypatch.setattr(hosts, "find", lambda name, path=None: f"/bin/{name}")
+    wonders(mind)
+    worker.configure(mind, on=True, host="claude", think_a_day=1)
+    host = Host(mind, thinks()(mind))
+    done = worker.think(mind, session=host)
+    assert done["why"] is None and done["changes"][1] > done["changes"][0]
+    assert worker.think(mind, session=host)["status"] == "nothing to think about"
+    assert semantics_cli.export(mind)["undertakings"][0]["end"]["account"].startswith("The cold is a sign")

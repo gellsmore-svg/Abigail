@@ -92,6 +92,11 @@ class Navigator:
             return refs.of(self.mind, "task", key, service="jethro")
         if key.startswith("agenda:"):
             return refs.of(self.mind, "question", key)
+        for start, kind in (("s-", "thing"), ("r-", "relationship"), ("und-", "undertaking"), ("exam-", "examination")):
+            if key.startswith(start):
+                return refs.of(self.mind, kind, key, revision or None)
+        if key.startswith("meanings__"):
+            return refs.of(self.mind, "meaning", key, revision or None, service="mahalath")
         if re.fullmatch("rq[0-9a-f]{24}", key):
             return refs.of(self.mind, "enquiry", key)
         return refs.of(self.mind, "memory", key, revision or None)
@@ -131,6 +136,7 @@ class Navigator:
         with engine.store.indexed() as index:
             leaning = index.leaning_on(ref.id)
         links += [self._memory_link("is relied on by", key, None, "named there") for key in leaning]
+        links += self._in_the_graph(tz.Ref("source", ref.id, latest))
         if record.revision > 1:
             links.append(self._memory_link("follows", ref.id, record.revision - 1, "its earlier revision"))
         if record.revision < latest:
@@ -145,6 +151,77 @@ class Navigator:
         about = {name: body.get(name) for name in ("kind", "attribution", "quote", "context", "useful_when", "pertinence", "concept", "heard_in",
                                                    "retained_at", "by_hand", "withdrawn")}
         return body["statement"], record.revision == latest and not body.get("withdrawn"), about, links
+
+    def _graph(self):
+        from .graph import Graph
+
+        return Graph(self.mind)
+
+    def _to(self, ref) -> str:
+        """The reference of something that the graph joins."""
+        if self.engine.read(ADMIN, ref)["scope"] == "meanings":
+            return refs.of(self.mind, "meaning", ref.key, ref.revision, service="mahalath")
+        return refs.of(self.mind, {"source": "memory", "relationship": "relationship"}.get(ref.kind, "thing"), ref.key, ref.revision)
+
+    def _in_the_graph(self, ref) -> list[dict]:
+        """The relationships that something plays a part in: each as a step to the other end, and as a thing to look at itself."""
+        graph, found = self._graph(), []
+        for row in graph.relationships(ref)["rows"]:
+            mine = "subject" if row["subject"][1] == ref.key else "object" if row["object"][1] == ref.key else None
+            whole = refs.of(self.mind, "relationship", row["ref"][1], row["ref"][2])
+            if mine:
+                other = self.tz.Ref(*row["object" if mine == "subject" else "subject"])
+                for account in row["accounts"]:
+                    if account["standing"] != "withdrawn":
+                        found.append(self._link(account["label"] if mine == "subject" else f"← {account['label']}", self._to(other), graph.title(other), account["meaning"] + (f" (in {account['context']})" if account["context"] else ""),
+                                                f"{account['standing']}, as {account['perspective'] or 'nobody in particular'} understands it"))
+            found.append(self._link("is an end of" if mine else "is cited by", whole, graph.title(self.tz.Ref(*row["ref"])), "the graph"))
+        return found
+
+    def _about_entry(self, kind, ref):
+        graph = self._graph()
+        now = graph.latest(kind, ref.id)
+        if now is None or ref.revision and not (ref.number and ref.number <= now.revision):
+            raise ValueError(f"This mind holds no {ref.kind} {ref.id}@{ref.revision or 'latest'}.")
+        here = self.tz.Ref(kind, ref.id, ref.number or now.revision)
+        steps = [self._link(name, refs.of(self.mind, ref.kind, ref.id, number), f"revision {number}", "the record log")
+                 for name, number in (("follows", here.revision - 1), ("is followed by", here.revision + 1)) if 1 <= number <= now.revision]
+        return graph, here, here == now, self.engine.read(ADMIN, here), steps
+
+    def _abigail_thing(self, ref):
+        graph, here, current, entry, steps = self._about_entry("entity", ref)
+        said = entry["attributes"]
+        links = self._in_the_graph(here) + steps + [self._memory_link("rests on", *(part if place == 0 else int(part) for place, part in enumerate(text.split("@"))), "named as its ground")
+                                                    for text in (said.get("grounds") or "").split("\n") if text.startswith("u-")]
+        return said["name"], current, {name: said.get(name) for name in ("description", "aliases", "because", "distinct")}, links
+
+    def _abigail_relationship(self, ref):
+        graph, here, current, entry, steps = self._about_entry("relationship", ref)
+        ends = [self.tz.Ref(*entry[side]) for side in ("subject", "object")]
+        links = [self._link(name, self._to(end), graph.title(end), "the relationship") for name, end in zip(("leads from", "leads to"), ends, strict=False)]
+        links += [self._link("rests on" if part == "grounds" else "uses the sense of", self._to(other), graph.title(other), row["label"]) for row in entry["accounts"]
+                  for part in ("grounds", "uses") for other in (self.tz.Ref(*(one["ref"] if part == "grounds" else one)) for one in row[part])]
+        told = graph.told(entry)
+        return graph.title(here), current and entry["status"] != "retired", {"means": told["means"], "retired_because": told.get("retired_because"), "last_change": entry["change"]["because"]}, links + self._in_the_graph(here) + steps
+
+    def _abigail_undertaking(self, ref):
+        from .cognition import Cognition
+
+        seen = Cognition(self.mind).find(ref.id)
+        links = [self._link("is about", self._to(one), row["is"], "named when it was begun") for row in seen["about"] for one in [self._graph().ref(row["key"], held=False)]]
+        links += [self._link("found", self._to(one), self._graph().title(one), row["found"]) for row in seen["found"] for one in (self._graph().ref(key, held=False) for key in row["refs"])]
+        if seen.get("task") and self.tasks:
+            links.append(self._jethro_link("is weighed as", "task", seen["task"], "it was made one of Abigail's tasks"))
+        about = {name: seen.get(name) for name in ("process", "purpose", "state", "found", "next", "waiting", "open_branches", "put_off", "resting", "end", "worked_on_by")}
+        return seen["matter"], seen["state"] in ("under way", "resting"), about, links
+
+    def _abigail_examination(self, ref):
+        from .scrutiny import Examinations
+
+        held = Examinations(self.mind).show(ref.id)
+        links = [self._link("examined", self._to(one), self._graph().title(one), f"the side {name}") for name, row in held["positions"].items() if row.get("memory") for one in [self._graph().ref(row["memory"], held=False)]]
+        return held["request"]["matter"], True, {"sides": held["request"]["sides"], **held["result"]["judgement"], "missing": held["result"]["missing"], "deferred": held["result"]["deferred"], "rounds": held["rounds"],
+                                                 "standing": held["result"]["standing"]}, links
 
     def _citing(self, key):
         found = []

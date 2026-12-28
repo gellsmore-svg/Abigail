@@ -1,7 +1,7 @@
 {
   "tirzah": {
     "repository": "gellsmore-svg/tirzah",
-    "revision": "f061df927f58f19011dfa754b8ab70bb2b0b7d30",
+    "revision": "07e9797887933c77bee840ea0b34a9fc7cf2d34c",
     "consumer_api": 1,
     "features": [
       "scoped-source-search-1",
@@ -11,9 +11,10 @@
       "work-records",
       "multi-seed-relational-discovery",
       "current-exact-reads",
-      "authorised-adopted-contract-in-transaction"
+      "authorised-adopted-contract-in-transaction",
+      "semantic-relationships-1"
     ],
-    "integration": "Merge of pull request #98 on main.",
+    "integration": "Branch m50/semantic-relationships.",
     "record_log": "tirzah.record_log.RecordLog",
     "reach": "tirzah.record_log.RecordLog.reach"
   },
@@ -26,35 +27,41 @@
   },
   "mahalath": {
     "repository": "gellsmore-svg/mahalath",
-    "revision": "4b0a02c586c0512e3057bc537991e5de4e262a10",
+    "revision": "c5742ebdd010f3454bb139cc99963cd0d8da3383",
     "entry_point": "mahalath.tirzah_intake.TirzahLexicon.resolve_span",
     "optional": true,
     "attention": "mahalath.tirzah_intake.TirzahLexicon.discover_visible",
-    "integration": "On the supplier's main."
+    "integration": "Branch m50/descriptor-senses."
   },
   "milcah": {
     "repository": "gellsmore-svg/Milcah",
-    "revision": "a53992c33d3cabb5c374d509ac0dded362978833",
+    "revision": "b511174c04c2317c6cdbdcde4ec7e700f56b7894",
     "entry_point": "milcah.consult.consult",
     "contract": "milcah.consult/2",
-    "optional": true
+    "optional": true,
+    "scrutiny": "milcah.scrutiny.examine",
+    "scrutiny_contract": "milcah.scrutiny/1",
+    "integration": "Branch m50/premise-scrutiny."
   },
   "deborah": {
     "repository": "gellsmore-svg/Deborah",
-    "revision": "6a97049cdd7918a64d185d0aa1bd0d2a977366d2",
+    "revision": "9ed1020d2dd6fd6d555926f731e6576177e79a45",
     "entry_point": "deborah.runtime.inquiry.run_once",
     "optional": true,
     "selection": "deborah.runtime.pertinence.assess",
-    "integration": "On the supplier's main."
+    "integration": "Branch m50/cognitive-processes.",
+    "cognition": "deborah.runtime.cognition",
+    "cognition_contract": "deborah.undertaking/1"
   },
   "jethro": {
     "repository": "gellsmore-svg/Jethro",
-    "revision": "6bf3627e66a99c9ef0f017ed2349163c4214e6b4",
+    "revision": "66bbbed051cdb363fd63aa76137e2d486d7c92a3",
     "entry_point": "jethro.engine.Engine",
     "contract": "jethro.public.v4",
     "optional": true,
-    "integration": "Merged through pull request #4.",
-    "may_be_missing": "Its repository is private, so only people with access to it can fetch it."
+    "integration": "Branch m50/relative-priority.",
+    "may_be_missing": "Its repository is private, so only people with access to it can fetch it.",
+    "order": "jethro.engine.Engine.order"
   },
   "scl": {
     "repository": "gellsmore-svg/SCL",
