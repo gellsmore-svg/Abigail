@@ -35,12 +35,13 @@ def commands(actions) -> None:
               (["--model"], {"action": "append", "metavar": "HOST=MODEL", "help": "A model for one host. HOST= leaves it to the host again."}),
               (["--returns"], {"choices": ("exchanged", "related"), "help": "What an answer may hold: only what was exchanged through that folder (the usual), or also what this mind holds that is directly tied to it."}),
               (["--never"], {"action": "append", "metavar": "KEY", "help": "A memory that no answer may hold, nor anything that rests on it. 'none' empties the list."}),
-              (["--sessions-a-day"], {"type": int, "help": "How many sessions of the host a day may take. Usually 20."}),
-              (["--tokens-a-day"], {"type": int, "help": "How many tokens a day may take, as the host counts them. 0 for no such limit."}),
+              (["--sessions-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many sessions of the host a day may take, or none for no limit. Usually 20."}),
+              (["--tokens-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many tokens a day may take, as the host counts them, or none for no limit, as usual."}),
               (["--minutes"], {"type": int, "help": "How long one session may take. Usually 20."}),
               (["--attempts"], {"type": int, "help": "How often one conversation is tried before it is left to you. Usually 3."}),
-              (["--think-a-day"], {"type": int, "help": "How many sessions a day Abigail may use for her own thinking. Usually 0."}),
-              (["--own-work-a-day"], {"type": int, "help": "How many sessions a day Abigail may use for tasks she undertook because of a conversation. Usually 0."}),
+              (["--think-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many sessions a day Abigail may use for her own thinking. 0 is off, as usual, and none is no limit."}),
+              (["--own-work-a-day"], {"type": _quota, "metavar": "N|none", "help": "How many sessions a day Abigail may use for tasks she undertook because of a conversation. 0 is off, as usual, and none is no limit."}),
+              (["--no-limits"], {"action": "store_true", "help": "None of the four limits above. This also turns on her own thinking and her own tasks."}),
               (["--every"], {"type": int, "metavar": "SECONDS", "help": "How often the folder is looked at. Usually 5. This uses no model."}))
     group = how.add_mutually_exclusive_group()
     group.add_argument("--answer", action="store_true", default=None, help="Put an answer in the Outbox for every conversation. This is usual.")
@@ -94,15 +95,32 @@ def status(mind) -> dict:
             "briefings": [{name: row[name] for name in ("id", "to", "about", "at", "published", "file")} for row in briefing.sent(mind)]}
 
 
+DOING = {"read": "taking a conversation in now", "work": "at work on a task of her own now", "think": "thinking a matter through now"}
+
+
+def _quota(text: str):
+    """A number, or none for no limit."""
+    return "none" if text.casefold() in ("none", "unlimited") else int(text)
+
+
+def _limits(allowances: dict) -> list[str]:
+    """What each limit is, and what the last day took. Off, limited and without a limit are said in different words."""
+    def said(name):
+        row = allowances[name]
+        return f"{row['last_day']:,}, " + (f"at most {row['at_most']:,}" if row["state"] == "limited" else row["state"])
+
+    return ["  In the last day:", *(f"    {what}: {said(name)}" for name, what in (("sessions_a_day", "Sessions"), ("tokens_a_day", "Tokens"), ("think_a_day", "Her own thinking"), ("own_work_a_day", "Her own tasks")))]
+
+
 def _by_itself(found: dict) -> list[str]:
     """How it goes by itself, for a person."""
     chosen = found["settings"]
     if not chosen["on"]:
         return ["Nothing is taken in by itself. 'abigail exchange start' changes that."]
-    lines = ["By itself: " + ("paused" if chosen["paused"] else "taking a conversation in now" if found["busy"] else "waiting for something to arrive" if found["running"] else "not running"),
+    lines = ["By itself: " + ("paused" if chosen["paused"] else DOING.get(found["sessions"][0]["kind"] if found["sessions"] else "read") if found["busy"] else "waiting for something to arrive" if found["running"] else "not running"),
              f"  With {unattended.CALLED[chosen['host']]}" + (f", or else {' or '.join(unattended.CALLED[name] for name in chosen['fallback'])}" if chosen["fallback"] else "")
              + (f". An answer holds {'what was exchanged there' if chosen['returns'] == 'exchanged' else 'what was exchanged there and what is directly tied to it'}." if chosen["answer"] else ". No answer is sent."),
-             f"  In the last day: {found['last_day']['sessions']} of at most {chosen['sessions_a_day']} sessions, {found['last_day']['tokens']:,} tokens" + (f" of at most {chosen['tokens_a_day']:,}" if chosen["tokens_a_day"] else ""),
+             *_limits(found["allowances"]),
              "  Starts when you sign in: " + ("yes" if found["at_login"] else "no")]
     return lines + [f"  Problem: {text}" for text in found["problems"]] + [f"  Needs you: {text}" for text in found["attention"]]
 
@@ -206,7 +224,7 @@ def check(mind) -> dict:
     for name in filter(None, [chosen["host"], *chosen["fallback"]]):
         there = unattended.hosts.find(name) is not None
         told[name] = {"found": there, "signed_in": unattended.signed_in(name) if there else None}
-    if not folders and not chosen["think_a_day"]:
+    if not folders and not worker.allows(chosen["think_a_day"]):
         wrong.append("No folder is connected to this mind.")
     wrong += [f"{row['exchange']}: {text}" for row in folders for text in row["problems"]]
     if not chosen["on"]:
@@ -220,22 +238,20 @@ def check(mind) -> dict:
         wrong.append(f"{' and '.join(unattended.CALLED[name] for name in told)} cannot be used: not found here, or not signed in.")
     notes = [f"{unattended.CALLED[name]} {'was not found here' if not row['found'] else 'is not signed in'}." for name, row in told.items() if usable and name not in usable]
     return {"ready": not wrong, "wrong": wrong, "notes": notes + [text for text in found["problems"] + found["attention"] if text not in wrong], "running": found["running"], "at_login": found["at_login"], "hosts": told,
-            "folders": [row["folder"] for row in folders], "limits": {name: chosen[name] for name in ("sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day")}, "last_day": found["last_day"]}
+            "folders": [row["folder"] for row in folders], "limits": {name: chosen[name] for name in ("sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day")}, "last_day": found["last_day"], "allowances": found["allowances"]}
 
 
 def _checked(found: dict) -> str:
-    limits = found["limits"]
     lines = ["Ready. What arrives is taken in and answered." if found["ready"] else "Not ready."]
     lines += [f"  Wrong: {text}" for text in found["wrong"]] + [f"  Note: {text}" for text in found["notes"]]
     lines += [f"  Folder: {place}" for place in found["folders"]]
     lines += [f"  {unattended.CALLED[name]}: " + ("not found" if not row["found"] else {True: "signed in", False: "not signed in", None: "does not say whether it is signed in"}[row["signed_in"]]) for name, row in found["hosts"].items()]
-    return "\n".join([*lines, f"  A day takes at most {limits['sessions_a_day']} sessions" + (f" and {limits['tokens_a_day']:,} tokens" if limits["tokens_a_day"] else "")
-                      + f". So far: {found['last_day']['sessions']} and {found['last_day']['tokens']:,}.", "  Starts when you sign in: " + ("yes" if found["at_login"] else "no")])
+    return "\n".join([*lines, *_limits(found["allowances"]), "  Starts when you sign in: " + ("yes" if found["at_login"] else "no")])
 
 
 def _automatic(mind, args) -> dict:
     """Change what was named, and nothing else."""
-    changes = {name: getattr(args, name) for name in ("host", "returns", "answer", "sessions_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day", "every") if getattr(args, name) is not None}
+    changes = {name: getattr(args, name) for name in ("host", "returns", "answer", "sessions_a_day", "tokens_a_day", "minutes", "attempts", "own_work_a_day", "think_a_day", "every") if getattr(args, name) is not None}
     if args.state:
         changes["on"] = args.state == "on"
     if args.fallback:
@@ -245,8 +261,11 @@ def _automatic(mind, args) -> dict:
         changes["never"] = list(dict.fromkeys([*held, *(key.split("@")[0].rsplit("/", 1)[-1] for key in args.never if key != "none")]))
     if args.model:
         changes["model"] = [tuple(text.partition("=")[::2]) for text in args.model]
-    if args.tokens_a_day is not None:
-        changes["tokens_a_day"] = args.tokens_a_day or None
+    if changes.get("tokens_a_day") == 0:  # how this was written before there was a word for it
+        changes["tokens_a_day"] = None
+    if args.no_limits:
+        changes = dict.fromkeys(worker.QUOTAS, "none") | changes
+    changes |= {name: None for name in worker.QUOTAS if changes.get(name) == "none"}
     if changes:
         worker.configure(mind, **changes)
         exchange.refresh(mind)

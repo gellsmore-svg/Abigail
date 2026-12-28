@@ -372,7 +372,7 @@ class Cognition:
                 "do": "go on", "undertaking": row["id"], "process": row["process"]["id"], "matter": row["matter"], "about": row["about"],
                 "because": "What it waited for has happened: " + "; ".join(f"{event['what']} ({event['key']})" for event in woken[:4]) if woken else "It is under way and not finished.",
                 **({"placed_by": "a judgement of what goes first"} if place is not None and len(set(order.values())) > 1 else {}), **({"getting_nowhere": seen["getting_nowhere"]} if "getting_nowhere" in seen else {})}))
-        rows += self._new(taken)
+        rows += self._new(taken, max(60, limit))
         return [row for _, row in sorted(rows, key=lambda one: one[0])][:limit]
 
     def _order(self, held) -> dict[str, int]:
@@ -387,12 +387,12 @@ class Cognition:
             return {}
         return {row["task_id"]: place for place, group in enumerate(seen["groups"]) for row in group}
 
-    def _new(self, taken: set[str]) -> list[tuple]:
+    def _new(self, taken: set[str], recent: int) -> list[tuple]:
         """Matters that nobody has taken up."""
         from .attention import lately
 
         found = []
-        for row in reversed(lately(self.mind, 60, ("question", "dissonance"))):  # what is to be reopened waits for its own condition
+        for row in reversed(lately(self.mind, recent, ("question", "dissonance"))):  # what is to be reopened waits for its own condition
             if row["key"] in taken or str(row.get("concept") or "").startswith("decision-") or self.standing(row)["standing"] != "live":
                 continue
             rests = len(self.store.reaching([row["key"]])["items"]) - 1

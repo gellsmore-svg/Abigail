@@ -30,9 +30,12 @@ DEFAULTS = {
     "on": False, "paused": False, "host": None, "fallback": [], "models": {}, "answer": True, "done_before": {}, "returns": EXCHANGED, "never": [],
     "sessions_a_day": 20, "tokens_a_day": None, "minutes": 20, "attempts": 3, "own_work_a_day": 0, "think_a_day": 0, "every": 5}
 LIMITS = {"sessions_a_day": (1, 200), "tokens_a_day": (1000, 10**9), "minutes": (1, 120), "attempts": (1, 10), "own_work_a_day": (0, 50), "think_a_day": (0, 50), "every": (2, 3600)}
-DAY, SETTLE, KEEP_RUNS = 86400, 3, 200
+QUOTAS = ("sessions_a_day", "tokens_a_day", "own_work_a_day", "think_a_day")  # each can be a number, or None for no limit. 0 is off, where it is allowed
+DAY, SETTLE, KEEP_RUNS = 86400, 3, 2000
+EVERY_MATTER = 2000  # she looks past what was tried already, however much that is
+STUMBLES = 3  # so many failed sessions of her own in a row, and she waits before the next: 10 minutes, doubled each time, at most 6 hours
 AGAIN = {  # seconds before a host is tried again, doubled each time, and the most
-    "limit": (1800, 21600), "network": (60, 3600), "tools": (300, 21600), "missing": (300, 21600), "signed out": (300, 3600), "model": (3600, 21600)}
+    "limit": (1800, 3600), "network": (60, 3600), "tools": (300, 21600), "missing": (300, 21600), "signed out": (300, 3600), "model": (3600, 21600)}
 
 READ = ("Nobody is watching this session, and nobody will answer you. Take in the conversation {key}, and no other: call exchange_next first with conversation '{key}', and work "
         "through every part until none is left. Where something of your own rests on an earlier memory, or came to mind because of one, name that memory in grounds or relates. What may be "
@@ -54,8 +57,28 @@ TAKE_UP = "Take this up with cognition_begin, process {process}, about {about}: 
 # --- what a person chose --------------------------------------------------------------------
 
 def settings(mind) -> dict:
-    held = read_json(mind.profile).get("automatic") if mind.profile.is_file() else None
-    return {**DEFAULTS, **(held or {})}
+    held = {**DEFAULTS, **((read_json(mind.profile).get("automatic") if mind.profile.is_file() else None) or {})}
+    unlimited = held.pop("no_limit", [])
+    return held | {name: None for name in unlimited if name in QUOTAS}
+
+
+def _stored(now: dict, was: dict) -> dict:
+    """How it is written down. A number that was set stays beside "no limit", for an earlier version, which knows only numbers."""
+    unlimited = [name for name in QUOTAS if now[name] is None]
+    return {**now, **{name: was.get(name, DEFAULTS[name]) for name in unlimited if name != "tokens_a_day"}, "no_limit": unlimited}
+
+
+def allows(limit: int | None) -> bool:
+    """Whether a limit lets anything happen at all. None is no limit, and 0 is off."""
+    return limit is None or limit > 0
+
+
+def allowances(chosen: dict, runs: list[dict], now: float) -> dict:
+    """What each limit is, in words that cannot be mistaken for each other, and what the last day took."""
+    lately = [row for row in runs if row["at"] > now - DAY and Worker._counts(row)]
+    used = {"sessions_a_day": len(lately), "tokens_a_day": sum(row["tokens"] for row in lately),
+            "own_work_a_day": sum(row["kind"] == "work" for row in lately), "think_a_day": sum(row["kind"] == "think" for row in lately)}
+    return {name: {"state": "no limit" if chosen[name] is None else "limited" if chosen[name] else "off", **({"at_most": chosen[name]} if chosen[name] else {}), "last_day": used[name]} for name in QUOTAS}
 
 
 def configure(mind, **changes) -> dict:
@@ -64,7 +87,7 @@ def configure(mind, **changes) -> dict:
     if unknown:
         raise ValueError(f"There is no such setting: {', '.join(sorted(unknown))}.")
     now, was = settings(mind), settings(mind)
-    if changes.get("on") and not exchange.endpoints(mind) and not changes.get("think_a_day", now["think_a_day"]):
+    if changes.get("on") and not exchange.endpoints(mind) and not allows(changes.get("think_a_day", now["think_a_day"])):
         raise ValueError("No folder is connected to this mind. 'abigail exchange connect FOLDER' does that.")
     for name, text in changes.pop("model", None) or []:
         if name not in unattended.CALLED:
@@ -72,7 +95,9 @@ def configure(mind, **changes) -> dict:
         now["models"] = {**{key: value for key, value in now["models"].items() if key != name}, **({name: text} if text else {})}
     for name, (least, most) in LIMITS.items():
         if (value := changes.get(name)) is not None and not (type(value) is int and least <= value <= most):
-            raise ValueError(f"{name.replace('_', ' ')} can be {least} to {most}.")
+            raise ValueError(f"{name.replace('_', ' ')} can be {least} to {most}{', or none for no limit' if name in QUOTAS else ''}.")
+    if any(name in changes and changes[name] is None for name in LIMITS if name not in QUOTAS):
+        raise ValueError("Only what a day may take can be without a limit.")
     for name in [changes.get("host"), *(changes.get("fallback") or [])]:
         if name is not None and name not in unattended.CALLED:
             raise ValueError(f"A host is one of: {', '.join(unattended.CALLED)}.")
@@ -91,7 +116,8 @@ def configure(mind, **changes) -> dict:
         # What was taken in before this was not asked to be answered. It is named, since a clock can be put back.
         now["done_before"] = {row["key"]: row["processed_at"] for row in exchange.conversations(mind) if row["status"] == "processed"}
     with exclusive_lock(mind.home / "init.lock"):
-        atomic(mind.profile, {**read_json(mind.profile), "automatic": now})
+        profile = read_json(mind.profile)
+        atomic(mind.profile, {**profile, "automatic": _stored(now, profile.get("automatic") or {})})
     if any(now[name] != was[name] for name in ("host", "fallback", "models")):
         with Journal(mind).changing() as held:  # a failure of the earlier choice says nothing about this one
             held["hosts"] = {}
@@ -271,6 +297,9 @@ class Worker:
         thought = None if ready or work else self._thinking(held, chosen, now)
         if not ready and work is None and thought is None:
             return None
+        if not ready and (again := self._stumbling(held)) > now:
+            self._later(again)
+            return None
         if (room := self.room(held, chosen, now)) > now:
             self._later(room)
             return None
@@ -302,7 +331,7 @@ class Worker:
         """When there is room for another session within what a day may take."""
         lately = [row for row in held["runs"] if row["at"] > now - DAY and self._counts(row)]
         free = now
-        if len(lately) >= chosen["sessions_a_day"]:
+        if chosen["sessions_a_day"] is not None and len(lately) >= chosen["sessions_a_day"]:
             free = lately[-chosen["sessions_a_day"]]["at"] + DAY
         if chosen["tokens_a_day"]:
             used = 0
@@ -312,6 +341,18 @@ class Worker:
                     free = max(free, row["at"] + DAY)
                     break
         return free
+
+    @staticmethod
+    def _stumbling(held: dict) -> float:
+        """When her own work goes on after several sessions in a row failed for a reason of their own. This is no quota: one that succeeds ends it."""
+        failed = 0
+        for row in reversed(held["runs"]):
+            if row["why"] is None or row["why"] in unattended.OF_THE_HOST:
+                break
+            if row["why"] == "stopped":  # a person did that
+                continue
+            failed += 1
+        return 0 if failed < STUMBLES else held["runs"][-1]["at"] + min(21600, 600 * 2 ** min(failed - STUMBLES, 6))
 
     def host(self, held: dict, chosen: dict, now: float) -> tuple[str | None, str | None]:
         """The host to use now, and why it is not the preferred one."""
@@ -333,10 +374,10 @@ class Worker:
 
     def _own_work(self, held: dict, chosen: dict, rows: list[dict], now: float) -> tuple[str, str] | None:
         """A task that Abigail undertook because of a conversation, if she may carry such work out by herself. Each is tried once as it stands."""
-        if not chosen["own_work_a_day"] or not tasks.begun(self.mind) or not tasks.root(self.mind):
+        if not allows(chosen["own_work_a_day"]) or not tasks.begun(self.mind) or not tasks.root(self.mind):
             return None
         done = [row for row in held["runs"] if row["at"] > now - DAY and row["kind"] == "work"]
-        if len(done) >= chosen["own_work_a_day"]:
+        if chosen["own_work_a_day"] is not None and len(done) >= chosen["own_work_a_day"]:
             self._later(done[-chosen["own_work_a_day"]]["at"] + DAY)
             return None
         work = tasks.open_tasks(self.mind)
@@ -354,13 +395,13 @@ class Worker:
         """What Abigail could think about by herself, if she may. A matter at which a session got nowhere waits until something about it changes."""
         from . import cognition
 
-        if not chosen["think_a_day"] or cognition._root(self.mind) is None:
+        if not allows(chosen["think_a_day"]) or cognition._root(self.mind) is None:
             return None
         done = [row for row in held["runs"] if row["at"] > now - DAY and row["kind"] == "think" and self._counts(row)]
-        if len(done) >= chosen["think_a_day"]:
+        if chosen["think_a_day"] is not None and len(done) >= chosen["think_a_day"]:
             self._later(done[-chosen["think_a_day"]]["at"] + DAY)
             return None
-        return next((item for item in cognition.Cognition(self.mind).pending() if "getting_nowhere" not in item and held["thought"].get(self._matter(item)) != self._stands(item)), None)
+        return next((item for item in cognition.Cognition(self.mind).pending(EVERY_MATTER) if "getting_nowhere" not in item and held["thought"].get(self._matter(item)) != self._stands(item)), None)
 
     @staticmethod
     def _matter(item: dict) -> str:
@@ -389,7 +430,7 @@ class Worker:
             return ended or {"why": "busy"}
         with self.journal.changing() as held:
             held["thought"][name] = stands  # if nothing about it has changed, it is not tried again
-            held["thought"] = dict(list(held["thought"].items())[-200:])
+            held["thought"] = dict(list(held["thought"].items())[-EVERY_MATTER:])
         return {**ended, "changes": [before, self.mind.open()[1].store.revision()]}
 
     @staticmethod
@@ -594,6 +635,7 @@ def status(mind) -> dict:
     return {"running": alive, **({"since": about.get("since"), "process": about.get("pid"), "problems": about.get("problems") or []} if alive else {"problems": []}),
             "busy": busy(mind), "settings": chosen, "at_login": at_login(mind), "attention": attention,
             "hosts": {name: {"why": _why(state["why"], name), "not_before": _iso(state["until"])} for name, state in held["hosts"].items()},
+            "allowances": allowances(chosen, held["runs"], now),
             "last_day": {"sessions": sum(worker._counts(row) for row in lately), "tokens": sum(row["tokens"] for row in lately)},
             "sessions": [{**{name: row.get(name) for name in ("kind", "key", "task", "host", "instead_of", "tokens", "seconds", "said", "detail")}, "at": _iso(row["at"]),
                           "about": row.get("about") or (names.get(row["key"]) or {}).get("title") or row["key"], "outcome": "still going" if row["ended"] is None and busy(mind) else _why(row["why"], row["host"]) if row["why"] else "done"}

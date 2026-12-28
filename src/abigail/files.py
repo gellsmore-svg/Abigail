@@ -60,3 +60,31 @@ def read_json(path: Path):
 def remove(path: Path) -> None:
     """Delete a file, if it is there."""
     patiently(lambda: Path(path).unlink(missing_ok=True))
+
+
+def own_what_is_made() -> None:
+    """On Windows, have the files that this process makes belong to the person, also in a window that runs as administrator.
+
+    There they would belong to the group of administrators, and what runs as the same person without those rights could not read them.
+    """
+    if sys.platform != "win32":
+        return
+    import ctypes
+    from ctypes import wintypes
+
+    kernel, advapi = ctypes.WinDLL("kernel32"), ctypes.WinDLL("advapi32")
+    kernel.GetCurrentProcess.restype = wintypes.HANDLE
+    advapi.OpenProcessToken.argtypes = (wintypes.HANDLE, wintypes.DWORD, ctypes.POINTER(wintypes.HANDLE))
+    advapi.GetTokenInformation.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(wintypes.DWORD))
+    advapi.SetTokenInformation.argtypes = (wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD)
+    kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+    query, adjust_default, user, owner = 0x0008, 0x0080, 1, 4
+    token, size, held = wintypes.HANDLE(), wintypes.DWORD(), ctypes.create_string_buffer(256)
+    if not advapi.OpenProcessToken(kernel.GetCurrentProcess(), query | adjust_default, ctypes.byref(token)):
+        return
+    try:
+        if advapi.GetTokenInformation(token, user, held, len(held), ctypes.byref(size)):
+            person = ctypes.c_void_p.from_buffer(held)  # the first field points to who it is
+            advapi.SetTokenInformation(token, owner, ctypes.byref(person), ctypes.sizeof(person))
+    finally:
+        kernel.CloseHandle(token)

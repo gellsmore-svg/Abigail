@@ -147,7 +147,7 @@ class SelfDescription:
         chosen = worker.settings(self.mind)
         return {"abigail": __version__, "suppliers": found, "tools_without_asking": [f"abigail.{name}" for name in everyday.allowed(self.mind)] if retention.settings(self.mind).get("enabled") else [],
                 "processes": [{"id": row["id"], "revision": row["revision"], "for": row["purpose"], "adapted_here": row["adapted"]} for row in cognition.Cognition(self.mind).processes()],
-                "by_itself": {"thinks": f"at most {chosen['think_a_day']} sessions a day" if chosen["think_a_day"] else "only when a session is opened or 'abigail think' is run", "takes_in_conversations": chosen["on"], "running_now": worker.running(self.mind)},
+                "by_itself": {"thinks": "as often as there is something to think about, without a limit" if chosen["think_a_day"] is None else f"at most {chosen['think_a_day']} sessions a day" if chosen["think_a_day"] else "only when a session is opened or 'abigail think' is run", "takes_in_conversations": chosen["on"], "running_now": worker.running(self.mind)},
                 "limits": ["Things are found by shared words. The same meaning in other words can be missed.", "What a session does not keep is lost with it.", "No capability here shows that a conclusion is true.",
                            "The model that thinks is a guest. Its own weights are not changed by anything kept here."]}
 
@@ -188,7 +188,7 @@ class SelfDescription:
         with self.store.reading():
             now = self.store.revision()
             end = self.point(until, now)
-            start = self.point(since, max(0, end - 20))
+            start = self.point(f"{since}T00:00:00Z" if since and len(since) == 10 and not since.isdigit() else since, max(0, end - 20))  # a day counts from its beginning
             if start > end:
                 raise ValueError("The first point is later than the second.")
             window = [row for row in self.store.changes(start) if row["revision"] <= end]
