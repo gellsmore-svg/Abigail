@@ -18,6 +18,7 @@ import os
 import sqlite3
 import sys
 import types
+from functools import lru_cache
 
 LOCK_SH, LOCK_EX, LOCK_NB, LOCK_UN = 1, 2, 4, 8
 NOW, ALONE = 1, 2  # LOCKFILE_FAIL_IMMEDIATELY, LOCKFILE_EXCLUSIVE_LOCK
@@ -25,9 +26,9 @@ NOT_LOCKED, HELD, WAITING = 158, 33, 997
 FAR = 0x7FFFFFFF  # Windows refuses reads of a locked range, so the range lies far beyond what any lock file holds
 
 
-def flock(handle, operation: int) -> None:
-    """Lock or unlock a whole file, as ``fcntl.flock`` does. Another kind of lock replaces the one this handle has."""
-    import msvcrt
+@lru_cache(maxsize=1)
+def _kernel():
+    """What locking needs of Windows, made once. ctypes keeps every pointer type for as long as the process lives, so one for each lock would fill the memory."""
     from ctypes import wintypes
 
     class Overlapped(ctypes.Structure):
@@ -37,6 +38,14 @@ def flock(handle, operation: int) -> None:
     kernel = ctypes.WinDLL("kernel32", use_last_error=True)
     kernel.LockFileEx.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.DWORD, wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(Overlapped)]
     kernel.UnlockFileEx.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.DWORD, wintypes.DWORD, ctypes.POINTER(Overlapped)]
+    return kernel, Overlapped
+
+
+def flock(handle, operation: int) -> None:
+    """Lock or unlock a whole file, as ``fcntl.flock`` does. Another kind of lock replaces the one this handle has."""
+    import msvcrt
+
+    kernel, Overlapped = _kernel()
     file = msvcrt.get_osfhandle(handle if isinstance(handle, int) else handle.fileno())
     if not kernel.UnlockFileEx(file, 0, 1, 0, ctypes.byref(Overlapped(OffsetHigh=FAR))) and ctypes.get_last_error() != NOT_LOCKED:
         raise ctypes.WinError(ctypes.get_last_error())

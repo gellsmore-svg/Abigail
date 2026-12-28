@@ -424,3 +424,14 @@ def test_a_person_can_see_what_waits_and_why_and_set_what_is_told(at_work, capsy
     text = _waits(seen)
     assert "to read" in text and "A person waits for an answer." in text and "Do oaks keep" in text
     assert exchange_cli.DOING["weigh"] and worker.settings(mind)["tells"] == "what matters"
+
+
+@with_tasks
+def test_every_tool_that_a_host_may_use_is_let_through(at_work):
+    """A tool can be offered and allowed and still be stopped at the door."""
+    from abigail import everyday
+
+    mind, *_ = at_work
+    names = {*everyday.allowed(mind), *everyday.allowed(mind, unattended=True)}
+    assert {"work_find", "work_prefer", "work_decide", "work_tell"} <= names
+    assert [name for name in sorted(names) if name != "withdraw" and not mind.allows_mcp("abigail." + name, None)] == []

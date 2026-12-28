@@ -205,7 +205,7 @@ class LocalMind:
                 return True
             if (name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}
                     or name.startswith(("abigail.enquiry_", "abigail.agenda_", "abigail.task_", "abigail.exchange_", "abigail.graph_", "abigail.mind_",
-                                        "abigail.cognition_", "abigail.scrutiny_"))):
+                                        "abigail.cognition_", "abigail.scrutiny_", "abigail.work_"))):
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 

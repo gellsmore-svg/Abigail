@@ -43,15 +43,21 @@ def digest(source: Path) -> str:
     return found.hexdigest()
 
 
+def at(root: Path) -> str:
+    """The revision a supplier is at. Its source is not looked at, so this can be asked each time that a mind is opened."""
+    seal = root / SEAL
+    if seal.is_file():
+        return json.loads(seal.read_text(encoding="utf-8"))["revision"]
+    return subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True, timeout=30, stderr=subprocess.PIPE).strip()
+
+
 def state(root: Path) -> tuple[str, bool]:
     """The revision a supplier is at, and whether its source is exactly that revision's."""
     seal = root / SEAL
     if seal.is_file():
-        held = json.loads(seal.read_text(encoding="utf-8"))
-        return held["revision"], digest(root / "src") == held["digest"]
+        return at(root), digest(root / "src") == json.loads(seal.read_text(encoding="utf-8"))["digest"]
     git = ["git", "-C", str(root)]
-    at = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True, timeout=30, stderr=subprocess.PIPE).strip()
-    return at, not subprocess.check_output([*git, "status", "--porcelain", "--", "src"], text=True, timeout=30).strip()
+    return at(root), not subprocess.check_output([*git, "status", "--porcelain", "--", "src"], text=True, timeout=30).strip()
 
 
 @lru_cache(maxsize=1)
