@@ -16,7 +16,7 @@ def now(mind, limit: int = 6) -> dict:
         "unsettled": [_memory(mind, row) for row in lately(mind, limit, UNSETTLED)],
         "undertaking": [], "suggested": [], "undertaken_by_others": [], "to_reconsider": [], "finished_lately": [], "looking_into": [],
     }
-    changes = []
+    changes, more = [], {}
     for change in reversed(engine.store.changes(max(0, engine.store.revision() - 60))):
         for kind, key, revision in change["refs"]:
             if kind == "source" and key.endswith("-record") and revision > 1:
@@ -34,6 +34,8 @@ def now(mind, limit: int = 6) -> dict:
                          else "undertaking" if tasks.ME in whose else "undertaken_by_others" if whose else "suggested")
                 if len(found[place]) < limit:
                     found[place].append(work.describe(task))
+                else:
+                    more[place] = more.get(place, 0) + 1
             changes += [{"at": event["at"], "what": f"{event['kind'].replace('_', ' ')}: {work.held['tasks'][event['task_id']]['statement']}",
                          "because": event["reason"], "ref": refs.of(mind, "task", event["task_id"], service="jethro")}
                         for event in work.held["events"][-60:] if event.get("task_id") and event["kind"] in SHOWN]
@@ -45,6 +47,8 @@ def now(mind, limit: int = 6) -> dict:
         waiting = len(listed.items) - len(listed._decided())
         found["waiting_questions"] = waiting
     found["changed_lately"] = sorted(changes, key=lambda row: row["at"][:19], reverse=True)[:limit]
+    if more:
+        found["not_shown"] = more
     return found
 
 
@@ -84,6 +88,8 @@ def written(found: dict) -> str:
                 lines.append(f"  {row['question']}  [{row['state']}; {short(row['ref'])}]")
             else:
                 lines.append(f"  {row['at'][:16].replace('T', ' ')}  {row['what']}" + (f" ({row['because']})" if "because" in row else ""))
+        if left := found.get("not_shown", {}).get(name):
+            lines.append(f"  {left} more. 'abigail tasks {'finished' if name == 'finished_lately' else 'open'}' lists them all.")
     if found.get("waiting_questions"):
         lines += ["", f"{found['waiting_questions']} questions wait on the agenda, undecided. 'abigail agenda' lists them."]
     return "\n".join(lines).strip() or "This mind holds nothing yet."

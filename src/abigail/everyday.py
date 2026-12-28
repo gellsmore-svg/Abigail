@@ -375,7 +375,7 @@ def execute(mind: LocalMind, args, rest) -> None:
             if tasks.begun(mind):
                 work = tasks.open_tasks(mind)
                 work.catch_up()
-                found = work.find(args.view, limit=20)
+                found = work.find(args.view, limit=None)
             print(json.dumps(found, indent=2, ensure_ascii=False) if args.json else "\n".join(
                 line for row in found["tasks"] for line in overview.task_lines(row)) or "Nothing here.")
         elif args.action == "task":

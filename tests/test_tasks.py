@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from abigail import controls, refs, retention, tasks
+from abigail import controls, interactive, refs, retention, tasks
 from abigail.interactive import LocalMind
 
 ROOTS = {name: os.environ.get(f"ABIGAIL_M2_{name}_ROOT") for name in ("TIRZAH", "KETURAH", "JETHRO")}
@@ -232,3 +232,19 @@ def test_references_agree_with_the_contract_that_the_suite_shares():
     for row in published["invalid"][1:]:  # the first is the colon form, which is converted here
         with pytest.raises(ValueError, match="Not a reference"):
             refs.parse(row["text"])
+
+
+def test_a_long_list_of_tasks_is_whole_for_a_person_and_says_what_it_leaves_out_for_a_model(mind, capsys):
+    kept = keep(mind, "The garden has many parts.")
+    work, turn = tasks.open_tasks(mind), say(mind, "What next?")
+    names = ["Prune", "Water", "Rake", "Mow", "Dig", "Paint", "Mend", "Sort", "Weigh", "Label", "Stack", "Sweep", "Oil", "Sharpen", "Count", "Fetch", "Burn", "Lift", "Trim", "Wash", "Bind", "Sow", "Graft"]
+    made = [suggest(work, f"{name} the {thing} by hand.", ["abigail"], turn, evidence=[kept], distinct_because="It is other work.")["task"]
+            for name, thing in zip(names, ["apples", "beds", "leaves", "lawn", "trench", "fence", "gate", "seeds", "onions", "pots", "logs", "path", "hinge", "spade", "canes", "straw", "stumps", "turf", "hedge", "glass", "wheat", "peas", "pears"], strict=True)]
+    first = work.find("mine", limit=100)
+    assert first["found"] == 23 and len(first["tasks"]) == tasks.MOST and first["not_shown"].startswith("3 more. Ask again with skip 20")
+    rest = work.find("mine", limit=100, skip=20)
+    assert "not_shown" not in rest and {row["task"] for row in first["tasks"] + rest["tasks"]} == set(made)
+    for command, whole in ((["tasks"], True), (["tasks", "mine"], True), (["now"], False)):
+        interactive.main(["--mind", str(mind.home), *command])
+        out = capsys.readouterr().out
+        assert (sum(task in out for task in made) == 23) is whole and ("17 more. 'abigail tasks open' lists them all." in out) is not whole

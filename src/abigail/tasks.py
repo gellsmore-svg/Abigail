@@ -32,6 +32,7 @@ RESPECTS = {"discrimination": "discriminating_potential"}  # Jethro's name for o
 CHANGES = ("undertake", "decline", "defer", "begin", "pause", "resume", "release", "done", "realised", "still enough", "reconsider",
            "reword", "wait", "ready", "not needed", "suggest again", "misread")
 CLOSED = ("realised", "set aside", "declined", "let go")
+MOST = 20  # tasks in one answer to a model
 VIEWS = ("mine", "yours", "suggested", "waiting", "reconsider", "finished", "open")
 TEXT = 600
 ALIKE = 0.6  # share of telling words that two wordings have in common before Abigail is asked whether they are one task
@@ -926,12 +927,12 @@ class Tasks:
             found.append(row)
         return found
 
-    def find(self, view="open", about="", task=None, limit=10, speaker=None):
-        """A projection of the tasks. It lists, and changes nothing."""
+    def find(self, view="open", about="", task=None, limit=10, speaker=None, skip=0):
+        """A projection of the tasks. It lists, and changes nothing. Without a limit (None) it lists them all, and otherwise it says what it leaves out."""
         with self.still():
-            return self._find(view, about, task, limit, speaker)
+            return self._find(view, about, task, limit, speaker, skip)
 
-    def _find(self, view, about, task, limit, speaker):
+    def _find(self, view, about, task, limit, speaker, skip):
         if task is not None:
             return self.describe(self._task(task), full=True)
         if view not in VIEWS:
@@ -955,7 +956,11 @@ class Tasks:
                 continue
             rows.append((-shared, self.held["tasks"][key]["created_at"], key))
         rows.sort()
-        return {"found": len(rows), "tasks": [self.describe(key) for *_, key in rows[:max(1, min(limit, 20))]],
+        skip = max(0, skip)
+        shown = rows[skip:] if limit is None else rows[skip:skip + max(1, min(limit, MOST))]
+        left = len(rows) - skip - len(shown)
+        return {"found": len(rows), **({"not_shown": f"{left} more. Ask again with skip {skip + len(shown)}, or narrow it with view or about."} if left > 0 else {}),
+                "tasks": [self.describe(key) for *_, key in shown],
                 "intents": {key: row["statement"] for key, row in list(self.held["intents"].items())[-8:]}}
 
     def wording(self, task) -> str:
@@ -1213,7 +1218,7 @@ def tools(capability, mind) -> tuple[list, dict]:
                        enough_for={"type": "string", "description": "One intent that it serves, when it is enough for that one and not for all"})),
         capability("task_find", "Look at the work this mind knows of. mine: Abigail's. yours: the speaker's. Give task to see one in "
                    "full, with why it exists, what it rests on and its history.", input_schema=schema(
-                       [], view={"type": "string", "enum": list(VIEWS)}, about=text, task=text, limit={"type": "integer"})),
+                       [], view={"type": "string", "enum": list(VIEWS)}, about=text, task=text, limit={"type": "integer", "description": f"At most {MOST}. not_shown says what was left out"}, skip={"type": "integer", "description": "How many to pass over, for the rest of a long list"})),
     ]
 
     reasons = {"type": "array", "items": schema(["tier", "weighs", "because"], tier={"type": "string", "enum": ["foundational", "domain", "intentional", "situational"]},
