@@ -17,6 +17,9 @@ sha256sum -c --ignore-missing SHA256SUMS                                        
 
 In PowerShell, compare `Get-FileHash digital-mind-0.6.1-windows-x64.zip` with the line in `SHA256SUMS`.
 
+0.6.1 is the version that is released. 0.7.0, with [relationships that have a meaning and thinking that goes on](docs/meaning-and-thinking.md), is built and tested and is not released yet. The
+[report](evidence/2026-12-28-m50/REPORT.md#bringing-a-mind-to-this-version) says how a mind goes to it and back, and [Noa](https://github.com/gellsmore-svg/Noa/tree/main/distribution) how to build it.
+
 ## Install and begin
 
 **Linux and WSL**

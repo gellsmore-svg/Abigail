@@ -1692,5 +1692,124 @@
     "to": "model-converse-by-itself",
     "rationale": "Constrains this interaction.",
     "id": "requirement-answer-what-was-taken-in-before-specifies-model-converse-by-itself"
+  },
+  {
+    "type": "delivers",
+    "from": "outcome-thinking-that-advances",
+    "to": "intent-autonomous-understanding",
+    "rationale": "Progress without a prompt is what autonomy means here.",
+    "id": "outcome-thinking-that-advances-delivers-intent-autonomous-understanding"
+  },
+  {
+    "type": "serves",
+    "from": "model-think-a-matter-through",
+    "to": "outcome-thinking-that-advances",
+    "rationale": "This interaction produces the outcome.",
+    "id": "model-think-a-matter-through-serves-outcome-thinking-that-advances"
+  },
+  {
+    "type": "involves",
+    "from": "model-think-a-matter-through",
+    "to": "actor-context-participant",
+    "rationale": "It takes part in this interaction.",
+    "id": "model-think-a-matter-through-involves-actor-context-participant"
+  },
+  {
+    "type": "involves",
+    "from": "model-think-a-matter-through",
+    "to": "system-abigail",
+    "rationale": "It takes part in this interaction.",
+    "id": "model-think-a-matter-through-involves-system-abigail"
+  },
+  {
+    "type": "involves",
+    "from": "model-think-a-matter-through",
+    "to": "system-frontier-harness",
+    "rationale": "It takes part in this interaction.",
+    "id": "model-think-a-matter-through-involves-system-frontier-harness"
+  },
+  {
+    "type": "serves",
+    "from": "model-explore-meaning",
+    "to": "outcome-inspectable-understanding",
+    "rationale": "This interaction produces the outcome.",
+    "id": "model-explore-meaning-serves-outcome-inspectable-understanding"
+  },
+  {
+    "type": "involves",
+    "from": "model-explore-meaning",
+    "to": "actor-context-participant",
+    "rationale": "It takes part in this interaction.",
+    "id": "model-explore-meaning-involves-actor-context-participant"
+  },
+  {
+    "type": "involves",
+    "from": "model-explore-meaning",
+    "to": "system-abigail",
+    "rationale": "It takes part in this interaction.",
+    "id": "model-explore-meaning-involves-system-abigail"
+  },
+  {
+    "type": "involves",
+    "from": "model-explore-meaning",
+    "to": "system-noah",
+    "rationale": "It takes part in this interaction.",
+    "id": "model-explore-meaning-involves-system-noah"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-relationships-have-meaning",
+    "to": "model-explore-meaning",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-relationships-have-meaning-specifies-model-explore-meaning"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-catalogue-is-no-fence",
+    "to": "model-explore-meaning",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-catalogue-is-no-fence-specifies-model-explore-meaning"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-true-self-description",
+    "to": "model-explore-meaning",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-true-self-description-specifies-model-explore-meaning"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-even-scrutiny",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-even-scrutiny-specifies-model-think-a-matter-through"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-thinking-outlasts-session",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-thinking-outlasts-session-specifies-model-think-a-matter-through"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-work-before-asking",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-work-before-asking-specifies-model-think-a-matter-through"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-priority-from-understanding",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-priority-from-understanding-specifies-model-think-a-matter-through"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-thinking-is-allowed",
+    "to": "model-think-a-matter-through",
+    "rationale": "Constrains this interaction.",
+    "id": "requirement-thinking-is-allowed-specifies-model-think-a-matter-through"
   }
 ]

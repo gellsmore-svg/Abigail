@@ -309,3 +309,59 @@ This is the only independent list. Refer to a question by its ID.
 - Blocks: requirement-automatic-pertinent-retention
 - Resolution: unresolved
 - Evidence: abigail-recipient-results-20261224:evidence/2026-12-24-recipient/RESULTS.md#Limits
+
+## OQ-023
+
+- ID: OQ-023
+- Question: When two entries of the graph seem to be the same thing in other words, who may bring them together, and how?
+- Context: In the live trial two sessions named nearly the same position of one person separately. Equal names are noticed, and equal meanings are not. Joining them wrongly would merge what somebody holds apart. A relationship that says they may be the same keeps both and is possible today.
+- Raised by: Claude Opus 5.6
+- Date raised: 2026-12-28
+- Status: open
+- Risk Level: Medium
+- Owner: Graham
+- Blocks: requirement-relationships-have-meaning
+- Resolution: unresolved
+- Evidence: abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#What was not shown, and what is weak
+
+## OQ-024
+
+- ID: OQ-024
+- Question: How much of an examination should stay in the graph?
+- Context: Every premise, standard and position is kept as a thing, with listings. Eight sessions left 61 things and 114 relationships. Keeping all of it serves inspection and later reuse. It may also bury what matters.
+- Raised by: Claude Opus 5.6
+- Date raised: 2026-12-28
+- Status: open
+- Risk Level: Medium
+- Owner: Graham
+- Blocks: requirement-even-scrutiny
+- Resolution: unresolved
+- Evidence: abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#What was not shown, and what is weak
+
+## OQ-025
+
+- ID: OQ-025
+- Question: When may a premise that was inferred in one dispute count in another?
+- Context: Premises are shared by their wording, so one that two disputes name alike is one thing. Whether it means the same in both is a judgement that nobody is asked to make now.
+- Raised by: Claude Opus 5.6
+- Date raised: 2026-12-28
+- Status: open
+- Risk Level: Medium
+- Owner: Graham
+- Blocks: requirement-even-scrutiny
+- Resolution: unresolved
+- Evidence: abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#What was not shown, and what is weak
+
+## OQ-026
+
+- ID: OQ-026
+- Question: How many sessions of thinking a day are worth what they cost?
+- Context: A session took 250,000 to 410,000 tokens in the trial, most of them read from a cache. It is off unless a person allows it. Only use on a real domain can show what it brings.
+- Raised by: Claude Opus 5.6
+- Date raised: 2026-12-28
+- Status: open
+- Risk Level: Medium
+- Owner: Graham
+- Blocks: requirement-thinking-is-allowed
+- Resolution: unresolved
+- Evidence: abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#What it cost

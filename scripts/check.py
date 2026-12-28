@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPLAYS = ("replay-m31", "replay-m32", "replay-m33", "replay-m331", "replay-m34")
 EVIDENCE = ("verify-native-evidence", "verify-m26-evidence")
 TIMEOUT = 600
-PARTS = {"tests/test_worker.py": 4, "tests/test_exchange.py": 2, "tests/test_identity_and_evidence.py": 2}  # files that would keep all others waiting
+PARTS = {"tests/test_worker.py": 5, "tests/test_exchange.py": 2, "tests/test_identity_and_evidence.py": 2, "tests/test_ontology.py": 2, "tests/test_consolidation.py": 2,
+         "tests/test_bridge.py": 2, "tests/test_intent.py": 2, "tests/test_maturation.py": 2}  # files that would keep all others waiting
 
 
 def plan(quick, temporary):

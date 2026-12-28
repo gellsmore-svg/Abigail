@@ -263,5 +263,11 @@ def brief(mind, message: str, speaker: str | None, shown=(), session: str | None
         work = _work(mind, message, speaker, near, given)
     except Exception as error:  # memory is still of use without the tasks
         work = [f"The task list could not be read ({type(error).__name__}). If the person asks about work, say so."]
+    try:
+        from .cognition import bearing
+
+        thinking = bearing(mind, message, near)
+    except Exception as error:
+        thinking = [f"Your own thinking could not be read ({type(error).__name__})."]
     given.save()
-    return "\n".join([*said, scope, *work])
+    return "\n".join([*said, scope, *thinking, *work])

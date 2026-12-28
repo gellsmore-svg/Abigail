@@ -199,7 +199,7 @@ def test_the_tools_say_why_they_refuse(mind):
     from keturah import capability
 
     declared, handlers = tasks.tools(capability, mind)
-    assert len(declared) == 3
+    assert len(declared) == 5
     assert "No task" in handlers["abigail.task_find"](task="task-none")["reason"]
     assert handlers["abigail.task_change"](task="x", change="finish", because="y", turn="z")["status"] == "refused"
     tap = keep(mind, "The tap by the shed is off.")

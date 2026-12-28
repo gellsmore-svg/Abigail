@@ -86,6 +86,17 @@ def participant() -> str | None:
     return checked_name(os.environ.get("ABIGAIL_PARTICIPANT", "")) or None
 
 
+def _model_at_work(transcript: str | None) -> str | None:
+    """The model that answers in this conversation, if the host notes it beside its last answer. Nothing else is taken from there."""
+    try:
+        with open(transcript, "rb") as file:
+            file.seek(max(0, file.seek(0, 2) - 400_000))
+            named = [name for name in re.findall(rb'"model":\s?"([A-Za-z0-9][\w.:/\[\]-]{1,79})"', file.read())]
+    except (OSError, TypeError, ValueError):
+        return None
+    return named[-1].decode() if named else None
+
+
 def observe(mind, event: dict) -> str | None:
     """Buffer only the current visible prompt and issue an opaque turn reference."""
     from .interactive import atomic, exclusive_lock
@@ -121,7 +132,8 @@ def observe(mind, event: dict) -> str | None:
             return None
         handle = secrets.token_hex(16)
         atomic(active, {"handle": handle, "speaker": participant(), "text": prompt[:MAX_TEXT],
-                        "time": now, "session": session, "turn": turn})
+                        "time": now, "session": session, "turn": turn, **({"model": model} if (model := mind.model_of(event)) else {}),
+                        **({"transcript": event["transcript_path"]} if isinstance(event.get("transcript_path"), str) else {})})
         return handle
 
 
@@ -167,7 +179,13 @@ def _visible_turn(mind, handle: str) -> dict | None:
     now = time.time()
     for path in (mind.home / "turns").glob("*.json"):
         turn = read_json(path)
-        if isinstance(turn, dict) and turn.get("handle") == handle and now - turn["time"] <= TURN_TTL:
+        if isinstance(turn, dict) and turn.get("handle") == handle:
+            if turn.get("run") and now - path.stat().st_mtime <= TURN_TTL:
+                os.utime(path)  # a session that nobody watches goes on for as long as it uses its turn
+            elif now - turn["time"] > TURN_TTL:
+                continue
+            if model := turn.get("model") or _model_at_work(turn.get("transcript")):
+                mind.by["model"] = model
             return turn
     return None
 
@@ -656,11 +674,17 @@ one out would do harm or let them down. Being told a fact calls for a sentence, 
 your answer depends on the result."""
 
 
+MODES = """
+Speak in the way that serves the moment. In conversation, be a companion: plain words, the one thing that matters now, and no inventory of what you hold. When asked for a briefing, say what is at issue, what was worked out, what
+follows and what is open, and leave out the machinery. When asked to inspect, show the actual records: keys, meanings, who holds them, what changed and on what grounds. A briefing is a selection for a reader, and never a measure of the mind."""
+
+
 def guidance(mind, *, afterwards: bool = False) -> str:
     """The standing guidance for a host session. ``afterwards`` is for a host that asks for retention after the answer."""
-    from . import agenda, enquiry, exchange, tasks
+    from . import agenda, cognition, enquiry, exchange, graph, scrutiny, tasks
 
     domain = settings(mind).get("domain") or "(retention not enabled)"
-    return GUIDANCE.format(domain=domain) + (AFTERWARDS if afterwards else BEFORE) + RECIPIENT + (
+    thinking = graph.GUIDANCE + (cognition.GUIDANCE + scrutiny.GUIDANCE if cognition._root(mind) else "") + MODES
+    return GUIDANCE.format(domain=domain) + (AFTERWARDS if afterwards else BEFORE) + RECIPIENT + thinking + (
         tasks.GUIDANCE if tasks.root(mind) else "") + (enquiry.GUIDANCE if enquiry.configured(mind) else "") + (agenda.GUIDANCE if agenda.received(mind) else "") + (
         exchange.GUIDANCE if exchange.endpoints(mind) else "")

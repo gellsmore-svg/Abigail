@@ -58,6 +58,7 @@ class Ended:
     said: str = ""
     tokens: int = 0
     seconds: int = 0
+    model: str | None = None  # the one that did most of it, if the host says
     refused: list[str] = field(default_factory=list)
 
 
@@ -91,11 +92,11 @@ def command(mind, host: str, ask: str, run: str, model: str | None = None) -> li
         raise FileNotFoundError(host)
     tools = everyday.allowed(mind, unattended=True)
     if host == "claude":
-        files = mind.claude_files(mind.home / "host" / "claude-unattended", afterwards=False, run=run, **roots)
+        files = mind.claude_files(mind.home / "host" / "claude-unattended", afterwards=False, run=run, model=model, **roots)
         return [program, "-p", ask, "--output-format", "json", "--no-session-persistence", "--setting-sources", "", "--strict-mcp-config", "--tools", "",
                 f"--mcp-config={files['mcp']}", f"--append-system-prompt-file={files['guidance']}",
                 "--allowedTools=" + ",".join("mcp__abigail__abigail_" + name for name in tools), *([f"--model={model}"] if model else [])]
-    server = mind.claude_config(cognition=True, run=run, **roots)["mcpServers"]["abigail"]
+    server = mind.claude_config(cognition=True, run=run, host="Codex", model=model, **roots)["mcpServers"]["abigail"]
     settings = {
         "approval_policy": "never", "sandbox_mode": "read-only", "web_search": "disabled", **{f"features.{name}": False for name in LEFT_OUT},
         "developer_instructions": retention.guidance(mind), "mcp_servers.abigail.command": server["command"], "mcp_servers.abigail.args": server["args"],
@@ -196,6 +197,12 @@ def _failed(host: str, words: str, code) -> dict:
     return {"why": reason(words), "detail": (words or f"It ended with code {code} and said nothing.")[-600:]}
 
 
+def _most_used(usage) -> str | None:
+    """A host can use a small model beside the one that answers. The one that wrote most is named."""
+    rows = {name: row.get("outputTokens") or 0 for name, row in usage.items() if isinstance(row, dict)} if isinstance(usage, dict) else {}
+    return max(rows, key=rows.get)[:80] if rows else None
+
+
 def _claude(text: str, errors: str, code) -> Ended:
     data = {}
     for line in reversed(text.splitlines()):
@@ -210,7 +217,7 @@ def _claude(text: str, errors: str, code) -> Ended:
     said = str(data.get("result") or "")
     refused = sorted({str(row.get("tool_name")) for row in data.get("permission_denials") or [] if isinstance(row, dict)})
     if code == 0 and data and not data.get("is_error"):
-        return Ended("claude", said=said[:SAID], tokens=tokens, refused=refused)
+        return Ended("claude", said=said[:SAID], tokens=tokens, refused=refused, model=_most_used(data.get("modelUsage")))
     return Ended("claude", **_failed("claude", f"{said} {data.get('api_error_status') or ''} {errors if not said else ''}", code), tokens=tokens, refused=refused)
 
 

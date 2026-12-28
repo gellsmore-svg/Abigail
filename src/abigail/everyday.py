@@ -28,6 +28,7 @@ from . import (
     refs,
     reports,
     retention,
+    semantics_cli,
     suppliers,
     tasks,
     view,
@@ -68,9 +69,7 @@ def open_meanings(mind: LocalMind, mahalath: Path) -> None:
     except (tz.Unavailable, tz.Denied):
         with engine.edit(ADMIN, engine.revision(ADMIN, optional.MEANINGS)) as change:
             change.grant(READER, optional.MEANINGS, {"read"})
-    lexicon = lexicon_for(mind, mahalath)
-    if retention._latest(tz, lexicon.engine, ADMIN, optional.MEANINGS, "contract", lexicon.key("meanings")) is None:
-        lexicon.configure()
+    lexicon_for(mind, mahalath).configure()  # it changes nothing if the form of a meaning is up to date
 
 
 def lexicon_for(mind: LocalMind, mahalath: Path):
@@ -178,7 +177,8 @@ def prints_one_answer(arguments) -> bool:
 def allowed(mind: LocalMind, *, unattended: bool = False) -> list[str]:
     """The tools of Abigail's that no host has to ask about. It is one list for every host. Without a person there, nothing is withdrawn."""
     return ["recall", "retain", "define", "context", "select_inquiry", "prepare_scrutiny", "finish_scrutiny", *([] if unattended else ["withdraw"]),
-            *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide", "task_suggest", "task_change", "task_find",
+            *(f"enquiry_{name}" for name in enquiry.ACTIONS), "agenda_find", "agenda_decide", "task_suggest", "task_change", "task_find", "task_prefer", "task_order",
+            "graph_keep", "graph_look", "mind_describe", "cognition_find", "cognition_begin", "cognition_advance", "cognition_adapt", "scrutiny_examine",
             *(["exchange_next"] if exchange.endpoints(mind) else [])]
 
 
@@ -298,6 +298,7 @@ def commands(actions) -> None:
     actions.add_parser("view", help="Answer a program that shows this mind, such as Noah, over standard input and output.")
     agenda.commands(actions)
     exchange_cli.commands(actions)
+    semantics_cli.commands(actions)
 
 
 ANSWERS = {"accept": "undertake", "decline": "decline", "later": "defer", "done": "done", "enough": "realised", "release": "release",
@@ -337,7 +338,7 @@ def arrange(args) -> None:
         sys.exit(f"abigail: {error}")
 
 
-ACTIONS = ("exchange", "kiro", "report", "reports", "view", "now", "look", "tasks", "task", "setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
+ACTIONS = ("semantics", "think", "exchange", "kiro", "report", "reports", "view", "now", "look", "tasks", "task", "setup", "claude", "codex", "journal", "agenda", "show", "correct", "withdraw", "backup", "restore")
 
 
 def execute(mind: LocalMind, args, rest) -> None:
@@ -350,6 +351,9 @@ def execute(mind: LocalMind, args, rest) -> None:
             if not mind.profile.is_file():
                 raise ValueError("There is no such mind yet. 'abigail new NAME --domain \"...\"' begins one.")
             exchange_cli.execute(mind, args)
+        elif args.action in ("semantics", "think"):
+            os.environ.update(_environment(mind))
+            semantics_cli.execute(mind, args)
         elif args.action == "view":
             view.start(mind)
         elif args.action == "kiro":

@@ -114,6 +114,36 @@ class Bounds:
         """Where a memory was heard, without the names of conversations that went another way."""
         return [place for place in row.get("heard_in", []) if self.from_there is None or f"exchange:{place['key']}" in self.sessions]
 
+    # --- the graph ----------------------------------------------------------------------
+
+    def leaves(self, graph, ref, people: set[str], seen=frozenset()) -> bool:
+        """Whether a thing or relationship may leave.
+
+        It may if it says itself what it rests on, and nothing of that, in any revision, has to stay. What names no memory stays, since nobody can tell where it came from.
+        A person is named only if they are already named in what goes. Both ends of a relationship have to be able to go.
+        """
+        if ref in seen:
+            return True
+        if ref.kind == "source":
+            return not self.stays(ref.key)
+        if ref.key.startswith("s-") and ref.key in graph.fixed:
+            return True
+        entries = [graph.entry(self.tz.Ref(ref.kind, ref.key, number)) for number in range(1, ref.revision + 1)]
+        if ref.kind == "relationship":
+            ends = [self.tz.Ref(*entries[-1][side]) for side in ("subject", "object")]
+            if not all(self.leaves(graph, end, people, seen | {ref}) for end in ends):
+                return False
+            accounts = [row for entry in entries for row in entry["accounts"]]
+            grounds = [self.tz.Ref(*one["ref"]) for row in accounts for one in row["grounds"]]
+            said = [text for row in accounts for text in (row["label"], row["meaning"], row.get("context")) if text]
+        else:
+            held = [entry.get("attributes") or {} for entry in entries]
+            if held[-1].get("role") == "participant":
+                return held[-1]["name"].casefold() in people
+            grounds = [graph.ref(text, held=False) for row in held for text in (row.get("grounds") or "").split("\n") if text]
+            said = [text for row in held for name in ("name", "description", "aliases") if (text := row.get(name))]
+        return bool(grounds) and all(self.leaves(graph, one, people, seen | {ref}) for one in set(grounds)) and not any(self._repeats(text) for text in said)
+
     # --- tasks --------------------------------------------------------------------------
 
     def task_stays(self, work: tasks.Tasks, task: str) -> bool:

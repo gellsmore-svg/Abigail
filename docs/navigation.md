@@ -23,7 +23,7 @@ evidence, its owner is asked: it is then `verified`, `not found`, or `not checke
 
 | Service | Kinds that can be followed |
 | --- | --- |
-| `abigail` | `memory`, `question` (on the agenda), `enquiry`, `change` (one saved change of the mind) |
+| `abigail` | `memory`, `question` (on the agenda), `enquiry`, `change` (one saved change of the mind), `thing`, `relationship`, `undertaking`, `examination` |
 | `jethro` | `task`, `intent`, `outcome`, `participant`, `result`, `process` |
 | `mahalath` | `meaning` |
 | `ed` | `passage`. It leads to the enquiries that consulted it. Ed holds the text |
@@ -42,7 +42,7 @@ evidence, its owner is asked: it is then `verified`, `not found`, or `not checke
 ## For a program that shows a mind
 
 `abigail view` answers requests as lines of JSON (`abigail.view.v1`, in `src/abigail/view.py`): `hello`, `understanding`, `work`, `look` and
-`around`, and for the person's own part `answer` and `correct`. It opens no port, and ends when the program that started it closes its input.
+`around`, and for the person's own part `answer` and `correct`. `graph`, `mind_itself` and `thinking` show the [web of meaning, its counts and changes, and Abigail's own thinking](meaning-and-thinking.md). It opens no port, and ends when the program that started it closes its input.
 Who is looking comes from the launch, never from a request. Noah's
 [design note](https://github.com/gellsmore-svg/Noah/blob/main/docs/design.md) describes how another component can be shown beside Abigail.
 

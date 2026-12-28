@@ -4,17 +4,26 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import runpy
 import tempfile
 from pathlib import Path
 
 from abigail import maturation, ontology
 from abigail.interactive import LocalMind
+from abigail.optional import MILCAH
 from abigail.quiet_worker import ClaudeRunner, CodexRunner
 
 HARNESS = runpy.run_path(str(Path(__file__).with_name("evaluate-m30.py")))
 DIRECTORY = HARNESS["CORPUS"].parent / "relations"
 DIGEST = "d0049c83a08d5396656322dbd931923c8f85e91556dd601bc645e66b1ddb8116"
+
+
+def judged_now(recorded):
+    """The record as the pinned Milcah would have signed it. Which revision judged then stays in the evidence. All else has to be equal."""
+    if isinstance(recorded, dict):
+        return {key: MILCAH if key == "supplier" and re.fullmatch("[0-9a-f]{40}", str(value)) else judged_now(value) for key, value in recorded.items()}
+    return [judged_now(value) for value in recorded] if isinstance(recorded, list) else recorded
 
 
 class Trial:
@@ -96,7 +105,7 @@ def main():
                     raise ValueError("Unexpected provider call during replay.")
             for item in saved["items"]:
                 item.pop("route")
-            if outcome != saved:
+            if outcome != judged_now(saved):
                 raise ValueError("Replay differs from recorded decisions or persistence.")
             print(case["name"], "verified", len(outcome["items"]), "assessments")
         else:

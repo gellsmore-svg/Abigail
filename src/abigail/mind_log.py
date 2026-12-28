@@ -31,7 +31,8 @@ FORMAT = "tirzah-semantic-experiment-v1"
 FOLLOWED = "feature:reliance"  # present once every memory's links have been recorded
 REACH = 20000  # memories that one question may reach
 READS = ("revision", "read", "read_exact", "latest", "list_latest", "page_latest", "search_sources", "related",
-         "related_many", "read_span", "read_mapping", "active", "export_mapping")
+         "related_many", "read_span", "read_mapping", "active", "export_mapping", "relationships_of", "relationship_history",
+         "consequences")
 
 
 def _name(kind: str, key: str, revision: int | None = None) -> str:
@@ -54,6 +55,9 @@ def links(entry: dict) -> list[tuple[str, list]]:
         found += [("ground", ground["ref"]) for group in entry["ground_groups"] for ground in group]
     elif kind == "mapping":
         found = [("selects", ref) for ref in entry["assertions"]]
+    elif kind == "relationship":
+        found = [("subject", entry["subject"]), ("object", entry["object"])]
+        found += [("cites", ref) for row in entry["accounts"] for ref in (*row["uses"], *(ground["ref"] for ground in row["grounds"]))]
     else:
         found = [("trigger", entry["trigger"])] if entry.get("trigger") else []
     return [(role, list(ref)) for role, ref in dict.fromkeys((role, tuple(ref)) for role, ref in found)]
@@ -154,6 +158,7 @@ class LogStore:
         self.conflict = conflict
         self.log = RecordLog.open(self.directory)
         self.index = Index(self.directory / "recall.sqlite")
+        self.by = lambda: {}  # who is reasoning, noted with each saved change
 
     def close(self):
         self.index.close()
@@ -258,7 +263,7 @@ class LogStore:
     def commit(self, expected: int, state: dict) -> None:
         added = [entry for records in state["entries"].values() for versions in records.seen.values()
                  for entry in versions.added]
-        self._publish(expected, state, added)
+        self._publish(expected, state, added, **({"by": by} if (by := self.by()) else {}))
 
     def _publish(self, expected, state, added, **about):
         policy = {name: state[name] for name in POLICY}
@@ -472,6 +477,13 @@ def _engine_class(tz):
                     start = max(0, index.first(text, terms) - 60)
                     found.append(tz.Span(ref, start, min(len(text), start + 280)))
             return tuple(found)
+
+        def _relationship_keys(self, snapshot, kind, key):
+            store, found = self.store, {}
+            for revision in range(1, store.count(kind, key) + 1):
+                for role in ("subject", "object", "cites"):
+                    found.update(dict.fromkeys(ref[1] for ref in store.touching([kind, key, revision], role) if ref[0] == "relationship"))
+            return list(found)
 
         def _related_edges(self, snapshot, scope, direction, relation, include_history):
             return _Edges(tz, self.store, snapshot, scope, direction, relation, include_history)

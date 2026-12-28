@@ -62,6 +62,7 @@ class LocalMind:
         self.log = self.home / "log"
         self._engines: dict = {}
         self.arrived: tuple[str, str] | None = None  # what the start of this session found in an exchange
+        self.by: dict = {}  # the host and model that reason in this process, as far as that is known
 
     def configured(self) -> dict:
         """This mind's settings. In a distribution its suppliers are the ones delivered with this Abigail, whatever it was used with before."""
@@ -86,6 +87,7 @@ class LocalMind:
         thread = threading.get_ident()  # each thread has its own handle on the log
         if thread not in self._engines or not self._engines[thread].store.index.path.exists():
             self._engines[thread] = open_log(consumer, self.log, administrator=ADMIN)
+            self._engines[thread].store.by = lambda: {name: value for name, value in self.by.items() if value}
         return self._engines[thread]
 
     def initialise(self, tirzah: Path, keturah: Path) -> None:
@@ -202,7 +204,8 @@ class LocalMind:
                 engine.read_exact(READER, scopes=(MEMORY, "meanings"))
                 return True
             if (name in {"abigail.retain", "abigail.select_inquiry", "abigail.define"}
-                    or name.startswith(("abigail.enquiry_", "abigail.agenda_", "abigail.task_", "abigail.exchange_"))):
+                    or name.startswith(("abigail.enquiry_", "abigail.agenda_", "abigail.task_", "abigail.exchange_", "abigail.graph_", "abigail.mind_",
+                                        "abigail.cognition_", "abigail.scrutiny_"))):
                 # Domain-level opt-in only: ordinary cognitive retention needs no per-item grant.
                 from . import retention
 
@@ -303,6 +306,7 @@ class LocalMind:
             from .attention import Given
 
             Given.forget(self, session)
+            self.model_of(event)
             context = f"This conversation is with the Digital Mind called '{minds.name_of(self)}'. Say so if someone asks which mind this is."
             try:
                 self.arrived = exchange.at_start(self)
@@ -344,6 +348,20 @@ class LocalMind:
         kept = [json.loads(line) for line in lines if line.startswith("{") and line.endswith("}")]
         return kept if whole else [{name: row[name] for name in ("event", "session", "turn")} for row in kept]
 
+    def model_of(self, event: dict) -> str | None:
+        """The model that a host names, now or when this conversation started. Not every host does."""
+        named, path = event.get("model"), self.home / "models.json"
+        try:
+            held = read_json(path)
+        except (FileNotFoundError, ValueError):
+            held = {}
+        session = event["session_id"]
+        if not isinstance(named, str) or not named.strip():
+            return held.get(session)
+        if held.get(session) != named[:80]:
+            atomic(path, dict([*((key, value) for key, value in held.items() if key != session), (session, named[:80])][-50:]))
+        return named[:80]
+
     def store(self) -> dict:
         """How much this mind holds, and the room on its disk. Tirzah's record log sets no limit of its own."""
         _, engine = self.open()
@@ -352,8 +370,8 @@ class LocalMind:
         return {"memories": held, "bytes": (self.log / "records.jsonl").stat().st_size,
                 "revision": engine.store.revision(), "free_bytes": shutil.disk_usage(self.home).free}
 
-    def claude_config(self, *, cognition=False, mahalath=None, milcah=None, deborah=None, run=None) -> dict:
-        command = self.command("mcp")
+    def claude_config(self, *, cognition=False, mahalath=None, milcah=None, deborah=None, run=None, host="Claude Code", model=None) -> dict:
+        command = [*self.command("mcp"), "--host", host, *(["--model", model] if model else [])]
         if run:
             command.extend(("--run", run))
         if not cognition:
@@ -365,7 +383,7 @@ class LocalMind:
         return {"mcpServers": {"abigail": {"type": "stdio", "command": command[0], "args": command[1:],
                                            "alwaysLoad": True}}}
 
-    def claude_files(self, directory: Path, *, mahalath=None, milcah=None, deborah=None, afterwards=True, run=None) -> dict:
+    def claude_files(self, directory: Path, *, mahalath=None, milcah=None, deborah=None, afterwards=True, run=None, model=None) -> dict:
         """Write opt-in Claude Code configuration for the same local mind."""
         from . import retention
 
@@ -378,7 +396,7 @@ class LocalMind:
         enabled = retention.settings(self).get("enabled")
         files = {"mcp": directory / "abigail-mcp.json", "settings": directory / "abigail-settings.json",
                  "guidance": directory / "abigail-guidance.md"}
-        atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, milcah=milcah, deborah=deborah, run=run))
+        atomic(files["mcp"], self.claude_config(cognition=enabled, mahalath=mahalath, milcah=milcah, deborah=deborah, run=run, model=model))
         atomic(files["settings"], settings)
         files["guidance"].write_text(retention.guidance(self, afterwards=afterwards) + "\n", encoding="utf-8")
         return {name: str(path) for name, path in files.items()}
@@ -444,8 +462,9 @@ class LocalMind:
     def mcp(
         self, session: str | None = None, lease: str | None = None, *, graph: bool = True,
         mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
-        deborah: Path | None = None, read_only: bool = False, run: str | None = None,
+        deborah: Path | None = None, read_only: bool = False, run: str | None = None, host: str | None = None, model: str | None = None,
     ):
+        self.by = {"host": host, "model": model, "run": run}
         config = self.configured()
         supplier(config["keturah"], KETURAH)
         from keturah import Registry, capability, manifest
@@ -645,8 +664,15 @@ class LocalMind:
                         return {"status": "refused", "reason": str(error)}
 
                 handlers["abigail.select_inquiry"] = select
-        from . import agenda, enquiry, everyday, exchange, tasks
+        from . import agenda, cognition, enquiry, everyday, exchange, graph, scrutiny, self_description, tasks
 
+        if not read_only and retention.settings(self).get("enabled"):
+            if mahalath is not None:
+                everyday.export_roots(self, replace=True)
+            for part in (graph, self_description, *((cognition, scrutiny) if deborah is not None and milcah is not None else ())):
+                declared, handled = part.tools(capability, self)
+                tools.extend(declared)
+                handlers.update(handled)
         if not read_only and retention.settings(self).get("enabled") and exchange.endpoints(self):
             declared, handled = exchange.tools(capability, self, run)
             tools.extend(declared)
@@ -686,7 +712,7 @@ class LocalMind:
                 and self.allows_mcp(name, session, lease)
             ),
             server_name="abigail-mind",
-            max_result_bytes=64000 if enquiry.configured(self) else 18000,
+            max_result_bytes=64000 if enquiry.configured(self) else 48000,
             validate_arguments=arguments_match,
         )
 
@@ -695,9 +721,9 @@ class LocalMind:
         mahalath: Path | None = None, milcah: Path | None = None, inquiry_key: str | None = None,
         deborah: Path | None = None,
     ):
-        from . import enquiry, everyday, exchange
+        from . import enquiry, everyday
 
-        command = self.command("mcp")
+        command = [*self.command("mcp"), "--host", "Codex"]
         if session is not None:
             command.extend(("--proposal-session", session, "--proposal-lease", self.claim_grant(session)))
         if not graph:
@@ -710,7 +736,7 @@ class LocalMind:
         options = {
             "command": command[0],
             "args": command[1:],
-            "tool_timeout_sec": 120 if enquiry.configured(self) else 60 if exchange.endpoints(self) else 5,
+            "tool_timeout_sec": 120 if enquiry.configured(self) else 60,
             "default_tools_approval_mode": "prompt",
         }
         config = [
@@ -799,6 +825,8 @@ def main(argv=None):
     mcp.add_argument("--lexical-only", action="store_true")
     mcp.add_argument("--read-only", action="store_true")
     mcp.add_argument("--run", help=argparse.SUPPRESS)  # one session of the worker's
+    mcp.add_argument("--host", help=argparse.SUPPRESS)  # which host this serves, and which model, if that is known
+    mcp.add_argument("--model", help=argparse.SUPPRESS)
     mcp.add_argument("--everything", action="store_true", help="Every capability this mind is set up for.")
     launch = actions.add_parser("launch")
     launch.add_argument("--proposal-session")
@@ -929,7 +957,7 @@ def main(argv=None):
             args.mahalath_root, args.milcah_root, args.deborah_root = found["mahalath"], found["milcah"], found["deborah"]
         mind.mcp(args.proposal_session, args.proposal_lease, graph=not args.lexical_only,
                  mahalath=args.mahalath_root, milcah=args.milcah_root, inquiry_key=args.inquiry_key,
-                 deborah=args.deborah_root, read_only=args.read_only, run=args.run)
+                 deborah=args.deborah_root, read_only=args.read_only, run=args.run, host=args.host or ("Kiro" if args.everything else None), model=args.model)
     elif action == "launch":
         codex_args = args.codex_args[1:] if args.codex_args[:1] == ["--"] else args.codex_args
         mind.launch(codex_args, args.proposal_session, graph=not args.lexical_only,

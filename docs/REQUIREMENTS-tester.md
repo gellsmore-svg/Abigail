@@ -2,7 +2,7 @@
 
 # SCL for a tester
 
-> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~36 min read · cognitive load **H**.
+> **Reader:** tester. **Already knows:** how to verify behaviour and what evidence looks like. **Next step:** understand, then verify the model is met. **Human-constraint budget:** ~39 min read · cognitive load **H**.
 
 The model is the source of truth. This narrative is generated from it.
 
@@ -143,6 +143,31 @@ Known gap: Shown live with invented conversations on Windows and WSL. A genuine 
 - `requirement-boundaries-follow-everything` (unspecified, partial). Acceptance: The result equals a plain search on random graphs with links and likeness mixed, in any order. The files written to the Outbox hold nothing that has to stay. — Before anything leaves by itself, whatever rests on something that may not leave SHALL stay, at any distance, by any path, in circles, and through earlier wordings, tasks and their evidence. What repeats such a thing in much the same words SHALL count like what says so. The result SHALL not depend on the order in which things are looked at. What cannot be read SHALL stay.
 - `requirement-own-work-is-bounded` (unspecified, implemented). Acceptance: With none allowed, the task is recorded and not carried out. With one allowed, one is, and its result is sent once. — Abigail SHALL record work that a conversation gives rise to, and SHALL carry it out by itself only within a number of sessions that the person set, which is none unless they change it. What came of it SHALL be told as a further answer.
 - `requirement-answer-what-was-taken-in-before` (unspecified, implemented). Acceptance: The memories, the conversation and the file are the same before and after. Asking twice sends one answer. — A conversation that was taken in before answers went by themselves SHALL be answered when the person asks, once, without a model and without being imported or read again.
+
+## Think a matter through
+
+Outcomes: `outcome-thinking-that-advances`.
+
+Abigail takes up what does not fit, what changed or what is open. In a session of an authorised host she applies a process to it, saves each finding with its maker, and rests, finishes or goes on later. The person allows how often, and can read and stop it.
+
+Model status: partial.
+Known gap: Shown in eight live sessions with one invented mind. The form of the reasoning is checked and its quality is not.
+
+- `requirement-even-scrutiny` (unspecified, partial). Acceptance: An examination that leaves out the premises of the objection is refused, and leaves nothing in the graph. — When something material is in dispute, the premises, standard and conclusion of every side SHALL be examined by the same measures, the objection and the usual answer of the model included. An inferred premise SHALL NOT be put down to anyone as a belief, and neither consensus nor preference SHALL settle anything.
+- `requirement-thinking-outlasts-session` (unspecified, implemented). Acceptance: A session is killed after two of four steps, and another model finishes the other two. — What was found SHALL be saved as it is found, with who found it, so that another session or model goes on from it after an interruption. A matter SHALL NOT be called finished while a step is open or something it is about has changed unseen.
+- `requirement-work-before-asking` (unspecified, partial). Acceptance: A bare question is refused. One that was answered before is refused with its answer. — Abigail SHALL NOT put a question or challenge to a person without what she found out first, what she weighed, what turns on it, what exactly is open and why that person can tell. A matter that was settled SHALL be found, and opened again only on new grounds.
+- `requirement-priority-from-understanding` (unspecified, implemented). Acceptance: A changed ground moves what rests on it forward. Saying something again does not. — What Abigail thinks about first, and the order of tasks, SHALL follow recorded dependencies, changes and reasoned judgements at foundational, domain, intentional or situational tier, and SHALL change with them. Repetition or newness alone SHALL NOT move anything forward, and no score SHALL be kept.
+- `requirement-thinking-is-allowed` (unspecified, implemented). Acceptance: With two a day allowed, a third session does not start. With none allowed, none does. — Abigail SHALL think by herself only if a person allowed it, at most as often a day as they said, and SHALL leave a matter that got nowhere until something changes. By default she SHALL NOT.
+
+## Explore what things mean to each other
+
+Outcomes: `outcome-inspectable-understanding` ⚖.
+
+A participant or a model begins at a stable place or with words, follows relationships with their meanings, premises and history, and sees what changed and how much of what there is.
+
+- `requirement-relationships-have-meaning` (unspecified, implemented). Acceptance: Two things have relationships that mean different things, one is revised in one context only, and the earlier state is read. — A mind SHALL hold relationships with an identity, a full meaning by context and by whose understanding it is, grounds and history, SHALL allow several between the same things and relationships about relationships, and SHALL follow what a change may bear on. No list of kinds SHALL limit them, and the sense of a term they name SHALL classify them and not replace their meaning.
+- `requirement-catalogue-is-no-fence` (unspecified, implemented). Acceptance: A thing related to no entry is found by its words. — A mind SHALL offer a small number of stable places to begin, including domains, metaphysical premises and epistemological standards. What hangs from none of them SHALL still be found, and being listed SHALL not make a premise true or anybody's belief.
+- `requirement-true-self-description` (unspecified, implemented). Acceptance: The index and a recount from the records agree. Asked for its units of value, a mind with memories and no such judgement says none. — What a mind says of its size, structure and changes SHALL come from its records, with the unit and scope of each count. It SHALL NOT call a memory a conceptual unit of value unless that was expressly judged, and SHALL tell the size of a briefing or export from that of the mind.
 
 ## Longer slices
 
