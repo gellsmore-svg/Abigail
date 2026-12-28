@@ -37,6 +37,7 @@ def _waits(found: dict) -> str:
     lines = [line for row in found["waiting"] for line in (
         f"- {row['what'][:160]}   [{SORTS[row['sort']]}; {row['name']}]", f"    {row['because']} Since {row['waiting_since'][:16].replace('T', ' ')}" + (f". {row['put_after_later_ones']} that came later went ahead" if "put_after_later_ones" in row else "") + ".")]
     lines += [found["not_shown"]] if "not_shown" in found else []
+    lines += ["Not taken up by herself, since that is turned off: what is marked " + " or ".join(f"'{SORTS[sort]}'" for sort in found["only_when_asked"]) + ". 'abigail exchange automatic' sets it."] if "only_when_asked" in found else []
     lines += [f"To be judged again, since what it rests on has changed: {row['first']} before {row['then']}. {row['because']}" for row in found["look_again"]]
     lines += [f"Not followed, since something later says otherwise: {row['first']} before {row['then']}. {row['because']}" for row in found["contradictions"]]
     return "\n".join(lines) or "Nothing waits."

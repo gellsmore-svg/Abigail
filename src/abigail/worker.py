@@ -369,9 +369,10 @@ class Worker:
         held["passed"] = dict(list(passed.items())[-EVERY_MATTER:])
 
     def waiting(self, limit: int | None = None) -> dict:
-        """All that waits, in the order in which it would be taken up if nothing changed. Nothing is started or changed."""
+        """All that waits, in the order in which it would be taken up if nothing changed, also what she may not take up by herself now. Nothing is started or changed."""
         now, held, chosen = self.clock(), self.journal.read(), settings(self.mind)
-        judged, items = pool.Order(self.mind), self._pool(held, chosen, list(reversed(exchange.conversations(self.mind))), now)
+        off = [sort for sort, limit in (("work", "own_work_a_day"), ("think", "think_a_day")) if not allows(chosen[limit])]
+        judged, items = pool.Order(self.mind), self._pool(held, chosen | {"own_work_a_day": None, "think_a_day": None}, list(reversed(exchange.conversations(self.mind))), now)
         seen, before, rows = judged.judgements(now), list(held["runs"]), []
         ahead, left, total = self._decided(judged, held), list(items), len(items)
         while left and (limit is None or len(rows) < limit):
@@ -379,7 +380,7 @@ class Worker:
             left = [item for item in left if item is not one.item]
             before.append({"waited": one.waited, "unread": pool.UNREAD in one.item.facts})
             rows.append({"name": one.item.name, "sort": one.item.sort, "what": one.item.what, "because": one.because, "waiting_since": _iso(one.item.since), **({"put_after_later_ones": times} if (times := held["passed"].get(one.item.name)) else {})})
-        return {"waiting": rows, **({"not_shown": f"{total - len(rows)} more."} if total > len(rows) else {}), "contradictions": pool.arranged(items, seen["hold"])[1], "lapsed": seen["lapsed"], "look_again": seen["look_again"],
+        return {"waiting": rows, **({"not_shown": f"{total - len(rows)} more."} if total > len(rows) else {}), **({"only_when_asked": off} if (off := [sort for sort in off if any(item.sort == sort for item in items)]) else {}), "contradictions": pool.arranged(items, seen["hold"])[1], "lapsed": seen["lapsed"], "look_again": seen["look_again"],
                 "note": "Answers that are owed go out first, since they take no session. The order changes when something arrives, is finished or is judged."}
 
     @staticmethod

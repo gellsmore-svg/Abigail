@@ -408,19 +408,20 @@ def test_nothing_is_told_if_the_person_does_not_want_it(at_work):
 
 @with_tasks
 def test_a_person_can_see_what_waits_and_why_and_set_what_is_told(at_work, capsys):
-    from abigail import everyday, exchange_cli
-
-    mind, place, made, _ = at_work
-    worker.configure(mind, think_a_day=None)
-    asked = her_own(mind)
-    put(place, talk())
-    exchange.take_in(mind)
-    everyday.main(["--mind", str(mind.home), "waiting"]) if hasattr(everyday, "main") else None
-    seen = pool.look(mind)
-    assert [row["sort"] for row in seen["waiting"]] == ["read", "think"] and seen["waiting"][1]["name"] == asked
-    assert pool.look(mind, 1)["not_shown"] == "1 more."
+    from abigail import exchange_cli
     from abigail.semantics_cli import _waits
 
+    mind, place, made, _ = at_work
+    asked = her_own(mind)
+    seen = pool.look(mind)  # her own thinking is off, and what waits for it is shown all the same
+    assert seen["waiting"][0]["name"] == asked and seen["only_when_asked"] == ["think"] and "since that is turned off: what is marked 'to think through'" in _waits(seen)
+    worker.configure(mind, think_a_day=None)
+    put(place, talk())
+    exchange.take_in(mind)
+    seen = pool.look(mind)
+    assert "only_when_asked" not in seen
+    assert [row["sort"] for row in seen["waiting"]] == ["read", "think"] and seen["waiting"][1]["name"] == asked
+    assert pool.look(mind, 1)["not_shown"] == "1 more."
     text = _waits(seen)
     assert "to read" in text and "A person waits for an answer." in text and "Do oaks keep" in text
     assert exchange_cli.DOING["weigh"] and worker.settings(mind)["tells"] == "what matters"
