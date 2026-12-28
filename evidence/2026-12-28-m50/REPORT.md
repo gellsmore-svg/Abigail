@@ -59,7 +59,7 @@ The package's rehearsal did this with invented minds, on Ubuntu in a container w
 - It goes up again, and the relationships, the thinking and the order are as they were.
 - A copy made by 0.6.1 after that holds them too.
 
-An older mind needs no conversion. The new records are added when they are first needed, and nothing older is rewritten. The rehearsal also covers failures during an upgrade, portable use and the exchange: REHEARSED.
+An older mind needs no conversion. The new records are added when they are first needed, and nothing older is rewritten. The rehearsal also covers failures during an upgrade, portable use, removal and the exchange. All of it passed: [58 checks on Linux](runs/rehearsal-linux.txt) and [58 on Windows](runs/rehearsal-windows.txt).
 
 For a mind that is in use:
 
