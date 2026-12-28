@@ -34,6 +34,8 @@ from approved places. Then it will not start, and the answer is to ask, not to g
 | Work carried out by itself | No. It works only in a session with you | No | No |
 | **Exercised** | **Live, on Linux and WSL** | **Live, on Linux and WSL** | **Not in a conversation** |
 
+**The order for work that goes by itself** is the one you name, and otherwise Claude Code and then Codex. Grok can be named after them. A session is given to Grok when it can be given to Grok alone: Abigail's tools, and no shell, no web, and none of the other connectors on the machine. Until then Grok is skipped and the next host does the work. The receipt says so. A host that is missing, signed out, out of its allowance, or that had started and then neither spoke nor wrote, is left until its wait is over, and the next named host goes on from what was already kept. Nothing waiting is not one of those. No further model is asked to watch whether a host is there. The preferred host is tried again at the next session, once that wait is over.
+
 **Kiro.** `abigail kiro` writes the three files that Kiro documents for a project: [hooks](https://kiro.dev/docs/hooks/), [MCP servers](https://kiro.dev/docs/mcp/configuration/) and
 [steering](https://kiro.dev/docs/steering/). The commands in them were run as Kiro is documented to run them, and answered as it is documented to read them. Kiro CLI 3.14.0 does nothing
 without signing in, which is for its user to do, so nobody has yet seen it work with Kiro itself. Kiro gives turns no name, so Abigail names them. It does not hand over the text of

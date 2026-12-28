@@ -28,14 +28,17 @@ from .files import atomic, exclusive_lock, read_json, remove
 
 DEFAULTS = {
     "on": False, "paused": False, "host": None, "fallback": [], "models": {}, "answer": True, "done_before": {}, "returns": EXCHANGED, "never": [],
-    "sessions_a_day": 20, "tokens_a_day": None, "minutes": 20, "attempts": 3, "own_work_a_day": 0, "think_a_day": 0, "every": 5}
-LIMITS = {"sessions_a_day": (1, 200), "tokens_a_day": (1000, 10**9), "minutes": (1, 120), "attempts": (1, 10), "own_work_a_day": (0, 50), "think_a_day": (0, 50), "every": (2, 3600)}
+    "sessions_a_day": 20, "tokens_a_day": None, "minutes": 20, "attempts": 3, "own_work_a_day": 0, "think_a_day": 0, "every": 5,
+    "digest_days": 7, "horizon_weeks": 12, "stall_minutes": 10}
+LIMITS = {"sessions_a_day": (1, 200), "tokens_a_day": (1000, 10**9), "minutes": (1, 120), "attempts": (1, 10), "own_work_a_day": (0, 50), "think_a_day": (0, 50), "every": (2, 3600),
+          "digest_days": (1, 90), "horizon_weeks": (1, 104), "stall_minutes": (0, 120)}
 QUOTAS = ("sessions_a_day", "tokens_a_day", "own_work_a_day", "think_a_day")  # each can be a number, or None for no limit. 0 is off, where it is allowed
 DAY, SETTLE, KEEP_RUNS = 86400, 3, 2000
 EVERY_MATTER = 2000  # she looks past what was tried already, however much that is
 STUMBLES = 3  # so many failed sessions of her own in a row, and she waits before the next: 10 minutes, doubled each time, at most 6 hours
 AGAIN = {  # seconds before a host is tried again, doubled each time, and the most
-    "limit": (1800, 3600), "network": (60, 3600), "tools": (300, 21600), "missing": (300, 21600), "signed out": (300, 3600), "model": (3600, 21600)}
+    "limit": (1800, 3600), "network": (60, 3600), "tools": (300, 21600), "missing": (300, 21600), "signed out": (300, 3600), "model": (3600, 21600),
+    "stalled": (120, 1800)}
 
 READ = ("Nobody is watching this session, and nobody will answer you. Take in the conversation {key}, and no other: call exchange_next first with conversation '{key}', and work "
         "through every part until none is left. Where something of your own rests on an earlier memory, or came to mind because of one, name that memory in grounds or relates. What may be "
@@ -90,7 +93,7 @@ def configure(mind, **changes) -> dict:
     if changes.get("on") and not exchange.endpoints(mind) and not allows(changes.get("think_a_day", now["think_a_day"])):
         raise ValueError("No folder is connected to this mind. 'abigail exchange connect FOLDER' does that.")
     for name, text in changes.pop("model", None) or []:
-        if name not in unattended.CALLED:
+        if not unattended.supported(name):
             raise ValueError("Give a model as claude=NAME or codex=NAME.")
         now["models"] = {**{key: value for key, value in now["models"].items() if key != name}, **({name: text} if text else {})}
     for name, (least, most) in LIMITS.items():
@@ -108,7 +111,7 @@ def configure(mind, **changes) -> dict:
     now |= changes
     now["fallback"] = [name for name in dict.fromkeys(now["fallback"]) if name != now["host"]]
     if now["on"] and not now["host"]:
-        here = [name for name in unattended.CALLED if hosts.find(name)]
+        here = [name for name in unattended.CALLED if unattended.supported(name) and hosts.find(name)]
         if len(here) != 1:
             raise ValueError("Say with --host which one is to do this: claude or codex." if here else "Neither Claude Code nor Codex was found here. Install one and sign in.")
         now["host"] = here[0]
@@ -354,12 +357,33 @@ class Worker:
             failed += 1
         return 0 if failed < STUMBLES else held["runs"][-1]["at"] + min(21600, 600 * 2 ** min(failed - STUMBLES, 6))
 
+    def available(self, held: dict, chosen: dict, now: float) -> tuple[str | None, str | None]:
+        """Which named host could run now. This writes nothing, and a host with no session of its own is skipped."""
+        because = None
+        supported = False
+        for name in filter(None, [chosen["host"], *chosen["fallback"]]):
+            if not unattended.supported(name):
+                because = because or "no adapter"
+                continue
+            supported = True
+            state = held["hosts"].get(name)
+            bounds = AGAIN.get(state["why"]) if state else None
+            if state and bounds and now < state["until"] <= now + bounds[1]:
+                because = because or state["why"]
+                continue
+            return name, None if name == chosen["host"] else because
+        return None, because if supported else (because or "no adapter")
+
     def host(self, held: dict, chosen: dict, now: float) -> tuple[str | None, str | None]:
         """The host to use now, and why it is not the preferred one."""
         because = None
         for name in filter(None, [chosen["host"], *chosen["fallback"]]):
+            if not unattended.supported(name):
+                because = because or "no adapter"  # named, and not given a session until one can be given to it alone
+                continue
             state = held["hosts"].get(name)
-            if state and now < state["until"] <= now + AGAIN[state["why"]][1]:
+            bounds = AGAIN.get(state["why"]) if state else None
+            if state and bounds and now < state["until"] <= now + bounds[1]:
                 self._later(state["until"])
             elif state and not state.get("checked") and (state["why"] == "signed out" and unattended.signed_in(name) is False or state["why"] == "missing" and hosts.find(name) is None):
                 self._host_failed(name, state["why"], now)  # seen without starting a session
@@ -371,6 +395,21 @@ class Worker:
                 return name, because
             because = because or (state["why"] if state else None)
         return None, because
+
+    def quiet(self, held: dict, chosen: dict, now: float) -> str | None:
+        """Why nothing is being done, when that can be told without starting work. Nothing here is a failure of a conversation."""
+        if not chosen["on"] or chosen["paused"] or busy(self.mind):
+            return None
+        name, _why_not = self.available(held, chosen, now)
+        if name is None:
+            return "no host"
+        waiting = any(row["status"] == "imported" for row in exchange.conversations(self.mind))
+        would = waiting or allows(chosen["think_a_day"]) or allows(chosen["own_work_a_day"])
+        if name is not None and self.room(held, chosen, now) > now and would:
+            return "limit"
+        if name is not None and not waiting and not allows(chosen["own_work_a_day"]) and not allows(chosen["think_a_day"]) and self.room(held, chosen, now) <= now:
+            return "nothing to do"
+        return None
 
     def _own_work(self, held: dict, chosen: dict, rows: list[dict], now: float) -> tuple[str, str] | None:
         """A task that Abigail undertook because of a conversation, if she may carry such work out by herself. Each is tried once as it stands."""
@@ -426,7 +465,7 @@ class Worker:
 
         before = self.mind.open()[1].store.revision()
         ended = self._run("think", item.get("undertaking") or item["about"][0].partition("@")[0], ask, chosen, about=item["matter"][:200], process=item["process"])
-        if ended is None or ended["why"] in unattended.OF_THE_HOST:
+        if ended is None or ended["why"] in (*unattended.OF_THE_HOST, "no adapter"):
             return ended or {"why": "busy"}
         with self.journal.changing() as held:
             held["thought"][name] = stands  # if nothing about it has changed, it is not tried again
@@ -492,7 +531,7 @@ class Worker:
                 next(one for one in held["runs"] if one["id"] == ended["id"])["why"] = ended["why"] = "unfinished"
             if done or len(state["read"]) > before:
                 held["tries"].pop(key, None)  # it is getting somewhere
-        if not done and len(state["read"]) == before and ended["why"] not in (*unattended.OF_THE_HOST, "stopped"):
+        if not done and len(state["read"]) == before and ended["why"] not in (*unattended.OF_THE_HOST, "stopped", "no adapter"):
             self._tried(key, row["revision"], chosen, ended["why"])
         exchange.receipts(self.mind, key)
         return {**ended, "done": done}
@@ -502,12 +541,22 @@ class Worker:
 
     def _carry_out(self, key: str, task: str, chosen: dict) -> dict:
         work = tasks.open_tasks(self.mind)
+        before = self._mark(work, task)
         with self.journal.changing() as held:
-            held["work"][task] = self._mark(work, task)
+            held["work"][task] = before
         ended = self._run("work", key, lambda run: WORK.format(task=task, turn=exchange.turn_for_work(self.mind, key, task, run)), chosen, task=task)
-        if ended is None or ended["why"] in unattended.OF_THE_HOST:
-            with self.journal.changing() as held:
-                held["work"].pop(task, None)
+        if ended is None or ended["why"] in (*unattended.OF_THE_HOST, "interrupted"):
+            standing, mark = "missing", None
+            try:
+                later = tasks.open_tasks(self.mind)
+                standing, mark = later.standing(task), self._mark(later, task)
+            except (KeyError, ValueError, OSError):
+                standing, mark = "missing", None
+            with self.journal.changing() as held:  # unchanged work can be done by the next host. Work that moved, or that is no longer open, is not begun again
+                if standing in ("undertaken", "in progress", "to reconsider") and mark == before:
+                    held["work"].pop(task, None)
+                elif mark is not None:
+                    held["work"][task] = mark
             return ended or {"why": "busy"}
         with self.journal.changing() as held:
             held["work"][task] = self._mark(tasks.open_tasks(self.mind), task)
@@ -533,7 +582,7 @@ class Worker:
             atomic(folder / "run.json", {"id": row["id"], "key": key, "host": host})
             if kind != "think":
                 exchange.receipts(self.mind, key)
-            ended = self.session(self.mind, host, ask(row["id"]), row["id"], minutes=chosen["minutes"], model=chosen["models"].get(host), stop=self.stopping)
+            ended = self.session(self.mind, host, ask(row["id"]), row["id"], minutes=chosen["minutes"], model=chosen["models"].get(host), stall_minutes=chosen["stall_minutes"] or None, stop=self.stopping)
             remove(folder / "run.json")
             with self.journal.changing() as held:
                 row = next(one for one in held["runs"] if one["id"] == row["id"])
@@ -574,7 +623,7 @@ def _iso(when: float) -> str:
 def _why(why: str, host: str | None) -> str:
     if why == "interrupted":
         return "The session was cut off, as by a restart of the computer."
-    return unattended.advice(host or "", why) if why in (*unattended.OF_THE_HOST, "time", "unfinished", "stopped", "other") else why
+    return unattended.advice(host or "", why) if why in (*unattended.OF_THE_HOST, "time", "unfinished", "stopped", "other", "no adapter") else why
 
 
 def told(mind, row: dict) -> dict:
@@ -633,7 +682,7 @@ def status(mind) -> dict:
     with suppress(OSError, ValueError):
         about = read_json(mind.home / "exchange-worker" / "worker.json") if alive else {}
     return {"running": alive, **({"since": about.get("since"), "process": about.get("pid"), "problems": about.get("problems") or []} if alive else {"problems": []}),
-            "busy": busy(mind), "settings": chosen, "at_login": at_login(mind), "attention": attention,
+            "busy": busy(mind), "quiet": worker.quiet(held, chosen, now), "settings": chosen, "at_login": at_login(mind), "attention": attention,
             "hosts": {name: {"why": _why(state["why"], name), "not_before": _iso(state["until"])} for name, state in held["hosts"].items()},
             "allowances": allowances(chosen, held["runs"], now),
             "last_day": {"sessions": sum(worker._counts(row) for row in lately), "tokens": sum(row["tokens"] for row in lately)},
@@ -660,7 +709,7 @@ def think(mind, about: str | None = None, host: str | None = None, session=None)
     if not retention.settings(mind).get("enabled") or mind.paused.exists():
         raise ValueError("This mind is paused, or was not set up to remember.")
     chosen, thinking = settings(mind), cognition.Cognition(mind)
-    chosen["host"] = host or chosen["host"] or next((name for name in unattended.CALLED if hosts.find(name)), None)
+    chosen["host"] = host or chosen["host"] or next((name for name in unattended.CALLED if unattended.supported(name) and hosts.find(name)), None)
     if chosen["host"] is None:
         raise ValueError("Neither Claude Code nor Codex was found here. Install one and sign in.")
     with Journal(mind).changing() as held:

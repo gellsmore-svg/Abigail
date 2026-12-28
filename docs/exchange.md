@@ -75,7 +75,7 @@ tasks that she undertook, and tasks that are only suggested to you. It names the
 
 | | |
 | --- | --- |
-| `--host claude`, `--fallback codex` | Who does it, and who may step in if the first cannot be used. Another host is never used unless you named it, and the receipt says when it was |
+| `--host claude`, `--fallback codex`, or `--hosts claude --hosts codex --hosts grok` | Who does it, in the order they are tried. Another host is never used unless you named it, and the receipt says when it was. Grok is used when a session can be given to it alone |
 | `--model claude=NAME` | A model. Without it the host uses its own usual one. **Your own Codex configuration, its model included, is not read for this** |
 | `--returns exchanged` or `related` | What an answer may hold: only what went through this folder, which is the usual setting, or also what is directly tied to it |
 | `--never KEY` | A memory that is never to leave, with all that rests on it |
@@ -85,8 +85,12 @@ tasks that she undertook, and tasks that are only suggested to you. It names the
 | `--think-a-day 0` | How many sessions a day Abigail may use for her own [thinking](meaning-and-thinking.md). **0 is off, and `none` is no limit.** This needs no folder. What she finds stays in the mind |
 | `--own-work-a-day 0` | How many sessions a day Abigail may use for tasks that she undertook because of a conversation. 0 is off: she records them and does not carry them out. `none` is no limit. She has no web and no files there |
 | `--no-limits` | None of the four limits a day. It turns her own thinking and tasks on too. Any of them can be set again on its own |
+| `--digest-days 7`, `--horizon-weeks 12` | The usual look at what was done, and how far back a look reaches. `abigail exchange digest` shows it. What is older is kept, and a look can ask to go beyond the usual reach |
+| `--stall-minutes 10` | How long a session that had already spoken, or written into the mind, may then sit with neither before the next host goes on. 0 waits until the session's own time is up. A session that has not spoken yet is left to finish: some hosts speak only at the end |
 
 `pause` and `resume`, `start` and `stop`, `status`, `log` and `retry` do what they say.
+
+`abigail exchange digest` is the usual look: the last seven days of sessions and of conversations that were imported. `--preceding` is the stretch before that. `--days` sets how long a look is, and `--ending` sets where it ends. `--beyond` shows a stretch older than the usual twelve weeks. These are looks. They do not remove what the mind keeps, including past that reach. `--conversation`, `--participant` and `--application` say where one of those goes on, at its latest revision, when that one can be told apart. Two people with the same name, or two channels of one application, are left apart. Earlier revisions are kept.
 
 Two more commands use no model. `abigail exchange check` says whether everything is in place: folder, host, sign-in and process. `abigail exchange answer` answers what was taken in before you turned
 this on, once, without reading it again. Such an answer holds all that came of that conversation, also what you may have sent in a briefing.
@@ -112,11 +116,14 @@ something that was only never said through this folder, unless she recorded what
 | What happens | What it does |
 | --- | --- |
 | The computer restarts, or the process is ended | It goes on from the last part that was finished. With `at-login` it starts by itself |
-| No network, or the host's own limit is reached | It waits, longer each time, up to a few hours. Or the fallback does it |
+| Nothing is waiting | It looks every few seconds and asks no host. That is not a fault in a host |
+| No network, the host's own limit, or a session that had started and then neither spoke nor wrote | It waits, or the next named host goes on from what was already kept. The preferred host is tried again at the next session, once its wait is over |
 | The host is signed out | It looks now and then whether you have signed in, which costs nothing, and says so in `status`, in Noah and in the receipt |
-| The day's allowance is used up | It says when it goes on |
+| A named host cannot be given a session on its own | It is skipped. No further model is asked to watch the hosts |
+| The day's allowance is used up | It says when it goes on. That is the allowance, and not a fault in a host |
 | A conversation fails three times | It is left, and says why. `abigail exchange retry` tries again |
 | A file arrives twice, or is announced twice | It is taken in once, and answered once |
+| Work was partly done when a host stopped | What was kept stays, and that same work is not begun again. Work that did not move can be taken up by the next host |
 
 **In WSL** it can start when the distribution starts, and Windows does not start that by itself. If you use Windows, install the Windows package and run it there. One mind runs in one place.
 A folder that you use without installing (`digital-mind portable`) is started by hand.
