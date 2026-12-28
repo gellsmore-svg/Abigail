@@ -31,6 +31,8 @@ def _milcah(mind):
         raise ValueError("This mind has no Milcah. Run 'abigail setup'.")
     return _load("milcah.scrutiny", Path(named), MILCAH)
 
+OWN = "usual answer of a language model"
+
 
 class Examinations:
     def __init__(self, mind):
@@ -191,7 +193,8 @@ class Examinations:
 
     def _held_by(self, name, side, about, because) -> dict:
         """Whose position it is. It is theirs only if a memory holds their words. Otherwise it is how Abigail understands them."""
-        row = {"_key": made("r", name, "holder", side["id"]), "from": side["id"], "to": f"who:{side['holder']}", "label": "is put forward by", "because": because}
+        who = OWN if side["holder"].casefold().split()[0] in ("i", "me", "my", "mine", "own") else side["holder"]  # a model speaking of itself
+        row = {"_key": made("r", name, "holder", side["id"]), "from": side["id"], "to": f"who:{who}", "label": "is put forward by", "because": because}
         if about.get("said_by") and about["said_by"].casefold() == side["holder"].casefold():
             return {**row, "meaning": f"They said: {side['claims']}"[:3900], "holder": about["said_by"], "grounds": [about["memory"]]}
         return {**row, "meaning": "This is how the position is understood here. It is not a quotation, and they have not confirmed it.", "standing": "candidate", "how_sure": "Only as sure as this account of the position is faithful."}

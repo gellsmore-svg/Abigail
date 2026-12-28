@@ -60,7 +60,7 @@ abigail think --about KEY --host codex
 abigail exchange automatic --think-a-day 2 && abigail exchange start    # by itself, at most twice a day. Usually 0
 ```
 
-A session on one matter took one and a half to two minutes in trials, and 250,000 tokens in the one that was measured, most of them read from a cache. Start with a small number.
+A session on one matter took one and a half to two minutes in trials, and 250,000 to 410,000 tokens as the hosts count them, most of them read from a cache. Start with a small number.
 
 ## Before a person is asked
 

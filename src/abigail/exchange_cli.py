@@ -326,7 +326,7 @@ def execute(mind, args) -> None:
     out = found["left_out"]
     said = [briefing.written(found["briefing"]), "---"]
     if out["may_not_leave"]:
-        said.append(f"{out['may_not_leave']} more bear on this and were left out, because they may not leave this mind or rest on something that may not.")
+        said.append(f"{out['may_not_leave']} more bear on this and were left out, because they may not leave this mind, rest on something that may not, or do not say what they rest on.")
     if out["did_not_fit"]:
         said.append(f"{out['did_not_fit']} more bear on this and did not fit.")
     said.append({"sent": f"Sent: {found.get('file')}", "only shown": "Nothing has left this machine. Add --send to put this in the Outbox."}.get(

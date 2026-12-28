@@ -11,7 +11,7 @@ from abigail import attention, cognition, controls, graph, retention, scrutiny, 
 ROOTED = {**ROOTS, **{name: __import__("os").environ.get(f"ABIGAIL_M2_{name}_ROOT") for name in ("DEBORAH", "MILCAH")}}
 pytestmark = pytest.mark.skipif(not all(ROOTED.values()), reason="set the ABIGAIL_M2_*_ROOT variables")
 
-SIDES = [{"id": "claim", "claims": "A bell that nobody hears still sounds."}, {"id": "usual", "holder": "usual answer of a language model", "claims": "Sound is what a hearer perceives, so an unheard bell makes no sound."}]
+SIDES = [{"id": "claim", "claims": "A bell that nobody hears still sounds."}, {"id": "usual", "holder": "my usual answer", "claims": "Sound is what a hearer perceives, so an unheard bell makes no sound."}]
 MATTER = "Whether a bell that nobody hears makes a sound."
 
 
