@@ -1,0 +1,84 @@
+{
+  "title": "M5.4: what is told of a task can be read whole",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m54-mt-20261229",
+        "path": "docs/meaning-and-thinking.md",
+        "ref": "89e6cd98a7789c546f031a355c9b65a0eb7d2780"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m54-ag-20261229",
+        "path": "tests/test_taken_up_again.py",
+        "ref": "89e6cd98a7789c546f031a355c9b65a0eb7d2780"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-a-task-can-be-read-whole",
+        "type": "Requirement",
+        "name": "What is told of a task can be read whole",
+        "description": "What a tool gives a session of a task, of a list of tasks or of a change to one SHALL be short enough that every host shows it whole. It SHALL say of each part how much it leaves out and how to read on, so that nothing is out of reach. A memory that was put otherwise many times, or that reaches a task on many paths, SHALL be given once among the reasons, with its latest wording and a count of the others. A list for a person SHALL NOT be shortened by this.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 29 December 2026 to have a task given in a length that every host shows whole.",
+          "acceptance": "A task with more than forty reasons from four memories gives four, each with the latest wording. No answer of the task tools is longer than 24,000 characters. Reading on gives every part to its end, with nothing missing and nothing twice.",
+          "evidence": [
+            "abigail-m54-ag-20261229:tests/test_taken_up_again.py#test_a_task_with_very_much_to_say_can_be_read_whole",
+            "abigail-m54-ag-20261229:tests/test_taken_up_again.py#test_what_a_session_records_and_a_list_of_tasks_are_short_enough_too",
+            "abigail-m54-ag-20261229:tests/test_taken_up_again.py#test_a_short_answer_is_left_as_it_is",
+            "abigail-m54-mt-20261229:docs/meaning-and-thinking.md#It can be read whole."
+          ],
+          "gaps": "How much a host shows of one answer is not documented by every host. The length was chosen from what sessions could and could not read in use on 29 December 2026."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-a-task-can-be-read-whole",
+        "to": "model-think-a-matter-through",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-a-task-can-be-read-whole-specifies-model-think-a-matter-through"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-finished-work-comes-back",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to have finished work taken up again when what it rests on has changed.",
+          "acceptance": "A finished task whose ground a person corrects is offered once, with the new wording in what the session is asked. After a session that settles nothing it is not offered again until there is another reason. On a copy of a mind in use, the tasks that an earlier version had left in question are offered, and nothing else is.",
+          "evidence": [
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_a_finished_task_is_taken_up_once_more_for_each_new_reason",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_was_left_in_question_before_this_version_comes_back_and_nothing_else",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_a_session_changes_itself_is_no_reason_to_begin_again",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_somebody_else_says_during_a_session_brings_it_back",
+            "abigail-m53-mt-20261228:docs/meaning-and-thinking.md#Finished work can come back.",
+            "abigail-m54-ag-20261229:tests/test_taken_up_again.py#test_what_no_session_could_read_comes_back_once"
+          ],
+          "gaps": "Seen in real use on 29 December 2026: of 34 tasks taken up again, 27 were settled, and 7 were too long for the host to show. That these are settled now has not been seen yet. Whether a result still holds is judged by the model in the session."
+        },
+        "description": "When something that the result of a task of Abigail rests on was put otherwise, was withdrawn or has something new against it, that task SHALL wait again beside all other work, once for each new reason, and SHALL be named among what waits. The session SHALL be told what changed and asked whether the result still holds. What that session changes itself SHALL NOT bring the same task back. What somebody else says meanwhile SHALL. What was left in question by an earlier version SHALL come back too, and nothing else with it. A result that a session looked at without saying whether it holds SHALL be named as still in question."
+      }
+    }
+  ],
+  "base_revision": "ddef62e8e0e6e4163536d1955a8d1c8196604e95b98e131a25e76bf94dbe38a0",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "committed",
+  "id": "proposal-5c6e60babc6e97afc850a657",
+  "approval": {
+    "identity": "Claude Opus 5.6, at Graham's request of 29 December 2026 to have this fixed. No person reviewed the records one by one."
+  },
+  "committed_revision": "e0044e8cb7dbe75db366abb9dcf59be3ccaca4a40807ffa8a609cb367165e0df"
+}

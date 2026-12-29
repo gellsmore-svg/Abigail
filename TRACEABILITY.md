@@ -58,6 +58,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 
 ## Requirement
 
+- `requirement-a-task-can-be-read-whole` (partial) What is told of a task can be read whole
 - `requirement-an-expectation-is-no-evidence` (partial) An expectation is no evidence
 - `requirement-answer-adds-what-is-needed` (partial) Add what the recipient needs and lacks
 - `requirement-answer-before-consolidation` (partial) Answer before consolidating
@@ -302,6 +303,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `outcome-understanding-from-conversations-elsewhere-delivers-intent-continuity` delivers: `outcome-understanding-from-conversations-elsewhere` → `intent-continuity`
 - `outcome-understanding-from-conversations-elsewhere-delivers-intent-evolving-understanding` delivers: `outcome-understanding-from-conversations-elsewhere` → `intent-evolving-understanding`
 - `outcome-useful-to-recipient-delivers-intent-reciprocal-understanding` delivers: `outcome-useful-to-recipient` → `intent-reciprocal-understanding`
+- `requirement-a-task-can-be-read-whole-specifies-model-think-a-matter-through` specifies: `requirement-a-task-can-be-read-whole` → `model-think-a-matter-through`
 - `requirement-an-expectation-is-no-evidence-specifies-model-think-a-matter-through` specifies: `requirement-an-expectation-is-no-evidence` → `model-think-a-matter-through`
 - `requirement-answer-adds-what-is-needed-specifies-model-prepare-response` specifies: `requirement-answer-adds-what-is-needed` → `model-prepare-response`
 - `requirement-answer-before-consolidation-specifies-model-harness-cognitive-intervention` specifies: `requirement-answer-before-consolidation` → `model-harness-cognitive-intervention`
