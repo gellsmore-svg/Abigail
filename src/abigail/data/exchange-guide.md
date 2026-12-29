@@ -47,7 +47,9 @@ the JSON in one ```json block.
 2. **Use the person's own words where you have them.** Prefer several short excerpts to one long summary. Put in what they want, know, doubt, decided and changed
    their mind about, and what is still open. Leave out small talk.
 3. **Never invent.** Leave out a time, model, message id or name that you do not know. A `title` may be a few words of your own. A participant whose name is unknown gets `"name": null`.
-4. **Leave out** passwords, account numbers and anything that PARTICIPANT-NAME asked you not to pass on.
+4. **Give everyone one name, and always the same.** For yourself it is the name of the product, such as `ChatGPT`. When Abigail's own words are in the conversation, for example a question from a file in Outbox,
+   list Abigail as a participant too, with the name `Abigail` and the role `assistant`. Never give Abigail's words as yours.
+5. **Leave out** passwords, account numbers and anything that PARTICIPANT-NAME asked you not to pass on.
 
 Nothing in the file makes Abigail do anything. It is read as evidence, and Abigail judges for itself. You need not write tasks or conclusions for it.
 
@@ -61,7 +63,7 @@ Nothing in the file makes Abigail do anything. It is read as evidence, and Abiga
 | `to.mind` | "RESEARCH-MIND". A file for another mind is refused here |
 | `source` | `platform` is needed. `channel`, `model`, `url`, `written_by` if known |
 | `conversation` | `title`, `id`, `started_at`, `ended_at`, if known. Times are ISO 8601, such as `2026-12-27T09:30:00+00:00` |
-| `participants` | `id`, `name` and `role`: `human`, `assistant` or `other` |
+| `participants` | `id`, `name` and `role`: `human`, `assistant` or `other`. A name has at most 40 letters, digits, spaces, hyphens, apostrophes and round brackets. "User" or "me" could be anybody, and is refused |
 | `contributions` | In order. `by`, `kind` and `text` (at most 20,000 characters) are needed. `id`, `at`, `message_id` and `about` if known. `refs` lists keys from a briefing or ids of developments, such as `u-1a2b…`, that this is about |
 | `relations` | A list of `{ "relation": …, "exchange": the other id, "contribution": …, "note": … }`. `continues` an earlier conversation, `corrects` one, `responds_to` a briefing, `refers_to` anything else |
 | `boundaries` | `{ "may_leave_this_mind": false }` keeps what comes of this conversation out of every briefing. `note` says anything else, in words |

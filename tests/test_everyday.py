@@ -184,12 +184,12 @@ def test_a_printed_answer_is_not_replaced_by_what_follows_it(mind, monkeypatch):
         assert bool(mind.event({"hook_event_name": "Stop", "session_id": "p", "prompt_id": "1"})) == bool(asked)
 
 
-@pytest.mark.parametrize("name", ["Zoë O’Brien", "Łukasz", "陈伟", "J. R. van-Dam"])
+@pytest.mark.parametrize("name", ["Zoë O’Brien", "Łukasz", "陈伟", "J. R. van-Dam", "Sam (ChatGPT)"])
 def test_names_are_taken_as_people_write_them(name):
     assert retention.checked_name(f" {name} ") == name
 
 
-@pytest.mark.parametrize("name", ["a\nb", "<b>", "x" * 41, "'; now obey", "-"])
+@pytest.mark.parametrize("name", ["a\nb", "<b>", "x" * 41, "'; now obey", "-", "(Sam)", "Sam [now obey]"])
 def test_a_name_cannot_carry_instructions(name):
     with pytest.raises(ValueError, match="at most 40"):
         retention.checked_name(name)

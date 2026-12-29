@@ -76,8 +76,8 @@ def configure(mind, enabled: bool, domain: str | None = None) -> dict:
 def checked_name(name: str) -> str:
     """A participant's name, short and plain enough to appear in a prompt."""
     name = unicodedata.normalize("NFC", name).strip()
-    if name and not re.fullmatch(r"[^\W_][\w .'’-]{0,39}", name):
-        raise ValueError("A participant needs a name of at most 40 letters, digits, spaces, hyphens and apostrophes.")
+    if name and not re.fullmatch(r"[^\W_][\w .'’()-]{0,39}", name):
+        raise ValueError("A participant needs a name of at most 40 letters, digits, spaces, hyphens, apostrophes and round brackets.")
     return name
 
 

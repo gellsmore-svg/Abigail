@@ -15,7 +15,9 @@ from abigail import (
     briefing,
     controls,
     exchange,
+    exchange_cli,
     exchange_format,
+    graph,
     interactive,
     minds,
     refs,
@@ -97,8 +99,18 @@ def test_every_fault_is_named_at_once_and_nothing_is_filled_in():
         assert part in said, part
     with pytest.raises(NotAnExchange, match="format"):
         exchange_format.checked({**talk(), "format": "abigail.exchange/2"})
-    with pytest.raises(NotAnExchange, match="own name"):  # nobody elsewhere speaks as the mind itself
-        exchange_format.checked(talk(participants=[{"id": i, "name": n, "role": "human"} for i, n in (("p", "Abigail"), ("o", "Omar"), ("a", "X"))]))
+    for name, why in (("Abigail", "such as a surname"), ("abigail (Digital Mind)", "such as a surname"), ("User (Hana)", "could be anybody"), ("me", "could be anybody")):
+        with pytest.raises(NotAnExchange, match=why):
+            exchange_format.checked(talk(participants=[{"id": i, "name": n, "role": "human"} for i, n in (("p", name), ("o", "Omar"), ("a", "X"))]))
+
+
+def test_the_mind_itself_can_be_named_and_another_of_that_name_is_somebody_else():
+    def named(name, role="assistant", **more):
+        return exchange_format.checked(talk(participants=[{"id": "p", "name": "Hana", "role": "human"}, {"id": "o", "name": "Sam (ChatGPT)", "role": "assistant"}, {"id": "a", "name": name, "role": role}], **more))[0]["participants"]
+
+    assert [row["name"] for row in named("Abigail")] == ["Hana", "Sam (ChatGPT)", "Abigail"]
+    assert named("ABIGAIL (digital mind)")[2]["name"] == named("Abigail (research)", to={"mind": "research"})[2]["name"] == "Abigail"
+    assert named("Abigail (Lab)")[2]["name"] == "Abigail (Lab)" and named("Abigail Lab", "human")[2]["name"] == "Abigail Lab"
 
 
 def test_what_assistants_wrap_around_the_json_is_allowed_for():
@@ -190,6 +202,34 @@ def test_what_cannot_be_taken_in_is_explained_where_the_sender_sees_it(pair):
     assert not [path for path in (place / "Receipts").iterdir() if path.name.startswith("refused-cut")]
 
 
+def test_a_refusal_that_was_put_right_is_not_listed_any_more(pair):
+    """On 29 December 2026 three files were still listed as refused whose corrected copies had been taken in long before."""
+    mind, place = pair
+    ago, now = time.time() - 3600, time.time()
+    faulty, clash, more = talk(), talk("chat-2"), talk("chat-3")
+    faulty["participants"][2]["name"] = "ChatGPT / Sam"
+    clash["participants"][2]["name"] = "Sam (ChatGPT)"  # refused until 0.8.2, and readable now
+    more["participants"][2]["name"] = "me"
+    more["contributions"] = [*more["contributions"], {"id": "6", "by": "p", "kind": "excerpt", "text": "And the keel is iron."}]
+    put(place, faulty, "one.json")
+    put(place, more, "three.json")
+    assert [row["state"] for row in exchange.take_in(mind)[0]["files"]] == ["refused", "refused"] and len(list((place / "Receipts").glob("refused-*"))) == 2
+    for name, identity in (("one-corrected.json", "chat-1"), ("two-corrected.json", "chat-2"), ("three-corrected.json", "chat-3")):
+        put(place, talk(identity), name)
+    exchange.take_in(mind)
+    put(place, clash, "two.json")
+    for name in ("one.json", "two.json", "three.json"):
+        os.utime(place / "Inbox" / name, (ago, ago))
+    rows = {row["file"]: row for row in exchange.take_in(mind)[0]["files"]}
+    assert {name: rows[name]["state"] for name in ("one.json", "two.json", "three.json")} == {"one.json": "here", "two.json": "here", "three.json": "refused"}  # the third says more than was taken in
+    assert "taken in from two-corrected.json" in rows["two.json"]["why"]
+    assert [path.name.startswith("refused-three") for path in (place / "Receipts").glob("refused-*")] == [True]
+    assert "one.json" not in exchange_cli._written(exchange_cli.status(mind)) and "three.json: refused" in exchange_cli._written(exchange_cli.status(mind))
+    os.utime(place / "Inbox" / "two.json", (now + 60, now + 60))  # what comes later with other names is a change, and is not passed over in silence
+    rows = {row["file"]: row for row in exchange.seen(mind)[0]["files"]}
+    assert rows["two.json"]["state"] == "refused" and '"revision": 2' in rows["two.json"]["problems"][0]
+
+
 def test_revisions_that_conflict_are_refused_and_later_ones_replace(pair):
     mind, place = pair
     put(place, talk())
@@ -249,6 +289,44 @@ def test_words_belong_to_whoever_said_them(pair):
     key = keep(mind, native, "It rained today.")["reference"][1]
     assert "heard_in" not in held(mind)[key]
     assert keep(mind, turn, "whatever they say", statement="Omar distrusts the usual view.")["status"] == "retained"
+
+
+def test_what_a_file_gives_as_her_words_is_hers_only_if_she_says_so(pair):
+    """Until 0.8.2 a file with her words was refused, and the assistant sent them again as its own."""
+    mind, place = pair
+    asked, said = "Is the hull larch or oak?", "It is oak, and I had it looked at."
+    data = talk(contributions=[{"id": "1", "by": "o", "kind": "excerpt", "text": asked}, {"id": "2", "by": "p", "kind": "transcript", "text": said}])
+    data["participants"][1] |= {"name": "Abigail", "role": "assistant"}
+    put(place, data)
+    part = exchange.next_part(mind)
+    turn, before = part["turn"], len(held(mind))
+    assert [row["from"] for row in part["contributions"]] == ["you, as this file gives it", "Hana"]
+    with pytest.raises(ValueError, match="that file's word that you said them"):
+        keep(mind, turn, asked, kind="question")
+    with pytest.raises(ValueError, match="that file's word"):  # and it is not kept as something that she stated
+        graph.Graph(mind).keep(turn, [{"as": "larch", "name": "Larch", "description": "A soft wood.", "because": "It is asked about."}, {"as": "oak", "name": "Oak", "description": "A hard wood.", "because": "It is asked about."}], [
+            {"from": "larch", "to": "oak", "label": "is another wood than", "meaning": "They differ.", "because": "It was said.", "holder": "speaker", "quote": asked}])
+    assert len(held(mind)) == before
+    own = keep(mind, turn, asked, kind="question", attribution="Abigail")["reference"][1]
+    row = held(mind)[own]
+    assert row["attribution"] == "self" and row["heard_in"][0]["contribution"] == "1"
+    answer = keep(mind, turn, said)["reference"][1]
+    assert held(mind)[answer]["attribution"] == "Hana"
+
+
+@with_tasks
+def test_nobody_takes_on_work_with_what_a_file_gives_as_her_words(pair):
+    mind, place = pair
+    data = talk(contributions=[{"id": "1", "by": "o", "kind": "excerpt", "text": "I will measure the planks."}, {"id": "2", "by": "p", "kind": "transcript", "text": LARCH}])
+    data["participants"][1] |= {"name": "Abigail", "role": "assistant"}
+    put(place, data)
+    turn = exchange.next_part(mind)["turn"]
+    known = keep(mind, turn, LARCH)["reference"][1]
+    work = tasks.open_tasks(mind)
+    task = suggest(work, "Measure the planks", whom=["Hana"], turn=turn, evidence=[known])["task"]
+    with pytest.raises(ValueError, match="nobody here can tell that it was them"):
+        work.change(task, "undertake", "It was said.", who="Hana", turn=turn, quote="I will measure the planks.")
+    assert work.standing(task) == "suggested"
 
 
 def test_a_name_that_is_not_known_stays_unknown(pair):

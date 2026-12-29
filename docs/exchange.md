@@ -201,7 +201,7 @@ Receipts hold the file's name, its id, numbers and problems, and nothing that th
 | What you see | What it means |
 | --- | --- |
 | `still arriving` | The file ends too early or cannot be read yet. It is tried again the next time. After ten minutes it counts as cut off |
-| `refused` | The reasons are listed, all at once, here and in `Receipts`, where the other assistant can read them and send the file again |
+| `refused` | The reasons are listed, all at once, here and in `Receipts`, where the other assistant can read them and send the file again. Once a later file with the same `id` has brought all that it says, it is `here already` and is not listed any more |
 | “says something else” | The same `id` and `revision` with other content. What was here first is kept. A real correction needs `"revision": 2` |
 | “meant for the mind …” | The file names another mind. It was not taken in |
 | “is not there” | The drive is not connected or not in step. The mind works on without it |
