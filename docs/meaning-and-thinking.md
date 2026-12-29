@@ -97,6 +97,9 @@ Something that is merely about the same is shown as a connection, and is not tak
 **Finished work can come back.** When something that a result rests on is put otherwise, is withdrawn or has something new against it, that task waits again with everything else. It comes back once for each new reason. The session is told what changed, and is asked only whether the result still holds.
 What that session changes itself does not bring the same task back. What somebody else says meanwhile does.
 
+*It can be read whole.* A memory that was put otherwise many times can put a result in question for dozens of reasons. The session gets each changed memory once, with its latest wording. What a tool gives of a task is kept to a length that every host shows in full. It says what it leaves out, and how to read on.
+A task that a session looked at without saying whether the result holds is named by `abigail waiting` as still in question.
+
 *It does not go round in a circle.* Two results that rest on each other could bring each other back for ever. So it is counted how often in a row only Abigail's own changes brought something back. After three times she decides what becomes of it, and does not do it again. She is asked that once a day at most, and `abigail waiting` names it.
 It goes on when she decides so, or when a person or another assistant brings something new.
 

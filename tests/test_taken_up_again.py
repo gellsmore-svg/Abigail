@@ -1,6 +1,7 @@
 """Work that was finished and is taken up again, because something that its result rests on has changed. A stand-in plays the host. Real suppliers throughout."""
 
 # ruff: noqa: F811 - fixtures are taken from the other files
+import json
 import time
 
 import pytest
@@ -238,6 +239,98 @@ def test_thinking_that_only_its_own_changes_bring_back_comes_to_an_end_too(at_wo
     one = made(*[goes_round] * 300)
     settle(one, 80)
     assert 2 * pool.ROUNDS - 1 <= len(changed) <= 2 * pool.ROUNDS and weighed and pool.look(mind)["coming_round"]
+
+
+# --- what a session can read -----------------------------------------------------------------------
+
+def tool(mind, name, **arguments):
+    """What a host gets from one of the task tools, and how long it is."""
+    _, calls = tasks.tools(lambda name, about, input_schema: name, mind)
+    found = calls[f"abigail.task_{name}"](**arguments)
+    return found, len(json.dumps(found, ensure_ascii=False))
+
+
+@pytest.fixture
+def much_changed(at_work):
+    """A finished task that rests on four things, each of which was put otherwise many times and also reaches it through others."""
+    mind, _, made, _ = at_work
+    filler = " It was measured again in the morning and in the evening, and written down each time." * 5
+    roots = [heard(mind, f"Bed {number} is dry.{filler}") for number in range(4)]
+    views = [concludes(mind, f"Bed {number} of the garden, seen from side {side}, needs water.{filler}", say(mind, "Hm."), [root]) for number, root in enumerate(roots) for side in range(3)]
+    turn = say(mind, "See to it.")
+    task = suggest(tasks.open_tasks(mind), "Say which bed comes first", whom=["abigail"], turn=turn, evidence=[*roots, *views])["task"]
+    tasks.open_tasks(mind).change(task, "realised", "It was done.", turn=turn, found="Bed 1.", evidence=[*roots, *views])
+    for number, root in enumerate(roots):
+        for day in range(5):
+            controls.correct(mind, root, f"Bed {number} is wet on day {day}.{filler}")
+    worker.configure(mind, own_work_a_day=None)
+    tasks.open_tasks(mind).catch_up()
+    return mind, made, task, roots
+
+
+def test_a_task_with_very_much_to_say_can_be_read_whole(much_changed):
+    """On 29 December 2026 seven of 34 tasks were looked at and not settled. Each was longer than what the host shows of one answer."""
+    mind, _, task, roots = much_changed
+    whole = tasks.open_tasks(mind).find(task=task)
+    every = tasks.open_tasks(mind).find(task=task, part="every_reason")["every_reason"]
+    assert len(every) > 40 and sum(map(len, every)) > tasks.ROOM  # what one answer held until 0.8.1
+    assert len(whole["reconsider_because"]) == len(roots) and all(f"now reads “Bed {number} is wet on day 4." in whole["reconsider_because"][3 - number] for number in range(4))  # each once, with its latest wording
+    assert "more of these reasons came of the same memory" in whole["reconsider_because"][0] and "bears on this through" not in whole["reconsider_because"][0]
+    found, long = tool(mind, "find", task=task)
+    assert long <= tasks.ROOM and found["reconsider_because"] and found["not_shown"]
+    for part in tasks.PARTS:
+        got = []
+        while True:
+            page, long = tool(mind, "find", task=task, part=part, skip=len(got))
+            assert long <= tasks.ROOM and page["standing"] == "to reconsider"
+            got += page[part]
+            if "not_shown" not in page:
+                break
+            assert f"part '{part}' and skip {len(got)} shows them" in page["not_shown"][part]
+        assert len(got) == page["of"] and (part != "every_reason" or got == every)
+    assert tool(mind, "find", task=task, part="moon")[0]["status"] == "refused"
+
+
+def test_what_a_session_records_and_a_list_of_tasks_are_short_enough_too(much_changed):
+    mind, _, task, _ = much_changed
+    for number in range(9):
+        tap = heard(mind, f"Tap {number} runs." + " It is slow." * 40)
+        suggest(tasks.open_tasks(mind), f"Water bed {number} at {number} o'clock", whom=["abigail"], turn=say(mind, f"Then bed {number}."), evidence=[tap], serves=f"Purpose {number}", distinct_because="Another bed.")
+    seen, skip = [], 0
+    while True:
+        page, long = tool(mind, "find", view="mine", skip=skip)
+        assert long <= tasks.ROOM and page["tasks"]
+        seen += [row["task"] for row in page["tasks"]]
+        skip = len(seen)
+        if "not_shown" not in page:
+            break
+        assert f"{page['found'] - skip} more. Ask again with skip {skip}," in page["not_shown"]
+    assert len(seen) == len(set(seen)) == page["found"] == 10 and task in seen
+    done, long = tool(mind, "change", task=task, change="reword", because="It was too wide.", turn=say(mind, "Go on."), what="Say which bed comes first today")
+    assert done["status"] == "recorded" and long <= tasks.ROOM
+
+
+def test_what_no_session_could_read_comes_back_once(much_changed):
+    mind, made, task, roots = much_changed
+    short = finished(mind, "Say what the larch needs", known := heard(mind, "The larch stands in the wet corner."))
+    controls.correct(mind, known, "The larch stands on the dry bank.")
+    one, work = made(leaves, leaves), tasks.open_tasks(mind)
+    work.catch_up()
+    with one.journal.changing() as held:  # as 0.8.1 left them after a session on each
+        held["work"] = {name: tasks.mark([work.wording(name), sorted(work.cited(name)), sorted(work.in_question(name))]) for name in (task, short)}
+    seen = pool.look(mind)
+    assert [row["name"] for row in seen["waiting"] if row["sort"] == "work"] == [task] and [row["name"] for row in seen["looked_at_and_not_settled"]] == [short]
+    settle(one)
+    (_, ask, _), = one.session.asked
+    assert all(f"now reads “Bed {number} is wet on day 4." in ask for number in range(4))
+    seen = pool.look(mind)
+    assert not [row for row in seen["waiting"] if row["sort"] == "work"] and {row["name"] for row in seen["looked_at_and_not_settled"]} == {task, short}  # nothing is left without being named
+    assert semantics_cli._waits(seen).count("Looked at, and still in question") == 2
+
+
+def test_a_short_answer_is_left_as_it_is():
+    found = {"task": "task-1", "why": ["So."] * 3}
+    assert tasks.fitting(found) is found and tasks.fitting("so") == "so"
 
 
 # --- sessions that something else ended -----------------------------------------------------------

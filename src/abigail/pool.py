@@ -273,7 +273,7 @@ class Order:
                 raise ValueError("Say with task_change that it is realised or still enough, with what shows it.")
             if decision == "rest" and not wakes:
                 raise ValueError("Give in wakes what it waits for: the key of a question, or words.")
-            return work.change(name, *(("release", because) if decision == "let go" else ("wait", because)), turn, **({"awaits": str(wakes[0])} if decision == "rest" else {}))
+            return tasks.fitting(work.change(name, *(("release", because) if decision == "let go" else ("wait", because)), turn, **({"awaits": str(wakes[0])} if decision == "rest" else {})))
         if self._memory(name) is None:
             raise ValueError("Use cognition_advance for an undertaking: rest names what wakes it, finish says how it came out, and give_up lets it go.")
         rests_on = self._evidence(evidence)

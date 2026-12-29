@@ -39,6 +39,7 @@ def _waits(found: dict) -> str:
     lines += [found["not_shown"]] if "not_shown" in found else []
     lines += ["Not taken up by herself, since that is turned off: what is marked " + " or ".join(f"'{SORTS[sort]}'" for sort in found["only_when_asked"]) + ". 'abigail exchange automatic' sets it."] if "only_when_asked" in found else []
     lines += [f"Not taken up again until Abigail has decided about it, or something new comes from outside: {row['what'][:160]}   [{row['name']}]. What she changed herself brought it back {row['times']} times in a row." for row in found.get("coming_round", [])]
+    lines += [f"Looked at, and still in question: {row['what'][:160]}   [{row['name']}]. It comes back when something new bears on it." for row in found.get("looked_at_and_not_settled", [])]
     lines += [f"To be judged again, since what it rests on has changed: {row['first']} before {row['then']}. {row['because']}" for row in found["look_again"]]
     lines += [f"Not followed, since something later says otherwise: {row['first']} before {row['then']}. {row['because']}" for row in found["contradictions"]]
     return "\n".join(lines) or "Nothing waits."
