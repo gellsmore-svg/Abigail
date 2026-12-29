@@ -168,6 +168,7 @@ something that was only never said through this folder, unless she recorded what
 | The journal holds the last 2,000 sessions | A count of sessions can leave earlier ones out. What came of them stays in the records |
 | A conversation fails three times | It is left, and says why. `abigail exchange retry` tries again |
 | A file arrives twice, or is announced twice | It is taken in once, and answered once |
+| You stop it or upgrade while Abigail is at work on something of her own | What was kept stays, and the matter is taken up again afterwards |
 | Work was partly done when a host stopped | What was kept stays, and that same work is not begun again. Work that did not move can be taken up by the next host |
 
 **In WSL** it can start when the distribution starts, and Windows does not start that by itself. If you use Windows, install the Windows package and run it there. One mind runs in one place.

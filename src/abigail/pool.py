@@ -33,6 +33,7 @@ STALE = 20  # the same for work that is held back, as by something it waits for:
 HELD_BACK = ("waiting", "paused", "put off", "suggested", "done, and not yet judged enough")  # nothing takes these up by itself
 APART = 10  # at least so many sessions between two that only decide on the order
 AT_ONCE = 5  # so many are looked at in one of those
+ROUNDS = 3  # so many times in a row what she changed herself brings something back, and then she decides about it instead of doing it again
 DECISIONS = ("next", "rest", "settled", "let go")
 
 
@@ -47,6 +48,7 @@ class Item:
     action: tuple
     names: set[str] = field(default_factory=set)  # all that a judgement may call it by
     facts: dict[str, str] = field(default_factory=dict)
+    own: bool = False  # it came back, and only because of what she changed herself
 
     def __post_init__(self):
         self.names |= {self.name}
@@ -320,8 +322,15 @@ def since_of(work: tasks.Tasks) -> dict[str, str]:
 
 
 def of_task(work: tasks.Tasks, task: str, action: tuple, since: dict[str, str], now: float) -> Item:
-    again = {RELIED: "What its result rested on has changed."} if work.standing(task) == "to reconsider" else {}
-    return Item("work", task, work.wording(task), when(since.get(task) or work.held["tasks"][task]["created_at"], now), action, facts=facts_of(work, task) | again)
+    """A task of her own. One whose result is in question has waited since that came up, and not since it was first undertaken."""
+    asked = work.in_question(task)
+    return Item("work", task, work.wording(task), when(min((row["at"] for row in asked.values() if row["at"]), default=None) or since.get(task) or work.held["tasks"][task]["created_at"], now), action,
+                facts=facts_of(work, task) | ({RELIED: "What its result rested on has changed."} if asked else {}), own=bool(asked) and all(row["kept_in"] and all(map(by_herself, row["kept_in"])) for row in asked.values()))
+
+
+def by_herself(kept: dict) -> bool:
+    """Whether something was kept in a session of her own thinking or work, in which nobody else said anything. What a person put right by hand still names the session of the earlier wording."""
+    return not kept.get("by_hand") and (str(kept.get("session")).startswith("thinking:") or str(kept.get("turn")).startswith("task-"))
 
 
 def of_matter(mind, matter: dict, name: str, action: tuple, now: float) -> Item:
@@ -335,7 +344,7 @@ def of_matter(mind, matter: dict, name: str, action: tuple, now: float) -> Item:
         facts[ASKED] = matter["matter"]
     if matter.get("relied_on"):
         facts[RELIED] = f"{len(matter['relied_on'])} rest on how it was put before."
-    return Item("think", name, matter["matter"], when(matter.get("since"), now), action, names, facts)
+    return Item("think", name, matter["matter"], when(matter.get("since"), now), action, names, facts, own=bool(matter.get("own")))
 
 
 # --- for Abigail ------------------------------------------------------------------------------------

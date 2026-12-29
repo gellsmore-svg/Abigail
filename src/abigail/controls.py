@@ -90,10 +90,10 @@ def correct(mind, key: str, statement: str) -> dict:
     return {"status": "corrected", "reference": changed, "check_these_too": leaning_on(mind, changed[1])}
 
 
-def withdraw(mind, key: str) -> dict:
-    """Stop using a memory. What leaned on it is listed, because it may need another look."""
+def withdraw(mind, key: str, *, alone: dict | None = None) -> dict:
+    """Stop using a memory. What leaned on it is listed, because it may need another look. ``alone`` is the session in which Abigail does so without anybody there."""
     leaning = leaning_on(mind, _key(mind, key).split("@", 1)[0])
-    reference = _revise(mind, key, None, by_hand=True, withdrawn=True)
+    reference = _revise(mind, key, None, withdrawn=True, **({"by_hand": False, "session": alone["session"], "turn": alone["turn"]} if alone else {"by_hand": True}))
     return {"status": "withdrawn", "reference": reference, "check_these_too": leaning,
             "note": "It is no longer recalled. Earlier versions of the file, and any backup, still contain its words."}
 
@@ -108,7 +108,7 @@ def withdraw_said(mind, key: str, turn: str) -> dict:
     record = _held(mind, key)[-1]
     if record["attribution"] not in ("self", visible["speaker"]):
         return {"status": "refused", "reason": "Another person said this. Keep their account, and retain the objection beside it."}
-    return withdraw(mind, key)
+    return withdraw(mind, key, alone=None if visible["speaker"] else visible)
 
 
 def backup(mind, target: Path) -> dict:

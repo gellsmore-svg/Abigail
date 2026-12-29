@@ -1,0 +1,118 @@
+{
+  "title": "M5.3: finished work comes back when its ground has changed, and does not go round in a circle",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m53-mt-20261228",
+        "path": "docs/meaning-and-thinking.md",
+        "ref": "b61c64f8acb580aaeb96f2aebb0d53dd2e422004"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-m53-ag-20261228",
+        "path": "tests/test_taken_up_again.py",
+        "ref": "b61c64f8acb580aaeb96f2aebb0d53dd2e422004"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-finished-work-comes-back",
+        "type": "Requirement",
+        "name": "Finished work comes back when its ground has changed",
+        "description": "When something that the result of a task of Abigail rests on was put otherwise, was withdrawn or has something new against it, that task SHALL wait again beside all other work, once for each new reason, and SHALL be named among what waits. The session SHALL be told what changed and asked whether the result still holds. What that session changes itself SHALL NOT bring the same task back. What somebody else says meanwhile SHALL. What was left in question by an earlier version SHALL come back too, and nothing else with it.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to have finished work taken up again when what it rests on has changed.",
+          "acceptance": "A finished task whose ground a person corrects is offered once, with the new wording in what the session is asked. After a session that settles nothing it is not offered again until there is another reason. On a copy of a mind in use, the tasks that an earlier version had left in question are offered, and nothing else is.",
+          "evidence": [
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_a_finished_task_is_taken_up_once_more_for_each_new_reason",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_was_left_in_question_before_this_version_comes_back_and_nothing_else",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_a_session_changes_itself_is_no_reason_to_begin_again",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_somebody_else_says_during_a_session_brings_it_back",
+            "abigail-m53-mt-20261228:docs/meaning-and-thinking.md#Finished work can come back."
+          ],
+          "gaps": "Not yet observed in real use. Whether a result still holds is judged by the model in the session."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-finished-work-comes-back",
+        "to": "model-think-a-matter-through",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-finished-work-comes-back-specifies-model-think-a-matter-through"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-work-does-not-go-round",
+        "type": "Requirement",
+        "name": "Work does not go round in a circle",
+        "description": "When only what Abigail changed herself brought something back three times in a row, it SHALL NOT be done again until she decided that it goes on, or somebody else brought something new. She SHALL be asked about it once a day at most, and it SHALL be named among what waits. What a person put right by hand SHALL NOT count as her own change.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 to have finished work taken up again when what it rests on has changed.",
+          "acceptance": "Two results that rest on each other, each put otherwise in every session, come to an end after three sessions each and one that decides. Without the limit they do not. The same holds for thinking.",
+          "evidence": [
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_two_results_that_rest_on_each_other_come_to_an_end",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_without_the_brake_it_would_have_no_end",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_thinking_that_only_its_own_changes_bring_back_comes_to_an_end_too",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_goes_round_goes_on_when_she_decides_so_or_somebody_brings_something_new",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_a_person_puts_right_is_never_taken_for_her_own_change"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-work-does-not-go-round",
+        "to": "model-think-a-matter-through",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-work-does-not-go-round-specifies-model-think-a-matter-through"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-own-work-is-bounded",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "acceptance": "With none allowed, the task is recorded and not carried out. With one allowed, one is. A task that came of no conversation is carried out too.",
+          "evidence": [
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_work_of_her_own_is_done_only_as_far_as_was_allowed_and_then_told",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_task_that_came_of_no_conversation_is_carried_out_too",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_work_that_a_host_left_half_done_goes_on",
+            "abigail-m52-wo-20261228:tests/test_worker.py#test_work_that_moved_is_not_begun_again",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_was_stopped_from_outside_is_still_to_be_done",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_a_task_that_was_cut_off_is_begun_again",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_crashes_again_and_again_is_not_begun_for_ever"
+          ]
+        },
+        "description": "Abigail SHALL record work that it undertakes, and SHALL carry it out by itself only within a number of sessions that the person set, or without a limit if they said so. It is none unless they change it. Work that was left half done SHALL go on, also when a stop, an upgrade or a crash ended the session, though not for ever if it crashes each time. Work that was done SHALL NOT be begun again unless something that it rests on has changed."
+      }
+    }
+  ],
+  "base_revision": "680cf0b4e6d462f91e5d5ab4fa74ae8dfa0d4fe70acddcc82e57fa5ea025799f",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "committed",
+  "id": "proposal-fdbaeaaacc702ef9c920e1b2",
+  "approval": {
+    "identity": "Claude Opus 5.6, at Graham's request of 28 December 2026 to have finished work taken up again. No person reviewed the records one by one."
+  },
+  "committed_revision": "b4ab819d1715223f31a11b8d841be24c4fc8d62a9c3eb14a1a69f03870d13c45"
+}
