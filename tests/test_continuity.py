@@ -366,7 +366,7 @@ def test_what_is_expected_is_no_evidence_whatever_becomes_of_it(pair, moved):
 
 
 @with_tasks
-def test_a_conversation_that_may_bring_what_is_needed_is_known_as_that(at_work):
+def test_a_conversation_that_may_bring_what_is_needed_is_known_as_that(at_work, monkeypatch):
     mind, place, made, clock = at_work
     _, heard = heard_there(mind, place)
     turn = say(mind, "Hm.")
@@ -376,7 +376,8 @@ def test_a_conversation_that_may_bring_what_is_needed_is_known_as_that(at_work):
     for number, who in ((2, "ChatGPT"), (3, "Claude")):
         data = talk(f"chat-{number}", report)
         put(place, {**data, "participants": [{"id": "a", "name": who, "role": "assistant"}]}, f"{number}.json")
-    exchange.take_in(mind)
+        monkeypatch.setattr(exchange, "_now", lambda at=number: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 60 * at)))  # the second a good while after the first
+        exchange.take_in(mind)
     one = made()
     settle(one)
     asks = [ask for _, ask, _ in one.session.asked]

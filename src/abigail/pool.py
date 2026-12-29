@@ -130,7 +130,7 @@ def choose(items: list[Item], judged: list[dict] = (), *, next_by: dict[str, str
     elif decided:
         among, reason = decided, None
     elif unread and (len(unread) == len(others) or not (before and before[-1].get("unread"))):
-        among, reason = unread, UNREAD  # its weight is not known, so it is read soon, though not twice in a row while other work waits
+        among, reason = [item for item in unread if not any(facts(item) < facts(other) for other in unread)], None  # its weight is not known, so it is read soon, though not twice in a row while other work waits
     else:
         rest = [item for item in others if item not in unread] or front
         among = [item for item in rest if not any(facts(item) < facts(other) for other in rest)]
