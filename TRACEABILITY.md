@@ -58,6 +58,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 
 ## Requirement
 
+- `requirement-a-refusal-that-was-put-right-is-over` (implemented) A refused file that a later one took the place of is not listed any more
 - `requirement-a-task-can-be-read-whole` (partial) What is told of a task can be read whole
 - `requirement-an-expectation-is-no-evidence` (partial) An expectation is no evidence
 - `requirement-answer-adds-what-is-needed` (partial) Add what the recipient needs and lacks
@@ -303,6 +304,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `outcome-understanding-from-conversations-elsewhere-delivers-intent-continuity` delivers: `outcome-understanding-from-conversations-elsewhere` → `intent-continuity`
 - `outcome-understanding-from-conversations-elsewhere-delivers-intent-evolving-understanding` delivers: `outcome-understanding-from-conversations-elsewhere` → `intent-evolving-understanding`
 - `outcome-useful-to-recipient-delivers-intent-reciprocal-understanding` delivers: `outcome-useful-to-recipient` → `intent-reciprocal-understanding`
+- `requirement-a-refusal-that-was-put-right-is-over-specifies-model-exchange-conversations` specifies: `requirement-a-refusal-that-was-put-right-is-over` → `model-exchange-conversations`
 - `requirement-a-task-can-be-read-whole-specifies-model-think-a-matter-through` specifies: `requirement-a-task-can-be-read-whole` → `model-think-a-matter-through`
 - `requirement-an-expectation-is-no-evidence-specifies-model-think-a-matter-through` specifies: `requirement-an-expectation-is-no-evidence` → `model-think-a-matter-through`
 - `requirement-answer-adds-what-is-needed-specifies-model-prepare-response` specifies: `requirement-answer-adds-what-is-needed` → `model-prepare-response`
