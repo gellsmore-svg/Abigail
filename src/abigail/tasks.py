@@ -34,6 +34,9 @@ CHANGES = ("undertake", "decline", "defer", "begin", "pause", "resume", "release
 CLOSED = ("realised", "set aside", "declined", "let go")
 MOST = 20  # tasks in one answer to a model
 VIEWS = ("mine", "yours", "suggested", "waiting", "reconsider", "finished", "open")
+ROOM = 24_000  # characters of one answer to a model. Hosts cut off what is much longer, and then nothing in it can be relied on
+PARTS = ("reconsider_because", "every_reason", "rests_on", "results", "history")  # what can be long about one task, and can be read on by itself
+NEWEST_LAST = ("results", "history", "found")  # the others have what matters most first
 TEXT = 600
 ALIKE = 0.6  # share of telling words that two wordings have in common before Abigail is asked whether they are one task
 
@@ -877,6 +880,22 @@ class Tasks:
             found[mark([sorted(row["evidence"]), row["at"]])] = {"because": row["because"], "at": row["at"], "kept_in": [{name: body.get(name) for name in ("session", "turn", "by_hand")} for body in (self._said(ref.id, ref.number) for ref in kept)]}
         return found or {mark(["reopened", [row.get("evidence_id") for row in self._judged(task)]]): {"because": "Its result was taken back.", "at": None, "kept_in": []}}
 
+    def _reasons(self, task) -> list[dict]:
+        return sorted((row for note in self.questions(task) for row in note["reasons"]), key=lambda row: row["at"] or "", reverse=True)
+
+    def why_in_question(self, task) -> list[str]:
+        """What changed, each changed thing once and the newest first. One memory can be put otherwise many times and reach a task on many paths, and all of that is one question: whether the result holds with what it says now."""
+        found: dict[str, list[dict]] = {}
+        for row in self._reasons(task):
+            things = [str(refs.parse(text).thing) for text in row["evidence"] if refs.written(text)]
+            found.setdefault(things[0] if things else row["because"], []).append(row)
+        said = []
+        for rows in found.values():
+            last = min((row for row in rows if row["evidence"] == rows[0]["evidence"]), key=lambda row: len(row["because"]))  # with its latest wording, and in the most direct way
+            more = len({row["because"] for row in rows}) - 1
+            said.append(last["because"] + (f" ({more} more of these reasons came of the same memory, in an earlier wording or on another path.)" if more else ""))
+        return list(dict.fromkeys(said))
+
     def describe(self, task, *, full: bool = False) -> dict:
         """One task, with the reasons a person would ask for. Every part comes from what was recorded."""
         from . import cognition
@@ -902,7 +921,7 @@ class Tasks:
                           for dep in card["dependencies"] if not dep["met"]],
             "awaits": awaited,
             "came_from": "; ".join(self.arose_from(task)),
-            "reconsider_because": list(dict.fromkeys(row["because"] for note in self.questions(task) for row in note["reasons"]))
+            "reconsider_because": self.why_in_question(task)
             or [note["because"] for note in card["reconsiderations"]],
             "found": [row["found"] for row in self.results(task)],
             "enough_for": [held["intents"][row["context"]["intent"]]["statement"] for row in card["sufficiency"]
@@ -940,10 +959,17 @@ class Tasks:
             found.append(row)
         return found
 
-    def find(self, view="open", about="", task=None, limit=10, speaker=None, skip=0):
-        """A projection of the tasks. It lists, and changes nothing. Without a limit (None) it lists them all, and otherwise it says what it leaves out."""
+    def find(self, view="open", about="", task=None, limit=10, speaker=None, skip=0, part=None):
+        """A projection of the tasks. It lists, and changes nothing. Without a limit (None) it lists them all, and otherwise it says what it leaves out.
+        ``part`` is one long part of one task, to read on in it."""
         with self.still():
-            return self._find(view, about, task, limit, speaker, skip)
+            if part is None:
+                return self._find(view, about, task, limit, speaker, skip)
+            if task is None or part not in PARTS:
+                raise ValueError("part goes with task, and is one of: " + ", ".join(PARTS))
+            shown = self.describe(task := self._task(task), full=True)
+            rows = list(dict.fromkeys(row["because"] for row in self._reasons(task))) if part == "every_reason" else shown.get(part, [])
+            return {"task": shown["task"], "what": shown["what"], "standing": shown["standing"], "part": part, "of": len(rows), "skipped": (skip := max(0, skip)), part: (rows[::-1] if part in NEWEST_LAST else rows)[skip:]}
 
     def _find(self, view, about, task, limit, speaker, skip):
         if task is not None:
@@ -972,7 +998,7 @@ class Tasks:
         skip = max(0, skip)
         shown = rows[skip:] if limit is None else rows[skip:skip + max(1, min(limit, MOST))]
         left = len(rows) - skip - len(shown)
-        return {"found": len(rows), **({"not_shown": f"{left} more. Ask again with skip {skip + len(shown)}, or narrow it with view or about."} if left > 0 else {}),
+        return {"found": len(rows), **({"skipped": skip} if skip else {}), **({"not_shown": f"{left} more. Ask again with skip {skip + len(shown)}, or narrow it with view or about."} if left > 0 else {}),
                 "tasks": [self.describe(key) for *_, key in shown],
                 "intents": {key: row["statement"] for key, row in list(self.held["intents"].items())[-8:]}}
 
@@ -1162,6 +1188,46 @@ class Tasks:
         return not late or self.held["tasks"][task]["created_at"][:19] < at[:19]
 
 
+def _long(value) -> int:
+    return len(json.dumps(value, ensure_ascii=False))
+
+
+def fitting(found: dict, room: int = ROOM) -> dict:
+    """The same answer, short enough for a host to show it whole. What it leaves out is counted, with how to read on. A person's own views are not shortened."""
+    if not isinstance(found, dict) or _long(found) <= room:
+        return found
+    if "tasks" in found:
+        rows, left = [], room - _long({**found, "tasks": []}) - 200
+        for row in found["tasks"]:
+            row = _fitting(row, room // 4, False)
+            if rows and _long(row) > left:
+                break
+            rows.append(row)
+            left -= _long(row)
+        behind = found.get("skipped", 0) + len(rows)
+        return {**found, "tasks": rows, **({"not_shown": f"{found['found'] - behind} more. Ask again with skip {behind}, or narrow it with view or about."} if found["found"] > behind else {})}
+    return _fitting(found, room, True)
+
+
+def _fitting(shown: dict, room: int, alone: bool) -> dict:
+    """One task. Short parts are given whole, and the long ones share what is left."""
+    lists = {name: value for name, value in shown.items() if isinstance(value, list) and len(value) > 1}
+    left, less = room - _long({**shown, **dict.fromkeys(lists, [])}) - 600, {}
+    for place, (name, value) in enumerate(sorted(lists.items(), key=lambda row: (row[0] != "history", _long(row[1])))):
+        share, kept = min(left // (len(lists) - place), room // 10 if name == "history" and "part" not in shown else room), []
+        rows = value[::-1] if name in NEWEST_LAST and shown.get("part") != name else value
+        for row in rows:
+            if kept and _long([*kept, row]) > share:
+                break
+            kept.append(row)
+        left -= _long(kept)
+        if len(kept) < len(value):
+            shown = {**shown, name: kept if rows is value else kept[::-1]}
+            after = shown.get("skipped", 0) + len(kept)
+            less[name] = f"{len(value) - len(kept)} more." + (f" task_find with this task, part '{name}' and skip {after} shows them." if alone and name in PARTS else "")
+    return {**shown, "not_shown": less} if less else shown
+
+
 def arising(mind, kind: str, identifier: str) -> list[dict]:
     """The tasks that arose from something in this mind, if there are any tasks."""
     if not begun(mind) or not root(mind):
@@ -1236,8 +1302,9 @@ def tools(capability, mind) -> tuple[list, dict]:
                        evidence=evidence, waits_for=several, awaits=text,
                        enough_for={"type": "string", "description": "One intent that it serves, when it is enough for that one and not for all"})),
         capability("task_find", "Look at the work this mind knows of. mine: Abigail's. yours: the speaker's. Give task to see one in "
-                   "full, with why it exists, what it rests on and its history.", input_schema=schema(
-                       [], view={"type": "string", "enum": list(VIEWS)}, about=text, task=text, limit={"type": "integer", "description": f"At most {MOST}. not_shown says what was left out"}, skip={"type": "integer", "description": "How many to pass over, for the rest of a long list"})),
+                   "full, with why it exists, what it rests on and its history. If something is long, not_shown says how many more there are, and part with skip reads on in it.", input_schema=schema(
+                       [], view={"type": "string", "enum": list(VIEWS)}, about=text, task=text, limit={"type": "integer", "description": f"At most {MOST}. not_shown says what was left out"}, skip={"type": "integer", "description": "How many to pass over, for the rest of a long list"},
+                       part={"type": "string", "enum": list(PARTS), "description": "With task: only this part of it, the newest first. every_reason: each reason for which its result is in question singly, where reconsider_because gives each changed memory once"})),
     ]
 
     reasons = {"type": "array", "items": schema(["tier", "weighs", "because"], tier={"type": "string", "enum": ["foundational", "domain", "intentional", "situational"]},
@@ -1256,7 +1323,7 @@ def tools(capability, mind) -> tuple[list, dict]:
             try:
                 tasks = open_tasks(mind)
                 tasks.catch_up()
-                return getattr(tasks, name)(**arguments)
+                return fitting(getattr(tasks, name)(**arguments))
             except Exception as error:  # the caller is a model, and needs to know why
                 if tasks is not None and not isinstance(error, (ValueError, TypeError, tasks.errors)):
                     raise

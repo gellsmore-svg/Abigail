@@ -439,13 +439,23 @@ class Worker:
         judged, items = pool.Order(self.mind), self._pool(held, chosen | {"own_work_a_day": None, "think_a_day": None}, list(reversed(exchange.conversations(self.mind))), now)
         seen, before, rows = judged.judgements(now), list(held["runs"]), []
         ahead, left, total = self._decided(judged, held), list(items), len(items)
+        unsettled = self._unsettled({item.name for item in items} | {item.name for item, _ in self.circling})
         while left and (limit is None or len(rows) < limit):
             one = pool.choose(left, seen["hold"], next_by=ahead, passed=held["passed"], before=before)
             left = [item for item in left if item is not one.item]
             before.append({"waited": one.waited, "unread": pool.UNREAD in one.item.facts})
             rows.append({"name": one.item.name, "sort": one.item.sort, "what": one.item.what, "because": one.because, "waiting_since": _iso(one.item.since), **({"put_after_later_ones": times} if (times := held["passed"].get(one.item.name)) else {})})
-        return {"waiting": rows, **({"not_shown": f"{total - len(rows)} more."} if total > len(rows) else {}), **({"only_when_asked": off} if (off := [sort for sort in off if any(item.sort == sort for item in items)]) else {}), **({"coming_round": [{"name": item.name, "what": item.what, "times": times} for item, times in self.circling]} if self.circling else {}), "expected_of_others": expected.listing(self.mind, now), "contradictions": pool.arranged(items, seen["hold"])[1], "lapsed": seen["lapsed"], "look_again": seen["look_again"],
+        return {"waiting": rows, **({"not_shown": f"{total - len(rows)} more."} if total > len(rows) else {}), **({"only_when_asked": off} if (off := [sort for sort in off if any(item.sort == sort for item in items)]) else {}), **({"coming_round": [{"name": item.name, "what": item.what, "times": times} for item, times in self.circling]} if self.circling else {}), **({"looked_at_and_not_settled": unsettled} if unsettled else {}), "expected_of_others": expected.listing(self.mind, now), "contradictions": pool.arranged(items, seen["hold"])[1], "lapsed": seen["lapsed"], "look_again": seen["look_again"],
                 "note": "Answers that are owed go out first, since they take no session. The order changes when something arrives, is finished or is judged."}
+
+    def _unsettled(self, waiting: set[str]) -> list[dict]:
+        """Results of hers that are in question, and that a session has looked at without saying whether they hold. They come back when something new bears on them."""
+        if not tasks.begun(self.mind) or not tasks.root(self.mind):
+            return []
+        work = tasks.open_tasks(self.mind)
+        with work.still():
+            return [{"name": task, "what": work.wording(task), "reasons": len(work.in_question(task))} for task in work.held["tasks"]
+                    if task not in waiting and work.whose(task) == {tasks.ME} and work.standing(task) == "to reconsider"]
 
     @staticmethod
     def _since(chosen: dict, row: dict) -> bool:
@@ -634,8 +644,10 @@ class Worker:
     @staticmethod
     def _mark(work, task: str, but=()) -> str:
         """How a task stands, as far as a change of that brings it back: its wording, what it rests on, and what put its result in question. ``but`` are reasons that nobody has looked at yet."""
-        asked = sorted(set(work.in_question(task)) - set(but))
-        return tasks.mark([work.wording(task), sorted(work.cited(task)), *([asked] if asked else [])])
+        asked = {name: row for name, row in work.in_question(task).items() if name not in but}
+        # Until 0.8.1 a session could not read a task with so much to say, and settled nothing. The mark differs for these, so that they come back once.
+        too_long = sum(len(row["because"]) for row in asked.values()) > tasks.ROOM
+        return tasks.mark([work.wording(task), sorted(work.cited(task)), *([sorted(asked)] if asked else []), *(["read in parts"] if too_long else [])])
 
     # --- doing ---
 
@@ -727,8 +739,8 @@ class Worker:
         def ask(run: str) -> str:
             runs.append(run)
             turn = exchange.turn_for_work(self.mind, key, task, run) if key else cognition.turn(self.mind, run, [], task)
-            why = list(dict.fromkeys(row["because"] for row in sorted(asked.values(), key=lambda row: row["at"] or "", reverse=True)))
-            return RECONSIDER.format(task=task, turn=turn, why="\n".join(f"- {text[:600]}" for text in why[:6]) + (f"\n- and {len(why) - 6} more, which task_find shows" if len(why) > 6 else "")) if asked else WORK.format(task=task, turn=turn)
+            why = work.why_in_question(task) or [row["because"] for row in asked.values()]
+            return RECONSIDER.format(task=task, turn=turn, why="\n".join(f"- {text[:1500]}" for text in why[:8]) + (f"\n- and {len(why) - 8} more, which task_find shows" if len(why) > 8 else "")) if asked else WORK.format(task=task, turn=turn)
 
         with self.journal.changing() as held:
             held["work"][task] = self._mark(work, task)
