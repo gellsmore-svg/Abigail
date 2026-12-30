@@ -4597,7 +4597,7 @@
     "id": "requirement-exchange-attribution",
     "type": "Requirement",
     "name": "Know whose words they are",
-    "description": "For words from an imported conversation, Abigail SHALL take the speaker from the file and not from the model. It SHALL tell transcript, excerpt, summary and inference apart, SHALL hold a summary as the word of its writer, and SHALL leave unknown what the file does not say.",
+    "description": "For words from an imported conversation, Abigail SHALL take the speaker from the file and not from the model. It SHALL tell transcript, excerpt, summary and inference apart, SHALL hold a summary as the word of its writer, and SHALL leave unknown what the file does not say. A file MAY name the mind that it is for among those who took part. What it gives as her words SHALL be shown to her as that file's word, and SHALL become her own only if she says so herself. Another mind of the same name SHALL stay somebody else.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
@@ -4605,24 +4605,32 @@
       "acceptance": "A quotation given to the wrong person is refused. An unnamed speaker stays unnamed.",
       "evidence": [
         "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_words_belong_to_whoever_said_them",
-        "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_a_name_that_is_not_known_stays_unknown"
+        "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_a_name_that_is_not_known_stays_unknown",
+        "abigail-m55-xt-20261229:tests/test_exchange.py#test_what_a_file_gives_as_her_words_is_hers_only_if_she_says_so",
+        "abigail-m55-xt-20261229:tests/test_exchange.py#test_the_mind_itself_can_be_named_and_another_of_that_name_is_somebody_else",
+        "abigail-m55-xt-20261229:tests/test_exchange.py#test_nobody_takes_on_work_with_what_a_file_gives_as_her_words",
+        "abigail-m55-xg-20261229:src/abigail/data/exchange-guide.md#Never give Abigail"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-1e2f682cce2064f45c4171b2",
-          "change_digest": "5fadb66dd16f5ca999eb85c2630f4ac0fbdb2cafa0680a0e116f0baa40f13148",
+          "proposal_id": "proposal-c8903d0545f32732228bdace",
+          "change_digest": "d9d0e3cc4bf8f2fd0178eaddcd81d3e86d8e5ffdb61171927002b4ac5aefb9ff",
           "origin": "ai-inferred",
           "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "implemented",
           "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.1 mandate of 27 December 2026.",
           "evidence": [
             "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_words_belong_to_whoever_said_them",
-            "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_a_name_that_is_not_known_stays_unknown"
+            "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_a_name_that_is_not_known_stays_unknown",
+            "abigail-m55-xt-20261229:tests/test_exchange.py#test_what_a_file_gives_as_her_words_is_hers_only_if_she_says_so",
+            "abigail-m55-xt-20261229:tests/test_exchange.py#test_the_mind_itself_can_be_named_and_another_of_that_name_is_somebody_else",
+            "abigail-m55-xt-20261229:tests/test_exchange.py#test_nobody_takes_on_work_with_what_a_file_gives_as_her_words",
+            "abigail-m55-xg-20261229:src/abigail/data/exchange-guide.md#Never give Abigail"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.1 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Claude Opus 5.6, at Graham's request of 29 December 2026 to have these faults of the exchange fixed. No person reviewed the records one by one.",
+          "previous_record_digest": "a8c96cbd96f736511c685e5662024ffcad7119b26d4db3fdd9f63882ac6587a8"
         }
       ]
     }
@@ -6023,11 +6031,11 @@
         "abigail-m53-mt-20261228:docs/meaning-and-thinking.md#Finished work can come back.",
         "abigail-m54-ag-20261229:tests/test_taken_up_again.py#test_what_no_session_could_read_comes_back_once"
       ],
-      "gaps": "Seen in real use on 29 December 2026: of 34 tasks taken up again, 27 were settled, and 7 were too long for the host to show. That these are settled now has not been seen yet. Whether a result still holds is judged by the model in the session.",
+      "gaps": "Seen in real use on 29 December 2026: of 34 tasks taken up again, 27 were settled, and 7 were too long for the host to show. After that was put right, all 7 were settled at the first session. Whether a result still holds is judged by the model in the session.",
       "provenance": [
         {
-          "proposal_id": "proposal-5c6e60babc6e97afc850a657",
-          "change_digest": "6e1dfffefa879150015311bda4b95da3cb14571f16ea6409a70669735c160e25",
+          "proposal_id": "proposal-c8903d0545f32732228bdace",
+          "change_digest": "d9d0e3cc4bf8f2fd0178eaddcd81d3e86d8e5ffdb61171927002b4ac5aefb9ff",
           "origin": "ai-inferred",
           "author_claim": "Claude Opus 5.6",
           "original_basis": "derived",
@@ -6042,8 +6050,8 @@
             "abigail-m53-mt-20261228:docs/meaning-and-thinking.md#Finished work can come back.",
             "abigail-m54-ag-20261229:tests/test_taken_up_again.py#test_what_no_session_could_read_comes_back_once"
           ],
-          "reviewer": "Claude Opus 5.6, at Graham's request of 29 December 2026 to have this fixed. No person reviewed the records one by one.",
-          "previous_record_digest": "9056fea452fa5f73ebdc197a00300ab3f0c02f9eb3ed19dc729ba2c013db3111"
+          "reviewer": "Claude Opus 5.6, at Graham's request of 29 December 2026 to have these faults of the exchange fixed. No person reviewed the records one by one.",
+          "previous_record_digest": "eb9dd1f02d859a48fb0431ebff737bca8b83b2954adc71c31e3f13138fc48197"
         }
       ]
     }
@@ -6122,6 +6130,40 @@
             "abigail-m54-mt-20261229:docs/meaning-and-thinking.md#It can be read whole."
           ],
           "reviewer": "Claude Opus 5.6, at Graham's request of 29 December 2026 to have this fixed. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-a-refusal-that-was-put-right-is-over",
+    "type": "Requirement",
+    "name": "A refused file that a later one took the place of is not listed any more",
+    "description": "A file that cannot be taken in SHALL be listed as refused, with every reason, until a later file with the same id has brought all that it says. From then on it SHALL count as here, and its receipt of refusal SHALL be removed. A file that says anything that was not taken in, or that came later than what is here, SHALL stay listed.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 29 December 2026 to have three faults of the exchange fixed.",
+      "acceptance": "Of three refused files with corrected copies, the two whose words were all taken in are not listed any more, and the one that says more is. A later file with other names is refused, with the advice to raise the revision.",
+      "evidence": [
+        "abigail-m55-xt-20261229:tests/test_exchange.py#test_a_refusal_that_was_put_right_is_not_listed_any_more",
+        "abigail-m55-xd-20261229:docs/exchange.md#is not listed any more"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-c8903d0545f32732228bdace",
+          "change_digest": "d9d0e3cc4bf8f2fd0178eaddcd81d3e86d8e5ffdb61171927002b4ac5aefb9ff",
+          "origin": "ai-inferred",
+          "author_claim": "Claude Opus 5.6",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 29 December 2026 to have three faults of the exchange fixed.",
+          "evidence": [
+            "abigail-m55-xt-20261229:tests/test_exchange.py#test_a_refusal_that_was_put_right_is_not_listed_any_more",
+            "abigail-m55-xd-20261229:docs/exchange.md#is not listed any more"
+          ],
+          "reviewer": "Claude Opus 5.6, at Graham's request of 29 December 2026 to have these faults of the exchange fixed. No person reviewed the records one by one.",
           "previous_record_digest": null
         }
       ]

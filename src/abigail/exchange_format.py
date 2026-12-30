@@ -37,6 +37,7 @@ KNOWN = {
     "relations": {"relation", "exchange", "revision", "contribution", "note"},
     "boundaries": {"may_leave_this_mind", "note"},
 }
+HER = "Abigail"  # how a file names the mind that it is for, among those who took part
 
 
 class NotAnExchange(ValueError):
@@ -100,6 +101,12 @@ def _when(value) -> bool:
         return False
 
 
+def _names_her(name: str, mind) -> bool:
+    """Whether a participant is the mind that the file is for. Another mind of the same name, such as "Abigail (Lab)", stays somebody else."""
+    found = re.fullmatch(r"abigail(?: ?\(([^()]*)\))?", name.casefold())
+    return bool(found) and (found[1] is None or found[1].strip() in {"digital mind", "the digital mind", "this mind", "mind", "ai", "assistant", str(mind).casefold()})
+
+
 def checked(data: dict) -> tuple[dict, list[str]]:
     """The exchange in one regular form, and notes on what was kept without being understood. Raises with every problem."""
     from .retention import SELF, SPEAKER, checked_name
@@ -158,7 +165,11 @@ def checked(data: dict) -> tuple[dict, list[str]]:
         elif name is not None:
             try:
                 name = checked_name(name if isinstance(name, str) else "")
-                if not name or name.casefold() in SELF | SPEAKER:
+                if name and _names_her(name, to.get("mind")):
+                    name = HER
+                    if row.get("role") == "human":
+                        wrong.append(f"{where}.name: Abigail is the mind that this is for, and its role is \"assistant\". Give a person of that name something that sets them apart, such as a surname.")
+                elif not name or name.casefold() in SELF | SPEAKER or name.casefold().partition(" (")[0] in (SELF | SPEAKER) - {HER.casefold()}:
                     wrong.append(f"{where}.name has to be the person's own name, or null if it is not known. {json.dumps(row['name'])[:60]} could be anybody.")
             except ValueError as error:
                 wrong.append(f"{where}.name: {error}")
