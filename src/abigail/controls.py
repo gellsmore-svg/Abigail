@@ -284,6 +284,8 @@ def restore(mind, source: Path) -> dict:
     temporary = mind.home.with_name(f".restoring-{mind.home.name}-{os.getpid()}")
     if temporary.exists():
         raise ValueError(f"{temporary} is already here. Delete it if no restore is still running.")
+    # An upgrade opens the copy in a fresh folder, so the minds directory may not exist yet.
+    mind.home.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     try:
         archive = tarfile.open(source, "r:gz")
     except (tarfile.TarError, OSError, EOFError) as error:

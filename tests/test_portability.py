@@ -161,6 +161,16 @@ def test_a_backup_leaves_the_mind_and_a_failed_copy_does_not_say_it_was_saved(ca
     execution.claim(mind, "still-here")
 
 
+def test_a_copy_opens_where_no_folder_for_minds_exists_yet(carried, tmp_path):
+    """An upgrade looks at a copy in a fresh folder. The directory of minds is not there until this brings it back."""
+    archive = tmp_path / "saved.tgz"
+    controls.backup(carried["mind"], archive)
+    dest = LocalMind(tmp_path / "fresh" / "minds" / "brought")
+    restored = controls.restore(dest, archive)
+    assert restored["standing"] == "inactive"
+    assert (dest.log / "records.jsonl").read_bytes() == (carried["mind"].log / "records.jsonl").read_bytes()
+
+
 def test_a_restored_copy_keeps_the_mind_and_does_not_claim_its_work(carried, tmp_path):
     mind, archive = carried["mind"], tmp_path / "saved.tgz"
     controls.backup(mind, archive)
