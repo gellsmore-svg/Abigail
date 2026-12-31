@@ -1958,5 +1958,103 @@
     "to": "model-exchange-conversations",
     "rationale": "Constrains this interaction.",
     "id": "requirement-a-refusal-that-was-put-right-is-over-specifies-model-exchange-conversations"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-portable-mind",
+    "to": "model-install-and-look-after-minds",
+    "rationale": "Saving and bringing a mind back is part of looking after it. The requirement already constrains later reconsideration. This also constrains the installation interaction.",
+    "id": "requirement-portable-mind-specifies-model-install-and-look-after-minds"
+  },
+  {
+    "type": "delivers",
+    "from": "outcome-same-mind-continues-elsewhere",
+    "to": "intent-continuity",
+    "rationale": "Continuing the same mind on another installation is one way understanding is retained across installations.",
+    "id": "outcome-same-mind-continues-elsewhere-delivers-intent-continuity"
+  },
+  {
+    "type": "serves",
+    "from": "model-move-a-mind",
+    "to": "outcome-same-mind-continues-elsewhere",
+    "rationale": "This interaction is how the mind continues on the other installation.",
+    "id": "model-move-a-mind-serves-outcome-same-mind-continues-elsewhere"
+  },
+  {
+    "type": "involves",
+    "from": "model-move-a-mind",
+    "to": "actor-context-participant",
+    "rationale": "The person asks for the move and is told which installation may claim work.",
+    "id": "model-move-a-mind-involves-actor-context-participant"
+  },
+  {
+    "type": "involves",
+    "from": "model-move-a-mind",
+    "to": "system-abigail",
+    "rationale": "Abigail keeps the mind's identity, understanding and the execution record.",
+    "id": "model-move-a-mind-involves-system-abigail"
+  },
+  {
+    "type": "involves",
+    "from": "model-move-a-mind",
+    "to": "system-jethro-tasks",
+    "rationale": "Jethro's task log is restored with the mind and follows the cognitive log before work is claimed.",
+    "id": "model-move-a-mind-involves-system-jethro-tasks"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-handover-of-execution",
+    "to": "model-move-a-mind",
+    "rationale": "Constrains the move: authority is transferred explicitly, and only the destination then claims work.",
+    "id": "requirement-handover-of-execution-specifies-model-move-a-mind"
+  },
+  {
+    "type": "delivers",
+    "from": "outcome-later-persistence-stays-possible",
+    "to": "intent-continuity",
+    "rationale": "Later ways of continuing a mind have to start from the same logs, or continuity would depend on a new store.",
+    "id": "outcome-later-persistence-stays-possible-delivers-intent-continuity"
+  },
+  {
+    "type": "serves",
+    "from": "model-extend-what-is-stored",
+    "to": "outcome-later-persistence-stays-possible",
+    "rationale": "This is the interaction a later persistence change would use, starting from the existing logs.",
+    "id": "model-extend-what-is-stored-serves-outcome-later-persistence-stays-possible"
+  },
+  {
+    "type": "involves",
+    "from": "model-extend-what-is-stored",
+    "to": "actor-context-participant",
+    "rationale": "A person asks for the change that affects what is stored.",
+    "id": "model-extend-what-is-stored-involves-actor-context-participant"
+  },
+  {
+    "type": "involves",
+    "from": "model-extend-what-is-stored",
+    "to": "system-abigail",
+    "rationale": "Abigail commits cognitive records, including any enrichment, with their provenance.",
+    "id": "model-extend-what-is-stored-involves-system-abigail"
+  },
+  {
+    "type": "involves",
+    "from": "model-extend-what-is-stored",
+    "to": "system-jethro-tasks",
+    "rationale": "Jethro may carry gradual filling-in. It does not become the cognitive record.",
+    "id": "model-extend-what-is-stored-involves-system-jethro-tasks"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-do-not-block-later-copies",
+    "to": "model-extend-what-is-stored",
+    "rationale": "A later extension has to be possible from the logs this tranche already keeps.",
+    "id": "requirement-do-not-block-later-copies-specifies-model-extend-what-is-stored"
+  },
+  {
+    "type": "specifies",
+    "from": "requirement-persistence-change-stays-replayable",
+    "to": "model-extend-what-is-stored",
+    "rationale": "Constrains a later change to what is stored: replay reproduces a committed result, and missing evidence stays missing.",
+    "id": "requirement-persistence-change-stays-replayable-specifies-model-extend-what-is-stored"
   }
 ]

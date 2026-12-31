@@ -110,31 +110,33 @@
     "id": "intent-continuity",
     "type": "Intent",
     "name": "Preserve continuity of understanding",
-    "description": "Retain current understanding, relevant evidence and the journey of its evolution across sessions and providers.",
+    "description": "Retain current understanding, relevant evidence and the journey of its evolution across sessions, providers and installations of the same software.",
     "status": "planned",
     "metadata": {
       "basis": "derived",
-      "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+      "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The clause about installations of the same software was added on 31 December 2026. The intent stays planned: continuity across providers is not established by backup and migration.",
       "evidence": [
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
-        "abigail-vision:README.md#Vision"
+        "abigail-vision:README.md#Vision",
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A move is for this same version of Abigail."
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
+          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
           "origin": "ai-inferred",
-          "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "author_claim": "Grok",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
+          "original_status": "planned",
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The clause about installations of the same software was added on 31 December 2026. The intent stays planned: continuity across providers is not established by backup and migration.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A move is for this same version of Abigail."
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": "ee98b55bcbcfb6a6876857d5fb5c6296580361569b4a4a6e57e0e160d5b893a7"
         }
       ]
     }
@@ -3468,36 +3470,46 @@
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "acceptance": "A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there.",
+      "acceptance": "A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there. Saving does not retire the source mind or change its identity, and that installation can still claim work. Bringing an earlier backup back returns to that checkpoint and drops what was recorded after it. A backup is not a promise that nothing will be lost between saves. A damaged, unfinished or incompatible file is refused and changes nothing.",
       "evidence": [
         "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind",
         "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_tasks_survive_a_restart_and_a_backup",
         "abigail-m38-control-tests-20261225:tests/test_controls.py#test_a_copy_can_be_made_before_the_suppliers_are_updated",
         "abigail-m38-supplier-tests-20261225:tests/test_suppliers.py#test_an_update_that_would_lose_sight_of_tasks_changes_nothing",
         "abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_copy_brought_back_is_the_same_mind_and_a_new_one_is_not",
-        "abigail-m40-install-20261225:INSTALL.md#Upgrade, go back, remove"
+        "abigail-m40-install-20261225:INSTALL.md#Upgrade, go back, remove",
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_backup_leaves_the_mind_and_a_failed_copy_does_not_say_it_was_saved",
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_restored_copy_keeps_the_mind_and_does_not_claim_its_work",
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_damaged_backup_is_refused_and_the_source_keeps_its_authority",
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert described[\"format\"] == \"abigail.checkpoint/1\"",
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A backup is not a promise that nothing will be lost between saves."
       ],
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+      "inference": "The original requirement stands: save a whole mind, bring it back, and update Abigail without losing identity, attribution or history. The acceptance now also states what the portability tests show. A checkpoint does not retire the source, an earlier file is an earlier time, and a bad file is refused.",
       "provenance": [
         {
-          "proposal_id": "proposal-9ddee7541ee3697644d53911",
-          "change_digest": "f07eee1d6d3f0a89ef6a49cfd7e89b08bc9888ad416c6dd75728827a617a9643",
+          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
+          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
+          "author_claim": "Grok",
           "original_basis": "derived",
           "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "inference": "The original requirement stands: save a whole mind, bring it back, and update Abigail without losing identity, attribution or history. The acceptance now also states what the portability tests show. A checkpoint does not retire the source, an earlier file is an earlier time, and a bad file is refused.",
           "evidence": [
             "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind",
             "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_tasks_survive_a_restart_and_a_backup",
             "abigail-m38-control-tests-20261225:tests/test_controls.py#test_a_copy_can_be_made_before_the_suppliers_are_updated",
             "abigail-m38-supplier-tests-20261225:tests/test_suppliers.py#test_an_update_that_would_lose_sight_of_tasks_changes_nothing",
             "abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_copy_brought_back_is_the_same_mind_and_a_new_one_is_not",
-            "abigail-m40-install-20261225:INSTALL.md#Upgrade, go back, remove"
+            "abigail-m40-install-20261225:INSTALL.md#Upgrade, go back, remove",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_backup_leaves_the_mind_and_a_failed_copy_does_not_say_it_was_saved",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_restored_copy_keeps_the_mind_and_does_not_claim_its_work",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_damaged_backup_is_refused_and_the_source_keeps_its_authority",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert described[\"format\"] == \"abigail.checkpoint/1\"",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A backup is not a promise that nothing will be lost between saves."
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.0 mandate of 25 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": "6affdca52485d4308a51f9767932d45f5bb85d1d70d08a42dd4a13f0dd0c2812"
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": "a3140c6a84f17216ed2603d0f00c744cc161ffe1ba90c7ba4b868b6f0806b8fd"
         }
       ]
     }
@@ -6164,6 +6176,302 @@
             "abigail-m55-xd-20261229:docs/exchange.md#is not listed any more"
           ],
           "reviewer": "Claude Opus 5.6, at Graham's request of 29 December 2026 to have these faults of the exchange fixed. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "outcome-same-mind-continues-elsewhere",
+    "type": "Outcome",
+    "name": "The same mind continues on another installation",
+    "description": "The same mind goes on on another installation of the same version, with its identity, what may leave it, what it has understood and the work that is still open.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "measure": "After a move, a restart of both installations lets only the destination claim pending work. Tasks have followed the cognitive log. Finished work is not done again, and an external effect that had completed is not sent again.",
+      "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+      "evidence": [
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert tasks.open_tasks(LocalMind(dest.home)).behind() == 0",
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A move is for this same version of Abigail."
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
+          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+          "evidence": [
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert tasks.open_tasks(LocalMind(dest.home)).behind() == 0",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A move is for this same version of Abigail."
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "model-move-a-mind",
+    "type": "Model",
+    "name": "Move a mind to another installation",
+    "description": "A person moves one mind to another installation of the same version. Tasks follow the cognitive log, the source hands over execution, and only then may the destination claim work.",
+    "status": "implemented",
+    "interaction": [
+      "human-system"
+    ],
+    "steps": [
+      {
+        "from": "actor-context-participant",
+        "to": "system-abigail",
+        "message": "Asks to move the mind to another installation of the same version"
+      },
+      {
+        "from": "system-abigail",
+        "to": "system-jethro-tasks",
+        "message": "Restores the task log and asks it to follow the cognitive log before the destination claims work"
+      },
+      {
+        "from": "system-jethro-tasks",
+        "to": "system-abigail",
+        "message": "Follows the cognitive log from the recorded position"
+      },
+      {
+        "from": "system-abigail",
+        "to": "actor-context-participant",
+        "message": "Hands the source over, then lets only the destination claim work"
+      }
+    ],
+    "metadata": {
+      "basis": "derived",
+      "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+      "evidence": [
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#This installation will not take the work back with `activate --recovery`."
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
+          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+          "evidence": [
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#This installation will not take the work back with `activate --recovery`."
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-handover-of-execution",
+    "type": "Requirement",
+    "name": "Hand execution to the installation that continues",
+    "description": "A planned move SHALL transfer execution authority explicitly before the destination claims work. The handover SHALL survive a restart of both installations. The source SHALL NOT take the work back by the recovery statement. Recovery after loss of the original host SHALL be a separate statement by the person, and SHALL NOT be treated as proof that the original has stopped. Abigail SHALL NOT claim to fence a copy on a computer it cannot reach. Before the destination claims work, tasks SHALL follow the cognitive log from the recorded position. An external effect that has completed SHALL be claimed again and SHALL NOT be carried out again.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "After a successful move, a new process for each installation shows only the destination can claim pending work, and the destination's tasks are not behind the cognitive log. activate --recovery does not return the work to the source. A completed external effect is claimed and then not called again. If the move stops after the handover and before the destination is active, neither claims work.",
+      "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+      "evidence": [
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_neither_installation_claims_work_if_the_move_stops_after_the_handover",
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_the_worker_records_the_attempt_before_it_does_the_work",
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert tasks.open_tasks(LocalMind(dest.home)).behind() == 0",
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#If the command stops after the handover and before NAME is allowed to claim work, neither should claim work."
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
+          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+          "evidence": [
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_neither_installation_claims_work_if_the_move_stops_after_the_handover",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_the_worker_records_the_attempt_before_it_does_the_work",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert tasks.open_tasks(LocalMind(dest.home)).behind() == 0",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#If the command stops after the handover and before NAME is allowed to claim work, neither should claim work."
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "outcome-later-persistence-stays-possible",
+    "type": "Outcome",
+    "name": "Later persistence can start from the logs",
+    "description": "Branching a mind, beginning one from a seed, an incremental backup and replication between installations are not done in this tranche. The checkpoint's commit positions leave them possible without a second journal.",
+    "status": "planned",
+    "metadata": {
+      "basis": "derived",
+      "measure": "A checkpoint names the commit each authoritative log had reached, and the design does not replace those logs with one database.",
+      "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+      "evidence": [
+        "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Incremental replay, a branch, a seed and a replica are not built here.",
+        "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert described[\"format\"] == \"abigail.checkpoint/1\"",
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step."
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
+          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "evidence": [
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Incremental replay, a branch, a seed and a replica are not built here.",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert described[\"format\"] == \"abigail.checkpoint/1\"",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step."
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "model-extend-what-is-stored",
+    "type": "Model",
+    "name": "Extend what a mind stores",
+    "description": "A later change that affects what is stored says how older records are read, what missing data means, and whether it is a new representation or new understanding. Gradual filling-in can be work Jethro carries.",
+    "status": "planned",
+    "interaction": [
+      "human-system"
+    ],
+    "steps": [
+      {
+        "from": "actor-context-participant",
+        "to": "system-abigail",
+        "message": "Asks for a change that affects what is stored"
+      },
+      {
+        "from": "system-abigail",
+        "to": "system-jethro-tasks",
+        "message": "Names filling-in that is still to be done, when that work is gradual"
+      },
+      {
+        "from": "system-jethro-tasks",
+        "to": "system-abigail",
+        "message": "Carries that work and records how far it has got"
+      },
+      {
+        "from": "system-abigail",
+        "to": "actor-context-participant",
+        "message": "A later replay reads the committed record instead of inferring it again"
+      }
+    ],
+    "metadata": {
+      "basis": "derived",
+      "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+      "evidence": [
+        "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes."
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
+          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "evidence": [
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes."
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-do-not-block-later-copies",
+    "type": "Requirement",
+    "name": "Do not block a later branch, seed or replica",
+    "description": "The persistence design SHALL NOT require a second journal or one database for every store. It SHALL NOT make independent branching, a mind begun from a prepared cognitive seed, an incremental backup or storage-independent replication impossible. This tranche SHALL NOT implement those operations.",
+    "status": "planned",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "A checkpoint records the commit position of each authoritative log. Branching, seeding, incremental backup and continuous replication are absent, and nothing in the backup format requires them to replace the record logs.",
+      "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+      "evidence": [
+        "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Incremental replay, a branch, a seed and a replica are not built here.",
+        "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#The checkpoint records both positions, so a restore can catch the tasks up instead of guessing.",
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step."
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
+          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "evidence": [
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Incremental replay, a branch, a seed and a replica are not built here.",
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#The checkpoint records both positions, so a restore can catch the tasks up instead of guessing.",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step."
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-persistence-change-stays-replayable",
+    "type": "Requirement",
+    "name": "Keep a persistence change replayable",
+    "description": "A persistence-affecting capability SHALL name the historical record and operation formats it can read. Absent historical data SHALL keep an explicit meaning and SHALL NOT be stored as false, neutral or completed. A default SHALL be justified. A change of representation SHALL be distinguished from cognitive enrichment. Where older records must be filled in, the work SHALL record its progress, its completion and how it recovers, and SHALL say whether ordinary use is safe while coverage is partial. Authoritative cognitive enrichment SHALL be committed with its provenance, uncertainty and revision, so that a later replay reads that result instead of inferring it again.",
+    "status": "planned",
+    "metadata": {
+      "basis": "derived",
+      "acceptance": "A later persistence change names the formats it can read, the meaning of a missing older field, and any default and why. Missing evidence is not stored as false, neutral or completed. A new representation is distinguished from new understanding. Where older records must be filled in, progress, completion and recovery are recorded, and ordinary use says whether partial coverage is safe. Cognitive enrichment is committed with its provenance, uncertainty and revision.",
+      "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+      "evidence": [
+        "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Missing is not false, not neutral, and not done",
+        "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes."
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
+          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "origin": "ai-inferred",
+          "author_claim": "Grok",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "evidence": [
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Missing is not false, not neutral, and not done",
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes."
+          ],
+          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
           "previous_record_digest": null
         }
       ]
