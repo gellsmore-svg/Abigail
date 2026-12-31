@@ -100,6 +100,7 @@ def test_a_mind_written_by_m37_keeps_its_tasks_and_their_history(tmp_path, monke
     ringing = work.describe(held["undertaken"])
     assert ringing["rests_on"][0]["says"] == "The water main is on until June." and ringing["rests_on"][0]["now"]["says"] == "The water main goes off in April."
     assert "I'll ring them on Monday." in json.dumps(work.find(task=held["undertaken"])["history"], ensure_ascii=False)
+    controls.activate(old, recovery=True)  # a restored copy does not claim new work until the person says the original is not running
     assert (old.home / "tasks" / "records.jsonl").read_bytes().startswith(before)  # nothing that was written has been altered
     assert (old.home / "log" / "records.jsonl").read_bytes().startswith(memory_before)
     keep(old, "The borehole is licensed until 2030.", relates=[{"key": memories["question"], "relation": "answers"}])
