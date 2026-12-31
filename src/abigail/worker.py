@@ -1988,9 +1988,10 @@ def upgrade_release(mind) -> dict:
         previous = barrier.get("previous") or {}
         _save_upgrade(mind, phase="resuming", completed=["validated"])
         _restore_previous(mind, previous)
+        # The exchange pause is one of the settings put back. It is not the upgrade pause, and a process that was
+        # running comes back while that setting stays. Authority and a positive observation are what allow the start.
         may_start = (
             previous.get("on")
-            and not previous.get("paused")
             and barrier.get("observed") == "running"
             and execution.standing(mind) == "active"
         )

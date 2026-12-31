@@ -127,6 +127,21 @@ def test_release_starts_only_a_worker_that_was_running_and_still_authorised(mind
     assert refused["started"] is False and started == [] and execution.standing(mind) == "inactive"
 
 
+def test_a_running_worker_that_was_paused_is_started_again_still_paused(mind, monkeypatch):
+    """The exchange pause and the process are separate. A process that was running comes back, and the pause stays."""
+    started = []
+    monkeypatch.setattr(worker, "start", lambda _mind: started.append(True) or {"status": "started"})
+    monkeypatch.setattr(worker, "running", lambda _mind: False)
+    worker.configure(mind, on=True, paused=True, host="claude", think_a_day=1)
+    worker.upgrade_hold(mind)
+    with worker.Journal(mind).changing() as held:
+        held["upgrade"]["observed"] = "running"
+    released = worker.upgrade_release(mind)
+    assert released["released"] is True and released["started"] is True and started == [True]
+    assert worker.settings(mind)["on"] is True and worker.settings(mind)["paused"] is True
+    assert execution.standing(mind) == "active"
+
+
 def test_a_failed_binding_keeps_the_pause(mind, monkeypatch):
     started = []
     monkeypatch.setattr(worker, "start", lambda _mind: started.append(True))
