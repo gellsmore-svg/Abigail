@@ -1074,7 +1074,9 @@ class Worker:
         if kind != "answer":
             try:
                 execution.claim(self.mind, _claim_of(kind, what))
-            except execution.Refused:
+            except execution.Refused as refused:
+                if refused.standing == "held for an upgrade":
+                    return {"why": "held for an upgrade", "admitted": False}
                 return {"why": "not authorised"}
         try:
             return {
@@ -1180,7 +1182,9 @@ class Worker:
             made = execution.perform(
                 self.mind, self._answer_effect(key, row, chosen, further=further, only=only), send
             )
-        except execution.Refused:
+        except execution.Refused as refused:
+            if refused.standing == "held for an upgrade":
+                return {"why": "held for an upgrade", "admitted": False}
             return {"why": "not authorised"}
         if made is None or (isinstance(made, dict) and made.get("status") == "already" and "effect" in made):
             return made
@@ -1329,6 +1333,8 @@ class Worker:
 
     def _run(self, kind: str, key: str, ask, chosen: dict, **about) -> dict | None:
         """One session of the host whose turn it is. None if another session is at work."""
+        if self._upgrade_held():
+            return {"id": None, "why": "held for an upgrade", "admitted": False, "said": ""}
         now, folder = self.clock(), _folder(self.mind)
         host, because = self.host(self.journal.read(), chosen, now)
         if host is None:
@@ -1784,39 +1790,152 @@ def _login_off(mind) -> None:
             _unit(mind).unlink(missing_ok=True)
 
 
-def upgrade_hold(mind) -> dict:
-    """Pause background work for an upgrade and record what was in flight. It does not decide who may run."""
-    current = upgrade_barrier(mind)
-    if current is not None:
-        return current
-    chosen = settings(mind)
-    seen = observed(mind)
-    previous = {"on": bool(chosen["on"]), "paused": bool(chosen["paused"]), "at_login": at_login(mind)}
-    if not previous["paused"]:
-        configure(mind, paused=True)
-    _login_off(mind)
-    after = seen
-    if seen == "running":
-        try:
-            stop(mind)
-        except (OSError, ValueError):
-            after = "indeterminate"
-        else:
-            after = observed(mind)
-    interrupted = _cut_open_runs(mind) if after == "stopped" else []
-    now = time.time()
+def _upgrade_point(name: str) -> None:
+    """Tests stop at one named point. Ordinary use does nothing."""
+    return None
+
+
+def _pause_established(record: dict | None) -> bool:
+    """A pause counts only when it is recorded, the worker was shown to be stopped, and nothing is still uncertain."""
+    return bool(
+        isinstance(record, dict)
+        and record.get("held") is True
+        and record.get("after") == "stopped"
+        and record.get("phase") in ("paused", "releasing", "resuming")
+        and not record.get("uncertain")
+    )
+
+
+def _save_upgrade(mind, **updates) -> dict:
+    """Write the pause record. A second write keeps the original identity, settings and observation.
+
+    Callers that change the pause hold the execution lock first, then this takes the journal lock.
+    """
+    fresh = updates.pop("fresh", False)
     with Journal(mind).changing() as held:
-        record = {
-            "held": True,
-            "since": now,
-            "previous": previous,
-            "observed": seen,
-            "after": after,
-            "in_flight": _in_flight(held["runs"]),
-            "interrupted": interrupted,
-        }
+        current = held.get("upgrade") if isinstance(held.get("upgrade"), dict) else {}
+        if current.get("id") and current.get("held") and not fresh:
+            for key in ("previous", "observed", "since", "id"):
+                updates.pop(key, None)
+            record = {**current, **updates}
+        else:
+            record = dict(updates)
+        if "completed" in updates and current.get("id") and not fresh:
+            record["completed"] = list(dict.fromkeys([*(current.get("completed") or []), *updates["completed"]]))
         held["upgrade"] = record
-    return record
+        previous = dict(record.get("previous") or {})
+        return {
+            **record,
+            "previous": previous,
+            "completed": list(record.get("completed") or []),
+            "uncertain": list(record.get("uncertain") or []),
+            "in_flight": list(record.get("in_flight") or []),
+            "interrupted": list(record.get("interrupted") or []),
+        }
+
+
+def _open_cognition(mind) -> tuple[list, str | None]:
+    """Open cognitive sessions, if this installation can see them. A missing store is not a stop and not a failure."""
+    from . import cognition
+
+    if cognition._root(mind) is None:
+        return [], None
+    try:
+        rows = cognition.Cognition(mind).listing(cognition.OPEN)
+    except (OSError, ValueError):
+        return [], "cognitive sessions could not be read, so they were not treated as stopped"
+    if not rows:
+        return [], None
+    found = [
+        {"id": row.get("id"), "kind": "cognition", "key": row.get("matter"), "completed": False, "session_closed": False}
+        for row in rows
+    ]
+    return found, "a cognitive session is still open, so it was not treated as stopped"
+
+
+def upgrade_hold(mind) -> dict:
+    """Pause background work for an upgrade and record what was in flight. It does not decide who may run.
+
+    The record is written under the execution lock before any setting changes, and the same lock is what
+    ``execution.claim`` and ``execution.perform`` hold while they decide to admit work. Lock order is the
+    execution lock, then the journal lock. Never the reverse. A second call keeps the original settings
+    and the original observation, and finishes a pause that was not established.
+    """
+    from . import execution
+
+    _upgrade_point("before-record")
+    with exclusive_lock(mind.home / execution.LOCK):
+        current = upgrade_barrier(mind)
+        if _pause_established(current):
+            return current
+        if current is None:
+            chosen = settings(mind)
+            seen = observed(mind)
+            previous = {"on": bool(chosen["on"]), "paused": bool(chosen["paused"]), "at_login": at_login(mind)}
+            record = _save_upgrade(
+                mind,
+                fresh=True,
+                id=secrets.token_hex(8),
+                phase="recorded",
+                held=True,
+                since=time.time(),
+                previous=previous,
+                observed=seen,
+                after=None,
+                in_flight=[],
+                interrupted=[],
+                completed=["recorded"],
+                uncertain=["pause has not been established"],
+            )
+        else:
+            record = current
+            seen = record.get("observed")
+            previous = record.get("previous") or {}
+        _upgrade_point("after-record")
+        if record.get("phase") in (None, "recorded", "pausing") and not (settings(mind)["paused"] and record.get("phase") == "pausing"):
+            record = _save_upgrade(mind, phase="pausing", completed=["recorded"])
+            if not previous.get("paused"):
+                configure(mind, paused=True)
+            _login_off(mind)
+        _save_upgrade(mind, phase="stopping", completed=["recorded"])
+        _upgrade_point("while-stopping")
+        after = record.get("after")
+        if seen == "running" and after != "stopped":
+            try:
+                stop(mind)
+            except (OSError, ValueError):
+                after = "indeterminate"
+            else:
+                after = observed(mind)
+        elif after is None:
+            after = seen
+        uncertain: list[str] = []
+        interrupted: list = []
+        if after == "stopped":
+            if _held(_folder(mind) / "run.lock"):
+                uncertain.append(
+                    "a session lock is held, so that work was not marked interrupted and its external effects are uncertain"
+                )
+            else:
+                interrupted = _cut_open_runs(mind)
+        else:
+            uncertain.append("the worker was not shown to have stopped")
+        sessions, problem = _open_cognition(mind)
+        if problem:
+            uncertain.append(problem)
+        runs = Journal(mind).read()["runs"]
+        saved = _save_upgrade(
+            mind,
+            phase="paused",
+            held=True,
+            after=after,
+            in_flight=_in_flight(runs) + sessions,
+            interrupted=interrupted,
+            completed=["recorded", "paused"] if after == "stopped" and not uncertain else ["recorded"],
+            uncertain=uncertain,
+        )
+        _upgrade_point("after-pause")
+        return saved
 
 
 def _restore_previous(mind, previous: dict) -> None:
@@ -1828,53 +1947,101 @@ def _restore_previous(mind, previous: dict) -> None:
         _login_off(mind)
 
 
-def _clear_hold(mind) -> None:
-    with Journal(mind).changing() as held:
-        upgrade = held.get("upgrade") if isinstance(held.get("upgrade"), dict) else {}
-        upgrade["held"] = False
-        held["upgrade"] = upgrade
-
-
 def upgrade_release(mind) -> dict:
-    """Lift the pause after the working folder checks out, and start only what was running and is still authorised."""
+    """Lift the pause after the working folder checks out, and start only what was running and is still authorised.
+
+    A start is recorded before it is attempted. A second call does not start again when that attempt's outcome
+    is unknown. Validation that fails leaves the pause in place. Lock order is the execution lock, then the journal lock.
+    """
     from . import execution
 
-    barrier = upgrade_barrier(mind)
-    if barrier is None:
-        return {"released": False, "started": False}
-    checked = exchange.validate_bindings(mind)
-    if not checked["ok"]:
-        return {"released": False, "started": False, "problems": checked["problems"]}
-    try:
-        exchange.remember_bindings(mind)
-    except exchange.Unavailable as error:
-        return {"released": False, "started": False, "problems": [str(error)]}
-    previous = barrier.get("previous") or {}
-    _restore_previous(mind, previous)
-    _clear_hold(mind)
-    may_start = (
-        previous.get("on")
-        and not previous.get("paused")
-        and barrier.get("observed") == "running"
-        and execution.standing(mind) == "active"
-    )
-    if not may_start:
-        return {"released": True, "started": False}
-    try:
-        start(mind)
-    except (OSError, ValueError):
-        return {"released": True, "started": False}
-    return {"released": True, "started": True}
+    _upgrade_point("before-validation")
+    with exclusive_lock(mind.home / execution.LOCK):
+        barrier = upgrade_barrier(mind)
+        if barrier is None:
+            recorded = Journal(mind).read().get("upgrade")
+            if isinstance(recorded, dict) and recorded.get("phase") == "released":
+                return {"released": True, "started": bool(recorded.get("started"))}
+            return {"released": False, "started": False}
+        if barrier.get("start_begun") and not barrier.get("start_finished"):
+            configure(mind, paused=True)
+            _login_off(mind)
+            return {
+                "released": False,
+                "started": False,
+                "problems": ["a restart was begun and was not shown to have finished, so it was not started again"],
+            }
+        if barrier.get("after") != "stopped" or barrier.get("uncertain"):
+            return {
+                "released": False,
+                "started": False,
+                "problems": list(barrier.get("uncertain") or ["the pause has not been established"]),
+            }
+        checked = exchange.validate_bindings(mind)
+        if not checked["ok"]:
+            return {"released": False, "started": False, "problems": checked["problems"]}
+        try:
+            exchange.remember_bindings(mind)
+        except exchange.Unavailable as error:
+            return {"released": False, "started": False, "problems": [str(error)]}
+        _upgrade_point("before-resume")
+        previous = barrier.get("previous") or {}
+        _save_upgrade(mind, phase="resuming", completed=["validated"])
+        _restore_previous(mind, previous)
+        may_start = (
+            previous.get("on")
+            and not previous.get("paused")
+            and barrier.get("observed") == "running"
+            and execution.standing(mind) == "active"
+        )
+        started = False
+        if may_start:
+            _save_upgrade(mind, start_begun=True)
+            _upgrade_point("during-resume")
+            try:
+                start(mind)
+            except (OSError, ValueError):
+                configure(mind, paused=True)
+                _login_off(mind)
+                _save_upgrade(mind, phase="paused", held=True, start_finished=False)
+                return {"released": False, "started": False, "problems": ["the worker was not shown to have started"]}
+            _save_upgrade(mind, start_finished=True)
+            started = True
+        _save_upgrade(mind, phase="released", held=False, started=started, completed=["released"], uncertain=[])
+        return {"released": True, "started": started}
 
 
 def upgrade_restore(mind) -> dict:
     """Put the earlier settings back and lift the pause. Starting waits for a release that has checked the folder."""
-    barrier = upgrade_barrier(mind)
-    if barrier is None:
-        return {"restored": False, "started": False}
-    _restore_previous(mind, barrier.get("previous") or {})
-    _clear_hold(mind)
-    return {"restored": True, "started": False}
+    from . import execution
+
+    with exclusive_lock(mind.home / execution.LOCK):
+        barrier = upgrade_barrier(mind)
+        if barrier is None:
+            recorded = Journal(mind).read().get("upgrade")
+            if isinstance(recorded, dict) and recorded.get("phase") == "restored":
+                return {"restored": True, "started": False}
+            return {"restored": False, "started": False}
+        if barrier.get("phase") == "restored":
+            return {"restored": True, "started": False}
+        _restore_previous(mind, barrier.get("previous") or {})
+        _save_upgrade(mind, phase="restored", held=False, started=False, completed=["restored"])
+        return {"restored": True, "started": False}
+
+
+def upgrade_status(mind) -> dict:
+    """The recorded pause. Nothing is written, and a record that cannot be read is not treated as there being none."""
+    path = mind.home / "exchange-worker" / "state.json"
+    try:
+        if not path.is_file():
+            return {"held": False}
+        held = read_json(path)
+    except (OSError, ValueError):
+        return {"held": None, "indeterminate": True, "uncertain": ["the pause record could not be read"]}
+    upgrade = held.get("upgrade") if isinstance(held, dict) else None
+    if not isinstance(upgrade, dict):
+        return {"held": False}
+    return upgrade
 
 
 def start(mind) -> dict:

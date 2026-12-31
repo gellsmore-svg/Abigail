@@ -159,6 +159,10 @@ class Cognition:
 
     def begin(self, turn: str, process: str, matter: str, because: str, about: list | None = None, new_grounds: str | None = None) -> dict:
         """Take up a process for a matter, unless that is under way, or was done and nothing has changed since."""
+        from . import execution
+
+        if execution.barrier_held(self.mind):
+            raise ValueError("Background work is held for an upgrade, so this was not begun.")
         module, (text, _) = _cognition(self.mind), self.process_text(process)
         definition = module.process(text)
         about = list(dict.fromkeys(f"{ref.key}@{ref.revision}" for ref in (self.graph.ref(item) for item in about or [])))

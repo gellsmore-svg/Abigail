@@ -1,10 +1,16 @@
 """Upgrade pause, installation bindings, and a checkpoint from the release before.
 
+Lock order for a pause is the execution lock, then the journal lock. Never the reverse.
+A claim or an external effect takes the execution lock and reads the barrier before it admits work.
+
+
 The minds here are invented. Nothing reads or writes a person's own mind, and no model is called.
 Pausing work, recording a folder and claiming execution are three different facts.
 """
 
 import json
+import threading
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -215,6 +221,226 @@ def test_a_wrong_folder_or_a_second_reader_is_not_used(mind, tmp_path):
     wrong = exchange.validate_binding(mind, "research")
     assert wrong["ok"] is False and "nothing there was read" in wrong["problems"][0]
     assert json.loads((place / "abigail-exchange.json").read_text(encoding="utf-8"))["mind"]["identity"] == "mind-someone"
+
+
+class Cut(Exception):
+    """The process stopped at one named point of an upgrade."""
+
+
+def _cut_at(monkeypatch, name: str) -> None:
+    """Stop at one point, as a process death would, and leave the next call in this test to run on."""
+
+    def point(found: str) -> None:
+        if found == name:
+            monkeypatch.setattr(worker, "_upgrade_point", lambda _found: None)
+            raise Cut(name)
+
+    monkeypatch.setattr(worker, "_upgrade_point", point)
+
+
+def test_the_pause_is_recorded_under_the_execution_lock_before_the_journal(mind, monkeypatch):
+    """Documented order: execution.lock, then state.lock. Never the reverse, or the two locks can deadlock.
+
+    Setup may take the journal lock on its own. The assertion starts at the pause.
+    """
+    order = []
+    held_now: list[str] = []
+    real = worker.exclusive_lock
+
+    @contextmanager
+    def tracing(path):
+        name = Path(path).name
+        if name == "execution.lock" and "state.lock" in held_now:
+            order.append("journal-then-execution")
+        held_now.append(name)
+        order.append(name)
+        try:
+            with real(path):
+                yield
+        finally:
+            held_now.remove(name)
+
+    monkeypatch.setattr(worker, "exclusive_lock", tracing)
+    worker.configure(mind, on=True, host="claude", think_a_day=1)
+    order.clear()
+    held = worker.upgrade_hold(mind)
+    assert order[0] == "execution.lock"
+    assert order.index("execution.lock") < order.index("state.lock")
+    assert "journal-then-execution" not in order
+    assert held["phase"] == "paused" and held["held"] is True
+    assert worker._held(mind.home / "execution.lock") is False  # the lock is not kept after the pause
+
+
+def test_a_claim_cannot_be_allowed_after_the_barrier_is_written(mind, monkeypatch):
+    """The pause runs, then the claim decides, under the same lock. No sleep."""
+    worker.configure(mind, on=True, host="claude", think_a_day=1)
+    original = execution.claim
+
+    def claim_after_the_pause(target, effect):
+        worker.upgrade_hold(target)
+        return original(target, effect)
+
+    monkeypatch.setattr(execution, "claim", claim_after_the_pause)
+    monkeypatch.setattr(worker.Worker, "_upgrade_held", lambda self: False)
+    result = worker.Worker(mind).do(("think", "the beds"), worker.settings(mind))
+    assert result == {"why": "held for an upgrade", "admitted": False}
+    assert not any(row.get("attempt") == "allowed" for row in execution.attempts(mind))
+
+
+def test_pause_and_claim_take_one_lock(mind):
+    """Both start together. One claim is either allowed or refused, and not both."""
+    worker.configure(mind, on=True, host="claude", think_a_day=1)
+    gate = threading.Barrier(2)
+
+    def pause():
+        gate.wait()
+        worker.upgrade_hold(mind)
+
+    def admit():
+        gate.wait()
+        try:
+            execution.claim(mind, "think:the beds")
+        except execution.Refused:
+            pass
+
+    threads = [threading.Thread(target=pause), threading.Thread(target=admit)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    attempts = execution.attempts(mind)
+    allowed = [row for row in attempts if row.get("attempt") == "allowed" and row.get("effect") == "think:the beds"]
+    refused = [row for row in attempts if row.get("attempt") == "refused" and row.get("why") == "held for an upgrade"]
+    assert bool(allowed) ^ bool(refused)
+    assert worker.upgrade_barrier(mind) is not None
+
+
+def test_an_answer_is_not_sent_after_the_pause(mind):
+    worker.upgrade_hold(mind)
+    sent = []
+    with pytest.raises(execution.Refused, match="held for an upgrade"):
+        execution.perform(mind, "answer:garden:1", lambda: sent.append(True) or {"sent": True})
+    assert sent == []
+    assert not any(row.get("attempt") == "completed" for row in execution.attempts(mind))
+
+
+def test_a_live_session_is_not_marked_finished_or_started_again(mind):
+    """A lock that is still held means the external effect is uncertain. It is not replayed and it is not called finished."""
+    import fcntl
+
+    folder = mind.home / "exchange-worker"
+    folder.mkdir(mode=0o700)
+    lock = open(folder / "run.lock", "a")
+    fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    try:
+        with worker.Journal(mind).changing() as held:
+            held["runs"].append(
+                {"id": "run-live", "at": 1, "kind": "work", "key": "task-1", "ended": None, "why": None, "host": "claude", "tokens": 0, "seconds": 0}
+            )
+        record = worker.upgrade_hold(mind)
+        row = next(one for one in worker.Journal(mind).read()["runs"] if one["id"] == "run-live")
+        assert row["ended"] is None and row["why"] is None
+        assert record["uncertain"]
+        released = worker.upgrade_release(mind)
+        assert released["released"] is False and released["started"] is False
+        assert worker.upgrade_barrier(mind)["held"] is True
+        assert worker.Journal(mind).read()["runs"][0]["id"] == "run-live"
+    finally:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+        lock.close()
+
+
+@pytest.mark.parametrize("point", ["before-record", "after-record", "while-stopping", "after-pause"])
+def test_a_second_pause_keeps_the_original_record(mind, monkeypatch, point):
+    worker.configure(mind, on=True, host="claude", think_a_day=1)
+    _cut_at(monkeypatch, point)
+    with pytest.raises(Cut):
+        worker.upgrade_hold(mind)
+    if point == "before-record":
+        assert worker.upgrade_status(mind)["held"] is False
+        assert worker.settings(mind)["paused"] is False
+        held = worker.upgrade_hold(mind)
+        assert held["previous"]["paused"] is False and held["after"] == "stopped" and held["id"]
+        return
+    recorded = worker.upgrade_status(mind)
+    assert recorded["held"] is True and recorded["id"] and recorded["previous"]["paused"] is False
+    if point == "after-record":
+        assert worker.settings(mind)["paused"] is False
+    again = worker.upgrade_hold(mind)
+    assert again["id"] == recorded["id"] and again["since"] == recorded["since"]
+    assert again["previous"] == recorded["previous"] and again["observed"] == recorded["observed"]
+    assert again["after"] == "stopped" and not again["uncertain"]
+    third = worker.upgrade_hold(mind)
+    assert third["id"] == recorded["id"] and third["previous"] == recorded["previous"]
+
+
+def test_a_restart_is_not_attempted_twice(mind, monkeypatch):
+    calls = {"n": 0}
+
+    def observe(_mind):
+        calls["n"] += 1
+        return "running" if calls["n"] == 1 else "stopped"
+
+    monkeypatch.setattr(worker, "observed", observe)
+    monkeypatch.setattr(worker, "stop", lambda _mind: None)
+    started = []
+    monkeypatch.setattr(worker, "start", lambda _mind: started.append(True) or {"status": "started"})
+    worker.configure(mind, on=True, host="claude", think_a_day=1)
+    worker.upgrade_hold(mind)
+    _cut_at(monkeypatch, "during-resume")
+    with pytest.raises(Cut):
+        worker.upgrade_release(mind)
+    assert started == []
+    assert worker.upgrade_status(mind)["start_begun"] is True
+    again = worker.upgrade_release(mind)
+    assert started == [] and again["started"] is False and again["released"] is False
+    assert worker.settings(mind)["paused"] is True and worker.upgrade_barrier(mind)["held"] is True
+    assert worker.upgrade_status(mind)["previous"]["on"] is True
+
+
+def test_a_legacy_installation_may_use_the_profile_folder(mind, tmp_path):
+    place = tmp_path / "Drive" / "Research"
+    _marker(place, "garden", refs.instance(mind))
+    profile = json.loads(mind.profile.read_text(encoding="utf-8"))
+    profile["exchanges"] = {"research": {"folder": str(place), "check_at_start": False, "resource": "exchange-legacy"}}
+    mind.profile.write_text(json.dumps(profile), encoding="utf-8")
+    assert not (mind.home / "exchange-bindings.json").exists()
+    assert execution.standing(mind) == "active"
+    checked = exchange.validate_binding(mind, "research")
+    assert checked["ok"] is True and checked["folder"] == str(place.resolve())
+    assert not (mind.home / "exchange-bindings.json").exists()
+    assert json.loads((place / "abigail-exchange.json").read_text(encoding="utf-8"))["mind"]["identity"] == refs.instance(mind)
+
+
+def test_a_restored_mind_does_not_use_a_profile_path_that_still_exists(mind, tmp_path):
+    place = tmp_path / "Drive" / "Research"
+    _marker(place, "garden", refs.instance(mind))
+    marker = (place / "abigail-exchange.json").read_bytes()
+    profile = json.loads(mind.profile.read_text(encoding="utf-8"))
+    profile["exchanges"] = {"research": {"folder": str(place), "check_at_start": False, "resource": "exchange-carried"}}
+    mind.profile.write_text(json.dumps(profile), encoding="utf-8")
+    execution.settle(mind, "inactive")
+    checked = exchange.validate_binding(mind, "research")
+    assert checked["ok"] is False and "was not used" in checked["problems"][0]
+    assert (place / "abigail-exchange.json").read_bytes() == marker
+    with pytest.raises(exchange.Unavailable, match="was not used"):
+        exchange.reach(mind, "research")
+    assert execution.standing(mind) == "inactive"
+
+
+def test_a_damaged_binding_does_not_fall_back_to_the_profile(mind, tmp_path):
+    place = tmp_path / "Drive" / "Research"
+    place.parent.mkdir()
+    exchange.connect(mind, place)
+    marker = (place / "abigail-exchange.json").read_bytes()
+    (mind.home / "exchange-bindings.json").write_text("{", encoding="utf-8")
+    checked = exchange.validate_binding(mind, "research")
+    assert checked["ok"] is False and "cannot be read" in checked["problems"][0]
+    assert "was not used" in checked["problems"][0]
+    assert (place / "abigail-exchange.json").read_bytes() == marker
+    assert (mind.home / "exchange-bindings.json").read_text(encoding="utf-8") == "{"
+    with pytest.raises(exchange.Unavailable, match="cannot be read"):
+        exchange.reach(mind, "research")
 
 
 def test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release(mind, tmp_path, monkeypatch):

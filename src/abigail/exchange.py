@@ -80,17 +80,29 @@ def _resource(existing: str | None) -> str:
     return "exchange-" + secrets.token_hex(8)
 
 
-def bindings(mind) -> dict:
-    """The installation's own record of where each exchange folder is. Absence means there is none yet."""
+def _binding_state(mind) -> tuple[str, dict]:
+    """Whether the binding file is missing, damaged, or present. A damaged file is not an empty record."""
     path = mind.home / BINDINGS
-    if not path.is_file():
-        return {}
+    if not path.exists():
+        return "missing", {}
     try:
         held = read_json(path)
     except (OSError, ValueError):
-        return {}
+        return "damaged", {}
     rows = held.get("bindings") if isinstance(held, dict) and held.get("format") == BINDING_FORMAT else None
-    return rows if isinstance(rows, dict) else {}
+    if not isinstance(rows, dict):
+        return "damaged", {}
+    return "present", rows
+
+
+def bindings(mind) -> dict:
+    """The installation's own record of where each exchange folder is. Absence means there is none yet.
+
+    A damaged file is reported as no rows here so other readers do not fail closed on a parse.
+    ``validate_binding`` tells a damaged file from a missing one, and does not use a damaged file as permission.
+    """
+    state, rows = _binding_state(mind)
+    return rows if state == "present" else {}
 
 
 def _remember(mind, name: str, resource: str, place: Path) -> None:
@@ -227,17 +239,54 @@ def _owner(place: Path) -> dict | None:
 
 
 def validate_binding(mind, name: str) -> dict:
-    """Whether this installation may use one exchange folder. Nothing is created, moved or rewritten."""
+    """Whether this installation may use one exchange folder. Nothing is created, moved or rewritten.
+
+    A legacy installation has no binding file and may still claim work: the profile folder is the candidate.
+    A restored mind is not allowed to claim work, and its profile folder is not used, even when that path exists.
+    A binding file that is present is the candidate. A damaged file grants nothing.
+    """
     profile = endpoints(mind).get(name)
     if not isinstance(profile, dict):
         return {"ok": False, "exchange": name, "problems": [f"This mind has no exchange called {name}."]}
-    resource = profile.get("resource") or (bindings(mind).get(name) or {}).get("resource")
+    state, rows = _binding_state(mind)
+    resource = profile.get("resource") if state != "present" else profile.get("resource") or (rows.get(name) or {}).get("resource")
+    if state == "damaged":
+        return {
+            "ok": False, "exchange": name, "resource": resource,
+            "problems": [f"The installation binding for {name} cannot be read, so the folder named in the profile was not used. Nothing was changed."],
+        }
+    try:
+        from . import execution
+
+        standing = execution.standing(mind)
+    except ValueError as error:
+        return {
+            "ok": False, "exchange": name, "resource": resource,
+            "problems": [f"{error} The folder was not used. Nothing was changed."],
+        }
+    recorded = (rows.get(name) or {}).get("folder") if state == "present" else None
+    named = profile.get("folder")
+    if state == "present" and not recorded:
+        return {
+            "ok": False, "exchange": name, "resource": resource,
+            "problems": [f"The exchange {name} has no folder recorded for this installation. The folder named in the profile was not used. Nothing was changed."],
+        }
+    if state == "missing" and standing != "active":
+        return {
+            "ok": False, "exchange": name, "resource": resource,
+            "problems": [
+                "This mind was restored onto this installation, and no folder has been recorded for it here. "
+                "The folder named in the profile was not used. Nothing was changed."
+            ],
+        }
+    if state == "missing" and not named:
+        return {"ok": False, "exchange": name, "resource": resource, "problems": [f"The exchange {name} has no folder recorded."]}
     found: dict[str, list[tuple[str, Path]]] = {}
     problems = []
-    for label, text in (
-        ("recorded for this installation", (bindings(mind).get(name) or {}).get("folder")),
-        ("named in the profile", profile.get("folder")),
-    ):
+    candidates = [("recorded for this installation", recorded)] if state == "present" else []
+    if named and (state == "missing" or recorded):
+        candidates.append(("named in the profile", named))
+    for label, text in candidates:
         if not text:
             continue
         try:
@@ -652,7 +701,10 @@ def receipts(mind, key: str) -> None:
 
 def take_in(mind) -> list[dict]:
     """Import whatever is new in every Inbox, say so in Receipts, and send any briefing that is still owed. The files stay where they are."""
-    from . import briefing
+    from . import briefing, execution
+
+    if execution.barrier_held(mind):
+        return []
 
     results = []
     for name in endpoints(mind):
@@ -665,6 +717,9 @@ def take_in(mind) -> list[dict]:
                     found = _examined(mind, place / INBOX / found["file"])  # another file has just brought the same conversation
                 try:
                     if found["state"] == "new":
+                        if execution.barrier_held(mind):
+                            row["problems"].append("Background work is held for an upgrade, so this was not taken in.")
+                            continue
                         found["key"] = _import(mind, name, found)
                         found["state"] = "imported"
                         row["imported"].append(found["key"])

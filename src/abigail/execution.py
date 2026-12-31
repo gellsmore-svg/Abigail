@@ -97,8 +97,16 @@ def claim(mind, effect: str) -> dict:
     """Record an attempt to claim work, then refuse it when this installation may not.
 
     The attempt is written before the decision, so a later identical result cannot hide a second claim.
+    The upgrade barrier is read under this same lock. ``upgrade_hold`` takes this lock before the
+    journal lock and writes the barrier before it changes any worker setting, so a claim cannot be
+    allowed after the barrier exists. Lock order is this lock, then the journal lock. Never the reverse.
     """
     with exclusive_lock(mind.home / LOCK):
+        from .worker import upgrade_barrier
+
+        if upgrade_barrier(mind) is not None:
+            _line(mind, {"effect": effect, "attempt": "refused", "why": "held for an upgrade"})
+            raise Refused("held for an upgrade")
         _line(mind, {"effect": effect, "attempt": "claim"})
         found = standing(mind)
         if found != "active":
@@ -108,14 +116,32 @@ def claim(mind, effect: str) -> dict:
     return {"status": "allowed", "effect": effect}
 
 
+def barrier_held(mind) -> bool:
+    """Whether the upgrade barrier is set. The read is under the same lock that writes it.
+
+    Lock order is this lock, then the journal lock. Never the reverse.
+    """
+    with exclusive_lock(mind.home / LOCK):
+        from .worker import upgrade_barrier
+
+        return upgrade_barrier(mind) is not None
+
+
 def perform(mind, effect: str, fn):
     """Claim a once-only external effect, and do not call it again once it has completed.
 
     The attempt is recorded before the look at earlier completions. A result of None is not
-    completion, so it may be tried again. The function must not itself claim or perform for
-    this mind: the lock is held, and it does not lock twice.
+    completion, so it may be tried again. An effect that did not finish stays unfinished:
+    it is not treated as something that never happened. The function must not itself claim
+    or perform for this mind: the lock is held, and it does not lock twice.
+    The upgrade barrier is read under this same lock, before the effect runs.
     """
     with exclusive_lock(mind.home / LOCK):
+        from .worker import upgrade_barrier
+
+        if upgrade_barrier(mind) is not None:
+            _line(mind, {"effect": effect, "attempt": "refused", "why": "held for an upgrade"})
+            raise Refused("held for an upgrade")
         _line(mind, {"effect": effect, "attempt": "claim"})
         found = standing(mind)
         if found != "active":
