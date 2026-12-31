@@ -2,7 +2,7 @@
 
 # SCL for a developer
 
-> **Reader:** developer. **Already knows:** the stack, the patterns, and how code is built. **Next step:** understand, then build within these constraints. **Human-constraint budget:** ~37 min read · cognitive load **H**.
+> **Reader:** developer. **Already knows:** the stack, the patterns, and how code is built. **Next step:** understand, then build within these constraints. **Human-constraint budget:** ~41 min read · cognitive load **H**.
 
 The model is the source of truth. This narrative is generated from it.
 
@@ -113,6 +113,7 @@ A person installs the package, begins and chooses minds, saves them, and changes
 - `requirement-same-promises-on-each-platform` (unspecified, implemented). Abigail SHALL keep the same guarantees of locking and durable writing on every platform for which it is packaged. Acceptance: Competing writers, killed writers, readers during a replacement and a damaged index in use pass the same tests on Linux and on Windows.
 - `requirement-use-without-installing` (unspecified, implemented). The package SHALL also run from the folder in which it was unpacked, with its minds beside it, and SHALL then change nothing else on the machine. Acceptance: The folder is used, moved and replaced by a newer one with the same mind, on Linux and on Windows, and the home folder stays empty.
 - `requirement-one-command-to-begin` (unspecified, implemented). On Windows, one command SHALL bring an installed Digital Mind up to date after comparing the download with its checksum, turn on the exchange of the mind that has a folder within careful limits, start it, have it start at sign-in and say whether it works. Run again, it SHALL keep what was set and send nothing twice. Acceptance: From the released 0.5.0 the command ends with a running process and the same memories and folder. A damaged download changes nothing. A second run keeps a changed limit.
+- `requirement-portable-mind` (unspecified, implemented). A person SHALL be able to save a whole mind in one file, bring it back elsewhere, and update Abigail, without losing identity, attribution or history. Acceptance: A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there. Saving does not retire the source mind or change its identity, and that installation can still claim work. Bringing an earlier backup back returns to that checkpoint and drops what was recorded after it. A backup is not a promise that nothing will be lost between saves. A damaged, unfinished or incompatible file is refused and changes nothing.
 
 ## Exchange conversations and briefings
 
@@ -148,6 +149,25 @@ Abigail keeps one account of what came of its work, which is its own record of w
 - `requirement-developments-stand-in-the-folder` (unspecified, partial). While Abigail answers by itself, each development that may go there SHALL stand once in the folder of the exchange, with whose view it is, what it rests on and which conversations it was heard in, and a look SHALL say how things stand now. What may go there SHALL be decided by the same rules as for an answer. Only what changed SHALL be read and written. Words that were withdrawn, or that may no longer go there, SHALL be taken out of the files. A failure to write SHALL be said. With nothing to be told unasked, nothing SHALL be written. Acceptance: After a session, what it concluded is in the folder. A second run writes nothing. A full file is left alone. With only what was exchanged there allowed, what was said in a session at this computer is not in the folder. After a withdrawal no file has the words.
 - `requirement-what-became-of-a-development` (unspecified, implemented). That a development was written, that its file is there, that somebody looked at it and that later understanding took it up SHALL be four separate facts, each from its own evidence. None SHALL be concluded from another. To rest on something SHALL NOT count as taking it up. Acceptance: With the file removed, it is written and not there. A reference in a later conversation shows that it was looked at, and not that it was taken up.
 - `requirement-changes-since-somebody-was-here` (unspecified, implemented). For a person who can be told apart, Abigail SHALL give what changed since they were last here, with older changes that bear on their conversations. The person whose mind it is SHALL count as one person on every platform. Anybody else with one name in two places SHALL NOT be taken for one person. An answer SHALL say how many other developments there were since, and which bear on its subject. Acceptance: A change of forty days ago that bears on the person's conversation is given and named as older. Omar on two platforms is not identified until the platform is said.
+
+## Move a mind to another installation
+
+Outcomes: `outcome-same-mind-continues-elsewhere`.
+
+A person moves one mind to another installation of the same version. Tasks follow the cognitive log, the source hands over execution, and only then may the destination claim work.
+
+- `requirement-handover-of-execution` (unspecified, implemented). A planned move SHALL transfer execution authority explicitly before the destination claims work. The handover SHALL survive a restart of both installations. The source SHALL NOT take the work back by the recovery statement. Recovery after loss of the original host SHALL be a separate statement by the person, and SHALL NOT be treated as proof that the original has stopped. Abigail SHALL NOT claim to fence a copy on a computer it cannot reach. Before the destination claims work, tasks SHALL follow the cognitive log from the recorded position. An external effect that has completed SHALL be claimed again and SHALL NOT be carried out again. Acceptance: After a successful move, a new process for each installation shows only the destination can claim pending work, and the destination's tasks are not behind the cognitive log. activate --recovery does not return the work to the source. A completed external effect is claimed and then not called again. If the move stops after the handover and before the destination is active, neither claims work.
+
+## Extend what a mind stores
+
+Outcomes: `outcome-later-persistence-stays-possible`.
+
+A later change that affects what is stored says how older records are read, what missing data means, and whether it is a new representation or new understanding. Gradual filling-in can be work Jethro carries.
+
+Model status: planned.
+
+- `requirement-do-not-block-later-copies` (unspecified, planned). The persistence design SHALL NOT require a second journal or one database for every store. It SHALL NOT make independent branching, a mind begun from a prepared cognitive seed, an incremental backup or storage-independent replication impossible. This tranche SHALL NOT implement those operations. Acceptance: A checkpoint records the commit position of each authoritative log. Branching, seeding, incremental backup and continuous replication are absent, and nothing in the backup format requires them to replace the record logs.
+- `requirement-persistence-change-stays-replayable` (unspecified, planned). A persistence-affecting capability SHALL name the historical record and operation formats it can read. Absent historical data SHALL keep an explicit meaning and SHALL NOT be stored as false, neutral or completed. A default SHALL be justified. A change of representation SHALL be distinguished from cognitive enrichment. Where older records must be filled in, the work SHALL record its progress, its completion and how it recovers, and SHALL say whether ordinary use is safe while coverage is partial. Authoritative cognitive enrichment SHALL be committed with its provenance, uncertainty and revision, so that a later replay reads that result instead of inferring it again. Acceptance: A later persistence change names the formats it can read, the meaning of a missing older field, and any default and why. Missing evidence is not stored as false, neutral or completed. A new representation is distinguished from new understanding. Where older records must be filled in, progress, completion and recovery are recorded, and ordinary use says whether partial coverage is safe. Cognitive enrichment is committed with its provenance, uncertainty and revision.
 
 ## Longer slices
 

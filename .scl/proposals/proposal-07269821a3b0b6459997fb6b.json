@@ -1,0 +1,405 @@
+{
+  "title": "Record a checkpoint, a move, and what later persistence must still allow",
+  "changes": [
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "abigail-portability-tests-20261231",
+        "path": "tests/test_portability.py",
+        "ref": "466ee3837bd00940014903a9a987e7c70e5b0dee90e7153f21d6da0f099c7501"
+      },
+      "content": "\"\"\"Backup, restore and a move to another installation of the same version.\n\nThe minds here are invented. Nothing reads or writes a person's own mind. No model is called.\nExternal effects are a function this test supplies, so a second call can be seen before any later\ndeduplication would hide it.\n\"\"\"\n\nimport io\nimport json\nimport os\nimport tarfile\nfrom pathlib import Path\n\nimport pytest\nfrom test_tasks import ROOTS, keep, say, suggest\n\nfrom abigail import controls, exchange, execution, minds, refs, tasks\nfrom abigail.interactive import LocalMind\nfrom abigail.worker import Journal, Worker\n\npytestmark = pytest.mark.skipif(\n    not all(ROOTS.values()), reason=\"set ABIGAIL_M2_TIRZAH_ROOT, _KETURAH_ROOT and _JETHRO_ROOT\"\n)\n\n\ndef conversation() -> dict:\n    return {\n        \"format\": \"abigail.exchange/1\",\n        \"kind\": \"conversation\",\n        \"id\": \"hull-1\",\n        \"source\": {\"platform\": \"ChatGPT\", \"channel\": \"mobile voice\"},\n        \"conversation\": {\"title\": \"The hull\"},\n        \"participants\": [\n            {\"id\": \"p\", \"name\": \"Hana\", \"role\": \"human\"},\n            {\"id\": \"a\", \"name\": \"ChatGPT\", \"role\": \"assistant\"},\n        ],\n        \"contributions\": [\n            {\"id\": \"1\", \"by\": \"p\", \"kind\": \"transcript\", \"text\": \"The hull is larch.\"},\n            {\"id\": \"2\", \"by\": \"a\", \"kind\": \"inference\", \"text\": \"It will rot at the stern.\"},\n        ],\n        \"boundaries\": {\"may_leave_this_mind\": False, \"note\": \"This conversation stays in this mind.\"},\n    }\n\n\ndef repack(source: Path, dest: Path, change) -> None:\n    \"\"\"A backup with its checkpoint altered, so a refusal can be told from a real one.\"\"\"\n    with tarfile.open(source, \"r:gz\") as archive:\n        files = {\n            name: archive.extractfile(name).read() for name in archive.getnames() if archive.extractfile(name)\n        }\n    described = json.loads(files[\"checkpoint.json\"])\n    change(described)\n    files[\"checkpoint.json\"] = (json.dumps(described, indent=2, ensure_ascii=False) + \"\\n\").encode()\n    with tarfile.open(dest, \"w:gz\") as archive:\n        for name, data in sorted(files.items()):\n            info = tarfile.TarInfo(name)\n            info.size = len(data)\n            archive.addfile(info, io.BytesIO(data))\n\n\ndef undertake(work, task, mind, promise, report, evidence):\n    \"\"\"One task, taken up and judged done, in the person's own words.\"\"\"\n    agreed = say(mind, promise)\n    work.change(task, \"undertake\", \"They agreed.\", agreed, \"speaker\", quote=promise)\n    told = say(mind, report)\n    work.change(task, \"done\", \"Reported.\", told, \"speaker\", quote=report, found=report)\n    work.change(task, \"realised\", \"It holds.\", told, \"speaker\", quote=report, found=report, evidence=evidence)\n    return task\n\n\n@pytest.fixture\ndef carried(tmp_path, monkeypatch):\n    \"\"\"A mind with history, a disagreement, a boundary, finished and waiting work, and one change the tasks have not followed.\"\"\"\n    monkeypatch.setenv(\"ABIGAIL_PARTICIPANT\", \"Hana\")\n    mind = LocalMind(tmp_path / \"mind\")\n    mind.initialise(Path(ROOTS[\"TIRZAH\"]), Path(ROOTS[\"KETURAH\"]))\n    from abigail import retention\n\n    retention.configure(mind, True, \"running a community garden\")\n    place = tmp_path / \"exchange\"\n    exchange.connect(mind, place)\n    (place / \"Inbox\" / \"hull.json\").write_text(json.dumps(conversation()), encoding=\"utf-8\")\n    assert exchange.take_in(mind)[0][\"imported\"]\n    evidence = keep(mind, \"The tap by the shed is off.\")\n    supports = keep(mind, \"Watering waits on that tap.\", relates=[{\"key\": evidence, \"relation\": \"supports\"}])\n    conflict = keep(\n        mind,\n        \"The tap has nothing to do with watering.\",\n        relates=[{\"key\": supports, \"relation\": \"contradicts\"}],\n    )\n    controls.correct(mind, supports, \"Watering waited on that tap last week.\")\n    work = tasks.open_tasks(mind)\n    pending = suggest(work, \"Check the gate.\", turn=say(mind, \"What about the gate?\"), evidence=[evidence])[\n        \"task\"\n    ]\n    bench = keep(mind, \"The bench was oiled in May.\")\n    finished = suggest(work, \"Oil the bench.\", turn=say(mind, \"The bench is next.\"), evidence=[bench])[\"task\"]\n    undertake(work, finished, mind, \"I'll oil the bench.\", \"The bench is oiled.\", [\"this turn\"])\n    waiting = suggest(work, \"Turn the tap on.\", turn=say(mind, \"And the tap?\"), evidence=[evidence])[\"task\"]\n    undertake(work, waiting, mind, \"I'll turn the tap.\", \"The tap runs.\", [evidence])\n    controls.correct(mind, evidence, \"The tap by the shed was off.\")\n    assert waiting in work.catch_up()\n    controls.correct(mind, evidence, \"The tap by the shed is off again.\")\n    assert work.behind() > 0\n    sent = []\n    assert execution.perform(mind, \"letter:1\", lambda: sent.append(\"sent\") or {\"sent\": True})[\"sent\"] is True\n    with Journal(mind).changing() as held:\n        held[\"runs\"].append({\"id\": \"read-hull\", \"kind\": \"read\", \"key\": \"hull-1\", \"why\": None, \"at\": 0})\n    return {\n        \"mind\": mind,\n        \"work\": work,\n        \"place\": place,\n        \"evidence\": evidence,\n        \"supports\": supports,\n        \"conflict\": conflict,\n        \"pending\": pending,\n        \"finished\": finished,\n        \"waiting\": waiting,\n        \"sent\": sent,\n    }\n\n\ndef test_a_backup_leaves_the_mind_and_a_failed_copy_does_not_say_it_was_saved(carried, tmp_path, monkeypatch):\n    mind = carried[\"mind\"]\n    before = (mind.log / \"records.jsonl\").read_bytes()\n    tasks_before = (mind.home / \"tasks\" / \"records.jsonl\").read_bytes()\n    cared = [row[\"what\"] for row in minds.cared(mind)]\n    archive = tmp_path / \"saved.tgz\"\n    publish = controls._publish\n\n    def fail(partial, target, raw):\n        raise OSError(28, \"No space left on device\")\n\n    monkeypatch.setattr(controls, \"_publish\", fail)\n    with pytest.raises(OSError):\n        controls.backup(mind, archive)\n    assert not archive.exists() and not Path(str(archive) + \".partial\").exists()\n    assert [row[\"what\"] for row in minds.cared(mind)] == cared\n    assert (mind.log / \"records.jsonl\").read_bytes() == before\n\n    monkeypatch.setattr(controls, \"_publish\", publish)\n    saved = controls.backup(mind, archive)\n    assert saved[\"status\"] == \"saved\" and saved[\"note\"].endswith(\"unencrypted.\")\n    assert (mind.log / \"records.jsonl\").read_bytes() == before\n    assert (mind.home / \"tasks\" / \"records.jsonl\").read_bytes() == tasks_before\n    assert execution.standing(mind) == \"active\"\n    if os.name == \"posix\":\n        assert archive.stat().st_mode & 0o077 == 0\n    with tarfile.open(archive) as packed:\n        names = set(packed.getnames())\n        described = json.loads(packed.extractfile(\"checkpoint.json\").read())\n    assert \"log/index.sqlite\" not in names and \"log/recall.sqlite\" not in names\n    assert \"checkpoint.json\" in names and \"exchange-worker/state.json\" in names\n    assert described[\"format\"] == \"abigail.checkpoint/1\"\n    assert described[\"stores\"][\"jethro_consumed\"][\"recorded\"] is True\n    assert described[\"stores\"][\"jethro_consumed\"][\"position\"] == carried[\"work\"]._followed()\n    assert described[\"stores\"][\"cognitive_log\"][\"commit\"]\n    assert described[\"confidentiality\"].startswith(\"This archive is not encrypted.\")\n    assert any(row[\"class\"] == \"derived\" for row in described[\"exclusions\"])\n    assert any(row[\"class\"] == \"recoverable-external\" for row in described[\"exclusions\"])\n    execution.claim(mind, \"still-here\")\n\n\ndef test_a_restored_copy_keeps_the_mind_and_does_not_claim_its_work(carried, tmp_path):\n    mind, archive = carried[\"mind\"], tmp_path / \"saved.tgz\"\n    controls.backup(mind, archive)\n    log, task_log = (\n        (mind.log / \"records.jsonl\").read_bytes(),\n        (mind.home / \"tasks\" / \"records.jsonl\").read_bytes(),\n    )\n    dest = LocalMind(tmp_path / \"elsewhere\")\n    restored = controls.restore(dest, archive)\n    assert restored[\"standing\"] == \"inactive\" and restored[\"positions_recorded\"] is True\n    assert restored[\"indexes\"][\"checked\"] is True\n    assert (dest.log / \"records.jsonl\").read_bytes() == log\n    assert (dest.home / \"tasks\" / \"records.jsonl\").read_bytes() == task_log\n    assert refs.instance(dest) == refs.instance(mind)\n    assert (\n        controls.show(dest, carried[\"supports\"])[\"earlier\"][0][\"statement\"] == \"Watering waits on that tap.\"\n    )\n    assert controls.show(dest, carried[\"conflict\"])[\"statement\"].startswith(\"The tap has nothing\")\n    assert exchange.conversations(dest)[0][\"may_leave\"] is False\n    assert (dest.log / \"recall.sqlite\").is_file() and not (dest.home / \"Inbox\").exists()\n    assert (\n        json.loads((dest.home / \"exchange-worker\" / \"state.json\").read_text())[\"runs\"][0][\"id\"] == \"read-hull\"\n    )\n    there = tasks.open_tasks(dest)\n    assert there.behind() == carried[\"work\"].behind() > 0\n    assert there.standing(carried[\"waiting\"]) == carried[\"work\"].standing(carried[\"waiting\"])\n    control, followed = carried[\"work\"].catch_up(), there.catch_up()\n    assert control == followed\n    assert there.behind() == 0\n    for task in (carried[\"pending\"], carried[\"finished\"], carried[\"waiting\"]):\n        left, right = there.describe(task, full=True), carried[\"work\"].describe(task, full=True)\n        assert left[\"standing\"] == right[\"standing\"]\n        assert left[\"rests_on\"] == right[\"rests_on\"]\n        assert left.get(\"reconsider_because\") == right.get(\"reconsider_because\")\n    with pytest.raises(execution.Refused):\n        execution.perform(dest, \"letter:1\", lambda: carried[\"sent\"].append(\"again\") or {\"sent\": True})\n    assert carried[\"sent\"] == [\"sent\"]\n    refused = [row[\"attempt\"] for row in execution.attempts(dest) if row[\"effect\"] == \"letter:1\"]\n    assert refused[-2:] == [\"claim\", \"refused\"]\n    controls.activate(dest, recovery=True)\n    again = execution.perform(dest, \"letter:1\", lambda: carried[\"sent\"].append(\"again\") or {\"sent\": True})\n    assert again[\"status\"] == \"already\" and carried[\"sent\"] == [\"sent\"]\n    done = [row[\"attempt\"] for row in execution.attempts(dest) if row[\"effect\"] == \"letter:1\"]\n    assert done[-2:] == [\"claim\", \"duplicate\"]\n    assert execution.standing(mind) == \"active\"\n\n\ndef test_a_damaged_backup_is_refused_and_the_source_keeps_its_authority(carried, tmp_path):\n    mind, archive = carried[\"mind\"], tmp_path / \"saved.tgz\"\n    before = (mind.log / \"records.jsonl\").read_bytes()\n    controls.backup(mind, archive)\n    broken = tmp_path / \"broken.tgz\"\n    broken.write_bytes(archive.read_bytes()[:40])\n    foreign = tmp_path / \"foreign.tgz\"\n    repack(archive, foreign, lambda described: described.__setitem__(\"abigail\", \"0.0.0\"))\n    altered = tmp_path / \"altered.tgz\"\n    repack(\n        archive,\n        altered,\n        lambda described: described[\"files\"][\"log/records.jsonl\"].__setitem__(\"sha256\", \"0\" * 64),\n    )\n    for bad in (broken, foreign, altered):\n        dest = LocalMind(tmp_path / f\"restored-{bad.stem}\")\n        with pytest.raises(ValueError):\n            controls.restore(dest, bad)\n        assert not dest.home.exists() or not any(dest.home.iterdir())\n    assert (mind.log / \"records.jsonl\").read_bytes() == before\n    assert execution.standing(mind) == \"active\"\n    execution.claim(mind, \"still-mine\")\n    claims = [row[\"attempt\"] for row in execution.attempts(mind) if row[\"effect\"] == \"still-mine\"]\n    assert claims == [\"claim\", \"allowed\"]\n\n\ndef test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work(carried, tmp_path):\n    mind = carried[\"mind\"]\n    dest = LocalMind(tmp_path / \"other-installation\")\n    moved = controls.migrate(mind, tmp_path / \"move.tgz\", dest)\n    assert moved[\"status\"] == \"moved\"\n    assert tasks.open_tasks(LocalMind(dest.home)).behind() == 0\n    assert execution.standing(LocalMind(mind.home)) == \"handed-over\"\n    assert execution.standing(LocalMind(dest.home)) == \"active\"\n    with pytest.raises(ValueError, match=\"handed this mind over\"):\n        controls.activate(LocalMind(mind.home), recovery=True)\n    with pytest.raises(execution.Refused):\n        execution.claim(LocalMind(mind.home), \"work:gate\")\n    execution.claim(LocalMind(dest.home), \"work:gate\")\n    source_attempts = [\n        row[\"attempt\"] for row in execution.attempts(LocalMind(mind.home)) if row[\"effect\"] == \"work:gate\"\n    ]\n    destination_attempts = [\n        row[\"attempt\"] for row in execution.attempts(LocalMind(dest.home)) if row[\"effect\"] == \"work:gate\"\n    ]\n    assert source_attempts == [\"claim\", \"refused\"]\n    assert destination_attempts[:2] == [\"claim\", \"allowed\"]\n    calls = []\n    with pytest.raises(execution.Refused):\n        execution.perform(LocalMind(mind.home), \"letter:1\", lambda: calls.append(\"source\") or {\"sent\": True})\n    assert (\n        execution.perform(LocalMind(dest.home), \"letter:1\", lambda: calls.append(\"dest\") or {\"sent\": True})[\n            \"status\"\n        ]\n        == \"already\"\n    )\n    assert calls == []\n\n\ndef test_neither_installation_claims_work_if_the_move_stops_after_the_handover(carried, tmp_path):\n    mind = carried[\"mind\"]\n    archive, dest = tmp_path / \"half.tgz\", LocalMind(tmp_path / \"waiting\")\n    controls.backup(mind, archive)\n    controls.restore(dest, archive)\n    execution.settle(mind, \"handed-over\", because=\"migration\", archive=archive.name)\n    with pytest.raises(execution.Refused):\n        execution.claim(LocalMind(mind.home), \"work:half\")\n    with pytest.raises(execution.Refused):\n        execution.claim(LocalMind(dest.home), \"work:half\")\n    controls._activate(dest, because=\"migration\")\n    execution.claim(LocalMind(dest.home), \"work:half\")\n    with pytest.raises(execution.Refused):\n        execution.claim(LocalMind(mind.home), \"work:half-again\")\n\n\ndef test_the_worker_records_the_attempt_before_it_does_the_work(carried, monkeypatch):\n    mind = carried[\"mind\"]\n    archive_home = mind.home.parent / \"saved-for-worker.tgz\"\n    controls.backup(mind, archive_home)\n    dest = LocalMind(mind.home.parent / \"worker-dest\")\n    controls.restore(dest, archive_home)\n    started = []\n    worker = Worker(\n        dest, session=lambda **kwargs: started.append(kwargs) or {\"id\": \"x\", \"why\": None, \"said\": \"\"}\n    )\n    assert worker.do((\"read\", \"hull-1\"), {})[\"why\"] == \"not authorised\"\n    assert started == []\n    attempts = [row[\"attempt\"] for row in execution.attempts(dest) if row[\"effect\"] == \"read:hull-1\"]\n    assert attempts == [\"claim\", \"refused\"]\n\n    worker._row = lambda key: {\"key\": key, \"revision\": 4}\n    monkeypatch.setattr(\n        \"abigail.briefing.send_answer\", lambda *args, **kwargs: started.append(\"sent\") or {\"sent\": True}\n    )\n    monkeypatch.setattr(\"abigail.exchange.receipts\", lambda *args, **kwargs: None)\n    assert worker._answer(\"hull-1\", {\"returns\": \"folder\", \"never\": ()})[\"why\"] == \"not authorised\"\n    assert \"sent\" not in started\n    controls.activate(dest, recovery=True)\n    assert worker._answer(\"hull-1\", {\"returns\": \"folder\", \"never\": ()})[\"sent\"] is True\n    assert worker._answer(\"hull-1\", {\"returns\": \"folder\", \"never\": ()})[\"status\"] == \"already\"\n    assert started.count(\"sent\") == 1\n    sent = [row[\"attempt\"] for row in execution.attempts(dest) if row[\"effect\"] == \"answer:hull-1:4\"]\n    assert sent == [\"claim\", \"refused\", \"claim\", \"completed\", \"claim\", \"duplicate\"]\n"
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "abigail-backup-migration-20261231",
+        "path": "docs/backup-and-migration.md",
+        "ref": "1afbe04efd85140329ff0bf49773586f37eb866d808aa2f9fd47e41d4c749900"
+      },
+      "content": "# Saving a mind, bringing it back, and moving it\n\nA backup is one file. It holds the mind's records. It is not encrypted. On this computer its permissions stop other accounts reading it. Once the file is copied somewhere else, those permissions do not travel with it. Keep the file where you would keep the mind itself.\n\nThe file is written completely and then named. A copy that fails does not leave a file of that name, and the mind does not say that it was saved.\n\n## Save\n\n```\nabigail backup FILE\n```\n\nThis does not change the mind's identity, and this installation goes on being the one that may claim work. You can save again later. Each file is the mind as it was at that time. Bringing an earlier file back drops what was recorded after it. A backup is not a promise that nothing will be lost between saves.\n\nWhat the file contains, and what it leaves out, is written in `checkpoint.json` inside it. The record logs are held still while that is written. Indexes that can be rebuilt are left out. Open turns and launch files are left out, because the next launch writes them again. A conversation that has been taken in is in the record log. A file that is still only in the inbox is not in the backup.\n\nAn older backup, from before these checkpoints, can still be brought back.\n\n## Bring back\n\n```\nabigail restore FILE --as NAME\n```\n\nThis fills an empty place. It does not write over a mind that is already there. The copy does not claim work: it does not take up a task, change one, or carry out an external effect that this fence covers. Reading it, and catching the tasks up with the cognitive log, still work. Not every write is covered by the fence. Check it, and run `abigail setup` if this installation does not yet have the suppliers that mind was using.\n\nIf the original installation is not running, you can then say so:\n\n```\nabigail --mind NAME activate --recovery\n```\n\nThat records your statement, and brings the tasks up to the cognitive log before the copy may claim work. If the tasks cannot be brought up, the copy stays unable to claim work. The statement does not discover whether the original has in fact stopped. Use it when the original computer is lost. If that computer is still running the mind, use a move instead of this.\n\nA backup is refused, and nothing is written, when it is damaged, unfinished, or from a different version of Abigail or a different set of suppliers. The mind you saved from is left as it was, and it can still claim work.\n\nPaths in the mind's settings, such as an exchange folder, are the paths of the computer that saved it. On another computer, connect the folder again if that path is not there.\n\n## Move\n\n```\nabigail migrate FILE --as NAME\n```\n\nThis saves the mind, brings it back under NAME unable to claim work, brings the tasks up to the cognitive log, records that this installation has handed the mind over, and only then lets NAME claim work. Restarting either one does not undo that. This installation will not take the work back with `activate --recovery`.\n\nThis is a record on the two folders this command can see. It does not stop a copy on a computer it cannot reach.\n\nIf the command stops after the handover and before NAME is allowed to claim work, neither should claim work. Let NAME go on when it is ready. Do not start the work again on the one that handed it over.\n\nA move is for this same version of Abigail. It keeps the mind's identity, what it has understood, what may leave it, and the work that is still open. Work that was finished is not done again. An external effect that had already completed is not sent again.\n\n## What this does not do\n\nIt does not branch a mind, start one from a seed, or keep two installations continuously in step. A later increment can begin from the commit positions in the checkpoint. It does not encrypt the file.\n"
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "abigail-persistence-inventory-20261231",
+        "path": "docs/persistence-requirements.md",
+        "ref": "81e4a8341746733fdea645ef6435e3d59b719a1f5c9235688270885f24e496c6"
+      },
+      "content": "# How a mind is stored\n\nA mind is kept in Tirzah's record log, `tirzah.record_log.RecordLog`, at the revision in `src/abigail/data/suppliers.json`.\nAbigail's part is `src/abigail/mind_log.py`, `mind_index.py` and `moving.py`.\n\n## Where it is now\n\n| File | Is |\n| --- | --- |\n| `log/records.jsonl` | The mind. Text, one entry to a line, only ever added to |\n| `log/index.sqlite`, `log/recall.sqlite` | Tirzah's index, and Abigail's for finding memories by their words. Both can be deleted, and are made again |\n| `tasks/records.jsonl` | The tasks, kept by Jethro in a log of the same kind |\n\nTirzah's semantic engine, which Abigail uses for everything, expects a store that gives it the whole state and takes the whole state back.\nThe record log is not such a store. `LogStore` stands between them: it reads only what is asked for, and writes only what changed. It was\ntested beside the supplier's own store with the same random edits, and gave the same answers.\n\n| Memories | Log | Prompt hook | Recall | Keeping one |\n| ---: | ---: | ---: | ---: | ---: |\n| 400 | 1.2 MB | 42 ms | 6 ms | 71 ms |\n| 3,000 | 9.2 MB | 52 ms | 8 ms | 87 ms |\n| 10,000 | 30.8 MB | 62 ms | 13 ms | 91 ms |\n\nThe older file held about 400 memories, in 1 MiB. The indexes take about seven times the space of the log.\nStarting the hook's process adds about 0.3 s, whatever the size. `scripts/measure-m37.py` measures all of this.\n\n## Moving an existing mind\n\n`abigail setup` does it. It builds the log beside the old file, compares the two whole, and only then uses the log. Every key, revision, date,\nground and history is kept. The old file stays as `mind-before-the-log.json` until you delete it. If it is interrupted, run it again.\nAn older Abigail refuses a mind that has moved, and does not start an empty one.\n\n## What Abigail needs from its store\n\n| # | Requirement | State |\n| --- | --- | --- |\n| 1 | A thing keeps its identity when its wording changes | Met |\n| 2 | Evidence never changes, and an assertion names the exact revision it rests on | Met |\n| 3 | Relations carry a type, direction, context and grounds | Met |\n| 4 | Finding what connects to several records costs in proportion to the answer | Met |\n| 5 | \"What do we hold now?\" and \"what did we hold then?\" are both direct questions | Met |\n| 6 | Reading many current records of a kind takes one call | Met by Abigail's own index |\n| 7 | Scopes hide what a reader may not see | Met by the engine. Anyone who can read the directory can read all of it |\n| 8 | Several sessions can read while one writes, and a writer with an old view is told | Met |\n| 9 | A change to several records happens whole or not at all, and survives a crash | Met, tested by killing writers. A memory and a task are two changes, and an interruption between them is [made good](jethro-and-the-agenda.md) |\n| 10 | The records are portable text, and any index can be rebuilt | Met |\n| 11 | A refusal leaves the store as it was | Met |\n| 12 | A record can be removed for good | **Not met.** [Withdrawing](memory-and-privacy.md) hides words and does not erase them |\n\n**For Tirzah to consider:** removal for good, a store for its own semantic engine over the record log, and a search by words in the ledger. Abigail\nsupplies the last two for itself. What a change reaches now comes from Tirzah.\n\n## What is kept, and what is made again\n\nA backup is one archive. `checkpoint.json` inside it names the commit each authoritative log had reached while those logs were held still.\nDerived indexes are not in the archive. They are rebuilt from the log. The archive is not encrypted. Its file mode is `0600`.\n\n| Class | What | How it is kept |\n| --- | --- | --- |\n| Authoritative | `log/records.jsonl`, the cognitive record log | Append-only Tirzah log. A backup holds its lock, then records the last completed commit and the hash of the file |\n| Authoritative | `tasks/records.jsonl`, the task record log | The same kind of log, written by Jethro. The position up to which it has followed the cognitive log is a feed record in this log |\n| Authoritative | `profile.json` | Identity, domain, and configuration, including paths that belong to one computer |\n| Authoritative | `execution.json`, `execution-claims.jsonl` | Which installation may claim work, and each attempt, written before the work. Absence of `execution.json` means this installation may claim work |\n| Authoritative, historical | `mind-before-the-log.json` | The document a mind used before the record log, when that move has not yet discarded it |\n| Derived | `index.sqlite`, `recall.sqlite`, `manifest.json` | Rebuilt by checking the log. Left out of a backup |\n| Recoverable external | The exchange folder | Outside the mind. What was taken in is in the record log. A file that is still only in the inbox is not in the archive |\n| Machine-specific | `turns/`, `host/`, `given/` | The next launch writes them again. Left out of a backup |\n| Operational | `care.jsonl`, `events.jsonl`, `reports.jsonl`, `exchange-worker/state.json` | Copied. `events.jsonl` is not held by the checkpoint locks, and understanding does not rest on it. The worker state is a processing checkpoint, not the cognitive record |\n| Transient | Lock files | Not the mind. Left out |\n\nA memory and the task that follows it are still two commits. The checkpoint records both positions, so a restore can catch the tasks up instead of guessing. Incremental replay, a branch, a seed and a replica are not built here. The commit positions are what those would start from.\n\nWrites that do not take `authority.lock` or the log locks: the hook's `events.jsonl`, `care.jsonl` apart from a backup's own note, and `reports.jsonl`. A backup says so. It does not pretend those files were held still.\n\n## A later change to what is stored\n\nThis tranche does not migrate old records into a new shape, and it does not enrich what a mind understood. A later change that affects what is stored says:\n\n- which earlier record and operation formats it can still read\n- what a missing older field means. Missing is not false, not neutral, and not done\n- any default, and why that default is warranted\n- whether the change is only a new representation of the same facts, or new understanding\n- whether older records must be filled in\n- how far that filling has got, when it is finished, and how it is recovered if it stops\n- whether ordinary use is safe while some records are not yet filled in\n\nA new representation is determined by the old bytes. New understanding is written as its own record, with where it came from, how sure it is, and the revision it was made at, so a later replay reads that record instead of inferring it again. Missing evidence is left missing.\n"
+    },
+    {
+      "op": "update_record",
+      "id": "intent-continuity",
+      "patch": {
+        "description": "Retain current understanding, relevant evidence and the journey of its evolution across sessions, providers and installations of the same software.",
+        "metadata": {
+          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation. The clause about installations of the same software was added on 31 December 2026. The intent stays planned: continuity across providers is not established by backup and migration.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Refinements of purpose",
+            "abigail-vision:README.md#Vision",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A move is for this same version of Abigail."
+          ]
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-portable-mind",
+      "patch": {
+        "metadata": {
+          "acceptance": "A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there. Saving does not retire the source mind or change its identity, and that installation can still claim work. Bringing an earlier backup back returns to that checkpoint and drops what was recorded after it. A backup is not a promise that nothing will be lost between saves. A damaged, unfinished or incompatible file is refused and changes nothing.",
+          "inference": "The original requirement stands: save a whole mind, bring it back, and update Abigail without losing identity, attribution or history. The acceptance now also states what the portability tests show. A checkpoint does not retire the source, an earlier file is an earlier time, and a bad file is refused.",
+          "evidence": [
+            "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind",
+            "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_tasks_survive_a_restart_and_a_backup",
+            "abigail-m38-control-tests-20261225:tests/test_controls.py#test_a_copy_can_be_made_before_the_suppliers_are_updated",
+            "abigail-m38-supplier-tests-20261225:tests/test_suppliers.py#test_an_update_that_would_lose_sight_of_tasks_changes_nothing",
+            "abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_copy_brought_back_is_the_same_mind_and_a_new_one_is_not",
+            "abigail-m40-install-20261225:INSTALL.md#Upgrade, go back, remove",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_backup_leaves_the_mind_and_a_failed_copy_does_not_say_it_was_saved",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_restored_copy_keeps_the_mind_and_does_not_claim_its_work",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_damaged_backup_is_refused_and_the_source_keeps_its_authority",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert described[\"format\"] == \"abigail.checkpoint/1\"",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A backup is not a promise that nothing will be lost between saves."
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-portable-mind",
+        "to": "model-install-and-look-after-minds",
+        "rationale": "Saving and bringing a mind back is part of looking after it. The requirement already constrains later reconsideration. This also constrains the installation interaction.",
+        "id": "requirement-portable-mind-specifies-model-install-and-look-after-minds"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-same-mind-continues-elsewhere",
+        "type": "Outcome",
+        "name": "The same mind continues on another installation",
+        "description": "The same mind goes on on another installation of the same version, with its identity, what may leave it, what it has understood and the work that is still open.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "measure": "After a move, a restart of both installations lets only the destination claim pending work. Tasks have followed the cognitive log. Finished work is not done again, and an external effect that had completed is not sent again.",
+          "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+          "evidence": [
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert tasks.open_tasks(LocalMind(dest.home)).behind() == 0",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A move is for this same version of Abigail."
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-same-mind-continues-elsewhere",
+        "to": "intent-continuity",
+        "rationale": "Continuing the same mind on another installation is one way understanding is retained across installations.",
+        "id": "outcome-same-mind-continues-elsewhere-delivers-intent-continuity"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-move-a-mind",
+        "type": "Model",
+        "name": "Move a mind to another installation",
+        "description": "A person moves one mind to another installation of the same version. Tasks follow the cognitive log, the source hands over execution, and only then may the destination claim work.",
+        "status": "implemented",
+        "interaction": [
+          "human-system"
+        ],
+        "steps": [
+          {
+            "from": "actor-context-participant",
+            "to": "system-abigail",
+            "message": "Asks to move the mind to another installation of the same version"
+          },
+          {
+            "from": "system-abigail",
+            "to": "system-jethro-tasks",
+            "message": "Restores the task log and asks it to follow the cognitive log before the destination claims work"
+          },
+          {
+            "from": "system-jethro-tasks",
+            "to": "system-abigail",
+            "message": "Follows the cognitive log from the recorded position"
+          },
+          {
+            "from": "system-abigail",
+            "to": "actor-context-participant",
+            "message": "Hands the source over, then lets only the destination claim work"
+          }
+        ],
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+          "evidence": [
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#This installation will not take the work back with `activate --recovery`."
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-move-a-mind",
+        "to": "outcome-same-mind-continues-elsewhere",
+        "rationale": "This interaction is how the mind continues on the other installation.",
+        "id": "model-move-a-mind-serves-outcome-same-mind-continues-elsewhere"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-move-a-mind",
+        "to": "actor-context-participant",
+        "rationale": "The person asks for the move and is told which installation may claim work.",
+        "id": "model-move-a-mind-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-move-a-mind",
+        "to": "system-abigail",
+        "rationale": "Abigail keeps the mind's identity, understanding and the execution record.",
+        "id": "model-move-a-mind-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-move-a-mind",
+        "to": "system-jethro-tasks",
+        "rationale": "Jethro's task log is restored with the mind and follows the cognitive log before work is claimed.",
+        "id": "model-move-a-mind-involves-system-jethro-tasks"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-handover-of-execution",
+        "type": "Requirement",
+        "name": "Hand execution to the installation that continues",
+        "description": "A planned move SHALL transfer execution authority explicitly before the destination claims work. The handover SHALL survive a restart of both installations. The source SHALL NOT take the work back by the recovery statement. Recovery after loss of the original host SHALL be a separate statement by the person, and SHALL NOT be treated as proof that the original has stopped. Abigail SHALL NOT claim to fence a copy on a computer it cannot reach. Before the destination claims work, tasks SHALL follow the cognitive log from the recorded position. An external effect that has completed SHALL be claimed again and SHALL NOT be carried out again.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "After a successful move, a new process for each installation shows only the destination can claim pending work, and the destination's tasks are not behind the cognitive log. activate --recovery does not return the work to the source. A completed external effect is claimed and then not called again. If the move stops after the handover and before the destination is active, neither claims work.",
+          "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+          "evidence": [
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_neither_installation_claims_work_if_the_move_stops_after_the_handover",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_the_worker_records_the_attempt_before_it_does_the_work",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert tasks.open_tasks(LocalMind(dest.home)).behind() == 0",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#If the command stops after the handover and before NAME is allowed to claim work, neither should claim work."
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-handover-of-execution",
+        "to": "model-move-a-mind",
+        "rationale": "Constrains the move: authority is transferred explicitly, and only the destination then claims work.",
+        "id": "requirement-handover-of-execution-specifies-model-move-a-mind"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-later-persistence-stays-possible",
+        "type": "Outcome",
+        "name": "Later persistence can start from the logs",
+        "description": "Branching a mind, beginning one from a seed, an incremental backup and replication between installations are not done in this tranche. The checkpoint's commit positions leave them possible without a second journal.",
+        "status": "planned",
+        "metadata": {
+          "basis": "inferred",
+          "measure": "A checkpoint names the commit each authoritative log had reached, and the design does not replace those logs with one database.",
+          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "evidence": [
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Incremental replay, a branch, a seed and a replica are not built here.",
+            "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert described[\"format\"] == \"abigail.checkpoint/1\"",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step."
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-later-persistence-stays-possible",
+        "to": "intent-continuity",
+        "rationale": "Later ways of continuing a mind have to start from the same logs, or continuity would depend on a new store.",
+        "id": "outcome-later-persistence-stays-possible-delivers-intent-continuity"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-extend-what-is-stored",
+        "type": "Model",
+        "name": "Extend what a mind stores",
+        "description": "A later change that affects what is stored says how older records are read, what missing data means, and whether it is a new representation or new understanding. Gradual filling-in can be work Jethro carries.",
+        "status": "planned",
+        "interaction": [
+          "human-system"
+        ],
+        "steps": [
+          {
+            "from": "actor-context-participant",
+            "to": "system-abigail",
+            "message": "Asks for a change that affects what is stored"
+          },
+          {
+            "from": "system-abigail",
+            "to": "system-jethro-tasks",
+            "message": "Names filling-in that is still to be done, when that work is gradual"
+          },
+          {
+            "from": "system-jethro-tasks",
+            "to": "system-abigail",
+            "message": "Carries that work and records how far it has got"
+          },
+          {
+            "from": "system-abigail",
+            "to": "actor-context-participant",
+            "message": "A later replay reads the committed record instead of inferring it again"
+          }
+        ],
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "evidence": [
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes."
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-extend-what-is-stored",
+        "to": "outcome-later-persistence-stays-possible",
+        "rationale": "This is the interaction a later persistence change would use, starting from the existing logs.",
+        "id": "model-extend-what-is-stored-serves-outcome-later-persistence-stays-possible"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-extend-what-is-stored",
+        "to": "actor-context-participant",
+        "rationale": "A person asks for the change that affects what is stored.",
+        "id": "model-extend-what-is-stored-involves-actor-context-participant"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-extend-what-is-stored",
+        "to": "system-abigail",
+        "rationale": "Abigail commits cognitive records, including any enrichment, with their provenance.",
+        "id": "model-extend-what-is-stored-involves-system-abigail"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-extend-what-is-stored",
+        "to": "system-jethro-tasks",
+        "rationale": "Jethro may carry gradual filling-in. It does not become the cognitive record.",
+        "id": "model-extend-what-is-stored-involves-system-jethro-tasks"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-do-not-block-later-copies",
+        "type": "Requirement",
+        "name": "Do not block a later branch, seed or replica",
+        "description": "The persistence design SHALL NOT require a second journal or one database for every store. It SHALL NOT make independent branching, a mind begun from a prepared cognitive seed, an incremental backup or storage-independent replication impossible. This tranche SHALL NOT implement those operations.",
+        "status": "planned",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A checkpoint records the commit position of each authoritative log. Branching, seeding, incremental backup and continuous replication are absent, and nothing in the backup format requires them to replace the record logs.",
+          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "evidence": [
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Incremental replay, a branch, a seed and a replica are not built here.",
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#The checkpoint records both positions, so a restore can catch the tasks up instead of guessing.",
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step."
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-do-not-block-later-copies",
+        "to": "model-extend-what-is-stored",
+        "rationale": "A later extension has to be possible from the logs this tranche already keeps.",
+        "id": "requirement-do-not-block-later-copies-specifies-model-extend-what-is-stored"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-persistence-change-stays-replayable",
+        "type": "Requirement",
+        "name": "Keep a persistence change replayable",
+        "description": "A persistence-affecting capability SHALL name the historical record and operation formats it can read. Absent historical data SHALL keep an explicit meaning and SHALL NOT be stored as false, neutral or completed. A default SHALL be justified. A change of representation SHALL be distinguished from cognitive enrichment. Where older records must be filled in, the work SHALL record its progress, its completion and how it recovers, and SHALL say whether ordinary use is safe while coverage is partial. Authoritative cognitive enrichment SHALL be committed with its provenance, uncertainty and revision, so that a later replay reads that result instead of inferring it again.",
+        "status": "planned",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A later persistence change names the formats it can read, the meaning of a missing older field, and any default and why. Missing evidence is not stored as false, neutral or completed. A new representation is distinguished from new understanding. Where older records must be filled in, progress, completion and recovery are recorded, and ordinary use says whether partial coverage is safe. Cognitive enrichment is committed with its provenance, uncertainty and revision.",
+          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "evidence": [
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Missing is not false, not neutral, and not done",
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes."
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-persistence-change-stays-replayable",
+        "to": "model-extend-what-is-stored",
+        "rationale": "Constrains a later change to what is stored: replay reproduces a committed result, and missing evidence stays missing.",
+        "id": "requirement-persistence-change-stays-replayable-specifies-model-extend-what-is-stored"
+      }
+    }
+  ],
+  "base_revision": "3e7dc4ce2751a1510aea355bf5804c435a6b9403b436250ad598d96f0135dabc",
+  "origin": "ai-inferred",
+  "author": "Grok",
+  "state": "committed",
+  "id": "proposal-07269821a3b0b6459997fb6b",
+  "approval": {
+    "identity": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one."
+  },
+  "committed_revision": "d87ce69469250cecb35c9e33f8b85b66e832876cd47be5b3a6dd9921da394f4e"
+}

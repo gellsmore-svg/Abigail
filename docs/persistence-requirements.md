@@ -49,3 +49,39 @@ An older Abigail refuses a mind that has moved, and does not start an empty one.
 
 **For Tirzah to consider:** removal for good, a store for its own semantic engine over the record log, and a search by words in the ledger. Abigail
 supplies the last two for itself. What a change reaches now comes from Tirzah.
+
+## What is kept, and what is made again
+
+A backup is one archive. `checkpoint.json` inside it names the commit each authoritative log had reached while those logs were held still.
+Derived indexes are not in the archive. They are rebuilt from the log. The archive is not encrypted. Its file mode is `0600`.
+
+| Class | What | How it is kept |
+| --- | --- | --- |
+| Authoritative | `log/records.jsonl`, the cognitive record log | Append-only Tirzah log. A backup holds its lock, then records the last completed commit and the hash of the file |
+| Authoritative | `tasks/records.jsonl`, the task record log | The same kind of log, written by Jethro. The position up to which it has followed the cognitive log is a feed record in this log |
+| Authoritative | `profile.json` | Identity, domain, and configuration, including paths that belong to one computer |
+| Authoritative | `execution.json`, `execution-claims.jsonl` | Which installation may claim work, and each attempt, written before the work. Absence of `execution.json` means this installation may claim work |
+| Authoritative, historical | `mind-before-the-log.json` | The document a mind used before the record log, when that move has not yet discarded it |
+| Derived | `index.sqlite`, `recall.sqlite`, `manifest.json` | Rebuilt by checking the log. Left out of a backup |
+| Recoverable external | The exchange folder | Outside the mind. What was taken in is in the record log. A file that is still only in the inbox is not in the archive |
+| Machine-specific | `turns/`, `host/`, `given/` | The next launch writes them again. Left out of a backup |
+| Operational | `care.jsonl`, `events.jsonl`, `reports.jsonl`, `exchange-worker/state.json` | Copied. `events.jsonl` is not held by the checkpoint locks, and understanding does not rest on it. The worker state is a processing checkpoint, not the cognitive record |
+| Transient | Lock files | Not the mind. Left out |
+
+A memory and the task that follows it are still two commits. The checkpoint records both positions, so a restore can catch the tasks up instead of guessing. Incremental replay, a branch, a seed and a replica are not built here. The commit positions are what those would start from.
+
+Writes that do not take `authority.lock` or the log locks: the hook's `events.jsonl`, `care.jsonl` apart from a backup's own note, and `reports.jsonl`. A backup says so. It does not pretend those files were held still.
+
+## A later change to what is stored
+
+This tranche does not migrate old records into a new shape, and it does not enrich what a mind understood. A later change that affects what is stored says:
+
+- which earlier record and operation formats it can still read
+- what a missing older field means. Missing is not false, not neutral, and not done
+- any default, and why that default is warranted
+- whether the change is only a new representation of the same facts, or new understanding
+- whether older records must be filled in
+- how far that filling has got, when it is finished, and how it is recovered if it stops
+- whether ordinary use is safe while some records are not yet filled in
+
+A new representation is determined by the old bytes. New understanding is written as its own record, with where it came from, how sure it is, and the revision it was made at, so a later replay reads that record instead of inferring it again. Missing evidence is left missing.

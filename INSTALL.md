@@ -10,14 +10,14 @@ You need 64-bit Linux, WSL or Windows 10 or later, and one AI host already signe
 It is released in [Noah](https://github.com/gellsmore-svg/Noah/releases):
 
 ```bash
-gh release download digital-mind-0.7.0 -R gellsmore-svg/Noah -p '*linux-x64.tar.gz' -p SHA256SUMS      # Linux and WSL
-gh release download digital-mind-0.7.0 -R gellsmore-svg/Noah -p '*windows-x64.zip' -p SHA256SUMS       # Windows
+gh release download digital-mind-0.8.3 -R gellsmore-svg/Noah -p '*linux-x64.tar.gz' -p SHA256SUMS      # Linux and WSL
+gh release download digital-mind-0.8.3 -R gellsmore-svg/Noah -p '*windows-x64.zip' -p SHA256SUMS       # Windows
 sha256sum -c --ignore-missing SHA256SUMS                                                               # Linux and WSL
 ```
 
-In PowerShell, compare `Get-FileHash digital-mind-0.7.0-windows-x64.zip` with the line in `SHA256SUMS`.
+In PowerShell, compare `Get-FileHash digital-mind-0.8.3-windows-x64.zip` with the line in `SHA256SUMS`.
 
-0.7.0 is the version that is released. 0.8.3 is built and tested and is not released yet. In it each of the [limits a day](docs/exchange.md) can be off, a number, or none, another host can go on when one cannot, all that waits is chosen from [one pool](docs/meaning-and-thinking.md#what-goes-first), and what comes of Abigail's own work can be [read in the folder](docs/exchange.md#what-came-of-her-work) that you share with other assistants. Work that was finished [comes back](docs/meaning-and-thinking.md#what-goes-first) when what it rests on has changed. The
+0.8.3 is the version that is released. 0.8.4 is built and tested and is not released yet. In it a mind can be saved at one checkpoint, brought back unable to claim work, and handed to the installation that continues. An older backup still comes back. The
 [report](evidence/2026-12-28-m50/REPORT.md#bringing-a-mind-to-this-version) says how a mind goes to it and back, and [Noa](https://github.com/gellsmore-svg/Noa/tree/main/distribution) how to build it.
 
 ## Install and begin
