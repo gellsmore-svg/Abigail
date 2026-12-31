@@ -132,7 +132,7 @@ Relationships point up the chain: Requirement specifies Model serves Outcome del
 - `requirement-one-mind` (partial) One mind across participants
 - `requirement-order-can-be-read` (implemented) The order can be read
 - `requirement-own-work-is-bounded` (implemented) Carry out work only as far as was allowed
-- `requirement-persistence-change-stays-replayable` (planned) Keep a persistence change replayable
+- `requirement-persistence-change-stays-replayable` (partial) Keep a persistence change replayable
 - `requirement-person-controls-memory` (partial) Let a person correct and withdraw
 - `requirement-portable-mind` (implemented) Back up, restore and update a mind
 - `requirement-portable-quiet-worker` (planned) Bounded portable quiet-period execution

@@ -34,6 +34,7 @@ from .files import atomic, exclusive_lock, patiently, read_json, remove
 
 SCOPE = "exchanges"
 ENDPOINT = "abigail.exchange-endpoint/1"
+BINDINGS, BINDING_FORMAT = "exchange-bindings.json", "abigail.exchange-bindings/1"
 MARK, GUIDE, FORM = "abigail-exchange.json", "START-HERE.md", "exchange.schema.json"
 INBOX, OUTBOX, RECEIPTS = "Inbox", "Outbox", "Receipts"
 ARRIVING = 600  # seconds in which a file that ends too early may still be on its way
@@ -61,8 +62,51 @@ def located(text: str | Path) -> Path:
 
 
 def endpoints(mind) -> dict[str, dict]:
-    """The folders that this mind is connected to, by name."""
+    """The folders that this mind is connected to, by name. The path here is a candidate, not this installation's authority."""
     return read_json(mind.profile).get("exchanges") or {} if mind.profile.is_file() else {}
+
+
+def _canon(place: Path) -> str:
+    """One spelling of a path, so a Windows path and its WSL path are the same folder."""
+    try:
+        return os.path.normcase(str(place.resolve()))
+    except OSError:
+        return os.path.normcase(str(place))
+
+
+def _resource(existing: str | None) -> str:
+    if isinstance(existing, str) and existing.startswith("exchange-") and existing != "exchange-":
+        return existing
+    return "exchange-" + secrets.token_hex(8)
+
+
+def bindings(mind) -> dict:
+    """The installation's own record of where each exchange folder is. Absence means there is none yet."""
+    path = mind.home / BINDINGS
+    if not path.is_file():
+        return {}
+    try:
+        held = read_json(path)
+    except (OSError, ValueError):
+        return {}
+    rows = held.get("bindings") if isinstance(held, dict) and held.get("format") == BINDING_FORMAT else None
+    return rows if isinstance(rows, dict) else {}
+
+
+def _remember(mind, name: str, resource: str, place: Path) -> None:
+    """Record a folder this installation may use. The call has already prepared that folder. Validation does not call this."""
+    path = mind.home / BINDINGS
+    held = {}
+    if path.is_file():
+        try:
+            found = read_json(path)
+            held = found.get("bindings") if isinstance(found, dict) else {}
+        except (OSError, ValueError):
+            held = {}
+    if not isinstance(held, dict):
+        held = {}
+    held[name] = {"resource": resource, "folder": str(place)}
+    atomic(path, {"format": BINDING_FORMAT, "bindings": held})
 
 
 def connect(mind, folder: str | Path, name: str | None = None, *, at_start: bool | None = None) -> dict:
@@ -79,9 +123,25 @@ def connect(mind, folder: str | Path, name: str | None = None, *, at_start: bool
             raise ValueError("The exchange folder may be copied to other machines, so it cannot be where minds are kept, nor hold them.")
     name = minds.checked(name or re.sub(r"[^a-z0-9_-]+", "-", place.name.lower()).strip("-") or "exchange")
     held = endpoints(mind)
-    if name in held and Path(held[name]["folder"]) != place:
-        raise ValueError(f"This mind already has an exchange called {name}, at {held[name]['folder']}. Give another --name, or disconnect that one.")
-    if other := next((row for row, about in held.items() if Path(about["folder"]) == place and row != name), None):
+    if name in held:
+        previous = validate_binding(mind, name)
+        try:
+            same = bool(previous.get("ok") and _canon(Path(previous["folder"])) == _canon(place))
+        except OSError:
+            same = False
+        if previous.get("ok") and not same:
+            raise ValueError(
+                f"This mind already has an exchange called {name}, at {previous['folder']}. Give another --name, or disconnect that one."
+            )
+        if not previous.get("ok") and not same:
+            old = held[name].get("folder")
+            try:
+                missing = bool(old) and not located(old).exists()
+            except OSError:
+                missing = False
+            if not missing:
+                raise ValueError(previous["problems"][0] + " The folder was not moved.")
+    elif other := next((row for row, about in held.items() if _canon(located(about["folder"])) == _canon(place)), None):
         name = other
     identity = refs.instance(mind)
     owner = _owner(place)
@@ -89,6 +149,7 @@ def connect(mind, folder: str | Path, name: str | None = None, *, at_start: bool
         raise ValueError(f"{place} belongs to the mind called {owner['name']}. Each mind needs a folder of its own. If that mind is gone for good, "
                          f"delete {MARK} there and try again.")
     at_start = held.get(name, {}).get("check_at_start", False) if at_start is None else at_start
+    resource = _resource((held.get(name) or {}).get("resource") or (bindings(mind).get(name) or {}).get("resource"))
     try:
         for part in (INBOX, OUTBOX, RECEIPTS):
             (place / part).mkdir(parents=True, exist_ok=True)
@@ -99,9 +160,14 @@ def connect(mind, folder: str | Path, name: str | None = None, *, at_start: bool
         raise Unavailable(f"{place} cannot be written to ({error.strerror}).") from error
     with exclusive_lock(mind.home / "init.lock"):
         profile = read_json(mind.profile)
-        profile["exchanges"] = {**(profile.get("exchanges") or {}), name: {"folder": str(place), "check_at_start": bool(at_start)}}
+        profile["exchanges"] = {
+            **(profile.get("exchanges") or {}),
+            name: {"folder": str(place), "check_at_start": bool(at_start), "resource": resource},
+        }
         atomic(mind.profile, profile)
-    return {"status": "connected", "mind": minds.name_of(mind), "exchange": name, "folder": str(place), "checked_when_a_session_starts": bool(at_start),
+        _remember(mind, name, resource, place)
+    return {"status": "connected", "mind": minds.name_of(mind), "exchange": name, "folder": str(place), "resource": resource,
+            "checked_when_a_session_starts": bool(at_start),
             "next": f"Show {GUIDE} in that folder to the other assistant. It says how to write a conversation into {INBOX}."}
 
 
@@ -129,10 +195,22 @@ def disconnect(mind, name: str) -> dict:
         if name not in held:
             raise ValueError(f"This mind has no exchange called {name}. Here: {', '.join(held) or 'none'}.")
         folder = held.pop(name)["folder"]
+        recorded = (bindings(mind).get(name) or {}).get("folder")
         atomic(mind.profile, {**profile, "exchanges": held})
-    with contextlib.suppress(OSError):
-        if (_owner(Path(folder)) or {}).get("identity") == refs.instance(mind):
-            remove(Path(folder) / MARK)
+        path = mind.home / BINDINGS
+        if path.is_file():
+            with contextlib.suppress(OSError, ValueError):
+                found = read_json(path)
+                rows = found.get("bindings") if isinstance(found, dict) else {}
+                if isinstance(rows, dict):
+                    rows.pop(name, None)
+                    atomic(path, {**found, "format": BINDING_FORMAT, "bindings": rows})
+    identity = refs.instance(mind)
+    for text in dict.fromkeys(filter(None, (folder, recorded))):
+        with contextlib.suppress(OSError, ValueError):
+            there = located(text)
+            if (_owner(there) or {}).get("identity") == identity:
+                remove(there / MARK)
     return {"status": "disconnected", "exchange": name, "folder": folder, "note": "The files there were left as they are."}
 
 
@@ -148,20 +226,151 @@ def _owner(place: Path) -> dict | None:
         raise ValueError(f"{path} cannot be read, so it is not known which mind the folder belongs to.") from error
 
 
-def reach(mind, name: str) -> Path:
-    """The folder of one exchange, if it is there and is still this mind's."""
-    place = Path(endpoints(mind)[name]["folder"])
+def validate_binding(mind, name: str) -> dict:
+    """Whether this installation may use one exchange folder. Nothing is created, moved or rewritten."""
+    profile = endpoints(mind).get(name)
+    if not isinstance(profile, dict):
+        return {"ok": False, "exchange": name, "problems": [f"This mind has no exchange called {name}."]}
+    resource = profile.get("resource") or (bindings(mind).get(name) or {}).get("resource")
+    found: dict[str, list[tuple[str, Path]]] = {}
+    problems = []
+    for label, text in (
+        ("recorded for this installation", (bindings(mind).get(name) or {}).get("folder")),
+        ("named in the profile", profile.get("folder")),
+    ):
+        if not text:
+            continue
+        try:
+            place = located(text)
+        except OSError as error:
+            problems.append(f"The folder {label} ({text}) cannot be read ({error}). Nothing was changed.")
+            continue
+        found.setdefault(_canon(place), []).append((label, place))
+    if problems and not found:
+        return {"ok": False, "exchange": name, "resource": resource, "problems": problems}
+    if not found:
+        return {"ok": False, "exchange": name, "resource": resource, "problems": [f"The exchange {name} has no folder recorded."]}
+    if len(found) > 1:
+        named = "; ".join(f"{label} {place}" for rows in found.values() for label, place in rows)
+        return {
+            "ok": False, "exchange": name, "resource": resource,
+            "problems": [
+                f"The exchange {name} is recorded in two places that are not the same folder: {named}. "
+                "Nothing was changed. Say which folder is this mind's."
+            ],
+        }
+    place = next(iter(found.values()))[0][1]
     try:
-        owner = _owner(place) if place.is_dir() else None
+        there, directory = place.exists(), place.is_dir()
+    except OSError as error:
+        return {
+            "ok": False, "exchange": name, "resource": resource,
+            "problems": [f"{place} cannot be read at present ({error.strerror}). Nothing was created."],
+        }
+    if not there:
+        return {
+            "ok": False, "exchange": name, "resource": resource, "folder": str(place),
+            "problems": [f"{place} is not there. It may be on a disk or a synchronised drive that is not connected. Nothing was created."],
+        }
+    if not directory:
+        return {
+            "ok": False, "exchange": name, "resource": resource, "folder": str(place),
+            "problems": [f"{place} is a file and not a folder. Nothing was changed."],
+        }
+    try:
+        owner = _owner(place)
     except (OSError, ValueError) as error:
-        raise Unavailable(f"{place} cannot be read at present ({getattr(error, 'strerror', None) or error}).") from error
-    if not place.is_dir():
-        raise Unavailable(f"{place} is not there. It may be on a disk or a synchronised drive that is not connected.")
+        return {
+            "ok": False, "exchange": name, "resource": resource, "folder": str(place),
+            "problems": [f"{place} cannot be read at present ({getattr(error, 'strerror', None) or error}). Nothing was rewritten."],
+        }
     if owner is None:
-        raise Unavailable(f"{place} no longer says whose it is. If it is the right folder, connect it again.")
+        return {
+            "ok": False, "exchange": name, "resource": resource, "folder": str(place),
+            "problems": [f"{place} no longer says whose it is. If it is the right folder, connect it again. Nothing was rewritten."],
+        }
     if owner["identity"] != refs.instance(mind):
-        raise Unavailable(f"{place} now belongs to the mind called {owner['name']}, so nothing there was read.")
-    return place
+        return {
+            "ok": False, "exchange": name, "resource": resource, "folder": str(place),
+            "problems": [f"{place} now belongs to the mind called {owner['name']}, so nothing there was read."],
+        }
+    clash = _another_reader(mind, place)
+    if clash:
+        return {"ok": False, "exchange": name, "resource": resource, "folder": str(place), "problems": [clash]}
+    return {"ok": True, "exchange": name, "resource": resource, "folder": str(place), "problems": []}
+
+
+def validate_bindings(mind) -> dict:
+    """Every connected folder, read only. No folder is created and no ownership file is rewritten."""
+    rows = [validate_binding(mind, name) for name in endpoints(mind)]
+    problems = [text for row in rows for text in row["problems"]]
+    return {"ok": not problems, "bindings": rows, "problems": problems}
+
+
+def remember_bindings(mind) -> dict:
+    """Write this installation's binding after validation has succeeded. The external folder is not touched."""
+    checked = validate_bindings(mind)
+    if not checked["ok"]:
+        raise Unavailable(" ".join(checked["problems"]))
+    if not checked["bindings"]:
+        return checked
+    with exclusive_lock(mind.home / "init.lock"):
+        profile = read_json(mind.profile)
+        exchanges = profile.get("exchanges") or {}
+        rows = {}
+        for row in checked["bindings"]:
+            name = row["exchange"]
+            resource = _resource(row.get("resource"))
+            if name in exchanges:
+                exchanges[name] = {**exchanges[name], "resource": resource}
+            rows[name] = {"resource": resource, "folder": row["folder"]}
+        atomic(mind.profile, {**profile, "exchanges": exchanges})
+        atomic(mind.home / BINDINGS, {"format": BINDING_FORMAT, "bindings": rows})
+    return checked
+
+
+def _another_reader(mind, place: Path) -> str | None:
+    """Another mind on this computer that records the same folder. Its store is not opened."""
+    try:
+        mine, key = mind.home.resolve(), _canon(place)
+        others = minds.known()
+    except OSError:
+        return f"{place} could not be compared with the other minds here, so it was not used. Nothing was changed."
+    for name, home in others.items():
+        try:
+            if home.resolve() == mine:
+                continue
+            profile_path = home / "profile.json"
+            profile = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.is_file() else {}
+            recorded = {}
+            path = home / BINDINGS
+            if path.is_file():
+                found = json.loads(path.read_text(encoding="utf-8"))
+                recorded = found.get("bindings") if isinstance(found, dict) else {}
+        except (OSError, ValueError, TypeError):
+            return f"The mind {name} could not be read, so it is not known whether it uses {place}. Nothing was changed."
+        folders = []
+        if isinstance(profile.get("exchanges"), dict):
+            folders += [row.get("folder") for row in profile["exchanges"].values() if isinstance(row, dict)]
+        if isinstance(recorded, dict):
+            folders += [row.get("folder") for row in recorded.values() if isinstance(row, dict)]
+        for text in folders:
+            if not text:
+                continue
+            try:
+                if _canon(located(text)) == key:
+                    return f"{place} is also recorded for the mind {name}. Two minds cannot read one working folder. Nothing was changed."
+            except OSError:
+                return f"The mind {name} could not be read, so it is not known whether it uses {place}. Nothing was changed."
+    return None
+
+
+def reach(mind, name: str) -> Path:
+    """The folder of one exchange, if this installation may use it. Looking does not change the folder."""
+    checked = validate_binding(mind, name)
+    if not checked["ok"]:
+        raise Unavailable(" ".join(checked["problems"]))
+    return Path(checked["folder"])
 
 
 def being_read(mind, key: str) -> bool:

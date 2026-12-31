@@ -344,6 +344,34 @@ def running(mind) -> bool:
     return _held(mind.home / "exchange-worker" / "worker.lock")
 
 
+def observed(mind) -> str:
+    """Whether the background worker is running. A failure is not a stop, and looking does not start it."""
+    home = mind.home
+    folder = home / "exchange-worker"
+    try:
+        if not home.is_dir():
+            return "indeterminate"
+        list(home.iterdir())
+    except OSError:
+        return "indeterminate"
+    if not folder.exists():
+        return "stopped"
+    try:
+        list(folder.iterdir())
+    except OSError:
+        return "indeterminate"
+    try:
+        return "running" if _held(folder / "worker.lock") else "stopped"
+    except OSError:
+        return "indeterminate"
+
+
+def upgrade_barrier(mind) -> dict | None:
+    """The recorded pause, if background work is held for an upgrade."""
+    held = Journal(mind).read().get("upgrade")
+    return held if isinstance(held, dict) and held.get("held") else None
+
+
 def busy(mind) -> bool:
     """Whether a session is reading for this mind that nobody watches."""
     return _held(mind.home / "exchange-worker" / "run.lock")
@@ -396,11 +424,12 @@ class Worker:
     # --- noticing ---
 
     def signature(self) -> list:
-        """What would differ if there were something new. It opens no file."""
+        """What would differ if there were something new. It does not take anything in."""
         seen = []
-        for name, about in exchange.endpoints(self.mind).items():
+        for name in exchange.endpoints(self.mind):
             try:
-                with os.scandir(Path(about["folder"]) / exchange.INBOX) as found:
+                place = exchange.reach(self.mind, name)
+                with os.scandir(place / exchange.INBOX) as found:
                     seen.append(
                         [
                             name,
@@ -411,7 +440,7 @@ class Worker:
                             ),
                         ]
                     )
-            except OSError:
+            except (OSError, exchange.Unavailable):
                 seen.append([name, None])
         for path in (self.mind.profile, self.mind.log / "records.jsonl", self.journal.path, self.mind.paused):
             with suppress(OSError):
@@ -419,9 +448,15 @@ class Worker:
                 seen.append([path.name, state.st_size, state.st_mtime_ns])
         return seen
 
+    def _upgrade_held(self) -> bool:
+        return upgrade_barrier(self.mind) is not None
+
     def step(self) -> float:
         """Do at most one thing. How many seconds may pass before the next look."""
         chosen = settings(self.mind)
+        if self._upgrade_held():
+            self.before = None
+            return chosen["every"]
         if (
             not chosen["on"]
             or chosen["paused"]
@@ -453,6 +488,8 @@ class Worker:
 
     def _publish(self, chosen: dict, apart: float) -> None:
         """Bring what came of the work up to date in every connected folder, now that nothing else is to be done, or now and then while there is. A failure is said, and stops no work."""
+        if self._upgrade_held():
+            return
         now = self.clock()
         if not continuity._goes(self.mind, chosen) or 0 <= now - self.written < apart:
             return
@@ -474,6 +511,8 @@ class Worker:
         self.wake = min(self.wake, max(when, self.clock() + 1))
 
     def _look(self) -> None:
+        if self._upgrade_held():
+            return
         self.problems = []
         for row in exchange.take_in(self.mind):
             self.problems += [f"{row['exchange']}: {text}" for text in row["problems"]]
@@ -484,6 +523,8 @@ class Worker:
 
     def next(self, chosen: dict) -> tuple | None:
         """The next thing to do: an answer that is owed, since that takes no session, and otherwise what goes first of all that waits."""
+        if self._upgrade_held():
+            return None
         now, held = self.clock(), self.journal.read()
         self.picked = None
         rows = list(reversed(exchange.conversations(self.mind)))
@@ -1027,6 +1068,8 @@ class Worker:
     def do(self, action: tuple, chosen: dict) -> dict | None:
         from . import execution
 
+        if self._upgrade_held():
+            return {"why": "held for an upgrade", "admitted": False}
         kind, what = action
         if kind != "answer":
             try:
@@ -1693,6 +1736,145 @@ def _until(true, seconds: float) -> bool:
             return False
         time.sleep(0.1)
     return True
+
+
+def _in_flight(runs: list) -> list:
+    """Work a stop cut off. Closing the session is not the work being finished."""
+    found = []
+    for row in runs:
+        if row.get("ended") is None or row.get("why") in CUT_OFF:
+            found.append(
+                {
+                    "id": row.get("id"),
+                    "kind": row.get("kind"),
+                    "key": row.get("key"),
+                    "why": row.get("why"),
+                    "session_closed": row.get("ended") is not None,
+                    "completed": False,
+                }
+            )
+    return found
+
+
+def _cut_open_runs(mind) -> list:
+    """Mark sessions a confirmed stop cut off. Nothing is called finished, and a live session is left alone."""
+    runs = Journal(mind).read()["runs"]
+    open_ids = [row.get("id") for row in runs if row.get("ended") is None]
+    if not open_ids:
+        return []
+    with _alone(_folder(mind) / "run.lock") as mine:
+        if not mine:
+            return []
+        Worker(mind)._interrupted(settings(mind))
+    return [
+        row.get("id")
+        for row in Journal(mind).read()["runs"]
+        if row.get("id") in open_ids and row.get("why") == "interrupted"
+    ]
+
+
+def _login_off(mind) -> None:
+    """Stop it starting at the next sign-in. A missing service manager does not fail the pause."""
+    if not at_login(mind):
+        return
+    try:
+        set_at_login(mind, False)
+    except ValueError:
+        with suppress(OSError):
+            _unit(mind).unlink(missing_ok=True)
+
+
+def upgrade_hold(mind) -> dict:
+    """Pause background work for an upgrade and record what was in flight. It does not decide who may run."""
+    current = upgrade_barrier(mind)
+    if current is not None:
+        return current
+    chosen = settings(mind)
+    seen = observed(mind)
+    previous = {"on": bool(chosen["on"]), "paused": bool(chosen["paused"]), "at_login": at_login(mind)}
+    if not previous["paused"]:
+        configure(mind, paused=True)
+    _login_off(mind)
+    after = seen
+    if seen == "running":
+        try:
+            stop(mind)
+        except (OSError, ValueError):
+            after = "indeterminate"
+        else:
+            after = observed(mind)
+    interrupted = _cut_open_runs(mind) if after == "stopped" else []
+    now = time.time()
+    with Journal(mind).changing() as held:
+        record = {
+            "held": True,
+            "since": now,
+            "previous": previous,
+            "observed": seen,
+            "after": after,
+            "in_flight": _in_flight(held["runs"]),
+            "interrupted": interrupted,
+        }
+        held["upgrade"] = record
+    return record
+
+
+def _restore_previous(mind, previous: dict) -> None:
+    configure(mind, on=bool(previous.get("on")), paused=bool(previous.get("paused")))
+    if previous.get("at_login"):
+        with suppress(ValueError):
+            set_at_login(mind, True)
+    elif at_login(mind):
+        _login_off(mind)
+
+
+def _clear_hold(mind) -> None:
+    with Journal(mind).changing() as held:
+        upgrade = held.get("upgrade") if isinstance(held.get("upgrade"), dict) else {}
+        upgrade["held"] = False
+        held["upgrade"] = upgrade
+
+
+def upgrade_release(mind) -> dict:
+    """Lift the pause after the working folder checks out, and start only what was running and is still authorised."""
+    from . import execution
+
+    barrier = upgrade_barrier(mind)
+    if barrier is None:
+        return {"released": False, "started": False}
+    checked = exchange.validate_bindings(mind)
+    if not checked["ok"]:
+        return {"released": False, "started": False, "problems": checked["problems"]}
+    try:
+        exchange.remember_bindings(mind)
+    except exchange.Unavailable as error:
+        return {"released": False, "started": False, "problems": [str(error)]}
+    previous = barrier.get("previous") or {}
+    _restore_previous(mind, previous)
+    _clear_hold(mind)
+    may_start = (
+        previous.get("on")
+        and not previous.get("paused")
+        and barrier.get("observed") == "running"
+        and execution.standing(mind) == "active"
+    )
+    if not may_start:
+        return {"released": True, "started": False}
+    try:
+        start(mind)
+    except (OSError, ValueError):
+        return {"released": True, "started": False}
+    return {"released": True, "started": True}
+
+
+def upgrade_restore(mind) -> dict:
+    """Put the earlier settings back and lift the pause. Starting waits for a release that has checked the folder."""
+    barrier = upgrade_barrier(mind)
+    if barrier is None:
+        return {"restored": False, "started": False}
+    _restore_previous(mind, barrier.get("previous") or {})
+    _clear_hold(mind)
+    return {"restored": True, "started": False}
 
 
 def start(mind) -> dict:

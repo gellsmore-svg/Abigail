@@ -55,6 +55,9 @@ def commands(actions) -> None:
     add("stop", "End it. A session that is at work is ended too.")
     add("pause", "Leave what arrives where it is for now. This stays so after a restart.")
     add("resume", "Go on after a pause.")
+    add("upgrade-hold", "Pause background work for an upgrade, and record what was in flight. This does not decide who may run.")
+    add("upgrade-release", "After the working folder checks out, lift that pause and start only what was running and is still authorised.")
+    add("upgrade-restore", "Lift an upgrade pause and put the earlier settings back, without starting the worker.")
     add("retry", "Try again what was left or put off, after you have mended the cause.")
     add("at-login", "Whether it starts when you sign in to this computer.", (["state"], {"choices": ("on", "off")}))
     add("answer", "Put the answer to what was taken in already in the Outbox, once, without reading it again. No model is used.",
@@ -370,6 +373,8 @@ def execute(mind, args) -> None:
         return tell(found, "\n".join(_by_itself(found)))
     if action == "worker":
         return print(worker.serve(mind))
+    if action in ("upgrade-hold", "upgrade-release", "upgrade-restore"):
+        return tell(getattr(worker, action.replace("-", "_"))(mind))
     if action in ("start", "stop", "pause", "resume", "retry", "at-login"):
         if action == "at-login":
             done = worker.set_at_login(mind, args.state == "on")

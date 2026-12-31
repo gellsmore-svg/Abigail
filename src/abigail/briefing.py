@@ -217,8 +217,8 @@ def _work(mind, chosen: set[str], about: str, bounds: Bounds) -> tuple[list[dict
 def _task(work, task: str, on, bounds: Bounds) -> dict:
     told = work.describe(task)
     return {"task": task, "what": told["what"], "standing": told["standing"], **{name.replace(" ", "_"): told[name] for name in ("undertaken by", "suggested to") if name in told},
-            "awaits_decision": told["standing"] == "suggested", "why": told["why"], **bounds.purposes(work, task),
-            **{name: told[name] for name in ("found", "awaits", "reconsider_because", "constraints") if name in told},
+            "awaits_decision": told.get("awaits_decision", told["standing"] == "suggested"), "why": told["why"], **bounds.purposes(work, task),
+            **{name: told[name] for name in ("found", "awaits", "reconsider_because", "constraints", "commitment", "settled", "settled_dependencies") if name in told},
             **({"worked_out_first": done} if (done := _worked_out(told, bounds)) else {}), "rests_on": sorted(on), "_whose": sorted(work.whose(task))}
 
 

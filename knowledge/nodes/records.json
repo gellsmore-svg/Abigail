@@ -3466,11 +3466,11 @@
     "id": "requirement-portable-mind",
     "type": "Requirement",
     "name": "Back up, restore and update a mind",
-    "description": "A person SHALL be able to save a whole mind in one file, bring it back elsewhere, and update Abigail, without losing identity, attribution or history.",
+    "description": "A person SHALL be able to save a whole mind in one file, bring it back elsewhere, and update Abigail, without losing identity, attribution or history. The record of where this installation keeps a working folder SHALL NOT be part of that file, and the folder itself SHALL NOT be. Saving SHALL leave that record on the installation that made the backup. Bringing the mind back elsewhere SHALL NOT create the folder, rewrite who owns it, or bind the copy to a path from another computer. An upgrade on the installation that already has the folder SHALL keep that binding.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "acceptance": "A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there. Saving does not retire the source mind or change its identity, and that installation can still claim work. Bringing an earlier backup back returns to that checkpoint and drops what was recorded after it. A backup is not a promise that nothing will be lost between saves. A damaged, unfinished or incompatible file is refused and changes nothing.",
+      "acceptance": "A restored mind gives the same record, revisions and history, and goes on retaining. A backup never overwrites a mind that is already there. Saving does not retire the source mind or change its identity, and that installation can still claim work. Bringing an earlier backup back returns to that checkpoint and drops what was recorded after it. A backup is not a promise that nothing will be lost between saves. A damaged, unfinished or incompatible file is refused and changes nothing. A backup omits the installation's working-folder binding and leaves that file on the source mind. A restored copy does not contain it and does not create the folder.",
       "evidence": [
         "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind",
         "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_tasks_survive_a_restart_and_a_backup",
@@ -3482,19 +3482,21 @@
         "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_restored_copy_keeps_the_mind_and_does_not_claim_its_work",
         "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_damaged_backup_is_refused_and_the_source_keeps_its_authority",
         "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert described[\"format\"] == \"abigail.checkpoint/1\"",
-        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A backup is not a promise that nothing will be lost between saves."
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A backup is not a promise that nothing will be lost between saves.",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_transported_profile_with_a_stale_path_fails_closed"
       ],
-      "inference": "The original requirement stands: save a whole mind, bring it back, and update Abigail without losing identity, attribution or history. The acceptance now also states what the portability tests show. A checkpoint does not retire the source, an earlier file is an earlier time, and a bad file is refused.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
       "provenance": [
         {
-          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
-          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
           "author_claim": "Grok",
           "original_basis": "derived",
           "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "The original requirement stands: save a whole mind, bring it back, and update Abigail without losing identity, attribution or history. The acceptance now also states what the portability tests show. A checkpoint does not retire the source, an earlier file is an earlier time, and a bad file is refused.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-controls-tests-20261225:tests/test_controls.py#test_backup_and_restore_bring_back_the_same_mind",
             "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_tasks_survive_a_restart_and_a_backup",
@@ -3506,10 +3508,12 @@
             "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_restored_copy_keeps_the_mind_and_does_not_claim_its_work",
             "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_damaged_backup_is_refused_and_the_source_keeps_its_authority",
             "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert described[\"format\"] == \"abigail.checkpoint/1\"",
-            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A backup is not a promise that nothing will be lost between saves."
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#A backup is not a promise that nothing will be lost between saves.",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_transported_profile_with_a_stale_path_fails_closed"
           ],
-          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": "a3140c6a84f17216ed2603d0f00c744cc161ffe1ba90c7ba4b868b6f0806b8fd"
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "6b0aff6c060524cccc1594dc4e4584c57014d9b6cb8268dae26331e62d741c23"
         }
       ]
     }
@@ -3518,35 +3522,43 @@
     "id": "requirement-question-is-not-task",
     "type": "Requirement",
     "name": "Keep questions apart from tasks",
-    "description": "Abigail SHALL keep its questions, positions and reasons for pertinence. Tasks, undertakings and dependencies between tasks SHALL belong to Jethro. Abigail SHALL NOT turn a question into a task until someone means to work on it, or present a proposed task as undertaken.",
+    "description": "Abigail SHALL keep its questions, positions and reasons for pertinence. Tasks, undertakings and dependencies between tasks SHALL belong to Jethro. Abigail SHALL NOT turn a question into a task until someone means to work on it, or present a proposed task as undertaken. Suggestion, undertaking, dependency readiness, eligibility, priority, execution and completion are distinct aspects and not one sequence of states. Resolving a dependency SHALL NOT erase an undertaking. Losing a dependency SHALL NOT withdraw one. A settled dependency SHALL remain inspectable and SHALL NOT appear as an unresolved blocker.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "acceptance": "A question and the tasks that arise from it name each other. Loading or exporting the 438 questions creates no task.",
+      "acceptance": "A question and the tasks that arise from it name each other. Loading or exporting the 438 questions creates no task. A suggestion that waits is not shown as undertaken. Meeting a dependency keeps an undertaking and retires the open wait. Withdrawing a dependency does not withdraw the undertaking.",
       "evidence": [
         "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#Who does what",
         "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#The 438 questions",
-        "abigail-m37-navigation-tests-20261225:tests/test_navigation.py#test_one_can_walk_from_a_task_to_everything_that_explains_it_and_back"
+        "abigail-m37-navigation-tests-20261225:tests/test_navigation.py#test_one_can_walk_from_a_task_to_everything_that_explains_it_and_back",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_ready_settles_the_wait_and_does_not_drop_the_undertaking",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_lost_dependency_does_not_withdraw_the_undertaking"
       ],
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
-      "gaps": "Written against Jethro 0.2. No integration has been built.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "gaps": "Jethro remains the authoritative task record and was not changed in this tranche. The inconsistent presentation came from Abigail's reading, the briefing, and a ready step that left a waiting condition in place. A suggestion is not undertaken automatically when its evidence arrives.",
       "provenance": [
         {
-          "proposal_id": "proposal-7774c2ad03f0932db8c95cf5",
-          "change_digest": "5ec85a0bc048901f16831b9d6ec36e3c71801eb29b54ee9d4149160a07656aaf",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
+          "author_claim": "Grok",
           "original_basis": "derived",
           "claimed_basis": "derived",
-          "original_status": "partial",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.6 mandate of 24 December 2026.",
+          "original_status": "implemented",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#Who does what",
             "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#The 438 questions",
-            "abigail-m37-navigation-tests-20261225:tests/test_navigation.py#test_one_can_walk_from_a_task_to_everything_that_explains_it_and_back"
+            "abigail-m37-navigation-tests-20261225:tests/test_navigation.py#test_one_can_walk_from_a_task_to_everything_that_explains_it_and_back",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_ready_settles_the_wait_and_does_not_drop_the_undertaking",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_lost_dependency_does_not_withdraw_the_undertaking"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.7 mandate of 25 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": "2e8bb9d0170e4328006cb743e9f7be5a345d49570243c2e7539e52aa7d42aeea"
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "5c83ad41d095294e4fff649afc64721aeade7574d0d3de823942b426832185e1"
         }
       ]
     }
@@ -3662,37 +3674,45 @@
     "id": "requirement-suggestion-not-commitment",
     "type": "Requirement",
     "name": "Never turn a suggestion into a commitment",
-    "description": "Abigail SHALL present work for a person as a suggestion. Only the person speaking SHALL be able to take it on, decline it or report on it, and their exact words SHALL be kept with the change. A declined suggestion SHALL NOT be raised again unless something changes.",
+    "description": "Abigail SHALL present work for a person as a suggestion. Only the person speaking SHALL be able to take it on, decline it or report on it, and their exact words SHALL be kept with the change. A declined suggestion SHALL NOT be raised again unless something changes. A suggestion that is also waiting on something SHALL still be presented as a suggestion and SHALL NOT be presented as undertaken. Arrival of what it waited for SHALL NOT undertake it. Losing what it waited for SHALL NOT withdraw an undertaking that was already made. This does not add an approval gate to work Abigail has undertaken herself.",
     "status": "partial",
     "metadata": {
       "basis": "derived",
-      "acceptance": "Taking work on for someone who is not speaking, or without their exact words from the current message, is refused. A declined suggestion does not appear among what is on that person's plate.",
+      "acceptance": "Taking work on for someone who is not speaking, or without their exact words from the current message, is refused. A declined suggestion does not appear among what is on that person's plate. A suggestion that waits is shown as not agreed yet, and stays suggested after the wait is settled. An undertaking already made remains when the dependency is met or withdrawn.",
       "evidence": [
         "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#Three rules",
         "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_a_suggestion_is_not_a_commitment_until_that_person_says_so",
         "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_a_declined_suggestion_stays_declined",
-        "abigail-m38-report-20261225:evidence/2026-12-25-m38/REPORT.md#The project story"
+        "abigail-m38-report-20261225:evidence/2026-12-25-m38/REPORT.md#The project story",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_ready_settles_the_wait_and_does_not_drop_the_undertaking",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_lost_dependency_does_not_withdraw_the_undertaking",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible"
       ],
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.7 mandate of 25 December 2026.",
-      "gaps": "Code checks the words. Whether they mean yes is the model's judgement.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "gaps": "Code checks the words. Whether they mean yes is the model's judgement. The waiting-suggestion distinction is shown on synthetic tasks.",
       "provenance": [
         {
-          "proposal_id": "proposal-375b08fbc5d1e0ca9d4889aa",
-          "change_digest": "e33e5757eb7415c3b13b5213e62df2d291503e3bb7e7765d0dddb19353740914",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
+          "author_claim": "Grok",
           "original_basis": "derived",
           "claimed_basis": "derived",
           "original_status": "partial",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M3.7 mandate of 25 December 2026.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m37-tasks-20261225:docs/jethro-and-the-agenda.md#Three rules",
             "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_a_suggestion_is_not_a_commitment_until_that_person_says_so",
             "abigail-m37-task-tests-20261225:tests/test_tasks.py#test_a_declined_suggestion_stays_declined",
-            "abigail-m38-report-20261225:evidence/2026-12-25-m38/REPORT.md#The project story"
+            "abigail-m38-report-20261225:evidence/2026-12-25-m38/REPORT.md#The project story",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_ready_settles_the_wait_and_does_not_drop_the_undertaking",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_lost_dependency_does_not_withdraw_the_undertaking",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M3.8 mandate of 25 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": "34b60abeceb985565fdb34921ce64da1f17c175a0c6cb0564c2ab283556c780b"
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "f30d189ef483b109e06915f705da70afba9f95fbf6b419bb80af92a93feb1ae0"
         }
       ]
     }
@@ -4203,34 +4223,46 @@
     "id": "requirement-upgrade-leaves-a-usable-version",
     "type": "Requirement",
     "name": "Never lose a mind to an upgrade",
-    "description": "Before a new version is used, every mind SHALL be saved and a copy of each SHALL be opened with it. After the switch every mind SHALL be made ready and read again. A failure before or after the switch, or an interruption, SHALL end with a usable version and every mind, and SHALL be reported as a failure. Going back SHALL be refused where the earlier version could not read the minds.",
+    "description": "Before a new version is used, every mind SHALL be saved and a copy of each SHALL be opened with it. After the switch every mind SHALL be made ready and read again. A failure before or after the switch, or an interruption, SHALL end with a usable version and every mind, and SHALL be reported as a failure. Going back SHALL be refused where the earlier version could not read the minds. Background cognitive work SHALL be held by a durable pause before that work may be started again. An unreadable or indeterminate worker SHALL NOT be recorded as stopped, and a second pause SHALL NOT replace the settings recorded first. Work that was open SHALL be recorded. A session cut off for the pause SHALL NOT be recorded as finished. Starting again SHALL happen only after the working folder has been checked, and only for a worker that was already on, not paused, running before the pause, and still allowed to claim work. A failed check SHALL leave the pause in place. Clearing the pause SHALL put the previous settings back and SHALL NOT start the worker. Pausing SHALL NOT grant or transfer the authority to claim work. A checkpoint from the version just left SHALL remain readable. An incompatible older checkpoint SHALL still be refused and SHALL change nothing.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
-      "acceptance": "Damaged, faulty, unfit, older and half-downloaded versions are refused. A mind that cannot be made ready, or is damaged, after the switch brings the earlier version and the mind back. An upgrade killed before or during the switch is ended by the next command.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "acceptance": "Damaged, faulty, unfit, older and half-downloaded versions are refused. A mind that cannot be made ready, or is damaged, after the switch brings the earlier version and the mind back. An upgrade killed before or during the switch is ended by the next command. An unreadable worker is not recorded as stopped. A session cut off by the pause is not a completed task, and new background work is not admitted while the pause holds. Release starts the worker only when it was running, switched on, not paused, and still authorised. A missing working folder keeps the pause and creates nothing. Clearing the pause does not start the worker. A copy of the version just left opens. A checkpoint from an incompatible older version is refused and changes nothing.",
       "evidence": [
         "abigail-m40-report-20261225:evidence/2026-12-25-m40/REPORT.md#What the package was put through",
         "abigail-m41-report-20261227:evidence/2026-12-27-m41/REPORT.md#The findings on installing, from M4.0",
-        "abigail-m41-install-20261227:INSTALL.md#Upgrade, go back, remove"
+        "abigail-m41-install-20261227:INSTALL.md#Upgrade, go back, remove",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_an_unreadable_worker_is_not_recorded_as_stopped",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_chosen_action_is_not_admitted_after_the_pause",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_release_starts_only_a_worker_that_was_running_and_still_authorised",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_failed_binding_keeps_the_pause",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-1e2f682cce2064f45c4171b2",
-          "change_digest": "5fadb66dd16f5ca999eb85c2630f4ac0fbdb2cafa0680a0e116f0baa40f13148",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
+          "author_claim": "Grok",
           "original_basis": "derived",
           "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.0 mandate of 25 December 2026.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m40-report-20261225:evidence/2026-12-25-m40/REPORT.md#What the package was put through",
             "abigail-m41-report-20261227:evidence/2026-12-27-m41/REPORT.md#The findings on installing, from M4.0",
-            "abigail-m41-install-20261227:INSTALL.md#Upgrade, go back, remove"
+            "abigail-m41-install-20261227:INSTALL.md#Upgrade, go back, remove",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_an_unreadable_worker_is_not_recorded_as_stopped",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_chosen_action_is_not_admitted_after_the_pause",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_release_starts_only_a_worker_that_was_running_and_still_authorised",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_failed_binding_keeps_the_pause",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.1 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": "f4cdce3fd8d480dbde107a734db2433b8c8d6b9ac8a7e9f93dde5bc1bb0956b8"
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "57031d1e948fc762c34150706d923463b1707d522eeeb4528af4c8329a718c46"
         }
       ]
     }
@@ -4688,34 +4720,44 @@
     "id": "requirement-exchange-survives-its-folder",
     "type": "Requirement",
     "name": "Depend on nothing that the folder does",
-    "description": "A file that is late, partial, double, damaged or meant for another mind, a folder that is away, and an interruption at any point SHALL cost neither the mind nor the conversation anything. Files in the Inbox SHALL never be changed or deleted.",
+    "description": "A file that is late, partial, double, damaged or meant for another mind, a folder that is away, and an interruption at any point SHALL cost neither the mind nor the conversation anything. Files in the Inbox SHALL never be changed or deleted. A working folder has a logical identity, a place on one installation, and a separate authority to use it. The logical identity travels with the mind. The place is recorded for that installation and SHALL NOT be treated as authority to claim work. An upgrade on an installation that already has a place SHALL keep it, and SHALL NOT move or copy the folder. Before work starts again, that place SHALL be checked without creating a folder, rewriting who owns it, or otherwise changing anything outside the mind. The same folder under two spellings is one place. A path from another computer, a missing or unavailable drive, a folder that is not this mind's, or two minds recorded against one folder SHALL be refused, with what has to be resolved, and SHALL change nothing.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.1 mandate of 27 December 2026.",
-      "acceptance": "Each case is named to the person, and the next attempt goes on from there.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "acceptance": "Each case is named to the person, and the next attempt goes on from there. Checking the place does not create a folder or rewrite its owner, and does not change who may claim work. A stale path, a wrong folder and a second reader are refused and explained. Two spellings of one folder count as one place.",
       "evidence": [
         "abigail-m41-exchange-20261227:docs/exchange.md#When something is not right",
         "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_an_interruption_anywhere_is_made_good",
-        "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_a_process_that_is_killed_while_importing_leaves_all_or_nothing"
+        "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_a_process_that_is_killed_while_importing_leaves_all_or_nothing",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_validation_does_not_touch_the_folder_or_confer_authority",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_transported_profile_with_a_stale_path_fails_closed",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_the_same_folder_under_two_spellings_is_one_binding",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_wrong_folder_or_a_second_reader_is_not_used",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_failed_binding_keeps_the_pause"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-1e2f682cce2064f45c4171b2",
-          "change_digest": "5fadb66dd16f5ca999eb85c2630f4ac0fbdb2cafa0680a0e116f0baa40f13148",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "author_claim": "Grok",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.1 mandate of 27 December 2026.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m41-exchange-20261227:docs/exchange.md#When something is not right",
             "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_an_interruption_anywhere_is_made_good",
-            "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_a_process_that_is_killed_while_importing_leaves_all_or_nothing"
+            "abigail-m41-exchange-tests-20261227:tests/test_exchange.py#test_a_process_that_is_killed_while_importing_leaves_all_or_nothing",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_validation_does_not_touch_the_folder_or_confer_authority",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_transported_profile_with_a_stale_path_fails_closed",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_the_same_folder_under_two_spellings_is_one_binding",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_wrong_folder_or_a_second_reader_is_not_used",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_failed_binding_keeps_the_pause"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.1 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "260208b7b8d2abb412849c0088d0da52e25e72a40bacbb4ec48e35a8ffc8602e"
         }
       ]
     }
@@ -4932,37 +4974,41 @@
     "id": "requirement-exchange-goes-on-after-failures",
     "type": "Requirement",
     "name": "Go on after an interruption, once",
-    "description": "After a restart, a crash, a lost network, a limit or a failed host the exchange SHALL go on from the last part that was finished, and SHALL neither take in nor answer a conversation twice. What keeps failing SHALL be left, with its reason, until a person acts.",
+    "description": "After a restart, a crash, a lost network, a limit or a failed host the exchange SHALL go on from the last part that was finished, and SHALL neither take in nor answer a conversation twice. What keeps failing SHALL be left, with its reason, until a person acts. A pause for an upgrade is not a crash and is not a finished conversation. While that pause holds, no new conversation SHALL be taken in and no answer SHALL be published. Ending the session for the pause SHALL NOT count as the conversation having been completed.",
     "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
-      "acceptance": "A process killed in a session, a duplicate file and a host that stops half way each end with one reading and one answer. A session that was left behind can change nothing.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "acceptance": "A process killed in a session, a duplicate file and a host that stops half way each end with one reading and one answer. A session that was left behind can change nothing. While an upgrade pause holds, a chosen background action is not admitted and a cut-off session is not completion.",
       "evidence": [
         "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_crash_in_the_middle_counts_and_is_made_good",
         "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_session_that_was_left_behind_can_change_nothing",
         "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_conversation_that_keeps_failing_is_left_to_a_person",
-        "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows"
+        "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_chosen_action_is_not_admitted_after_the_pause",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion"
       ],
-      "gaps": "A real loss of the network, a real usage limit and a restart of Windows were simulated and not lived through.",
+      "gaps": "A real loss of the network, a real usage limit and a restart of Windows were simulated and not lived through. The upgrade pause is shown on synthetic minds.",
       "provenance": [
         {
-          "proposal_id": "proposal-08c533a6204bfc6b7fa13b9d",
-          "change_digest": "469214d02ab4608a4281f2f87fc5e75cc7148528db597f7864a9e68b0a5f6ea7",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "author_claim": "Grok",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "partial",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_crash_in_the_middle_counts_and_is_made_good",
             "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_session_that_was_left_behind_can_change_nothing",
             "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_a_conversation_that_keeps_failing_is_left_to_a_person",
-            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows"
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_chosen_action_is_not_admitted_after_the_pause",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's M4.2 mandate of 27 December 2026, which asks for updated models without formal approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "c67e14535c488860e8d27aba1b34baf79bcccd9b49f15bed4abada1a7a969a28"
         }
       ]
     }
@@ -5084,12 +5130,12 @@
     "id": "requirement-own-work-is-bounded",
     "type": "Requirement",
     "name": "Carry out work only as far as was allowed",
-    "description": "Abigail SHALL record work that it undertakes, and SHALL carry it out by itself only within a number of sessions that the person set, or without a limit if they said so. It is none unless they change it. Work that was left half done SHALL go on, also when a stop, an upgrade or a crash ended the session, though not for ever if it crashes each time. Work that was done SHALL NOT be begun again unless something that it rests on has changed.",
+    "description": "Abigail SHALL record work that it undertakes, and SHALL carry it out by itself only within a number of sessions that the person set, or without a limit if they said so. It is none unless they change it. Work that was left half done SHALL go on when a stop or a crash ended the session, though not for ever if it crashes each time. An upgrade SHALL interrupt an open session without recording the work as finished. That work SHALL go on only when the worker was already on and not paused, was running before the pause, and is still allowed to claim work. An unreadable worker SHALL NOT be taken as proof that the work has stopped. Pausing the worker SHALL NOT grant that authority. Work that was done SHALL NOT be begun again unless something that it rests on has changed.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
-      "acceptance": "With none allowed, the task is recorded and not carried out. With one allowed, one is. A task that came of no conversation is carried out too.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "acceptance": "With none allowed, the task is recorded and not carried out. With one allowed, one is. A task that came of no conversation is carried out too. A session cut off for an upgrade is not completion. Release does not start a worker that was not running, or that is no longer allowed to claim work.",
       "evidence": [
         "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_work_of_her_own_is_done_only_as_far_as_was_allowed_and_then_told",
         "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows",
@@ -5098,18 +5144,22 @@
         "abigail-m52-wo-20261228:tests/test_worker.py#test_work_that_moved_is_not_begun_again",
         "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_was_stopped_from_outside_is_still_to_be_done",
         "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_a_task_that_was_cut_off_is_begun_again",
-        "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_crashes_again_and_again_is_not_begun_for_ever"
+        "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_crashes_again_and_again_is_not_begun_for_ever",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_release_starts_only_a_worker_that_was_running_and_still_authorised",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_an_unreadable_worker_is_not_recorded_as_stopped",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_chosen_action_is_not_admitted_after_the_pause"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-fdbaeaaacc702ef9c920e1b2",
-          "change_digest": "214d82e4c7cb836482dc5e89f22c19c29a31e20c112463a747df906fe722c196",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
+          "author_claim": "Grok",
           "original_basis": "derived",
           "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the M4.2 mandate of 27 December 2026.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_work_of_her_own_is_done_only_as_far_as_was_allowed_and_then_told",
             "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows",
@@ -5118,10 +5168,14 @@
             "abigail-m52-wo-20261228:tests/test_worker.py#test_work_that_moved_is_not_begun_again",
             "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_was_stopped_from_outside_is_still_to_be_done",
             "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_a_task_that_was_cut_off_is_begun_again",
-            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_crashes_again_and_again_is_not_begun_for_ever"
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_crashes_again_and_again_is_not_begun_for_ever",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_release_starts_only_a_worker_that_was_running_and_still_authorised",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_an_unreadable_worker_is_not_recorded_as_stopped",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_chosen_action_is_not_admitted_after_the_pause"
           ],
-          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 to have finished work taken up again. No person reviewed the records one by one.",
-          "previous_record_digest": "774bc803c121a53230a6e94ba840448d7198fa3af27ff100d46e748983cb86f0"
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "909297fd4edf7b2b069186e3953a26ff29cb559a7b3c4984970a3fcd3b142f83"
         }
       ]
     }
@@ -5439,32 +5493,34 @@
     "id": "requirement-thinking-outlasts-session",
     "type": "Requirement",
     "name": "Thinking outlasts its session",
-    "description": "What was found SHALL be saved as it is found, with who found it, so that another session or model goes on from it after an interruption. A matter SHALL NOT be called finished while a step is open or something it is about has changed unseen.",
+    "description": "What was found SHALL be saved as it is found, with who found it, so that another session or model goes on from it after an interruption. A matter SHALL NOT be called finished while a step is open or something it is about has changed unseen. Ending a session because of an upgrade SHALL NOT mark the thinking or the task finished. What was still open stays open for a later session.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
-      "acceptance": "A session is killed after two of four steps, and another model finishes the other two.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "acceptance": "A session is killed after two of four steps, and another model finishes the other two. A session cut off for an upgrade is recorded as interrupted, and the task is not completed by that cut.",
       "evidence": [
         "abigail-m50-co-20261228:tests/test_cognition.py#test_partial_thinking_survives_an_interruption_and_a_change_of_model",
-        "abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#The live trial"
+        "abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#The live trial",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-d1d1eaf6d2a59ff86e430c17",
-          "change_digest": "2779e7e907179bff988e3f74d6d92c6e82f095ea51c4548b597f85a2c6d22256",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "author_claim": "Grok",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m50-co-20261228:tests/test_cognition.py#test_partial_thinking_survives_an_interruption_and_a_change_of_model",
-            "abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#The live trial"
+            "abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#The live trial",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion"
           ],
-          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "ee0b5d0d259df0dbd7707a250ca832ae26df9054d73a12eee14248dc19805cb8"
         }
       ]
     }
@@ -5510,34 +5566,40 @@
     "id": "requirement-priority-from-understanding",
     "type": "Requirement",
     "name": "What goes first follows understanding",
-    "description": "What Abigail does first SHALL be chosen from all that waits, whatever sort of work it is, by what is lost, and for whom, if it waits. It SHALL follow recorded facts, dependencies, changes and reasoned judgements, and SHALL change with them. Sort, repetition or newness alone SHALL NOT move anything forward, and no score SHALL be kept.",
+    "description": "What Abigail does first SHALL be chosen from all that waits, whatever sort of work it is, by what is lost, and for whom, if it waits. It SHALL follow recorded facts, dependencies, changes and reasoned judgements, and SHALL change with them. Sort, repetition or newness alone SHALL NOT move anything forward, and no score SHALL be kept. Whether work may run, whether it has been undertaken, whether its dependencies are met, and what should go first are distinct. Among work that is eligible, what goes first still follows understanding. Meeting a dependency SHALL NOT undertake a suggestion and SHALL NOT by itself put that suggestion first. No further approval gate is added.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
-      "acceptance": "A changed ground moves what rests on it forward. Saying something again does not. A comparison of a thought and a task moves those two and nothing else.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "acceptance": "A changed ground moves what rests on it forward. Saying something again does not. A comparison of a thought and a task moves those two and nothing else. Meeting what a suggestion waited for leaves it suggested. Meeting what an undertaken task waited for keeps the undertaking and makes that task eligible, without a new approval.",
       "evidence": [
         "abigail-m50-co-20261228:tests/test_cognition.py#test_what_goes_first_follows_changed_understanding_and_not_repetition",
         "abigail-m52-po-20261228:tests/test_pool.py#test_a_thought_can_be_put_before_a_task",
-        "abigail-m52-po-20261228:tests/test_pool.py#test_a_comparison_moves_the_two_it_is_about_and_nothing_else"
+        "abigail-m52-po-20261228:tests/test_pool.py#test_a_comparison_moves_the_two_it_is_about_and_nothing_else",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_ready_settles_the_wait_and_does_not_drop_the_undertaking"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-6c5e6abc8ef03431fb7ccc6c",
-          "change_digest": "1e695bade8e54134ba7af7e2387f6dd499c79a2fc6b70adfe69f235859e1a194",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
+          "author_claim": "Grok",
           "original_basis": "derived",
           "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m50-co-20261228:tests/test_cognition.py#test_what_goes_first_follows_changed_understanding_and_not_repetition",
             "abigail-m52-po-20261228:tests/test_pool.py#test_a_thought_can_be_put_before_a_task",
-            "abigail-m52-po-20261228:tests/test_pool.py#test_a_comparison_moves_the_two_it_is_about_and_nothing_else"
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_comparison_moves_the_two_it_is_about_and_nothing_else",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_ready_settles_the_wait_and_does_not_drop_the_undertaking"
           ],
-          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 for one order of cognitive work. No person reviewed the records one by one.",
-          "previous_record_digest": "5e94df5d233664ef3c5bf20b56c7ce0132bd6d72d19d7775dea723a55638a04f"
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "c5db7e1c453363cac180c0b1dca3615f252827481ccc2d554b3c09b11a15f291"
         }
       ]
     }
@@ -5618,36 +5680,42 @@
     "id": "requirement-nothing-waits-for-ever",
     "type": "Requirement",
     "name": "Nothing worthwhile waits for ever",
-    "description": "Work that others are repeatedly put ahead of SHALL be looked at again, and SHALL then be done next, rest until something named happens, be settled or be let go, with a reason. If nobody decides, it SHALL be done next in the end. A person who waits SHALL go first, but not without end while other work waits.",
+    "description": "Work that others are repeatedly put ahead of SHALL be looked at again, and SHALL then be done next, rest until something named happens, be settled or be let go, with a reason. If nobody decides, it SHALL be done next in the end. A person who waits SHALL go first, but not without end while other work waits. A suggestion that has not been undertaken SHALL NOT become work that must be done next merely because something it waited for has arrived or been withdrawn. Work that has been undertaken, and whose dependencies are met, becomes eligible and then follows this rule.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for one order of cognitive work, after Abigail was asked for her view.",
-      "acceptance": "In simulations with new conversations arriving all the time and nobody deciding, every matter is reached. A matter that was let go comes back when its grounds change.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "acceptance": "In simulations with new conversations arriving all the time and nobody decides, every matter is reached. A matter that was let go comes back when its grounds change. A suggestion whose wait has been met stays a suggestion. An undertaking remains when its dependency is met or withdrawn, and the undertaken work is then eligible.",
       "evidence": [
         "abigail-m52-po-20261228:tests/test_pool.py#test_nothing_is_put_off_for_ever_even_if_nobody_ever_decides",
         "abigail-m52-po-20261228:tests/test_pool.py#test_a_matter_that_was_decided_about_is_not_offered_until_its_grounds_change",
         "abigail-m52-po-20261228:tests/test_pool.py#test_what_nothing_takes_up_by_itself_is_looked_at_after_a_while",
-        "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#Nothing waits for ever."
+        "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#Nothing waits for ever.",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_lost_dependency_does_not_withdraw_the_undertaking"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-6c5e6abc8ef03431fb7ccc6c",
-          "change_digest": "1e695bade8e54134ba7af7e2387f6dd499c79a2fc6b70adfe69f235859e1a194",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "author_claim": "Grok",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for one order of cognitive work, after Abigail was asked for her view.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m52-po-20261228:tests/test_pool.py#test_nothing_is_put_off_for_ever_even_if_nobody_ever_decides",
             "abigail-m52-po-20261228:tests/test_pool.py#test_a_matter_that_was_decided_about_is_not_offered_until_its_grounds_change",
             "abigail-m52-po-20261228:tests/test_pool.py#test_what_nothing_takes_up_by_itself_is_looked_at_after_a_while",
-            "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#Nothing waits for ever."
+            "abigail-m52-mt-20261228:docs/meaning-and-thinking.md#Nothing waits for ever.",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_lost_dependency_does_not_withdraw_the_undertaking"
           ],
-          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 for one order of cognitive work. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "97aa6c28a66310a51cde4ece6b7de0c81e210e6ef35767720d16e67d9ace5136"
         }
       ]
     }
@@ -5733,32 +5801,38 @@
     "id": "requirement-order-can-be-read",
     "type": "Requirement",
     "name": "The order can be read",
-    "description": "A person SHALL be able to see all that waits in the order in which it would be taken up, with the reason for each, without a model, and why each session went first.",
+    "description": "A person SHALL be able to see all that waits in the order in which it would be taken up, with the reason for each, without a model, and why each session went first. The list SHALL show whether a task was only suggested or has been undertaken, including when it is also waiting. A dependency that has been met SHALL remain readable as history and SHALL NOT be shown as an open reason to wait.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for one order of cognitive work, after Abigail was asked for her view.",
-      "acceptance": "The list names a conversation and a thought together, each with its reason, and the log gives the same reasons afterwards.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
+      "acceptance": "The list names a conversation and a thought together, each with its reason, and the log gives the same reasons afterwards. A suggestion that is waiting is shown as not agreed yet. After the wait is met, the settled dependency can be read and is not an open blocker.",
       "evidence": [
         "abigail-m52-po-20261228:tests/test_pool.py#test_a_person_can_see_what_waits_and_why_and_set_what_is_told",
-        "abigail-m52-po-20261228:tests/test_pool.py#test_each_session_says_why_it_came_first_and_who_was_passed_over"
+        "abigail-m52-po-20261228:tests/test_pool.py#test_each_session_says_why_it_came_first_and_who_was_passed_over",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible",
+        "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_ready_settles_the_wait_and_does_not_drop_the_undertaking"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-6c5e6abc8ef03431fb7ccc6c",
-          "change_digest": "1e695bade8e54134ba7af7e2387f6dd499c79a2fc6b70adfe69f235859e1a194",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "author_claim": "Grok",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "Written by Claude Opus 5.6 from the cited report, document or tests, at the request of Graham on 28 December 2026 for one order of cognitive work, after Abigail was asked for her view.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-m52-po-20261228:tests/test_pool.py#test_a_person_can_see_what_waits_and_why_and_set_what_is_told",
-            "abigail-m52-po-20261228:tests/test_pool.py#test_each_session_says_why_it_came_first_and_who_was_passed_over"
+            "abigail-m52-po-20261228:tests/test_pool.py#test_each_session_says_why_it_came_first_and_who_was_passed_over",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_meeting_a_dependency_keeps_an_undertaking_and_makes_it_eligible",
+            "abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_ready_settles_the_wait_and_does_not_drop_the_undertaking"
           ],
-          "reviewer": "Claude Opus 5.6, at Graham's request of 28 December 2026 for one order of cognitive work. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "6295b1d595079eaacdff4879de41ba23fcec5bfc120b39c192e67cbcd3b272af"
         }
       ]
     }
@@ -6279,38 +6353,42 @@
     "id": "requirement-handover-of-execution",
     "type": "Requirement",
     "name": "Hand execution to the installation that continues",
-    "description": "A planned move SHALL transfer execution authority explicitly before the destination claims work. The handover SHALL survive a restart of both installations. The source SHALL NOT take the work back by the recovery statement. Recovery after loss of the original host SHALL be a separate statement by the person, and SHALL NOT be treated as proof that the original has stopped. Abigail SHALL NOT claim to fence a copy on a computer it cannot reach. Before the destination claims work, tasks SHALL follow the cognitive log from the recorded position. An external effect that has completed SHALL be claimed again and SHALL NOT be carried out again.",
+    "description": "A planned move SHALL transfer execution authority explicitly before the destination claims work. The handover SHALL survive a restart of both installations. The source SHALL NOT take the work back by the recovery statement. Recovery after loss of the original host SHALL be a separate statement by the person, and SHALL NOT be treated as proof that the original has stopped. Abigail SHALL NOT claim to fence a copy on a computer it cannot reach. Before the destination claims work, tasks SHALL follow the cognitive log from the recorded position. An external effect that has completed SHALL be claimed again and SHALL NOT be carried out again. Pausing background work, or recording where a working folder lives, SHALL NOT transfer execution authority and SHALL NOT be used as proof that work has stopped.",
     "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "acceptance": "After a successful move, a new process for each installation shows only the destination can claim pending work, and the destination's tasks are not behind the cognitive log. activate --recovery does not return the work to the source. A completed external effect is claimed and then not called again. If the move stops after the handover and before the destination is active, neither claims work.",
-      "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+      "acceptance": "After a successful move, a new process for each installation shows only the destination can claim pending work, and the destination's tasks are not behind the cognitive log. activate --recovery does not return the work to the source. A completed external effect is claimed and then not called again. If the move stops after the handover and before the destination is active, neither claims work. Checking a working folder does not change who may claim work. Release does not start a worker whose authority was withdrawn.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
       "evidence": [
         "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
         "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_neither_installation_claims_work_if_the_move_stops_after_the_handover",
         "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_the_worker_records_the_attempt_before_it_does_the_work",
         "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert tasks.open_tasks(LocalMind(dest.home)).behind() == 0",
-        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#If the command stops after the handover and before NAME is allowed to claim work, neither should claim work."
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#If the command stops after the handover and before NAME is allowed to claim work, neither should claim work.",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_validation_does_not_touch_the_folder_or_confer_authority",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_release_starts_only_a_worker_that_was_running_and_still_authorised"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
-          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
           "author_claim": "Grok",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "implemented",
-          "inference": "Inferred by Grok from the cited tests and notes of 31 December 2026. The tests use a synthetic mind. They do not exercise a live mind.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_a_move_hands_over_and_a_restart_lets_only_the_destination_claim_work",
             "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_neither_installation_claims_work_if_the_move_stops_after_the_handover",
             "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#test_the_worker_records_the_attempt_before_it_does_the_work",
             "abigail-portability-tests-20261231:knowledge/sources/abigail-portability-tests-20261231.txt#assert tasks.open_tasks(LocalMind(dest.home)).behind() == 0",
-            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#If the command stops after the handover and before NAME is allowed to claim work, neither should claim work."
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#If the command stops after the handover and before NAME is allowed to claim work, neither should claim work.",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_validation_does_not_touch_the_folder_or_confer_authority",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_release_starts_only_a_worker_that_was_running_and_still_authorised"
           ],
-          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "424a3bd7409bdabbb5d1c9d7082718b4f493dd9c171ddf309e50fbed6eb67f41"
         }
       ]
     }
@@ -6411,34 +6489,38 @@
     "id": "requirement-do-not-block-later-copies",
     "type": "Requirement",
     "name": "Do not block a later branch, seed or replica",
-    "description": "The persistence design SHALL NOT require a second journal or one database for every store. It SHALL NOT make independent branching, a mind begun from a prepared cognitive seed, an incremental backup or storage-independent replication impossible. This tranche SHALL NOT implement those operations.",
+    "description": "The persistence design SHALL NOT require a second journal or one database for every store. It SHALL NOT make independent branching, a mind begun from a prepared cognitive seed, an incremental backup or storage-independent replication impossible. This tranche SHALL NOT implement those operations. An installation-specific working-folder binding stays out of the checkpoint and is not a second journal. A pause for an upgrade is recorded in the existing worker state. Neither copies an external folder nor fences another computer, and neither requires a later branch, seed, incremental replay or storage-independent replica to replace the record logs.",
     "status": "planned",
     "metadata": {
       "basis": "derived",
-      "acceptance": "A checkpoint records the commit position of each authoritative log. Branching, seeding, incremental backup and continuous replication are absent, and nothing in the backup format requires them to replace the record logs.",
-      "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+      "acceptance": "A checkpoint records the commit position of each authoritative log. Branching, seeding, incremental backup and continuous replication are absent, and nothing in the backup format requires them to replace the record logs. The working-folder binding is excluded from the backup. Checking that binding does not create or copy the folder, and does not grant authority to claim work.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
       "evidence": [
         "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Incremental replay, a branch, a seed and a replica are not built here.",
         "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#The checkpoint records both positions, so a restore can catch the tasks up instead of guessing.",
-        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step."
+        "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step.",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_validation_does_not_touch_the_folder_or_confer_authority"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
-          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
           "author_claim": "Grok",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "planned",
-          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Incremental replay, a branch, a seed and a replica are not built here.",
             "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#The checkpoint records both positions, so a restore can catch the tasks up instead of guessing.",
-            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step."
+            "abigail-backup-migration-20261231:knowledge/sources/abigail-backup-migration-20261231.md#It does not branch a mind, start one from a seed, or keep two installations continuously in step.",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_validation_does_not_touch_the_folder_or_confer_authority"
           ],
-          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "db30959501d4540787da551e77b6e91a2bbd11bd9a3149c55a85284e30259e98"
         }
       ]
     }
@@ -6447,34 +6529,41 @@
     "id": "requirement-persistence-change-stays-replayable",
     "type": "Requirement",
     "name": "Keep a persistence change replayable",
-    "description": "A persistence-affecting capability SHALL name the historical record and operation formats it can read. Absent historical data SHALL keep an explicit meaning and SHALL NOT be stored as false, neutral or completed. A default SHALL be justified. A change of representation SHALL be distinguished from cognitive enrichment. Where older records must be filled in, the work SHALL record its progress, its completion and how it recovers, and SHALL say whether ordinary use is safe while coverage is partial. Authoritative cognitive enrichment SHALL be committed with its provenance, uncertainty and revision, so that a later replay reads that result instead of inferring it again.",
-    "status": "planned",
+    "description": "A persistence-affecting capability SHALL name the historical record and operation formats it can read. Absent historical data SHALL keep an explicit meaning and SHALL NOT be stored as false, neutral or completed. A default SHALL be justified. A change of representation SHALL be distinguished from cognitive enrichment. Where older records must be filled in, the work SHALL record its progress, its completion and how it recovers, and SHALL say whether ordinary use is safe while coverage is partial. Authoritative cognitive enrichment SHALL be committed with its provenance, uncertainty and revision, so that a later replay reads that result instead of inferring it again. A missing upgrade-pause record means no pause was recorded, not that work stopped or finished. A missing installation binding means this installation has not recorded a place, not that a place is empty or false. Neither record is a second cognitive journal.",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "acceptance": "A later persistence change names the formats it can read, the meaning of a missing older field, and any default and why. Missing evidence is not stored as false, neutral or completed. A new representation is distinguished from new understanding. Where older records must be filled in, progress, completion and recovery are recorded, and ordinary use says whether partial coverage is safe. Cognitive enrichment is committed with its provenance, uncertainty and revision.",
-      "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+      "acceptance": "A later persistence change names the formats it can read, the meaning of a missing older field, and any default and why. Missing evidence is not stored as false, neutral or completed. A new representation is distinguished from new understanding. Where older records must be filled in, progress, completion and recovery are recorded, and ordinary use says whether partial coverage is safe. Cognitive enrichment is committed with its provenance, uncertainty and revision. An unreadable worker is not stored as stopped. A stale path is not replaced by a created folder.",
+      "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
       "evidence": [
         "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Missing is not false, not neutral, and not done",
-        "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes."
+        "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes.",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_an_unreadable_worker_is_not_recorded_as_stopped",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_transported_profile_with_a_stale_path_fails_closed",
+        "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release"
       ],
       "provenance": [
         {
-          "proposal_id": "proposal-07269821a3b0b6459997fb6b",
-          "change_digest": "989f084f16f2101d1b8613210436f6e4e169f653380abd65fbd8afe6601d092e",
+          "proposal_id": "proposal-5e1688dadf75d134ea1a9630",
+          "change_digest": "85cbf4b2f290c76d51a5e107d4fe993090051531591c4dd57599e9d930404a32",
           "origin": "ai-inferred",
           "author_claim": "Grok",
-          "original_basis": "inferred",
-          "claimed_basis": "inferred",
+          "original_basis": "derived",
+          "claimed_basis": "derived",
           "original_status": "planned",
-          "inference": "Recorded as architectural direction for a later tranche. The cited notes say these operations are not built yet.",
+          "inference": "Refined in the consolidation tranche of 31 December 2026 from the synthetic tests named in the evidence. The previous sentences stay. The new sentences record distinctions those tests showed.",
           "evidence": [
             "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#Missing is not false, not neutral, and not done",
-            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes."
+            "abigail-persistence-inventory-20261231:knowledge/sources/abigail-persistence-inventory-20261231.md#A new representation is determined by the old bytes.",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_an_unreadable_worker_is_not_recorded_as_stopped",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_transported_profile_with_a_stale_path_fails_closed",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release"
           ],
-          "reviewer": "Grok, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Recorded for gellsmore-svg under the 31 December 2026 consolidation request to update the IOMR with the tested behaviour. No detached signature. The sentences were not read one by one by a person in this session.",
+          "previous_record_digest": "37f6f4ff3027f0d91ef0969e245efe4a0dad1cd6d2299c140e34483404d88afd"
         }
-      ]
+      ],
+      "gaps": "The upgrade-pause record and the installation binding treat absence as unrecorded, not as stopped, finished or as a path. Naming every historical format, justifying every default, and replaying cognitive enrichment across the whole mind remain open. This tranche does not migrate older cognitive records."
     }
   }
 ]
