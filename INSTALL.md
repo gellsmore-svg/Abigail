@@ -10,14 +10,14 @@ You need 64-bit Linux, WSL or Windows 10 or later, and one AI host already signe
 It is released in [Noah](https://github.com/gellsmore-svg/Noah/releases):
 
 ```bash
-gh release download digital-mind-0.8.3 -R gellsmore-svg/Noah -p '*linux-x64.tar.gz' -p SHA256SUMS      # Linux and WSL
-gh release download digital-mind-0.8.3 -R gellsmore-svg/Noah -p '*windows-x64.zip' -p SHA256SUMS       # Windows
+gh release download digital-mind-0.8.4 -R gellsmore-svg/Noah -p '*linux-x64.tar.gz' -p SHA256SUMS      # Linux and WSL
+gh release download digital-mind-0.8.4 -R gellsmore-svg/Noah -p '*windows-x64.zip' -p SHA256SUMS       # Windows
 sha256sum -c --ignore-missing SHA256SUMS                                                               # Linux and WSL
 ```
 
-In PowerShell, compare `Get-FileHash digital-mind-0.8.3-windows-x64.zip` with the line in `SHA256SUMS`.
+In PowerShell, compare `Get-FileHash digital-mind-0.8.4-windows-x64.zip` with the line in `SHA256SUMS`.
 
-0.8.3 is the version that is released. 0.8.4 is built and tested and is not released yet. In it a mind can be saved at one checkpoint, brought back unable to claim work, and handed to the installation that continues. An older backup still comes back. The
+0.8.4 is the version that is released. 0.8.5 is built and tested and is not released yet. In it an upgrade pauses background work only when that pause is durably recorded and the worker is shown to have stopped, and it does not start the worker again unless that restart is known to be safe. A mind can still be saved at one checkpoint, brought back unable to claim work, and handed to the installation that continues. An older backup still comes back. The
 [report](evidence/2026-12-28-m50/REPORT.md#bringing-a-mind-to-this-version) says how a mind goes to it and back, and [Noa](https://github.com/gellsmore-svg/Noa/tree/main/distribution) how to build it.
 
 ## Install and begin

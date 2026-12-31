@@ -1,0 +1,81 @@
+{
+  "title": "A running worker comes back after an upgrade even when its exchange pause is on",
+  "changes": [
+    {
+      "op": "capture_source",
+      "alias": "abigail-upgrade-restart-20261231",
+      "path": "tests/test_upgrade_continuity.py",
+      "ref": "db17c404566f435e7d1db811dfbba3cac9febfd2f7b01f4450f084c15a55f6dc"
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-upgrade-leaves-a-usable-version",
+      "patch": {
+        "description": "Before a new version is used, every mind SHALL be saved and a copy of each SHALL be opened with it. After the switch every mind SHALL be made ready and read again. A failure before or after the switch, or an interruption, SHALL end with a usable version and every mind, and SHALL be reported as a failure. Going back SHALL be refused where the earlier version could not read the minds. Background cognitive work SHALL be held by a durable pause before that work may be started again. An unreadable or indeterminate worker SHALL NOT be recorded as stopped, and a second pause SHALL NOT replace the settings recorded first. Work that was open SHALL be recorded. A session cut off for the pause SHALL NOT be recorded as finished. Starting again SHALL happen only after the working folder has been checked, and only for a worker that was already on, was running before the upgrade pause, and is still allowed to claim work. The exchange pause is a setting that SHALL be restored, and it SHALL NOT by itself withhold that restart. A failed check SHALL leave the pause in place. Clearing the pause SHALL put the previous settings back and SHALL NOT start the worker. Pausing SHALL NOT grant or transfer the authority to claim work. A checkpoint from the version just left SHALL remain readable. An incompatible older checkpoint SHALL still be refused and SHALL change nothing. A pause that returns without positively showing that the worker has stopped SHALL NOT be treated as quiescence, and the upgrade SHALL NOT proceed. Missing, malformed or indeterminate status SHALL be distinguished from a version that has no pause command. The pause record SHALL be written before settings or processes change, and a later recovery SHALL NOT replace that record's identity, the earlier settings or the first observation. The execution lock SHALL be held before the journal lock while the pause is recorded and while work is admitted, so a claim or an answer cannot begin after the barrier is written. A session whose lock is still held SHALL NOT be marked finished and SHALL NOT be replayed as though its external effects had not happened. A restart that was begun and not shown to have finished SHALL NOT be started again. Where a safe restart cannot be established, the pause SHALL remain and the unresolved condition SHALL be reported. Where cognitive sessions can be read, an open session is uncertain and blocks release. The absence of a cognitive store SHALL NOT be recorded as those sessions having stopped, and SHALL NOT by itself block release.",
+        "metadata": {
+          "acceptance": "Damaged, faulty, unfit, older and half-downloaded versions are refused. A mind that cannot be made ready, or is damaged, after the switch brings the earlier version and the mind back. An upgrade killed before or during the switch is ended by the next command. An unreadable worker is not recorded as stopped. A session cut off by the pause is not a completed task, and new background work is not admitted while the pause holds. Release starts the worker only when it was running, switched on, and still authorised. A worker that was running while its exchange pause was on is started again, and that pause stays on. A missing working folder keeps the pause and creates nothing. Clearing the pause does not start the worker. A copy of the version just left opens. A checkpoint from an incompatible older version is refused and changes nothing. A successful pause that reports an indeterminate or incomplete state does not change the software and does not say the worker stopped. A failed release, and a version that cannot lift the pause, leave the worker paused and do not start it; the software may still go back. Recovery after a kill keeps the original pause record and does not start the worker twice. The pause is recorded under the execution lock before the journal lock. A claim after that write is refused, and an answer is not sent. A live session lock is not marked finished.",
+          "evidence": [
+            "abigail-m40-report-20261225:evidence/2026-12-25-m40/REPORT.md#What the package was put through",
+            "abigail-m41-report-20261227:evidence/2026-12-27-m41/REPORT.md#The findings on installing, from M4.0",
+            "abigail-m41-install-20261227:INSTALL.md#Upgrade, go back, remove",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_an_unreadable_worker_is_not_recorded_as_stopped",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_chosen_action_is_not_admitted_after_the_pause",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_release_starts_only_a_worker_that_was_running_and_still_authorised",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_failed_binding_keeps_the_pause",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_release",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_the_pause_is_recorded_under_the_execution_lock_before_the_journal",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_claim_cannot_be_allowed_after_the_barrier_is_written",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_an_answer_is_not_sent_after_the_pause",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_live_session_is_not_marked_finished_or_started_again",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_second_pause_keeps_the_original_record",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_restart_is_not_attempted_twice",
+            "noa-upgrade-pause-20261231:knowledge/sources/noa-upgrade-pause-20261231.txt#test_an_indeterminate_pause_is_not_quiescence",
+            "noa-upgrade-pause-20261231:knowledge/sources/noa-upgrade-pause-20261231.txt#test_a_malformed_pause_is_not_quiescence",
+            "noa-upgrade-pause-20261231:knowledge/sources/noa-upgrade-pause-20261231.txt#test_a_failed_release_does_not_start_the_worker",
+            "noa-upgrade-pause-20261231:knowledge/sources/noa-upgrade-pause-20261231.txt#test_going_back_to_a_version_that_cannot_go_by_itself_says_so",
+            "noa-upgrade-recovery-20261231:knowledge/sources/noa-upgrade-recovery-20261231.txt#test_a_killed_upgrade_is_recovered_once",
+            "abigail-upgrade-restart-20261231:knowledge/sources/abigail-upgrade-restart-20261231.txt#test_a_running_worker_that_was_paused_is_started_again_still_paused"
+          ],
+          "inference": "Refined again on 31 December 2026 from the corrective tranche. The earlier sentences stay. The added sentences are distinctions the named tests demonstrated. A status here is that demonstrated behaviour. Corrected on 31 December 2026 after a packaged rehearsal showed a running worker whose exchange pause was on was left stopped. That pause is a setting and is restored. It is not the upgrade pause. The named test shows the worker is started again and the setting stays."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-own-work-is-bounded",
+      "patch": {
+        "description": "Abigail SHALL record work that it undertakes, and SHALL carry it out by itself only within a number of sessions that the person set, or without a limit if they said so. It is none unless they change it. Work that was left half done SHALL go on when a stop or a crash ended the session, though not for ever if it crashes each time. An upgrade SHALL interrupt an open session without recording the work as finished. That work SHALL go on only when the worker was already on, was running before the upgrade pause, and is still allowed to claim work. The exchange pause is restored and SHALL NOT by itself withhold that restart. An unreadable worker SHALL NOT be taken as proof that the work has stopped. Pausing the worker SHALL NOT grant that authority. Work that was done SHALL NOT be begun again unless something that it rests on has changed. A restart that was begun and not shown to have finished SHALL NOT be attempted again. Work whose session lock is still held SHALL NOT be marked finished and SHALL NOT be begun again as though it had not had an external effect.",
+        "metadata": {
+          "evidence": [
+            "abigail-m42-worker-tests-20261227:tests/test_worker.py#test_work_of_her_own_is_done_only_as_far_as_was_allowed_and_then_told",
+            "abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_a_task_that_came_of_no_conversation_is_carried_out_too",
+            "abigail-m52-po-20261228:tests/test_pool.py#test_work_that_a_host_left_half_done_goes_on",
+            "abigail-m52-wo-20261228:tests/test_worker.py#test_work_that_moved_is_not_begun_again",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_was_stopped_from_outside_is_still_to_be_done",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_a_task_that_was_cut_off_is_begun_again",
+            "abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_crashes_again_and_again_is_not_begun_for_ever",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_cut_off_session_is_not_completion",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_release_starts_only_a_worker_that_was_running_and_still_authorised",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_an_unreadable_worker_is_not_recorded_as_stopped",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_chosen_action_is_not_admitted_after_the_pause",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_restart_is_not_attempted_twice",
+            "abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_live_session_is_not_marked_finished_or_started_again",
+            "abigail-upgrade-restart-20261231:knowledge/sources/abigail-upgrade-restart-20261231.txt#test_a_running_worker_that_was_paused_is_started_again_still_paused"
+          ],
+          "inference": "Refined again on 31 December 2026 from the corrective tranche. The earlier sentences stay. The added sentences are distinctions the named tests demonstrated. A status here is that demonstrated behaviour. Corrected on 31 December 2026 after a packaged rehearsal showed a running worker whose exchange pause was on was left stopped. That pause is a setting and is restored. It is not the upgrade pause. The named test shows the worker is started again and the setting stays."
+        }
+      }
+    }
+  ],
+  "base_revision": "386c8e5caac466969e2ec16224fd5ec224a877766a2927fb1fee801e9469fb1e",
+  "origin": "ai-inferred",
+  "author": "Grok",
+  "state": "rejected",
+  "id": "proposal-ec56712e134c0e8ba742b5fe",
+  "rejection": {
+    "reason": "The capture was not formed as source metadata plus the file bytes, so the proposal could not be validated.",
+    "authority": "caller-withdrawal; not a human review attestation"
+  }
+}

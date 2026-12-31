@@ -365,3 +365,17 @@ This is the only independent list. Refer to a question by its ID.
 - Blocks: requirement-thinking-is-allowed
 - Resolution: unresolved
 - Evidence: abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#What it cost
+
+## OQ-027
+
+- ID: OQ-027
+- Question: Should a suggestion be undertaken automatically once the evidence it was waiting for has arrived?
+- Context: Issue 42 showed a task presented as waiting that had only been suggested. Presentation, the ready step and dependency settlement were corrected so a suggestion stays a suggestion and an existing undertaking is kept. Automatically undertaking that suggestion when the evidence arrives was not built. Abigail's own later undertaking of such work remains her judgement under pertinence, not a new approval gate.
+- Raised by: Consolidation tranche of 31 December 2026
+- Date raised: 2026-12-31
+- Status: open
+- Risk Level: Medium
+- Owner: Graham
+- Blocks: None
+- Resolution: unresolved
+- Evidence: abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_suggestion_that_waits_is_not_presented_as_undertaken

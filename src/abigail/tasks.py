@@ -18,7 +18,7 @@ import json
 import os
 import re
 import threading
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import replace
 from importlib import import_module
 from pathlib import Path
@@ -815,12 +815,36 @@ class Tasks:
                         "Say what it waits for: tasks in waits_for, or what has to be known in awaits."
                     )
             elif change == "ready":
-                for rel in self._active(
-                    "depends_on", task
-                ):  # what it waited for has happened in another way, or no longer matters to it
+                # Settling a wait retires that wait. It does not undertake the task and it does not drop an undertaking.
+                # Evidence settles only the condition whose subject it names. The others stay open, and the task stays
+                # waiting. An explicit ready still retires a dependency that has not been realised. With no evidence,
+                # a condition is not treated as settled.
+                cited: set[str] = set()
+                for text in self._evidence(evidence, visible):
+                    with suppress(ValueError):
+                        parsed = refs.parse(text)
+                        cited.update((parsed.id, str(parsed), str(parsed.thing)))
+                waiting = [
+                    row
+                    for row in self.held["conditions"].values()
+                    if row.get("task_id") == task and row.get("status") == "waiting"
+                ]
+                cancelled: set[str] = set()
+                for row in waiting:
+                    ref = (row.get("when") or {}).get("ref")
+                    named = bool(ref) and ref in cited
+                    if ref and not named:
+                        with suppress(ValueError):
+                            parsed = refs.parse(str(ref))
+                            named = parsed.id in cited or str(parsed.thing) in cited
+                    if named:
+                        engine.cancel_condition(row["id"], because=because)
+                        cancelled.add(row["id"])
+                for rel in self._active("depends_on", task):
                     if self.held["realisations"].get(rel["target"], {}).get("status") != "realised":
                         engine.retire_relationship(rel["id"], reason=because)
-                self._assess(task, participant, because, self._evidence(evidence, visible))
+                if len(cancelled) == len(waiting):
+                    self._assess(task, participant, because, self._evidence(evidence, visible))
             else:  # not needed
                 if participant == ME and others:
                     raise ValueError(
@@ -1346,6 +1370,13 @@ class Tasks:
             people.setdefault(
                 "undertaken by" if rel["kind"] == "undertaken_by" else "suggested to", []
             ).append(self._name(rel["target"]))
+        commitment = (
+            "undertaken"
+            if "undertaken by" in people
+            else "suggested"
+            if "suggested to" in people
+            else "none"
+        )
         needed = self._active("contributes_to_outcome", task)
         awaited = [
             row["when"]["name"] or f"an answer to {row['when']['ref']}"
@@ -1356,6 +1387,8 @@ class Tasks:
             "task": task,
             "what": card["task"]["statement"],
             "standing": self.standing(task),
+            "commitment": commitment,
+            "awaits_decision": commitment == "suggested",
             **people,
             "why": list(
                 dict.fromkeys(
@@ -1377,6 +1410,16 @@ class Tasks:
                 if not dep["met"]
             ],
             "awaits": awaited,
+            "settled": [
+                {"status": row["status"], "when": row.get("when")}
+                for row in held["conditions"].values()
+                if row.get("task_id") == task and row.get("status") in ("met", "cancelled")
+            ],
+            "settled_dependencies": [
+                {"task": dep["task_id"], "what": held["tasks"][dep["task_id"]]["statement"]}
+                for dep in card["dependencies"]
+                if dep.get("met") and dep.get("task_id") in held["tasks"]
+            ],
             "came_from": "; ".join(self.arose_from(task)),
             "reconsider_because": self.why_in_question(task)
             or [note["because"] for note in card["reconsiderations"]],

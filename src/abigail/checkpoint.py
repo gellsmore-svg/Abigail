@@ -41,7 +41,15 @@ EXCLUSIONS = (
         "class": "recoverable-external",
         "why": "The inbox, outbox and receipts live outside the mind. What was taken in is in the record log. A file that is still only in the inbox is not in the archive.",
     },
+    {
+        "path": "exchange-bindings.json",
+        "class": "machine-specific",
+        "why": "Where this installation keeps a working folder. Another computer has its own, and a copy does not move the folder.",
+    },
 )
+
+# A checkpoint from the release that this build can still open. The format and the suppliers are still checked.
+PRIOR = ("0.8.4",)
 
 AUTHORITATIVE = {
     "log/records.jsonl": "cognitive record log",
@@ -85,6 +93,8 @@ def included(path: Path, home: Path) -> bool:
     ):
         return False
     if path.name == "checkpoint.json" or path.name.endswith(".partial"):
+        return False
+    if path.name == "exchange-bindings.json":
         return False
     return True
 
@@ -262,9 +272,10 @@ def check(root: Path, described: dict, *, suppliers_here: dict[str, str], versio
     """Refuse a checkpoint this build should not restore. The mind on disk is not changed here."""
     if described.get("format") != FORMAT:
         raise ValueError("This backup's checkpoint is not a format this version of Abigail reads.")
-    if described.get("abigail") != version:
+    saved = described.get("abigail")
+    if saved != version and saved not in PRIOR:
         raise ValueError(
-            f"This backup is from Abigail {described.get('abigail')}, and this installation is {version}. "
+            f"This backup is from Abigail {saved}, and this installation is {version}. "
             "A mind is restored onto the same version. Nothing was changed."
         )
     named = described.get("suppliers") or {}
