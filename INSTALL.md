@@ -10,22 +10,21 @@ You need 64-bit Linux, WSL or Windows 10 or later, and one AI host already signe
 It is released in [Noah](https://github.com/gellsmore-svg/Noah/releases):
 
 ```bash
-gh release download digital-mind-0.8.4 -R gellsmore-svg/Noah -p '*linux-x64.tar.gz' -p SHA256SUMS      # Linux and WSL
-gh release download digital-mind-0.8.4 -R gellsmore-svg/Noah -p '*windows-x64.zip' -p SHA256SUMS       # Windows
-sha256sum -c --ignore-missing SHA256SUMS                                                               # Linux and WSL
+gh release download -R gellsmore-svg/Noah -p '*linux-x64.tar.gz' -p SHA256SUMS      # Linux and WSL
+gh release download -R gellsmore-svg/Noah -p '*windows-x64.zip' -p SHA256SUMS       # Windows
+sha256sum -c --ignore-missing SHA256SUMS                                            # Linux and WSL
 ```
 
-In PowerShell, compare `Get-FileHash digital-mind-0.8.4-windows-x64.zip` with the line in `SHA256SUMS`.
+Do this in an empty folder. It gets the latest version. [The list of releases](https://github.com/gellsmore-svg/Noah/releases) says what each one adds. In PowerShell, compare `Get-FileHash` of the zip file with its line in `SHA256SUMS`.
 
-0.8.4 is the version that is released. 0.8.5 is built and tested and is not released yet. In it an upgrade pauses background work only when that pause is durably recorded and the worker is shown to have stopped, and it does not start the worker again unless that restart is known to be safe. A mind can still be saved at one checkpoint, brought back unable to claim work, and handed to the installation that continues. An older backup still comes back. The
-[report](evidence/2026-12-28-m50/REPORT.md#bringing-a-mind-to-this-version) says how a mind goes to it and back, and [Noa](https://github.com/gellsmore-svg/Noa/tree/main/distribution) how to build it.
+The [report](evidence/2026-12-28-m50/REPORT.md#bringing-a-mind-to-this-version) says how a mind goes to a newer version and back, and [Noa](https://github.com/gellsmore-svg/Noa/tree/main/distribution) how to build the package.
 
 ## Install and begin
 
 **Linux and WSL**
 
 ```bash
-tar xzf digital-mind-0.7.0-linux-x64.tar.gz && ./digital-mind-0.7.0/install.sh
+tar xzf digital-mind-*-linux-x64.tar.gz && ./digital-mind-*/install.sh
 ```
 
 **Windows:** unpack the zip file and run `install.cmd` in its folder.
@@ -44,12 +43,12 @@ takes you through the first quarter of an hour. It is also in the package.
 
 ## Use it without installing
 
-Unpack the package into a folder of its own, for example on a memory stick, and run the commands that are in it:
+Unpack the package into a folder of its own, for example on a memory stick, go into the folder `digital-mind-…` that this makes, and run the commands that are in it:
 
 ```bash
-./digital-mind-0.7.0/digital-mind portable      # Windows: digital-mind-0.7.0\digital-mind portable
-./digital-mind-0.7.0/abigail new personal --domain "What this mind may remember" --participant "Your name"
-./digital-mind-0.7.0/noah
+./digital-mind portable      # Windows: .\digital-mind portable
+./abigail new personal --domain "What this mind may remember" --participant "Your name"
+./noah
 ```
 
 `portable` checks the package and makes `digital-mind-data` beside it, where the minds of this folder are kept. Nothing is installed, and your home folder and PATH stay as they are. Move the folder that
@@ -72,7 +71,7 @@ After the switch each real mind is made ready and read again. If one of them can
 what was in its place is kept in `~/.abigail/set-aside`.
 
 **If you already have Abigail from an earlier installation,** install the package. It finds your mind, saves it and carries it over. Then take
-`~/.abigail/venv` off your PATH, so that `abigail` means the new one. Check with `abigail --version`, which should say 0.7.0.
+`~/.abigail/venv` off your PATH, so that `abigail` means the new one. Check with `abigail --version`, which should say the version that you installed.
 
 ## Which systems and hosts
 
