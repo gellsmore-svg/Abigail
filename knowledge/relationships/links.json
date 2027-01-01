@@ -2056,5 +2056,33 @@
     "to": "model-extend-what-is-stored",
     "rationale": "Constrains a later change to what is stored: replay reproduces a committed result, and missing evidence stays missing.",
     "id": "requirement-persistence-change-stays-replayable-specifies-model-extend-what-is-stored"
+  },
+  {
+    "id": "model-inspect-mind-at-terminal-serves-outcome-inspectable-understanding",
+    "type": "serves",
+    "from": "model-inspect-mind-at-terminal",
+    "to": "outcome-inspectable-understanding",
+    "rationale": "The terminal is a separate access route to inspect understanding."
+  },
+  {
+    "id": "model-inspect-mind-at-terminal-involves-actor-context-participant",
+    "type": "involves",
+    "from": "model-inspect-mind-at-terminal",
+    "to": "actor-context-participant",
+    "rationale": "The local operator asks to see the mind."
+  },
+  {
+    "id": "model-inspect-mind-at-terminal-involves-system-abigail",
+    "type": "involves",
+    "from": "model-inspect-mind-at-terminal",
+    "to": "system-abigail",
+    "rationale": "Abigail returns the selected mind's records."
+  },
+  {
+    "id": "requirement-local-cli-inspection-specifies-model-inspect-mind-at-terminal",
+    "type": "specifies",
+    "from": "requirement-local-cli-inspection",
+    "to": "model-inspect-mind-at-terminal",
+    "rationale": "Constrains terminal inspection without a model call or browser."
   }
 ]
