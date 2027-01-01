@@ -1,0 +1,555 @@
+{
+  "title": "Reconcile evidenced Abigail 0.8.5 requirements and model local CLI inspection",
+  "expected_revision": "1c2f8891c278d24431de96f0334e2cb85c7dd39105d0baa31a5bc2630e4f1da2",
+  "origin": "ai-inferred",
+  "author": "ChatGPT",
+  "changes": [
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "abigail-iomr-audit-20270101",
+        "path": "evidence/2027-01-01-iomr-audit/REPORT.md",
+        "ref": "e7eda42f08c9459ece9f199ffa700d6c73ac6e7cfdda823ab4f41e25881bb875"
+      },
+      "content": "# Bidirectional IOMR reconciliation \u2014 initial evidence review\n\n2027-01-01. Abigail 0.8.5; audited main 04da39bc785e6f9fda29a4d34345b0d7b30a4c6d. SCL main fd3be852d4271cf89b63326d9a4bc11095e39dec. Model revision 1c2f8891c278d24431de96f0334e2cb85c7dd39105d0baa31a5bc2630e4f1da2.\n\n## Scope and evidence\n\n172 records, 113 requirements (43 implemented, 40 partial, 30 planned). SCL validate_model: valid, complete, zero findings (27 questions). Its time result reports unrecorded_changes: true relative to transaction 21; investigate separately, do not rewrite history or assume model invalidity. Supplier checkouts use exact manifest pins.\n\nInitial runner PYTHONPATH omitted Abigail src; subprocesses and replays failed (470 passed, 78 failed, 2 skipped, 1 error). Corrected with absolute src/fixture and local pytest/ruff target. Complete rerun of python scripts/check.py --workers 8: 549 passed, 0 failed, 2 skipped, 0 errors, all five replays, two historical evidence checks and ruff passed. Skips: native Windows locking and optional live Ollama. No hosted model session, live web fetch or production mind exercised.\n\nSupplementary offline source assessment: created a fixture document, revised proximity, verified four dimensions stayed unknown, read the earlier revision and refused agreement-based and score-bearing assessments. Passed. This establishes deterministic acceptance, not source judgement quality.\n\n## Forward review: all 30 planned requirements\n\nCandidate statuses; wording and acceptance unchanged. Partial denotes a demonstrated slice, not full coverage.\n\n| Requirement ID (prefix requirement-) | Candidate | Evidence / remaining gap |\n|---|---|---|\n| evidence-grounding | partial | tests/test_retention.py::test_attribution_is_optional_and_relayed_claims_keep_the_intermediary. Attribution, relay and unknown identity are retained. Full acceptance across all enquiry routes and evidence roles is not demonstrated in live use. |\n| intention-ownership | partial | tests/test_intent.py::test_exact_objects_links_about_links_and_negative_meanings. The explicit cognitive IOMR notebook represents attributed participant and organisation intents. Independently originated intents and ownership across ordinary interaction have not been fully exercised. |\n| cognitive-chronology | partial | tests/test_intent.py::test_split_and_reversible_reconciliation_preserve_history. Historical revisions and split/reconciliation persist. Uniform as-of-time navigation across all cognitive stores and providers is not demonstrated. |\n| autonomous-cognition | partial | tests/test_retention.py::test_automatic_retention_needs_no_approval_and_survives_a_fresh_process. Automatic retention and recall, and bounded background thinking, exist. Consistent relevance, non-repetition, CUV and autonomous cognitive-IOMR development across live providers remain incompletely evidenced. |\n| inference-not-authority | partial | tests/test_intent.py::test_canonical_layers_are_pinned_and_read_only. The notebook cannot modify canonical SCL; restricted research tools and operator-only authority exist. All ordinary and future external execution routes need full negative controls. |\n| context-boundary | partial | tests/test_meanings.py::test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay. Derived-graph disclosure filtering and notebook revocation exist. A mind still has one audience; per-participant authentication, privacy across all derivations and semantic leakage are not established. |\n| reflective-contribution | planned (retain) | Reflective enquiry exists; acceptance also calls for independent comparisons and restraint across participants and routes. Review the full comparative evidence. |\n| reciprocal-correction | partial | tests/test_retention.py::test_a_speaker_corrects_what_the_same_source_told_them. Attributable correction and history exist. Independent judgement following consequential correction and conflicting evidence is not fully shown in live dialogue. |\n| cognitive-purpose-coherence | planned (retain) | Cognitive IOMR and read-only governing model exist, but purpose alignment/retirement of autonomously originated intents are not established end-to-end. |\n| independent-pertinence | partial | tests/test_retention.py::test_optional_visible_attention_and_durable_inquiry. Visible attention, reasoned enquiry and persisted reconsideration exist. Fresh-case independent evaluation across all five dimensions and all attention routes remains incomplete. |\n| dialogic-pertinence | planned (retain) | Work preference and conversation exist, but reciprocal pertinence assessment lifecycle with disagreement is not evidenced. |\n| high-pertinence-human-enquiry | partial | tests/test_cognition.py::test_a_person_is_asked_only_after_the_work_was_done_and_sees_what_it_found. Work-before-asking is exercised. Independent evaluation of both qualitative judgements, timing, capacity and both restraint controls remains incomplete. |\n| semantic-intake | planned (retain) | Mahalath hooks and selective retrieval exist. Candidate extraction/submission on every input is not demonstrated. |\n| deferred-semantic-resolution | planned (retain) | Maturation jobs, enquiry deferral exist; pending semantic definition and subsequent resolution path need review. |\n| contextual-semantic-recognition | partial | tests/test_everyday.py::test_a_meaning_given_in_conversation_is_offered_when_the_term_returns. Recorded senses are offered on subsequent use. Uniform same-expression/different-sense and different-expression/same-sense resolution is not demonstrated across normal sessions. |\n| semantic-negotiation | planned (retain) | Contextual resolution and alternatives exist, but bounded reciprocal negotiation with Mahalath is not demonstrated. |\n| semantic-evolution | planned (retain) | Versioned meanings exist; governance/admission of candidate additions by Mahalath needs a separate audit. |\n| cuv-semantic-correspondence | planned (retain) | Graph exists; explicit many-to-many CUV-to-meaning correspondence is not established. |\n| semantic-revision-continuity | partial | tests/test_intent.py::test_semantic_reconsideration_and_old_revisions. Pinned meaning revisions and reconsideration are inspectable in an explicit notebook. General CUV-to-meaning continuity is unverified. |\n| semantic-intake-context | planned (retain) | Selective scopes and source grants exist; the specific occurrence-intake workflow is not established. |\n| semantic-evolution-reconsideration | partial | tests/test_maturation.py::test_reverse_transitive_reconsideration_history_and_restart. Explicit maturation follows dependent revisions and restarts. Automatic capture of every semantic evolution and integration with the current unified task pool are not demonstrated. |\n| harness-during-intervention | partial | tests/test_retention.py::test_native_inquiry_tool_contract_is_explicit_and_read_only_config_cannot_write. MCP contract exists; prior live trial evidence shows mediated calls. Broad normal-session evaluation of denied, irrelevant and unsupported opportunities remains incomplete. |\n| portable-quiet-worker | partial | tests/test_worker.py::test_a_host_that_stops_half_way_is_followed_by_one_that_goes_on_from_there. Worker retries and fallback are exercised. Complete live platform/host coverage and general foreground yielding remain unverified. |\n| quiet-work-integrity | partial | tests/test_intent.py::test_interruption_after_deborah_completion_defers_graph_until_resume. Explicit jobs defer and resume safely. Cross-route tests of every semantic trigger, current grant, idempotence and publication interruption are incomplete. |\n| position-commitment-authority-separation | planned (retain) | Model records no live evidence of commitment apart from position. Existing safeguards do not prove the three-way distinction. |\n| qualitative-pertinence | partial | tests/test_retention.py::test_optional_visible_attention_and_durable_inquiry. retention.py names five qualitative dimensions and native inquiry has reasoned selection. Independent comparison and consistent use across retention, attention and enquiry are not established. |\n| controlled-public-web | partial | tests/test_research_boundary.py::test_private_destinations_and_redirects_are_refused. M3.4 validates queries, destinations, schema and no-tools calls; offline replay passes. Live retrieval stopped on size bounds. End-to-end provider isolation, disclosure and live publication need validation; unattended worker does not invoke this path. |\n| source-assessment | implemented | tests/test_research_boundary.py::test_assessments_keep_dimensions_and_reject_agreement_and_scores. The specific acceptance passed in the supplementary offline assessment lifecycle check: all dimensions named, unknowns remain, score and agreement refused, revision increments and earlier revision readable. This is not proof of real-world assessment quality. |\n| evidence-provenance | partial | tests/test_research_cycle.py::test_cycle_discovers_shares_an_origin_and_reopens. Offline replay retains separate document, claim and passage records and shared origins. A claim links to the document containing retrieved_at rather than directly recording retrieval time; exact historical linkage and live evidence capture need verification. |\n| do-not-block-later-copies | planned (retain) | Checkpoint exclusions and handover are exercised. Non-blocking future design is not proof of independent branching, prepared seeding or replication. |\n\n## Reverse review: exposed and experimental capabilities\n\n| Implementation family | IOMR coverage and boundary |\n|---|---|\n| Everyday CLI, JSON views, local mind selection, semantics export | Partly covered by model-install-and-look-after-minds, model-explore-meaning and the Noah-specific model-look-around-and-answer. No explicit CLI inspection interaction or terminal contract. Propose a separate narrow CLI model. |\n| Local browser Noah | system-noah, model-look-around-and-answer and requirement-window-holds-nothing represent the local interface. No remote authenticated web access inferred. |\n| Foreground MCP/harness lifecycle | Existing harness models and requirements; distinguish fixture checks from real host use. |\n| Explicit cognitive IOMR, typed ontology, graph and reconciliation | Existing understanding and semantics requirements cover much; experimental commands need not be available in ordinary cognition. |\n| M3.4 public web | Existing model-question-led-research, system-public-web and research requirements represent this capability. Missing integration into the unattended task pool is a genuine gap. |\n| M3.2 cross-mind bridge | bridge_cli.py, bridge.py, tests/test_bridge.py and docs/m26-quickstart.md implement an explicit integration notebook. docs/memory-and-privacy.md says no command carries memories between minds; true of the ordinary supported route, misleading about all experimental code. No explicit scoped bridge interaction in model. Resolve intended experimental vs supported status before adding a contract. Do not weaken mind isolation. |\n| Task pool, exchange, backup, upgrade, recovery | Model covers these; independent seed/branch, incremental backup and replication are not present. |\n| Autonomous shell/engineering | No implementation or explicit requirement found. unattended.py deliberately disables shell, web and unrelated connectors. Model a permission-scoped separate execution route, not unrestricted shell in ordinary cognition. |\n| Remote conversation service | CLI wrappers, MCP and file exchange are present; no general remote conversational API is inferred. |\n\n## Scope of this proposal\n\nFirst reconciliation slice: evidence-supported planned-status corrections and a narrow local CLI inspection interaction. No runtime feature, supplier pin, existing acceptance wording, access or governance rule changed. Further review of all 43 implemented and 40 partial claims against full acceptance criteria, and of module/function-level reverse coverage, remains. Coverage labels are not a measure of delivered value.\n\n## Baseline index of every requirement\n\nExisting implemented/partial statuses and last cited evidence are retained, not independently asserted to be fully verified. Planned rows have the candidate review above.\n\n| ID (prefix requirement-) | Recorded | Proposed | Last recorded evidence |\n|---|---|---|---|\n| a-refusal-that-was-put-right-is-over | implemented | implemented | abigail-m55-xd-20261229:docs/exchange.md#is not listed any more |\n| a-task-can-be-read-whole | partial | partial | abigail-m54-mt-20261229:docs/meaning-and-thinking.md#It can be read whole. |\n| an-expectation-is-no-evidence | partial | partial | abigail-m52i-mt-20261228:docs/meaning-and-thinking.md#What is expected of somebody. |\n| answer-adds-what-is-needed | partial | partial | abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured |\n| answer-before-consolidation | partial | partial | abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What failed |\n| answer-is-what-came-of-it | implemented | implemented | abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows |\n| answer-what-was-taken-in-before | implemented | implemented | abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#One command |\n| attention-without-repetition | partial | partial | abigail-m37-navigation-tests-20261225:tests/test_navigation.py#test_a_conversation_is_given_each_thing_once_and_told_when_it_changes |\n| automatic-pertinent-retention | partial | partial | abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What was measured |\n| autonomous-cognition | planned | partial | abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition \u2014 settled |\n| boundaries-follow-everything | partial | partial | abigail-m421-report-20261227:evidence/2026-12-27-m421/REPORT.md#What could leave and should not have |\n| bounded-response-preparation | implemented | implemented | abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#What failed |\n| briefing-is-chosen | implemented | implemented | abigail-m42-exchange-20261227:docs/exchange.md#By itself |\n| catalogue-is-no-fence | implemented | implemented | abigail-m50-gr-20261228:tests/test_graph.py#test_the_catalogue_is_a_way_in_and_not_a_fence |\n| changes-since-somebody-was-here | implemented | implemented | abigail-m52i-co-20261228:tests/test_continuity.py#test_an_answer_says_how_much_else_changed_and_where_it_stands |\n| cognitive-chronology | planned | partial | abigail-vision:README.md#Vision |\n| cognitive-purpose-coherence | planned | planned | abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models |\n| concordance-and-substantiation | partial | partial | abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown |\n| context-boundary | planned | partial | abigail-m50-me-20261228:tests/test_meanings.py#test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay |\n| contextual-semantic-recognition | planned | partial | abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements |\n| controlled-public-web | planned | partial | abigail-m341-research:docs/m34-research.md#A non-search model call allows no tools. |\n| cuv-semantic-correspondence | planned | planned | abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#CUV system of record and configurable relational engine |\n| deferred-semantic-resolution | planned | planned | abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger |\n| developments-stand-in-the-folder | partial | partial | abigail-m52i-co-20261228:tests/test_continuity.py#test_nothing_is_written_there_if_nothing_is_to_be_told_unasked |\n| dialogic-pertinence | planned | planned | abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models |\n| dissonance-and-gap-enquiry | partial | partial | abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown |\n| distinct-contexts | partial | partial | abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch |\n| do-not-block-later-copies | planned | planned | abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_validation_does_not_touch_the_folder_or_confer_authority |\n| even-scrutiny | partial | partial | abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#The live trial |\n| evidence-grounding | planned | partial | abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook |\n| evidence-provenance | planned | partial | abigail-m341-replay:evidence/2026-12-20-m341/replay.json#supplied-fixture |\n| exact-evidence | implemented | implemented | abigail-m38-identity-tests-20261225:tests/test_identity_and_evidence.py#test_references_are_checked_with_their_owner_or_marked_unchecked |\n| exchange-attribution | implemented | implemented | abigail-m55-xg-20261229:src/abigail/data/exchange-guide.md#Never give Abigail |\n| exchange-goes-on-after-failures | partial | partial | abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_the_pause_is_recorded_under_the_execution_lock_before_the_journal |\n| exchange-is-evidence | implemented | implemented | abigail-m41-report-20261227:evidence/2026-12-27-m41/REPORT.md#The circle, live |\n| exchange-needs-no-service | implemented | implemented | abigail-m42-exchange-20261227:docs/exchange.md#By itself |\n| exchange-once | partial | partial | abigail-m41-report-20261227:evidence/2026-12-27-m41/REPORT.md#The circle, live |\n| exchange-survives-its-folder | implemented | implemented | abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_damaged_binding_does_not_fall_back_to_the_profile |\n| exchange-waits-without-a-model | implemented | implemented | abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#The live run on Windows |\n| explained-work | partial | partial | abigail-m38-tasks-20261225:docs/jethro-and-the-agenda.md#What a task says |\n| explicit-dissonance | partial | partial | abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#The live trial |\n| findings-go-where-they-are-used | partial | partial | abigail-m52i-co-20261228:tests/test_continuity.py#test_an_answer_says_how_much_else_changed_and_where_it_stands |\n| finished-work-comes-back | partial | partial | abigail-m54-ag-20261229:tests/test_taken_up_again.py#test_what_no_session_could_read_comes_back_once |\n| focused-inquiry-learning-and-deferral | partial | partial | abigail-agenda-results-20261224:evidence/2026-12-24-agenda/RESULTS.md#Limits |\n| frontier-harness-execution | partial | partial | abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch |\n| grounded-biblical-enquiry | partial | partial | abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown |\n| handover-of-execution | implemented | implemented | abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_damaged_binding_does_not_fall_back_to_the_profile |\n| harness-during-intervention | planned | partial | abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points |\n| harness-post-intervention | partial | partial | abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#Where the time went |\n| harness-pre-intervention | partial | partial | abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch |\n| high-pertinence-human-enquiry | planned | partial | abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions |\n| host-claims-are-exercised | partial | partial | abigail-m40-platforms-20261225:docs/platforms-and-hosts.md#Hosts |\n| hosts-share-one-contract | implemented | implemented | abigail-m42-report-20261227:evidence/2026-12-27-m42/REPORT.md#Codex on native Windows |\n| independent-minds | implemented | implemented | abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_copy_brought_back_is_the_same_mind_and_a_new_one_is_not |\n| independent-pertinence | planned | partial | m28-abigail-native-inquiry:tests/test_retention.py#L309 |\n| indexed-mind | implemented | implemented | abigail-m37-log-tests-20261225:tests/test_mind_log.py#def test_ |\n| inference-not-authority | planned | partial | abigail-m34-research:docs/m34-research.md#Residual risk |\n| inspectable-research-position | partial | partial | abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown |\n| install-from-one-download | implemented | implemented | abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_sealed_supplier_needs_no_git_and_notices_a_change |\n| intention-ownership | planned | partial | abigail-vision:README.md#Vision |\n| interruption-made-good | implemented | implemented | abigail-m38-identity-tests-20261225:tests/test_identity_and_evidence.py#test_a_mind_put_back_to_an_earlier_state_is_compared_and_not_replayed |\n| limits-are-choices | implemented | implemented | abigail-m51-ex-20261228:docs/exchange.md#None of the four limits a day |\n| navigable-understanding | partial | partial | abigail-m38-report-20261225:evidence/2026-12-25-m38/REPORT.md#Noah |\n| no-silent-loss | implemented | implemented | abigail-m37-control-tests-20261225:tests/test_controls.py#test_a_full_disk_is_reported_and_leaves_the_mind_as_it_was |\n| nothing-waits-for-ever | implemented | implemented | abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_signed_out_host_gives_way_and_an_interrupted_task_stays_eligible |\n| one-account-of-what-came-of-the-work | implemented | implemented | abigail-m52i-di-20261228:tests/test_digest.py#test_what_came_of_the_work_stays_when_the_journal_does_not |\n| one-command-to-begin | implemented | implemented | abigail-m421-exchange-20261227:docs/exchange.md#By itself |\n| one-mind | partial | partial | abigail-everyday-results-20261224:evidence/2026-12-24-everyday/RESULTS.md#What to watch |\n| order-can-be-read | implemented | implemented | abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_ready_settles_only_the_condition_the_evidence_names |\n| own-work-is-bounded | implemented | implemented | abigail-upgrade-restart-20261231:knowledge/sources/abigail-upgrade-restart-20261231.txt#test_a_running_worker_that_was_paused_is_started_again_still_paused |\n| persistence-change-stays-replayable | partial | partial | noa-upgrade-recovery-20261231:knowledge/sources/noa-upgrade-recovery-20261231.txt#test_a_killed_upgrade_is_recovered_once |\n| person-controls-memory | partial | partial | abigail-controls-tests-20261225:tests/test_controls.py#test_withdrawing_stops_every_use_and_shows_what_leaned_on_it |\n| portable-mind | implemented | implemented | abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_damaged_binding_does_not_fall_back_to_the_profile |\n| portable-quiet-worker | planned | partial | abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work |\n| position-as-evolving-reasoning | partial | partial | abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown |\n| position-commitment-authority-separation | planned | planned | abigail-commitment-inquiry-owner-20261209:design-work/initial-product-iomr/COMMITMENT-AND-INQUIRY-20261209.md#Owner clarification |\n| priority-from-understanding | implemented | implemented | abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_signed_out_host_gives_way_and_an_interrupted_task_stays_eligible |\n| qualitative-pertinence | planned | partial | abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures |\n| question-is-not-task | implemented | implemented | abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_withdrawn_evidence_does_not_drop_the_undertaking |\n| question-led-research | partial | partial | abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown |\n| quiet-work-integrity | planned | partial | abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook |\n| realisation-reconsidered | partial | partial | abigail-m38-identity-tests-20261225:tests/test_identity_and_evidence.py#test_what_was_enough_is_asked_again_for_a_purpose_added_later |\n| recipient-understanding-evidence | partial | partial | abigail-m36-report-20261225:evidence/2026-12-24-m36/REPORT.md#By priority |\n| reciprocal-correction | planned | partial | abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation \u2014 cross-document understanding |\n| reference-goes-to-its-own-mind | implemented | implemented | abigail-m40-report-20261225:evidence/2026-12-25-m40/REPORT.md#Defects found by running it, and corrected |\n| reflective-contribution | planned | planned | abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation |\n| relationships-have-meaning | implemented | implemented | abigail-m50-gr-20261228:tests/test_graph.py#test_a_relationship_can_be_about_a_relationship_and_a_change_is_followed_through_both |\n| reports-of-behaviour | implemented | implemented | abigail-m40-minds-tests-20261225:tests/test_minds.py#test_a_report_is_about_abigail_and_carries_nothing_from_the_mind |\n| research-reconsideration | partial | partial | abigail-m35-results-20261224:evidence/2026-12-24-m35/RESULTS.md#What was shown |\n| revisable-understanding | partial | partial | abigail-m50-gr-20261228:tests/test_graph.py#test_a_corrected_memory_shows_which_relationships_were_said_of_it_as_it_was |\n| same-promises-on-each-platform | implemented | implemented | abigail-m40-windows-tests-20261225:tests/test_windows.py#test_no_write_is_lost_between_processes_while_others_read |\n| semantic-evolution | planned | planned | abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Importance, urgency and semantic evolution |\n| semantic-evolution-reconsideration | planned | partial | abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger |\n| semantic-intake | planned | planned | abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Candidate expression intake |\n| semantic-intake-context | planned | planned | abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review |\n| semantic-negotiation | planned | planned | abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Importance, urgency and semantic evolution |\n| semantic-revision-continuity | planned | partial | abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup |\n| settled-matters-leave-the-queue | implemented | implemented | abigail-m52-ta-20261228:tests/test_tasks.py#test_finished_work_is_not_asked_about_again_because_something_agrees_with_it |\n| situational-recall | partial | partial | abigail-controls-tests-20261225:tests/test_controls.py#test_a_memory_comes_to_mind_for_the_situation_it_was_kept_for |\n| source-assessment | planned | implemented | abigail-m34-research:docs/m34-research.md#Enforced boundary |\n| suggestion-not-commitment | partial | partial | abigail-task-lifecycle-20261231:tests/test_task_lifecycle.py#test_a_signed_out_host_gives_way_and_an_interrupted_task_stays_eligible |\n| task-identity | implemented | implemented | abigail-m38-identity-tests-20261225:tests/test_identity_and_evidence.py#test_other_words_do_not_make_another_task |\n| thinking-is-allowed | implemented | implemented | abigail-m51-wo-20261228:tests/test_worker.py#test_her_own_work_pauses_when_it_keeps_failing_and_the_host_is_not_to_blame |\n| thinking-outlasts-session | implemented | implemented | abigail-upgrade-continuity-20261231:tests/test_upgrade_continuity.py#test_a_live_session_is_not_marked_finished_or_started_again |\n| true-self-description | implemented | implemented | abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#The live trial |\n| upgrade-leaves-a-usable-version | implemented | implemented | abigail-upgrade-restart-20261231:knowledge/sources/abigail-upgrade-restart-20261231.txt#test_a_running_worker_that_was_paused_is_started_again_still_paused |\n| use-without-installing | implemented | implemented | abigail-m41-report-20261227:evidence/2026-12-27-m41/REPORT.md#The findings on installing, from M4.0 |\n| waiting-questions | partial | partial | abigail-agenda-results-20261224:evidence/2026-12-24-agenda/RESULTS.md#The waiting questions: results |\n| what-became-of-a-development | implemented | implemented | abigail-m52i-ex-20261228:docs/exchange.md#What became of a development |\n| what-rests-on-a-change-is-named | implemented | implemented | abigail-m52i-mt-20261228:docs/meaning-and-thinking.md#What rests on what was put otherwise. |\n| window-holds-nothing | partial | partial | abigail-m38-view-tests-20261225:tests/test_view.py#test_the_command_answers_line_by_line_and_refuses_plainly |\n| work-before-asking | partial | partial | abigail-m50-rep-20261228:evidence/2026-12-28-m50/REPORT.md#The live trial |\n| work-does-not-go-round | implemented | implemented | abigail-m53-ag-20261228:tests/test_taken_up_again.py#test_what_a_person_puts_right_is_never_taken_for_her_own_change |\n\n## Next engineering increments\n\n1. Complete acceptance-level review of remaining claims, and evaluate stable code-to-requirement markers that distinguish full/partial fulfilment, supporting infrastructure and verification.\n2. Mature explicit public research against real sources on a disposable mind and integrate a distinct permission-bounded operation into the existing work pool.\n3. Define separately authorised, isolated engineering execution with no production mind writes, observable bounded experiment results and candidate upgrades separate from deployment.\n"
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-test-retention-20270101",
+        "path": "tests/test_retention.py",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-evidence-grounding",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation \u2014 cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
+            "abigail-m26-native-trial:evidence/2026-12-10-m26/recall-cases.json#L2",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Optional personal attribution \u2014 owner clarification",
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_attribution_is_optional_and_relayed_claims_keep_the_intermediary",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Attribution, relay and unknown identity are retained. Full acceptance across all enquiry routes and evidence roles is not demonstrated in live use."
+        }
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-test-intent-20270101",
+        "path": "tests/test_intent.py",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-intention-ownership",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation \u2014 cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_exact_objects_links_about_links_and_negative_meanings",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "The explicit cognitive IOMR notebook represents attributed participant and organisation intents. Independently originated intents and ownership across ordinary interaction have not been fully exercised."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-cognitive-chronology",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation \u2014 cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_split_and_reversible_reconciliation_preserve_history",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Historical revisions and split/reconciliation persist. Uniform as-of-time navigation across all cognitive stores and providers is not demonstrated."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-autonomous-cognition",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation \u2014 cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition \u2014 settled",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_automatic_retention_needs_no_approval_and_survives_a_fresh_process",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Automatic retention and recall, and bounded background thinking, exist. Consistent relevance, non-repetition, CUV and autonomous cognitive-IOMR development across live providers remain incompletely evidenced."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-inference-not-authority",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation \u2014 cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-m34-research:docs/m34-research.md#Residual risk",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_canonical_layers_are_pinned_and_read_only",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "The notebook cannot modify canonical SCL; restricted research tools and operator-only authority exist. All ordinary and future external execution routes need full negative controls."
+        }
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-test-meanings-20270101",
+        "path": "tests/test_meanings.py",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-context-boundary",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation \u2014 cross-document understanding",
+            "abigail-vision:README.md#Vision",
+            "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Cross-cutting constraints",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-m50-me-20261228:tests/test_meanings.py#test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay",
+            "abigail-audit-test-meanings-20270101:tests/test_meanings.py#test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Derived-graph disclosure filtering and notebook revocation exist. A mind still has one audience; per-participant authentication, privacy across all derivations and semantic leakage are not established."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-reciprocal-correction",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation \u2014 cross-document understanding",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_a_speaker_corrects_what_the_same_source_told_them",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Attributable correction and history exist. Independent judgement following consequential correction and conflicting evidence is not fully shown in live dialogue."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-independent-pertinence",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence \u2014 accepted",
+            "m28-abigail-native-inquiry:tests/test_retention.py#L309",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_optional_visible_attention_and_durable_inquiry",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Visible attention, reasoned enquiry and persisted reconsideration exist. Fresh-case independent evaluation across all five dimensions and all attention routes remains incomplete."
+        }
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-test-cognition-20270101",
+        "path": "tests/test_cognition.py",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-high-pertinence-human-enquiry",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
+            "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Pertinence of a question and of asking it now",
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
+            "abigail-audit-test-cognition-20270101:tests/test_cognition.py#test_a_person_is_asked_only_after_the_work_was_done_and_sees_what_it_found",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Work-before-asking is exercised. Independent evaluation of both qualitative judgements, timing, capacity and both restraint controls remains incomplete."
+        }
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-test-everyday-20270101",
+        "path": "tests/test_everyday.py",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-contextual-semantic-recognition",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-audit-test-everyday-20270101:tests/test_everyday.py#test_a_meaning_given_in_conversation_is_offered_when_the_term_returns",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Recorded senses are offered on subsequent use. Uniform same-expression/different-sense and different-expression/same-sense resolution is not demonstrated across normal sessions."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-semantic-revision-continuity",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_semantic_reconsideration_and_old_revisions",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Pinned meaning revisions and reconsideration are inspectable in an explicit notebook. General CUV-to-meaning continuity is unverified."
+        }
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-test-maturation-20270101",
+        "path": "tests/test_maturation.py",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-semantic-evolution-reconsideration",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger",
+            "abigail-audit-test-maturation-20270101:tests/test_maturation.py#test_reverse_transitive_reconsideration_history_and_restart",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Explicit maturation follows dependent revisions and restarts. Automatic capture of every semantic evolution and integration with the current unified task pool are not demonstrated."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-harness-during-intervention",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_native_inquiry_tool_contract_is_explicit_and_read_only_config_cannot_write",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "MCP contract exists; prior live trial evidence shows mediated calls. Broad normal-session evaluation of denied, irrelevant and unsupported opportunities remains incomplete."
+        }
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-test-worker-20270101",
+        "path": "tests/test_worker.py",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-portable-quiet-worker",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work",
+            "abigail-audit-test-worker-20270101:tests/test_worker.py#test_a_host_that_stops_half_way_is_followed_by_one_that_goes_on_from_there",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Worker retries and fallback are exercised. Complete live platform/host coverage and general foreground yielding remain unverified."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-quiet-work-integrity",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work",
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_interruption_after_deborah_completion_defers_graph_until_resume",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Explicit jobs defer and resume safely. Cross-route tests of every semantic trigger, current grant, idempotence and publication interruption are incomplete."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-qualitative-pertinence",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence \u2014 accepted",
+            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_optional_visible_attention_and_durable_inquiry",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "retention.py names five qualitative dimensions and native inquiry has reasoned selection. Independent comparison and consistent use across retention, attention and enquiry are not established."
+        }
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-test-research-boundary-20270101",
+        "path": "tests/test_research_boundary.py",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-controlled-public-web",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Private notebook text is absent from the query and from the fetch request.",
+            "abigail-m341-research:docs/m34-research.md#The Grok adapter accepts the object directly",
+            "abigail-m341-research:docs/m34-research.md#Output that fails the schema creates no claim.",
+            "abigail-m341-research:docs/m34-research.md#A non-search model call allows no tools.",
+            "abigail-audit-test-research-boundary-20270101:tests/test_research_boundary.py#test_private_destinations_and_redirects_are_refused",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "M3.4 validates queries, destinations, schema and no-tools calls; offline replay passes. Live retrieval stopped on size bounds. End-to-end provider isolation, disclosure and live publication need validation; unattended worker does not invoke this path."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-source-assessment",
+      "patch": {
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Assessments keep the named dimensions and are not collapsed into a score.",
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-audit-test-research-boundary-20270101:tests/test_research_boundary.py#test_assessments_keep_dimensions_and_reject_agreement_and_scores",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": null
+        }
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-test-research-cycle-20270101",
+        "path": "tests/test_research_cycle.py",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-evidence-provenance",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+          "evidence": [
+            "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The two gazette pages copy one circular and count as one origin.",
+            "abigail-m34-research:docs/m34-research.md#Search results are discovery candidates.",
+            "abigail-m341-research:docs/m34-research.md#A link found in a fetched page is a citation.",
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#fetched-text",
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#supplied-fixture",
+            "abigail-audit-test-research-cycle-20270101:tests/test_research_cycle.py#test_cycle_discovers_shares_an_origin_and_reopens",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
+          ],
+          "gaps": "Offline replay retains separate document, claim and passage records and shared origins. A claim links to the document containing retrieved_at rather than directly recording retrieval time; exact historical linkage and live evidence capture need verification."
+        }
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "abigail-audit-everyday-20270101",
+        "path": "docs/everyday.md",
+        "ref": "04da39bc785e6f9fda29a4d34345b0d7b30a4c6d"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-inspect-mind-at-terminal",
+        "type": "Model",
+        "name": "Inspect a mind at the terminal",
+        "description": "An authorised local operator opens the selected mind by command, inspects understanding, work, meanings and relationships, and can request the supported structured view without a browser or model session.",
+        "status": "implemented",
+        "interaction": [
+          "human-system"
+        ],
+        "steps": [
+          {
+            "from": "actor-context-participant",
+            "to": "system-abigail",
+            "message": "Names a mind and requests a supported inspection command"
+          },
+          {
+            "from": "system-abigail",
+            "to": "actor-context-participant",
+            "message": "Returns the selected mind's records or an explicit error"
+          }
+        ],
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Reverse-engineered narrow local inspection contract, not a remote API, from existing CLI and tests.",
+          "evidence": [
+            "abigail-audit-test-meanings-20270101:tests/test_meanings.py#test_a_person_can_read_it_in_a_terminal_and_export_it",
+            "abigail-audit-test-everyday-20270101:tests/test_everyday.py#test_unknown_arguments_are_refused_for_ordinary_commands",
+            "abigail-audit-everyday-20270101:docs/everyday.md#Looking after it",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Reverse review: exposed and experimental capabilities"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-local-cli-inspection",
+        "type": "Requirement",
+        "name": "Inspect local understanding without a browser or model",
+        "description": "Abigail SHALL provide a local command-line interface for authorised inspection of the selected mind's records, work and semantic relationships, including supported structured or exported views. Inspection SHALL NOT require opening a browser or starting an AI session. Unsupported arguments SHALL be refused rather than silently interpreted.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Reverse-engineered narrow local inspection contract, not a remote API, from existing CLI and tests.",
+          "evidence": [
+            "abigail-audit-test-meanings-20270101:tests/test_meanings.py#test_a_person_can_read_it_in_a_terminal_and_export_it",
+            "abigail-audit-test-everyday-20270101:tests/test_everyday.py#test_unknown_arguments_are_refused_for_ordinary_commands",
+            "abigail-audit-everyday-20270101:docs/everyday.md#Looking after it",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Reverse review: exposed and experimental capabilities"
+          ],
+          "acceptance": "On a disposable configured mind, inspect its graph and semantic counts from the terminal, export the supported view and verify it represents the records. Invoke an unsupported argument and observe refusal. No browser or AI host is opened by these read operations."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-inspect-mind-at-terminal-serves-outcome-inspectable-understanding",
+        "type": "serves",
+        "from": "model-inspect-mind-at-terminal",
+        "to": "outcome-inspectable-understanding",
+        "rationale": "The terminal is a separate access route to inspect understanding."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-inspect-mind-at-terminal-involves-actor-context-participant",
+        "type": "involves",
+        "from": "model-inspect-mind-at-terminal",
+        "to": "actor-context-participant",
+        "rationale": "The local operator asks to see the mind."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-inspect-mind-at-terminal-involves-system-abigail",
+        "type": "involves",
+        "from": "model-inspect-mind-at-terminal",
+        "to": "system-abigail",
+        "rationale": "Abigail returns the selected mind's records."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-local-cli-inspection-specifies-model-inspect-mind-at-terminal",
+        "type": "specifies",
+        "from": "requirement-local-cli-inspection",
+        "to": "model-inspect-mind-at-terminal",
+        "rationale": "Constrains terminal inspection without a model call or browser."
+      }
+    }
+  ]
+}
