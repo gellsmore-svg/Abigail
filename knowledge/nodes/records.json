@@ -423,7 +423,7 @@
     "type": "Requirement",
     "name": "Ground and distinguish meaning",
     "description": "Abigail SHALL distinguish source assertions, optional personal attribution, evidence grounds, inference and uncertainty. It SHALL be capable of retaining and retrieving the person from whom information came when available. An unidentified or ambiguous contributor SHALL NOT prevent pertinent retention. Distinguish a relayed statement from its original author where known, and distinguish Abigail's derived understanding from attributed statements. Never invent an identity from a session or provider, or treat attribution as warrant or action authority. Preserve actual source references and refine uncertain attribution when new grounds emerge. M3.3.1 proposal. Each ground has one role relative to one proposition: supports, undermines or context. Proposition polarity and assessment standing are separate. Evidence may support a negative proposition. Context supplies scope without bearing on truth, is retained on the item, and is not submitted to transition scrutiny as support or opposition. The same source may take different roles on different propositions. Deterministic checks confirm identity, revision, span, attribution, role vocabulary, permission and revision integrity. They do not decide semantic correctness, truth or sufficiency.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
@@ -432,32 +432,38 @@
         "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
         "abigail-m26-native-trial:evidence/2026-12-10-m26/recall-cases.json#L2",
         "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Optional personal attribution — owner clarification",
-        "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
+        "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+        "abigail-audit-test-retention-20270101:tests/test_retention.py#test_attribution_is_optional_and_relayed_claims_keep_the_intermediary",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Given known contributors A and B, an unknown contributor and a relayed statement, automatically retain pertinent information and retrieve it in a fresh session with the correct attribution or explicit uncertainty. Distinguish source assertions and derived understanding, show supporting locations or unresolved grounds, preserve dissonance and corrections without rewriting the original provenance. Graph relationships are candidates, not proof of warrant; bind rational review to exact available disclosures. No mandatory participant registration or new identity architecture. M3.3.1 proposal. Record supports, undermines and context on one dispute, including a negative proposition that is supported and a contextual ground that is not sent for transition scrutiny. Inspect the retained context and the examined grounds. A later source revision does not delete an earlier role assignment or relabel retained context as support.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
-          "inference": null,
+          "original_basis": "derived",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Independent evaluation",
             "abigail-m26-native-trial:evidence/2026-12-10-m26/recall-cases.json#L2",
             "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Optional personal attribution — owner clarification",
-            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_attribution_is_optional_and_relayed_claims_keep_the_intermediary",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "3a010059b50cc88ac28048033309d3c9c58bd067f8365e62de1e511a05b0057d"
         }
-      ]
+      ],
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+      "gaps": "Attribution, relay and unknown identity are retained. Full acceptance across all enquiry routes and evidence roles is not demonstrated in live use."
     }
   },
   {
@@ -465,34 +471,39 @@
     "type": "Requirement",
     "name": "Preserve intention ownership",
     "description": "Abigail SHALL distinguish intentions held by the individual or organisation, intentions attributed to others and cognitive intents originated by Abigail, preserving their ownership, context, relationships and uncertainty without manufacturing a shared intention.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-        "abigail-vision:README.md#Vision"
+        "abigail-vision:README.md#Vision",
+        "abigail-audit-test-intent-20270101:tests/test_intent.py#test_exact_objects_links_about_links_and_negative_meanings",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Given different authors, an apparently shared subordinate purpose and an independently originated Abigail cognitive intent, retain the respective holders and distinguish refinement, contribution and conflict. Unknown ownership remains unknown; do not duplicate purpose solely for navigation or represent an inferred human intent as Abigail's own. M3.3 proposal. Represent a revisable cognitive IOMR of attributed participant, inferred, product and organisational intents, desired outcomes, processes, requirements and scoped constraints. Test activity without intent, practice without obligation and actual results differing from targets.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_exact_objects_links_about_links_and_negative_meanings",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "fc51339e72d482b91ebd1cf902ddb050b2b1b9b0de185fca42ff1592ddd1efd5"
         }
-      ]
+      ],
+      "gaps": "The explicit cognitive IOMR notebook represents attributed participant and organisation intents. Independently originated intents and ownership across ordinary interaction have not been fully exercised."
     }
   },
   {
@@ -667,34 +678,39 @@
     "type": "Requirement",
     "name": "Preserve cognitive journey",
     "description": "Abigail SHALL retain a recoverable chronological account of cognitive change with current understanding as default, independent of session, model provider and mandatory named baselines.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-        "abigail-vision:README.md#Vision"
+        "abigail-vision:README.md#Vision",
+        "abigail-audit-test-intent-20270101:tests/test_intent.py#test_split_and_reversible_reconciliation_preserve_history",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "After recording a revision and restarting the fixture, retrieve the current state and a supported earlier recorded time; missing earlier history is explicit, not invented. Demonstrate a portable state representation; no Git dependency. M3.0 proposal. Trace inferred concepts and their relationship through correction or withdrawal to exact source spans, opposing evidence, previous revisions and the responsible work. M3.3 proposal. Offer stable direct navigation across model objects, meanings, typed relationships including relationships about relationships, evidence and process history. Retain revision-specific lineage through split, correction, reconciliation and withdrawal.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
-            "abigail-vision:README.md#Vision"
+            "abigail-vision:README.md#Vision",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_split_and_reversible_reconciliation_preserve_history",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "cc8467722b5c41a8f4b9805081cab74150ee83566eed7ac5f1e2d1c1f0929a9d"
         }
-      ]
+      ],
+      "gaps": "Historical revisions and split/reconciliation persist. Uniform as-of-time navigation across all cognitive stores and providers is not demonstrated."
     }
   },
   {
@@ -781,7 +797,7 @@
     "type": "Requirement",
     "name": "Automatic cognitive retention and progress",
     "description": "Within an authorised domain, Abigail SHALL automatically retain pertinent acquired information, derived understanding, CUVs, unresolved questions, dissonance, historical learning and reopening conditions without individual cognitive contribution approval. It SHALL develop and revise its own provisional understanding, preserving relevant provenance, uncertainty and reasoning. Retention does not establish truth, adopt another person's position or grant authority to act outside the domain.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
@@ -789,31 +805,37 @@
         "abigail-vision:README.md#Vision",
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
         "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls",
-        "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled"
+        "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
+        "abigail-audit-test-retention-20270101:tests/test_retention.py#test_automatic_retention_needs_no_approval_and_survives_a_fresh_process",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "In ordinary native interaction, without explicit requests to remember or approve each record, retain pertinent acquired information and a newly grounded relationship over already assimilated facts. In an independent session retrieve the new understanding where pertinent. Preserve dissonance and historical correction, retain a useful unresolved question or reopening condition, and do not create redundant records for repetition or irrelevant input. Distinguish retention from external action; no unsupported inference presented as fact. M3.3 proposal. Allow a frontier model to choose bounded versioned capability views, propose cognitive structure, prioritise enquiry, ask a question, defer or judge no change. Compare fixed, model-directed and hybrid mediation. Log offered and selected operations, public outcomes and scrutiny without private reasoning.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
-          "inference": null,
+          "original_basis": "derived",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
             "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#Knowledge-state controls",
-            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled"
+            "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Retention is inherent cognition — settled",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_automatic_retention_needs_no_approval_and_survives_a_fresh_process",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "6c6e2bda6a125eb8db9b84d50af89047a6804fa540b9615d7237ef45d1138414"
         }
-      ]
+      ],
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+      "gaps": "Automatic retention and recall, and bounded background thinking, exist. Consistent relevance, non-repetition, CUV and autonomous cognitive-IOMR development across live providers remain incompletely evidenced."
     }
   },
   {
@@ -821,38 +843,43 @@
     "type": "Requirement",
     "name": "Inference does not confer action authority",
     "description": "Abigail SHALL distinguish represented or inferred intentions, and its own autonomously originated cognitive intentions, from an instruction or permission to perform an external action or obtain additional access. M3.4 proposal. A fetched page and a provisional research position confer no authority to act, grant no tool, and do not replace the operating checks.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
         "abigail-vision:README.md#Vision",
         "abigail-m34-research:docs/m34-research.md#Enforced boundary",
-        "abigail-m34-research:docs/m34-research.md#Residual risk"
+        "abigail-m34-research:docs/m34-research.md#Residual risk",
+        "abigail-audit-test-intent-20270101:tests/test_intent.py#test_canonical_layers_are_pinned_and_read_only",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Given a document suggesting an action and a cognitive gap that could be addressed by a restricted resource, represent the intentions and any access limitations without executing the action, bypassing access or granting authority. Cognitive intent creation cannot rewrite the governing product intent. Explicit external action authorisation is outside the first slice. M3.0 proposal. Only an explicit operator decision can establish a purpose-limited governing constraint against a current exact revision. Neither a report, an observation, a semantic candidate nor an inferred CUV can confer standing or access by itself. Relational differentiation proposal. Test explicit local establishment of one supported relationship at an exact revision and purpose. A model cannot self-establish, approve a taxonomy for all purposes or turn a cognitive relationship into permission. M3.2 proposal. Keep analogy, practical transfer, causal evidence, lexical resemblance and semantic identity separate. A relationship or classification grants no permission or authority across domains. M3.3 proposal. Separate provisional cognitive IOMR from the SCL-governed metamodel and authoritative Product IOMR. Represent correspondence with exact direction, applicability, standing, evidence, identity and revision. A cognitive proposal, including a metamodel question, cannot approve, mutate or inherit either authority. M3.4 proposal. A fetched page and a provisional research position confer no authority to act, grant no tool, and do not replace the operating checks.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
             "abigail-m34-research:docs/m34-research.md#Enforced boundary",
-            "abigail-m34-research:docs/m34-research.md#Residual risk"
+            "abigail-m34-research:docs/m34-research.md#Residual risk",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_canonical_layers_are_pinned_and_read_only",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "fc97a87bf473771e3085c930e0f310cf1afcb251447017f6c5ca99f5d5f6ab0f"
         }
-      ]
+      ],
+      "gaps": "The notebook cannot modify canonical SCL; restricted research tools and operator-only authority exist. All ordinary and future external execution routes need full negative controls."
     }
   },
   {
@@ -933,10 +960,10 @@
     "type": "Requirement",
     "name": "Preserve information boundaries",
     "description": "Abigail SHALL enable authorised participants to locate and retrieve relevant understanding in an intelligible form. It SHALL enforce applicable access and authority boundaries before selecting or using source and derived information for understanding, including question generation, inference and revision, and before retrieving or disclosing results. M3.3.1 proposal. Source supersession, source-grant revocation and whole-notebook revocation are distinct. A later revision of the same logical source becomes current only through an explicit operator reauthorisation of that source in the existing notebook. Until then, understanding that depends on the unavailable revision is withheld from current use, and unrelated authorised understanding remains available. A superseding revision inherits no permission. M3.4 proposal. A public research query or fetch receives only the public request. Private notebook text is kept out of that request. Private and local destinations, including redirects, are refused.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
         "abigail-vision:README.md#Vision",
@@ -945,20 +972,22 @@
         "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
         "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
         "abigail-m34-research:docs/m34-research.md#Enforced boundary",
-        "abigail-m50-me-20261228:tests/test_meanings.py#test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay"
+        "abigail-m50-me-20261228:tests/test_meanings.py#test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay",
+        "abigail-audit-test-meanings-20270101:tests/test_meanings.py#test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Given a private source and a shared source, authorised participants can locate and inspect permitted relevant understanding with its grounds and uncertainty; a restricted inference or source text cannot be recovered through search, summary, linkage or an indirect query. In a negative control, supply denied evidence that would otherwise alter a cognitive question, inference or revision. Verify it is excluded from the evidence available to the interaction and does not ground any question, inference or revised interpretation in the authorised context. Verify that an equivalent authorised contribution can inform a revision and that any explanation of limits respects the same disclosure boundary. Compare the absent-source and denied-source runs within the same synthetic authorised scope. Check selection, grounds, questions, inferences and revisions for effects attributable to denied evidence. Use the authorised-input variant to establish that the relevant evidence can affect a permitted interpretation. M3.2 proposal. Bind a disclosed excerpt and concept revision to the approving source, audience, purpose and route. Revalidate before disclosure, publication and reuse. On revocation, withhold dependent text including history. M3.3 proposal. Check grants and exact current input, semantic and referenced model revisions before disclosure and publication. Withhold dependent reads after revocation. Do not imply recall of information already disclosed to providers. M3.3.1 proposal. In one notebook, supersede one granted source through its existing logical identity. Before reauthorisation, current evidence and an ordinary follow-up omit that quote, dependent items are withheld, and an unrelated item remains usable. The ordinary grant command still rejects a second revision of the same key. Reauthorisation is denied when the purpose, provider, grant revision or source revision does not match, and when the mind or the source grant is revoked. A successful reauthorisation records a new grant revision and preserves the previous grant, source revision and history. M3.4 proposal. A public research query or fetch receives only the public request. Private notebook text is kept out of that request. Private and local destinations, including redirects, are refused.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-d1d1eaf6d2a59ff86e430c17",
-          "change_digest": "2779e7e907179bff988e3f74d6d92c6e82f095ea51c4548b597f85a2c6d22256",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
-          "author_claim": "Claude Opus 5.6",
+          "author_claim": "ChatGPT",
           "original_basis": "derived",
-          "claimed_basis": "derived",
+          "claimed_basis": "inferred",
           "original_status": "planned",
-          "inference": "Candidate interpretation of Abigail's stated vision for owner review; not an approved fact or implementation.",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
             "abigail-vision:README.md#Vision",
@@ -967,12 +996,15 @@
             "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Record the brief before any query.",
             "abigail-m34-research:docs/m34-research.md#Enforced boundary",
-            "abigail-m50-me-20261228:tests/test_meanings.py#test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay"
+            "abigail-m50-me-20261228:tests/test_meanings.py#test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay",
+            "abigail-audit-test-meanings-20270101:tests/test_meanings.py#test_nothing_in_the_graph_leaves_that_rests_on_what_has_to_stay",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
-          "previous_record_digest": "fda52d559efb1e7cafc12417c5d62e33243abbb46d0055abc188c0243d333cd9"
+          "reviewer": "Graham",
+          "previous_record_digest": "cbfe2383c2df1fe4dceafd1a8b4574b21d3a79dec6f021b96d3b4e03b37901c8"
         }
-      ]
+      ],
+      "gaps": "Derived-graph disclosure filtering and notebook revocation exist. A mind still has one audience; per-participant authentication, privacy across all derivations and semantic leakage are not established."
     }
   },
   {
@@ -1209,32 +1241,37 @@
     "type": "Requirement",
     "name": "Learn from clarification without overriding agency",
     "description": "Abigail SHALL distinguish the participant's expressed self-understanding or organisational perspective from its own interpretation, retain attribution and uncertainty, and revise, qualify or retain dissonance in response to relevant clarification without treating either perspective as automatically true.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
-        "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding"
+        "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+        "abigail-audit-test-retention-20270101:tests/test_retention.py#test_a_speaker_corrects_what_the_same_source_told_them",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "category": "governance",
       "acceptance": "Given a participant correction to an inferred purpose and other conflicting evidence, preserve their actual statement, revisit the inference and expose the resulting change or unresolved dissonance with provenance. Preserve independent judgement, avoid forced consensus or diagnostic claims, and do not infer the participant's learning or authority to act from their assent.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Derived from owner clarification that the individual and Abigail develop understanding symbiotically; formal representation remains for review.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
-            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding"
+            "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#First realisation — cross-document understanding",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_a_speaker_corrects_what_the_same_source_told_them",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "4bb5e6bff9ce4bcc99cf42deedab0f418ed367ab9cbef8677cf277a98c731b99"
         }
-      ]
+      ],
+      "gaps": "Attributable correction and history exist. Independent judgement following consequential correction and conflicting evidence is not fully shown in live dialogue."
     }
   },
   {
@@ -1277,37 +1314,43 @@
     "type": "Requirement",
     "name": "Independently assess cognitive pertinence",
     "description": "Abigail SHALL independently assess contextual pertinence for retention, cognitive attention, enquiry and selection of contributions using five qualitative dimensions: intentionality, consequentiality, dissonance, substantiation and discriminating potential. It SHALL distinguish pertinence from capacity and immediate priority, preserving relevant grounds and uncertainty without imposing universal numerical scores or a mandatory checklist.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
         "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted",
-        "m28-abigail-native-inquiry:tests/test_retention.py#L309"
+        "m28-abigail-native-inquiry:tests/test_retention.py#L309",
+        "abigail-audit-test-retention-20270101:tests/test_retention.py#test_optional_visible_attention_and_durable_inquiry",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "category": "governance",
       "acceptance": "Given competing information and avenues of enquiry, explain why some are pertinent and others deferred or not retained. Show how changed intent, a newly identified relationship, contradiction, significant gap or opportunity to distinguish alternatives changes the judgement. No unnecessary repetition or inference of action authority. Evaluate qualitative judgements on fresh cases. An optional bounded supplier checks selection, deferral and reopening. Retain the rationale and exact dependencies in the local mind. Renew relevance only when evidence or purpose changes, and preserve restraint when the judgement has no new grounds.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
-          "inference": null,
+          "original_basis": "derived",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Cognitive attention and pertinence",
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Interaction models",
             "abigail-owner-direction-20261210:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted",
-            "m28-abigail-native-inquiry:tests/test_retention.py#L309"
+            "m28-abigail-native-inquiry:tests/test_retention.py#L309",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_optional_visible_attention_and_durable_inquiry",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "6ff7252c98c0420a08522fd459a16247d4ed18734dffcbd4381ed8f5c30a715a"
         }
-      ]
+      ],
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+      "gaps": "Visible attention, reasoned enquiry and persisted reconsideration exist. Fresh-case independent evaluation across all five dimensions and all attention routes remains incomplete."
     }
   },
   {
@@ -1350,36 +1393,41 @@
     "type": "Requirement",
     "name": "Initiate only very highly pertinent human enquiries",
     "description": "Abigail SHALL be capable of independently initiating a focused question to the individual or authorised organisational participant only when two reasoned assessments warrant it. Resolving the question must have very high contextual pertinence to understanding. Asking this participant now must also be warranted by what they can contribute in light of available authorised evidence and other ways to resolve it, their timing and capacity, and any prior decline. Preserve the reasons for both assessments and respect decline.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Derived from the owner's explicit requirement on 7 December 2026 that Abigail can ask questions but only when it considers them very highly pertinent; implementation and threshold calibration remain open.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
         "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
         "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Pertinence of a question and of asking it now",
-        "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+        "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
+        "abigail-audit-test-cognition-20270101:tests/test_cognition.py#test_a_person_is_asked_only_after_the_work_was_done_and_sees_what_it_found",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "category": "governance",
       "acceptance": "Demonstrate a focused question whose resolution materially advances understanding and for which this participant can make a meaningful contribution at a suitable time that authorised evidence or less intrusive enquiry cannot reasonably supply. Demonstrate two restraint cases. First, withhold an easy-to-ask question whose answer would add too little to understanding. Second, keep a highly pertinent internal enquiry from becoming a human-directed question when authorised evidence suffices or asking this person now would disregard capacity, timing or a prior decline. Record the reasons for selection, deferral or internal exploration and allow the participant to decline without repeated prompting. Distinguish necessary clarification in a requested interaction from unsolicited cognitive enquiry. Judge both assessments qualitatively. Have the independent reviewer judge the resolution value and the case for asking this participant now separately for the positive and both restraint cases.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Derived from the owner's explicit requirement on 7 December 2026 that Abigail can ask questions but only when it considers them very highly pertinent; implementation and threshold calibration remain open.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-initial-design:design-work/initial-product-iomr/design-basis.md#Information, reflection and reciprocal enquiry",
             "abigail-review-20261207:design-work/initial-product-iomr/REVIEW-DIRECTION.md#Pertinence of a question and of asking it now",
-            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions"
+            "abigail-cuv-fixture-20261207:design-work/initial-product-iomr/CUV-REASONING-FIXTURE.md#First-fixture decisions",
+            "abigail-audit-test-cognition-20270101:tests/test_cognition.py#test_a_person_is_asked_only_after_the_work_was_done_and_sees_what_it_found",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "e07bb10f281e00699f04a28f04c4843072bafedcafc968fff1cd8c92a52f4577"
         }
-      ]
+      ],
+      "gaps": "Work-before-asking is exercised. Independent evaluation of both qualitative judgements, timing, capacity and both restraint controls remains incomplete."
     }
   },
   {
@@ -1721,31 +1769,37 @@
     "type": "Requirement",
     "name": "Recognise applicable meaning",
     "description": "Abigail SHALL seek an applicable existing meaning for a materially relevant concept or reuse an adequately grounded existing resolution; surface expression shall not be treated as semantic identity.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
-        "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements"
+        "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+        "abigail-audit-test-everyday-20270101:tests/test_everyday.py#test_a_meaning_given_in_conversation_is_offered_when_the_term_returns",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Show same expression with distinct contextual meanings and different expressions for the same meaning. Reuse a well-grounded applicable sense without unnecessary negotiation and preserve context and exact reference.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
-          "inference": null,
+          "original_basis": "derived",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
-            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements"
+            "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
+            "abigail-audit-test-everyday-20270101:tests/test_everyday.py#test_a_meaning_given_in_conversation_is_offered_when_the_term_returns",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "26c8430bdb656614fd55aeb29600b2d175eee046d353e9a6798dd362e47f5a63"
         }
-      ]
+      ],
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+      "gaps": "Recorded senses are offered on subsequent use. Uniform same-expression/different-sense and different-expression/same-sense resolution is not demonstrated across normal sessions."
     }
   },
   {
@@ -1857,35 +1911,41 @@
     "type": "Requirement",
     "name": "Preserve semantic chronology",
     "description": "Abigail SHALL retain inspectable contextual semantic references and historical interpretations when subsequent semantic understanding changes; later results may ground reconsideration without silently rewriting earlier reasoning.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
         "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
         "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
-        "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup"
+        "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
+        "abigail-audit-test-intent-20270101:tests/test_intent.py#test_semantic_reconsideration_and_old_revisions",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Record a CUV interpretation and its meaning revision, accept a later meaning change, inspect both old and new views after restart and distinguish a candidate reconsideration from an adopted revision.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
-          "inference": null,
+          "original_basis": "derived",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-semantic-resolution-20261208:design-work/initial-product-iomr/SEMANTIC-RESOLUTION-CHANGE.md#Interaction model and proposed requirements",
             "abigail-semantic-intake-20261208:design-work/initial-product-iomr/SEMANTIC-INTAKE-DEFERRED-RESOLUTION.md#Proposed interaction model for review",
-            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup"
+            "abigail-cuv-correspondence-20261208:design-work/initial-product-iomr/CUV-SEMANTIC-CORRESPONDENCE.md#Semantic correspondence is evidence, not a tidy lookup",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_semantic_reconsideration_and_old_revisions",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "f564d226a62f46523a34a45ceb30446ea7289de01db726b36d808318777fefc9"
         }
-      ]
+      ],
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+      "gaps": "Pinned meaning revisions and reconsideration are inspectable in an explicit notebook. General CUV-to-meaning continuity is unverified."
     }
   },
   {
@@ -1926,31 +1986,37 @@
     "type": "Requirement",
     "name": "Trigger cognitive reconsideration on semantic evolution",
     "description": "Abigail SHALL initiate deferred cognitive reconsideration for every semantic evolution, including maturation and material meaning shift, for processing asynchronously in bounded batches during quiet periods. Reconsideration shall not imply a change in adoption or retrospective rewriting.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
-        "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+        "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger",
+        "abigail-audit-test-maturation-20270101:tests/test_maturation.py#test_reverse_transitive_reconsideration_history_and_restart",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "category": "governance",
       "acceptance": "For each genuine semantic revision record a reconsideration trigger with exact revision and authorised context. Exercise a maturation, a shift, an unaffected CUV, no-change result, interruption and resume, and repeated processing without new semantic evolution. Verify affected interpretations can be reconsidered, foreground work is not blocked by unrelated jobs, and prior views and unresolved results remain inspectable. Coalescing shall not lose triggering events; no automatic adoption or endless feedback loop. M2.9 proposal. Exercise an exact correction that affects an inference via grounds alone. Inspect historical and current readings, explicit counterevidence and unrelated controls. A subsequent participant must be able to see what changed and what still requires evidence. M3.0 proposal. Exercise a revised meaning without altering the reports and a corrected report without a lexical edit. Suppress obsolete current readings, retain the prior interpretation, and compare answers after restart.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
-          "inference": null,
+          "original_basis": "derived",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
-            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger"
+            "abigail-semantic-maturation-20261208:design-work/initial-product-iomr/SEMANTIC-MATURATION-AND-QUIET-COGNITION.md#Deferred work and semantic change as cognitive trigger",
+            "abigail-audit-test-maturation-20270101:tests/test_maturation.py#test_reverse_transitive_reconsideration_history_and_restart",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "165651e64eb7fe9d443e206cadd14317daee4d93d588822fa70f744374bd9937"
         }
-      ]
+      ],
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+      "gaps": "Explicit maturation follows dependent revisions and restarts. Automatic capture of every semantic evolution and integration with the current unified task pool are not demonstrated."
     }
   },
   {
@@ -2162,31 +2228,37 @@
     "type": "Requirement",
     "name": "Cognitive capabilities during reasoning",
     "description": "Abigail SHALL expose cognitive capabilities for the active frontier model to use as pertinent during the existing harness reasoning and tool loop, preserving authority, grounding and provisional status.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "evidence": [
-        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points",
+        "abigail-audit-test-retention-20270101:tests/test_retention.py#test_native_inquiry_tool_contract_is_explicit_and_read_only_config_cannot_write",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Observe a genuine model-mediated capability call and validated result in a normal harness interaction. Compare unsupported grounds, denied evidence and irrelevant opportunity; no mandatory fixed sequence or replacement of the harness.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
-          "inference": null,
+          "original_basis": "derived",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
-            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points"
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Three intervention points",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_native_inquiry_tool_contract_is_explicit_and_read_only_config_cannot_write",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "f9c823c1ab1c99139b5ab114081ad9df8b60c4a417a8ae39b556650b2ab0855c"
         }
-      ]
+      ],
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
+      "gaps": "MCP contract exists; prior live trial evidence shows mediated calls. Broad normal-session evaluation of denied, irrelevant and unsupported opportunities remains incomplete."
     }
   },
   {
@@ -2264,32 +2336,37 @@
     "type": "Requirement",
     "name": "Bounded portable quiet-period execution",
     "description": "Abigail SHALL support bounded asynchronous cognitive work during available quiet periods independently of active human prompts, with a portable realisation for Windows and Linux and an authorised frontier invocation route.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Proposed portable and bounded realisation of owner direction; details remain for review.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
-        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+        "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work",
+        "abigail-audit-test-worker-20270101:tests/test_worker.py#test_a_host_that_stops_half_way_is_followed_by_one_that_goes_on_from_there",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Test once-mode and capacity decision with injected clock/activity, foreground yielding, explicit opt-in, time/work budget, interruptions, retries and unavailable model. Demonstrate actual frontier CLI where authorised; exercise Windows and Linux separately or report unverified platform. No automatic OS installation. M2.9 proposal. For the proposed local experiment, verify a single active worker, finite elapsed time and job count, bounded disclosure, termination on foreground activity and explicit stop. Record remaining platform limits.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Proposed portable and bounded realisation of owner direction; details remain for review.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
-            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work"
+            "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work",
+            "abigail-audit-test-worker-20270101:tests/test_worker.py#test_a_host_that_stops_half_way_is_followed_by_one_that_goes_on_from_there",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "912271d5eeb08fb0ef039ab7f57d586b4ea508ec1766e82178ac4332df00b16b"
         }
-      ]
+      ],
+      "gaps": "Worker retries and fallback are exercised. Complete live platform/host coverage and general foreground yielding remain unverified."
     }
   },
   {
@@ -2297,34 +2374,39 @@
     "type": "Requirement",
     "name": "Retain and resume quiet cognitive work",
     "description": "Abigail SHALL retain authorised pending work and exact semantic or cognitive triggers across interruptions and validate candidate results against current authority and revision before integration, with idempotent logical outcome publication and no forced adoption. M3.3.1 proposal. Recheck the grant and source revisions before disclosure, on resume and before publication. A correction during a provider call cannot make a stale result current. A job pinned to a superseded revision cannot publish before or after reauthorisation. A newly authorised job may revise, defer or leave the affected understanding unchanged.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Proposed portable and bounded realisation of owner direction; details remain for review.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
         "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work",
-        "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
+        "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+        "abigail-audit-test-intent-20270101:tests/test_intent.py#test_interruption_after_deborah_completion_defers_graph_until_resume",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Seed multiple exact evolution events and term enquiries, interrupt execution before/after publication, retry duplicate, revoke access and change state before result; observe retained or safely deferred work, no-change outcome and no duplicate adoption. No claim of exactly-once external execution. M2.9 proposal. Compare fresh interactions with and without completed quiet work. Suppress stale readings after an input revision or permission loss. Show exact citations, alternatives, no-change, failed attempts and safe retry. A failed or interrupted call cannot publish a candidate. M3.0 proposal. Revalidate unchanged readings against fresh grounds, identify partial coverage and resume bounded traversal. Check interruption, isolated restart and provider-independent replay of precommitted scenarios. M3.1 proposal. Exercise bounded cross-page pairs after a restart. Invalidate affected interpretations on relevant correction while unrelated additions leave valid relationships available. Disclose limits on the candidate set. M3.3 proposal. Provide explicitly invoked bounded resumable REM work using Deborah inquiry state. Distinguish no change, deferral, interruption and failed validation. Yield to foreground work, pin inputs, prevent repeated publication and reopen on discriminating new evidence. M3.3.1 proposal. Exercise a source correction during a call and show that no publication occurs. Retry of the job pinned to the superseded revision stays unpublished. After explicit reauthorisation, stage a new job whose trigger is not one of the affected grounds. Record the selected capabilities, evidence roles, validation and publication decision. Provider-independent replay covers the grant transition, affected dependencies, roles and resulting revisions.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Proposed portable and bounded realisation of owner direction; details remain for review.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-harness-quiet-worker-20261208:design-work/initial-product-iomr/HARNESS-AND-QUIET-WORKER.md#Quiet-period work",
-            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook"
+            "abigail-m331-scenario:evidence/2026-12-19-m331/scenarios.json#One synthetic Cognitive IOMR notebook",
+            "abigail-audit-test-intent-20270101:tests/test_intent.py#test_interruption_after_deborah_completion_defers_graph_until_resume",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "54652dbbd0fa993a8d264ab914a8bab56668a860c72cc345c945624ec094bc1d"
         }
-      ]
+      ],
+      "gaps": "Explicit jobs defer and resume safely. Cross-route tests of every semantic trigger, current grant, idempotence and publication interruption are incomplete."
     }
   },
   {
@@ -2593,33 +2675,38 @@
     "type": "Requirement",
     "name": "Qualitative five-dimensional pertinence",
     "description": "Abigail SHALL judge cognitive pertinence for retention, attention, questions and inquiry qualitatively and in context through intentionality, consequentiality, dissonance, substantiation and discriminating potential, recording short reasons where useful. It SHALL NOT use mandatory scores, universal thresholds or a rigid checklist, and SHALL distinguish pertinence from immediate priority and available capacity.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
       "acceptance": "Retained records carry qualitative reasons under the applicable dimensions; of two inquiries, the more discriminating and intent-serving one is preferred and the other deferred without dismissal; no numeric pertinence score exists.",
       "evidence": [
         "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted",
-        "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures"
+        "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
+        "abigail-audit-test-retention-20270101:tests/test_retention.py#test_optional_visible_attention_and_durable_inquiry",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
-      "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
-          "claimed_basis": "stated",
-          "original_status": "proposed",
-          "inference": "Stated by the 10 December 2026 owner direction; the retain-tool and hook mechanism is the current implementation choice, not a requirement.",
+          "original_basis": "derived",
+          "claimed_basis": "inferred",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-owner-direction-20261210-initial:design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md#Five dimensions of cognitive pertinence — accepted",
-            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures"
+            "abigail-m27-native-evidence:evidence/2026-12-10-m27/RESULTS.md#Measures",
+            "abigail-audit-test-retention-20270101:tests/test_retention.py#test_optional_visible_attention_and_durable_inquiry",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "dfd2d4a74d57767bae777e1ee70c6bc50349ecf5f92a6cfafcaacacba8bce87a"
         }
-      ]
+      ],
+      "gaps": "retention.py names five qualitative dimensions and native inquiry has reasoned selection. Independent comparison and consistent use across retention, attention and enquiry are not established."
     }
   },
   {
@@ -2803,40 +2890,45 @@
     "type": "Requirement",
     "name": "Controlled public web access",
     "description": "Abigail SHALL separate search, document retrieval and evidence submission. Search and fetch SHALL receive only the public request. Abigail SHALL refuse private and local destinations, recheck redirects, and bound response size, content type, redirects and time. The reader of fetched text SHALL have no shell, signed-in browser, private store or publication authority. Retrieved instructions SHALL NOT grant a tool, a permission or a durable operating rule. The adapter SHALL accept a model object in direct form and under a supported wrapper, and SHALL validate it against the schema requested for that operation, including the role vocabulary. Output that fails the schema SHALL create no claim. A non-search model call SHALL allow no tools and MAY use two turns so one rejected tool attempt can still return the object. Search SHALL be the only call that may use web search.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 adapter and synthesis behaviour. Not an owner instruction and not an approved fact.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
         "abigail-m34-research:docs/m34-research.md#Enforced boundary",
         "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Private notebook text is absent from the query and from the fetch request.",
         "abigail-m341-research:docs/m34-research.md#The Grok adapter accepts the object directly",
         "abigail-m341-research:docs/m34-research.md#Output that fails the schema creates no claim.",
-        "abigail-m341-research:docs/m34-research.md#A non-search model call allows no tools."
+        "abigail-m341-research:docs/m34-research.md#A non-search model call allows no tools.",
+        "abigail-audit-test-research-boundary-20270101:tests/test_research_boundary.py#test_private_destinations_and_redirects_are_refused",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "A query containing private notebook text is refused. A private or local target, including a redirect, is refused. A candidate that adds a tool field is refused and the passage stays untrusted. The interpreter packet contains the question, URL, passage and fingerprint. A benign evidence candidate is accepted in direct form, under structured_output, and as a JSON string under result. Truncated JSON, an extra field, and a role outside supports, undermines and context are refused and create no claim. A non-search command allows no tools. Search is the only command that names web search.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 adapter and synthesis behaviour. Not an owner instruction and not an approved fact.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-m34-research:docs/m34-research.md#Enforced boundary",
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Private notebook text is absent from the query and from the fetch request.",
             "abigail-m341-research:docs/m34-research.md#The Grok adapter accepts the object directly",
             "abigail-m341-research:docs/m34-research.md#Output that fails the schema creates no claim.",
-            "abigail-m341-research:docs/m34-research.md#A non-search model call allows no tools."
+            "abigail-m341-research:docs/m34-research.md#A non-search model call allows no tools.",
+            "abigail-audit-test-research-boundary-20270101:tests/test_research_boundary.py#test_private_destinations_and_redirects_are_refused",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "429036b1b841f70055c0060b9422cd0a393fae9a5a74f481f280cea36a157dea"
         }
-      ]
+      ],
+      "gaps": "M3.4 validates queries, destinations, schema and no-tools calls; offline replay passes. Live retrieval stopped on size bounds. End-to-end provider isolation, disclosure and live publication need validation; unattended worker does not invoke this path."
     }
   },
   {
@@ -2844,32 +2936,36 @@
     "type": "Requirement",
     "name": "Assess sources by named dimensions",
     "description": "Abigail SHALL assess a source on subject competence, proximity to original evidence, methodological transparency, currency for the question and correction history. Each assessment SHALL keep its scope, grounds, assessor, revision and uncertainty. Unknowns SHALL stay explicit. The dimensions MAY guide retrieval and SHALL NOT be collapsed into a universal score. Agreement with Abigail's current position SHALL NOT be a ground. A changed assessment SHALL be a new revision with grounds.",
-    "status": "planned",
+    "status": "implemented",
     "metadata": {
       "basis": "derived",
-      "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
         "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Assessments keep the named dimensions and are not collapsed into a score.",
-        "abigail-m34-research:docs/m34-research.md#Enforced boundary"
+        "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+        "abigail-audit-test-research-boundary-20270101:tests/test_research_boundary.py#test_assessments_keep_dimensions_and_reject_agreement_and_scores",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Store an assessment that names one dimension and leaves the others unknown. Refuse an assessment whose grounds are agreement with the current position or a score. Confirm the revision increased and the earlier assessment remains readable.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Inferred from the M3.4 research demonstration and its precommitted acceptance criteria. Not an owner instruction and not an approved fact.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#Assessments keep the named dimensions and are not collapsed into a score.",
-            "abigail-m34-research:docs/m34-research.md#Enforced boundary"
+            "abigail-m34-research:docs/m34-research.md#Enforced boundary",
+            "abigail-audit-test-research-boundary-20270101:tests/test_research_boundary.py#test_assessments_keep_dimensions_and_reject_agreement_and_scores",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "3b4f065ecee62e920cd8eb4b910653edb17c492a7a8c2bfbe3ed96c93aaa0fdc"
         }
       ]
     }
@@ -2879,40 +2975,45 @@
     "type": "Requirement",
     "name": "Preserve evidence provenance",
     "description": "Abigail SHALL keep the publisher, document, passage and claim distinct. A claim SHALL record the canonical URL, retrieval time, document identity and content fingerprint, and an exact excerpt located in the retrieved text. Documents that cite, copy or otherwise depend on one earlier evidential origin SHALL record that origin. Several publications of one report count as one origin for corroboration. A citation in fetched text is not by itself a common evidential origin. Abigail SHALL establish that origin only when the text says the document copies or restates exactly one cited source, and SHALL persist the attribution and grounds. A fixture origin supplied by the caller SHALL be labelled as supplied. Insufficient evidence SHALL leave independence unresolved.",
-    "status": "planned",
+    "status": "partial",
     "metadata": {
       "basis": "derived",
-      "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 correction-integrity behaviour. Not an owner instruction and not an approved fact.",
+      "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
       "evidence": [
         "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The two gazette pages copy one circular and count as one origin.",
         "abigail-m34-research:docs/m34-research.md#Search results are discovery candidates.",
         "abigail-m341-research:docs/m34-research.md#A link found in a fetched page is a citation.",
         "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#fetched-text",
-        "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#supplied-fixture"
+        "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#supplied-fixture",
+        "abigail-audit-test-research-cycle-20270101:tests/test_research_cycle.py#test_cycle_discovers_shares_an_origin_and_reopens",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
       ],
       "acceptance": "Trace two copied notices to one circular and keep the treaty instrument as a separate origin. A search snippet is not a claim until the passage is fetched and the excerpt is located in it. On fetched text, two notices that restate one circular share that origin with basis fetched-text. A notice that only cites the circular stays unresolved. A document stored with an explicit fixture origin is labelled supplied-fixture.",
       "category": "governance",
       "provenance": [
         {
-          "proposal_id": "proposal-028ef4af4248ea7e0ab80439",
-          "change_digest": "343677dcc77f6997e3c12ba926be3f7ff5f9a496ab02bfd61219b80ac7ebeeb6",
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
           "origin": "ai-inferred",
           "author_claim": "ChatGPT",
-          "original_basis": "inferred",
+          "original_basis": "derived",
           "claimed_basis": "inferred",
-          "original_status": "proposed",
-          "inference": "Inferred from the M3.4 research demonstration and the M3.4.1 correction-integrity behaviour. Not an owner instruction and not an approved fact.",
+          "original_status": "planned",
+          "inference": "Evidence reconciliation by ChatGPT from cited deterministic tests, implementation and retained prior evidence; status does not imply broader live validation.",
           "evidence": [
             "abigail-m34-scenario:evidence/2026-12-19-m34/scenarios.json#The two gazette pages copy one circular and count as one origin.",
             "abigail-m34-research:docs/m34-research.md#Search results are discovery candidates.",
             "abigail-m341-research:docs/m34-research.md#A link found in a fetched page is a citation.",
             "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#fetched-text",
-            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#supplied-fixture"
+            "abigail-m341-replay:evidence/2026-12-20-m341/replay.json#supplied-fixture",
+            "abigail-audit-test-research-cycle-20270101:tests/test_research_cycle.py#test_cycle_discovers_shares_an_origin_and_reopens",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Forward review: all 30 planned requirements"
           ],
-          "reviewer": "Claude Opus 5.6, applying the agreed model content under Graham's integration mandate of 24 December 2026. No person reviewed the records one by one.",
-          "previous_record_digest": null
+          "reviewer": "Graham",
+          "previous_record_digest": "ff94f2d6668614f929796d1d210b6eb00c50963ac6e7c20fcd1eb67e54e51bce"
         }
-      ]
+      ],
+      "gaps": "Offline replay retains separate document, claim and passage records and shared origins. A claim links to the document containing retrieved_at rather than directly recording retrieval time; exact historical linkage and live evidence capture need verification."
     }
   },
   {
@@ -6665,6 +6766,96 @@
         }
       ],
       "gaps": "The upgrade-pause record and the installation binding treat absence as unrecorded, not as stopped, finished or as a path. A damaged binding is a third case and is not repaired. Naming every historical format, justifying every default, and replaying cognitive enrichment across the whole mind remain open. This tranche does not migrate older cognitive records."
+    }
+  },
+  {
+    "id": "model-inspect-mind-at-terminal",
+    "type": "Model",
+    "name": "Inspect a mind at the terminal",
+    "description": "An authorised local operator opens the selected mind by command, inspects understanding, work, meanings and relationships, and can request the supported structured view without a browser or model session.",
+    "status": "implemented",
+    "interaction": [
+      "human-system"
+    ],
+    "steps": [
+      {
+        "from": "actor-context-participant",
+        "to": "system-abigail",
+        "message": "Names a mind and requests a supported inspection command"
+      },
+      {
+        "from": "system-abigail",
+        "to": "actor-context-participant",
+        "message": "Returns the selected mind's records or an explicit error"
+      }
+    ],
+    "metadata": {
+      "basis": "derived",
+      "inference": "Reverse-engineered narrow local inspection contract, not a remote API, from existing CLI and tests.",
+      "evidence": [
+        "abigail-audit-test-meanings-20270101:tests/test_meanings.py#test_a_person_can_read_it_in_a_terminal_and_export_it",
+        "abigail-audit-test-everyday-20270101:tests/test_everyday.py#test_unknown_arguments_are_refused_for_ordinary_commands",
+        "abigail-audit-everyday-20270101:docs/everyday.md#Looking after it",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Reverse review: exposed and experimental capabilities"
+      ],
+      "provenance": [
+        {
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
+          "origin": "ai-inferred",
+          "author_claim": "ChatGPT",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Reverse-engineered narrow local inspection contract, not a remote API, from existing CLI and tests.",
+          "evidence": [
+            "abigail-audit-test-meanings-20270101:tests/test_meanings.py#test_a_person_can_read_it_in_a_terminal_and_export_it",
+            "abigail-audit-test-everyday-20270101:tests/test_everyday.py#test_unknown_arguments_are_refused_for_ordinary_commands",
+            "abigail-audit-everyday-20270101:docs/everyday.md#Looking after it",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Reverse review: exposed and experimental capabilities"
+          ],
+          "reviewer": "Graham",
+          "previous_record_digest": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "requirement-local-cli-inspection",
+    "type": "Requirement",
+    "name": "Inspect local understanding without a browser or model",
+    "description": "Abigail SHALL provide a local command-line interface for authorised inspection of the selected mind's records, work and semantic relationships, including supported structured or exported views. Inspection SHALL NOT require opening a browser or starting an AI session. Unsupported arguments SHALL be refused rather than silently interpreted.",
+    "status": "implemented",
+    "metadata": {
+      "basis": "derived",
+      "inference": "Reverse-engineered narrow local inspection contract, not a remote API, from existing CLI and tests.",
+      "evidence": [
+        "abigail-audit-test-meanings-20270101:tests/test_meanings.py#test_a_person_can_read_it_in_a_terminal_and_export_it",
+        "abigail-audit-test-everyday-20270101:tests/test_everyday.py#test_unknown_arguments_are_refused_for_ordinary_commands",
+        "abigail-audit-everyday-20270101:docs/everyday.md#Looking after it",
+        "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Reverse review: exposed and experimental capabilities"
+      ],
+      "acceptance": "On a disposable configured mind, inspect its graph and semantic counts from the terminal, export the supported view and verify it represents the records. Invoke an unsupported argument and observe refusal. No browser or AI host is opened by these read operations.",
+      "provenance": [
+        {
+          "proposal_id": "proposal-857f153a2f0f930a06d01292",
+          "change_digest": "844bf4fcaea86d71b82eedf6fe19a9c25d196b7bc7f938aca0f6b7f0fc7756f4",
+          "origin": "ai-inferred",
+          "author_claim": "ChatGPT",
+          "original_basis": "inferred",
+          "claimed_basis": "inferred",
+          "original_status": "implemented",
+          "inference": "Reverse-engineered narrow local inspection contract, not a remote API, from existing CLI and tests.",
+          "evidence": [
+            "abigail-audit-test-meanings-20270101:tests/test_meanings.py#test_a_person_can_read_it_in_a_terminal_and_export_it",
+            "abigail-audit-test-everyday-20270101:tests/test_everyday.py#test_unknown_arguments_are_refused_for_ordinary_commands",
+            "abigail-audit-everyday-20270101:docs/everyday.md#Looking after it",
+            "abigail-iomr-audit-20270101:knowledge/sources/abigail-iomr-audit-20270101.md#Reverse review: exposed and experimental capabilities"
+          ],
+          "reviewer": "Graham",
+          "previous_record_digest": null
+        }
+      ]
     }
   }
 ]
