@@ -400,7 +400,8 @@ class _Edges:
         near = [ref for role in ("subject", "object", "ground") for ref in self.store.touching(origin.data(), role)]
         if origin.kind == "assertion":
             near.append(origin.data())
-        for assertion in dict.fromkeys(tz.Ref(*ref) for ref in near):
+        # A relationship between memories refers to them in the same roles. The engine walks assertions, and looks one up by its key.
+        for assertion in dict.fromkeys(tz.Ref(*ref) for ref in near if ref[0] == "assertion"):
             entry = self._usable(assertion)
             if entry is None:
                 continue

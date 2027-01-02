@@ -1,6 +1,7 @@
 """Taking in and answering without anybody asking. No model is used here: a stand-in plays the host. Real suppliers throughout."""
 
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -727,6 +728,36 @@ def test_starting_at_sign_in_is_asked_of_systemd_and_undone(at_work, home, monke
     assert worker.at_login(mind) and '"exchange" "worker"' in text and str(mind.home) in text
     worker.set_at_login(mind, False)
     assert not worker.at_login(mind) and [line[0] for line in asked] == ["daemon-reload", "enable", "disable"]
+
+
+def test_a_mind_of_the_same_name_elsewhere_keeps_its_own_start_at_sign_in(at_work, tmp_path, monkeypatch):
+    """Two installations can each have a mind of one name, as when a copy is tried out beside the one in use. Neither may turn the other's start off."""
+    mind, *_ = at_work
+    other = mind.__class__(tmp_path / "elsewhere" / mind.home.name)
+    other.home.mkdir(parents=True)
+    (other.home / "profile.json").write_text(mind.profile.read_text(encoding="utf-8"), encoding="utf-8")
+    if sys.platform == "win32":
+        import winreg
+
+        monkeypatch.setattr(worker, "RUN_KEY", r"Software\DigitalMindTest-" + str(os.getpid()))  # not the one that Windows reads
+    else:
+        monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
+        monkeypatch.setattr(subprocess, "run", lambda line, **_: subprocess.CompletedProcess(line, 0))
+    try:
+        worker.set_at_login(mind, True)
+        assert worker.at_login(mind) and not worker.at_login(other)
+        worker.set_at_login(other, False)
+        assert worker.at_login(mind)
+        worker.set_at_login(other, True)
+        worker.set_at_login(mind, True)  # twice is once
+        assert worker.at_login(mind) and worker.at_login(other)
+        worker.set_at_login(mind, False)
+        assert not worker.at_login(mind) and worker.at_login(other)
+        worker.set_at_login(other, False)
+        assert not worker.at_login(other)
+    finally:
+        if sys.platform == "win32":
+            winreg.DeleteKey(winreg.HKEY_CURRENT_USER, worker.RUN_KEY)
 
 
 def test_a_task_note_does_not_stop_the_answer(at_work):

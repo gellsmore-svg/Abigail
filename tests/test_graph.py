@@ -56,6 +56,18 @@ def test_a_relationship_can_be_about_a_relationship_and_a_change_is_followed_thr
     assert held.look(made["keys"]["rests"])["from"]["is"].startswith("“River as pattern”")
 
 
+def test_a_memory_that_a_relationship_points_at_is_still_found(web):
+    """The search goes on from what it finds to what is tied to it. Relationships refer to memories too, and are no step of that search."""
+    mind, said, keys = web
+    other = keep(mind, "The gauge at the bridge counts water, and not rivers.")
+    held, turn = graph.Graph(mind), say(mind, "What does the remark bear on?")
+    made = held.keep(turn, [], [{"as": "on", "from": keys["pattern"], "to": said, "label": "puts in general what is said in", "meaning": "The remark is one case of the position.", "because": "It names a river."},
+                                {"as": "beside", "from": said, "to": other, "label": "explains", "meaning": "What keeps its pattern cannot be counted by the litre.", "because": "Both speak of water."}])
+    assert made["status"] == "kept", made
+    assert {said, other} <= {row["source"][1] for row in mind.recall("river pattern water gauge")["candidates"]}
+    assert mind.related(said, 1)["status"] == "available"
+
+
 def test_what_somebody_takes_for_granted_is_not_recorded_as_their_statement(web):
     mind, said, keys = web
     held, turn = graph.Graph(mind), say(mind, "The river is still there in winter.")

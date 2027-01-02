@@ -15,7 +15,9 @@ behind by a crash can change nothing. Another host is used only if the person na
 from __future__ import annotations
 
 import fcntl
+import hashlib
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -1509,6 +1511,13 @@ def status(mind) -> dict:
     lately = [row for row in held["runs"] if row["at"] > now - DAY]
     names = {row["key"]: row for row in exchange.conversations(mind)}
     attention = []
+    barrier = held.get("upgrade") if isinstance(held.get("upgrade"), dict) and held["upgrade"].get("held") else None
+    if barrier:
+        attention.append(
+            "Background work is held for an upgrade"
+            + (f" since {_iso(barrier['since'])}" if barrier.get("since") else "")
+            + ", and nothing is taken up. If no upgrade is going on, 'digital-mind recover' ends this."
+        )
     for name, state in held["hosts"].items():
         if name in (chosen["host"], *chosen["fallback"]) and state["why"] in unattended.FOR_THE_PERSON:
             attention.append(_why(state["why"], name))
@@ -1520,7 +1529,7 @@ def status(mind) -> dict:
                 f"“{row['title'] or row['id']}” was tried {tried['count']} times and then left. {_why(tried['why'], last)} 'abigail exchange retry' tries it again."
             )
     alive = running(mind)
-    if chosen["on"] and not alive:
+    if chosen["on"] and not alive and not barrier:
         attention.append("It is turned on, and does not run at present. 'abigail exchange start' starts it.")
     room = worker.room(held, chosen, now)
     if room > now and any(row["status"] == "imported" for row in names.values()):
@@ -1539,6 +1548,7 @@ def status(mind) -> dict:
             if alive
             else {"problems": []}
         ),
+        "held_for_upgrade": bool(barrier),
         "busy": busy(mind),
         "quiet": worker.quiet(held, chosen, now),
         "settings": chosen,
@@ -1834,8 +1844,12 @@ def _save_upgrade(mind, **updates) -> dict:
         }
 
 
-def _open_cognition(mind) -> tuple[list, str | None]:
-    """Open cognitive sessions, if this installation can see them. A missing store is not a stop and not a failure."""
+def _open_undertakings(mind) -> tuple[list, str | None]:
+    """The thinking that is not finished, for the record of a pause. It is kept between sessions, so it does not show that one is at work.
+
+    What shows that is the session lock. A mind in use nearly always has some thinking open. A store that cannot be read is
+    another fact, and is told.
+    """
     from . import cognition
 
     if cognition._root(mind) is None:
@@ -1843,14 +1857,11 @@ def _open_cognition(mind) -> tuple[list, str | None]:
     try:
         rows = cognition.Cognition(mind).listing(cognition.OPEN)
     except (OSError, ValueError):
-        return [], "cognitive sessions could not be read, so they were not treated as stopped"
-    if not rows:
-        return [], None
-    found = [
-        {"id": row.get("id"), "kind": "cognition", "key": row.get("matter"), "completed": False, "session_closed": False}
+        return [], "the thinking that is not finished could not be read"
+    return [
+        {"id": row.get("id"), "kind": "cognition", "key": row.get("matter"), "completed": False, "session_closed": True}
         for row in rows
-    ]
-    return found, "a cognitive session is still open, so it was not treated as stopped"
+    ], None
 
 
 def upgrade_hold(mind) -> dict:
@@ -1899,16 +1910,15 @@ def upgrade_hold(mind) -> dict:
             _login_off(mind)
         _save_upgrade(mind, phase="stopping", completed=["recorded"])
         _upgrade_point("while-stopping")
-        after = record.get("after")
-        if seen == "running" and after != "stopped":
+        # A pause that was left in place may be met again much later, and somebody may have started the worker since.
+        after = seen if current is None else observed(mind)
+        if after == "running":
             try:
                 stop(mind)
             except (OSError, ValueError):
                 after = "indeterminate"
             else:
                 after = observed(mind)
-        elif after is None:
-            after = seen
         uncertain: list[str] = []
         interrupted: list = []
         if after == "stopped":
@@ -1920,7 +1930,7 @@ def upgrade_hold(mind) -> dict:
                 interrupted = _cut_open_runs(mind)
         else:
             uncertain.append("the worker was not shown to have stopped")
-        sessions, problem = _open_cognition(mind)
+        unfinished, problem = _open_undertakings(mind)
         if problem:
             uncertain.append(problem)
         runs = Journal(mind).read()["runs"]
@@ -1929,7 +1939,7 @@ def upgrade_hold(mind) -> dict:
             phase="paused",
             held=True,
             after=after,
-            in_flight=_in_flight(runs) + sessions,
+            in_flight=_in_flight(runs) + unfinished,
             interrupted=interrupted,
             completed=["recorded", "paused"] if after == "stopped" and not uncertain else ["recorded"],
             uncertain=uncertain,
@@ -2074,30 +2084,57 @@ def stop(mind) -> dict:
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
 
-def _entry(mind) -> str:
+def _entries(mind) -> tuple[str, str]:
+    """What its entry is called, and what it is called when another mind of the same name has that one already."""
     from . import minds
 
-    return f"digital-mind-exchange-{minds.name_of(mind)}"
+    name = f"digital-mind-exchange-{minds.name_of(mind)}"
+    return name, f"{name}-{hashlib.sha256(os.path.normcase(str(mind.home)).encode()).hexdigest()[:8]}"
+
+
+def _in_unit(part: str) -> str:
+    """One word of a command, as systemd reads it."""
+    return '"' + part.replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%").replace("$", "$$") + '"'
 
 
 def _unit(mind) -> Path:
-    return (
-        Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-        / "systemd"
-        / "user"
-        / f"{_entry(mind)}.service"
+    """The unit that starts this mind, or the one that it would take. A unit of another mind is never given."""
+    folder = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "systemd" / "user"
+    places = [folder / f"{name}.service" for name in _entries(mind)]
+    return next((place for place in places if _in_this_unit(place, mind)), None) or next(
+        (place for place in places if not place.exists()), places[-1]
     )
+
+
+def _in_this_unit(place: Path, mind) -> bool:
+    try:
+        return f'"--mind" {_in_unit(str(mind.home))} "exchange"' in place.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return False
+
+
+def _registered(mind, key) -> list[str]:
+    """The entries of this person's sign-in that start this mind. Two installations can each have a mind of one name."""
+    import winreg
+
+    found = []
+    for name in _entries(mind):
+        with suppress(OSError):
+            said = re.search(r'--mind (?:"([^"]+)"|(\S+)) exchange', str(winreg.QueryValueEx(key, name)[0]))
+            if said and os.path.normcase(said[1] or said[2]) == os.path.normcase(str(mind.home)):
+                found.append(name)
+    return found
 
 
 def at_login(mind) -> bool:
     """Whether it starts when this person signs in."""
     if sys.platform != "win32":
-        return _unit(mind).is_file()
+        return _in_this_unit(_unit(mind), mind)
     import winreg
 
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
-            return bool(winreg.QueryValueEx(key, _entry(mind))[0])
+            return bool(_registered(mind, key))
     except OSError:
         return False
 
@@ -2114,12 +2151,18 @@ def set_at_login(mind, wanted: bool) -> dict:
     if sys.platform == "win32":
         import winreg
 
-        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
+        with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_READ | winreg.KEY_WRITE) as key:
+            mine = _registered(mind, key)
             if wanted:
+                usual, other = _entries(mind)
+                try:
+                    winreg.QueryValueEx(key, usual)
+                except FileNotFoundError:
+                    other = usual
                 silent = Path(command[0]).with_name("pythonw.exe")  # it opens no window
                 winreg.SetValueEx(
                     key,
-                    _entry(mind),
+                    mine[0] if mine else other,
                     0,
                     winreg.REG_SZ,
                     subprocess.list2cmdline(
@@ -2127,25 +2170,20 @@ def set_at_login(mind, wanted: bool) -> dict:
                     ),
                 )
             else:
-                with suppress(FileNotFoundError):
-                    winreg.DeleteValue(key, _entry(mind))
+                for name in mine:
+                    winreg.DeleteValue(key, name)
         return {"status": "starts when you sign in to Windows" if wanted else "no longer starts by itself"}
     unit = _unit(mind)
     try:
         if wanted:
             unit.parent.mkdir(parents=True, exist_ok=True)
-            words = " ".join(
-                '"'
-                + part.replace("\\", "\\\\").replace('"', '\\"').replace("%", "%%").replace("$", "$$")
-                + '"'
-                for part in [*command, "worker"]
-            )
+            words = " ".join(_in_unit(part) for part in [*command, "worker"])
             unit.write_text(
                 f'[Unit]\nDescription=Digital Mind: conversations from elsewhere, for {mind.home.name}\n\n[Service]\nExecStart={words}\nEnvironment="PATH={os.environ.get("PATH", "")}"\n'
                 "Restart=on-failure\nRestartSec=30\n\n[Install]\nWantedBy=default.target\n",
                 encoding="utf-8",
             )
-        elif not unit.exists():
+        elif not _in_this_unit(unit, mind):
             return {"status": "it did not start by itself"}
         for words in [["daemon-reload"], ["enable", unit.name]] if wanted else [["disable", unit.name]]:
             subprocess.run(["systemctl", "--user", *words], check=True, capture_output=True, timeout=30)
