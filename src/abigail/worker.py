@@ -1877,11 +1877,12 @@ def upgrade_hold(mind) -> dict:
     _upgrade_point("before-record")
     with exclusive_lock(mind.home / execution.LOCK):
         current = upgrade_barrier(mind)
-        if _pause_established(current):
+        now = observed(mind)
+        if _pause_established(current) and now != "running":
             return current
         if current is None:
             chosen = settings(mind)
-            seen = observed(mind)
+            seen = now
             previous = {"on": bool(chosen["on"]), "paused": bool(chosen["paused"]), "at_login": at_login(mind)}
             record = _save_upgrade(
                 mind,
@@ -1899,19 +1900,28 @@ def upgrade_hold(mind) -> dict:
                 uncertain=["pause has not been established"],
             )
         else:
-            record = current
-            seen = record.get("observed")
-            previous = record.get("previous") or {}
+            record, previous = current, current.get("previous") or {}
+            if now == "running":
+                # It was not stopped yet, or somebody started it since. What they turned on or resumed since is kept too.
+                chosen = settings(mind)
+                previous = {
+                    "on": bool(previous.get("on") or chosen["on"]),
+                    "paused": bool(previous.get("paused") and chosen["paused"]),
+                    "at_login": bool(previous.get("at_login") or at_login(mind)),
+                }
+                # It runs, so what came of an earlier start is known.
+                known = {key: value for key, value in current.items() if key not in ("start_begun", "start_finished")}
+                record = _save_upgrade(mind, fresh=True, **{**known, "previous": previous, "observed": "running"})
         _upgrade_point("after-record")
-        if record.get("phase") in (None, "recorded", "pausing") and not (settings(mind)["paused"] and record.get("phase") == "pausing"):
+        begun = record.get("phase") == "pausing" and settings(mind)["paused"]
+        if (record.get("phase") in (None, "recorded", "pausing") or now == "running") and not begun:
             record = _save_upgrade(mind, phase="pausing", completed=["recorded"])
             if not previous.get("paused"):
                 configure(mind, paused=True)
             _login_off(mind)
         _save_upgrade(mind, phase="stopping", completed=["recorded"])
         _upgrade_point("while-stopping")
-        # A pause that was left in place may be met again much later, and somebody may have started the worker since.
-        after = seen if current is None else observed(mind)
+        after = now
         if after == "running":
             try:
                 stop(mind)
@@ -2071,8 +2081,16 @@ def stop(mind) -> dict:
     """End it. A session that is at work is ended too, and what it has read stays read."""
     if not running(mind):
         return {"status": "it did not run"}
-    (_folder(mind) / "stop").touch()
-    if not _until(lambda: not running(mind), 25):
+    asked = _folder(mind) / "stop"
+
+    def ended() -> bool:
+        if not running(mind):
+            return True
+        if not asked.exists():  # one that has just begun clears what an earlier stop left, and this with it
+            asked.touch()
+        return False
+
+    if not _until(ended, 25):
         raise ValueError(
             "It has been told to stop, and has not done so yet. Look again in a moment with 'abigail exchange status'."
         )

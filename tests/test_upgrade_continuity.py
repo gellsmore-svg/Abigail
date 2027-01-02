@@ -208,6 +208,21 @@ def test_a_pause_that_0_8_5_left_in_place_is_ended_by_the_next_upgrade(mind, mon
     assert worker.settings(mind)["paused"] is False and not worker.status(mind)["held_for_upgrade"]
 
 
+def test_a_worker_that_its_person_started_under_an_old_pause_goes_on_as_they_left_it(mind, monkeypatch):
+    """An upgrade was killed after the pause. Its person resumed and started the worker, which did not run before."""
+    at_work, did = _working(mind, monkeypatch)
+    at_work["runs"] = False
+    worker.configure(mind, on=False, paused=True)
+    first = worker.upgrade_hold(mind)
+    assert first["observed"] == "stopped" and first["uncertain"] == [] and worker.upgrade_hold(mind) == first
+    worker.configure(mind, on=True, paused=False)
+    at_work["runs"] = True
+    held = worker.upgrade_hold(mind)
+    assert did == ["stop"] and held["id"] == first["id"] and held["after"] == "stopped" and worker.settings(mind)["paused"]
+    assert worker.upgrade_release(mind) == {"released": True, "started": True}
+    assert worker.settings(mind)["on"] and not worker.settings(mind)["paused"]
+
+
 def test_a_failed_binding_keeps_the_pause(mind, monkeypatch):
     started = []
     monkeypatch.setattr(worker, "start", lambda _mind: started.append(True))

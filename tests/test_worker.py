@@ -730,6 +730,21 @@ def test_starting_at_sign_in_is_asked_of_systemd_and_undone(at_work, home, monke
     assert not worker.at_login(mind) and [line[0] for line in asked] == ["daemon-reload", "enable", "disable"]
 
 
+def test_a_stop_reaches_a_worker_that_is_just_beginning(at_work, monkeypatch):
+    """A worker clears what an earlier stop left behind when it begins. A stop that arrives in that moment is not lost with it."""
+    mind, *_ = at_work
+    asked, looks = mind.home / "exchange-worker" / "stop", []
+
+    def running(_mind):
+        looks.append(asked.exists())
+        if len(looks) == 3:
+            asked.unlink()  # it begins
+        return len(looks) < 4 or not asked.exists()
+
+    monkeypatch.setattr(worker, "running", running)
+    assert worker.stop(mind) == {"status": "stopped"} and len(looks) < 8
+
+
 def test_a_mind_of_the_same_name_elsewhere_keeps_its_own_start_at_sign_in(at_work, tmp_path, monkeypatch):
     """Two installations can each have a mind of one name, as when a copy is tried out beside the one in use. Neither may turn the other's start off."""
     mind, *_ = at_work
