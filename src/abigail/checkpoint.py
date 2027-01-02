@@ -49,7 +49,7 @@ EXCLUSIONS = (
 )
 
 # A checkpoint from the release that this build can still open. The format and the suppliers are still checked.
-PRIOR = ("0.8.4",)
+PRIOR = ("0.8.4", "0.8.5")
 
 AUTHORITATIVE = {
     "log/records.jsonl": "cognitive record log",

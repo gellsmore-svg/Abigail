@@ -138,7 +138,9 @@ def _by_itself(found: dict) -> list[str]:
     chosen = found["settings"]
     if not chosen["on"]:
         return ["Nothing is taken in by itself. 'abigail exchange start' changes that."]
-    if found.get("quiet") == "nothing to do":
+    if found.get("held_for_upgrade"):
+        state = "By itself: held for an upgrade"
+    elif found.get("quiet") == "nothing to do":
         state = "Nothing is waiting. That is not a fault in a host."
     elif chosen["paused"]:
         state = "By itself: paused"
@@ -269,6 +271,8 @@ def check(mind) -> dict:
     wrong += [f"{row['exchange']}: {text}" for row in folders for text in row["problems"]]
     if not chosen["on"]:
         wrong.append("It is not turned on. 'abigail exchange start' does that.")
+    elif found["held_for_upgrade"]:
+        wrong.append(found["attention"][0])
     elif chosen["paused"]:
         wrong.append("It is paused. 'abigail exchange resume' goes on.")
     if chosen["on"] and not found["running"]:

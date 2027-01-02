@@ -9,6 +9,7 @@ Pausing work, recording a folder and claiming execution are three different fact
 """
 
 import json
+import shutil
 import threading
 from contextlib import contextmanager
 from pathlib import Path
@@ -17,7 +18,7 @@ import pytest
 from test_portability import repack
 from test_tasks import ROOTS
 
-from abigail import controls, exchange, execution, refs, worker
+from abigail import checkpoint, cognition, controls, exchange, exchange_cli, execution, refs, worker
 from abigail.interactive import LocalMind
 
 pytestmark = pytest.mark.skipif(
@@ -140,6 +141,86 @@ def test_a_running_worker_that_was_paused_is_started_again_still_paused(mind, mo
     assert released["released"] is True and released["started"] is True and started == [True]
     assert worker.settings(mind)["on"] is True and worker.settings(mind)["paused"] is True
     assert execution.standing(mind) == "active"
+
+
+def _working(mind, monkeypatch):
+    """A worker that runs until it is stopped, without a process. What it does is listed."""
+    at_work, did = {"runs": True}, []
+    monkeypatch.setattr(worker, "observed", lambda _mind: "running" if at_work["runs"] else "stopped")
+    monkeypatch.setattr(worker, "running", lambda _mind: at_work["runs"])
+    monkeypatch.setattr(worker, "stop", lambda _mind: at_work.update(runs=False) or did.append("stop"))
+    monkeypatch.setattr(worker, "start", lambda _mind: at_work.update(runs=True) or did.append("start") or {"status": "started"})
+    worker.configure(mind, on=True, host="claude", think_a_day=1)
+    return at_work, did
+
+
+def _thinking(mind) -> dict:
+    """One undertaking that is not finished, as a mind in use nearly always has."""
+    from test_tasks import keep, say
+
+    turn = say(mind, "Does the clay hold the water?")
+    asked = keep(mind, "Does the clay hold the water?", "question", turn=turn)
+    return cognition.Cognition(mind).begin(turn, "research", "Whether the clay holds the water", "It is open.", [asked])
+
+
+def test_thinking_that_is_not_finished_does_not_keep_the_pause(mind, monkeypatch):
+    """An undertaking is kept between sessions. It is recorded with the pause, and the worker that ran goes on afterwards."""
+    _at_work, did = _working(mind, monkeypatch)
+    open_one = _thinking(mind)
+    held = worker.upgrade_hold(mind)
+    assert held["uncertain"] == [] and held["after"] == "stopped"
+    assert [row["id"] for row in held["in_flight"]] == [open_one["id"]] and held["in_flight"][0]["completed"] is False
+    assert worker.upgrade_release(mind) == {"released": True, "started": True}
+    assert did == ["stop", "start"] and worker.settings(mind)["paused"] is False and worker.upgrade_barrier(mind) is None
+    assert cognition.Cognition(mind).listing()[0]["state"] == "under way"  # the pause did not finish it
+
+
+def test_thinking_that_cannot_be_read_keeps_the_pause(mind, monkeypatch):
+    _working(mind, monkeypatch)
+    _thinking(mind)
+
+    def unreadable(*_):
+        raise OSError("gone")
+
+    monkeypatch.setattr(cognition.Cognition, "listing", unreadable)
+    held = worker.upgrade_hold(mind)
+    assert "could not be read" in held["uncertain"][0]
+    assert worker.upgrade_release(mind)["released"] is False
+
+
+@pytest.mark.parametrize("since", ["left alone", "started again by its person"])
+def test_a_pause_that_0_8_5_left_in_place_is_ended_by_the_next_upgrade(mind, monkeypatch, since):
+    """0.8.5 kept a mind paused when any thinking was open. Its person may have started the worker since, which then took nothing up."""
+    at_work, did = _working(mind, monkeypatch)
+    _thinking(mind)
+    at_work["runs"] = since != "left alone"
+    with worker.Journal(mind).changing() as journal:
+        journal["upgrade"] = {"id": "one", "phase": "paused", "held": True, "since": 1.0, "previous": {"on": True, "paused": False, "at_login": False}, "observed": "running", "after": "stopped",
+                              "in_flight": [], "interrupted": [], "completed": ["recorded"], "uncertain": ["a cognitive session is still open, so it was not treated as stopped"]}
+    worker.configure(mind, paused=since == "left alone")
+    told = exchange_cli.check(mind)
+    assert not told["ready"] and "held for an upgrade since 1970" in told["wrong"][0] and "digital-mind recover" in told["wrong"][0]
+    assert exchange_cli._by_itself(worker.status(mind))[0] == "By itself: held for an upgrade"
+    held = worker.upgrade_hold(mind)
+    assert held["id"] == "one" and held["uncertain"] == [] and held["previous"]["paused"] is False
+    assert did == ([] if since == "left alone" else ["stop"])  # what runs is stopped before the software changes, whatever an earlier record says
+    assert worker.upgrade_release(mind) == {"released": True, "started": True}
+    assert worker.settings(mind)["paused"] is False and not worker.status(mind)["held_for_upgrade"]
+
+
+def test_a_worker_that_its_person_started_under_an_old_pause_goes_on_as_they_left_it(mind, monkeypatch):
+    """An upgrade was killed after the pause. Its person resumed and started the worker, which did not run before."""
+    at_work, did = _working(mind, monkeypatch)
+    at_work["runs"] = False
+    worker.configure(mind, on=False, paused=True)
+    first = worker.upgrade_hold(mind)
+    assert first["observed"] == "stopped" and first["uncertain"] == [] and worker.upgrade_hold(mind) == first
+    worker.configure(mind, on=True, paused=False)
+    at_work["runs"] = True
+    held = worker.upgrade_hold(mind)
+    assert did == ["stop"] and held["id"] == first["id"] and held["after"] == "stopped" and worker.settings(mind)["paused"]
+    assert worker.upgrade_release(mind) == {"released": True, "started": True}
+    assert worker.settings(mind)["on"] and not worker.settings(mind)["paused"]
 
 
 def test_a_failed_binding_keeps_the_pause(mind, monkeypatch):
@@ -472,7 +553,11 @@ def test_a_backup_keeps_the_binding_on_this_installation_and_opens_a_prior_relea
     assert any(row["path"] == "exchange-bindings.json" and row["class"] == "machine-specific" for row in described["exclusions"])
     assert (mind.home / "exchange-bindings.json").is_file()
     monkeypatch.setenv("ABIGAIL_HOME", str(tmp_path / "other-home"))
-    monkeypatch.setattr("abigail.__version__", "0.8.5")
+    for release in checkpoint.PRIOR:
+        prior = tmp_path / f"{release}.tgz"
+        repack(archive, prior, lambda described, release=release: described.__setitem__("abigail", release))
+        assert controls.restore(LocalMind(tmp_path / "other-home" / "minds" / f"from-{release}"), prior)["standing"] == "inactive"
+        shutil.rmtree(tmp_path / "other-home")
     restored = controls.restore(LocalMind(tmp_path / "other-home" / "minds" / "copy"), archive)
     assert restored["standing"] == "inactive" and execution.standing(LocalMind(tmp_path / "other-home" / "minds" / "copy")) == "inactive"
     older = tmp_path / "older.tgz"
